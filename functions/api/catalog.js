@@ -1,19 +1,49 @@
 const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivhhn_DGhixQmlWnVYExT2BSjaO_3UVVOEtOWdS0VPEkQ/exec';
-const EDGE_TTL=45;
+const FRESH_TTL=45,RETAIN_TTL=180;
 function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
-function publicResponse(stored,state){const response=new Response(stored.body,stored);const age=Math.max(0,Math.floor((Date.now()-Number(stored.headers.get('X-CineMATE-Cached-At')||Date.now()))/1000));response.headers.set('Cache-Control','private, max-age='+Math.max(0,Math.min(15,EDGE_TTL-age)));response.headers.set('X-CineMATE-Cache',state);return response}
-export async function onRequestGet(context){
- const {request}=context;
- const key=new Request(new URL('/api/catalog',request.url).href,{method:'GET'});
- let cache;
- try{cache=caches.default;const hit=await cache.match(key);if(hit)return publicResponse(hit,'HIT')}catch{}
+function ageOf(response){const stamp=Number(response.headers.get('X-CineMATE-Cached-At'));return stamp>0?Math.max(0,Math.floor((Date.now()-stamp)/1000)):RETAIN_TTL}
+function publicResponse(stored,state){const response=new Response(stored.body,stored);response.headers.set('Cache-Control','private, max-age='+Math.max(0,Math.min(15,FRESH_TTL-ageOf(stored))));response.headers.set('X-CineMATE-Cache',state);return response}
+async function upstream(){
+ const started=Date.now();
  try{
   const r=await fetch(ENDPOINT,{redirect:'follow',headers:{Accept:'application/json'}});
   if(!r.ok)return reply({error:'Apps Script respondió HTTP '+r.status},502);
   const data=await r.json();if(!Array.isArray(data.movies))return reply({error:'Apps Script no devolvió un catálogo válido'},502);
   const response=reply({movies:data.movies});
   response.headers.set('X-CineMATE-Cached-At',String(Date.now()));
-  if(cache){const stored=response.clone();stored.headers.set('Cache-Control','public, max-age='+EDGE_TTL);context.waitUntil(cache.put(key,stored).catch(()=>{}))}
-  return publicResponse(response,'MISS');
+  response.headers.set('Server-Timing','apps-script;dur='+(Date.now()-started));
+  return response;
  }catch{return reply({error:'No se pudo obtener el catálogo de Apps Script'},502)}
+}
+async function store(cache,key,response){
+ if(!cache||!response.ok)return;
+ const stored=response.clone();stored.headers.set('Cache-Control','public, max-age='+RETAIN_TTL);
+ try{await cache.put(key,stored)}catch{}
+}
+async function revalidate(cache,key){
+ try{
+  const current=await cache.match(key);
+  if(!current||ageOf(current)<FRESH_TTL)return;
+  const stamp=current.headers.get('X-CineMATE-Cached-At');
+  const response=await upstream();if(!response.ok)return;
+  // Avoid restoring an entry invalidated by an administrative save/delete.
+  const latest=await cache.match(key);
+  if(latest&&latest.headers.get('X-CineMATE-Cached-At')===stamp)await store(cache,key,response);
+ }catch{}
+}
+export async function onRequestGet(context){
+ const {request}=context;
+ const key=new Request(new URL('/api/catalog',request.url).href,{method:'GET'});
+ let cache;
+ try{
+  cache=caches.default;const hit=await cache.match(key);
+  if(hit&&ageOf(hit)<RETAIN_TTL){
+   if(ageOf(hit)<FRESH_TTL)return publicResponse(hit,'HIT');
+   context.waitUntil(revalidate(cache,key));
+   return publicResponse(hit,'STALE');
+  }
+ }catch{}
+ const response=await upstream();if(!response.ok)return response;
+ if(cache)context.waitUntil(store(cache,key,response));
+ return publicResponse(response,'MISS');
 }
