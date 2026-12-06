@@ -43,3 +43,22 @@
 .cinema .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;justify-content:space-around;gap:0;margin:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#061d29f5;border-top:1px solid #4b8a92;border-radius:18px 18px 0 0;backdrop-filter:blur(16px);box-shadow:0 -7px 25px #00101866}
 .cinema .mobile-nav a{display:flex;flex:1;align-items:center;flex-direction:column;gap:4px;color:#d4e5e6;font-size:11px;text-decoration:none}.cinema .mobile-nav a:first-child{color:#e7c58b}.mobile-nav svg{width:22px;height:22px}
 }
+
+/* Paleta de sala cinematográfica: carbón, grafito, champán */
+.cinema{--bg:#101114;--panel:#191c22;--text:#f4f1eb;--gold:#d6b77c;--muted:#a9adb5;--line:#343943;background:radial-gradient(ellipse at 86% 4%,#25324255,transparent 34%),#101114}
+.cinema .masthead{background:linear-gradient(115deg,#13161b,#202937 60%,#12151b);border-color:#353b46;box-shadow:0 8px 25px #0003}
+.masthead:before{background:repeating-linear-gradient(90deg,transparent 0 18px,#9aa7bc30 18px 27px,transparent 27px 36px)}
+.cinema .brand-mark{filter:drop-shadow(0 0 7px #d6b77c25)}.cinema .logo span{color:var(--text)}.cinema .logo b{color:var(--gold)}.cinema .logo small{color:var(--muted)}.cinema nav a{color:#e4e5e8}.free{border-color:#68604f;color:var(--gold)}
+.cinema .showcase{border-color:#3b414d;background:radial-gradient(ellipse at 83% 25%,#354252,#1c222c 46%,#13161b 85%);box-shadow:0 16px 48px #0004}
+.cinema .showcase:after{background:linear-gradient(90deg,#13161b 0%,#13161bee 25%,#13161b94 48%,#13161b12 85%),linear-gradient(0deg,#13161bc7,transparent 42%)}
+.reel{filter:none;opacity:.23}.cinema .hero-meta{color:#d0d2d7}.cinema #heroSynopsis{color:#dddde0}.cinema .eyebrow{color:var(--gold)}
+.cinema .primary{background:#d6b77c;color:#171a20;border-color:#d6b77c;box-shadow:none}.cinema .secondary-action{background:#252b35a0;border-color:#5d6572;color:var(--text)}
+.cinema input,.cinema select{background:#1b1f26;border-color:#454b57;color:var(--text)}.cinema input::placeholder{color:var(--muted)}
+.cinema .genre-tabs button{background:#1b2028;border-color:#434a56;color:#e0e2e6}.cinema .genre-tabs button[aria-pressed=true]{background:#d6b77c;border-color:#d6b77c;color:#171a20}
+.cinema .film{border-color:#353b46;background:#191c22;box-shadow:0 7px 20px #0003}.cinema .film:hover{border-color:#9d8b68}
+.cinema .poster{background:radial-gradient(ellipse at 75% 10%,#303d4d,#171a20 72%);color:#d6b77c}.cinema .poster:after{background:#151a22df;border-color:#777d88;color:#f4f1eb}
+.cinema .details p{color:var(--muted)}.cinema .details button{background:#253242;border-color:#485363;color:var(--text)}.cinema .details button:hover{background:#34465b}
+.cinema #player{background:#191c22;border-color:#434a56;box-shadow:none}.cinema #close{background:#252b35;border-color:#454b57}.cinema #watchInfo{color:#dddde0}.cinema #rights{color:var(--muted)}
+.cinema .cycle{background:linear-gradient(110deg,#212a36,#191c22);border-color:#3b424e}.cinema .catalog-state{border-color:#434a56}
+.cinema footer{justify-content:center;border-color:#343943;padding-top:20px!important;padding-bottom:20px!important}.cinema footer .brand-mark{width:46px;height:50px}.cinema footer .logo span{font-size:28px;letter-spacing:-.8px}
+@media(max-width:600px){.cinema .showcase:after{background:linear-gradient(90deg,#13161bf7,#13161bb5 45%,#13161b44 100%),linear-gradient(0deg,#13161bc9,transparent 40%)}.cinema .mobile-nav{background:#191c22f5;border-color:#424954;box-shadow:0 -7px 25px #0005}.cinema .mobile-nav a{color:#d7d9de}.cinema .mobile-nav a:first-child{color:var(--gold)}.cinema footer{padding-bottom:95px!important}}
