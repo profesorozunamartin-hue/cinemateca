@@ -30,34 +30,51 @@ function render(){
 }
 function schedule(){const list=movies.filter(m=>m.channel&&Number(m.duration)>0&&Number.isFinite(Number(m.duration))).sort((a,b)=>Number(a.order||0)-Number(b.order||0)||String(a.id).localeCompare(String(b.id)));const total=list.reduce((s,m)=>s+Number(m.duration)*60,0);slot=null;if(!total){$('scheduleText').textContent='Todavía no hay películas programadas.';$('channelPlay').hidden=true;return}let t=Math.floor(Date.now()/1000)%total;for(const m of list){const seconds=Number(m.duration)*60;if(t<seconds){slot={m,offset:t};break}t-=seconds}if(slot){$('scheduleText').textContent='En programación: '+slot.m.title+' · minuto '+Math.floor(slot.offset/60)+'. Los reproductores externos pueden iniciar desde el principio.';$('channelPlay').hidden=false}}
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-let heroMovies=[],heroIndex=0,heroTimer=null,heroPaused=reducedMotion.matches,heroHovered=false,heroFocused=false,heroVisible=true,heroTouch=null;
+const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=1000;
+let heroMovies=[],heroIndex=0,heroTimer=null,heroPaused=reducedMotion.matches,heroFocused=false,heroActionHover=false,heroVisible=true,heroTouch=null,heroDrag=null;
 function stopHero(){if(heroTimer!==null){clearTimeout(heroTimer);heroTimer=null}}
-function armHero(){stopHero();if(heroMovies.length<2||heroPaused||heroHovered||heroFocused||!heroVisible||document.hidden||!$('player').hidden)return;heroTimer=setTimeout(()=>advanceHero(1),7000)}
-function updatePause(){const b=$('heroPause');b.textContent=heroPaused?'▶':'Ⅱ';b.setAttribute('aria-label',heroPaused?'Reanudar carrusel':'Pausar carrusel')}
+function armHero(delay=HERO_INTERVAL){stopHero();if(heroMovies.length<2||heroPaused||heroFocused||heroActionHover||heroTouch||heroDrag||!heroVisible||document.hidden||!$('player').hidden)return;heroTimer=setTimeout(()=>advanceHero(1),delay)}
+function updatePause(){const b=$('heroPause');b.textContent=heroPaused?'Reanudar carrusel':'Pausar carrusel';b.setAttribute('aria-label',b.textContent)}
+function syncDots(){
+ const buttons=[...dots.children];buttons.forEach((b,i)=>{if(i===heroIndex)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+ const active=buttons[heroIndex];if(active){const left=active.offsetLeft-dots.offsetLeft, right=left+active.offsetWidth;if(left<dots.scrollLeft)dots.scrollLeft=left;else if(right>dots.scrollLeft+dots.clientWidth)dots.scrollLeft=right-dots.clientWidth}
+}
 function showHero(animate=false,direction=1){
  const m=heroMovies[heroIndex];if(!m)return;
  $('heroLabel').textContent=m.featured?'PELÍCULA DESTACADA':'EN CARTELERA';
  $('heroTitle').textContent=m.title;$('heroMeta').textContent=[m.year,m.genre,m.duration?m.duration+' min':'',m.director].filter(Boolean).join(' · ');
  $('heroSynopsis').textContent=m.synopsis||'Disponible en la cartelera de CineMATE.';
  $('heroPlay').hidden=false;$('heroPlay').onclick=()=>play(m);
- const img=$('heroImage');img.onerror=null;img.hidden=true;img.removeAttribute('src');
+ const img=$('heroImage');img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');
  if(https(m.poster)){img.onerror=()=>{img.hidden=true};img.onload=()=>{if(img.getAttribute('src')===m.poster)img.hidden=false};img.src=m.poster;if(img.complete&&img.naturalWidth)img.hidden=false}
- $('heroPosition').textContent=(heroIndex+1)+' / '+heroMovies.length;
- if(animate&&!reducedMotion.matches){for(const target of [$('hero').querySelector('.hero-content'),$('hero').querySelector('.hero-art')]){target.getAnimations().forEach(a=>a.cancel());target.animate([{opacity:0,transform:'translateX('+direction*24+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:480,easing:'ease-out'})}}
+ syncDots();
+ if(animate&&!reducedMotion.matches){for(const target of [hero.querySelector('.hero-content'),hero.querySelector('.hero-art')]){if(typeof target.animate!=='function')continue;target.getAnimations().forEach(a=>a.cancel());target.animate([{opacity:.35,transform:'translateX('+direction*20+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'})}}
  const next=heroMovies[(heroIndex+1)%heroMovies.length];if(next&&next!==m&&https(next.poster)){const preload=new Image();preload.src=next.poster}
 }
-function advanceHero(delta){if(heroMovies.length<2)return;heroIndex=(heroIndex+delta+heroMovies.length)%heroMovies.length;showHero(true,delta<0?-1:1);armHero()}
-function feature(){stopHero();heroMovies=[...movies].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));heroIndex=0;$('heroControls').hidden=heroMovies.length<2;if(heroMovies.length){showHero();updatePause();armHero()}}
-$('heroPrev').onclick=()=>advanceHero(-1);$('heroNext').onclick=()=>advanceHero(1);
+function selectHero(index,manual=false,direction=1){if(heroMovies.length<2)return;heroIndex=(index+heroMovies.length)%heroMovies.length;showHero(true,direction);armHero(manual?2500:HERO_INTERVAL)}
+function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
+function feature(){
+ stopHero();heroMovies=[...movies].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));heroIndex=0;dots.replaceChildren();controls.hidden=heroMovies.length<2;
+ if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
+ if(heroMovies.length){showHero();updatePause();armHero()}
+}
 $('heroPause').onclick=()=>{heroPaused=!heroPaused;updatePause();armHero()};
-const hero=$('hero');
-hero.addEventListener('mouseenter',()=>{if(window.matchMedia('(hover: hover)').matches){heroHovered=true;stopHero()}});
-hero.addEventListener('mouseleave',()=>{heroHovered=false;armHero()});
-hero.addEventListener('focusin',()=>{heroFocused=true;stopHero()});
-hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget)){heroFocused=false;armHero()}});
-hero.addEventListener('touchstart',e=>{if(e.target.closest('button,a')||e.touches.length!==1){heroTouch=null;return}heroTouch={x:e.touches[0].clientX,y:e.touches[0].clientY};stopHero()},{passive:true});
-hero.addEventListener('touchend',e=>{if(!heroTouch)return;const t=e.changedTouches[0],dx=t.clientX-heroTouch.x,dy=t.clientY-heroTouch.y;heroTouch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)advanceHero(dx<0?1:-1);else armHero()},{passive:true});
+for(const region of [hero,controls]){
+ region.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){heroFocused=true;stopHero()}});
+ region.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget)&&!controls.contains(e.relatedTarget)){heroFocused=false;armHero()}});
+ region.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advanceHero(e.key==='ArrowLeft'?-1:1,true)}});
+}
+for(const a of hero.querySelectorAll('button,a')){
+ a.addEventListener('mouseenter',()=>{if(window.matchMedia('(hover: hover)').matches){heroActionHover=true;stopHero()}});
+ a.addEventListener('mouseleave',()=>{heroActionHover=false;armHero()});
+}
+hero.addEventListener('touchstart',e=>{if(e.target.closest('button,a')||e.touches.length!==1)return;heroTouch={x:e.touches[0].clientX,y:e.touches[0].clientY};stopHero()},{passive:true});
+hero.addEventListener('touchend',e=>{if(!heroTouch)return;const t=e.changedTouches[0],dx=t.clientX-heroTouch.x,dy=t.clientY-heroTouch.y;heroTouch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)advanceHero(dx<0?1:-1,true);else armHero()},{passive:true});
 hero.addEventListener('touchcancel',()=>{heroTouch=null;armHero()},{passive:true});
+hero.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a'))return;heroDrag={x:e.clientX,y:e.clientY};stopHero()});
+window.addEventListener('pointerup',e=>{if(!heroDrag)return;const dx=e.clientX-heroDrag.x,dy=e.clientY-heroDrag.y;heroDrag=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)advanceHero(dx<0?1:-1,true);else armHero()});
+window.addEventListener('pointercancel',()=>{heroDrag=null;armHero()});
+window.addEventListener('blur',()=>{heroDrag=null;heroTouch=null;heroActionHover=false;armHero()});
 document.addEventListener('visibilitychange',armHero);
 reducedMotion.addEventListener('change',e=>{if(e.matches){heroPaused=true;updatePause();stopHero()}});
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;armHero()},{threshold:0.15}).observe(hero);

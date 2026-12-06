@@ -71,11 +71,17 @@
 .cinema .masthead nav a{font-size:16px}
 @media(max-width:600px){.cinema .masthead .nav{min-height:104px;gap:8px;padding-block:8px;justify-content:center}.cinema .masthead .brand-mark{width:76px;height:83px}.cinema .masthead .logo span{font-size:clamp(36px,10vw,48px)}}
 
-/* Carrusel de películas: controles compactos y navegación táctil */
+/* Carrusel automático: puntos discretos debajo de la portada */
 .cinema .showcase{touch-action:pan-y}
-.cinema .showcase:has(.hero-controls:not([hidden])) .hero-content{padding-bottom:86px}
-.hero-controls{position:absolute;bottom:20px;right:24px;display:flex;align-items:center;gap:8px;z-index:1;padding:5px 8px;border:1px solid #ffffff30;border-radius:40px;background:#101114b8;backdrop-filter:blur(8px);color:var(--text)}
-.hero-controls button{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid #ffffff25;background:#252b35b0;color:var(--text);font-size:25px;line-height:1}
-.hero-controls button:hover{color:var(--gold);border-color:var(--gold)}
-#heroPause{font-size:15px}#heroPosition{font-size:12px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums;color:#e3ddd2}
-@media(max-width:600px){.cinema .showcase:has(.hero-controls:not([hidden])) .hero-content{padding-bottom:76px}.hero-controls{bottom:12px;right:12px;gap:5px}.hero-controls button{width:36px;height:36px}}
+.hero-controls{position:relative;display:flex;justify-content:center;align-items:center;min-height:28px;margin:5px auto 0;width:calc(100% - 32px);max-width:1380px}
+.hero-dots{display:flex;align-items:center;gap:1px;max-width:min(100%,440px);overflow-x:auto;scrollbar-width:none}
+.hero-dots::-webkit-scrollbar{display:none}
+.hero-dot{flex:0 0 19px;width:19px;height:24px;display:grid;place-items:center;background:transparent;border:0;padding:0;border-radius:50%;cursor:pointer}
+.hero-dot::before{content:'';width:7px;height:7px;border:1px solid #ffffff52;border-radius:50%;background:#ffffff0b;transition:background .24s,border-color .24s}
+.hero-dot[aria-current=true]::before{background:#ffffffb0;border-color:#ffffffb0}
+.hero-dot:hover::before{background:#ffffff65}
+.hero-dot:focus-visible{outline:1px solid #ffffffa0;outline-offset:0}
+.hero-pause-accessible:not(:focus-visible){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.hero-pause-accessible:focus-visible{position:absolute;right:0;top:100%;z-index:3;background:var(--panel);color:var(--text)}
+.cinema .hero-controls:not([hidden])+.content{padding-top:18px}
+@media(prefers-reduced-motion:reduce){.hero-dot::before{transition:none}}
