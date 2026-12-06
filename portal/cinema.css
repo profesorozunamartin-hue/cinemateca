@@ -288,3 +288,7 @@
 .cinema #screen .player-cover-transition .player-cover-details h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.cinema #screen .player-cover-loading{font-size:clamp(12px,3.8vw,18px)}}
 @media(prefers-reduced-motion:reduce){.player-cover-loading-dot:nth-child(2),.player-cover-loading-dot:nth-child(3){animation:none;opacity:1}}
+
+/* Desktop dragging and a paint-synchronized fallback for the original lateral slide. */
+.cinema .showcase .hero-slide.hero-slide-css-motion{transition:transform .8s cubic-bezier(.45,0,.55,1)!important}
+@media(any-pointer:fine){.cinema .showcase{cursor:grab;user-select:none;-webkit-user-select:none}.cinema .showcase.hero-mouse-dragging{cursor:grabbing}.cinema .showcase a,.cinema .showcase button{cursor:pointer}.cinema .showcase img{-webkit-user-drag:none}}

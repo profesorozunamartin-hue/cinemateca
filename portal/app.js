@@ -302,6 +302,10 @@ function syncDots(){
  const active=buttons[heroIndex];if(active){const left=active.offsetLeft-dots.offsetLeft, right=left+active.offsetWidth;if(left<dots.scrollLeft)dots.scrollLeft=left;else if(right>dots.scrollLeft+dots.clientWidth)dots.scrollLeft=right-dots.clientWidth}
 }
 let heroMoving=false;
+const heroDesktop=window.matchMedia('(any-pointer: fine)');
+// A deliberate desktop navigation uses the requested slide even when system animations are reduced.
+function heroShouldSlide(manual){return !reducedMotion.matches||(manual&&heroDesktop.matches)}
+const heroFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 const posterCache=new Map();
 function preparePoster(url){
  if(!https(url))return Promise.resolve(false);
@@ -331,19 +335,34 @@ async function selectHero(index,manual=false,direction=1){
   if(!manual&&(heroPaused||heroFocused||heroTouch||heroDrag||heroPress||document.hidden))return;
   // Never block a gesture on a network response or image decoding. The poster appears when ready.
   const incoming=old.cloneNode(true);fillHero(incoming,m);
-  const canSlide=!reducedMotion.matches&&typeof incoming.animate==='function';
+  const canSlide=heroShouldSlide(manual);
   old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
   old.setAttribute('aria-hidden','true');old.inert=true;old.classList.add('hero-slide-outgoing');
   incoming.setAttribute('aria-hidden','true');incoming.inert=true;incoming.classList.add('hero-slide-incoming');
   if(canSlide)incoming.style.transform='translate3d('+(direction*100)+'%,0,0)';
   hero.append(incoming);
   if(canSlide){
-   const options={duration:HERO_TRANSITION,easing:'cubic-bezier(.45,0,.55,1)',fill:'both'};
-   const a=old.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d('+(-direction*100)+'%,0,0)'}],options);
-   const b=incoming.animate([{transform:'translate3d('+(direction*100)+'%,0,0)'},{transform:'translate3d(0,0,0)'}],options);
-   const t=document.timeline?.currentTime;if(t!=null){a.startTime=t;b.startTime=t}
-   await Promise.allSettled([a.finished,b.finished]);
-   old.remove();incoming.style.transform='';incoming.classList.remove('hero-slide-incoming');b.cancel();
+   const from='translate3d('+(direction*100)+'%,0,0)',to='translate3d('+(-direction*100)+'%,0,0)',center='translate3d(0,0,0)';
+   // Commit the initial positions before starting both slides together; no network wait.
+   await heroFrame();await heroFrame();
+   let a,b;
+   try{
+    if(typeof old.animate!=='function'||typeof incoming.animate!=='function')throw Error('CSS fallback');
+    const options={duration:HERO_TRANSITION,easing:'cubic-bezier(.45,0,.55,1)',fill:'both'};
+    a=old.animate([{transform:center},{transform:to}],options);
+    b=incoming.animate([{transform:from},{transform:center}],options);
+    // Let the browser set the start times on its next paint.
+    await Promise.allSettled([a.finished,b.finished]);
+   }catch{
+    a?.cancel();b?.cancel();
+    old.style.transform=center;incoming.style.transform=from;
+    old.classList.add('hero-slide-css-motion');incoming.classList.add('hero-slide-css-motion');
+    void incoming.offsetWidth;
+    await heroFrame();
+    old.style.transform=to;incoming.style.transform=center;
+    await new Promise(resolve=>setTimeout(resolve,HERO_TRANSITION+50));
+   }
+   old.remove();incoming.style.transform='';incoming.classList.remove('hero-slide-incoming','hero-slide-css-motion');b?.cancel();
   }else{old.remove();incoming.classList.remove('hero-slide-incoming')}
   incoming.inert=false;incoming.removeAttribute('aria-hidden');heroIndex=next;syncDots();preloadNext();
  }finally{heroMoving=false;armHero()}
@@ -367,19 +386,28 @@ $('heroPause').onclick=()=>{heroPaused=!heroPaused;updatePause();armHero()};
 for(const region of [hero,controls]){
  region.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){heroFocused=true;stopHero()}});
  region.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget)&&!controls.contains(e.relatedTarget)){heroFocused=false;armHero()}});
- region.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advanceHero(e.key==='ArrowLeft'?-1:1,true)}});
 }
+// Arrow keys also work when the desktop visitor has not focused a carousel dot.
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ if(document.body.classList.contains('film-detail')||document.body.classList.contains('catalog-filtered')||hero.hidden||hero.dataset.state!=='ready'||heroMovies.length<2)return;
+ const target=e.target,inside=hero.contains(target)||controls.contains(target);
+ if(target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')||(!inside&&target?.closest?.('button,a,[role="button"],.shelf-rail')))return;
+ const rect=hero.getBoundingClientRect();if(!inside&&(!heroDesktop.matches||rect.bottom<=0||rect.top>=window.innerHeight))return;
+ e.preventDefault();if(!e.repeat)advanceHero(e.key==='ArrowLeft'?-1:1,true);
+});
 hero.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')){heroPress=true;stopHero()}});
 window.addEventListener('pointerup',()=>{if(heroPress){heroPress=false;armHero()}});
 window.addEventListener('pointercancel',()=>{heroPress=false;armHero()});
 hero.addEventListener('touchstart',e=>{if(e.target.closest('button,a')||e.touches.length!==1)return;heroTouch={x:e.touches[0].clientX,y:e.touches[0].clientY};stopHero()},{passive:true});
 hero.addEventListener('touchend',e=>{if(!heroTouch)return;const t=e.changedTouches[0],dx=t.clientX-heroTouch.x,dy=t.clientY-heroTouch.y;heroTouch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)advanceHero(dx<0?1:-1,true);else armHero()},{passive:true});
 hero.addEventListener('touchcancel',()=>{heroTouch=null;armHero()},{passive:true});
-hero.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a'))return;heroDrag={x:e.clientX,y:e.clientY};stopHero()});
-window.addEventListener('pointerup',e=>{if(!heroDrag)return;const dx=e.clientX-heroDrag.x,dy=e.clientY-heroDrag.y;heroDrag=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)advanceHero(dx<0?1:-1,true);else armHero()});
-window.addEventListener('pointercancel',()=>{heroDrag=null;armHero()});
-window.addEventListener('blur',()=>{heroDrag=null;heroTouch=null;heroPress=false;heroFocused=false;armHero()});
-document.addEventListener('visibilitychange',()=>{heroDrag=null;heroTouch=null;heroPress=false;armHero()});
+hero.addEventListener('dragstart',e=>e.preventDefault());
+hero.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a'))return;e.preventDefault();heroDrag={x:e.clientX,y:e.clientY,pointerId:e.pointerId};hero.classList.add('hero-mouse-dragging');try{hero.setPointerCapture(e.pointerId)}catch{}stopHero()});
+window.addEventListener('pointerup',e=>{if(!heroDrag||e.pointerId!==heroDrag.pointerId)return;const dx=e.clientX-heroDrag.x,dy=e.clientY-heroDrag.y;heroDrag=null;hero.classList.remove('hero-mouse-dragging');if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)advanceHero(dx<0?1:-1,true);else armHero()});
+window.addEventListener('pointercancel',()=>{heroDrag=null;hero.classList.remove('hero-mouse-dragging');armHero()});
+window.addEventListener('blur',()=>{heroDrag=null;hero.classList.remove('hero-mouse-dragging');heroTouch=null;heroPress=false;heroFocused=false;armHero()});
+document.addEventListener('visibilitychange',()=>{heroDrag=null;hero.classList.remove('hero-mouse-dragging');heroTouch=null;heroPress=false;armHero()});
 function genres(){const all=genreGroups(movies);$('genreMenu').replaceChildren();for(const item of [{key:'',label:'Todos los géneros'},...all]){const b=el('button',item.label,'genre-choice');b.dataset.genre=item.key;b.type='button';b.setAttribute('aria-pressed',String(item.key===selectedGenre));b.onclick=()=>{showGenre(item.key);$('genreToggle').focus({preventScroll:true})};$('genreMenu').append(b)}}
 function closeGenreMenu(){ $('genreMenu').hidden=true;$('genreToggle').setAttribute('aria-expanded','false') }
 function setSearchOpen(open){$('searchPanel').hidden=!open;$('searchToggle').setAttribute('aria-expanded',String(open));$('searchToggle').setAttribute('aria-label',open?'Cerrar búsqueda':'Buscar películas');if(open){closeGenreMenu();$('search').focus({preventScroll:true})}}
