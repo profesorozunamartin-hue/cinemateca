@@ -88,8 +88,8 @@ function filmCard(m){const card=el('article',null,'film'),poster=el('div',m.titl
 // Keep the navigation alphabetical; editorial order applies only to home shelves.
 const EDITORIAL_GENRES=['cine negro','western','terror'];
 const homeGenreOrder=[],revealedShelves=new Set();
-let rowObserver=null,shelfObserver=null;
-const shelfActivation=new WeakMap();
+let rowObserver=null,shelfObserver=null,shelfPreloadObserver=null;
+const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap();
 function homeGroups(list){
  const groups=genreGroups(list),byKey=new Map(groups.map(group=>[group.key,group]));
  const rest=groups.filter(group=>!EDITORIAL_GENRES.includes(group.key)&&group.key!=='__sin_genero');
@@ -99,6 +99,15 @@ function homeGroups(list){
 }
 function setupShelfObserver(){
  if(shelfObserver)shelfObserver.disconnect();
+ if(shelfPreloadObserver)shelfPreloadObserver.disconnect();
+ shelfPreloadObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   observer.unobserve(entry.target);
+   const prepare=shelfPreparation.get(entry.target);
+   if(prepare)prepare();
+  }
+ },{rootMargin:'500px 0px',threshold:0}):null;
  shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{
   for(const entry of entries){
    if(!entry.isIntersecting||entry.intersectionRatio<0.2)continue;
@@ -120,11 +129,31 @@ function addShelf(container,title,list,key=null,before=null,repeat=false){
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});
  if(key!==null){const all=el('button','Ver todas','shelf-all');all.type='button';all.onclick=()=>showGenre(key);actions.append(all)}
- head.append(heading,actions);for(const m of list)rail.append(filmCard(m));frame.append(rail,prev,next);section.append(head,frame);container.insertBefore(section,before);
+ head.append(heading,actions);
+ // Only the first shelf builds its cards immediately. The others reserve one
+ // row's height and create actual cards as the visitor approaches.
+ const defer=key!==null&&!!shelfPreloadObserver;
+ let prepared=false;
+ function prepare(){
+  if(prepared)return;prepared=true;
+  if(shelfPreloadObserver)shelfPreloadObserver.unobserve(section);
+  const fragment=document.createDocumentFragment();
+  for(const m of list)fragment.append(filmCard(m));
+  rail.replaceChildren(fragment);
+ }
+ if(defer){
+  const placeholder=el('div',null,'shelf-reserve');placeholder.setAttribute('aria-hidden','true');
+  placeholder.append(el('div',null,'shelf-reserve-poster'),el('div',null,'shelf-reserve-details'));
+  rail.append(placeholder);
+ }else prepare();
+ frame.append(rail,prev,next);section.append(head,frame);container.insertBefore(section,before);
+ if(defer){shelfPreparation.set(section,prepare);shelfPreloadObserver.observe(section)}
+
  prev.hidden=next.hidden=true;
  let activated=false;
  const activate=()=>{
   if(activated||!section.isConnected)return;activated=true;
+  prepare();
   section.classList.remove('shelf-pending');
   if(key!==null&&(repeat||!revealedShelves.has(key))){
    if(!repeat)revealedShelves.add(key);
@@ -184,6 +213,7 @@ function discardDiscoveryRow(state){
  const anchor=first.nextElementSibling;
  const before=anchor?anchor.getBoundingClientRect().top:0;
  if(shelfObserver)shelfObserver.unobserve(first);
+ if(shelfPreloadObserver)shelfPreloadObserver.unobserve(first);
  const rail=first.querySelector('.shelf-rail');if(rowObserver&&rail)rowObserver.unobserve(rail);
  first.remove();state.rows.shift();
  if(anchor&&anchor.isConnected){
@@ -325,8 +355,12 @@ async function feature(){
  if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
  if(!heroMovies.length){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return}
  const img=showHero();
- if(img&&img.getAttribute('src')&&!img.complete&&typeof img.decode==='function')await Promise.race([img.decode().catch(()=>{}),wait(1500)]);
- hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=heroMovies.length<2;updatePause();armHero();preloadNext();
+ // The real film's title and controls can appear before its poster finishes.
+ hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=heroMovies.length<2;updatePause();armHero();
+ if(img&&img.getAttribute('src')&&!img.complete){
+  const ready=()=>{img.removeEventListener('load',ready);img.removeEventListener('error',ready);preloadNext()};
+  img.addEventListener('load',ready,{once:true});img.addEventListener('error',ready,{once:true});
+ }else preloadNext();
 }
 $('heroPause').onclick=()=>{heroPaused=!heroPaused;updatePause();armHero()};
 for(const region of [hero,controls]){
@@ -358,7 +392,7 @@ $('backToBrowse').onclick=()=>{browseHome();$('cartelera').scrollIntoView({behav
 for(const link of document.querySelectorAll('[data-browse-home],[data-browse-catalog]'))link.addEventListener('click',browseHome);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.genre-menu'))closeGenreMenu()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('genreMenu').hidden){closeGenreMenu();$('genreToggle').focus()}else if(!$('searchPanel').hidden){$('search').value='';setSearchOpen(false);render();$('searchToggle').focus()}});
-async function init(retry=false){if(routeId()!==null)setDetailMode(true);hero.hidden=false;hero.dataset.state='loading';hero.setAttribute('aria-busy','true');$('heroLoading').hidden=false;controls.hidden=true;$('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';try{let data;const embedded=$('filmCatalog');if(embedded&&!retry){data=JSON.parse(embedded.textContent);embedded.remove()}else{const r=await fetch('/api/catalog',{cache:retry===true?'reload':'default'});data=await r.json();if(!r.ok)throw Error(data.error||'Respuesta inválida')}if(!Array.isArray(data.movies))throw Error(data.error||'Respuesta inválida');movies=data.movies.filter(valid);catalogReady=true;genres();render();if(routeId()!==null){syncRoute()}else{restoreCatalog(null);heroStarted=true;await feature()}}catch(e){if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;$('catalogState').hidden=false;$('status').textContent='No se pudo conectar con el catálogo. '+e.message;$('retry').hidden=false;console.error(e)}}
+async function init(retry=false){if(routeId()!==null)setDetailMode(true);hero.hidden=false;hero.dataset.state='loading';hero.setAttribute('aria-busy','true');$('heroLoading').hidden=false;controls.hidden=true;$('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';try{let data;const embedded=$('filmCatalog');if(embedded&&!retry){data=JSON.parse(embedded.textContent);embedded.remove()}else{const r=await fetch('/api/catalog',{cache:retry===true?'reload':'default'});data=await r.json();if(!r.ok)throw Error(data.error||'Respuesta inválida')}if(!Array.isArray(data.movies))throw Error(data.error||'Respuesta inválida');movies=data.movies.filter(valid);catalogReady=true;genres();if(routeId()!==null){render();syncRoute()}else{restoreCatalog(null);heroStarted=true;await feature();render()}}catch(e){if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;$('catalogState').hidden=false;$('status').textContent='No se pudo conectar con el catálogo. '+e.message;$('retry').hidden=false;console.error(e)}}
 $('retry').onclick=()=>init(true);
 $('close').onclick=()=>{restoreCatalog();$('cartelera').scrollIntoView()};
 $('shareFilm').onclick=shareCurrentFilm;

@@ -252,3 +252,9 @@
 .cinema .discovery-tail{display:flex;justify-content:center;min-height:24px}
 .cinema .discovery-more{color:var(--muted);font-size:12px}
 .cinema .discovery-more:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* Offscreen shelves reserve the approximate card geometry without creating films. */
+.cinema .shelf-reserve{min-width:0;pointer-events:none}
+.cinema .shelf-reserve-poster{aspect-ratio:2/3;width:100%}
+.cinema .shelf-reserve-details{height:126px}
+@media(max-width:600px){.cinema .shelf-reserve-details{height:134px}}
