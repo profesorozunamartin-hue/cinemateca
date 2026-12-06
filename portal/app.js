@@ -83,7 +83,30 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
 function movieGenres(m){const seen=new Set();return String(m.genre||'').split(/[,;|·]+/).map(s=>s.trim()).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true})}
 function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
 function filmCard(m){const card=el('article',null,'film'),poster=el('div',m.title,'poster'),details=el('div',null,'details');if(https(m.poster)){const img=el('img');img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.alt='Afiche de '+m.title;img.src=m.poster;img.onerror=()=>img.remove();poster.append(img)}poster.tabIndex=0;poster.setAttribute('role','button');poster.setAttribute('aria-label','Ver '+m.title);poster.onclick=()=>play(m);poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(m)}};details.append(el('h3',m.title),el('p',[m.year,m.genre,m.duration?m.duration+' min':''].filter(Boolean).join(' · ')),el('p',m.director||''));const b=el('button','Ver película','primary');b.onclick=()=>play(m);details.append(b);card.append(poster,details);return card}
-let rowObserver=null;
+// Keep the navigation alphabetical; editorial order applies only to home shelves.
+const EDITORIAL_GENRES=['cine negro','western','terror'];
+const homeGenreOrder=[],revealedShelves=new Set();
+let rowObserver=null,shelfObserver=null;
+const shelfActivation=new WeakMap();
+function homeGroups(list){
+ const groups=genreGroups(list),byKey=new Map(groups.map(group=>[group.key,group]));
+ const rest=groups.filter(group=>!EDITORIAL_GENRES.includes(group.key)&&group.key!=='__sin_genero');
+ const known=new Set(homeGenreOrder);
+ for(const group of randomSample(rest.filter(group=>!known.has(group.key)),rest.length))homeGenreOrder.push(group.key);
+ return [...EDITORIAL_GENRES,...homeGenreOrder,'__sin_genero'].map(key=>byKey.get(key)).filter(Boolean);
+}
+function setupShelfObserver(){
+ if(shelfObserver)shelfObserver.disconnect();
+ shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   observer.unobserve(entry.target);
+   const activate=shelfActivation.get(entry.target);
+   if(activate)activate();
+  }
+ },{threshold:0.01}):null;
+}
+
 function showGenre(key){restoreCatalog();selectedGenre=key;$('search').value='';closeGenreMenu();setSearchOpen(false);render();if(key)$('cartelera').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
 function addShelf(container,title,list,key=null){
  if(!list.length)return;
@@ -95,10 +118,30 @@ function addShelf(container,title,list,key=null){
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});
  if(key!==null){const all=el('button','Ver todas','shelf-all');all.type='button';all.onclick=()=>showGenre(key);actions.append(all)}
- head.append(heading,actions);for(const m of list)rail.append(filmCard(m));frame.append(rail,prev,next);section.append(head,frame);container.append(section);update();requestAnimationFrame(update);if(rowObserver)rowObserver.observe(rail);
+ head.append(heading,actions);for(const m of list)rail.append(filmCard(m));frame.append(rail,prev,next);section.append(head,frame);container.append(section);
+ prev.hidden=next.hidden=true;
+ const activate=()=>{
+  if(!section.isConnected)return;
+  if(key!==null&&!revealedShelves.has(key)){
+   revealedShelves.add(key);
+   if(!reducedMotion.matches)section.classList.add('shelf-enter');
+  }
+  update();requestAnimationFrame(()=>{if(section.isConnected)update()});if(rowObserver)rowObserver.observe(rail);
+ };
+ if(key!==null&&shelfObserver){
+  section.classList.add('shelf-progressive');
+  shelfActivation.set(section,activate);
+  shelfObserver.observe(section);
+ }else{
+  // First shelf and browsers without IntersectionObserver stay immediately available.
+  if(key!==null)revealedShelves.add(key);
+  activate();
+ }
+
 }
 function render(){
  if(rowObserver)rowObserver.disconnect();
+ setupShelfObserver();
  rowObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
  const q=normalize($('search').value).trim(),g=selectedGenre;
  const list=movies.filter(m=>(!g||(movieGenres(m).length?movieGenres(m).map(genreKey).includes(g):g==='__sin_genero'))&&normalize([m.title,m.director,m.year,m.genre].join(' ')).includes(q));
@@ -109,7 +152,7 @@ function render(){
  if(!list.length)return;
  // Apps Script returns rows in insertion order; take the last twenty catalog entries.
  addShelf(grid,'Agregadas recientemente',movies.slice(-20).reverse());
- for(const group of genreGroups(list))addShelf(grid,group.label,group.movies,group.key);
+ for(const group of homeGroups(list))addShelf(grid,group.label,group.movies,group.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=8000,HERO_TRANSITION=800,HERO_LIMIT=8;
