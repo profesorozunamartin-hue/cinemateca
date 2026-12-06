@@ -213,3 +213,10 @@
  .cinema .masthead .logo{flex-shrink:0}
  .cinema .masthead .search-panel{justify-content:flex-start}
 }
+
+/* Film routes reuse the existing player; the home layout is unchanged. */
+.cinema.film-detail .showcase,.cinema.film-detail .hero-controls,.cinema.film-detail #cartelera{display:none!important}
+.cinema #player .watch-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}
+.cinema #shareFilm{background:#252b35;border:1px solid #454b57;border-radius:30px;padding:9px 14px;white-space:nowrap}
+.cinema .share-status{font-size:13px;color:var(--gold);margin:8px 0 0}
+@media(max-width:600px){.cinema #player .head{flex-wrap:wrap;gap:8px}.cinema #player .watch-actions{justify-content:flex-start}.cinema #player .watch-actions button{font-size:12px;padding:7px 10px}}
