@@ -151,3 +151,13 @@
 @media(prefers-reduced-motion:reduce){.cinema .shelf-rail{scroll-behavior:auto}}
 
 .cinema .shelf-rail::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Navegación lateral flotante: controles independientes de cada fila. */
+.cinema .shelf-frame{position:relative;min-width:0}
+.cinema .shelf-frame .shelf-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:48px;height:68px;border-radius:10px;background:#101114d9;border:1px solid #ffffff26;color:#f4f1eb;font-size:40px;line-height:1;box-shadow:0 4px 16px #0006;transition:background .18s,border-color .18s}
+.cinema .shelf-frame .shelf-prev{left:6px}
+.cinema .shelf-frame .shelf-next{right:6px}
+.cinema .shelf-frame .shelf-arrow:hover{background:#101114f5;border-color:var(--gold);color:var(--gold)}
+.cinema .shelf-frame .shelf-arrow:focus-visible{outline-offset:2px}
+@media(max-width:600px){.cinema .shelf-frame .shelf-arrow{display:none}}
+@media(prefers-reduced-motion:reduce){.cinema .shelf-frame .shelf-arrow{transition:none}}

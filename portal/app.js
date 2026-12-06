@@ -50,13 +50,13 @@ function addShelf(container,title,list,key=null){
  if(!list.length)return;
  const section=el('section',null,'catalog-shelf'),head=el('div',null,'shelf-head'),heading=el('h3',title,'shelf-title'),actions=el('div',null,'shelf-actions'),rail=el('div',null,'films shelf-rail');
  rail.setAttribute('aria-label',title);rail.tabIndex=0;
- const prev=el('button','‹','shelf-arrow'),next=el('button','›','shelf-arrow');
+ const frame=el('div',null,'shelf-frame'),prev=el('button','‹','shelf-arrow shelf-prev'),next=el('button','›','shelf-arrow shelf-next');
  prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+title);next.setAttribute('aria-label','Siguiente: '+title);
- function update(){const max=rail.scrollWidth-rail.clientWidth,overflow=max>2;prev.hidden=next.hidden=!overflow;prev.disabled=rail.scrollLeft<=2;next.disabled=rail.scrollLeft>=max-2}
+ function update(){const max=rail.scrollWidth-rail.clientWidth;prev.hidden=rail.scrollLeft<=2;next.hidden=max<=2||rail.scrollLeft>=max-2}
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});
  if(key!==null){const all=el('button','Ver todas','shelf-all');all.type='button';all.onclick=()=>showGenre(key);actions.append(all)}
- actions.append(prev,next);head.append(heading,actions);for(const m of list)rail.append(filmCard(m));section.append(head,rail);container.append(section);update();requestAnimationFrame(update);if(rowObserver)rowObserver.observe(rail);
+ head.append(heading,actions);for(const m of list)rail.append(filmCard(m));frame.append(rail,prev,next);section.append(head,frame);container.append(section);update();requestAnimationFrame(update);if(rowObserver)rowObserver.observe(rail);
 }
 function render(){
  if(rowObserver)rowObserver.disconnect();
@@ -68,8 +68,8 @@ function render(){
  $('count').textContent=list.length+(list.length===1?' película':' películas');$('catalogState').hidden=list.length>0;$('status').textContent=list.length?'':movies.length?'No hay películas que coincidan con la búsqueda.':'La cartelera todavía no tiene películas publicadas.';$('retry').hidden=true;for(const b of $('genreTabs').children)b.setAttribute('aria-pressed',String(b.dataset.genre===g));
  if(q||g){for(const m of list)grid.append(filmCard(m));return}
  if(!list.length)return;
- // Apps Script returns rows in insertion order; take the last eight catalog entries.
- addShelf(grid,'Agregadas recientemente',movies.slice(-8).reverse());
+ // Apps Script returns rows in insertion order; take the last twenty catalog entries.
+ addShelf(grid,'Agregadas recientemente',movies.slice(-20).reverse());
  for(const group of genreGroups(list))addShelf(grid,group.label,group.movies,group.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
