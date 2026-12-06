@@ -8,7 +8,11 @@ export async function onRequestPost({request}){
  const data=JSON.parse(raw);if(typeof data.key!=='string'||data.key.length>100)return reply({ok:false,error:'Clave incorrecta'},401);
  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:raw,redirect:'follow'});
  if(!r.ok)return reply({ok:false,error:'Apps Script no disponible'},502);
- const result=await r.json();return reply(result,result.ok?200:400);
+ const result=await r.json();
+ if(result.ok&&['save','delete'].includes(data.action)){
+  try{await caches.default.delete(new Request(new URL('/api/catalog',request.url).href,{method:'GET'}))}catch{}
+ }
+ return reply(result,result.ok?200:400);
  }catch{return reply({ok:false,error:'No se pudo conectar con Apps Script. Revisá la implementación.'},502)}
 }
 export function onRequestGet(){return reply({ok:false,error:'Método no permitido'},405)}
