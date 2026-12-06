@@ -131,3 +131,21 @@
 .player-cover-details h3{font:600 clamp(15px,3.3vw,42px)/1.12 Georgia,serif;margin:0 0 6px;overflow-wrap:anywhere}
 .player-cover-details p{font-size:clamp(9px,1.4vw,16px);color:#d4d0c9;margin:0}
 @media(max-width:600px){.player-cover-mate{width:55%}.player-cover-details{bottom:5%}.player-cover-details h3{margin-bottom:3px}}
+
+/* Estanterías cinematográficas dinámicas; el catálogo filtrado conserva su cuadrícula. */
+.cinema .catalog-shelves{display:grid;gap:30px;min-width:0}
+.cinema .catalog-shelf{min-width:0}
+.cinema .shelf-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 9px}
+.cinema .shelf-title{font:650 clamp(19px,2.2vw,27px)/1.2 system-ui,sans-serif;letter-spacing:-.4px;margin:0}
+.cinema .shelf-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.cinema .shelf-all{background:transparent;color:var(--gold);border:0;padding:7px 5px;font-size:13px;white-space:nowrap}
+.cinema .shelf-all:hover{text-decoration:underline}
+.cinema .shelf-arrow{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;background:#1c222b;color:var(--text);border:1px solid #414956;font-size:26px;line-height:1;font-weight:400}
+.cinema .shelf-arrow:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.cinema .shelf-arrow:disabled{opacity:.3;cursor:default}
+.cinema .shelf-rail{--rail-gap:clamp(12px,1.7vw,24px);display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 5 * var(--rail-gap)) / 6);gap:var(--rail-gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#434a56 transparent;padding:5px 2px 10px;overscroll-behavior-x:contain}
+.cinema .shelf-rail>.film{scroll-snap-align:start;min-width:0}
+.cinema .shelf-rail .poster:hover{transform:none;box-shadow:inset 0 0 0 1px var(--gold)}
+@media(max-width:1050px){.cinema .shelf-rail{grid-auto-columns:calc((100% - 3 * var(--rail-gap)) / 4)}}
+@media(max-width:600px){.cinema .catalog-shelves{gap:24px}.cinema .shelf-title{font-size:20px}.cinema .shelf-rail{grid-auto-columns:calc((100% - 2 * var(--rail-gap)) / 2.25);--rail-gap:12px}.cinema .shelf-arrow{display:none}.cinema .shelf-rail .details h3{font-size:15px}.cinema .shelf-all{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cinema .shelf-rail{scroll-behavior:auto}}
