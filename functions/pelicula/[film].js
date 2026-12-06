@@ -8,14 +8,14 @@ function makePage(template, data, m){
  const description=m?String(m.synopsis||[m.year,m.director,m.genre].filter(Boolean).join(' · ')||'Disponible en CineMATE.').slice(0,300):'Consultá el catálogo de CineMATE.';
  const image=m?imageUrl(m):SITE+'/cinemate-og-v2.jpg';
  const url=m?SITE+filmPath(m):SITE;
- let html=template.replace(/<title>[^<]*<\/title>/,'<title>'+esc(title)+'</title>');
+ let html=template.replace(/<title>[^<]*<\/title>/,()=>'<title>'+esc(title)+'</title>');
  const tags={'description':description,'og:title':title,'og:description':description,'og:url':url,'og:image':image,'og:image:alt':m?m.title:'CineMATE','twitter:image':image,'og:type':m?'video.movie':'website','twitter:card':m?'summary':'summary_large_image'};
- for(const [name,value] of Object.entries(tags)){html=html.replace(new RegExp('<meta (?:name|property)="'+name+'" content="[^"]*">'),tag=>tag.replace(/content="[^"]*"/,'content="'+esc(value)+'"'))}
+ for(const [name,value] of Object.entries(tags)){html=html.replace(new RegExp('<meta (?:name|property)="'+name+'" content="[^"]*">'),tag=>tag.replace(/content="[^"]*"/,()=> 'content="'+esc(value)+'"'))}
  // Posters may have arbitrary dimensions or formats.
  html=html.replace(/<meta property="og:image:(?:type|width|height)" content="[^"]*">/g,'');
  html=html.replace('</head>','<link rel="canonical" href="'+esc(url)+'">'+(m?'':'<meta name="robots" content="noindex">')+'</head>');
  html=html.replace('<body class="cinema">','<body class="cinema film-detail">');
- if(data){const json=JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');html=html.replace('</body>','<script type="application/json" id="filmCatalog">'+json+'</script></body>')}
+ if(data){const json=JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');html=html.replace('</body>',()=>'<script type="application/json" id="filmCatalog">'+json+'</script></body>')}
  return html;
 }
 export async function onRequestGet(context){
