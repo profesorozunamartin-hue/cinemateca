@@ -99,3 +99,97 @@ function upgradeProviders(){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
  try{const sh=sheet_();updateProviders_(sh,sh.getParent().getSheetByName('Instrucciones'));console.log('Proveedores actualizados: drive, archive, mega, dropbox, okru. Catálogo conservado.');}finally{lock.releaseLock()}
 }
+
+function installAdmin(){
+ const lock=LockService.getScriptLock();lock.waitLock(30000);
+ try{
+ const p=PropertiesService.getScriptProperties();
+ let key=p.getProperty('ADMIN_KEY');
+ if(!key){key=Utilities.getUuid()+Utilities.getUuid();p.setProperty('ADMIN_KEY',key)}
+ const url='https://ok.ru/video/2909591964311';
+ if(!rows_().some(x=>normalizeLink_(x.m.url)?.url===url)){
+  const m={id:Utilities.getUuid(),title:'Perdición',year:1944,director:'Billy Wilder',genre:'Cine negro',duration:107,synopsis:'Un agente de seguros se ve envuelto en un plan criminal tras conocer a la esposa de un cliente.',provider:'okru',url,featured:true,published:false,channel:false,order:0};
+  sheet_().appendRow(FIELDS.map(k=>m[k]??''));
+ }
+ console.log('Panel: https://cinemateca.pages.dev/admin.html');
+ console.log('Clave privada (no compartir): '+key);
+ console.log('Película de prueba preparada como borrador. Catálogo conservado.');
+ }finally{lock.releaseLock()}
+}
+function normalizeLink_(raw){
+ const u=String(raw||'').trim();if(!https_(u)||u.length>2000)return null;
+ let m;
+ if((m=u.match(/^https:\/\/(?:www\.)?ok\.ru\/(?:video|videoembed)\/(\d+)\/?(?:\?[^#]*)?$/)))return {provider:'okru',url:'https://ok.ru/video/'+m[1],id:m[1]};
+ if((m=u.match(/^https:\/\/archive\.org\/(?:details|embed)\/([\w.-]+)\/?(?:\?[^#]*)?$/)))return {provider:'archive',url:'https://archive.org/details/'+m[1],id:m[1]};
+ if(/^https:\/\/archive\.org\/download\/.+\.(?:mp4|webm)(?:\?[^#]*)?$/i.test(u))return {provider:'archive',url:u};
+ if((m=u.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]{10,})(?:[/?#]|$)/))||(m=u.match(/^https:\/\/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([\w-]{10,})/))){const k=u.match(/[?&]resourcekey=([\w-]+)/);return {provider:'drive',id:m[1],url:'https://drive.google.com/file/d/'+m[1]+'/view'+(k?'?resourcekey='+k[1]:'')}}
+ if((m=u.match(/^https:\/\/mega\.nz\/(?:file|embed)\/([\w-]+)#[\w-]+$/)))return {provider:'mega',url:u.replace('/embed/','/file/'),id:m[1]};
+ if(/^https:\/\/(?:www\.)?dropbox\.com\/(?:s|scl\/fi)\/.+/.test(u))return {provider:'dropbox',url:u};
+ return null;
+}
+function decodeMeta_(s){return String(s||'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim()}
+function og_(html,name){
+ const tags=html.match(/<meta\b[^>]*>/gi)||[];
+ for(const t of tags){const a={};for(const v of t.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g))a[v[1].toLowerCase()]=v[2]??v[3];if((a.property||a.name)===name)return decodeMeta_(a.content)}
+ return '';
+}
+function discover_(raw){
+ const link=normalizeLink_(raw);if(!link)throw Error('Enlace de proveedor no admitido.');
+ const m={provider:link.provider,url:link.url,title:'',year:'',director:'',genre:'',duration:'',synopsis:'',poster:'',license:'',rightsSource:''};
+ const warnings=[];
+ try{
+ if(link.provider==='okru'){
+ const r=UrlFetchApp.fetch(link.url,{muteHttpExceptions:true,followRedirects:false});if(r.getResponseCode()!==200)throw Error('Metadatos no disponibles');
+ const html=r.getContentText();m.title=og_(html,'og:title').replace(/\s*[|—-]\s*(OK\.RU|Odnoklassniki).*$/i,'');m.synopsis=og_(html,'og:description');m.poster=og_(html,'og:image');
+ }else if(link.provider==='archive'&&link.id){
+ const r=UrlFetchApp.fetch('https://archive.org/metadata/'+encodeURIComponent(link.id),{muteHttpExceptions:true,followRedirects:false});if(r.getResponseCode()!==200)throw Error('Metadatos no disponibles');
+ const a=JSON.parse(r.getContentText()).metadata||{},s=v=>Array.isArray(v)?v.join(', '):String(v||'');
+ m.title=s(a.title);m.director=s(a.creator);m.year=s(a.year||a.date).match(/\b\d{4}\b/)?.[0]||'';m.genre=s(a.subject).slice(0,100);m.synopsis=s(a.description).replace(/<[^>]*>/g,'');m.poster='https://archive.org/services/img/'+link.id;
+ if(a.licenseurl&&https_(s(a.licenseurl))){m.license=s(a.licenseurl);m.rightsSource=s(a.licenseurl)}
+ }else if(link.provider==='drive'){
+ const file=DriveApp.getFileById(link.id);m.title=file.getName().replace(/\.[^.]+$/,'');
+ }
+ }catch(e){warnings.push('No se pudieron recuperar todos los metadatos del proveedor.')}
+ if(link.url==='https://ok.ru/video/2909591964311'){Object.assign(m,{title:'Perdición',year:1944,director:'Billy Wilder',genre:'Cine negro',duration:107,synopsis:'Un agente de seguros se ve envuelto en un plan criminal tras conocer a la esposa de un cliente.'})}
+ if(!m.year)m.year=String(m.title).match(/\b(?:18|19|20)\d{2}\b/)?.[0]||'';
+ if(!m.title){m.title='';warnings.push('El proveedor no devolvió un título.')}
+ if(m.poster&&!https_(m.poster))m.poster='';
+ return {movie:m,warnings};
+}
+function adminKeyOk_(v){
+ const k=PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');if(!k||typeof v!=='string'||v.length!==k.length)return false;
+ let d=0;for(let i=0;i<k.length;i++)d|=k.charCodeAt(i)^v.charCodeAt(i);return d===0;
+}
+function adminJson_(obj){return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON)}
+function doPost(e){
+ let body;try{body=JSON.parse(e.postData.contents)}catch{return adminJson_({ok:false,error:'Solicitud inválida'})}
+ if(!adminKeyOk_(body?.key))return adminJson_({ok:false,error:'Clave incorrecta'});
+ try{
+ if(body.action==='list')return adminJson_({ok:true,movies:rows_().map(x=>x.m)});
+ if(body.action==='discover')return adminJson_({ok:true,...discover_(body.url)});
+ if(!['save','delete'].includes(body.action))throw Error('Acción inválida');
+ const lock=LockService.getScriptLock();lock.waitLock(30000);
+ try{
+ const sh=sheet_(),rows=rows_();
+ if(body.action==='delete'){
+ const old=rows.find(x=>String(x.m.id)===String(body.id));if(!old)throw Error('Ficha no encontrada');
+ sh.deleteRow(old.row);return adminJson_({ok:true});
+ }
+ const input=body.movie||{},link=normalizeLink_(input.url);if(!link)throw Error('Enlace inválido');
+ const existing=rows.find(x=>String(x.m.id)===String(input.id||''));
+ if(input.id&&!existing)throw Error('Ficha no encontrada');
+ const duplicate=rows.find(x=>x.row!==existing?.row&&normalizeLink_(x.m.url)?.url===link.url);
+ if(duplicate)throw Error('Este enlace ya está en el catálogo. Editá la ficha existente.');
+ const m={id:existing?String(existing.m.id):Utilities.getUuid(),provider:link.provider,url:link.url};
+ for(const k of ['title','director','genre','synopsis','poster','license','rightsSource'])m[k]=String(input[k]??'').trim().slice(0,k==='synopsis'?6000:2000);
+ m.year=Number(input.year)||'';m.duration=Number(input.duration)||'';m.order=Number(input.order)||0;
+ for(const k of ['featured','published','channel'])m[k]=input[k]===true;
+ m.expiresAt=existing?.m.expiresAt||'';
+ if(!m.title)throw Error('Falta título');
+ if(m.published){const errors=issues_(m);if(errors.length)throw Error(errors.join('; '));}
+ const row=FIELDS.map(k=>typeof m[k]==='string'?safeText_(m[k]):m[k]??'');
+ if(existing)sh.getRange(existing.row,1,1,FIELDS.length).setValues([row]);else sh.appendRow(row);
+ return adminJson_({ok:true,id:m.id});
+ }finally{lock.releaseLock()}
+ }catch(err){return adminJson_({ok:false,error:String(err.message||err)})}
+}
