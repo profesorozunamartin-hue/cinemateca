@@ -74,7 +74,8 @@ function play(m,offset=0,navigate=true){
  const p=player(m);if(!p)return;
  if(navigate&&location.pathname!==filmPath(m))history.pushState(null,'',filmPath(m));
  detailMovie=m;setDetailMode(true);$('screen').hidden=false;$('shareFilm').hidden=false;$('shareStatus').hidden=true;document.title=m.title+(m.year?' ('+m.year+')':'')+' | CineMATE';
- if(m.playerCover===true){$('screen').replaceChildren(makePlayerCover(m,p,offset))}else mountPlayer(m,p,offset);
+ // The CineMATE opening cover is mandatory for every movie, including legacy entries.
+ $('screen').replaceChildren(makePlayerCover(m,p,offset));
  $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');const rights=$('rights');const source=https(m.rightsSource);rights.hidden=!source;if(source)rights.href=source.href;else rights.removeAttribute('href');$('player').hidden=false;window.scrollTo({top:0,behavior:'instant'});
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
