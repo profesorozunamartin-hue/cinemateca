@@ -67,6 +67,7 @@ function publicCatalog_(){
  return rows_().filter(({m})=>{if(m.published!==true||issues_(m).length||m.expiresAt&&m.expiresAt.getTime()<=now||ids.has(String(m.id)))return false;ids.add(String(m.id));return true}).map(({m})=>({id:String(m.id),title:String(m.title),year:String(m.year||''),director:String(m.director||''),genre:String(m.genre||''),duration:Number(m.duration)||0,synopsis:String(m.synopsis||''),poster:String(m.poster||''),provider:String(m.provider),url:String(m.url),license:String(m.license),rightsSource:String(m.rightsSource),featured:m.featured===true,channel:m.channel===true,order:Number(m.order)||0}));
 }
 function doGet(e){
+ if(e&&e.parameter&&e.parameter.poster)return posterResponse_(e.parameter.poster);
  const cb=String(e&&e.parameter&&e.parameter.callback||'');let data;
  try{data={version:1,movies:publicCatalog_()}}catch(err){console.error(err);data={version:1,error:'Catálogo no disponible'}}
  const json=JSON.stringify(data).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
@@ -184,10 +185,38 @@ function doPost(e){
  for(const k of ['featured','published','channel'])m[k]=input[k]===true;
  m.expiresAt=existing?.m.expiresAt||'';
  if(!m.title)throw Error('Falta título');
+ const upload=body.posterData?parsePoster_(body.posterData):null;
+ if(upload)m.poster='';
  if(m.published){const errors=issues_(m);if(errors.length)throw Error(errors.join('; '));}
+ let created=null;
+ try{
+ if(upload){created=savePoster_(upload,m.id);m.poster=posterUrl_(created.getId());}
  const row=FIELDS.map(k=>typeof m[k]==='string'?safeText_(m[k]):m[k]??'');
  if(existing)sh.getRange(existing.row,1,1,FIELDS.length).setValues([row]);else sh.appendRow(row);
- return adminJson_({ok:true,id:m.id});
+ }catch(err){if(created)try{created.setTrashed(true)}catch(_){}throw err;}
+ return adminJson_({ok:true,id:m.id,poster:m.poster});
  }finally{lock.releaseLock()}
  }catch(err){return adminJson_({ok:false,error:String(err.message||err)})}
+}
+
+function posterUrl_(id){return 'https://cinemateca.pages.dev/api/poster?id='+encodeURIComponent(id)}
+function parsePoster_(value){
+ if(typeof value!=='string'||value.length>1300000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value))throw Error('Carátula inválida.');
+ const bytes=Utilities.base64Decode(value.slice(23));
+ if(bytes.length<4||bytes.length>975000||(bytes[0]&255)!==255||(bytes[1]&255)!==216||(bytes[2]&255)!==255||(bytes[bytes.length-2]&255)!==255||(bytes[bytes.length-1]&255)!==217)throw Error('Archivo JPEG inválido.');
+ return bytes;
+}
+function savePoster_(bytes,movieId){
+ const folderId=PropertiesService.getScriptProperties().getProperty('POSTERS_ID');if(!folderId)throw Error('No se encontró la carpeta Afiches. Ejecutá setup.');
+ return DriveApp.getFolderById(folderId).createFile(Utilities.newBlob(bytes,'image/jpeg','caratula-'+movieId+'-'+Utilities.getUuid()+'.jpg'));
+}
+function posterResponse_(id){
+ try{
+ id=String(id||'');if(!/^[\w-]{10,120}$/.test(id))throw Error('Imagen no disponible');
+ const url=posterUrl_(id);if(!publicCatalog_().some(m=>m.poster===url))throw Error('Imagen no disponible');
+ const folderId=PropertiesService.getScriptProperties().getProperty('POSTERS_ID'),file=DriveApp.getFileById(id),parents=file.getParents();let allowed=false;
+ while(parents.hasNext()){if(parents.next().getId()===folderId){allowed=true;break}}
+ if(!allowed||file.getMimeType()!=='image/jpeg'||file.getSize()>975000||file.isTrashed())throw Error('Imagen no disponible');
+ return adminJson_({ok:true,mime:'image/jpeg',data:Utilities.base64Encode(file.getBlob().getBytes())});
+ }catch(e){return adminJson_({ok:false,error:'Imagen no disponible'})}
 }

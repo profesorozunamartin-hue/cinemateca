@@ -19,3 +19,6 @@ La programación orientativa calcula la película correspondiente a la hora UTC;
 
 ## Actualización de proveedores
 Reemplazar Code.gs en el proyecto existente, guardar, ejecutar upgradeProviders y editar la implementación web existente con una versión nueva para conservar la URL. No crear otra base de datos ni modificar config.js. OK.ru utiliza exclusivamente el reproductor oficial y requiere autorización para publicar el contenido.
+
+## Carátulas propias (CineMATE)
+El panel admite URL o archivo JPEG, PNG o WebP. El navegador reduce el lado mayor a 1200 px y convierte a JPEG. Al guardar la ficha, Apps Script almacena el archivo en la carpeta Afiches existente, sin cambiar su permiso de Drive; la ruta /api/poster sirve solo imágenes de fichas publicadas. Las imágenes anteriores permanecen en Drive. Para habilitar, reemplazar Code.gs y actualizar la versión de la implementación web existente (misma URL /exec). No ejecutar setup si ya existe la carpeta.

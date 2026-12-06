@@ -62,3 +62,11 @@
 .cinema .cycle{background:linear-gradient(110deg,#212a36,#191c22);border-color:#3b424e}.cinema .catalog-state{border-color:#434a56}
 .cinema footer{justify-content:center;border-color:#343943;padding-top:20px!important;padding-bottom:20px!important}.cinema footer .brand-mark{width:46px;height:50px}.cinema footer .logo span{font-size:28px;letter-spacing:-.8px}
 @media(max-width:600px){.cinema .showcase:after{background:linear-gradient(90deg,#13161bf7,#13161bb5 45%,#13161b44 100%),linear-gradient(0deg,#13161bc9,transparent 40%)}.cinema .mobile-nav{background:#191c22f5;border-color:#424954;box-shadow:0 -7px 25px #0005}.cinema .mobile-nav a{color:#d7d9de}.cinema .mobile-nav a:first-child{color:var(--gold)}.cinema footer{padding-bottom:95px!important}}
+
+/* Encabezado ampliado, marca limpia */
+.cinema .masthead .nav{min-height:122px;gap:48px;padding-block:10px}
+.cinema .masthead .brand-mark{width:94px;height:102px}
+.cinema .masthead .logo span{font-size:clamp(42px,4.2vw,58px);letter-spacing:-1.5px}
+.cinema .masthead nav{margin-left:24px;gap:36px}
+.cinema .masthead nav a{font-size:16px}
+@media(max-width:600px){.cinema .masthead .nav{min-height:104px;gap:8px;padding-block:8px;justify-content:center}.cinema .masthead .brand-mark{width:76px;height:83px}.cinema .masthead .logo span{font-size:clamp(36px,10vw,48px)}}

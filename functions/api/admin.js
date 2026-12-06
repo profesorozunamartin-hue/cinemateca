@@ -3,8 +3,8 @@ function reply(obj,status=200){return new Response(JSON.stringify(obj),{status,h
 export async function onRequestPost({request}){
  try{
  if(request.headers.get('origin')!==new URL(request.url).origin)return reply({ok:false,error:'Origen no permitido'},403);
- const len=Number(request.headers.get('content-length')||0);if(len>40000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
- const raw=await request.text();if(raw.length>40000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
+ const len=Number(request.headers.get('content-length')||0);if(len>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
+ const raw=await request.text();if(raw.length>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const data=JSON.parse(raw);if(typeof data.key!=='string'||data.key.length>100)return reply({ok:false,error:'Clave incorrecta'},401);
  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:raw,redirect:'follow'});
  if(!r.ok)return reply({ok:false,error:'Apps Script no disponible'},502);
