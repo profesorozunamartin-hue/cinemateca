@@ -44,8 +44,26 @@ function syncDots(){
  const buttons=[...dots.children];buttons.forEach((b,i)=>{if(i===heroIndex)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
  const active=buttons[heroIndex];if(active){const left=active.offsetLeft-dots.offsetLeft, right=left+active.offsetWidth;if(left<dots.scrollLeft)dots.scrollLeft=left;else if(right>dots.scrollLeft+dots.clientWidth)dots.scrollLeft=right-dots.clientWidth}
 }
+let outgoingSlide=null,incomingAnimation=null,outgoingAnimation=null;
+function clearHeroTransition(){
+ if(incomingAnimation){incomingAnimation.cancel();incomingAnimation=null}
+ if(outgoingAnimation){outgoingAnimation.cancel();outgoingAnimation=null}
+ if(outgoingSlide){outgoingSlide.remove();outgoingSlide=null}
+}
 function showHero(animate=false,direction=1){
  const m=heroMovies[heroIndex];if(!m)return;
+ const slide=$('heroSlide');
+ clearHeroTransition();
+ const canSlide=animate&&!reducedMotion.matches&&typeof slide.animate==='function';
+ if(canSlide){
+  outgoingSlide=slide.cloneNode(true);
+  outgoingSlide.removeAttribute('id');
+  outgoingSlide.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  outgoingSlide.setAttribute('aria-hidden','true');outgoingSlide.inert=true;
+  outgoingSlide.querySelectorAll('button,a').forEach(n=>n.tabIndex=-1);
+  outgoingSlide.classList.add('hero-slide-outgoing');
+  hero.append(outgoingSlide);
+ }
  $('heroLabel').textContent=m.featured?'PELÍCULA DESTACADA':'EN CARTELERA';
  $('heroTitle').textContent=m.title;$('heroMeta').textContent=[m.year,m.genre,m.duration?m.duration+' min':'',m.director].filter(Boolean).join(' · ');
  $('heroSynopsis').textContent=m.synopsis||'Disponible en la cartelera de CineMATE.';
@@ -53,10 +71,16 @@ function showHero(animate=false,direction=1){
  const img=$('heroImage');img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');
  if(https(m.poster)){img.onerror=()=>{img.hidden=true};img.onload=()=>{if(img.getAttribute('src')===m.poster)img.hidden=false};img.src=m.poster;if(img.complete&&img.naturalWidth)img.hidden=false}
  syncDots();
- if(animate&&!reducedMotion.matches){for(const target of [hero.querySelector('.hero-content'),hero.querySelector('.hero-art')]){if(typeof target.animate!=='function')continue;(target.getAnimations?.()||[]).forEach(a=>a.cancel());target.animate([{opacity:.35,transform:'translateX('+direction*20+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'})}}
+ if(canSlide){
+  const oldSlide=outgoingSlide,settings={duration:460,easing:'cubic-bezier(.25,.65,.35,1)',fill:'both'};
+  outgoingAnimation=oldSlide.animate([{transform:'translateX(0)'},{transform:'translateX('+(-direction*100)+'%)'}],settings);
+  incomingAnimation=slide.animate([{transform:'translateX('+(direction*100)+'%)'},{transform:'translateX(0)'}],settings);
+  const anim=incomingAnimation;
+  anim.onfinish=()=>{if(incomingAnimation!==anim)return;clearHeroTransition()};
+ }
  const next=heroMovies[(heroIndex+1)%heroMovies.length];if(next&&next!==m&&https(next.poster)){const preload=new Image();preload.src=next.poster}
 }
-function selectHero(index,manual=false,direction=1){if(heroMovies.length<2)return;heroIndex=(index+heroMovies.length)%heroMovies.length;showHero(true,direction);armHero(manual?2500:HERO_INTERVAL)}
+function selectHero(index,manual=false,direction=1){if(heroMovies.length<2)return;const next=(index+heroMovies.length)%heroMovies.length;if(next===heroIndex){armHero(manual?2500:HERO_INTERVAL);return}heroIndex=next;showHero(true,direction);armHero(manual?2500:HERO_INTERVAL)}
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
 function feature(){
  stopHero();heroMovies=[...movies].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));heroIndex=0;dots.replaceChildren();controls.hidden=heroMovies.length<2;
