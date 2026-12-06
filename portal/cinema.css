@@ -102,3 +102,11 @@
 .cinema .hero-slide h1{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:clamp(38px,5.2vw,72px);line-height:1.08}
 .cinema .hero-slide .hero-meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 @media(max-width:600px){.cinema .showcase{height:390px;min-height:0}.cinema .hero-slide h1{font-size:clamp(30px,8.7vw,43px)}.cinema .hero-slide .hero-content{padding-block:20px}.cinema .hero-slide .hero-actions{margin-top:15px}}
+
+/* Alineación uniforme de las acciones del catálogo. */
+.cinema .films{align-items:stretch}
+.cinema .films .film{display:flex;flex-direction:column}
+.cinema .films .film>.poster{flex-shrink:0;width:100%}
+.cinema .films .film>.details{display:flex;flex-direction:column;flex:1}
+.cinema .films .film>.details>button{margin-top:auto}
+.cinema .films .film>.details>p:last-of-type{margin-bottom:12px}
