@@ -306,10 +306,10 @@ const posterCache=new Map();
 function preparePoster(url){
  if(!https(url))return Promise.resolve(false);
  if(posterCache.has(url))return posterCache.get(url);
- const image=new Image(),ready=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false);image.src=url;if(image.complete)resolve(image.naturalWidth>0)});
+ const image=new Image();image.fetchPriority='low';const ready=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false);image.src=url;if(image.complete)resolve(image.naturalWidth>0)});
  posterCache.set(url,ready);return ready;
 }
-function preloadNext(){if(heroMovies.length>1)preparePoster(heroMovies[(heroIndex+1)%heroMovies.length].poster)}
+function preloadNext(){if(heroMovies.length>1){preparePoster(heroMovies[(heroIndex+1)%heroMovies.length].poster);preparePoster(heroMovies[(heroIndex+heroMovies.length-1)%heroMovies.length].poster)}}
 function fillHero(slide,m){
  const at=id=>slide.querySelector('[id="'+id+'"]');
  at('heroTitle').textContent=m.title;
@@ -321,7 +321,6 @@ function fillHero(slide,m){
  return img;
 }
 function showHero(){const m=heroMovies[heroIndex];if(!m)return null;const img=fillHero($('heroSlide'),m);syncDots();return img}
-const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function selectHero(index,manual=false,direction=1){
  if(heroMovies.length<2||heroMoving)return;
  const next=(index+heroMovies.length)%heroMovies.length;
@@ -329,10 +328,9 @@ async function selectHero(index,manual=false,direction=1){
  heroMoving=true;
  const m=heroMovies[next],old=$('heroSlide');
  try{
-  await Promise.race([preparePoster(m.poster),wait(1800)]);
-  const incoming=old.cloneNode(true),img=fillHero(incoming,m);
-  if(https(m.poster)&&typeof img.decode==='function')await Promise.race([img.decode().catch(()=>{}),wait(900)]);
   if(!manual&&(heroPaused||heroFocused||heroTouch||heroDrag||heroPress||document.hidden))return;
+  // Never block a gesture on a network response or image decoding. The poster appears when ready.
+  const incoming=old.cloneNode(true);fillHero(incoming,m);
   const canSlide=!reducedMotion.matches&&typeof incoming.animate==='function';
   old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
   old.setAttribute('aria-hidden','true');old.inert=true;old.classList.add('hero-slide-outgoing');
@@ -360,13 +358,10 @@ async function feature(){
  stopHero();posterCache.clear();heroMovies=randomSample(movies,HERO_LIMIT);heroIndex=0;dots.replaceChildren();controls.hidden=true;
  if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
  if(!heroMovies.length){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return}
- const img=showHero();
+ showHero();
  // The real film's title and controls can appear before its poster finishes.
  hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=heroMovies.length<2;updatePause();armHero();
- if(img&&img.getAttribute('src')&&!img.complete){
-  const ready=()=>{img.removeEventListener('load',ready);img.removeEventListener('error',ready);preloadNext()};
-  img.addEventListener('load',ready,{once:true});img.addEventListener('error',ready,{once:true});
- }else preloadNext();
+ preloadNext();
 }
 $('heroPause').onclick=()=>{heroPaused=!heroPaused;updatePause();armHero()};
 for(const region of [hero,controls]){
@@ -446,9 +441,12 @@ async function refreshLocalCatalog(previous){
   const fresh=await fetchPublicCatalog();
   if(JSON.stringify(previous.movies)===JSON.stringify(fresh.movies))return;
   pendingCatalog=fresh;
-  // Do not interrupt a film, a search or a reader who is exploring the rows.
-  if(routeId()===null&&!selectedGenre&&!$('search').value&&window.scrollY<80&&!heroMoving&&$('searchPanel').hidden&&!document.hidden){
-   applyPendingCatalog();render();
+  // Keep the active slideshow and gestures intact during a background refresh.
+  // If a featured movie changed or disappeared, reconcile on explicit navigation home.
+  const byId=new Map(fresh.movies.map(m=>[String(m.id),m]));
+  const sameHero=heroMovies.every(m=>JSON.stringify(byId.get(String(m.id)))===JSON.stringify(m));
+  if(sameHero&&routeId()===null&&!selectedGenre&&!$('search').value&&window.scrollY<80&&!heroMoving&&!heroTouch&&!heroDrag&&!heroPress&&!heroFocused&&$('searchPanel').hidden&&$('genreMenu').hidden&&!document.hidden){
+   movies=fresh.movies;pendingCatalog=null;genres();render();
   }
  }catch{/* Keep the already usable catalog when the refresh fails. */}
 }
