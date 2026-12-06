@@ -1,0 +1,25 @@
+'use strict';
+const $=id=>document.getElementById(id),form=$('movieForm');let key='',movies=[],editing='',busy=false;
+function status(t){$('message').textContent=t}
+async function api(action,data={}){const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,key,...data}),cache:'no-store'});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'Error de conexión');return j}
+function node(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n}
+async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){status(e.message)}finally{busy=false}}
+async function refresh(){const r=await api('list');movies=r.movies||[];render()}
+function render(){const list=$('list');list.replaceChildren();if(!movies.length)list.append(node('p','No hay películas.'));for(const m of movies){const row=node('div');row.className='catalogRow';const title=node('div');title.append(node('strong',m.title),node('p',[m.year,m.provider,m.published?'Publicada':'Borrador'].filter(Boolean).join(' · ')));const actions=node('div');const edit=node('button','Editar / Probar');edit.onclick=()=>show(m);const del=node('button','Eliminar ficha');del.onclick=()=>{if(confirm('¿Eliminar esta ficha del catálogo? No se borra el video original.'))run(async()=>{await api('delete',{id:m.id});if(editing===m.id)closeEditor();await refresh();status('Ficha eliminada.')})};actions.append(edit,del);row.append(title,actions);list.append(row)}}
+function show(m,warnings=[]){editing=m.id||'';form.reset();for(const n of form.elements){if(!n.name)continue;if(n.type==='checkbox')n.checked=m[n.name]===true;else n.value=m[n.name]??''}$('warnings').textContent=warnings.join(' ');stop();$('editor').hidden=false;$('editor').scrollIntoView({behavior:'smooth'})}
+function getMovie(published){const m={id:editing,published};for(const n of form.elements){if(!n.name)continue;m[n.name]=n.type==='checkbox'?n.checked:n.value.trim()}return m}
+function stop(){$('previewScreen').replaceChildren();$('previewBox').hidden=true}
+function closeEditor(){stop();$('editor').hidden=true;editing=''}
+function previewSource(raw){try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password)return null;let m;
+if(['ok.ru','www.ok.ru'].includes(u.hostname)&&(m=u.pathname.match(/^\/(?:video|videoembed)\/(\d+)\/?$/)))return ['iframe','https://ok.ru/videoembed/'+m[1]];
+if(u.hostname==='drive.google.com'){const id=u.pathname.match(/^\/file\/d\/([\w-]+)/)?.[1]||u.searchParams.get('id');if(!id||!/^[\w-]{10,}$/.test(id))return null;const out=new URL('https://drive.google.com/file/d/'+id+'/preview');if(u.searchParams.has('resourcekey'))out.searchParams.set('resourcekey',u.searchParams.get('resourcekey'));return ['iframe',out.href]}
+if(u.hostname==='archive.org'){if(m=u.pathname.match(/^\/(?:details|embed)\/([\w.-]+)\/?$/))return ['iframe','https://archive.org/embed/'+m[1]];if(/^\/download\/.+\.(mp4|webm)$/i.test(u.pathname))return ['video',u.href]}
+if(u.hostname==='mega.nz'&&/^\/(?:file|embed)\/[\w-]+$/.test(u.pathname)&&/^#[\w-]+$/.test(u.hash))return ['iframe','https://mega.nz'+u.pathname.replace('/file/','/embed/')+u.hash];
+if(['dropbox.com','www.dropbox.com'].includes(u.hostname)&&/^\/(?:s|scl\/fi)\//.test(u.pathname)){u.searchParams.delete('dl');u.searchParams.set('raw','1');return ['video',u.href]}
+}catch{}return null}
+$('login').onsubmit=e=>{e.preventDefault();run(async()=>{key=$('key').value.trim();await refresh();$('key').value='';$('login').hidden=true;$('workspace').hidden=false;status('Sesión iniciada.')})};
+$('logout').onclick=()=>{key='';movies=[];closeEditor();$('list').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;status('Sesión cerrada.')};
+$('import').onsubmit=e=>{e.preventDefault();run(async()=>{status('Buscando datos…');const r=await api('discover',{url:$('link').value});const old=movies.find(m=>m.url===r.movie.url);if(old){show(old);status('La película ya está en el catálogo.')}else{show(r.movie,r.warnings||[]);status('Ficha preparada.')} })};
+form.onsubmit=e=>{e.preventDefault();const published=e.submitter?.id==='publish';if(published&&!confirm('¿Confirmás que esta versión está autorizada para su difusión?'))return;run(async()=>{await api('save',{movie:getMovie(published)});closeEditor();await refresh();status(published?'Película publicada.':'Borrador guardado.')})};
+$('preview').onclick=()=>{const p=previewSource(form.elements.url.value);if(!p){status('Enlace incompatible.');return}const n=node(p[0]);n.src=p[1];n.title=form.elements.title.value||'Vista previa';if(p[0]==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy='no-referrer'}else{n.controls=true;n.playsInline=true}$('previewScreen').replaceChildren(n);$('previewBox').hidden=false;$('previewBox').scrollIntoView({behavior:'smooth'})};
+$('stop').onclick=stop;$('cancel').onclick=closeEditor;$('reload').onclick=()=>run(async()=>{await refresh();status('Catálogo actualizado.')});
