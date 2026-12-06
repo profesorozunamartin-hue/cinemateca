@@ -110,3 +110,11 @@
 .cinema .films .film>.details{display:flex;flex-direction:column;flex:1}
 .cinema .films .film>.details>button{margin-top:auto}
 .cinema .films .film>.details>p:last-of-type{margin-bottom:12px}
+
+/* Portada reservada: no mostrar contenido provisional mientras llega el catálogo. */
+.cinema .showcase[data-state=loading] .hero-slide{visibility:hidden;pointer-events:none}
+.cinema .hero-loading{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none}
+.cinema .hero-loading span{width:26px;height:26px;border:2px solid #ffffff1c;border-top-color:#d6b77c99;border-radius:50%;opacity:0;animation:cinemate-loading-reveal .18s .25s forwards,cinemate-loading-spin 1s linear infinite}
+@keyframes cinemate-loading-reveal{to{opacity:1}}
+@keyframes cinemate-loading-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.cinema .hero-loading span{animation:cinemate-loading-reveal .18s .25s forwards}}

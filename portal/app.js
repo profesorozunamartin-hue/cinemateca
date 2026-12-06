@@ -35,7 +35,7 @@ function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
 function armHero(delay=HERO_INTERVAL){heroNextAt=Date.now()+(typeof delay==='number'?delay:HERO_INTERVAL)}
 // Un único reloj estable: el cursor inmóvil y el reproductor abierto no bloquean la portada.
 setInterval(()=>{
- if(heroMovies.length<2||heroPaused||heroFocused||heroTouch||heroDrag||heroPress||heroMoving||document.hidden)return;
+ if(hero.dataset.state!=='ready'||heroMovies.length<2||heroPaused||heroFocused||heroTouch||heroDrag||heroPress||heroMoving||document.hidden)return;
  if(Date.now()>=heroNextAt){advanceHero(1)}
 },100);
 function updatePause(){const b=$('heroPause');b.textContent=heroPaused?'Reanudar carrusel':'Pausar carrusel';b.setAttribute('aria-label',b.textContent)}
@@ -63,7 +63,7 @@ function fillHero(slide,m){
  if(https(m.poster)){img.onerror=()=>{img.hidden=true};img.onload=()=>{img.hidden=false};img.src=m.poster;if(img.complete&&img.naturalWidth)img.hidden=false}
  return img;
 }
-function showHero(){const m=heroMovies[heroIndex];if(!m)return;fillHero($('heroSlide'),m);syncDots();preloadNext()}
+function showHero(){const m=heroMovies[heroIndex];if(!m)return null;const img=fillHero($('heroSlide'),m);syncDots();return img}
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function selectHero(index,manual=false,direction=1){
  if(heroMovies.length<2||heroMoving)return;
@@ -99,10 +99,13 @@ function randomSample(list,limit){
  return shuffled.slice(0,n);
 }
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
-function feature(){
- stopHero();posterCache.clear();heroMovies=randomSample(movies,HERO_LIMIT);heroIndex=0;dots.replaceChildren();controls.hidden=heroMovies.length<2;
+async function feature(){
+ stopHero();posterCache.clear();heroMovies=randomSample(movies,HERO_LIMIT);heroIndex=0;dots.replaceChildren();controls.hidden=true;
  if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
- if(heroMovies.length){showHero();updatePause();armHero()}
+ if(!heroMovies.length){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return}
+ const img=showHero();
+ if(img&&img.getAttribute('src')&&!img.complete&&typeof img.decode==='function')await Promise.race([img.decode().catch(()=>{}),wait(1500)]);
+ hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=heroMovies.length<2;updatePause();armHero();preloadNext();
 }
 $('heroPause').onclick=()=>{heroPaused=!heroPaused;updatePause();armHero()};
 for(const region of [hero,controls]){
@@ -122,7 +125,7 @@ window.addEventListener('pointercancel',()=>{heroDrag=null;armHero()});
 window.addEventListener('blur',()=>{heroDrag=null;heroTouch=null;heroPress=false;heroFocused=false;armHero()});
 document.addEventListener('visibilitychange',()=>{heroDrag=null;heroTouch=null;heroPress=false;armHero()});
 function genres(){const all=[...new Set(movies.map(m=>m.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));$('genre').replaceChildren();$('genreTabs').replaceChildren();for(const g of ['',...all]){const title=g||'Todos los géneros',o=el('option',title);o.value=g;$('genre').append(o);const b=el('button',g||'Todas');b.dataset.genre=g;b.type='button';b.onclick=()=>{$('genre').value=g;render()};$('genreTabs').append(b)}}
-async function init(retry=false){$('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';try{const r=await fetch('/api/catalog',{cache:retry===true?'reload':'default'}),data=await r.json();if(!r.ok||!Array.isArray(data.movies))throw Error(data.error||'Respuesta inválida');movies=data.movies.filter(valid);genres();feature();render()}catch(e){$('catalogState').hidden=false;$('status').textContent='No se pudo conectar con el catálogo. '+e.message;$('retry').hidden=false;console.error(e)}}
+async function init(retry=false){hero.hidden=false;hero.dataset.state='loading';hero.setAttribute('aria-busy','true');$('heroLoading').hidden=false;controls.hidden=true;$('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';try{const r=await fetch('/api/catalog',{cache:retry===true?'reload':'default'}),data=await r.json();if(!r.ok||!Array.isArray(data.movies))throw Error(data.error||'Respuesta inválida');movies=data.movies.filter(valid);genres();render();await feature()}catch(e){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;$('catalogState').hidden=false;$('status').textContent='No se pudo conectar con el catálogo. '+e.message;$('retry').hidden=false;console.error(e)}}
 $('retry').onclick=()=>init(true);
 for(const id of ['search','genre','sort'])$(id).addEventListener(id==='search'?'input':'change',render);
 $('close').onclick=()=>{$('screen').replaceChildren();$('player').hidden=true;armHero();$('cartelera').scrollIntoView()};
