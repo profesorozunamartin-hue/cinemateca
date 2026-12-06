@@ -48,7 +48,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
 function makePlayerCover(m,p,offset){
  const cover=el('div',null,'player-cover');
  if(https(m.poster)){const background=el('img',null,'player-cover-art');background.alt='';background.src=m.poster;background.onerror=()=>background.remove();cover.append(background)}
- const mark=el('img',null,'player-cover-mate');mark.src='/mate-hd.webp';mark.onerror=()=>{mark.onerror=null;mark.src='/mate.svg'};mark.alt='';mark.setAttribute('aria-hidden','true');cover.append(mark);
+ const mark=el('img',null,'player-cover-mate');mark.src='/mate-transparent-hd.webp';mark.onerror=()=>{mark.onerror=null;mark.src='/mate.svg'};mark.alt='';mark.setAttribute('aria-hidden','true');cover.append(mark);
  const brand=el('div','CineMATE','player-cover-brand');cover.append(brand);
  const button=el('button','▶','player-cover-play');button.type='button';button.setAttribute('aria-label','Reproducir '+m.title);
  button.onclick=()=>{if(!button.disabled)mountPlayer(m,p,offset,true,cover)};cover.append(button);
@@ -419,7 +419,7 @@ async function fetchPublicCatalog(retry=false){
 function showStartup(){
  const splash=$('startupSplash');clearTimeout(splashTimer);splash.classList.remove('startup-leaving');splash.hidden=false;
  // The lightweight icon is shown immediately; the large image replaces it when ready.
- const image=new Image();image.onload=()=>{if(!splash.hidden)$('startupMark').src=image.src};image.src='/mate-hd.webp';
+ const image=new Image();image.onload=()=>{if(!splash.hidden)$('startupMark').src=image.src};image.src='/mate-transparent-hd.webp';
 }
 function hideStartup(){
  const splash=$('startupSplash');if(splash.hidden)return;clearTimeout(splashTimer);
