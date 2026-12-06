@@ -164,7 +164,7 @@ function doPost(e){
  let body;try{body=JSON.parse(e.postData.contents)}catch{return adminJson_({ok:false,error:'Solicitud inválida'})}
  if(!adminKeyOk_(body?.key))return adminJson_({ok:false,error:'Clave incorrecta'});
  try{
- if(body.action==='list')return adminJson_({ok:true,movies:rows_().map(x=>x.m)});
+ if(body.action==='list')return adminJson_({ok:true,posterUploads:true,movies:rows_().map(x=>x.m)});
  if(body.action==='discover')return adminJson_({ok:true,...discover_(body.url)});
  if(!['save','delete'].includes(body.action))throw Error('Acción inválida');
  const lock=LockService.getScriptLock();lock.waitLock(30000);
