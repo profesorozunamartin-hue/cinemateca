@@ -1,4 +1,4 @@
-const FIELDS=['id','title','year','director','genre','duration','synopsis','poster','provider','url','license','rightsSource','featured','published','channel','order','expiresAt'];
+const FIELDS=['id','title','year','director','genre','duration','synopsis','poster','provider','url','license','rightsSource','featured','published','channel','order','expiresAt','playerCover'];
 const TAB='Películas';
 function setup(){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
@@ -30,7 +30,7 @@ function setup(){
  sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['drive','archive','mega','dropbox','okru'],true).setAllowInvalid(false).build());
  sh.getRange('Q2:Q').setNumberFormat('yyyy-mm-dd hh:mm');
  sh.getRange(1,1,sh.getMaxRows(),FIELDS.length).createFilter();
- }else if(sh.getRange(1,1,1,FIELDS.length).getValues()[0].join('|')!==FIELDS.join('|'))throw Error('Encabezados incompatibles. No se modificó el catálogo.');
+ }else ensurePlayerCover_(sh);
  let guide=ss.getSheetByName('Instrucciones');if(!guide){guide=ss.insertSheet('Instrucciones');guide.getRange(1,1,9,2).setValues([
  ['CINEMATECA','Administración privada'],
  ['1','Subí videos MP4 a Películas y ejecutá importDrive desde Apps Script.'],
@@ -48,7 +48,25 @@ function setup(){
  }finally{lock.releaseLock()}
 }
 function sheet_(){const id=PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');if(!id)throw Error('Ejecutá setup primero.');return SpreadsheetApp.openById(id).getSheetByName(TAB)}
-function rows_(){const sh=sheet_(),n=sh.getLastRow()-1;if(n<1)return [];return sh.getRange(2,1,n,FIELDS.length).getValues().map((r,i)=>({row:i+2,m:Object.fromEntries(FIELDS.map((k,j)=>[k,r[j]]))})).filter(x=>x.m.title||x.m.url)}
+function coverColumn_(sh){
+ const old=FIELDS.slice(0,-1),width=sh.getMaxColumns();
+ const headers=sh.getRange(1,1,1,old.length).getValues()[0];
+ if(headers.join('|')!==old.join('|'))throw Error('Encabezados incompatibles. No se modificó el catálogo.');
+ if(width< FIELDS.length)return false;
+ const header=sh.getRange(1,FIELDS.length).getValue();
+ if(header==='playerCover')return true;
+ if(header!=='')throw Error('La columna de cubierta está ocupada. No se modificó el catálogo.');
+ return false;
+}
+function ensurePlayerCover_(sh){
+ if(coverColumn_(sh))return;
+ if(sh.getMaxColumns()<FIELDS.length)sh.insertColumnsAfter(sh.getMaxColumns(),FIELDS.length-sh.getMaxColumns());
+ const n=sh.getLastRow()-1;
+ if(n>0&&sh.getRange(2,FIELDS.length,n,1).getValues().some(r=>r[0]!==''))throw Error('La columna de cubierta contiene datos. No se modificó el catálogo.');
+ sh.getRange(1,FIELDS.length).setValue('playerCover').setFontWeight('bold').setBackground('#202124').setFontColor('#ffffff');
+ if(n>0)sh.getRange(2,FIELDS.length,n,1).setValues(Array.from({length:n},()=>[false]));
+}
+function rows_(){const sh=sheet_(),n=sh.getLastRow()-1;if(n<1)return [];const width=coverColumn_(sh)?FIELDS.length:FIELDS.length-1;return sh.getRange(2,1,n,width).getValues().map((r,i)=>({row:i+2,m:Object.fromEntries(FIELDS.map((k,j)=>[k,k==='playerCover'?r[j]===true:r[j]]))})).filter(x=>x.m.title||x.m.url)}
 function safeText_(v){const s=String(v??'').trim();return /^[=+@-]/.test(s)?"'"+s:s}
 function https_(v){return /^https:\/\/[a-z0-9.-]+(?::443)?(?:[/?#]|$)/i.test(String(v||''))&&!/[\s\\]/.test(String(v))}
 function issues_(m){
@@ -64,7 +82,7 @@ function issues_(m){
 }
 function publicCatalog_(){
  const ids=new Set(),now=Date.now();
- return rows_().filter(({m})=>{if(m.published!==true||issues_(m).length||m.expiresAt&&m.expiresAt.getTime()<=now||ids.has(String(m.id)))return false;ids.add(String(m.id));return true}).map(({m})=>({id:String(m.id),title:String(m.title),year:String(m.year||''),director:String(m.director||''),genre:String(m.genre||''),duration:Number(m.duration)||0,synopsis:String(m.synopsis||''),poster:String(m.poster||''),provider:String(m.provider),url:String(m.url),license:String(m.license),rightsSource:String(m.rightsSource),featured:m.featured===true,channel:m.channel===true,order:Number(m.order)||0}));
+ return rows_().filter(({m})=>{if(m.published!==true||issues_(m).length||m.expiresAt&&m.expiresAt.getTime()<=now||ids.has(String(m.id)))return false;ids.add(String(m.id));return true}).map(({m})=>({id:String(m.id),title:String(m.title),year:String(m.year||''),director:String(m.director||''),genre:String(m.genre||''),duration:Number(m.duration)||0,synopsis:String(m.synopsis||''),poster:String(m.poster||''),provider:String(m.provider),url:String(m.url),license:String(m.license),rightsSource:String(m.rightsSource),featured:m.featured===true,channel:m.channel===true,order:Number(m.order)||0,playerCover:m.playerCover===true}));
 }
 function doGet(e){
  if(e&&e.parameter&&e.parameter.poster)return posterResponse_(e.parameter.poster);
@@ -78,8 +96,8 @@ function importDrive(){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
  try{
  const id=PropertiesService.getScriptProperties().getProperty('VIDEOS_ID');if(!id)throw Error('Ejecutá setup primero.');
- const files=DriveApp.getFolderById(id).getFiles(),sh=sheet_(),ids=new Set(rows_().map(x=>String(x.m.url).match(/\/file\/d\/([\w-]+)/)?.[1]).filter(Boolean)),data=[];
- while(files.hasNext()){const f=files.next();if(!/^video\//.test(f.getMimeType())||ids.has(f.getId()))continue;ids.add(f.getId());let url='https://drive.google.com/file/d/'+f.getId()+'/view';const key=f.getResourceKey();if(key)url+='?resourcekey='+encodeURIComponent(key);data.push([Utilities.getUuid(),safeText_(f.getName().replace(/\.[^.]+$/,'')),'','','','','','','drive',url,'','',false,false,false,0,''])}
+ const files=DriveApp.getFolderById(id).getFiles(),sh=sheet_();ensurePlayerCover_(sh);const ids=new Set(rows_().map(x=>String(x.m.url).match(/\/file\/d\/([\w-]+)/)?.[1]).filter(Boolean)),data=[];
+ while(files.hasNext()){const f=files.next();if(!/^video\//.test(f.getMimeType())||ids.has(f.getId()))continue;ids.add(f.getId());let url='https://drive.google.com/file/d/'+f.getId()+'/view';const key=f.getResourceKey();if(key)url+='?resourcekey='+encodeURIComponent(key);data.push([Utilities.getUuid(),safeText_(f.getName().replace(/\.[^.]+$/,'')),'','','','','','','drive',url,'','',false,false,false,0,'',false])}
  if(data.length)sh.getRange(sh.getLastRow()+1,1,data.length,FIELDS.length).setValues(data);
  console.log('Videos nuevos: '+data.length+'. Permanecen privados y sin publicar.');return data.length;
  }finally{lock.releaseLock()}
@@ -108,7 +126,7 @@ function installAdmin(){
  const url='https://ok.ru/video/2909591964311';
  if(!rows_().some(x=>normalizeLink_(x.m.url)?.url===url)){
   const m={id:Utilities.getUuid(),title:'Perdición',year:1944,director:'Billy Wilder',genre:'Cine negro',duration:107,synopsis:'Un agente de seguros se ve envuelto en un plan criminal tras conocer a la esposa de un cliente.',provider:'okru',url,featured:true,published:false,channel:false,order:0};
-  sheet_().appendRow(FIELDS.map(k=>m[k]??''));
+  const sh=sheet_();ensurePlayerCover_(sh);sh.appendRow(FIELDS.map(k=>m[k]??''));
  }
  console.log('Panel: https://cinemateca.pages.dev/admin.html');
  console.log('Clave privada (no compartir): '+key);
@@ -164,12 +182,12 @@ function doPost(e){
  let body;try{body=JSON.parse(e.postData.contents)}catch{return adminJson_({ok:false,error:'Solicitud inválida'})}
  if(!adminKeyOk_(body?.key))return adminJson_({ok:false,error:'Clave incorrecta'});
  try{
- if(body.action==='list')return adminJson_({ok:true,posterUploads:true,movies:rows_().map(x=>x.m)});
+ if(body.action==='list')return adminJson_({ok:true,posterUploads:true,playerCoverSupported:true,movies:rows_().map(x=>x.m)});
  if(body.action==='discover')return adminJson_({ok:true,...discover_(body.url)});
  if(!['save','delete'].includes(body.action))throw Error('Acción inválida');
  const lock=LockService.getScriptLock();lock.waitLock(30000);
  try{
- const sh=sheet_(),rows=rows_();
+ const sh=sheet_();if(body.action==='save')ensurePlayerCover_(sh);const rows=rows_();
  if(body.action==='delete'){
  const old=rows.find(x=>String(x.m.id)===String(body.id));if(!old)throw Error('Ficha no encontrada');
  sh.deleteRow(old.row);return adminJson_({ok:true});
@@ -183,6 +201,7 @@ function doPost(e){
  for(const k of ['title','director','genre','synopsis','poster','license','rightsSource'])m[k]=String(input[k]??'').trim().slice(0,k==='synopsis'?6000:2000);
  m.year=Number(input.year)||'';m.duration=Number(input.duration)||'';m.order=Number(input.order)||0;
  for(const k of ['featured','published','channel'])m[k]=input[k]===true;
+ m.playerCover=typeof input.playerCover==='boolean'?input.playerCover:existing?.m.playerCover===true;
  m.expiresAt=existing?.m.expiresAt||'';
  if(!m.title)throw Error('Falta título');
  const upload=body.posterData?parsePoster_(body.posterData):null;

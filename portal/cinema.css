@@ -118,3 +118,16 @@
 @keyframes cinemate-loading-reveal{to{opacity:1}}
 @keyframes cinemate-loading-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.cinema .hero-loading span{animation:cinemate-loading-reveal .18s .25s forwards}}
+
+/* Cubierta opcional del reproductor: identidad CineMATE, sin modificar el iframe. */
+.cinema #screen .player-cover{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;background:#101114;color:#f4f1eb}
+.player-cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:.3;z-index:-3}
+.player-cover:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#08090bed 0%,#08090b66 42%,#08090b4f 70%,#08090bab 100%);z-index:-2}
+.player-cover-mate{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:45%;height:72%;object-fit:contain;opacity:.25;z-index:-1;pointer-events:none}
+.player-cover-brand{position:absolute;top:5%;left:0;right:0;text-align:center;color:#e5cf9f;font-weight:700;letter-spacing:.16em;font-size:clamp(10px,1.5vw,20px)}
+.cinema .player-cover-play{display:grid;place-items:center;width:clamp(42px,8vw,92px);aspect-ratio:1;border-radius:50%;padding:0 0 0 .1em;color:#e9cc94;background:#101114b8;border:1px solid #d6b77cba;font-size:clamp(17px,3.4vw,36px);box-shadow:0 8px 32px #0005;transition:background .2s,transform .2s}
+.cinema .player-cover-play:hover{background:#24211b;transform:scale(1.05)}
+.player-cover-details{position:absolute;left:5%;right:5%;bottom:6%;text-align:center;pointer-events:none}
+.player-cover-details h3{font:600 clamp(15px,3.3vw,42px)/1.12 Georgia,serif;margin:0 0 6px;overflow-wrap:anywhere}
+.player-cover-details p{font-size:clamp(9px,1.4vw,16px);color:#d4d0c9;margin:0}
+@media(max-width:600px){.player-cover-mate{width:55%}.player-cover-details{bottom:5%}.player-cover-details h3{margin-bottom:3px}}

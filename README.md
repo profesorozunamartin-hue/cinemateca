@@ -22,3 +22,6 @@ Reemplazar Code.gs en el proyecto existente, guardar, ejecutar upgradeProviders 
 
 ## Carátulas propias (CineMATE)
 El panel admite URL o archivo JPEG, PNG o WebP. El navegador reduce el lado mayor a 1200 px y convierte a JPEG. Al guardar la ficha, Apps Script almacena el archivo en la carpeta Afiches existente, sin cambiar su permiso de Drive; la ruta /api/poster sirve solo imágenes de fichas publicadas. Las imágenes anteriores permanecen en Drive. Para habilitar, reemplazar Code.gs y actualizar la versión de la implementación web existente (misma URL /exec). No ejecutar setup si ya existe la carpeta.
+
+## Cubierta opcional del reproductor
+Actualizar Code.gs en la implementación existente de Apps Script. No ejecutar setup: la columna playerCover se añade al guardar una ficha, sin desplazar las anteriores. La opción comienza desactivada; habilitar individualmente desde Administración. El proveedor externo conserva sus controles, restricciones y publicidad. El inicio automático depende del proveedor y navegador.

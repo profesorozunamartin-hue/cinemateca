@@ -4,10 +4,11 @@ function status(t){$('message').textContent=t}
 async function api(action,data={}){const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,key,...data}),cache:'no-store'});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'Error de conexión');return j}
 function node(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n}
 async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){status(e.message)}finally{busy=false}}
-async function refresh(){const r=await api('list');movies=r.movies||[];render()}
+let coverSupported=false;
+async function refresh(){const r=await api('list');movies=r.movies||[];coverSupported=r.playerCoverSupported===true;$('playerCover').disabled=!coverSupported;$('coverAvailability').hidden=coverSupported;render()}
 function render(){const list=$('list');list.replaceChildren();if(!movies.length)list.append(node('p','No hay películas.'));for(const m of movies){const row=node('div');row.className='catalogRow';const title=node('div');title.append(node('strong',m.title),node('p',[m.year,m.provider,m.published?'Publicada':'Borrador'].filter(Boolean).join(' · ')));const actions=node('div');const edit=node('button','Editar / Probar');edit.onclick=()=>show(m);const del=node('button','Eliminar ficha');del.onclick=()=>{if(confirm('¿Eliminar esta ficha del catálogo? No se borra el video original.'))run(async()=>{await api('delete',{id:m.id});if(editing===m.id)closeEditor();await refresh();status('Ficha eliminada.')})};actions.append(edit,del);row.append(title,actions);list.append(row)}}
 function show(m,warnings=[]){editing=m.id||'';form.reset();resetPoster();for(const n of form.elements){if(!n.name)continue;if(n.type==='checkbox')n.checked=m[n.name]===true;else n.value=m[n.name]??''}showPosterUrl();$('warnings').textContent=warnings.join(' ');stop();$('editor').hidden=false;$('editor').scrollIntoView({behavior:'smooth'})}
-function getMovie(published){const m={id:editing,published};for(const n of form.elements){if(!n.name)continue;m[n.name]=n.type==='checkbox'?n.checked:n.value.trim()}return m}
+function getMovie(published){const m={id:editing,published};for(const n of form.elements){if(!n.name||n.disabled)continue;m[n.name]=n.type==='checkbox'?n.checked:n.value.trim()}return m}
 function stop(){$('previewScreen').replaceChildren();$('previewBox').hidden=true}
 function closeEditor(){resetPoster();stop();$('editor').hidden=true;editing=''}
 function previewSource(raw){try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password)return null;let m;
