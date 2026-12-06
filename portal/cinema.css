@@ -258,3 +258,18 @@
 .cinema .shelf-reserve-poster{aspect-ratio:2/3;width:100%}
 .cinema .shelf-reserve-details{height:126px}
 @media(max-width:600px){.cinema .shelf-reserve-details{height:134px}}
+
+/* The cold-start presentation does not delay an already available catalog. */
+.cinema .brand-mark{border-radius:10px;object-fit:contain}
+.cinema .player-cover-mate{mix-blend-mode:lighten;opacity:.78}
+.cinema .startup-splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at 50% 40%,#0c1c2f 0%,#090e17 70%);color:#f5f2eb;opacity:1;transition:opacity .28s ease-out}
+.cinema .startup-splash[hidden]{display:none!important}
+.cinema .startup-splash.startup-leaving{opacity:0;pointer-events:none}
+.cinema .startup-splash img{width:clamp(175px,40vw,260px);height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:lighten}
+.cinema .startup-name{font:700 clamp(30px,7vw,46px)/1.15 Georgia,serif;letter-spacing:.025em}
+.cinema .startup-name b{color:#e6bd7b}
+.cinema .startup-progress{width:min(220px,52vw);height:3px;border-radius:10px;background:#ffffff19;overflow:hidden;margin-top:16px}
+.cinema .startup-progress span{display:block;width:42%;height:100%;border-radius:10px;background:#d6b77c;animation:startup-travel 1.45s ease-in-out infinite}
+.cinema .startup-splash p{font-size:13px;color:#a9acb5;margin:2px 0 0}
+@keyframes startup-travel{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){.cinema .startup-progress span{animation:none;width:100%;opacity:.5}}

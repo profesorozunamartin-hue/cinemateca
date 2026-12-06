@@ -2,11 +2,11 @@ import { onRequestGet as catalog } from '../api/catalog.js';
 const SITE='https://cinemateca.pages.dev';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function filmPath(m){const slug=String([m.title,m.year].filter(Boolean).join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,100).replace(/-+$/,'')||'pelicula';return '/pelicula/'+slug+'--'+encodeURIComponent(String(m.id))}
-function imageUrl(m){try{const u=new URL(m.poster);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}return SITE+'/cinemate-og-v2.jpg'}
+function imageUrl(m){try{const u=new URL(m.poster);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}return SITE+'/cinemate-og-v3.jpg'}
 function makePage(template, data, m){
  const title=m?m.title+(m.year?' ('+m.year+')':'')+' | CineMATE':'Película no disponible | CineMATE';
  const description=m?String(m.synopsis||[m.year,m.director,m.genre].filter(Boolean).join(' · ')||'Disponible en CineMATE.').slice(0,300):'Consultá el catálogo de CineMATE.';
- const image=m?imageUrl(m):SITE+'/cinemate-og-v2.jpg';
+ const image=m?imageUrl(m):SITE+'/cinemate-og-v3.jpg';
  const url=m?SITE+filmPath(m):SITE;
  let html=template.replace(/<title>[^<]*<\/title>/,()=>'<title>'+esc(title)+'</title>');
  const tags={'description':description,'og:title':title,'og:description':description,'og:url':url,'og:image':image,'og:image:alt':m?m.title:'CineMATE','twitter:image':image,'og:type':m?'video.movie':'website','twitter:card':m?'summary':'summary_large_image'};

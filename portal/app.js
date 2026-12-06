@@ -48,7 +48,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
 function makePlayerCover(m,p,offset){
  const cover=el('div',null,'player-cover');
  if(https(m.poster)){const background=el('img',null,'player-cover-art');background.alt='';background.src=m.poster;background.onerror=()=>background.remove();cover.append(background)}
- const mark=el('img',null,'player-cover-mate');mark.src='/mate.svg';mark.alt='';mark.setAttribute('aria-hidden','true');cover.append(mark);
+ const mark=el('img',null,'player-cover-mate');mark.src='/mate-hd.webp';mark.onerror=()=>{mark.onerror=null;mark.src='/mate.svg'};mark.alt='';mark.setAttribute('aria-hidden','true');cover.append(mark);
  const brand=el('div','CineMATE','player-cover-brand');cover.append(brand);
  const button=el('button','▶','player-cover-play');button.type='button';button.setAttribute('aria-label','Reproducir '+m.title);
  button.onclick=()=>{if(!button.disabled)mountPlayer(m,p,offset,true,cover)};cover.append(button);
@@ -382,7 +382,7 @@ document.addEventListener('visibilitychange',()=>{heroDrag=null;heroTouch=null;h
 function genres(){const all=genreGroups(movies);$('genreMenu').replaceChildren();for(const item of [{key:'',label:'Todos los géneros'},...all]){const b=el('button',item.label,'genre-choice');b.dataset.genre=item.key;b.type='button';b.setAttribute('aria-pressed',String(item.key===selectedGenre));b.onclick=()=>{showGenre(item.key);$('genreToggle').focus({preventScroll:true})};$('genreMenu').append(b)}}
 function closeGenreMenu(){ $('genreMenu').hidden=true;$('genreToggle').setAttribute('aria-expanded','false') }
 function setSearchOpen(open){$('searchPanel').hidden=!open;$('searchToggle').setAttribute('aria-expanded',String(open));$('searchToggle').setAttribute('aria-label',open?'Cerrar búsqueda':'Buscar películas');if(open){closeGenreMenu();$('search').focus({preventScroll:true})}}
-function browseHome(){restoreCatalog();selectedGenre='';$('search').value='';closeGenreMenu();setSearchOpen(false);render()}
+function browseHome(){restoreCatalog();selectedGenre='';$('search').value='';closeGenreMenu();setSearchOpen(false);if(!heroMoving)applyPendingCatalog();render()}
 $('genreToggle').onclick=()=>{const open=$('genreMenu').hidden;if(open){$('genreMenu').hidden=false;$('genreToggle').setAttribute('aria-expanded','true')}else closeGenreMenu()};
 $('searchToggle').onclick=()=>{restoreCatalog();if($('searchPanel').hidden){setSearchOpen(true)}else{$('search').value='';setSearchOpen(false);render()}};
 $('search').addEventListener('input',()=>{render()});
@@ -392,7 +392,77 @@ $('backToBrowse').onclick=()=>{browseHome();$('cartelera').scrollIntoView({behav
 for(const link of document.querySelectorAll('[data-browse-home],[data-browse-catalog]'))link.addEventListener('click',browseHome);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.genre-menu'))closeGenreMenu()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('genreMenu').hidden){closeGenreMenu();$('genreToggle').focus()}else if(!$('searchPanel').hidden){$('search').value='';setSearchOpen(false);render();$('searchToggle').focus()}});
-async function init(retry=false){if(routeId()!==null)setDetailMode(true);hero.hidden=false;hero.dataset.state='loading';hero.setAttribute('aria-busy','true');$('heroLoading').hidden=false;controls.hidden=true;$('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';try{let data;const embedded=$('filmCatalog');if(embedded&&!retry){data=JSON.parse(embedded.textContent);embedded.remove()}else{const r=await fetch('/api/catalog',{cache:retry===true?'reload':'default'});data=await r.json();if(!r.ok)throw Error(data.error||'Respuesta inválida')}if(!Array.isArray(data.movies))throw Error(data.error||'Respuesta inválida');movies=data.movies.filter(valid);catalogReady=true;genres();if(routeId()!==null){render();syncRoute()}else{restoreCatalog(null);heroStarted=true;await feature();render()}}catch(e){if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;$('catalogState').hidden=false;$('status').textContent='No se pudo conectar con el catálogo. '+e.message;$('retry').hidden=false;console.error(e)}}
+// Cache only the public catalog, never credentials or private administrative data.
+const LOCAL_CATALOG_KEY='cinemate-public-catalog-v1',LOCAL_CATALOG_MAX_AGE=6*60*60*1000;
+let pendingCatalog=null,splashTimer=0;
+function validatePublicCatalog(data){
+ if(!data||!Array.isArray(data.movies))throw Error(data?.error||'Respuesta inválida');
+ return {movies:data.movies.filter(valid)};
+}
+function readLocalCatalog(){
+ try{const saved=JSON.parse(localStorage.getItem(LOCAL_CATALOG_KEY)||'null');
+  if(!saved||!Number.isFinite(saved.savedAt)||Date.now()-saved.savedAt<0||Date.now()-saved.savedAt>LOCAL_CATALOG_MAX_AGE)return null;
+  return validatePublicCatalog(saved.data);
+ }catch{return null}
+}
+function saveLocalCatalog(data){
+ try{localStorage.setItem(LOCAL_CATALOG_KEY,JSON.stringify({savedAt:Date.now(),data}))}catch{}
+}
+async function fetchPublicCatalog(retry=false){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+ try{
+  const r=await fetch('/api/catalog',{cache:retry?'reload':'default',signal:controller.signal});
+  const data=await r.json();if(!r.ok)throw Error(data.error||'Respuesta inválida');
+  const clean=validatePublicCatalog(data);saveLocalCatalog(clean);return clean;
+ }finally{clearTimeout(timer)}
+}
+function showStartup(){
+ const splash=$('startupSplash');clearTimeout(splashTimer);splash.classList.remove('startup-leaving');splash.hidden=false;
+ // The lightweight icon is shown immediately; the large image replaces it when ready.
+ const image=new Image();image.onload=()=>{if(!splash.hidden)$('startupMark').src=image.src};image.src='/mate-hd.webp';
+}
+function hideStartup(){
+ const splash=$('startupSplash');if(splash.hidden)return;clearTimeout(splashTimer);
+ if(reducedMotion.matches){splash.hidden=true;return}
+ splash.classList.add('startup-leaving');splashTimer=setTimeout(()=>{splash.hidden=true;splash.classList.remove('startup-leaving')},280);
+}
+function installCatalog(data){
+ movies=data.movies;catalogReady=true;genres();
+ if(routeId()!==null){render();syncRoute()}
+ else{restoreCatalog(null);heroStarted=true;hero.hidden=false;feature();render()}
+}
+function applyPendingCatalog(){
+ if(!pendingCatalog)return false;
+ movies=pendingCatalog.movies;pendingCatalog=null;catalogReady=true;genres();hero.hidden=false;feature();return true;
+}
+async function refreshLocalCatalog(previous){
+ try{
+  const fresh=await fetchPublicCatalog();
+  if(JSON.stringify(previous.movies)===JSON.stringify(fresh.movies))return;
+  pendingCatalog=fresh;
+  // Do not interrupt a film, a search or a reader who is exploring the rows.
+  if(routeId()===null&&!selectedGenre&&!$('search').value&&window.scrollY<80&&!heroMoving&&$('searchPanel').hidden&&!document.hidden){
+   applyPendingCatalog();render();
+  }
+ }catch{/* Keep the already usable catalog when the refresh fails. */}
+}
+async function init(retry=false){
+ const deep=routeId()!==null;if(deep)setDetailMode(true);
+ hero.hidden=false;hero.dataset.state='loading';hero.setAttribute('aria-busy','true');$('heroLoading').hidden=false;controls.hidden=true;
+ $('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';
+ try{
+  const embedded=$('filmCatalog');
+  if(embedded&&!retry){const data=validatePublicCatalog(JSON.parse(embedded.textContent));embedded.remove();saveLocalCatalog(data);installCatalog(data);return}
+  const cached=!deep&&!retry?readLocalCatalog():null;
+  if(cached){installCatalog(cached);refreshLocalCatalog(cached);return}
+  if(!deep)showStartup();
+  const data=await fetchPublicCatalog(retry);installCatalog(data);
+ }catch(e){
+  if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');
+  hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;$('catalogState').hidden=false;
+  $('status').textContent=e.name==='AbortError'?'La conexión está demorando más de lo habitual. Volvé a intentar.':'No se pudo conectar con el catálogo. '+e.message;$('retry').hidden=false;console.error(e);
+ }finally{hideStartup()}
+}
 $('retry').onclick=()=>init(true);
 $('close').onclick=()=>{restoreCatalog();$('cartelera').scrollIntoView()};
 $('shareFilm').onclick=shareCurrentFilm;
