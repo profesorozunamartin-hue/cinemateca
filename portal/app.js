@@ -18,7 +18,7 @@ function valid(m){return m&&typeof m.title==='string'&&m.title&&m.id&&player(m)}
 function play(m,offset=0){
  const p=player(m);if(!p)return;const n=el(p.type);n.src=p.src;n.title=m.title;
  if(p.type==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy='no-referrer'}else{n.controls=true;n.playsInline=true;n.preload='metadata';n.addEventListener('loadedmetadata',()=>{if(offset>0&&Number.isFinite(n.duration))n.currentTime=Math.min(offset,n.duration)},{once:true})}
- $('screen').replaceChildren(n);$('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');const rights=$('rights');const source=https(m.rightsSource);rights.hidden=!source;if(source)rights.href=source.href;else rights.removeAttribute('href');$('player').hidden=false;stopHero();$('player').scrollIntoView({behavior:'smooth'});
+ $('screen').replaceChildren(n);$('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');const rights=$('rights');const source=https(m.rightsSource);rights.hidden=!source;if(source)rights.href=source.href;else rights.removeAttribute('href');$('player').hidden=false;$('player').scrollIntoView({behavior:'smooth'});
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function render(){
@@ -31,9 +31,14 @@ function render(){
 function schedule(){const list=movies.filter(m=>m.channel&&Number(m.duration)>0&&Number.isFinite(Number(m.duration))).sort((a,b)=>Number(a.order||0)-Number(b.order||0)||String(a.id).localeCompare(String(b.id)));const total=list.reduce((s,m)=>s+Number(m.duration)*60,0);slot=null;if(!total){$('scheduleText').textContent='Todavía no hay películas programadas.';$('channelPlay').hidden=true;return}let t=Math.floor(Date.now()/1000)%total;for(const m of list){const seconds=Number(m.duration)*60;if(t<seconds){slot={m,offset:t};break}t-=seconds}if(slot){$('scheduleText').textContent='En programación: '+slot.m.title+' · minuto '+Math.floor(slot.offset/60)+'. Los reproductores externos pueden iniciar desde el principio.';$('channelPlay').hidden=false}}
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=1000;
-let heroMovies=[],heroIndex=0,heroTimer=null,heroPaused=reducedMotion.matches,heroFocused=false,heroActionHover=false,heroVisible=true,heroTouch=null,heroDrag=null;
-function stopHero(){if(heroTimer!==null){clearTimeout(heroTimer);heroTimer=null}}
-function armHero(delay=HERO_INTERVAL){stopHero();if(heroMovies.length<2||heroPaused||heroFocused||heroActionHover||heroTouch||heroDrag||!heroVisible||document.hidden||!$('player').hidden)return;heroTimer=setTimeout(()=>advanceHero(1),delay)}
+let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
+function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
+function armHero(delay=HERO_INTERVAL){heroNextAt=Date.now()+(typeof delay==='number'?delay:HERO_INTERVAL)}
+// Un único reloj estable: el cursor inmóvil y el reproductor abierto no bloquean la portada.
+setInterval(()=>{
+ if(heroMovies.length<2||heroPaused||heroFocused||heroTouch||heroDrag||heroPress||document.hidden)return;
+ if(Date.now()>=heroNextAt){advanceHero(1)}
+},100);
 function updatePause(){const b=$('heroPause');b.textContent=heroPaused?'Reanudar carrusel':'Pausar carrusel';b.setAttribute('aria-label',b.textContent)}
 function syncDots(){
  const buttons=[...dots.children];buttons.forEach((b,i)=>{if(i===heroIndex)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
@@ -48,7 +53,7 @@ function showHero(animate=false,direction=1){
  const img=$('heroImage');img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');
  if(https(m.poster)){img.onerror=()=>{img.hidden=true};img.onload=()=>{if(img.getAttribute('src')===m.poster)img.hidden=false};img.src=m.poster;if(img.complete&&img.naturalWidth)img.hidden=false}
  syncDots();
- if(animate&&!reducedMotion.matches){for(const target of [hero.querySelector('.hero-content'),hero.querySelector('.hero-art')]){if(typeof target.animate!=='function')continue;target.getAnimations().forEach(a=>a.cancel());target.animate([{opacity:.35,transform:'translateX('+direction*20+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'})}}
+ if(animate&&!reducedMotion.matches){for(const target of [hero.querySelector('.hero-content'),hero.querySelector('.hero-art')]){if(typeof target.animate!=='function')continue;(target.getAnimations?.()||[]).forEach(a=>a.cancel());target.animate([{opacity:.35,transform:'translateX('+direction*20+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'})}}
  const next=heroMovies[(heroIndex+1)%heroMovies.length];if(next&&next!==m&&https(next.poster)){const preload=new Image();preload.src=next.poster}
 }
 function selectHero(index,manual=false,direction=1){if(heroMovies.length<2)return;heroIndex=(index+heroMovies.length)%heroMovies.length;showHero(true,direction);armHero(manual?2500:HERO_INTERVAL)}
@@ -64,20 +69,17 @@ for(const region of [hero,controls]){
  region.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget)&&!controls.contains(e.relatedTarget)){heroFocused=false;armHero()}});
  region.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advanceHero(e.key==='ArrowLeft'?-1:1,true)}});
 }
-for(const a of hero.querySelectorAll('button,a')){
- a.addEventListener('mouseenter',()=>{if(window.matchMedia('(hover: hover)').matches){heroActionHover=true;stopHero()}});
- a.addEventListener('mouseleave',()=>{heroActionHover=false;armHero()});
-}
+for(const a of hero.querySelectorAll('button,a'))a.addEventListener('pointerdown',()=>{heroPress=true;stopHero()});
+window.addEventListener('pointerup',()=>{if(heroPress){heroPress=false;armHero(1500)}});
+window.addEventListener('pointercancel',()=>{heroPress=false;armHero()});
 hero.addEventListener('touchstart',e=>{if(e.target.closest('button,a')||e.touches.length!==1)return;heroTouch={x:e.touches[0].clientX,y:e.touches[0].clientY};stopHero()},{passive:true});
 hero.addEventListener('touchend',e=>{if(!heroTouch)return;const t=e.changedTouches[0],dx=t.clientX-heroTouch.x,dy=t.clientY-heroTouch.y;heroTouch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)advanceHero(dx<0?1:-1,true);else armHero()},{passive:true});
 hero.addEventListener('touchcancel',()=>{heroTouch=null;armHero()},{passive:true});
 hero.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a'))return;heroDrag={x:e.clientX,y:e.clientY};stopHero()});
 window.addEventListener('pointerup',e=>{if(!heroDrag)return;const dx=e.clientX-heroDrag.x,dy=e.clientY-heroDrag.y;heroDrag=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)advanceHero(dx<0?1:-1,true);else armHero()});
 window.addEventListener('pointercancel',()=>{heroDrag=null;armHero()});
-window.addEventListener('blur',()=>{heroDrag=null;heroTouch=null;heroActionHover=false;armHero()});
-document.addEventListener('visibilitychange',armHero);
-reducedMotion.addEventListener('change',e=>{if(e.matches){heroPaused=true;updatePause();stopHero()}});
-if('IntersectionObserver' in window)new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;armHero()},{threshold:0.15}).observe(hero);
+window.addEventListener('blur',()=>{heroDrag=null;heroTouch=null;heroPress=false;heroFocused=false;armHero()});
+document.addEventListener('visibilitychange',()=>{heroDrag=null;heroTouch=null;heroPress=false;armHero()});
 function genres(){const all=[...new Set(movies.map(m=>m.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));$('genre').replaceChildren();$('genreTabs').replaceChildren();for(const g of ['',...all]){const title=g||'Todos los géneros',o=el('option',title);o.value=g;$('genre').append(o);const b=el('button',g||'Todas');b.dataset.genre=g;b.type='button';b.onclick=()=>{$('genre').value=g;render()};$('genreTabs').append(b)}}
 async function init(){$('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';try{const r=await fetch('/api/catalog',{cache:'no-store'}),data=await r.json();if(!r.ok||!Array.isArray(data.movies))throw Error(data.error||'Respuesta inválida');movies=data.movies.filter(valid);genres();render();feature();schedule()}catch(e){$('catalogState').hidden=false;$('status').textContent='No se pudo conectar con el catálogo. '+e.message;$('retry').hidden=false;$('scheduleText').textContent='Programación no disponible temporalmente.';console.error(e)}}
 $('retry').onclick=init;
