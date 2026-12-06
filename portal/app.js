@@ -312,7 +312,6 @@ function preparePoster(url){
 function preloadNext(){if(heroMovies.length>1)preparePoster(heroMovies[(heroIndex+1)%heroMovies.length].poster)}
 function fillHero(slide,m){
  const at=id=>slide.querySelector('[id="'+id+'"]');
- at('heroLabel').textContent=m.featured?'PELÍCULA DESTACADA':'EN CARTELERA';
  at('heroTitle').textContent=m.title;
  at('heroMeta').textContent=[m.year,m.genre,m.duration?m.duration+' min':'',m.director].filter(Boolean).join(' · ');
  at('heroSynopsis').textContent=m.synopsis||'Disponible en la cartelera de CineMATE.';
