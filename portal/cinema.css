@@ -273,3 +273,18 @@
 .cinema .startup-splash p{font-size:13px;color:#a9acb5;margin:2px 0 0}
 @keyframes startup-travel{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
 @media(prefers-reduced-motion:reduce){.cinema .startup-progress span{animation:none;width:100%;opacity:.5}}
+
+/* Playback feedback: a fixed word and one, two, three cumulative golden dots. */
+.cinema #screen .player-cover-loading[hidden]{display:none!important}
+.cinema #screen .player-cover-loading{display:flex;justify-content:center;align-items:baseline;position:absolute;left:0;right:0;top:67%;transform:translateY(-50%);font:400 clamp(14px,2.3vw,28px)/1.15 Georgia,'Times New Roman',serif;color:#d6b77c;text-shadow:0 1px 5px #000;white-space:nowrap;pointer-events:none}
+.player-cover-loading-dots{display:inline-flex;justify-content:flex-start;flex:none;min-width:.78em}
+.player-cover-loading-dot{display:inline-block;min-width:.26em;text-align:center}
+.player-cover-loading-dot:nth-child(2){animation:cinemate-dot-two 1.5s step-end infinite}
+.player-cover-loading-dot:nth-child(3){animation:cinemate-dot-three 1.5s step-end infinite}
+@keyframes cinemate-dot-two{0%{opacity:0}33.333%{opacity:1}100%{opacity:1}}
+@keyframes cinemate-dot-three{0%{opacity:0}66.666%{opacity:1}100%{opacity:1}}
+/* Make room for the message only while loading, leaving the initial cover intact. */
+.cinema #screen .player-cover-transition .player-cover-mate{top:34%;height:56%}
+.cinema #screen .player-cover-transition .player-cover-details h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.cinema #screen .player-cover-loading{font-size:clamp(12px,3.8vw,18px)}}
+@media(prefers-reduced-motion:reduce){.player-cover-loading-dot:nth-child(2),.player-cover-loading-dot:nth-child(3){animation:none;opacity:1}}

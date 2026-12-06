@@ -27,6 +27,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   holdTimer=setTimeout(()=>{
    if(!active())return;
    cover.classList.add('player-cover-fading');
+   cover.setAttribute('aria-hidden','true');cover.inert=true;
    const fade=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:COVER_FADE_MS;
    removeTimer=setTimeout(()=>{if(active())cover.remove()},fade);
   },Math.max(COVER_HOLD_MS,3000-(Date.now()-clickedAt)));
@@ -35,7 +36,8 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   cover.classList.add('player-cover-transition');
   const button=cover.querySelector('.player-cover-play');
   if(button){button.disabled=true;button.hidden=true}
-  cover.setAttribute('aria-hidden','true');cover.inert=true;
+  const loading=cover.querySelector('.player-cover-loading');
+  if(loading)loading.hidden=false;
   n.addEventListener(p.type==='iframe'?'load':'playing',reveal,{once:true});
  }
  if(p.type==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy='no-referrer';
@@ -52,6 +54,11 @@ function makePlayerCover(m,p,offset){
  const brand=el('div','CineMATE','player-cover-brand');cover.append(brand);
  const button=el('button','▶','player-cover-play');button.type='button';button.setAttribute('aria-label','Reproducir '+m.title);
  button.onclick=()=>{if(!button.disabled)mountPlayer(m,p,offset,true,cover)};cover.append(button);
+ const loading=el('div',null,'player-cover-loading');loading.hidden=true;loading.setAttribute('role','status');loading.setAttribute('aria-live','polite');
+ loading.append(el('span','Cargando'));
+ const dots=el('span',null,'player-cover-loading-dots');dots.setAttribute('aria-hidden','true');
+ for(let i=0;i<3;i++)dots.append(el('span','.','player-cover-loading-dot'));
+ loading.append(dots);cover.append(loading);
  const details=el('div',null,'player-cover-details');details.append(el('h3',m.title),el('p',[m.year,m.director,m.genre,m.duration?m.duration+' min':''].filter(Boolean).join(' · ')));cover.append(details);
  return cover;
 }
