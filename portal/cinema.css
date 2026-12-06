@@ -161,3 +161,46 @@
 .cinema .shelf-frame .shelf-arrow:focus-visible{outline-offset:2px}
 @media(max-width:600px){.cinema .shelf-frame .shelf-arrow{display:none}}
 @media(prefers-reduced-motion:reduce){.cinema .shelf-frame .shelf-arrow{transition:none}}
+
+/* Navegación pública: búsqueda desplegable y géneros dinámicos. */
+.cinema .masthead{overflow:visible;isolation:isolate}
+.cinema .masthead:before{inset:0;transform:none;z-index:-1;mask-image:linear-gradient(110deg,transparent 45%,#000 100%)}
+.cinema .masthead .nav{gap:clamp(16px,3vw,48px)}
+.cinema .masthead .header-menu{display:flex;align-items:center;flex:1;gap:clamp(18px,2.5vw,36px);margin:0;min-width:0}
+.cinema .header-menu>a,.cinema .header-link{color:var(--text);font:600 15px/1.4 system-ui,sans-serif;white-space:nowrap}
+.cinema .header-menu>a:hover,.cinema .header-link:hover{color:var(--gold)}
+.cinema .header-link,.cinema .header-search{border:0;background:transparent;box-shadow:none;padding:8px 0;display:inline-flex;align-items:center;gap:7px}
+.cinema .header-link svg,.cinema .header-search svg,.cinema .search-shell svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.cinema .header-link svg{width:16px;height:16px}
+.cinema .genre-menu{position:relative;min-width:0}
+.cinema #genreLabel{display:block;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.cinema .genre-menu-panel{position:absolute;top:calc(100% + 12px);left:0;min-width:210px;width:max-content;max-width:min(300px,90vw);max-height:55vh;overflow:auto;display:grid;padding:6px;border:1px solid #414956;border-radius:9px;background:#191e26;box-shadow:0 12px 36px #0009;z-index:12}
+.cinema .genre-choice{text-align:left;font-size:14px;font-weight:500;white-space:normal;border:0;border-radius:5px;background:transparent;padding:12px 14px;color:var(--text)}
+.cinema .genre-choice:hover,.cinema .genre-choice[aria-pressed=true]{color:var(--gold);background:#29313d}
+.cinema .header-search{margin-left:auto;padding:9px;color:var(--text)}
+.cinema .header-search:hover,.cinema .header-search[aria-expanded=true]{color:var(--gold)}
+.cinema .header-search svg{width:27px;height:27px}
+.cinema .header-search .search-close-icon,.cinema .header-search[aria-expanded=true] .search-icon{display:none}
+.cinema .header-search[aria-expanded=true] .search-close-icon{display:block}
+.cinema .search-panel{position:relative;padding-top:0;padding-bottom:16px;display:flex;justify-content:flex-end}
+.cinema .search-shell{width:min(100%,520px);display:flex;align-items:center;gap:12px;border:1px solid #525a67;background:#13161b;border-radius:8px;padding:0 12px}
+.cinema .search-shell:focus-within{border-color:var(--gold)}
+.cinema .search-shell>svg{width:20px;height:20px;color:var(--muted)}
+.cinema .search-shell input{background:transparent;border:0;border-radius:0;outline:none;margin:0;padding:13px 0;font-size:16px;min-width:0}
+.cinema .search-shell input::-webkit-search-cancel-button{display:none}
+.cinema .search-shell button{border:0;background:transparent;color:var(--muted);font-size:25px;padding:0 5px}
+.cinema .result-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px}
+.cinema .result-header h2{margin:0}
+.cinema .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cinema.catalog-filtered .showcase,.cinema.catalog-filtered .hero-controls{display:none}
+@media(max-width:720px){
+ .cinema .masthead .nav{flex-direction:column;justify-content:center;align-items:center;gap:4px;padding-block:9px}
+ .cinema .masthead .header-menu{width:100%;justify-content:center;gap:23px;flex:initial}
+ .cinema .header-menu>a,.cinema .header-link{font-size:14px}
+ .cinema .header-search{margin-left:0;padding:6px 9px}
+ .cinema .header-search svg{width:23px;height:23px}
+ .cinema #genreLabel{max-width:115px}
+ .cinema .genre-menu-panel{left:50%;transform:translateX(-50%);max-width:min(260px,85vw)}
+ .cinema .search-panel{justify-content:center;padding-bottom:13px}
+ .cinema .result-header h2{font-size:23px}
+}
