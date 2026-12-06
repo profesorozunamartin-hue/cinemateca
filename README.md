@@ -13,6 +13,9 @@ Conectar este repositorio a Cloudflare Pages. Rama main, sin framework ni comand
 
 ## Películas
 Subir videos autorizados a CINEMATECA/Películas, ejecutar importDrive desde el editor. Completar metadata y licencia, compartir individualmente los archivos como lector con enlace y marcar published. La importación no altera permisos ni publica. Para agregar fichas manualmente completar una fila nueva con ID único; las columnas se describen en Instrucciones. validateCatalog revisa estructura y enlaces, no verifica licencias reales.
-Proveedores: drive (enlace de archivo), archive (details o MP4/WebM directo), mega (file o embed con clave de enlace público), dropbox (enlace compartido). Se necesitan archivos autorizados para difusión. No publicar secretos en el catálogo. El vencimiento oculta la ficha, no elimina el archivo.
+Proveedores: drive (enlace de archivo), archive (details o MP4/WebM directo), mega (file o embed con clave de enlace público), dropbox (enlace compartido), okru (https://ok.ru/video/ID o https://ok.ru/videoembed/ID). Se necesitan archivos autorizados para difusión. No publicar secretos en el catálogo. El vencimiento oculta la ficha, no elimina el archivo.
 
 La programación orientativa calcula la película correspondiente a la hora UTC; solo los archivos directos intentan iniciar en el minuto previsto. No es una señal continua y no cambia automáticamente de película. Los proveedores pueden limitar transferencias, inicio de sesión y reproducción embebida. Probar anónimamente en móvil y escritorio antes de anunciar. Catálogo vacío de fábrica.
+
+## Actualización de proveedores
+Reemplazar Code.gs en el proyecto existente, guardar, ejecutar upgradeProviders y editar la implementación web existente con una versión nueva para conservar la URL. No crear otra base de datos ni modificar config.js. OK.ru utiliza exclusivamente el reproductor oficial y requiere autorización para publicar el contenido.
