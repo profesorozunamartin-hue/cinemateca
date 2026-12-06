@@ -70,3 +70,12 @@
 .cinema .masthead nav{margin-left:24px;gap:36px}
 .cinema .masthead nav a{font-size:16px}
 @media(max-width:600px){.cinema .masthead .nav{min-height:104px;gap:8px;padding-block:8px;justify-content:center}.cinema .masthead .brand-mark{width:76px;height:83px}.cinema .masthead .logo span{font-size:clamp(36px,10vw,48px)}}
+
+/* Carrusel de películas: controles compactos y navegación táctil */
+.cinema .showcase{touch-action:pan-y}
+.cinema .showcase:has(.hero-controls:not([hidden])) .hero-content{padding-bottom:86px}
+.hero-controls{position:absolute;bottom:20px;right:24px;display:flex;align-items:center;gap:8px;z-index:1;padding:5px 8px;border:1px solid #ffffff30;border-radius:40px;background:#101114b8;backdrop-filter:blur(8px);color:var(--text)}
+.hero-controls button{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid #ffffff25;background:#252b35b0;color:var(--text);font-size:25px;line-height:1}
+.hero-controls button:hover{color:var(--gold);border-color:var(--gold)}
+#heroPause{font-size:15px}#heroPosition{font-size:12px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums;color:#e3ddd2}
+@media(max-width:600px){.cinema .showcase:has(.hero-controls:not([hidden])) .hero-content{padding-bottom:76px}.hero-controls{bottom:12px;right:12px;gap:5px}.hero-controls button{width:36px;height:36px}}
