@@ -19,6 +19,7 @@ const COVER_HOLD_MS=2000,COVER_FADE_MS=800,COVER_READY_TIMEOUT_MS=6000;
 function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const screen=$('screen'),n=el(p.type);n.title=m.title;
  let readyTimer,holdTimer,removeTimer,started=false;
+ const clickedAt=Date.now();
  const active=()=>cover&&cover.parentNode===screen&&n.parentNode===screen;
  function reveal(){
   if(started)return;started=true;clearTimeout(readyTimer);
@@ -28,7 +29,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
    cover.classList.add('player-cover-fading');
    const fade=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:COVER_FADE_MS;
    removeTimer=setTimeout(()=>{if(active())cover.remove()},fade);
-  },COVER_HOLD_MS);
+  },Math.max(COVER_HOLD_MS,3000-(Date.now()-clickedAt)));
  }
  if(cover){
   cover.classList.add('player-cover-transition');
@@ -100,12 +101,12 @@ function setupShelfObserver(){
  if(shelfObserver)shelfObserver.disconnect();
  shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{
   for(const entry of entries){
-   if(!entry.isIntersecting)continue;
+   if(!entry.isIntersecting||entry.intersectionRatio<0.2)continue;
    observer.unobserve(entry.target);
    const activate=shelfActivation.get(entry.target);
    if(activate)activate();
   }
- },{threshold:0.01}):null;
+ },{threshold:0.2}):null;
 }
 
 function showGenre(key){restoreCatalog();selectedGenre=key;$('search').value='';closeGenreMenu();setSearchOpen(false);render();if(key)$('cartelera').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
@@ -123,6 +124,7 @@ function addShelf(container,title,list,key=null){
  prev.hidden=next.hidden=true;
  const activate=()=>{
   if(!section.isConnected)return;
+  section.classList.remove('shelf-pending');
   if(key!==null&&!revealedShelves.has(key)){
    revealedShelves.add(key);
    if(!reducedMotion.matches)section.classList.add('shelf-enter');
@@ -131,8 +133,10 @@ function addShelf(container,title,list,key=null){
  };
  if(key!==null&&shelfObserver){
   section.classList.add('shelf-progressive');
+  if(!revealedShelves.has(key)&&!reducedMotion.matches)section.classList.add('shelf-pending');
   shelfActivation.set(section,activate);
   shelfObserver.observe(section);
+  section.addEventListener('focusin',()=>{if(shelfObserver)shelfObserver.unobserve(section);activate()},{once:true});
  }else{
   // First shelf and browsers without IntersectionObserver stay immediately available.
   if(key!==null)revealedShelves.add(key);
