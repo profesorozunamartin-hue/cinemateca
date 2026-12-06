@@ -204,3 +204,12 @@
  .cinema .search-panel{justify-content:center;padding-bottom:13px}
  .cinema .result-header h2{font-size:23px}
 }
+
+/* Escritorio: navegación a la izquierda, identidad original a la derecha. */
+@media(min-width:721px){
+ .cinema .masthead .nav{justify-content:space-between}
+ .cinema .masthead .header-menu{order:-1;flex:0 1 auto;margin-right:auto}
+ .cinema .masthead .header-search{margin-left:0}
+ .cinema .masthead .logo{flex-shrink:0}
+ .cinema .masthead .search-panel{justify-content:flex-start}
+}
