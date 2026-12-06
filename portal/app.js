@@ -30,13 +30,13 @@ function render(){
 }
 function schedule(){const list=movies.filter(m=>m.channel&&Number(m.duration)>0&&Number.isFinite(Number(m.duration))).sort((a,b)=>Number(a.order||0)-Number(b.order||0)||String(a.id).localeCompare(String(b.id)));const total=list.reduce((s,m)=>s+Number(m.duration)*60,0);slot=null;if(!total){$('scheduleText').textContent='Todavía no hay películas programadas.';$('channelPlay').hidden=true;return}let t=Math.floor(Date.now()/1000)%total;for(const m of list){const seconds=Number(m.duration)*60;if(t<seconds){slot={m,offset:t};break}t-=seconds}if(slot){$('scheduleText').textContent='En programación: '+slot.m.title+' · minuto '+Math.floor(slot.offset/60)+'. Los reproductores externos pueden iniciar desde el principio.';$('channelPlay').hidden=false}}
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=1000;
-let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
+const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=8000,HERO_TRANSITION=800,HERO_LIMIT=8;
+let heroMovies=[],heroIndex=0,heroPaused=reducedMotion.matches,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
 function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
 function armHero(delay=HERO_INTERVAL){heroNextAt=Date.now()+(typeof delay==='number'?delay:HERO_INTERVAL)}
 // Un único reloj estable: el cursor inmóvil y el reproductor abierto no bloquean la portada.
 setInterval(()=>{
- if(heroMovies.length<2||heroPaused||heroFocused||heroTouch||heroDrag||heroPress||document.hidden)return;
+ if(heroMovies.length<2||heroPaused||heroFocused||heroTouch||heroDrag||heroPress||heroMoving||document.hidden)return;
  if(Date.now()>=heroNextAt){advanceHero(1)}
 },100);
 function updatePause(){const b=$('heroPause');b.textContent=heroPaused?'Reanudar carrusel':'Pausar carrusel';b.setAttribute('aria-label',b.textContent)}
@@ -44,46 +44,64 @@ function syncDots(){
  const buttons=[...dots.children];buttons.forEach((b,i)=>{if(i===heroIndex)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
  const active=buttons[heroIndex];if(active){const left=active.offsetLeft-dots.offsetLeft, right=left+active.offsetWidth;if(left<dots.scrollLeft)dots.scrollLeft=left;else if(right>dots.scrollLeft+dots.clientWidth)dots.scrollLeft=right-dots.clientWidth}
 }
-let outgoingSlide=null,incomingAnimation=null,outgoingAnimation=null;
-function clearHeroTransition(){
- if(incomingAnimation){incomingAnimation.cancel();incomingAnimation=null}
- if(outgoingAnimation){outgoingAnimation.cancel();outgoingAnimation=null}
- if(outgoingSlide){outgoingSlide.remove();outgoingSlide=null}
+let heroMoving=false;
+const posterCache=new Map();
+function preparePoster(url){
+ if(!https(url))return Promise.resolve(false);
+ if(posterCache.has(url))return posterCache.get(url);
+ const image=new Image(),ready=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false);image.src=url;if(image.complete)resolve(image.naturalWidth>0)});
+ posterCache.set(url,ready);return ready;
 }
-function showHero(animate=false,direction=1){
- const m=heroMovies[heroIndex];if(!m)return;
- const slide=$('heroSlide');
- clearHeroTransition();
- const canSlide=animate&&!reducedMotion.matches&&typeof slide.animate==='function';
- if(canSlide){
-  outgoingSlide=slide.cloneNode(true);
-  outgoingSlide.removeAttribute('id');
-  outgoingSlide.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
-  outgoingSlide.setAttribute('aria-hidden','true');outgoingSlide.inert=true;
-  outgoingSlide.querySelectorAll('button,a').forEach(n=>n.tabIndex=-1);
-  outgoingSlide.classList.add('hero-slide-outgoing');
-  hero.append(outgoingSlide);
- }
- $('heroLabel').textContent=m.featured?'PELÍCULA DESTACADA':'EN CARTELERA';
- $('heroTitle').textContent=m.title;$('heroMeta').textContent=[m.year,m.genre,m.duration?m.duration+' min':'',m.director].filter(Boolean).join(' · ');
- $('heroSynopsis').textContent=m.synopsis||'Disponible en la cartelera de CineMATE.';
- $('heroPlay').hidden=false;$('heroPlay').onclick=()=>play(m);
- const img=$('heroImage');img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');
- if(https(m.poster)){img.onerror=()=>{img.hidden=true};img.onload=()=>{if(img.getAttribute('src')===m.poster)img.hidden=false};img.src=m.poster;if(img.complete&&img.naturalWidth)img.hidden=false}
- syncDots();
- if(canSlide){
-  const oldSlide=outgoingSlide,settings={duration:460,easing:'cubic-bezier(.25,.65,.35,1)',fill:'both'};
-  outgoingAnimation=oldSlide.animate([{transform:'translateX(0)'},{transform:'translateX('+(-direction*100)+'%)'}],settings);
-  incomingAnimation=slide.animate([{transform:'translateX('+(direction*100)+'%)'},{transform:'translateX(0)'}],settings);
-  const anim=incomingAnimation;
-  anim.onfinish=()=>{if(incomingAnimation!==anim)return;clearHeroTransition()};
- }
- const next=heroMovies[(heroIndex+1)%heroMovies.length];if(next&&next!==m&&https(next.poster)){const preload=new Image();preload.src=next.poster}
+function preloadNext(){if(heroMovies.length>1)preparePoster(heroMovies[(heroIndex+1)%heroMovies.length].poster)}
+function fillHero(slide,m){
+ const at=id=>slide.querySelector('[id="'+id+'"]');
+ at('heroLabel').textContent=m.featured?'PELÍCULA DESTACADA':'EN CARTELERA';
+ at('heroTitle').textContent=m.title;
+ at('heroMeta').textContent=[m.year,m.genre,m.duration?m.duration+' min':'',m.director].filter(Boolean).join(' · ');
+ at('heroSynopsis').textContent=m.synopsis||'Disponible en la cartelera de CineMATE.';
+ const button=at('heroPlay');button.hidden=false;button.onclick=()=>play(m);
+ const img=at('heroImage');img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');
+ if(https(m.poster)){img.onerror=()=>{img.hidden=true};img.onload=()=>{img.hidden=false};img.src=m.poster;if(img.complete&&img.naturalWidth)img.hidden=false}
+ return img;
 }
-function selectHero(index,manual=false,direction=1){if(heroMovies.length<2)return;const next=(index+heroMovies.length)%heroMovies.length;if(next===heroIndex){armHero(manual?2500:HERO_INTERVAL);return}heroIndex=next;showHero(true,direction);armHero(manual?2500:HERO_INTERVAL)}
+function showHero(){const m=heroMovies[heroIndex];if(!m)return;fillHero($('heroSlide'),m);syncDots();preloadNext()}
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function selectHero(index,manual=false,direction=1){
+ if(heroMovies.length<2||heroMoving)return;
+ const next=(index+heroMovies.length)%heroMovies.length;
+ if(next===heroIndex){armHero();return}
+ heroMoving=true;
+ const m=heroMovies[next],old=$('heroSlide');
+ try{
+  await Promise.race([preparePoster(m.poster),wait(1800)]);
+  const incoming=old.cloneNode(true),img=fillHero(incoming,m);
+  if(https(m.poster)&&typeof img.decode==='function')await Promise.race([img.decode().catch(()=>{}),wait(900)]);
+  if(!manual&&(heroPaused||heroFocused||heroTouch||heroDrag||heroPress||document.hidden))return;
+  const canSlide=!reducedMotion.matches&&typeof incoming.animate==='function';
+  old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  old.setAttribute('aria-hidden','true');old.inert=true;old.classList.add('hero-slide-outgoing');
+  incoming.setAttribute('aria-hidden','true');incoming.inert=true;incoming.classList.add('hero-slide-incoming');
+  if(canSlide)incoming.style.transform='translate3d('+(direction*100)+'%,0,0)';
+  hero.append(incoming);
+  if(canSlide){
+   const options={duration:HERO_TRANSITION,easing:'cubic-bezier(.45,0,.55,1)',fill:'both'};
+   const a=old.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d('+(-direction*100)+'%,0,0)'}],options);
+   const b=incoming.animate([{transform:'translate3d('+(direction*100)+'%,0,0)'},{transform:'translate3d(0,0,0)'}],options);
+   const t=document.timeline?.currentTime;if(t!=null){a.startTime=t;b.startTime=t}
+   await Promise.allSettled([a.finished,b.finished]);
+   old.remove();incoming.style.transform='';incoming.classList.remove('hero-slide-incoming');b.cancel();
+  }else{old.remove();incoming.classList.remove('hero-slide-incoming')}
+  incoming.inert=false;incoming.removeAttribute('aria-hidden');heroIndex=next;syncDots();preloadNext();
+ }finally{heroMoving=false;armHero()}
+}
+function randomSample(list,limit){
+ const shuffled=list.slice(),n=Math.min(limit,shuffled.length);
+ for(let i=0;i<n;i++){const j=i+Math.floor(Math.random()*(shuffled.length-i));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
+ return shuffled.slice(0,n);
+}
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
 function feature(){
- stopHero();heroMovies=[...movies].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));heroIndex=0;dots.replaceChildren();controls.hidden=heroMovies.length<2;
+ stopHero();posterCache.clear();heroMovies=randomSample(movies,HERO_LIMIT);heroIndex=0;dots.replaceChildren();controls.hidden=heroMovies.length<2;
  if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
  if(heroMovies.length){showHero();updatePause();armHero()}
 }
@@ -93,8 +111,8 @@ for(const region of [hero,controls]){
  region.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget)&&!controls.contains(e.relatedTarget)){heroFocused=false;armHero()}});
  region.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advanceHero(e.key==='ArrowLeft'?-1:1,true)}});
 }
-for(const a of hero.querySelectorAll('button,a'))a.addEventListener('pointerdown',()=>{heroPress=true;stopHero()});
-window.addEventListener('pointerup',()=>{if(heroPress){heroPress=false;armHero(1500)}});
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')){heroPress=true;stopHero()}});
+window.addEventListener('pointerup',()=>{if(heroPress){heroPress=false;armHero()}});
 window.addEventListener('pointercancel',()=>{heroPress=false;armHero()});
 hero.addEventListener('touchstart',e=>{if(e.target.closest('button,a')||e.touches.length!==1)return;heroTouch={x:e.touches[0].clientX,y:e.touches[0].clientY};stopHero()},{passive:true});
 hero.addEventListener('touchend',e=>{if(!heroTouch)return;const t=e.changedTouches[0],dx=t.clientX-heroTouch.x,dy=t.clientY-heroTouch.y;heroTouch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)advanceHero(dx<0?1:-1,true);else armHero()},{passive:true});
