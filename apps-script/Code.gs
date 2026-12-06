@@ -36,7 +36,7 @@ function setup(){
  ['1','Subí videos MP4 a Películas y ejecutá importDrive desde Apps Script.'],
  ['2','Completá título, año, director, género, duración en minutos y sinopsis.'],
  ['3','provider: drive, archive, mega, dropbox u okru. url: enlace público de archivo.'],
- ['4','license y rightsSource: licencia y enlace HTTPS que la respalde.'],
+ ['4','license y rightsSource: campos informativos opcionales.'],
  ['5','published: marcar para publicar; featured: destacar; channel: programar.'],
  ['6','Compartí únicamente los archivos autorizados como lector con enlace. No compartas esta hoja.'],
  ['7','expiresAt: fecha opcional para ocultar; no elimina el archivo.'],
@@ -55,8 +55,6 @@ function issues_(m){
  const e=[],u=String(m.url||'');
  if(!String(m.title||'').trim())e.push('Falta título');
  if(!String(m.id||'').trim())e.push('Falta ID');
- if(!String(m.license||'').trim())e.push('Falta licencia');
- if(!https_(m.rightsSource))e.push('Falta respaldo HTTPS de derechos');
  const patterns={okru:/^https:\/\/(?:www\.)?ok\.ru\/(?:video|videoembed)\/[0-9]+\/?(?:\?[^#]*)?$/,drive:/^https:\/\/drive\.google\.com\/(?:file\/d\/[\w-]{10,}(?:[/?#]|$)|(?:open|uc)\?[^#]*\bid=[\w-]{10,})/,archive:/^https:\/\/archive\.org\/(?:details|embed)\/[\w.-]+\/?(?:\?[^#]*)?$|^https:\/\/archive\.org\/download\/.+\.(?:mp4|webm)(?:\?[^#]*)?$/i,mega:/^https:\/\/mega\.nz\/(?:file|embed)\/[\w-]+#[\w-]+$/,dropbox:/^https:\/\/(?:www\.)?dropbox\.com\/(?:s|scl\/fi)\/.+/};
  if(!https_(u)||!patterns[m.provider]||!patterns[m.provider].test(u))e.push('Enlace incompatible');
  if(m.poster&&!https_(m.poster))e.push('Afiche inválido');

@@ -14,11 +14,11 @@ function player(m){
  return null;
 }
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
-function valid(m){return m&&typeof m.title==='string'&&m.title&&m.id&&m.license&&https(m.rightsSource)&&player(m)}
+function valid(m){return m&&typeof m.title==='string'&&m.title&&m.id&&player(m)}
 function play(m,offset=0){
  const p=player(m);if(!p)return;const n=el(p.type);n.src=p.src;n.title=m.title;
  if(p.type==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy='no-referrer'}else{n.controls=true;n.playsInline=true;n.preload='metadata';n.addEventListener('loadedmetadata',()=>{if(offset>0&&Number.isFinite(n.duration))n.currentTime=Math.min(offset,n.duration)},{once:true})}
- $('screen').replaceChildren(n);$('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');$('external').href=m.url;$('rights').href=m.rightsSource;$('player').hidden=false;$('player').scrollIntoView({behavior:'smooth'});
+ $('screen').replaceChildren(n);$('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');$('external').href=m.url;const rights=$('rights');const source=https(m.rightsSource);rights.hidden=!source;if(source)rights.href=source.href;else rights.removeAttribute('href');$('player').hidden=false;$('player').scrollIntoView({behavior:'smooth'});
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function render(){
