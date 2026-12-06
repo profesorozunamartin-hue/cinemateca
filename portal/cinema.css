@@ -123,7 +123,7 @@
 .cinema #screen .player-cover{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;background:#101114;color:#f4f1eb}
 .player-cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:.3;z-index:-3}
 .player-cover:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#08090bed 0%,#08090b66 42%,#08090b4f 70%,#08090bab 100%);z-index:-2}
-.player-cover-mate{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:45%;height:72%;object-fit:contain;opacity:.25;z-index:-1;pointer-events:none}
+.player-cover-mate{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:49%;height:76%;object-fit:contain;opacity:.68;z-index:-1;pointer-events:none}
 .player-cover-brand{position:absolute;top:5%;left:0;right:0;text-align:center;color:#e5cf9f;font-weight:700;letter-spacing:.16em;font-size:clamp(10px,1.5vw,20px)}
 .cinema .player-cover-play{display:grid;place-items:center;width:clamp(42px,8vw,92px);aspect-ratio:1;border-radius:50%;padding:0 0 0 .1em;color:#e9cc94;background:#101114b8;border:1px solid #d6b77cba;font-size:clamp(17px,3.4vw,36px);box-shadow:0 8px 32px #0005;transition:background .2s,transform .2s}
 .cinema .player-cover-play:hover{background:#24211b;transform:scale(1.05)}
@@ -224,3 +224,9 @@
 /* Hide the native scrollbar without disabling scrolling in the genre menu. */
 .cinema .genre-menu-panel{scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-y:contain}
 .cinema .genre-menu-panel::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* CineMATE opening curtain: retain the original cover above the loaded player. */
+.cinema #screen{position:relative}
+.cinema #screen iframe,.cinema #screen video{display:block}
+.cinema #screen .player-cover.player-cover-transition{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:1;transition:opacity .8s ease-in-out}
+.cinema #screen .player-cover.player-cover-transition.player-cover-fading{opacity:0}
