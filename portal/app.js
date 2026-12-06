@@ -110,7 +110,7 @@ function setupShelfObserver(){
 }
 
 function showGenre(key){restoreCatalog();selectedGenre=key;$('search').value='';closeGenreMenu();setSearchOpen(false);render();if(key)$('cartelera').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
-function addShelf(container,title,list,key=null){
+function addShelf(container,title,list,key=null,before=null,repeat=false){
  if(!list.length)return;
  const section=el('section',null,'catalog-shelf'),head=el('div',null,'shelf-head'),heading=el('h3',title,'shelf-title'),actions=el('div',null,'shelf-actions'),rail=el('div',null,'films shelf-rail');
  rail.setAttribute('aria-label',title);rail.tabIndex=0;
@@ -120,31 +120,119 @@ function addShelf(container,title,list,key=null){
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});
  if(key!==null){const all=el('button','Ver todas','shelf-all');all.type='button';all.onclick=()=>showGenre(key);actions.append(all)}
- head.append(heading,actions);for(const m of list)rail.append(filmCard(m));frame.append(rail,prev,next);section.append(head,frame);container.append(section);
+ head.append(heading,actions);for(const m of list)rail.append(filmCard(m));frame.append(rail,prev,next);section.append(head,frame);container.insertBefore(section,before);
  prev.hidden=next.hidden=true;
+ let activated=false;
  const activate=()=>{
-  if(!section.isConnected)return;
+  if(activated||!section.isConnected)return;activated=true;
   section.classList.remove('shelf-pending');
-  if(key!==null&&!revealedShelves.has(key)){
-   revealedShelves.add(key);
+  if(key!==null&&(repeat||!revealedShelves.has(key))){
+   if(!repeat)revealedShelves.add(key);
    if(!reducedMotion.matches)section.classList.add('shelf-enter');
   }
   update();requestAnimationFrame(()=>{if(section.isConnected)update()});if(rowObserver)rowObserver.observe(rail);
  };
  if(key!==null&&shelfObserver){
   section.classList.add('shelf-progressive');
-  if(!revealedShelves.has(key)&&!reducedMotion.matches)section.classList.add('shelf-pending');
+  if((repeat||!revealedShelves.has(key))&&!reducedMotion.matches)section.classList.add('shelf-pending');
   shelfActivation.set(section,activate);
   shelfObserver.observe(section);
   section.addEventListener('focusin',()=>{if(shelfObserver)shelfObserver.unobserve(section);activate()},{once:true});
  }else{
   // First shelf and browsers without IntersectionObserver stay immediately available.
-  if(key!==null)revealedShelves.add(key);
+  if(key!==null&&!repeat)revealedShelves.add(key);
   activate();
  }
-
+ return section;
 }
+
+// A bounded rolling discovery window, below the complete editorial catalog.
+// No new catalog requests; discard only extra rows that have left the viewport.
+const DISCOVERY_LIMIT=6,DISCOVERY_BATCH=2,DISCOVERY_FILMS=12;
+let discovery=null,discoveryFrame=0,lastDiscoveryScroll=window.scrollY;
+function nextDiscoveryGroup(state){
+ if(!state.queue.length){
+  state.queue=randomSample(state.groups,state.groups.length);
+  if(state.queue.length>1&&state.queue[0].key===state.last){
+   const other=state.queue.findIndex(g=>g.key!==state.last);
+   [state.queue[0],state.queue[other]]=[state.queue[other],state.queue[0]];
+  }
+ }
+ const group=state.queue.shift();
+ if(group)state.last=group.key;
+ return group;
+}
+function discoveryMovies(state,group){
+ const list=randomSample(group.movies,DISCOVERY_FILMS);
+ const previous=state.previous.get(group.key);
+ if(list.length>1&&previous===list.map(m=>m.id).join('|'))list.push(list.shift());
+ state.previous.set(group.key,list.map(m=>m.id).join('|'));
+ return list;
+}
+function stopDiscovery(){
+ discovery=null;
+ if(discoveryFrame){cancelAnimationFrame(discoveryFrame);discoveryFrame=0}
+ lastDiscoveryScroll=window.scrollY;
+}
+function discoveryVisible(state){
+ return state===discovery&&state.marker.isConnected&&!document.hidden&&!document.body.classList.contains('film-detail')&&!document.body.classList.contains('catalog-filtered');
+}
+function discardDiscoveryRow(state){
+ const first=state.rows[0];
+ // The fixed catalog is never removed, and a focused or visible extra row is protected.
+ if(!first||first.getBoundingClientRect().bottom>0||first.contains(document.activeElement))return false;
+ const anchor=first.nextElementSibling;
+ const before=anchor?anchor.getBoundingClientRect().top:0;
+ if(shelfObserver)shelfObserver.unobserve(first);
+ const rail=first.querySelector('.shelf-rail');if(rowObserver&&rail)rowObserver.unobserve(rail);
+ first.remove();state.rows.shift();
+ if(anchor&&anchor.isConnected){
+  const delta=anchor.getBoundingClientRect().top-before;
+  if(Math.abs(delta)>0.5)window.scrollBy({top:delta,behavior:'instant'});
+ }
+ lastDiscoveryScroll=window.scrollY;
+ return true;
+}
+function extendDiscovery(state,manual=false){
+ if(!discoveryVisible(state)||state.busy)return;
+ state.busy=true;
+ let firstNew=null;
+ try{
+  for(let i=0;i<DISCOVERY_BATCH;i++){
+   if(state.rows.length>=DISCOVERY_LIMIT&&!discardDiscoveryRow(state))break;
+   const group=nextDiscoveryGroup(state);if(!group)break;
+   const section=addShelf(state.grid,group.label,discoveryMovies(state,group),group.key,state.marker,true);
+   if(section){state.rows.push(section);if(!firstNew)firstNew=section}
+  }
+  if(manual&&firstNew){
+   const target=firstNew.querySelector('.shelf-rail');
+   if(target)target.focus({preventScroll:true});
+   firstNew.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
+  }
+ }finally{state.busy=false;lastDiscoveryScroll=window.scrollY}
+}
+function startDiscovery(grid,groups,last){
+ const eligible=groups.filter(g=>g.key!=='__sin_genero'&&g.movies.length);
+ if(eligible.length<2)return;
+ const marker=el('div',null,'discovery-tail'),more=el('button','Seguir explorando','shelf-all discovery-more');
+ more.type='button';marker.append(more);grid.append(marker);
+ const state={grid,marker,groups:eligible,last,queue:[],previous:new Map(),rows:[],busy:false};
+ // Seed the first cycle with the existing order so repeated rows vary immediately.
+ for(const g of eligible)state.previous.set(g.key,g.movies.slice(0,DISCOVERY_FILMS).map(m=>m.id).join('|'));
+ discovery=state;lastDiscoveryScroll=window.scrollY;
+ more.onclick=()=>extendDiscovery(state,true);
+}
+window.addEventListener('scroll',()=>{
+ const current=window.scrollY,down=current>lastDiscoveryScroll;lastDiscoveryScroll=current;
+ const state=discovery;
+ if(!down||!state||discoveryFrame||!discoveryVisible(state))return;
+ discoveryFrame=requestAnimationFrame(()=>{
+  discoveryFrame=0;
+  if(discoveryVisible(state)&&state.marker.getBoundingClientRect().top<window.innerHeight+240)extendDiscovery(state);
+ });
+},{passive:true});
 function render(){
+ stopDiscovery();
  if(rowObserver)rowObserver.disconnect();
  setupShelfObserver();
  rowObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
@@ -157,7 +245,9 @@ function render(){
  if(!list.length)return;
  // Apps Script returns rows in insertion order; take the last twenty catalog entries.
  addShelf(grid,'Agregadas recientemente',movies.slice(-20).reverse());
- for(const group of homeGroups(list))addShelf(grid,group.label,group.movies,group.key);
+ const groups=homeGroups(list);
+ for(const group of groups)addShelf(grid,group.label,group.movies,group.key);
+ startDiscovery(grid,groups,groups.at(-1)?.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=8000,HERO_TRANSITION=800,HERO_LIMIT=8;

@@ -246,3 +246,9 @@
 .cinema #screen iframe,.cinema #screen video{position:relative;z-index:0}
 .cinema #screen .player-cover.player-cover-transition{z-index:10}
 .cinema #screen .player-cover-transition .player-cover-play[hidden]{display:none!important}
+
+/* Endless discovery: only the bounded extra window is recycled. */
+.cinema .catalog-shelves{overflow-anchor:none}
+.cinema .discovery-tail{display:flex;justify-content:center;min-height:24px}
+.cinema .discovery-more{color:var(--muted);font-size:12px}
+.cinema .discovery-more:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
