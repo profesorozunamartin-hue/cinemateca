@@ -1,0 +1,1 @@
+window.CM_OPENING=[];
