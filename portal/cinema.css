@@ -290,7 +290,7 @@
 @media(prefers-reduced-motion:reduce){.player-cover-loading-dot:nth-child(2),.player-cover-loading-dot:nth-child(3){animation:none;opacity:1}}
 
 /* Desktop dragging and a paint-synchronized fallback for the original lateral slide. */
-.cinema .showcase .hero-slide.hero-slide-css-motion{transition:transform .8s cubic-bezier(.45,0,.55,1)!important}
+.cinema .showcase .hero-slide.hero-slide-css-motion{transition:transform 1.2s cubic-bezier(.42,0,.58,1)!important}
 @media(any-pointer:fine){.cinema .showcase{cursor:grab;user-select:none;-webkit-user-select:none}.cinema .showcase.hero-mouse-dragging{cursor:grabbing}.cinema .showcase a,.cinema .showcase button{cursor:pointer}.cinema .showcase img{-webkit-user-drag:none}}
 
 /* Panoramic artwork is confined to the hero, without changing its dimensions or transitions. */
