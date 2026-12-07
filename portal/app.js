@@ -92,7 +92,7 @@ function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u0
 function searchText(value){return normalize(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
 function matchesSearch(m,query){
  const terms=searchText(query).split(/\s+/).filter(Boolean);
- const haystack=searchText([m.title,m.director,m.year,m.genre,m.synopsis].filter(Boolean).join(' '));
+ const haystack=searchText([m.title,m.director,m.year,m.genre].filter(Boolean).join(' '));
  return terms.every(term=>haystack.includes(term));
 }
 function genreKey(value){return normalize(value).trim().replace(/\s+/g,' ')}
