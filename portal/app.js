@@ -93,7 +93,14 @@ function genreKey(value){return normalize(value).trim().replace(/\s+/g,' ')}
 function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,' ');return label?label[0].toLocaleUpperCase('es')+label.slice(1):'Sin género'}
 function movieGenres(m){const seen=new Set();return String(m.genre||'').split(/[,;|·]+/).map(s=>s.trim()).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true})}
 function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
-function filmCard(m){const card=el('article',null,'film'),poster=el('div',m.title,'poster'),details=el('div',null,'details');if(https(m.poster)){const img=el('img');img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.alt='Afiche de '+m.title;img.src=m.poster;img.onerror=()=>img.remove();poster.append(img)}poster.tabIndex=0;poster.setAttribute('role','button');poster.setAttribute('aria-label','Ver '+m.title);poster.onclick=()=>play(m);poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(m)}};details.append(el('h3',m.title),el('p',[m.year,m.genre,m.duration?m.duration+' min':''].filter(Boolean).join(' · ')),el('p',m.director||''));const b=el('button','Ver película','primary');b.onclick=()=>play(m);details.append(b);card.append(poster,details);return card}
+function filmCard(m){
+ const card=el('article',null,'film'),poster=el('div',null,'poster'),details=el('div',null,'details');
+ if(https(m.poster)){const img=el('img');img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.alt='';img.src=m.poster;img.onerror=()=>img.remove();poster.append(img)}
+ poster.tabIndex=0;poster.setAttribute('role','button');poster.setAttribute('aria-label','Ver película: '+m.title);
+ poster.onclick=()=>play(m);poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(m)}};
+ details.append(el('h3',m.title),el('p',[m.year,m.genre,m.duration?m.duration+' min':''].filter(Boolean).join(' · ')));
+ card.append(poster,details);return card;
+}
 // Keep the navigation alphabetical; editorial order applies only to home shelves.
 const EDITORIAL_GENRES=['cine negro','western','terror'];
 const homeGenreOrder=[],revealedShelves=new Set();
@@ -543,4 +550,32 @@ $('retry').onclick=()=>init(true);
 $('close').onclick=()=>{restoreCatalog();$('cartelera').scrollIntoView()};
 $('shareFilm').onclick=shareCurrentFilm;
 window.addEventListener('popstate',syncRoute);
+// Direction-aware header: keep the original header in normal layout, never shift the catalog.
+function smartHeader(){
+ const header=document.querySelector('.masthead');if(!header)return;
+ const root=document.body;
+ let lastY=Math.max(0,window.scrollY),direction=0,distance=0,frame=0;
+ const show=()=>{header.classList.remove('cm-header-away');distance=0;direction=0};
+ const pinned=()=>root.classList.contains('film-detail')||root.classList.contains('cm-account-view')||root.classList.contains('cm-login-open')||!$('genreMenu').hidden||!$('searchPanel').hidden||!!header.querySelector('[aria-expanded="true"]')||!!header.querySelector(':focus-visible');
+ const update=()=>{
+  frame=0;
+  const y=Math.max(0,window.scrollY),delta=y-lastY;lastY=y;
+  if(y<=8||pinned()){show();return}
+  if(!delta)return;
+  const next=delta>0?1:-1;
+  if(next!==direction){direction=next;distance=0}
+  distance+=Math.abs(delta);
+  if(next<0&&distance>=9){header.classList.remove('cm-header-away');distance=0}
+  else if(next>0&&y>Math.max(32,header.offsetHeight*.6)&&distance>=18){header.classList.add('cm-header-away');distance=0}
+ };
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ header.classList.add('cm-smart-header');
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',()=>{lastY=Math.max(0,window.scrollY);show()},{passive:true});
+ header.addEventListener('focusin',show);
+ header.addEventListener('pointerdown',show);
+ window.addEventListener('cinemate:detail',()=>{lastY=Math.max(0,window.scrollY);show()});
+ window.addEventListener('popstate',show);
+}
+smartHeader();
 init();
