@@ -325,8 +325,10 @@ function preparePoster(url){
 // Panoramic art is optional. Never wait for it before presenting or moving a slide.
 const heroBackdrops=new Map(),heroBackdropRequests=new Map();let heroBackdropsDisabled=false;
 function heroArtKey(m){return JSON.stringify([String(m.id),m.title,m.year,m.director])}
-function wideArt(m){return heroBackdrops.get(heroArtKey(m))||''}
+function storedWideArt(m){const u=https(m?.backdrop);return u&&u.hostname==='image.tmdb.org'&&/^\/t\/p\/w1280\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(u.pathname)?u.href:''}
+function wideArt(m){return storedWideArt(m)||heroBackdrops.get(heroArtKey(m))||''}
 function markTMDB(){const credits=$('tmdbCredits');if(credits)credits.hidden=false}
+function creditCatalogArt(list){if(list.some(m=>https(m.poster)?.hostname==='image.tmdb.org'||storedWideArt(m)))markTMDB()}
 function setHeroArt(img,m,wide=''){
  const fallback=https(m.poster)?m.poster:'';
  img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');delete img.dataset.cmWide;
@@ -348,7 +350,7 @@ function refreshHeroBackdrop(){
 }
 function requestHeroBackdrop(m){
  const key=heroArtKey(m);
- if(heroBackdropsDisabled||heroBackdropRequests.has(key))return;
+ if(storedWideArt(m)||heroBackdropsDisabled||heroBackdropRequests.has(key))return;
  const task=(async()=>{
   try{
    const url=new URL('/api/backdrop',location.origin);url.searchParams.set('id',String(m.id));url.searchParams.set('v',String(m.year||'')+'-'+String(m.title||''));
@@ -506,14 +508,14 @@ function hideStartup(){
  splash.classList.add('startup-leaving');splashTimer=setTimeout(()=>{splash.hidden=true;splash.classList.remove('startup-leaving')},280);
 }
 function installCatalog(data){
- movies=data.movies;catalogReady=true;genres();
+ movies=data.movies;creditCatalogArt(movies);catalogReady=true;genres();
  if(routeId()!==null){render();syncRoute()}
  else{restoreCatalog(null);heroStarted=true;hero.hidden=false;feature();render()}
  window.dispatchEvent(new Event('cinemate:catalog'));
 }
 function applyPendingCatalog(){
  if(!pendingCatalog)return false;
- movies=pendingCatalog.movies;pendingCatalog=null;catalogReady=true;genres();hero.hidden=false;feature();return true;
+ movies=pendingCatalog.movies;creditCatalogArt(movies);pendingCatalog=null;catalogReady=true;genres();hero.hidden=false;feature();return true;
 }
 async function refreshLocalCatalog(previous){
  try{
@@ -525,7 +527,7 @@ async function refreshLocalCatalog(previous){
   const byId=new Map(fresh.movies.map(m=>[String(m.id),m]));
   const sameHero=heroMovies.every(m=>JSON.stringify(byId.get(String(m.id)))===JSON.stringify(m));
   if(sameHero&&routeId()===null&&!selectedGenre&&!$('search').value&&window.scrollY<80&&!heroMoving&&!heroTouch&&!heroDrag&&!heroPress&&!heroFocused&&$('searchPanel').hidden&&$('genreMenu').hidden&&!document.hidden){
-   movies=fresh.movies;pendingCatalog=null;genres();render();
+   movies=fresh.movies;creditCatalogArt(movies);pendingCatalog=null;genres();render();
   }
  }catch{/* Keep the already usable catalog when the refresh fails. */}
 }
