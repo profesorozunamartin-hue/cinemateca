@@ -81,7 +81,7 @@ function issues_(m){
  return e;
 }
 function publicCatalog_(){
- const ids=new Set(),now=Date.now(),art=tmdbRecords_();
+ const ids=new Set(),now=Date.now();let art=new Map();try{art=tmdbRecords_()}catch(err){console.warn('Imágenes TMDB no disponibles: '+String(err.message||err))}
  return rows_().filter(({m})=>{if(m.published!==true||issues_(m).length||m.expiresAt&&m.expiresAt.getTime()<=now||ids.has(String(m.id)))return false;ids.add(String(m.id));return true}).map(({m})=>({id:String(m.id),title:String(m.title),year:String(m.year||''),director:String(m.director||''),genre:String(m.genre||''),duration:Number(m.duration)||0,synopsis:String(m.synopsis||''),poster:String(m.poster||''),provider:String(m.provider),url:String(m.url),license:String(m.license),rightsSource:String(m.rightsSource),featured:m.featured===true,channel:m.channel===true,order:Number(m.order)||0,playerCover:m.playerCover===true,...tmdbPublicArt_(m,art)}));
 }
 function doGet(e){
