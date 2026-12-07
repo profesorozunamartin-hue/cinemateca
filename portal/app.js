@@ -576,7 +576,7 @@ function smartHeader(){
   expandTimer=setTimeout(()=>{
    expandTimer=0;
    if(window.scrollY<=8&&compact())normal();
-  },380);
+  },450);
  };
  const special=()=>root.classList.contains('film-detail')||root.classList.contains('cm-account-view')||root.classList.contains('cm-auth-view');
  const pinned=()=>root.classList.contains('cm-login-open')||!$('genreMenu').hidden||!$('searchPanel').hidden||!!header.querySelector('[aria-expanded="true"]')||!!header.querySelector(':focus-visible');
