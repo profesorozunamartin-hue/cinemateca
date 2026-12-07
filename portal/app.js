@@ -296,7 +296,7 @@ function render(){
  startDiscovery(grid,groups,groups.at(-1)?.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=8000,HERO_TRANSITION=800,HERO_LIMIT=8;
+const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=6000,HERO_TRANSITION=800,HERO_LIMIT=8;
 let heroMovies=[],heroIndex=0,heroPaused=reducedMotion.matches,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
 function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
 function armHero(delay=HERO_INTERVAL){heroNextAt=Date.now()+(typeof delay==='number'?delay:HERO_INTERVAL)}
