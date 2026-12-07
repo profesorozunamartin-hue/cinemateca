@@ -46,6 +46,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  }else{n.controls=true;n.playsInline=true;n.preload='metadata';n.src=p.src;n.addEventListener('loadedmetadata',()=>{if(offset>0&&Number.isFinite(n.duration))n.currentTime=Math.min(offset,n.duration)},{once:true})}
  if(cover){screen.prepend(n);readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS)}else screen.replaceChildren(n);
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
+ window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));
 }
 function makePlayerCover(m,p,offset){
  const cover=el('div',null,'player-cover');
@@ -69,9 +70,10 @@ function setDetailMode(on){document.body.classList.toggle('film-detail',on);if(o
 function restoreCatalog(path='/'){
  const wasDetail=document.body.classList.contains('film-detail');
  if(wasDetail){detailMovie=null;$('screen').replaceChildren();$('screen').hidden=false;$('player').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;document.body.classList.remove('film-detail');document.title='CineMATE';if(path&&routeId()!==null)history.pushState(null,'',path);if(catalogReady&&!heroStarted){heroStarted=true;feature()}armHero()}
+ window.dispatchEvent(new Event('cinemate:detail'));
  return wasDetail;
 }
-function detailError(message){setDetailMode(true);detailMovie=null;$('screen').replaceChildren();$('screen').hidden=true;$('watchTitle').textContent='Película no disponible';$('watchInfo').textContent=message;$('rights').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;$('player').hidden=false;document.title='Película no disponible | CineMATE'}
+function detailError(message){setDetailMode(true);detailMovie=null;$('screen').replaceChildren();$('screen').hidden=true;$('watchTitle').textContent='Película no disponible';$('watchInfo').textContent=message;$('rights').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;$('player').hidden=false;document.title='Película no disponible | CineMATE';window.dispatchEvent(new Event('cinemate:detail'))}
 function syncRoute(){const id=routeId();if(id===null){restoreCatalog(null);return}if(!catalogReady)return;const m=movies.find(x=>String(x.id)===id);if(m)play(m,0,false);else detailError('Esta película ya no está disponible en el catálogo.')}
 async function shareCurrentFilm(){if(!detailMovie)return;const m=detailMovie,url=new URL(filmPath(m),location.origin).href;const status=$('shareStatus');status.hidden=true;
  if(navigator.share){try{await navigator.share({title:m.title+' | CineMATE',url});return}catch(e){if(e.name==='AbortError')return}}
@@ -84,7 +86,7 @@ function play(m,offset=0,navigate=true){
  detailMovie=m;setDetailMode(true);$('screen').hidden=false;$('shareFilm').hidden=false;$('shareStatus').hidden=true;document.title=m.title+(m.year?' ('+m.year+')':'')+' | CineMATE';
  // The CineMATE opening cover is mandatory for every movie, including legacy entries.
  $('screen').replaceChildren(makePlayerCover(m,p,offset));
- $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');const rights=$('rights');const source=https(m.rightsSource);rights.hidden=!source;if(source)rights.href=source.href;else rights.removeAttribute('href');$('player').hidden=false;window.scrollTo({top:0,behavior:'instant'});
+ $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');const rights=$('rights');const source=https(m.rightsSource);rights.hidden=!source;if(source)rights.href=source.href;else rights.removeAttribute('href');$('player').hidden=false;window.dispatchEvent(new Event('cinemate:detail'));window.scrollTo({top:0,behavior:'instant'});
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function genreKey(value){return normalize(value).trim().replace(/\s+/g,' ')}
