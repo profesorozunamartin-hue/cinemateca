@@ -231,3 +231,28 @@
 .cinema .cm-save-notice{position:fixed;z-index:100;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;padding:14px 20px;background:#252a32;color:#f5e7e7;border:1px solid #936565;border-radius:9px;box-shadow:0 8px 32px #0007;font:500 14px/1.5 system-ui,sans-serif;text-align:center}
 .cinema .cm-save-notice[hidden]{display:none!important}
 @media(max-width:600px){.cinema .cm-save-notice{bottom:calc(82px + env(safe-area-inset-bottom,0px))}}
+
+
+/* Login only: a compact, native dialog over the existing CineMATE home. */
+.cinema.cm-login-open{overflow:hidden}
+.cinema .cm-login-dialog{box-sizing:border-box;position:fixed;inset:0;width:min(460px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid #424956;border-radius:16px;background:linear-gradient(150deg,#222831,#191c22 65%);color:var(--text);box-shadow:0 24px 90px #000b;overflow:auto;overscroll-behavior:contain;color-scheme:dark}
+.cinema .cm-login-dialog:not([open]){display:none}
+.cinema .cm-login-dialog::backdrop{background:#070a0fc2;backdrop-filter:blur(3px)}
+.cinema .cm-login-dialog .cm-page[data-page=login]{position:relative;box-sizing:border-box;width:100%;max-width:none;min-height:0;margin:0;padding:26px 30px 28px}
+.cinema .cm-login-dialog .cm-page-back{position:absolute;top:9px;right:10px;width:40px;height:40px;display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent;border-radius:50%;font:400 27px/1 system-ui,sans-serif;color:#aeb6c2}
+.cinema .cm-login-dialog .cm-page-back:hover{background:#ffffff0b;color:var(--gold)}
+.cinema .cm-login-dialog .cm-page-body{gap:12px}
+.cinema .cm-login-dialog .cm-page-heading{gap:10px;padding:1px 0 2px}
+.cinema .cm-login-dialog .cm-brand img{width:55px;height:61px}
+.cinema .cm-login-dialog .cm-brand-name{font:700 33px/1.1 Georgia,serif;letter-spacing:-.6px}
+.cinema .cm-login-dialog .cm-page-heading h2{font-size:27px;letter-spacing:-.5px}
+.cinema .cm-login-dialog .cm-form{padding:0;gap:12px;background:none;border:0;border-radius:0}
+.cinema .cm-login-dialog .cm-form input{margin-top:6px;min-height:46px;padding:10px 13px}
+.cinema .cm-login-dialog .cm-form .primary{margin:0;min-height:48px}
+.cinema .cm-login-dialog .cm-password-toggle{padding-top:6px;min-height:30px}
+.cinema .cm-login-dialog .cm-create-account{padding-top:12px;gap:8px}
+.cinema .cm-login-dialog .cm-page-body>.cm-link{padding:4px 2px;min-height:30px}
+.cinema .cm-login-dialog .cm-notice{margin:0}
+.cinema .cm-login-dialog .cm-notice.cm-error{background:#8b30301c;border:1px solid #a653534f;border-radius:8px;padding:10px}
+@media(max-width:600px){.cinema .cm-login-dialog .cm-page[data-page=login]{padding:23px 22px 24px}.cinema .cm-login-dialog .cm-brand-name{font-size:30px}.cinema .cm-login-dialog .cm-page-heading h2{font-size:25px}}
+@media(max-height:530px){.cinema .cm-login-dialog .cm-page[data-page=login]{padding-top:20px}.cinema .cm-login-dialog .cm-brand img{width:41px;height:46px}}
