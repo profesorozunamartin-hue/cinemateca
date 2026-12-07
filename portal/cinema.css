@@ -329,10 +329,22 @@
  .cinema #grid .film>.poster:after{top:8px;right:8px;width:32px;height:32px;font-size:12px}
  .cinema #grid .catalog-shelf.shelf-progressive{contain-intrinsic-block-size:auto clamp(240px,80vw,350px)}
 }
-/* Direction-aware sticky header, with its original height reserved by normal flow. */
-.cinema .masthead.cm-smart-header{position:sticky;top:0;z-index:40;transform:translateY(0);transition:transform .28s cubic-bezier(.22,.7,.25,1);will-change:transform}
-.cinema .masthead.cm-smart-header.cm-header-away{transform:translateY(calc(-100% - 12px));pointer-events:none}
-.cinema .masthead.cm-smart-header:focus-within:has(:focus-visible){transform:translateY(0);pointer-events:auto}
-.cinema.film-detail .masthead.cm-smart-header,.cinema.cm-account-view .masthead.cm-smart-header,.cinema.cm-login-open .masthead.cm-smart-header{transform:translateY(0);pointer-events:auto}
+/* Preserve the original masthead at the top. Only the floating variant shrinks. */
+.cinema .masthead.cm-smart-header{position:relative;z-index:40}
+.cinema .cm-header-space{display:none;flex:none;pointer-events:none}
+.cinema .masthead.cm-header-compact+.cm-header-space{display:block}
+.cinema.cm-auth-view .cm-header-space{display:none!important}
+.cinema .masthead.cm-smart-header.cm-header-compact{position:fixed;inset:0 0 auto;z-index:40;transform:translate3d(0,0,0);transition:transform .42s cubic-bezier(.22,.8,.25,1);will-change:transform;box-shadow:0 8px 26px #0005}
+.cinema .masthead.cm-header-compact.cm-header-away{transform:translate3d(0,calc(-100% - 24px),0);pointer-events:none}
+.cinema .masthead.cm-header-compact.cm-header-arming{transition:none!important}
+.cinema .masthead.cm-header-compact:focus-within:has(:focus-visible){transform:translate3d(0,0,0);pointer-events:auto}
+.cinema .masthead.cm-header-compact .nav{min-height:84px;padding-block:7px}
+.cinema .masthead.cm-header-compact .brand-mark{width:64px;height:70px}
+.cinema .masthead.cm-header-compact .logo span{font-size:clamp(32px,3.2vw,42px);letter-spacing:-1px}
+@media(max-width:720px){
+ .cinema .masthead.cm-header-compact .nav{min-height:0;padding-block:5px;gap:2px}
+ .cinema .masthead.cm-header-compact .brand-mark{width:47px;height:51px}
+ .cinema .masthead.cm-header-compact .logo span{font-size:clamp(29px,7.5vw,36px)}
+}
 .cinema #cartelera,.cinema #hero{scroll-margin-top:12px}
-@media(prefers-reduced-motion:reduce){.cinema .masthead.cm-smart-header,.cinema #grid .film{transition:none}}
+@media(prefers-reduced-motion:reduce){.cinema .masthead.cm-smart-header,.cinema .masthead.cm-smart-header.cm-header-compact,.cinema #grid .film{transition:none}}
