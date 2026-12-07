@@ -95,7 +95,7 @@ function movieGenres(m){const seen=new Set();return String(m.genre||'').split(/[
 function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
 function filmCard(m){
  const card=el('article',null,'film'),poster=el('div',null,'poster'),details=el('div',null,'details');
- if(https(m.poster)){const img=el('img');img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.alt='';img.src=m.poster;img.onerror=()=>img.remove();poster.append(img)}
+ if(https(m.poster)){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';const art=https(m.poster);if(art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[342,500,780].map(w=>m.poster.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width: 600px) 55vw, (max-width: 1000px) 33vw, 25vw';img.src=m.poster.replace('/w780/','/w500/')}else img.src=m.poster;img.onerror=()=>img.remove();poster.append(img)}
  poster.tabIndex=0;poster.setAttribute('role','button');poster.setAttribute('aria-label','Ver película: '+m.title);
  poster.onclick=()=>play(m);poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(m)}};
  details.append(el('h3',m.title),el('p',[m.year,m.genre,m.duration?m.duration+' min':''].filter(Boolean).join(' · ')));
@@ -296,7 +296,7 @@ function render(){
  startDiscovery(grid,groups,groups.at(-1)?.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=3000,HERO_TRANSITION=800,HERO_LIMIT=8;
+const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=6000,HERO_TRANSITION=1200,HERO_LIMIT=8;
 let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
 function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
 function heroHasKeyboardFocus(){const active=document.activeElement;return heroFocused&&!!active&&(hero.contains(active)||controls.contains(active))&&active.matches(':focus-visible')}
@@ -313,17 +313,32 @@ function syncDots(){
 }
 let heroMoving=false;
 const heroDesktop=window.matchMedia('(any-pointer: fine)');
-// A deliberate desktop navigation uses the requested slide even when system animations are reduced.
-function heroShouldSlide(manual){return !reducedMotion.matches||(manual&&heroDesktop.matches)}
+// Explicit slideshow motion, scoped to the carousel; other reduced-motion settings remain intact.
 const heroFrame=()=>new Promise(resolve=>{const timer=setTimeout(resolve,100);requestAnimationFrame(()=>{clearTimeout(timer);resolve()})});
-function heroWaitForMotion(a,b){
- return new Promise(resolve=>{const timer=setTimeout(resolve,HERO_TRANSITION+150);Promise.allSettled([a.finished,b.finished]).then(()=>{clearTimeout(timer);resolve()})});
+function heroWaitForMotion(incoming,move){
+ return new Promise(resolve=>{
+  const done=()=>{clearTimeout(timer);incoming.removeEventListener('transitionend',onEnd);resolve()};
+  const onEnd=e=>{if(e.target===incoming&&e.propertyName==='transform')done()};
+  const timer=setTimeout(done,HERO_TRANSITION+150);
+  incoming.addEventListener('transitionend',onEnd);move();
+ });
 }
-const posterCache=new Map();
-function preparePoster(url){
- if(!https(url))return Promise.resolve(false);
+const posterCache=new Map(),readyHeroImages=new Set();
+function heroImageSource(url){
+ const u=https(url);if(!u)return '';
+ if(u.hostname==='image.tmdb.org'&&/^\/t\/p\/w1280\//.test(u.pathname)&&window.matchMedia('(max-width:600px)').matches)u.pathname=u.pathname.replace('/w1280/','/w780/');
+ return u.href;
+}
+function preparePoster(url,priority='auto'){
+ url=heroImageSource(url);if(!url)return Promise.resolve(false);
  if(posterCache.has(url))return posterCache.get(url);
- const image=new Image();image.fetchPriority='low';const ready=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false);image.src=url;if(image.complete)resolve(image.naturalWidth>0)});
+ const image=new Image();image.fetchPriority=priority;image.decoding='async';
+ const ready=new Promise(resolve=>{
+  let done=false;
+  const finish=ok=>{if(done)return;done=true;if(ok)readyHeroImages.add(url);resolve(ok)};
+  const loaded=()=>{if(typeof image.decode==='function')image.decode().then(()=>finish(true),()=>finish(image.naturalWidth>0));else finish(true)};
+  image.onload=loaded;image.onerror=()=>finish(false);image.src=url;if(image.complete){if(image.naturalWidth)loaded();else finish(false)}
+ });
  posterCache.set(url,ready);return ready;
 }
 // Panoramic art is optional. Never wait for it before presenting or moving a slide.
@@ -334,7 +349,7 @@ function wideArt(m){return storedWideArt(m)||heroBackdrops.get(heroArtKey(m))||'
 function markTMDB(){const credits=$('tmdbCredits');if(credits)credits.hidden=false}
 function creditCatalogArt(list){if(list.some(m=>https(m.poster)?.hostname==='image.tmdb.org'||storedWideArt(m)))markTMDB()}
 function setHeroArt(img,m,wide=''){
- const fallback=https(m.poster)?m.poster:'';
+ const fallback=heroImageSource(m.poster);wide=heroImageSource(wide);
  img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');delete img.dataset.cmWide;
  img.dataset.cmHeroKey=heroArtKey(m);
  const show=(url,isWide)=>{
@@ -344,13 +359,14 @@ function setHeroArt(img,m,wide=''){
   img.onerror=()=>{if(isWide&&fallback&&fallback!==url){show(fallback,false)}else img.hidden=true};
   img.src=url;if(img.complete&&img.naturalWidth)img.hidden=false;
  };
- show(wide||fallback,!!wide);
+ const useWide=!!wide&&(readyHeroImages.has(wide)||!fallback||!readyHeroImages.has(fallback));
+ show(useWide?wide:fallback,useWide);
 }
 function refreshHeroBackdrop(){
  if(heroMoving||heroDrag||heroTouch||heroPress)return;
  const m=heroMovies[heroIndex],slide=$('heroSlide');if(!m||!slide)return;
  const img=slide.querySelector('[id="heroImage"]'),wide=wideArt(m);
- if(wide&&img&&img.dataset.cmHeroKey===heroArtKey(m)&&img.dataset.cmWide!=='1')setHeroArt(img,m,wide);
+ if(wide&&img&&img.dataset.cmHeroKey===heroArtKey(m)&&img.hidden&&(!img.getAttribute('src')||(img.complete&&!img.naturalWidth)))setHeroArt(img,m,wide);
 }
 function requestHeroBackdrop(m){
  const key=heroArtKey(m);
@@ -369,7 +385,11 @@ function requestHeroBackdrop(m){
  })();
  heroBackdropRequests.set(key,task);
 }
-function preloadNext(){if(heroMovies.length>1){for(const m of [heroMovies[(heroIndex+1)%heroMovies.length],heroMovies[(heroIndex+heroMovies.length-1)%heroMovies.length]]){preparePoster(wideArt(m)||m.poster);requestHeroBackdrop(m)}}}
+function preloadNext(){
+ if(heroMovies.length<2)return;
+ const upcoming=[heroMovies[(heroIndex+1)%heroMovies.length],heroMovies[(heroIndex+2)%heroMovies.length],heroMovies[(heroIndex+heroMovies.length-1)%heroMovies.length]];
+ upcoming.forEach((m,i)=>{const wide=wideArt(m);preparePoster(wide||m.poster,i===0?'high':'low');if(!wide)requestHeroBackdrop(m)});
+}
 
 function fillHero(slide,m){
  const at=id=>slide.querySelector('[id="'+id+'"]');
@@ -389,37 +409,20 @@ async function selectHero(index,manual=false,direction=1){
  const m=heroMovies[next],old=$('heroSlide');
  try{
   if(!manual&&(heroPaused||heroHasKeyboardFocus()||heroTouch||heroDrag||heroPress||document.hidden))return;
-  // Never block a gesture on a network response or image decoding. The poster appears when ready.
+  // Both complete slides move together, including the final-to-first wrap.
   const incoming=old.cloneNode(true);fillHero(incoming,m);
-  const canSlide=heroShouldSlide(manual);
+  const from='translate3d('+(direction*100)+'%,0,0)',to='translate3d('+(-direction*100)+'%,0,0)',center='translate3d(0,0,0)';
   old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
   old.setAttribute('aria-hidden','true');old.inert=true;old.classList.add('hero-slide-outgoing');
   incoming.setAttribute('aria-hidden','true');incoming.inert=true;incoming.classList.add('hero-slide-incoming');
-  if(canSlide)incoming.style.transform='translate3d('+(direction*100)+'%,0,0)';
+  old.style.transform=center;incoming.style.transform=from;
   hero.append(incoming);
-  if(canSlide){
-   const from='translate3d('+(direction*100)+'%,0,0)',to='translate3d('+(-direction*100)+'%,0,0)',center='translate3d(0,0,0)';
-   // Commit the initial positions before starting both slides together; no network wait.
-   await heroFrame();await heroFrame();
-   let a,b;
-   try{
-    if(typeof old.animate!=='function'||typeof incoming.animate!=='function')throw Error('CSS fallback');
-    const options={duration:HERO_TRANSITION,easing:'cubic-bezier(.45,0,.55,1)',fill:'both'};
-    a=old.animate([{transform:center},{transform:to}],options);
-    b=incoming.animate([{transform:from},{transform:center}],options);
-    // Let the browser set the start times on its next paint.
-    await heroWaitForMotion(a,b);
-   }catch{
-    a?.cancel();b?.cancel();
-    old.style.transform=center;incoming.style.transform=from;
-    old.classList.add('hero-slide-css-motion');incoming.classList.add('hero-slide-css-motion');
-    void incoming.offsetWidth;
-    await heroFrame();
-    old.style.transform=to;incoming.style.transform=center;
-    await new Promise(resolve=>setTimeout(resolve,HERO_TRANSITION+50));
-   }
-   old.remove();incoming.style.transform='';incoming.classList.remove('hero-slide-incoming','hero-slide-css-motion');a?.cancel();b?.cancel();
-  }else{old.remove();incoming.classList.remove('hero-slide-incoming')}
+  // Flush the starting positions before attaching the transition.
+  void incoming.offsetWidth;await heroFrame();await heroFrame();
+  old.classList.add('hero-slide-css-motion');incoming.classList.add('hero-slide-css-motion');
+  void incoming.offsetWidth;
+  await heroWaitForMotion(incoming,()=>{old.style.transform=to;incoming.style.transform=center});
+  old.remove();incoming.classList.remove('hero-slide-incoming','hero-slide-css-motion');incoming.style.transform='';
   incoming.inert=false;incoming.removeAttribute('aria-hidden');heroIndex=next;syncDots();preloadNext();
  }finally{heroMoving=false;armHero();refreshHeroBackdrop()}
 }
@@ -430,7 +433,7 @@ function randomSample(list,limit){
 }
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
 async function feature(){
- stopHero();posterCache.clear();heroMovies=randomSample(movies,HERO_LIMIT);heroIndex=0;dots.replaceChildren();controls.hidden=true;
+ stopHero();heroMovies=randomSample(movies,HERO_LIMIT);heroIndex=0;dots.replaceChildren();controls.hidden=true;
  if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
  if(!heroMovies.length){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return}
  showHero();
@@ -505,7 +508,7 @@ async function fetchPublicCatalog(retry=false){
 function showStartup(){
  const splash=$('startupSplash');clearTimeout(splashTimer);splash.classList.remove('startup-leaving');splash.hidden=false;
  // The lightweight icon is shown immediately; the large image replaces it when ready.
- const image=new Image();image.onload=()=>{if(!splash.hidden)$('startupMark').src=image.src};image.src='/mate-transparent-hd.webp';
+ // Use the existing lightweight icon; don't compete with catalog/hero downloads.
 }
 function hideStartup(){
  const splash=$('startupSplash');if(splash.hidden)return;clearTimeout(splashTimer);
