@@ -59,6 +59,7 @@ function show(page){
  generation++;currentPage=page;body.replaceChildren();status('');surface.dataset.page=page;
  const heading=node('h2',({login:'Iniciar sesión',register:'Creá tu cuenta',recover:'Recuperá tu contraseña',reset:'Creá una nueva contraseña',verify:'Verificá tu cuenta',library:'Mis pelis',report:'Informar de un problema',account:'Mi cuenta',privacy:'Tu privacidad'})[page]||'CineMATE');
  heading.id='cm-page-title';
+ if(page==='library')return;
  if(page==='report'){body.append(heading);return}
  const mast=node('div',undefined,'cm-page-heading');
  const brand=node('div',undefined,'cm-brand'),mark=node('img');mark.src='/mate-transparent-icon.webp';mark.alt='';mark.width=64;mark.height=70;
@@ -102,9 +103,9 @@ async function verify(token){
 }
 function privacy(){open('privacy');description('El registro es opcional. Si creás una cuenta, se guarda tu nombre, usuario, correo, credenciales protegidas, películas guardadas, selecciones de reproducción y días de acceso. Usamos estos datos para tu cuenta, recomendaciones y estadísticas del servicio. No se almacena el vídeo ni el minuto de reproducción.');description('Podés solicitar ayuda o la eliminación de tu cuenta escribiendo a martinozuna.autor@gmail.com.');link('Volver',user?accountPage:register)}
 function genres(m){return String(m.genre||'').toLowerCase().split(/[,;|·]+/).map(x=>x.trim()).filter(Boolean)}
-function shelf(title,items,options={}){
+function shelf(title,items,options={},target=body){
  if(!items.length)return;
- const section=node('section',undefined,'cm-shelf'),head=node('div',undefined,'cm-shelf-heading');head.append(node('h3',title),node('span',String(items.length),'cm-count'));section.append(head);
+ const section=node('section',undefined,'cm-shelf');if(title){const head=node('div',undefined,'cm-shelf-heading');head.append(node('h3',title));section.append(head)}
  const grid=node('div',undefined,'cm-cards');
  for(const m of items){
   const wrap=node('article',undefined,'cm-film-card');
@@ -120,34 +121,78 @@ function shelf(title,items,options={}){
   if(options.saved){const remove=button('×',async()=>{remove.disabled=true;try{library=(await api('save',{id:String(m.id),saved:false})).library;refreshButtons();drawLibrary()}catch(e){status(e.message,true);remove.disabled=false}},'cm-remove');remove.setAttribute('aria-label','Quitar '+m.title+' de Mis pelis');remove.title='Quitar de Mis pelis';wrap.append(remove)}
   grid.append(wrap);
  }
- section.append(grid);body.append(section);
+ section.append(grid);target.append(section);
 }
-function emptyLibrary(){
- const empty=node('div',undefined,'cm-empty'),mark=node('img');mark.src='/mate-transparent-icon.webp';mark.alt='';mark.width=96;mark.height=106;empty.append(mark,node('h3','Tus películas favoritas, acá.'),node('p','Guardá las películas que quieras volver a encontrar.'),button('Explorar películas',goCatalogue,'primary'));body.append(empty);
+function libraryIcon(kind){
+ const paths={saved:'M6 4h12v16l-6-4-6 4z',recent:'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2',recommended:'M12 3l2.5 5.5 6 .8-4.4 4.2 1.1 6L12 16.6l-5.2 2.9 1-6L3.5 9.3l6-.8z',account:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-2a8 8 0 0 1 16 0v2',explore:'M3 5h18v14H3zM3 9h18M7 5l3 4m4-4 3 4',back:'M10 6l-6 6 6 6M4 12h16',logout:'M10 4H4v16h6m5-13 5 5-5 5m-7-5h12',lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3'};
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');path.setAttribute('d',paths[kind]||paths.saved);svg.append(path);return svg;
+}
+function libraryNav(label,kind,handler,cls='cm-library-navitem'){
+ const b=button('',handler,cls);b.append(libraryIcon(kind),node('span',label));return b;
+}
+function emptyLibrary(target,kind){
+ const empty=node('div',undefined,'cm-library-empty'),copy=node('div',undefined,'cm-empty-copy');
+ empty.append(libraryIcon(kind==='recent'?'recent':'saved'));
+ copy.append(node('h3',kind==='recent'?'Todavía no hay películas recientes':'Todavía no guardaste películas'),node('p',kind==='recent'?'Las películas que elijas reproducir aparecerán acá.':'Agregá tus favoritas desde el catálogo.'));
+ empty.append(copy,button('Explorar catálogo',goCatalogue,'cm-secondary'));target.append(empty);
+}
+function featuredDiscovery(target){
+ const list=catalogue().slice().sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)).slice(0,10);
+ if(list.length)shelf('Descubrí películas',list,{},target);
+}
+async function logoutAccount(){
+ try{await api('logout');user=null;library=[];refreshButtons();goCatalogue()}catch(e){status(e.message,true)}
 }
 function drawLibrary(){
  if(!user||currentPage!=='library')return;
+ const oldFocus=document.activeElement?.dataset?.libraryNav;
  show('library');
  const byId=new Map(catalogue().map(m=>[String(m.id),m])),lookup=rows=>rows.map(x=>byId.get(String(x.id))).filter(Boolean);
  const saved=lookup(library.filter(x=>x.saved)),recent=lookup(library.filter(x=>x.selected).sort((a,b)=>b.selected-a.selected)).slice(0,40);
  const prefs=new Set([...saved,...recent].flatMap(genres)),known=new Set([...saved,...recent].map(x=>String(x.id)));
  const recommended=catalogue().filter(m=>!known.has(String(m.id))&&genres(m).some(g=>prefs.has(g))).slice(0,12);
- const tabs=node('nav',undefined,'cm-library-tabs');tabs.setAttribute('aria-label','Mis pelis');
- for(const [id,title] of [['saved','Guardadas'],['recent','Recientes'],['recommended','Para vos']]){const b=button(title,()=>{libraryTab=id;drawLibrary()},'cm-tab');b.setAttribute('aria-pressed',String(libraryTab===id));tabs.append(b)}
- const profile=button('Mi cuenta',accountPage,'cm-profile-link');tabs.append(profile);body.append(tabs);
- if(typeof catalogReady!=='undefined'&&!catalogReady){body.append(node('p','Cargando películas…','cm-muted'));return}
- if(libraryTab==='saved'){if(saved.length)shelf('Guardadas',saved,{saved:true});else emptyLibrary()}
- if(libraryTab==='recent'){if(recent.length)shelf('Recientes',recent);else{const empty=node('div',undefined,'cm-empty cm-empty-simple');empty.append(node('h3','Todavía no elegiste ninguna película.'),button('Explorar películas',goCatalogue,'primary'));body.append(empty)}}
- if(libraryTab==='recommended'){if(recommended.length)shelf('Para vos',recommended);else{const items=catalogue().slice().sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)).slice(0,12);shelf('Descubrí películas',items);if(!items.length)emptyLibrary()}}
+ const layout=node('div',undefined,'cm-library-layout'),sidebar=node('aside',undefined,'cm-library-sidebar'),main=node('div',undefined,'cm-library-main');
+ const title=node('h2','Mis pelis','cm-library-title');title.id='cm-page-title';
+ const profile=node('div',undefined,'cm-library-profile'),avatar=node('span',String(user.name||'C').trim().charAt(0).toUpperCase(),'cm-library-avatar'),identity=node('div',undefined,'cm-library-identity');identity.append(node('strong',user.name||'Mi cuenta'));profile.append(avatar,identity);
+ sidebar.append(title,profile);
+ const nav=node('nav',undefined,'cm-library-navigation');nav.setAttribute('aria-label','Mis pelis');
+ for(const [id,label,count] of [['saved','Guardadas',saved.length],['recent','Recientes',recent.length],['recommended','Para vos',null],['account','Mi cuenta',null]]){
+  const b=libraryNav(label,id,()=>{libraryTab=id;drawLibrary()});b.dataset.libraryNav=id;
+  if(libraryTab===id)b.setAttribute('aria-current','page');
+  if(count!==null)b.append(node('span',String(count),'cm-nav-count'));nav.append(b);
+ }
+ sidebar.append(nav);
+ const bottom=node('div',undefined,'cm-library-bottom');
+ bottom.append(libraryNav('Volver al catálogo','back',goCatalogue),libraryNav('Cerrar sesión','logout',logoutAccount));sidebar.append(bottom);
+ const titles={saved:'Películas guardadas',recent:'Vistas recientemente',recommended:'Para vos',account:'Mi cuenta'};
+ const top=node('div',undefined,'cm-library-main-head'),heading=node('h3',titles[libraryTab]||titles.saved);
+ top.append(heading);
+ if(libraryTab==='saved'||libraryTab==='recent'){const total=libraryTab==='saved'?saved.length:recent.length;top.append(node('span',total+(total===1?' película':' películas'),'cm-library-total'))}
+ main.append(top);layout.append(sidebar,main);body.append(layout);
+ if(libraryTab==='account'){
+  const panel=node('section',undefined,'cm-account-details'),name=node('div',undefined,'cm-account-detail');
+  name.append(node('span','Nombre','cm-muted'),node('strong',user.name||''));panel.append(name);
+  panel.append(libraryNav('Cambiar o recuperar contraseña','lock',recover,'cm-account-setting'),libraryNav('Privacidad','account',privacy,'cm-account-setting'));main.append(panel);
+ }else if(typeof catalogReady!=='undefined'&&!catalogReady){
+  const loading=node('p','Cargando películas…','cm-muted');loading.setAttribute('role','status');main.append(loading);
+ }else if(libraryTab==='saved'){
+  if(saved.length)shelf('',saved,{saved:true},main);else{emptyLibrary(main,'saved');featuredDiscovery(main)}
+ }else if(libraryTab==='recent'){
+  if(recent.length)shelf('',recent,{},main);else{emptyLibrary(main,'recent');featuredDiscovery(main)}
+ }else if(libraryTab==='recommended'){
+  if(recommended.length)shelf('',recommended,{},main);else featuredDiscovery(main);
+ }
+ if(oldFocus){const b=nav.querySelector('[data-library-nav="'+oldFocus+'"]');if(b)b.focus({preventScroll:true})}
 }
-function myLibrary(){
- if(!user)return login();
- open('library');libraryTab='saved';drawLibrary();
+function loadLibraryTab(tab){
+ if(!user)return login();libraryTab=tab;open('library');drawLibrary();
  const id=user.id;api('library').then(r=>{if(!user||user.id!==id)return;library=r.library||[];refreshButtons();if(currentPage==='library')drawLibrary()}).catch(()=>{});
 }
-function accountPage(){if(!user)return login();open('account');description(user.name);link('Mis pelis',myLibrary);link('Cambiar o recuperar contraseña',recover);link('Tu privacidad',privacy);link('Cerrar sesión',async()=>{try{await api('logout');user=null;library=[];refreshButtons();closeSurface()}catch(e){status(e.message,true)}})}
+function myLibrary(){loadLibraryTab('saved')}
+function accountPage(){loadLibraryTab('account')}
 async function toggleSaved(){
- const m=current();if(!m)return;if(!user)return login();saveButton.disabled=true;try{const saved=!library.some(x=>String(x.id)===String(m.id)&&x.saved);library=(await api('save',{id:String(m.id),saved})).library;refreshButtons()}catch(e){open('account');status(e.message,true)}finally{saveButton.disabled=false}
+ const m=current();if(!m)return;if(!user)return login();saveButton.disabled=true;try{const saved=!library.some(x=>String(x.id)===String(m.id)&&x.saved);library=(await api('save',{id:String(m.id),saved})).library;refreshButtons()}catch(e){accountPage();status(e.message,true)}finally{saveButton.disabled=false}
 }
 function report(){
  const m=current();if(!m)return;open('report');description('¿Qué problema encontraste con '+m.title+'?');
