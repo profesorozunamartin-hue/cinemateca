@@ -565,7 +565,7 @@ function smartHeader(){
   if(next===progress)return;progress=next;header.style.setProperty('--cm-header-progress',String(next));
  };
  const reserve=()=>{
-  const extra=currentY()<=8&&!search.hidden?search.offsetHeight:0;
+  const extra=!search.hidden?search.offsetHeight:0;
   const height=Math.max(1,fullHeight+extra)+'px';
   if(shell.style.height!==height)shell.style.height=height;
  };
