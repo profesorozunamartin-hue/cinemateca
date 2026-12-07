@@ -1,5 +1,5 @@
 const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivhhn_DGhixQmlWnVYExT2BSjaO_3UVVOEtOWdS0VPEkQ/exec';
-const FRESH_TTL=45,RETAIN_TTL=180;
+const FRESH_TTL=60,RETAIN_TTL=900;
 function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
 function ageOf(response){const stamp=Number(response.headers.get('X-CineMATE-Cached-At'));return stamp>0?Math.max(0,Math.floor((Date.now()-stamp)/1000)):RETAIN_TTL}
 function publicResponse(stored,state){const response=new Response(stored.body,stored);response.headers.set('Cache-Control','private, max-age='+Math.max(0,Math.min(15,FRESH_TTL-ageOf(stored))));response.headers.set('X-CineMATE-Cache',state);return response}
