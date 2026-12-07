@@ -234,7 +234,7 @@ function discardDiscoveryRow(state){
  first.remove();state.rows.shift();
  if(anchor&&anchor.isConnected){
   const delta=anchor.getBoundingClientRect().top-before;
-  if(Math.abs(delta)>0.5)window.scrollBy({top:delta,behavior:'instant'});
+  if(Math.abs(delta)>0.5){window.scrollBy({top:delta,behavior:'instant'});window.dispatchEvent(new Event('cinemate:scroll-adjusted'))}
  }
  lastDiscoveryScroll=window.scrollY;
  return true;
@@ -550,91 +550,79 @@ $('retry').onclick=()=>init(true);
 $('close').onclick=()=>{restoreCatalog();$('cartelera').scrollIntoView()};
 $('shareFilm').onclick=shareCurrentFilm;
 window.addEventListener('popstate',syncRoute);
-// Full-size masthead at the top; a smaller floating masthead when browsing.
+// A single sticky shell reserves the full original header height. Its visible
+// contents resize continuously with scroll; neither position nor DOM changes.
 function smartHeader(){
  const header=document.querySelector('.masthead');if(!header)return;
- const root=document.body,space=document.createElement('div');
- space.className='cm-header-space';space.setAttribute('aria-hidden','true');header.after(space);
- let lastY=Math.max(0,window.scrollY),direction=0,distance=0,frame=0,fullHeight=header.offsetHeight,expandTimer=0;
- const compact=()=>header.classList.contains('cm-header-compact');
- const away=()=>header.classList.contains('cm-header-away');
- const resetMotion=()=>{direction=0;distance=0};
- const show=()=>{header.classList.remove('cm-header-away');resetMotion()};
- const cancelExpansion=()=>{clearTimeout(expandTimer);expandTimer=0;header.classList.remove('cm-header-expanding')};
- const normal=()=>{
-  cancelExpansion();
-  header.classList.remove('cm-header-compact','cm-header-away','cm-header-arming');
-  if(header.offsetHeight>0)fullHeight=header.offsetHeight;
-  resetMotion();
+ const root=document.body,nav=header.querySelector('.nav'),shell=document.createElement('div'),search=$('searchPanel');
+ shell.className='cm-header-shell';header.before(shell);shell.append(header);
+ header.classList.add('cm-smart-header');
+ const border=()=>Math.max(0,header.offsetHeight-nav.offsetHeight-(search.hidden?0:search.offsetHeight));
+ let fullHeight=nav.offsetHeight+border(),frame=0,lastY=Math.max(0,window.scrollY),direction=0,distance=0,progress=-1,width=document.documentElement.clientWidth;
+ const currentY=()=>Math.max(0,window.scrollY);
+ const setProgress=value=>{
+  const next=Math.round(Math.max(0,Math.min(1,value))*1000)/1000;
+  if(next===progress)return;progress=next;header.style.setProperty('--cm-header-progress',String(next));
  };
- const expandAtTop=()=>{
-  if(!compact()||header.classList.contains('cm-header-expanding'))return;
-  show();
-  if(reducedMotion.matches){normal();return}
-  // Keep the masthead floating and its full-height spacer in place while it grows.
-  header.classList.add('cm-header-expanding');
-  expandTimer=setTimeout(()=>{
-   expandTimer=0;
-   if(window.scrollY<=8&&compact())normal();
-  },450);
+ const reserve=()=>{
+  const extra=currentY()<=8&&!search.hidden?search.offsetHeight:0;
+  const height=Math.max(1,fullHeight+extra)+'px';
+  if(shell.style.height!==height)shell.style.height=height;
  };
+ const resetDirection=()=>{direction=0;distance=0};
+ const show=()=>{header.classList.remove('cm-header-away');resetDirection()};
  const special=()=>root.classList.contains('film-detail')||root.classList.contains('cm-account-view')||root.classList.contains('cm-auth-view');
- const pinned=()=>root.classList.contains('cm-login-open')||!$('genreMenu').hidden||!$('searchPanel').hidden||!!header.querySelector('[aria-expanded="true"]')||!!header.querySelector(':focus-visible');
- const enterCompact=(visible=false)=>{
-  if(compact())return;
-  if(header.offsetHeight>0)fullHeight=header.offsetHeight;
-  space.style.height=fullHeight+'px';
-  // Establish the hidden position before animating; do not let a fixed-position
-  // change flash the compact header at the top of the viewport.
-  header.classList.add('cm-header-arming','cm-header-compact','cm-header-away');
-  void header.offsetHeight;
-  header.classList.remove('cm-header-arming');
-  if(visible)show();
+ const pinned=()=>root.classList.contains('cm-login-open')||!$('genreMenu').hidden||!search.hidden||!!header.querySelector('[aria-expanded="true"]')||!!header.querySelector(':focus-visible');
+ const measure=()=>{
+  // Only on startup / a true width change: measure the unanimated full size.
+  header.classList.add('cm-header-measuring');
+  const previous=progress;header.style.setProperty('--cm-header-progress','0');
+  const height=nav.offsetHeight+border();if(height>0)fullHeight=height;
+  header.style.setProperty('--cm-header-progress',String(Math.max(0,previous)));
+  void header.offsetHeight;header.classList.remove('cm-header-measuring');reserve();
  };
  const update=()=>{
   frame=0;
-  const y=Math.max(0,window.scrollY),delta=y-lastY;lastY=y;
-  if(special()){if(compact())normal();else if(header.offsetHeight>0)fullHeight=header.offsetHeight;return}
-  if(y<=8){
-   if(compact()){
-    if(header.classList.contains('cm-header-expanding')){if(!expandTimer)normal()}
-    else expandAtTop();
-   }else if(header.offsetHeight>0)fullHeight=header.offsetHeight;
-   return;
-  }
-  if(compact()&&header.classList.contains('cm-header-expanding')){
-   // A reversed gesture smoothly shrinks the same header again, not a second copy.
-   if(delta>0&&y>=Math.max(24,fullHeight*.4)){cancelExpansion();resetMotion()}
-   else return;
-  }
-  if(!compact()){
-   if(header.offsetHeight>0)fullHeight=header.offsetHeight;
-   if(y<fullHeight)return;
-   enterCompact(pinned()||delta<0);
-   if(!pinned()&&delta>=0){direction=1;distance=0}
-   return;
-  }
-  if(pinned()){show();return}
+  const y=currentY(),delta=y-lastY;lastY=y;
+  const isSpecial=special();shell.classList.toggle('cm-header-static',isSpecial);
+  if(isSpecial){setProgress(0);show();return}
+  // Interpolate height and logo over a short, real scrolling distance.
+  setProgress(y<=8?0:Math.min(1,(y-8)/Math.max(64,fullHeight-8)));
+  reserve();
+  if(y<=fullHeight+8||pinned()){show();return}
   if(!delta)return;
   const next=delta>0?1:-1;
   if(next!==direction){direction=next;distance=0}
   distance+=Math.abs(delta);
-  if(next<0&&distance>=9){header.classList.remove('cm-header-away');distance=0}
-  else if(next>0&&distance>=18&&y>=fullHeight){header.classList.add('cm-header-away');distance=0}
+  if(next<0&&distance>=14){header.classList.remove('cm-header-away');distance=0}
+  else if(next>0&&distance>=24){header.classList.add('cm-header-away');distance=0}
  };
  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
- header.classList.add('cm-smart-header');
+ setProgress(0);measure();
  window.addEventListener('scroll',schedule,{passive:true});
  window.addEventListener('resize',()=>{
-  const wasCompact=compact(),wasAway=away();
-  normal();lastY=Math.max(0,window.scrollY);
-  if(wasCompact&&!special()&&lastY>=fullHeight)enterCompact(!wasAway||pinned());
+  const nextWidth=document.documentElement.clientWidth;
+  // Mobile address-bar height changes are not layout-width changes.
+  if(nextWidth===width)return;
+  width=nextWidth;measure();lastY=currentY();resetDirection();schedule();
  },{passive:true});
  header.addEventListener('focusin',show);
  header.addEventListener('pointerdown',show);
- window.addEventListener('cinemate:detail',()=>{lastY=Math.max(0,window.scrollY);normal()});
- window.addEventListener('popstate',()=>{normal();schedule()});
- if(typeof MutationObserver==='function')new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('cinemate:detail',()=>{lastY=currentY();show();schedule()});
+ window.addEventListener('cinemate:scroll-adjusted',()=>{lastY=currentY();resetDirection()});
+ window.addEventListener('popstate',()=>{lastY=currentY();show();schedule()});
+ if(typeof MutationObserver==='function'){
+  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(schedule).observe(search,{attributes:true,attributeFilter:['hidden']});
+ }
+ // The account avatar is added after app.js. Expand the reserved space if
+ // it genuinely increases the original header height, never during shrinking.
+ if(typeof ResizeObserver==='function')new ResizeObserver(()=>{
+  if(progress===0&&!special()){
+   const height=nav.offsetHeight+border();
+   if(height>fullHeight){fullHeight=height;reserve()}
+  }
+ }).observe(nav);
  schedule();
 }
 smartHeader();
