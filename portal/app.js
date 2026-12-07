@@ -315,15 +315,56 @@ function preparePoster(url){
  const image=new Image();image.fetchPriority='low';const ready=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false);image.src=url;if(image.complete)resolve(image.naturalWidth>0)});
  posterCache.set(url,ready);return ready;
 }
-function preloadNext(){if(heroMovies.length>1){preparePoster(heroMovies[(heroIndex+1)%heroMovies.length].poster);preparePoster(heroMovies[(heroIndex+heroMovies.length-1)%heroMovies.length].poster)}}
+// Panoramic art is optional. Never wait for it before presenting or moving a slide.
+const heroBackdrops=new Map(),heroBackdropRequests=new Map();let heroBackdropsDisabled=false;
+function heroArtKey(m){return JSON.stringify([String(m.id),m.title,m.year,m.director])}
+function wideArt(m){return heroBackdrops.get(heroArtKey(m))||''}
+function markTMDB(){const credits=$('tmdbCredits');if(credits)credits.hidden=false}
+function setHeroArt(img,m,wide=''){
+ const fallback=https(m.poster)?m.poster:'';
+ img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');delete img.dataset.cmWide;
+ img.dataset.cmHeroKey=heroArtKey(m);
+ const show=(url,isWide)=>{
+  if(!url){img.hidden=true;return}
+  if(isWide){img.dataset.cmWide='1';markTMDB()}else delete img.dataset.cmWide;
+  img.onload=()=>{img.hidden=false};
+  img.onerror=()=>{if(isWide&&fallback&&fallback!==url){show(fallback,false)}else img.hidden=true};
+  img.src=url;if(img.complete&&img.naturalWidth)img.hidden=false;
+ };
+ show(wide||fallback,!!wide);
+}
+function refreshHeroBackdrop(){
+ if(heroMoving||heroDrag||heroTouch||heroPress)return;
+ const m=heroMovies[heroIndex],slide=$('heroSlide');if(!m||!slide)return;
+ const img=slide.querySelector('[id="heroImage"]'),wide=wideArt(m);
+ if(wide&&img&&img.dataset.cmHeroKey===heroArtKey(m)&&img.dataset.cmWide!=='1')setHeroArt(img,m,wide);
+}
+function requestHeroBackdrop(m){
+ const key=heroArtKey(m);
+ if(heroBackdropsDisabled||heroBackdropRequests.has(key))return;
+ const task=(async()=>{
+  try{
+   const url=new URL('/api/backdrop',location.origin);url.searchParams.set('id',String(m.id));url.searchParams.set('v',String(m.year||'')+'-'+String(m.title||''));
+   const response=await fetch(url,{headers:{Accept:'application/json'}});
+   if(!response.ok)return;
+   const data=await response.json();if(data.enabled===false){heroBackdropsDisabled=true;return}
+   const image=data.backdrop,source=https(image?.url);
+   if(!source||source.hostname!=='image.tmdb.org'||!/^\/t\/p\/w1280\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(source.pathname))return;
+   if(!await preparePoster(source.href))return;
+   heroBackdrops.set(key,source.href);refreshHeroBackdrop();
+  }catch{/* Keep the existing poster when the optional service is unavailable. */}
+ })();
+ heroBackdropRequests.set(key,task);
+}
+function preloadNext(){if(heroMovies.length>1){for(const m of [heroMovies[(heroIndex+1)%heroMovies.length],heroMovies[(heroIndex+heroMovies.length-1)%heroMovies.length]]){preparePoster(wideArt(m)||m.poster);requestHeroBackdrop(m)}}}
+
 function fillHero(slide,m){
  const at=id=>slide.querySelector('[id="'+id+'"]');
  at('heroTitle').textContent=m.title;
  at('heroMeta').textContent=[m.year,m.genre,m.duration?m.duration+' min':'',m.director].filter(Boolean).join(' · ');
  at('heroSynopsis').textContent=m.synopsis||'Disponible en la cartelera de CineMATE.';
  const button=at('heroPlay');button.hidden=false;button.onclick=()=>play(m);
- const img=at('heroImage');img.decoding='async';img.fetchPriority='high';img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');
- if(https(m.poster)){img.onerror=()=>{img.hidden=true};img.onload=()=>{img.hidden=false};img.src=m.poster;if(img.complete&&img.naturalWidth)img.hidden=false}
+ const img=at('heroImage');img.decoding='async';img.fetchPriority='high';setHeroArt(img,m,wideArt(m));requestHeroBackdrop(m);
  return img;
 }
 function showHero(){const m=heroMovies[heroIndex];if(!m)return null;const img=fillHero($('heroSlide'),m);syncDots();return img}
@@ -367,7 +408,7 @@ async function selectHero(index,manual=false,direction=1){
    old.remove();incoming.style.transform='';incoming.classList.remove('hero-slide-incoming','hero-slide-css-motion');b?.cancel();
   }else{old.remove();incoming.classList.remove('hero-slide-incoming')}
   incoming.inert=false;incoming.removeAttribute('aria-hidden');heroIndex=next;syncDots();preloadNext();
- }finally{heroMoving=false;armHero()}
+ }finally{heroMoving=false;armHero();refreshHeroBackdrop()}
 }
 function randomSample(list,limit){
  const shuffled=list.slice(),n=Math.min(limit,shuffled.length);
