@@ -1,6 +1,4 @@
 /* CineMATE: account screens are ordinary pages, not overlays. */
-.cinema .cm-account-button{background:transparent;border:1px solid #535862;color:var(--text);font:600 14px/1.4 system-ui,sans-serif;padding:9px 15px;white-space:nowrap;border-radius:7px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
-.cinema .cm-account-button:hover,.cinema .cm-account-button:focus-visible{color:var(--gold);border-color:var(--gold)}
 .cinema .cm-film-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:16px 0}
 .cinema .cm-action,.cinema .cm-secondary{background:#242831;border:1px solid #474d59;color:#f4f1eb;font-size:14px;padding:12px 18px;border-radius:7px;font-weight:600}
 .cinema .cm-action[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
@@ -8,7 +6,7 @@
 .cinema .cm-link:hover{text-decoration:underline}
 .cinema .cm-film-actions .cm-link{color:var(--muted);font-size:13px;font-weight:500}
 .cinema.cm-account-view main>.showcase,.cinema.cm-account-view main>.hero-controls,.cinema.cm-account-view #cartelera,.cinema.cm-account-view #player,.cinema.cm-account-view #startupSplash{display:none!important}
-.cinema .cm-page[hidden],.cinema .cm-account-button[hidden],.cinema .cm-film-actions [hidden]{display:none!important}
+.cinema .cm-page[hidden],.cinema .cm-film-actions [hidden]{display:none!important}
 .cinema .cm-page{width:min(100% - 48px,1200px);margin:0 auto;min-height:calc(100vh - 220px);padding:24px 0 60px;color:var(--text)}
 .cinema .cm-page:not([data-page=library]):not(.cm-inline){max-width:490px}
 .cinema .cm-page-back{border:0;background:none;color:var(--muted);font:500 14px/1.4 system-ui,sans-serif;padding:8px 0;margin-bottom:12px}
@@ -62,7 +60,6 @@
 .cinema .cm-inline h2{font-size:24px}
 .cinema .cm-mobile-account{display:none}
 @media(max-width:600px){
- .cinema .header-menu .cm-account-button{display:none!important}
  .cinema .mobile-nav .cm-mobile-account{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:none;border:0;padding:0;font-size:12px;color:var(--text)}
  .cinema .cm-mobile-account:before{content:'';width:22px;height:22px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21v-2a8 8 0 0 1 16 0v2'/%3E%3C/svg%3E") center/contain no-repeat}
  .cinema .cm-page{width:calc(100% - 32px);padding:15px 0 95px;min-height:calc(100vh - 170px)}
@@ -73,7 +70,6 @@
  .cinema .cm-poster-play{opacity:1}
  .cinema .cm-page.cm-inline{padding:16px}
 }
-@media(min-width:601px) and (max-width:850px){.cinema .masthead .header-menu{gap:10px}.cinema .cm-account-button{padding:6px 8px;font-size:12px}}
 
 
 /* Personal catalogue: sidebar on the left, films on the right. */
@@ -142,3 +138,30 @@
  .cinema .cm-library-empty .cm-secondary{margin-left:40px}
 }
 @media(prefers-reduced-motion:reduce){.cinema .cm-library-main .cm-poster,.cinema .cm-library-main .cm-poster-play{transition:none}}
+
+
+/* Compact profile disclosure; no extra boxed navigation buttons. */
+.cinema .cm-header-profile{position:relative;flex:0 0 auto;display:flex;align-items:center}
+.cinema .cm-profile-trigger{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 2px;background:transparent;border:0;color:#e3e6ec;min-height:46px;min-width:46px;border-radius:7px}
+.cinema .cm-profile-trigger:hover{color:var(--gold)}
+.cinema .cm-profile-trigger:focus-visible,.cinema .cm-profile-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cinema .cm-header-avatar{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:50%;background:linear-gradient(145deg,#45505f,#28313b);color:#f1e3c6;box-shadow:inset 0 0 0 1px #d6b77c44;font:650 17px/1 system-ui,sans-serif}
+.cinema .cm-header-avatar svg{width:22px;height:22px}
+.cinema .cm-profile-trigger .cm-profile-chevron{width:15px;height:15px;transition:transform .15s}
+.cinema .cm-profile-trigger[aria-expanded=true] .cm-profile-chevron{transform:rotate(180deg)}
+.cinema .cm-profile-trigger[aria-expanded=true] .cm-header-avatar{box-shadow:inset 0 0 0 1px var(--gold)}
+.cinema .cm-profile-trigger.cm-guest .cm-header-avatar{background:transparent;box-shadow:none;width:25px;flex-basis:25px;color:inherit}
+.cinema .cm-header-guest-label{font:600 15px/1.3 system-ui,sans-serif;white-space:nowrap}
+.cinema .cm-profile-panel[hidden]{display:none!important}
+.cinema .cm-profile-panel{position:absolute;top:calc(100% + 10px);left:0;z-index:30;width:225px;padding:7px;background:#191e26;border:1px solid #414956;border-radius:9px;box-shadow:0 14px 38px #0009}
+.cinema .cm-profile-identity{display:flex;align-items:center;gap:10px;padding:12px 10px 15px;border-bottom:1px solid #343b46;margin-bottom:5px}
+.cinema .cm-profile-name{min-width:0}
+.cinema .cm-profile-name strong{font:600 15px/1.4 system-ui,sans-serif;display:block;overflow-wrap:anywhere;color:var(--text)}
+.cinema .cm-profile-item{display:flex;width:100%;align-items:center;gap:11px;min-height:44px;padding:10px 12px;background:none;border:0;border-radius:5px;color:#e1e3e8;text-align:left;font:500 14px/1.4 system-ui,sans-serif}
+.cinema .cm-profile-item svg{width:20px;height:20px;flex:0 0 20px;color:#b9bec7}
+.cinema .cm-profile-item:hover{background:#2b333f;color:var(--gold)}
+.cinema .cm-profile-item:hover svg{color:var(--gold)}
+.cinema .cm-profile-item:last-child{margin-top:5px;border-top:1px solid #343b46;border-radius:0 0 5px 5px}
+@media(max-width:720px){.cinema .cm-profile-panel{left:auto;right:0}}
+@media(max-width:600px){.cinema .cm-header-profile{display:none}}
+@media(prefers-reduced-motion:reduce){.cinema .cm-profile-trigger .cm-profile-chevron{transition:none}}
