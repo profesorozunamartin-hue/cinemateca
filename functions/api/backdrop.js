@@ -52,6 +52,7 @@ export async function onRequestGet(context){
   const catalog=await publicCatalog(context);if(!catalog.ok)return json({enabled:true,backdrop:null},0,503);
   const data=await catalog.json(),m=data.movies?.find(x=>String(x.id)===id);
   if(!m)return json({enabled:true,backdrop:null},0,404);
+  if(typeof m.backdrop==='string'&&/^https:\/\/image\.tmdb\.org\/t\/p\/w1280\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(m.backdrop))return json({enabled:true,backdrop:{tmdbId:m.tmdbId||null,url:m.backdrop}},TTL);
   const cacheUrl=new URL('/api/backdrop-cache-v1',request.url);cacheUrl.searchParams.set('id',id);cacheUrl.searchParams.set('title',String(m.title));cacheUrl.searchParams.set('year',String(m.year));cacheUrl.searchParams.set('director',String(m.director||''));
   const key=new Request(cacheUrl.href);
   let cache;try{cache=caches.default;const hit=await cache.match(key);if(hit)return hit}catch{}
