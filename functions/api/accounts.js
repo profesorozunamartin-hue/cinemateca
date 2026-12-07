@@ -53,7 +53,7 @@ export async function onRequestPost({request,env}){
  const fresh=hex(crypto.getRandomValues(new Uint8Array(32)));
  const body={...input,client,fresh,secret:env.CINEMATE_ACCOUNTS_SECRET,session};
  let result;try{result=await upstream(endpoint,body)}catch(e){return respond({ok:false,error:e.message||'No se pudo conectar con Google.'},502)}let cookie='';
- if(result.ok&&input.action==='login'&&result.session===fresh)cookie=COOKIE+'='+fresh+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000';
+ if(result.ok&&['login','register'].includes(input.action)&&result.session===fresh)cookie=COOKIE+'='+fresh+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000';
  if(input.action==='logout'&&result.ok)cookie=COOKIE+'=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0';
  delete result.session;
  return respond(result,result.ok?200:400,cookie);
