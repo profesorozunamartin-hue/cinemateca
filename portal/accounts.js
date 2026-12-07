@@ -18,9 +18,22 @@ async function api(action,data={}){
 }
 function current(){return typeof detailMovie==='undefined'?null:detailMovie}
 function catalogue(){return typeof movies==='undefined'?[]:movies}
-function status(text,error=false){notice.textContent=text;notice.classList.toggle('cm-error',error)}
+function status(text,error=false){
+ notice.replaceChildren();notice.classList.toggle('cm-error',error);
+ if(text==='Procesando…'||text==='Verificando…'){
+  const loading=node('span',undefined,'cm-mate-loading'),mate=node('img');mate.src='/mate-transparent-icon.webp';mate.alt='';mate.width=52;mate.height=57;
+  const line=node('span',undefined,'cm-mate-line'),dots=node('span',undefined,'cm-mate-dots');dots.setAttribute('aria-hidden','true');
+  for(let i=0;i<3;i++)dots.append(node('span','.'));
+  line.append(node('span','Preparando el mate'),dots);loading.append(mate,line);notice.append(loading);
+ }else notice.textContent=text;
+}
 function refreshButtons(){
- renderProfile();mobileAccount.textContent=user?'Mis pelis':'Mi cuenta';
+ renderProfile();
+ const label=user?'Mis pelis':'Ingresar';
+ mobileAccount.replaceChildren(libraryIcon(user?'saved':'account'),node('span',label));
+ mobileAccount.setAttribute('aria-label',user?'Abrir Mis pelis':'Iniciar sesión');
+ if(mobileAccount.tagName==='A')mobileAccount.href=user?'#mis-pelis':'#ingresar';
+ mobileAccount.hidden=false;
  const m=current(),saved=m&&library.some(x=>String(x.id)===String(m.id)&&x.saved);
  hidden(saveButton,!m||!ready);saveButton.textContent=saved?'✓ Guardada en Mis pelis':'+ Guardar en Mis pelis';saveButton.setAttribute('aria-pressed',String(!!saved));
  hidden(reportButton,!m||!ready);
@@ -247,7 +260,10 @@ function setup(){
  surface=node('section',undefined,'cm-page');surface.hidden=true;surface.setAttribute('aria-labelledby','cm-page-title');
  const close=button('‹ Volver',()=>currentPage==='report'?closeSurface():goCatalogue(),'cm-page-back');close.setAttribute('aria-label','Volver al catálogo');body=node('div',undefined,'cm-page-body');notice=node('p',undefined,'cm-notice');notice.setAttribute('role','status');surface.append(close,body,notice);document.querySelector('main').prepend(surface);
  const nav=document.querySelector('.header-menu');setupProfile(nav);
- const mobileNav=document.querySelector('.mobile-nav');mobileAccount=button('Mi cuenta',()=>user?myLibrary():login(),'cm-mobile-account');mobileNav.append(mobileAccount);
+ const mobileNav=document.querySelector('.mobile-nav');
+ mobileAccount=document.getElementById('cmMobileAccount');
+ if(!mobileAccount){mobileAccount=node('a',undefined,'cm-mobile-account');mobileAccount.id='cmMobileAccount';mobileNav.append(mobileAccount)}
+ mobileAccount.onclick=e=>{e.preventDefault();user?myLibrary():login()};
  const actions=node('div',undefined,'cm-film-actions');saveButton=button('+ Guardar en Mis pelis',toggleSaved);reportButton=button('Informar de un problema',report,'cm-link');actions.append(saveButton,reportButton);document.getElementById('screen').after(actions);
  window.addEventListener('cinemate:detail',()=>{if(current()&&currentPage&&currentPage!=='report')closeSurface();if(!current()&&currentPage==='report')closeSurface();refreshButtons()});
  window.addEventListener('cinemate:catalog',()=>{if(currentPage==='library')drawLibrary()});
@@ -262,7 +278,9 @@ function syncAccountRoute(){
  if(currentPage&&currentPage!=='report'&&hash!==accountHashes[currentPage])hideSurface();
 }
 async function init(){
- try{const h=await api('health');if(!h.ready)return;ready=true;const me=await api('me');user=me.user;library=me.library||[];setup();const match=location.hash.match(/^#(verificar|recuperar)=([a-f0-9]{64})$/);if(match){history.replaceState(null,'',location.pathname+location.search);if(match[1]==='verificar')verify(match[2]);else reset(match[2])}else syncAccountRoute()}catch{/* El catálogo sigue funcionando sin cuentas. */}
+ setup();
+ try{const h=await api('health');ready=!!h.ready;refreshButtons();if(ready){const me=await api('me');if(!user){user=me.user;library=me.library||[]}refreshButtons()}}catch{/* El acceso permanece visible incluso si falla la consulta de sesión. */}
+ const match=location.hash.match(/^#(verificar|recuperar)=([a-f0-9]{64})$/);if(match){history.replaceState(null,'',location.pathname+location.search);if(match[1]==='verificar')verify(match[2]);else reset(match[2])}else syncAccountRoute()
 }
 init();
 })();
