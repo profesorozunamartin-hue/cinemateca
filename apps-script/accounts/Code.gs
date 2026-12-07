@@ -28,9 +28,9 @@ function cmSession(raw){if(!cmHex(raw))return null;const d=cmDigest('session:'+r
 function cmLogin(u,token){if(!cmHex(token))throw Error('Solicitud inválida');cmRemove('Sesiones',cmRows('Sesiones').filter(r=>Number(r.v[2])<=cmNow()));cmAppend('Sesiones',[cmDigest('session:'+token),u.v[0],cmNow()+30*86400000]);cmActivity(u);return {user:cmPublicUser(u),session:token}}
 function cmActivity(u){const day=Math.floor(cmNow()/86400000);if(!cmRows('Actividad').some(r=>r.v[0]===u.v[0]&&r.v[1]===day)){cmAppend('Actividad',[u.v[0],day]);u.v[8]=cmNow();cmSet('Usuarios',u.row,u.v)}}
 function cmMail(u,kind,token){if(!cmHex(token))throw Error('Solicitud inválida');const id=u.v[0],link=CM_PUBLIC+'/#'+(kind==='verify'?'verificar':'recuperar')+'='+token;
- if(MailApp.getRemainingDailyQuota()<1)throw Error('Servicio de correo temporalmente agotado.');
+ cmRate('mail-global',70,3600);if(MailApp.getRemainingDailyQuota()<1)throw Error('Servicio de correo temporalmente agotado.');
  cmRemove('Enlaces',cmRows('Enlaces').filter(r=>Number(r.v[3])<=cmNow()||(r.v[1]===id&&r.v[2]===kind)));
- cmAppend('Enlaces',[cmDigest('link:'+token),id,kind,cmNow()+(kind==='verify'?24*60:20)*60000]);
+ cmAppend('Enlaces',[cmDigest('link:'+token),id,kind,cmNow()+(kind==='verify'||u.v[6]==='invitado'?24*60:20)*60000]);
  MailApp.sendEmail({to:String(u.v[3]),subject:kind==='verify'?'Confirmá tu cuenta CineMATE':'Recuperá tu contraseña de CineMATE',name:'CineMATE',body:'Hola, '+u.v[1]+'.\n\n'+(kind==='verify'?'Confirmá tu cuenta:':'Creá una nueva contraseña:')+'\n'+link+'\n\nSi no solicitaste este correo, podés ignorarlo.'});
 }
 function cmLink(raw,kind){if(!cmHex(raw))throw Error('Enlace inválido o vencido.');const d=cmDigest('link:'+raw),r=cmRows('Enlaces').find(x=>cmEqual(x.v[0],d)&&x.v[2]===kind&&Number(x.v[3])>cmNow());if(!r)throw Error('Enlace inválido o vencido.');const u=cmUser(r.v[1]);if(!u||u.v[6]==='desactivado')throw Error('Enlace inválido o vencido.');return {r,u}}
@@ -66,7 +66,7 @@ function cmAction(b){
  if(a.startsWith('admin')){
   cmRate('admin:'+client,30,600);if(!cmProps().getProperty('ADMIN_KEY')||!cmEqual(b.key,cmProps().getProperty('ADMIN_KEY')))throw Error('Clave incorrecta.');
   if(a==='adminCreate'){
- const name=cmText(b.name,80),username=cmText(b.username,32).toLowerCase(),email=cmText(b.email,254).toLowerCase();if(!name||!/^[a-z0-9_.]{3,32}$/.test(username)||!/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)||!cmHex(b.fresh))throw Error('Revisá los datos.');if(cmFind(username)||cmFind(email))throw Error('La cuenta ya existe.');const v=[Utilities.getUuid(),cmSafe(name),username,cmSafe(email),cmDigest('invite-salt:'+b.fresh),cmDigest('invite:'+b.fresh),'pendiente',cmNow(),0];cmAppend('Usuarios',v);cmMail({v},'reset',b.fresh);return {};
+ const name=cmText(b.name,80),username=cmText(b.username,32).toLowerCase(),email=cmText(b.email,254).toLowerCase();if(!name||!/^[a-z0-9_.]{3,32}$/.test(username)||!/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)||!cmHex(b.fresh))throw Error('Revisá los datos.');if(cmFind(username)||cmFind(email))throw Error('La cuenta ya existe.');const v=[Utilities.getUuid(),cmSafe(name),username,cmSafe(email),cmDigest('invite-salt:'+b.fresh),cmDigest('invite:'+b.fresh),'invitado',cmNow(),0];cmAppend('Usuarios',v);cmMail({v},'reset',b.fresh);return {};
  }
  if(a==='adminList')return {users:cmRows('Usuarios').map(r=>({id:r.v[0],name:r.v[1],username:r.v[2],email:r.v[3],state:r.v[6],created:r.v[7],last:r.v[8]})),reports:cmRows('Incidencias').map(r=>({id:r.v[0],movieId:r.v[1],title:r.v[2],url:r.v[3],reason:r.v[4],note:r.v[5],date:r.v[6],state:r.v[7],count:r.v[8]})),stats:cmStats()};
   if(a==='adminReport'){const r=cmRows('Incidencias').find(x=>x.v[0]===b.id);if(!r)throw Error('Aviso no encontrado');r.v[7]=b.resolved===true?'resuelta':'pendiente';cmSet('Incidencias',r.row,r.v);return {}}
@@ -79,7 +79,7 @@ function cmAction(b){
  if(!u)throw Error('Ingresá a tu cuenta.');
  if(a==='library')return {library:cmLibrary(u.v[0])};
  if(a==='save'||a==='select'){
-  const movie=cmMovie(b.id),r=cmRows('MisPelis').find(x=>x.v[0]===u.v[0]&&x.v[1]===movie.id),v=r?r.v:[u.v[0],movie.id,false,0,0];if(a==='save')v[2]=b.saved===true;else{if(cmNow()-Number(v[3])>60000)v[4]=Number(v[4])+1;v[3]=cmNow()}if(r)cmSet('MisPelis',r.row,v);else cmAppend('MisPelis',v);return {library:cmLibrary(u.v[0])}
+  cmActivity(u);const movie=cmMovie(b.id),r=cmRows('MisPelis').find(x=>x.v[0]===u.v[0]&&x.v[1]===movie.id),v=r?r.v:[u.v[0],movie.id,false,0,0];if(a==='save')v[2]=b.saved===true;else{if(cmNow()-Number(v[3])>60000)v[4]=Number(v[4])+1;v[3]=cmNow()}if(r)cmSet('MisPelis',r.row,v);else cmAppend('MisPelis',v);return {library:cmLibrary(u.v[0])}
  }
  throw Error('Acción desconocida');
 }
