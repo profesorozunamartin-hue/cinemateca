@@ -51,7 +51,6 @@ function login(){
 function register(){
  open('register');description('Tu cuenta es gratuita y opcional.');
  const f=form();field(f,'Nombre','name','text',{max:80,autocomplete:'given-name'});const u=field(f,'Usuario','username','text',{max:32,min:3,autocomplete:'username'});u.pattern='[A-Za-z0-9_.]{3,32}';field(f,'Correo electrónico','email','email',{autocomplete:'email'});field(f,'Contraseña (mínimo 10 caracteres)','password','password',{min:10,max:128,autocomplete:'new-password'});field(f,'Repetí la contraseña','confirm','password',{min:10,max:128,autocomplete:'new-password'});
- const consent=node('label',undefined,'cm-consent'),check=node('input');check.type='checkbox';check.required=true;consent.append(check,document.createTextNode(' Acepto que CineMATE guarde mis favoritos, selecciones y actividad de cuenta para personalizar el servicio.'));f.append(consent);
  submit(f,'Crear cuenta gratuita',async(d,g)=>{const pw=String(d.get('password'));validatePassword(pw,String(d.get('confirm')));const salt=randomSalt();await api('register',{name:d.get('name'),username:d.get('username'),email:d.get('email'),salt,proof:await proof(pw,salt)});if(g!==generation)return;show('verify');description('Te enviamos un enlace de verificación. Abrilo desde tu correo para activar la cuenta.');link('Volver al inicio de sesión',login)});
  link('Ya tengo cuenta',login);link('Cómo usamos tus datos',privacy);
 }
