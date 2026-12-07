@@ -1,7 +1,7 @@
 /* CineMATE: cuentas opcionales. No bloquea catálogo ni reproducción. */
 (()=>{
 'use strict';
-let user=null,library=[],ready=false,surface,body,account,profileWrap,profilePanel,mobileAccount,saveButton,reportButton,notice,currentPage='',generation=0,libraryTab='saved';
+let user=null,library=[],ready=false,surface,body,loadingScreen,account,profileWrap,profilePanel,mobileAccount,saveButton,reportButton,notice,currentPage='',generation=0,libraryTab='saved';
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const button=(text,fn,cls='cm-action')=>{const n=node('button',text,cls);n.type='button';n.onclick=fn;return n};
 const hidden=(n,v)=>{n.hidden=!!v};
@@ -18,14 +18,34 @@ async function api(action,data={}){
 }
 function current(){return typeof detailMovie==='undefined'?null:detailMovie}
 function catalogue(){return typeof movies==='undefined'?[]:movies}
+function setMateLoading(active){
+ if(!loadingScreen)return;
+ if(active){
+  if(!loadingScreen.open){loadingScreen.showModal();document.body.classList.add('cm-waiting')}
+ }else{
+  if(loadingScreen.open)loadingScreen.close();
+  document.body.classList.remove('cm-waiting');
+ }
+}
 function status(text,error=false){
  notice.replaceChildren();notice.classList.toggle('cm-error',error);
- if(text==='Procesando…'||text==='Verificando…'){
-  const loading=node('span',undefined,'cm-mate-loading'),mate=node('img');mate.src='/mate-transparent-icon.webp';mate.alt='';mate.width=52;mate.height=57;
-  const line=node('span',undefined,'cm-mate-line'),dots=node('span',undefined,'cm-mate-dots');dots.setAttribute('aria-hidden','true');
-  for(let i=0;i<3;i++)dots.append(node('span','.'));
-  line.append(node('span','Preparando el mate'),dots);loading.append(mate,line);notice.append(loading);
- }else notice.textContent=text;
+ const busy=text==='Procesando…'||text==='Verificando…';
+ setMateLoading(busy);
+ if(busy)return;
+ notice.textContent=text;
+ if(text){const f=body.querySelector('form');if(f)f.after(notice);else body.append(notice)}
+}
+function setupLoadingScreen(){
+ loadingScreen=node('dialog',undefined,'cm-loading-screen');
+ loadingScreen.setAttribute('aria-label','Preparando el mate');
+ loadingScreen.addEventListener('cancel',e=>e.preventDefault());
+ const content=node('div',undefined,'cm-loading-content'),mate=node('img',undefined,'cm-loading-logo');
+ mate.src='/mate-transparent-icon.webp';mate.alt='';mate.width=192;mate.height=192;
+ const brand=node('div','Cine','startup-name');brand.append(node('b','MATE'));
+ const line=node('div',undefined,'cm-mate-line'),dots=node('span',undefined,'cm-mate-dots');dots.setAttribute('aria-hidden','true');
+ for(let i=0;i<3;i++)dots.append(node('span','.'));
+ line.append(node('span','Preparando el mate'),dots);line.setAttribute('role','status');
+ content.append(mate,brand,line);loadingScreen.append(content);document.body.append(loadingScreen);
 }
 function refreshButtons(){
  renderProfile();
@@ -42,7 +62,7 @@ const accountHashes={login:'#ingresar',register:'#registro',recover:'#recuperar-
 function hideSurface(){
  closeProfile();
  if(!currentPage)return;
- generation++;currentPage='';surface.hidden=true;body.replaceChildren();status('');document.body.classList.remove('cm-account-view');
+ generation++;currentPage='';surface.hidden=true;body.replaceChildren();status('');document.body.classList.remove('cm-account-view','cm-auth-view');
 }
 function closeSurface(){
  const report=currentPage==='report';hideSurface();
@@ -72,6 +92,7 @@ function open(page){
 }
 function show(page){
  generation++;currentPage=page;body.replaceChildren();status('');surface.dataset.page=page;
+ document.body.classList.toggle('cm-auth-view',['login','register','recover','reset','verify','privacy'].includes(page));
  const heading=node('h2',({login:'Iniciar sesión',register:'Creá tu cuenta',recover:'Recuperá tu contraseña',reset:'Creá una nueva contraseña',verify:'Verificá tu cuenta',library:'Mis pelis',report:'Informar de un problema',account:'Mi cuenta',privacy:'Tu privacidad'})[page]||'CineMATE');
  heading.id='cm-page-title';
  if(page==='library')return;
@@ -89,7 +110,7 @@ function passwordToggle(input){
 function description(text){body.append(node('p',text,'cm-muted'))}
 function submit(form,label,handler){
  const b=node('button',label,'primary');b.type='submit';form.append(b);
- form.onsubmit=async e=>{e.preventDefault();if(b.disabled)return;const g=generation;b.disabled=true;status('Procesando…');try{await handler(new FormData(form),g)}catch(err){if(g===generation)status(err.message||'Ocurrió un problema.',true)}finally{b.disabled=false}};
+ form.onsubmit=async e=>{e.preventDefault();if(b.disabled)return;const g=generation;b.disabled=true;status('Procesando…');try{await handler(new FormData(form),g)}catch(err){if(g===generation)status(err.message||'Ocurrió un problema.',true)}finally{b.disabled=false;if(g===generation&&loadingScreen?.open)setMateLoading(false)}};
 }
 function link(text,fn){body.append(button(text,fn,'cm-link'))}
 function form(){const f=node('form');f.className='cm-form';body.append(f);return f}
@@ -257,6 +278,7 @@ function setupProfile(nav){
  window.addEventListener('popstate',()=>closeProfile());window.addEventListener('hashchange',()=>closeProfile());
 }
 function setup(){
+ setupLoadingScreen();
  surface=node('section',undefined,'cm-page');surface.hidden=true;surface.setAttribute('aria-labelledby','cm-page-title');
  const close=button('‹ Volver',()=>currentPage==='report'?closeSurface():goCatalogue(),'cm-page-back');close.setAttribute('aria-label','Volver al catálogo');body=node('div',undefined,'cm-page-body');notice=node('p',undefined,'cm-notice');notice.setAttribute('role','status');surface.append(close,body,notice);document.querySelector('main').prepend(surface);
  const nav=document.querySelector('.header-menu');setupProfile(nav);
