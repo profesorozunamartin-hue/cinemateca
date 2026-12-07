@@ -461,6 +461,7 @@ function installCatalog(data){
  movies=data.movies;catalogReady=true;genres();
  if(routeId()!==null){render();syncRoute()}
  else{restoreCatalog(null);heroStarted=true;hero.hidden=false;feature();render()}
+ window.dispatchEvent(new Event('cinemate:catalog'));
 }
 function applyPendingCatalog(){
  if(!pendingCatalog)return false;
