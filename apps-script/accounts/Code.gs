@@ -44,19 +44,19 @@ function cmAction(b){
  if(a==='health')return {ready:true};
  if(a==='salt'){cmRate('salt:'+client,20,600);const u=cmFind(b.login);return {salt:u?u.v[4]:cmDigest('fake:'+cmText(b.login,254).toLowerCase())}}
  if(a==='register'){
-  cmRate('register:'+client,5,3600);const name=cmText(b.name,80),username=cmText(b.username,32).toLowerCase(),email=cmText(b.email,254).toLowerCase();
+  cmRate('register:'+client,5,3600);const name=cmText(b.name,80),username=cmText(b.username,32).toLowerCase()||('u_'+Utilities.getUuid().replace(/-/g,'').slice(0,24)),email=cmText(b.email,254).toLowerCase();
   if(!name||! /^[a-z0-9_.]{3,32}$/.test(username)||! /^[a-z0-9][a-z0-9.!#$%&'*+/=?^_`{|}~-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)||!cmHex(b.salt)||!cmHex(b.proof))throw Error('Revisá los datos del registro.');
   if(cmFind(username)||cmFind(email))throw Error('No se pudo crear la cuenta. Si ya tenés una, recuperá tu contraseña.');
-  const id=Utilities.getUuid(),v=[id,cmSafe(name),username,cmSafe(email),b.salt,cmDigest('password:'+b.proof),'pendiente',cmNow(),0];cmAppend('Usuarios',v);cmMail({v},'verify',b.fresh);return {};
+  if(!cmHex(b.fresh))throw Error('Solicitud inválida');const id=Utilities.getUuid(),v=[id,cmSafe(name),username,cmSafe(email),b.salt,cmDigest('password:'+b.proof),'activo',cmNow(),0];cmAppend('Usuarios',v);return cmLogin({v,row:cmSheet('Usuarios').getLastRow()},b.fresh);
  }
  if(a==='verify'){const {r,u}=cmLink(b.token,'verify');if(u.v[6]!=='pendiente')throw Error('Enlace inválido o vencido.');u.v[6]='activo';cmSet('Usuarios',u.row,u.v);cmRemove('Enlaces',[r]);return {}}
  if(a==='login'){
   const login=cmText(b.login,254).toLowerCase();cmRate('login:'+client,15,900);cmRate('login-user:'+login,8,900);
   const u=cmFind(login);if(!u||!cmHex(b.proof)||!cmEqual(u.v[5],cmDigest('password:'+b.proof)))throw Error('Usuario o contraseña incorrectos.');
-  if(u.v[6]!=='activo')throw Error('La cuenta no está habilitada. Revisá tu correo o recuperá tu contraseña.');
+  if(u.v[6]==='pendiente'){u.v[6]='activo';cmSet('Usuarios',u.row,u.v);cmRemove('Enlaces',cmRows('Enlaces').filter(r=>r.v[1]===u.v[0]&&r.v[2]==='verify'))}if(u.v[6]!=='activo')throw Error('La cuenta no está habilitada.');
   return cmLogin(u,b.fresh);
  }
- if(a==='recover'){const login=cmText(b.login,254).toLowerCase();cmRate('recover:'+client,5,3600);cmRate('recover-user:'+login,3,3600);const u=cmFind(login);if(u&&u.v[6]!=='desactivado'){try{cmMail(u,u.v[6]==='pendiente'?'verify':'reset',b.fresh)}catch(e){console.warn('No se pudo enviar correo de cuenta')}}return {}}
+ if(a==='recover'){const login=cmText(b.login,254).toLowerCase();cmRate('recover:'+client,5,3600);cmRate('recover-user:'+login,3,3600);const u=cmFind(login);if(u&&u.v[6]!=='desactivado'){try{cmMail(u,'reset',b.fresh)}catch(e){console.warn('No se pudo enviar correo de cuenta')}}return {}}
  if(a==='reset'){const {r,u}=cmLink(b.token,'reset');if(!cmHex(b.salt)||!cmHex(b.proof))throw Error('Solicitud inválida');u.v[4]=b.salt;u.v[5]=cmDigest('password:'+b.proof);u.v[6]='activo';cmSet('Usuarios',u.row,u.v);cmRemove('Enlaces',[r]);cmRemove('Sesiones',cmRows('Sesiones').filter(x=>x.v[1]===u.v[0]));return {}}
  if(a==='report'){
   cmRate('report:'+client,5,3600);const movie=cmMovie(b.id),reason=cmText(b.reason,30),note=cmText(b.note,500);if(!['reproduccion','audio','imagen','titulo','otro'].includes(reason))throw Error('Elegí un motivo.');
