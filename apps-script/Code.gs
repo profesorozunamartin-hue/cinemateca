@@ -198,6 +198,7 @@ function doPost(e){
  const existing=rows.find(x=>String(x.m.id)===String(input.id||''));
  if(input.id&&!existing)throw Error('Ficha no encontrada');
  const duplicate=rows.find(x=>x.row!==existing?.row&&normalizeLink_(x.m.url)?.url===link.url);
+ if(body.bankId){const records=tmdbRecords_(),bank=records.get('bank:'+String(body.bankId))?.data;if(bank?.film){const candidate={...bank.film,tmdbId:bank.tmdbId||bank.film.tmdbId};if(rows.some(x=>x.row!==existing?.row&&tmdbSame_(candidate,{...x.m,...tmdbPublicArt_(x.m,records)})))throw Error('Esta película ya tiene una ficha guardada.');}}
  if(duplicate)throw Error('Este enlace ya está en el catálogo. Editá la ficha existente.');
  const m={id:existing?String(existing.m.id):Utilities.getUuid(),provider:link.provider,url:link.url};
  for(const k of ['title','director','genre','synopsis','poster','license','rightsSource'])m[k]=String(input[k]??'').trim().slice(0,k==='synopsis'?6000:2000);
@@ -262,6 +263,7 @@ function tmdbRecords_(){
 }
 function tmdbPut_(sh,map,key,data){
  const old=map.get(key),row=old?old.row:sh.getLastRow()+1;
+ if(row>sh.getMaxRows())sh.insertRowsAfter(sh.getMaxRows(),Math.max(100,row-sh.getMaxRows()));
  sh.getRange(row,1,1,2).setValues([[key,JSON.stringify(data)]]);map.set(key,{row,data});
 }
 function tmdbFold_(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
@@ -303,7 +305,7 @@ function tmdbBootstrap_(body){
    const film={bankId:String(m.bankId),title:String(m.title),original:String(m.original||m.title),year:tmdbYear_(m.year),director:String(m.director||''),duration:Number(m.duration)||0,genre:String(m.genre||''),synopsis:String(m.synopsis||''),aliases:Array.isArray(m.aliases)?m.aliases.map(String).slice(0,15):[],poster:tmdbSafeArt_(m.poster,'w780')?m.poster:''};
    add.push([k,JSON.stringify({film})]);map.set(k,{data:{film}});
   }
-  if(add.length)sh.getRange(sh.getLastRow()+1,1,add.length,2).setValues(add);
+  if(add.length){const required=sh.getLastRow()+add.length;if(required>sh.getMaxRows())sh.insertRowsAfter(sh.getMaxRows(),required-sh.getMaxRows());sh.getRange(sh.getLastRow()+1,1,add.length,2).setValues(add)}
   p.setProperty(TMDB_TOKEN_PROP,token);p.setProperty('TMDB_BANK_SEEDED','1');
  }finally{lock.releaseLock()}
  // Some deployments require the owner to authorize the trigger from the editor.
@@ -314,7 +316,7 @@ function tmdbInstallTrigger_(){
  const p=PropertiesService.getScriptProperties();
  if(!p.getProperty(TMDB_TOKEN_PROP)||p.getProperty('TMDB_BANK_SEEDED')!=='1')throw Error('Primero ingresá al panel de administración actualizado para sincronizar el banco y la clave.');
  const triggers=ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='tmdbAutomation');
- if(!triggers.length)ScriptApp.newTrigger('tmdbAutomation').timeBased().everyMinutes(15).create();
+ if(!triggers.length)ScriptApp.newTrigger('tmdbAutomation').timeBased().everyMinutes(30).create();
  else for(const t of triggers.slice(1))ScriptApp.deleteTrigger(t);
  p.setProperty(TMDB_TRIGGER_PROP,'1');
 }
@@ -331,7 +333,9 @@ function tmdbRequest_(path,params){
  return JSON.parse(r.getContentText());
 }
 function tmdbDetails_(id,language='es-AR'){
- return tmdbRequest_('movie/'+Number(id),{language,append_to_response:'credits,images,alternative_titles',include_image_language:'es,en,null,'+(language==='es-AR'?'es-AR':'es-ES')});
+ const info=tmdbRequest_('movie/'+Number(id),{language,append_to_response:'credits,images,alternative_titles',include_image_language:'es,en,null,'+(language==='es-AR'?'es-AR':'es-ES')});
+ if(info.original_language&&!['es','en'].includes(info.original_language))info.images=tmdbRequest_('movie/'+Number(id)+'/images',{include_image_language:'es,en,null,'+info.original_language});
+ return info;
 }
 function tmdbDirectors_(info){return [...new Set((info.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>String(c.name||'')).filter(Boolean))]}
 function tmdbChoosePoster_(info){
@@ -396,7 +400,7 @@ function tmdbUpdateBank_(bankId){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
  try{
   const map=tmdbRecords_(),old=map.get(key)?.data;if(!old?.film)return null;
-  const next=tmdbResult_(old,result,error);tmdbPut_(tmdbSheet_(true),map,key,next);
+  const next=old.state==='complete'?old:tmdbResult_(old,result,error);tmdbPut_(tmdbSheet_(true),map,key,next);
   return {...next.film,poster:next.poster||next.film.poster||'',backdrop:next.backdrop||'',tmdbId:next.tmdbId};
  }finally{lock.releaseLock()}
 }
@@ -429,7 +433,7 @@ function tmdbUpdateMovie_(movie){
   const manualChanged=typeof current.posterAtSync==='string'&&current.posterAtSync!==before;
   let changed=false;
   if(result?.poster&&tmdbSafeArt_(result.poster,'w780')&&unchanged&&!manualChanged&&(row.m.published===true||!before)){
-   if(before!==result.poster){sheet_().getRange(row.row,FIELDS.indexOf('poster')+1).setValue(result.poster);changed=true}
+   if(before!==result.poster){if(typeof next.previousPoster!=='string')next.previousPoster=before;sheet_().getRange(row.row,FIELDS.indexOf('poster')+1).setValue(result.poster);changed=true}
    next.posterAtSync=result.poster;
   }else if(typeof current.posterAtSync!=='string'&&unchanged&&result)next.posterAtSync=before;
   next.fingerprint=fp;tmdbPut_(tmdbSheet_(true),map,key,next);
@@ -480,7 +484,7 @@ function tmdbAutomation(){
  try{
   const p=PropertiesService.getScriptProperties();
   if(!p.getProperty(TMDB_TOKEN_PROP)||p.getProperty('TMDB_BANK_SEEDED')!=='1')return {ok:false,error:'Primero ingresá al panel actualizado.'};
-  const started=Date.now(),deadline=started+210000,records=tmdbRecords_(),rows=rows_(),now=Date.now();
+  const started=Date.now(),deadline=started+100000,records=tmdbRecords_(),rows=rows_(),now=Date.now();
   const movies=rows.map(x=>x.m),work=movies.filter(m=>m.published===true||!m.poster).filter(m=>{const a=records.get('movie:'+m.id)?.data;return tmdbDue_(a?.fingerprint===tmdbFingerprint_(m)?a:null,now)}).sort((a,b)=>Number(b.published===true)-Number(a.published===true));
   let processed=0,changed=0;
   for(const m of work){if(processed>=TMDB_BATCH||Date.now()>deadline-45000)break;if(tmdbUpdateMovie_(m))changed++;processed++}
