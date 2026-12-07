@@ -555,15 +555,28 @@ function smartHeader(){
  const header=document.querySelector('.masthead');if(!header)return;
  const root=document.body,space=document.createElement('div');
  space.className='cm-header-space';space.setAttribute('aria-hidden','true');header.after(space);
- let lastY=Math.max(0,window.scrollY),direction=0,distance=0,frame=0,fullHeight=header.offsetHeight;
+ let lastY=Math.max(0,window.scrollY),direction=0,distance=0,frame=0,fullHeight=header.offsetHeight,expandTimer=0;
  const compact=()=>header.classList.contains('cm-header-compact');
  const away=()=>header.classList.contains('cm-header-away');
  const resetMotion=()=>{direction=0;distance=0};
  const show=()=>{header.classList.remove('cm-header-away');resetMotion()};
+ const cancelExpansion=()=>{clearTimeout(expandTimer);expandTimer=0;header.classList.remove('cm-header-expanding')};
  const normal=()=>{
+  cancelExpansion();
   header.classList.remove('cm-header-compact','cm-header-away','cm-header-arming');
   if(header.offsetHeight>0)fullHeight=header.offsetHeight;
   resetMotion();
+ };
+ const expandAtTop=()=>{
+  if(!compact()||header.classList.contains('cm-header-expanding'))return;
+  show();
+  if(reducedMotion.matches){normal();return}
+  // Keep the masthead floating and its full-height spacer in place while it grows.
+  header.classList.add('cm-header-expanding');
+  expandTimer=setTimeout(()=>{
+   expandTimer=0;
+   if(window.scrollY<=8&&compact())normal();
+  },380);
  };
  const special=()=>root.classList.contains('film-detail')||root.classList.contains('cm-account-view')||root.classList.contains('cm-auth-view');
  const pinned=()=>root.classList.contains('cm-login-open')||!$('genreMenu').hidden||!$('searchPanel').hidden||!!header.querySelector('[aria-expanded="true"]')||!!header.querySelector(':focus-visible');
@@ -581,7 +594,19 @@ function smartHeader(){
  const update=()=>{
   frame=0;
   const y=Math.max(0,window.scrollY),delta=y-lastY;lastY=y;
-  if(special()||y<=8){if(compact())normal();else if(header.offsetHeight>0)fullHeight=header.offsetHeight;return}
+  if(special()){if(compact())normal();else if(header.offsetHeight>0)fullHeight=header.offsetHeight;return}
+  if(y<=8){
+   if(compact()){
+    if(header.classList.contains('cm-header-expanding')){if(!expandTimer)normal()}
+    else expandAtTop();
+   }else if(header.offsetHeight>0)fullHeight=header.offsetHeight;
+   return;
+  }
+  if(compact()&&header.classList.contains('cm-header-expanding')){
+   // A reversed gesture smoothly shrinks the same header again, not a second copy.
+   if(delta>0&&y>=Math.max(24,fullHeight*.4)){cancelExpansion();resetMotion()}
+   else return;
+  }
   if(!compact()){
    if(header.offsetHeight>0)fullHeight=header.offsetHeight;
    if(y<fullHeight)return;
@@ -595,7 +620,7 @@ function smartHeader(){
   if(next!==direction){direction=next;distance=0}
   distance+=Math.abs(delta);
   if(next<0&&distance>=9){header.classList.remove('cm-header-away');distance=0}
-  else if(next>0&&distance>=18){header.classList.add('cm-header-away');distance=0}
+  else if(next>0&&distance>=18&&y>=fullHeight){header.classList.add('cm-header-away');distance=0}
  };
  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
  header.classList.add('cm-smart-header');
