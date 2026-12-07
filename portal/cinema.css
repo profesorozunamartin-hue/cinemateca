@@ -394,3 +394,39 @@
 .cinema .cm-actor-close{margin-left:auto;align-self:flex-start;padding:10px 15px;min-height:44px;cursor:pointer}
 .cinema .cm-actor-film-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}
 @media(max-width:600px){.cinema .cm-actor-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cinema .cm-actor-film-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cinema .cm-actor-head{gap:12px;flex-wrap:wrap}.cinema .cm-actor-head .cm-actor-portrait{width:78px;height:104px}}
+
+/* Independent search view. All other catalog and playback styles remain unchanged. */
+.cinema .cm-search-page[hidden],.cinema .cm-search-films-heading[hidden]{display:none!important}
+.cinema.cm-search-view .showcase,.cinema.cm-search-view .hero-controls{display:none!important}
+.cinema.cm-search-view #cartelera{min-height:55vh}
+.cinema .cm-search-page{margin:0 0 clamp(22px,4vw,40px);padding-top:clamp(8px,2vw,24px)}
+.cinema .cm-search-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.cinema .cm-search-heading h1{font:600 clamp(35px,5vw,56px)/1.1 Georgia,serif;letter-spacing:-.6px;margin:0;text-shadow:none}
+.cinema .cm-search-heading #searchBack{font-size:16px;min-height:44px;padding:8px 0}
+.cinema .cm-search-field{width:100%;max-width:840px;box-sizing:border-box;min-height:66px;border:1px solid #596370;background:#191e26;border-radius:12px;padding-inline:18px;gap:15px}
+.cinema .cm-search-field>svg{width:27px;height:27px}
+.cinema .cm-search-field input{font-size:clamp(18px,2vw,22px);width:100%;flex:1;padding-block:18px;min-height:64px}
+.cinema .cm-search-field #clearSearch{flex:none;min-height:44px;min-width:44px;font-size:30px}
+.cinema .cm-search-types{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.cinema .cm-search-types button{border:1px solid #454f5e;background:#1b2028;color:var(--text);font-size:17px;font-weight:600;padding:11px 22px;min-height:46px;border-radius:30px}
+.cinema .cm-search-types button[aria-pressed=true]{background:var(--gold);color:#171a20;border-color:var(--gold)}
+.cinema .cm-search-types button:focus-visible,.cinema .cm-search-heading button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cinema .cm-search-summary{color:var(--muted);font-size:16px;margin:20px 0 0}
+.cinema .cm-search-summary:empty{display:none}
+.cinema .cm-search-films-heading{font:650 clamp(22px,2.5vw,28px)/1.2 system-ui,sans-serif;margin:0 0 16px}
+.cinema.cm-search-view .cm-actor-cards{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:18px}
+.cinema.cm-search-view .cm-actor-portrait{width:120px;height:160px}
+.cinema.cm-search-view .cm-actor-card strong{font-size:18px;overflow-wrap:anywhere}
+.cinema.cm-search-view .cm-actor-count{font-size:15px}
+@media(max-width:600px){
+ .cinema .cm-search-heading{margin-bottom:16px}
+ .cinema .cm-search-heading #searchBack{font-size:14px}
+ .cinema .cm-search-field{min-height:56px;padding-inline:12px;gap:10px}
+ .cinema .cm-search-field input{font-size:18px;min-height:54px;padding-block:12px}
+ .cinema .cm-search-field>svg{width:23px;height:23px}
+ .cinema .cm-search-types{gap:8px;margin-top:15px}
+ .cinema .cm-search-types button{font-size:16px;min-height:44px;padding:9px 16px}
+ .cinema.cm-search-view .cm-actor-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .cinema.cm-search-view .cm-actor-card{padding:12px 8px}
+ .cinema.cm-search-view .cm-actor-portrait{width:min(100%,110px);height:146px}
+}
