@@ -26,7 +26,7 @@ function cmUser(id){return cmRows('Usuarios').find(r=>r.v[0]===id)}
 function cmPublicUser(u){return {id:u.v[0],name:u.v[1],username:u.v[2]}}
 function cmSession(raw){if(!cmHex(raw))return null;const d=cmDigest('session:'+raw),s=cmRows('Sesiones').find(r=>cmEqual(r.v[0],d)&&Number(r.v[2])>cmNow());if(!s)return null;const u=cmUser(s.v[1]);return u&&u.v[6]==='activo'?u:null}
 function cmLogin(u,token){if(!cmHex(token))throw Error('Solicitud inválida');cmRemove('Sesiones',cmRows('Sesiones').filter(r=>Number(r.v[2])<=cmNow()));cmAppend('Sesiones',[cmDigest('session:'+token),u.v[0],cmNow()+30*86400000]);cmActivity(u);return {user:cmPublicUser(u),session:token}}
-function cmActivity(u){const day=new Date().toISOString().slice(0,10);if(!cmRows('Actividad').some(r=>r.v[0]===u.v[0]&&r.v[1]===day)){cmAppend('Actividad',[u.v[0],day]);u.v[8]=cmNow();cmSet('Usuarios',u.row,u.v)}}
+function cmActivity(u){const day=Math.floor(cmNow()/86400000);if(!cmRows('Actividad').some(r=>r.v[0]===u.v[0]&&r.v[1]===day)){cmAppend('Actividad',[u.v[0],day]);u.v[8]=cmNow();cmSet('Usuarios',u.row,u.v)}}
 function cmMail(u,kind,token){if(!cmHex(token))throw Error('Solicitud inválida');const id=u.v[0],link=CM_PUBLIC+'/#'+(kind==='verify'?'verificar':'recuperar')+'='+token;
  if(MailApp.getRemainingDailyQuota()<1)throw Error('Servicio de correo temporalmente agotado.');
  cmRemove('Enlaces',cmRows('Enlaces').filter(r=>Number(r.v[3])<=cmNow()||(r.v[1]===id&&r.v[2]===kind)));
@@ -37,7 +37,7 @@ function cmLink(raw,kind){if(!cmHex(raw))throw Error('Enlace inválido o vencido
 function cmCatalog(){const cache=CacheService.getScriptCache(),old=cache.get('catalog');if(old)return JSON.parse(old);const r=UrlFetchApp.fetch(CM_CATALOG,{muteHttpExceptions:true});const j=JSON.parse(r.getContentText());if(!Array.isArray(j.movies))throw Error('Catálogo temporalmente no disponible');const m=j.movies.map(x=>({id:String(x.id),title:String(x.title),url:String(x.url||''),genre:String(x.genre||'')}));const s=JSON.stringify(m);if(s.length<70000)cache.put('catalog',s,120);return m}
 function cmMovie(id){id=cmText(id,150);const m=cmCatalog().find(x=>x.id===id);if(!m)throw Error('Película no disponible');return m}
 function cmLibrary(id){return cmRows('MisPelis').filter(r=>r.v[0]===id).map(r=>({id:r.v[1],saved:r.v[2]===true,selected:Number(r.v[3])||0,count:Number(r.v[4])||0}))}
-function cmStats(){const users=cmRows('Usuarios'),act=cmRows('Actividad'),lib=cmRows('MisPelis'),day=new Date().toISOString().slice(0,10),cut=n=>new Date(cmNow()-(n-1)*86400000).toISOString().slice(0,10);const active=n=>new Set(act.filter(r=>String(r.v[1])>=cut(n)).map(r=>r.v[0])).size;const days={};for(const r of act)(days[r.v[0]]||(days[r.v[0]]=new Set())).add(r.v[1]);const counts={};for(const r of lib){const x=counts[r.v[1]]||(counts[r.v[1]]={id:r.v[1],selections:0,saved:0});x.selections+=Number(r.v[4])||0;x.saved+=r.v[2]===true?1:0}const returning=Object.values(days).filter(x=>x.size>1).length;return {registered:users.length,active1:active(1),active7:active(7),active30:active(30),returnRate:Object.keys(days).length?returning/Object.keys(days).length:0,films:Object.values(counts).sort((a,b)=>b.selections-a.selections).slice(0,100)}}
+function cmStats(){const users=cmRows('Usuarios'),act=cmRows('Actividad'),lib=cmRows('MisPelis'),day=Math.floor(cmNow()/86400000),cut=n=>day-n+1;const active=n=>new Set(act.filter(r=>Number(r.v[1])>=cut(n)).map(r=>r.v[0])).size;const days={};for(const r of act)(days[r.v[0]]||(days[r.v[0]]=new Set())).add(r.v[1]);const counts={};for(const r of lib){const x=counts[r.v[1]]||(counts[r.v[1]]={id:r.v[1],selections:0,saved:0});x.selections+=Number(r.v[4])||0;x.saved+=r.v[2]===true?1:0}const returning=Object.values(days).filter(x=>x.size>1).length;return {registered:users.length,active1:active(1),active7:active(7),active30:active(30),returnRate:Object.keys(days).length?returning/Object.keys(days).length:0,films:Object.values(counts).sort((a,b)=>b.selections-a.selections).slice(0,100)}}
 function cmAction(b){
  const a=b.action,client=cmText(b.client,128)||'unknown';
  cmRate('all:'+client,120,60);
@@ -57,18 +57,21 @@ function cmAction(b){
   return cmLogin(u,b.fresh);
  }
  if(a==='recover'){const login=cmText(b.login,254).toLowerCase();cmRate('recover:'+client,5,3600);cmRate('recover-user:'+login,3,3600);const u=cmFind(login);if(u&&u.v[6]!=='desactivado'){try{cmMail(u,u.v[6]==='pendiente'?'verify':'reset',b.fresh)}catch(e){console.warn('No se pudo enviar correo de cuenta')}}return {}}
- if(a==='reset'){const {r,u}=cmLink(b.token,'reset');if(!cmHex(b.salt)||!cmHex(b.proof))throw Error('Solicitud inválida');u.v[4]=b.salt;u.v[5]=cmDigest('password:'+b.proof);cmSet('Usuarios',u.row,u.v);cmRemove('Enlaces',[r]);cmRemove('Sesiones',cmRows('Sesiones').filter(x=>x.v[1]===u.v[0]));return {}}
+ if(a==='reset'){const {r,u}=cmLink(b.token,'reset');if(!cmHex(b.salt)||!cmHex(b.proof))throw Error('Solicitud inválida');u.v[4]=b.salt;u.v[5]=cmDigest('password:'+b.proof);u.v[6]='activo';cmSet('Usuarios',u.row,u.v);cmRemove('Enlaces',[r]);cmRemove('Sesiones',cmRows('Sesiones').filter(x=>x.v[1]===u.v[0]));return {}}
  if(a==='report'){
   cmRate('report:'+client,5,3600);const movie=cmMovie(b.id),reason=cmText(b.reason,30),note=cmText(b.note,500);if(!['reproduccion','audio','imagen','titulo','otro'].includes(reason))throw Error('Elegí un motivo.');
   const existing=cmRows('Incidencias').find(r=>r.v[1]===movie.id&&r.v[4]===reason&&r.v[7]==='pendiente'&&(!note||r.v[5]===note));
   if(existing){existing.v[8]=Number(existing.v[8])+1;cmSet('Incidencias',existing.row,existing.v)}else cmAppend('Incidencias',[Utilities.getUuid(),movie.id,cmSafe(movie.title),cmSafe(movie.url),reason,cmSafe(note),cmNow(),'pendiente',1]);return {};
  }
  if(a.startsWith('admin')){
-  cmRate('admin:'+client,30,600);if(!cmEqual(b.key,cmProps().getProperty('ADMIN_KEY')))throw Error('Clave incorrecta.');
-  if(a==='adminList')return {users:cmRows('Usuarios').map(r=>({id:r.v[0],name:r.v[1],username:r.v[2],email:r.v[3],state:r.v[6],created:r.v[7],last:r.v[8]})),reports:cmRows('Incidencias').map(r=>({id:r.v[0],movieId:r.v[1],title:r.v[2],url:r.v[3],reason:r.v[4],note:r.v[5],date:r.v[6],state:r.v[7],count:r.v[8]})),stats:cmStats()};
+  cmRate('admin:'+client,30,600);if(!cmProps().getProperty('ADMIN_KEY')||!cmEqual(b.key,cmProps().getProperty('ADMIN_KEY')))throw Error('Clave incorrecta.');
+  if(a==='adminCreate'){
+ const name=cmText(b.name,80),username=cmText(b.username,32).toLowerCase(),email=cmText(b.email,254).toLowerCase();if(!name||!/^[a-z0-9_.]{3,32}$/.test(username)||!/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)||!cmHex(b.fresh))throw Error('Revisá los datos.');if(cmFind(username)||cmFind(email))throw Error('La cuenta ya existe.');const v=[Utilities.getUuid(),cmSafe(name),username,cmSafe(email),cmDigest('invite-salt:'+b.fresh),cmDigest('invite:'+b.fresh),'pendiente',cmNow(),0];cmAppend('Usuarios',v);cmMail({v},'reset',b.fresh);return {};
+ }
+ if(a==='adminList')return {users:cmRows('Usuarios').map(r=>({id:r.v[0],name:r.v[1],username:r.v[2],email:r.v[3],state:r.v[6],created:r.v[7],last:r.v[8]})),reports:cmRows('Incidencias').map(r=>({id:r.v[0],movieId:r.v[1],title:r.v[2],url:r.v[3],reason:r.v[4],note:r.v[5],date:r.v[6],state:r.v[7],count:r.v[8]})),stats:cmStats()};
   if(a==='adminReport'){const r=cmRows('Incidencias').find(x=>x.v[0]===b.id);if(!r)throw Error('Aviso no encontrado');r.v[7]=b.resolved===true?'resuelta':'pendiente';cmSet('Incidencias',r.row,r.v);return {}}
   if(a==='adminState'){const u=cmUser(b.id);if(!u)throw Error('Cuenta no encontrada');if(b.enabled===true){if(u.v[6]!=='desactivado')throw Error('Estado incorrecto');u.v[6]='activo'}else{u.v[6]='desactivado';cmRemove('Sesiones',cmRows('Sesiones').filter(x=>x.v[1]===u.v[0]));cmRemove('Enlaces',cmRows('Enlaces').filter(x=>x.v[1]===u.v[0]))}cmSet('Usuarios',u.row,u.v);return {}}
-  if(a==='adminReset'){const u=cmUser(b.id);if(!u||u.v[6]!=='activo')throw Error('Cuenta no disponible');cmMail(u,'reset',b.fresh);return {}}
+  if(a==='adminReset'){const u=cmUser(b.id);if(!u||u.v[6]==='desactivado')throw Error('Cuenta no disponible');cmMail(u,'reset',b.fresh);return {}}
   throw Error('Acción desconocida');
  }
  const u=cmSession(b.session);if(a==='me'){if(u)cmActivity(u);return {user:u?cmPublicUser(u):null,library:u?cmLibrary(u.v[0]):[]}}
