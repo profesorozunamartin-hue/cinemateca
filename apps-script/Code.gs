@@ -81,8 +81,8 @@ function issues_(m){
  return e;
 }
 function publicCatalog_(){
- const ids=new Set(),now=Date.now();
- return rows_().filter(({m})=>{if(m.published!==true||issues_(m).length||m.expiresAt&&m.expiresAt.getTime()<=now||ids.has(String(m.id)))return false;ids.add(String(m.id));return true}).map(({m})=>({id:String(m.id),title:String(m.title),year:String(m.year||''),director:String(m.director||''),genre:String(m.genre||''),duration:Number(m.duration)||0,synopsis:String(m.synopsis||''),poster:String(m.poster||''),provider:String(m.provider),url:String(m.url),license:String(m.license),rightsSource:String(m.rightsSource),featured:m.featured===true,channel:m.channel===true,order:Number(m.order)||0,playerCover:m.playerCover===true}));
+ const ids=new Set(),now=Date.now(),art=tmdbRecords_();
+ return rows_().filter(({m})=>{if(m.published!==true||issues_(m).length||m.expiresAt&&m.expiresAt.getTime()<=now||ids.has(String(m.id)))return false;ids.add(String(m.id));return true}).map(({m})=>({id:String(m.id),title:String(m.title),year:String(m.year||''),director:String(m.director||''),genre:String(m.genre||''),duration:Number(m.duration)||0,synopsis:String(m.synopsis||''),poster:String(m.poster||''),provider:String(m.provider),url:String(m.url),license:String(m.license),rightsSource:String(m.rightsSource),featured:m.featured===true,channel:m.channel===true,order:Number(m.order)||0,playerCover:m.playerCover===true,...tmdbPublicArt_(m,art)}));
 }
 function doGet(e){
  if(e&&e.parameter&&e.parameter.poster)return posterResponse_(e.parameter.poster);
@@ -182,7 +182,9 @@ function doPost(e){
  let body;try{body=JSON.parse(e.postData.contents)}catch{return adminJson_({ok:false,error:'Solicitud inválida'})}
  if(!adminKeyOk_(body?.key))return adminJson_({ok:false,error:'Clave incorrecta'});
  try{
- if(body.action==='list')return adminJson_({ok:true,posterUploads:true,playerCoverSupported:true,movies:rows_().map(x=>x.m)});
+ if(body.action==='list')return adminJson_(tmdbAdminList_());
+ if(body.action==='tmdbBootstrap')return adminJson_(tmdbBootstrap_(body));
+ if(body.action==='tmdbPreview')return adminJson_(tmdbPreview_(body.bankId));
  if(body.action==='discover')return adminJson_({ok:true,...discover_(body.url)});
  if(!['save','delete'].includes(body.action))throw Error('Acción inválida');
  const lock=LockService.getScriptLock();lock.waitLock(30000);
@@ -212,6 +214,7 @@ function doPost(e){
  if(upload){created=savePoster_(upload,m.id);m.poster=posterUrl_(created.getId());}
  const row=FIELDS.map(k=>typeof m[k]==='string'?safeText_(m[k]):m[k]??'');
  if(existing)sh.getRange(existing.row,1,1,FIELDS.length).setValues([row]);else sh.appendRow(row);
+ if(body.bankId)try{tmdbLinkBank_(String(body.bankId),m)}catch(err){console.error('No se pudo vincular el fondo TMDB: '+String(err.message||err))}
  }catch(err){if(created)try{created.setTrashed(true)}catch(_){}throw err;}
  return adminJson_({ok:true,id:m.id,poster:m.poster});
  }finally{lock.releaseLock()}
@@ -238,4 +241,255 @@ function posterResponse_(id){
  if(!allowed||file.getMimeType()!=='image/jpeg'||file.getSize()>975000||file.isTrashed())throw Error('Imagen no disponible');
  return adminJson_({ok:true,mime:'image/jpeg',data:Utilities.base64Encode(file.getBlob().getBytes())});
  }catch(e){return adminJson_({ok:false,error:'Imagen no disponible'})}
+}
+
+
+// TMDB editorial automation. Uses the original spreadsheet; no new Drive folders,
+// no change to the columns/IDs of Películas, and no automatic publication.
+const TMDB_TAB='TMDB Editorial',TMDB_BATCH=12,TMDB_DAILY=8;
+const TMDB_TOKEN_PROP='TMDB_READ_TOKEN',TMDB_TRIGGER_PROP='TMDB_AUTOMATION_ACTIVE';
+function tmdbSheet_(create=false){
+ const id=PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+ if(!id)return null;
+ const ss=SpreadsheetApp.openById(id);let sh=ss.getSheetByName(TMDB_TAB);
+ if(!sh&&create){sh=ss.insertSheet(TMDB_TAB);sh.getRange(1,1,1,2).setValues([['key','json']]);sh.setFrozenRows(1);sh.setColumnWidth(1,220);sh.setColumnWidth(2,600)}
+ return sh;
+}
+function tmdbRecords_(){
+ const map=new Map(),sh=tmdbSheet_();if(!sh||sh.getLastRow()<2)return map;
+ sh.getRange(2,1,sh.getLastRow()-1,2).getValues().forEach((r,i)=>{try{if(r[0])map.set(String(r[0]),{row:i+2,data:JSON.parse(r[1])})}catch(_){}});
+ return map;
+}
+function tmdbPut_(sh,map,key,data){
+ const old=map.get(key),row=old?old.row:sh.getLastRow()+1;
+ sh.getRange(row,1,1,2).setValues([[key,JSON.stringify(data)]]);map.set(key,{row,data});
+}
+function tmdbFold_(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function tmdbYear_(s){const y=String(s||'').match(/^\d{4}/);return y?Number(y[0]):0}
+function tmdbNames_(m){return [...new Set([m.title,m.original,m.originalTitle,m.original_title,...(Array.isArray(m.aliases)?m.aliases:[])].map(tmdbFold_).filter(Boolean))]}
+function tmdbFingerprint_(m){return JSON.stringify([tmdbFold_(m.title),tmdbYear_(m.year),tmdbFold_(m.director)])}
+function tmdbSame_(a,b){
+ if(a.tmdbId&&b.tmdbId&&Number(a.tmdbId)===Number(b.tmdbId))return true;
+ if(!tmdbYear_(a.year)||tmdbYear_(a.year)!==tmdbYear_(b.year))return false;
+ const names=new Set(tmdbNames_(a));return tmdbNames_(b).some(x=>names.has(x));
+}
+function tmdbDirectorYear_(a,b){return tmdbYear_(a.year)===tmdbYear_(b.year)&&!!tmdbFold_(a.director)&&tmdbFold_(a.director)===tmdbFold_(b.director)}
+function tmdbPath_(s){return typeof s==='string'&&/^\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(s)}
+function tmdbImageUrl_(p,size){return tmdbPath_(p)?'https://image.tmdb.org/t/p/'+size+p:''}
+function tmdbSafeArt_(url,size){return typeof url==='string'&&new RegExp('^https://image\\.tmdb\\.org/t/p/'+size+'/[A-Za-z0-9_-]+\\.(?:jpg|jpeg|png|webp)$','i').test(url)}
+function tmdbPublicArt_(m,records){
+ const data=records.get('movie:'+m.id)?.data;
+ if(!data||data.fingerprint!==tmdbFingerprint_(m))return {};
+ return {...(data.tmdbId?{tmdbId:data.tmdbId}:{}),...(tmdbSafeArt_(data.backdrop,'w1280')?{backdrop:data.backdrop}:{})};
+}
+function tmdbPending_(records){
+ return [...records.entries()].filter(([k,v])=>k.startsWith('bank:')&&v.data.film).map(([k,{data}])=>({...data.film,...(data.poster?{poster:data.poster}:{}),...(data.backdrop?{backdrop:data.backdrop}:{}),...(data.tmdbId?{tmdbId:data.tmdbId}:{})}));
+}
+function tmdbAdminList_(){
+ const p=PropertiesService.getScriptProperties(),records=tmdbRecords_(),movies=rows_().map(({m})=>({...m,...tmdbPublicArt_(m,records)}));
+ return {ok:true,posterUploads:true,playerCoverSupported:true,movies,pending:tmdbPending_(records),tmdbAutomation:{configured:!!p.getProperty(TMDB_TOKEN_PROP),active:p.getProperty(TMDB_TRIGGER_PROP)==='1',seeded:p.getProperty('TMDB_BANK_SEEDED')==='1'}};
+}
+function tmdbBootstrap_(body){
+ const p=PropertiesService.getScriptProperties(),token=String(body.token||'').trim();
+ if(!/^[\w.-]{30,4096}$/.test(token))throw Error('Token TMDB inválido.');
+ const bank=Array.isArray(body.bank)?body.bank:[];
+ if(bank.length>2000)throw Error('Banco demasiado grande.');
+ const lock=LockService.getScriptLock();lock.waitLock(30000);
+ try{
+  const sh=tmdbSheet_(true),map=tmdbRecords_(),add=[];
+  for(const m of bank){
+   if(!m||!/^classic-\d+$/.test(String(m.bankId))||!m.title||!tmdbYear_(m.year))continue;
+   const k='bank:'+m.bankId;if(map.has(k))continue;
+   const film={bankId:String(m.bankId),title:String(m.title),original:String(m.original||m.title),year:tmdbYear_(m.year),director:String(m.director||''),duration:Number(m.duration)||0,genre:String(m.genre||''),synopsis:String(m.synopsis||''),aliases:Array.isArray(m.aliases)?m.aliases.map(String).slice(0,15):[],poster:tmdbSafeArt_(m.poster,'w780')?m.poster:''};
+   add.push([k,JSON.stringify({film})]);map.set(k,{data:{film}});
+  }
+  if(add.length)sh.getRange(sh.getLastRow()+1,1,add.length,2).setValues(add);
+  p.setProperty(TMDB_TOKEN_PROP,token);p.setProperty('TMDB_BANK_SEEDED','1');
+ }finally{lock.releaseLock()}
+ // Some deployments require the owner to authorize the trigger from the editor.
+ try{tmdbInstallTrigger_()}catch(e){console.warn('Autorizar installTmdbAutomation desde el editor: '+String(e.message||e))}
+ return tmdbAdminList_();
+}
+function tmdbInstallTrigger_(){
+ const p=PropertiesService.getScriptProperties();
+ if(!p.getProperty(TMDB_TOKEN_PROP)||p.getProperty('TMDB_BANK_SEEDED')!=='1')throw Error('Primero ingresá al panel de administración actualizado para sincronizar el banco y la clave.');
+ const triggers=ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='tmdbAutomation');
+ if(!triggers.length)ScriptApp.newTrigger('tmdbAutomation').timeBased().everyMinutes(15).create();
+ else for(const t of triggers.slice(1))ScriptApp.deleteTrigger(t);
+ p.setProperty(TMDB_TRIGGER_PROP,'1');
+}
+function installTmdbAutomation(){
+ tmdbInstallTrigger_();
+ const result=tmdbAutomation();console.log(JSON.stringify(result));return result;
+}
+function tmdbRequest_(path,params){
+ const token=PropertiesService.getScriptProperties().getProperty(TMDB_TOKEN_PROP);
+ if(!token)throw Error('TMDB no está configurado.');
+ const qs=Object.keys(params||{}).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(String(params[k]))).join('&');
+ const r=UrlFetchApp.fetch('https://api.themoviedb.org/3/'+path+(qs?'?'+qs:''),{method:'get',headers:{Authorization:'Bearer '+token,Accept:'application/json'},muteHttpExceptions:true,followRedirects:false});
+ if(r.getResponseCode()!==200)throw Error('TMDB HTTP '+r.getResponseCode());
+ return JSON.parse(r.getContentText());
+}
+function tmdbDetails_(id,language='es-AR'){
+ return tmdbRequest_('movie/'+Number(id),{language,append_to_response:'credits,images,alternative_titles',include_image_language:'es,en,null,'+(language==='es-AR'?'es-AR':'es-ES')});
+}
+function tmdbDirectors_(info){return [...new Set((info.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>String(c.name||'')).filter(Boolean))]}
+function tmdbChoosePoster_(info){
+ const original=String(info.original_language||''),priority=x=>x.iso_639_1==='es'?3:x.iso_639_1===original?2:x.iso_639_1==='en'?1:0;
+ const list=(info.images?.posters||[]).filter(x=>tmdbPath_(x.file_path)&&x.width>=500&&x.height>=700&&x.aspect_ratio>=.5&&x.aspect_ratio<=.83);
+ list.sort((a,b)=>priority(b)-priority(a)||Number(b.width>=780)-Number(a.width>=780)||(b.vote_average||0)-(a.vote_average||0)||(b.vote_count||0)-(a.vote_count||0)||b.width-a.width);
+ if(list.length)return tmdbImageUrl_(list[0].file_path,'w780');
+ // Do not claim HD for a poster of unknown or insufficient resolution.
+ return '';
+}
+function tmdbChooseBackdrop_(info){
+ const list=(info.images?.backdrops||[]).filter(x=>tmdbPath_(x.file_path)&&x.width>=1280&&x.height>=720&&x.aspect_ratio>=1.65&&x.aspect_ratio<=2.2);
+ list.sort((a,b)=>Number(b.iso_639_1==null)-Number(a.iso_639_1==null)||Number(b.width>=1920)-Number(a.width>=1920)||(b.vote_average||0)-(a.vote_average||0)||(b.vote_count||0)-(a.vote_count||0)||b.width-a.width);
+ return list.length?tmdbImageUrl_(list[0].file_path,'w1280'):'';
+}
+function tmdbFromInfo_(info){return {tmdbId:Number(info.id),poster:tmdbChoosePoster_(info),backdrop:tmdbChooseBackdrop_(info)}}
+function tmdbMatchInfo_(m,info,allowDirector){
+ if(!info||!info.id||tmdbYear_(m.year)!==tmdbYear_(info.release_date))return false;
+ const names=new Set(tmdbNames_(m)),titles=[info.title,info.original_title,...(info.alternative_titles?.titles||[]).map(x=>x.title)].map(tmdbFold_);
+ const titleMatch=titles.some(t=>names.has(t)),dir=tmdbFold_(m.director);
+ if(dir){
+  const directors=tmdbDirectors_(info).map(tmdbFold_);
+  if(!directors.some(n=>n===dir||(' '+dir+' ').includes(' '+n+' ')))return false;
+ }
+ return titleMatch||Boolean(allowDirector&&dir);
+}
+function tmdbLookup_(m){
+ const year=tmdbYear_(m.year);if(!year)return null;
+ if(m.tmdbId&&/^\d+$/.test(String(m.tmdbId))){const info=tmdbDetails_(m.tmdbId);return tmdbMatchInfo_(m,info,true)?tmdbFromInfo_(info):null}
+ const queries=[...new Set([m.original,m.title,...(m.aliases||[])].filter(Boolean).map(String))].slice(0,3);
+ const tried=new Set();
+ for(const query of queries){
+  const search=tmdbRequest_('search/movie',{query,year,language:'es-AR',include_adult:'false',page:1});
+  const pool=(search.results||[]).filter(x=>Number.isInteger(x.id)&&tmdbYear_(x.release_date)===year&&!tried.has(x.id)).slice(0,5),exact=pool.filter(x=>tmdbNames_(m).includes(tmdbFold_(x.title))||tmdbNames_(m).includes(tmdbFold_(x.original_title)));
+  const candidates=exact.length?exact:tmdbFold_(m.director)?pool:[];
+  const matched=[];
+  for(const x of candidates.slice(0,3)){tried.add(x.id);const info=tmdbDetails_(x.id);if(tmdbMatchInfo_(m,info,false))matched.push(info)}
+  if(matched.length===1)return tmdbFromInfo_(matched[0]);
+  if(matched.length>1)return null;
+ }
+ return null;
+}
+function tmdbDue_(record,now){
+ if(!record)return true;
+ if(record.state==='complete')return false;
+ if(!record.at)return true;
+ const delay=record.state==='error'?3600000:record.state==='partial'||record.state==='none'?14*86400000:0;
+ return now-Number(record.at)>=delay;
+}
+function tmdbResult_(old,result,error){
+ const now=Date.now();
+ if(error)return {...old,state:'error',at:now};
+ if(!result)return {...old,state:'none',at:now};
+ const next={...old,...result,poster:result.poster||old.poster||'',backdrop:result.backdrop||old.backdrop||'',at:now};
+ next.state=next.poster&&next.backdrop?'complete':next.poster||next.backdrop?'partial':'none';return next;
+}
+function tmdbUpdateBank_(bankId){
+ const key='bank:'+bankId,initial=tmdbRecords_().get(key)?.data;if(!initial?.film)return null;
+ const film={...initial.film,...(initial.tmdbId?{tmdbId:initial.tmdbId}:{})};
+ if(!tmdbDue_(initial,Date.now()))return {...film,poster:initial.poster||film.poster||'',backdrop:initial.backdrop||'',tmdbId:initial.tmdbId};
+ let result=null,error=false;try{result=tmdbLookup_(film)}catch(e){error=true;console.warn('TMDB: '+String(e.message||e))}
+ const lock=LockService.getScriptLock();lock.waitLock(30000);
+ try{
+  const map=tmdbRecords_(),old=map.get(key)?.data;if(!old?.film)return null;
+  const next=tmdbResult_(old,result,error);tmdbPut_(tmdbSheet_(true),map,key,next);
+  return {...next.film,poster:next.poster||next.film.poster||'',backdrop:next.backdrop||'',tmdbId:next.tmdbId};
+ }finally{lock.releaseLock()}
+}
+function tmdbPreview_(id){
+ id=String(id||'');if(!/^(?:classic-\d+|tmdb-\d+)$/.test(id))throw Error('Ficha inválida.');
+ if(!PropertiesService.getScriptProperties().getProperty(TMDB_TOKEN_PROP))return {ok:true,film:null};
+ return {ok:true,film:tmdbUpdateBank_(id)};
+}
+function tmdbLinkBank_(bankId,m){
+ const map=tmdbRecords_(),bank=map.get('bank:'+bankId)?.data;if(!bank?.film||!tmdbSame_(bank.film,m))return;
+ const record={fingerprint:tmdbFingerprint_(m),tmdbId:bank.tmdbId||bank.film.tmdbId||0,poster:bank.poster||'',backdrop:bank.backdrop||'',posterAtSync:String(m.poster||''),state:bank.state||'partial',at:Date.now()};
+ tmdbPut_(tmdbSheet_(true),map,'movie:'+m.id,record);
+}
+function tmdbUpdateMovie_(movie){
+ const key='movie:'+movie.id,fp=tmdbFingerprint_(movie),old=tmdbRecords_().get(key)?.data;
+ const prior=old?.fingerprint===fp?old:{fingerprint:fp};
+ if(!tmdbDue_(prior,Date.now()))return false;
+ let result=null,error=false;
+ try{result=tmdbLookup_({...movie,...(prior.tmdbId?{tmdbId:prior.tmdbId}:{})})}catch(e){error=true;console.warn('TMDB: '+String(e.message||e))}
+ const lock=LockService.getScriptLock();lock.waitLock(30000);
+ try{
+  const row=rows_().find(x=>String(x.m.id)===String(movie.id));
+  if(!row||tmdbFingerprint_(row.m)!==fp)return false;
+  const map=tmdbRecords_(),record=map.get(key)?.data;
+  const current=record?.fingerprint===fp?record:{fingerprint:fp};
+  const next=tmdbResult_(current,result,error);
+  // Compare the original image with the current cell, preserving a manual edit
+  // made during the lookup or after the first successful synchronization.
+  const before=String(row.m.poster||''),unchanged=before===String(movie.poster||'');
+  const manualChanged=typeof current.posterAtSync==='string'&&current.posterAtSync!==before;
+  let changed=false;
+  if(result?.poster&&tmdbSafeArt_(result.poster,'w780')&&unchanged&&!manualChanged&&(row.m.published===true||!before)){
+   if(before!==result.poster){sheet_().getRange(row.row,FIELDS.indexOf('poster')+1).setValue(result.poster);changed=true}
+   next.posterAtSync=result.poster;
+  }else if(typeof current.posterAtSync!=='string'&&unchanged&&result)next.posterAtSync=before;
+  next.fingerprint=fp;tmdbPut_(tmdbSheet_(true),map,key,next);
+  return changed;
+ }finally{lock.releaseLock()}
+}
+function tmdbNewFilm_(info){
+ const year=tmdbYear_(info.release_date),title=String(info.title||'').trim(),original=String(info.original_title||title).trim(),directors=tmdbDirectors_(info),genre=(info.genres||[]).map(x=>x.name).filter(Boolean).join(', '),synopsis=String(info.overview||'').trim(),duration=Number(info.runtime)||0,art=tmdbFromInfo_(info);
+ if(year<1920||year>1999||!title||!directors.length||!genre||!synopsis||!duration||!art.poster||info.adult===true)return null;
+ const film={bankId:'tmdb-'+info.id,tmdbId:info.id,title,original,year,director:directors.join(', '),duration,genre,synopsis,aliases:[...new Set((info.alternative_titles?.titles||[]).filter(x=>['AR','ES','MX','US','GB'].includes(x.iso_3166_1)).map(x=>String(x.title||'')).filter(Boolean))].slice(0,12),poster:art.poster};
+ return {film,...art,state:art.backdrop?'complete':'partial',at:Date.now()};
+}
+function tmdbDiscover_(deadline){
+ const p=PropertiesService.getScriptProperties(),today=Utilities.formatDate(new Date(),'America/Argentina/Cordoba','yyyy-MM-dd'),dayNumber=Math.floor(Date.parse(today+'T00:00:00Z')/86400000);
+ let daily;try{daily=JSON.parse(p.getProperty('TMDB_DAILY_STATE')||'{}')}catch(_){daily={}}
+ if(daily.day!==today)daily={day:today,count:0,attempt:0};
+ if(daily.count>=TMDB_DAILY||daily.attempt>=32)return 0;
+ let added=0;
+ for(let i=0;i<4&&daily.count<TMDB_DAILY&&daily.attempt<32&&Date.now()<deadline;i++){
+  const offset=daily.attempt++,decade=1920+10*((dayNumber+offset)%8),page=1+Math.floor(dayNumber/8+offset/8)%12;
+  p.setProperty('TMDB_DAILY_STATE',JSON.stringify(daily));
+  const params={language:'es-AR',include_adult:'false',include_video:'false','primary_release_date.gte':decade+'-01-01','primary_release_date.lte':(decade+9)+'-12-31','vote_count.gte':decade<=1930?5:20,'vote_average.gte':6,sort_by:'vote_count.desc',page};
+  if(offset%4===1)params.with_original_language='es';
+  let found;try{found=tmdbRequest_('discover/movie',params)}catch(e){console.warn(String(e.message||e));continue}
+  let candidates=(found.results||[]).filter(x=>x.poster_path&&x.id);
+  if(!candidates.length&&page!==1){try{candidates=(tmdbRequest_('discover/movie',{...params,page:1}).results||[]).filter(x=>x.poster_path&&x.id)}catch(_){}}
+  const records=tmdbRecords_(),known=[...tmdbPending_(records),...rows_().map(({m})=>({...m,...tmdbPublicArt_(m,records)}))];
+  for(const x of candidates.slice(0,10)){
+   if(Date.now()>=deadline||daily.count>=TMDB_DAILY)break;
+   const quick={tmdbId:x.id,title:x.title,original:x.original_title,year:tmdbYear_(x.release_date)};
+   if(known.some(m=>tmdbSame_(m,quick)))continue;
+   let info;try{info=tmdbDetails_(x.id);if(!info.overview)info=tmdbDetails_(x.id,'es-ES')}catch(_){continue}
+   const data=tmdbNewFilm_(info);if(!data||known.some(m=>tmdbSame_(m,data.film)||tmdbDirectorYear_(m,data.film)))continue;
+   const lock=LockService.getScriptLock();lock.waitLock(30000);
+   try{
+    const map=tmdbRecords_(),key='bank:'+data.film.bankId;
+    const all=[...tmdbPending_(map),...rows_().map(({m})=>({...m,...tmdbPublicArt_(m,map)}))];
+    if(map.has(key)||all.some(m=>tmdbSame_(m,data.film)||tmdbDirectorYear_(m,data.film)))continue;
+    tmdbPut_(tmdbSheet_(true),map,key,data);daily.count++;added++;p.setProperty('TMDB_DAILY_STATE',JSON.stringify(daily));
+   }finally{lock.releaseLock()}
+   break; // rotate decade/language for each added suggestion
+  }
+ }
+ return added;
+}
+function tmdbAutomation(){
+ const gate=LockService.getUserLock();if(!gate.tryLock(1000))return {ok:true,busy:true};
+ try{
+  const p=PropertiesService.getScriptProperties();
+  if(!p.getProperty(TMDB_TOKEN_PROP)||p.getProperty('TMDB_BANK_SEEDED')!=='1')return {ok:false,error:'Primero ingresá al panel actualizado.'};
+  const started=Date.now(),deadline=started+210000,records=tmdbRecords_(),rows=rows_(),now=Date.now();
+  const movies=rows.map(x=>x.m),work=movies.filter(m=>m.published===true||!m.poster).filter(m=>{const a=records.get('movie:'+m.id)?.data;return tmdbDue_(a?.fingerprint===tmdbFingerprint_(m)?a:null,now)}).sort((a,b)=>Number(b.published===true)-Number(a.published===true));
+  let processed=0,changed=0;
+  for(const m of work){if(processed>=TMDB_BATCH||Date.now()>deadline-45000)break;if(tmdbUpdateMovie_(m))changed++;processed++}
+  const updated=tmdbRecords_();
+  const pending=tmdbPending_(updated).filter(m=>!movies.some(x=>tmdbSame_(x,m))&&tmdbDue_(updated.get('bank:'+m.bankId)?.data,Date.now()));
+  let bankProcessed=0;
+  for(const m of pending){if(bankProcessed>=TMDB_BATCH||Date.now()>deadline-45000)break;tmdbUpdateBank_(m.bankId);bankProcessed++}
+  const added=Date.now()<deadline-20000?tmdbDiscover_(deadline):0;
+  const result={ok:true,publicadasYBorradoresRevisados:processed,caratulasActualizadas:changed,pendientesRevisadas:bankProcessed,nuevasPendientes:added};
+  console.log(JSON.stringify(result));return result;
+ }finally{gate.releaseLock()}
 }
