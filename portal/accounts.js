@@ -1,7 +1,7 @@
 /* CineMATE: cuentas opcionales. No bloquea catálogo ni reproducción. */
 (()=>{
 'use strict';
-let user=null,library=[],ready=false,dialog,body,account,libraryButton,saveButton,reportButton,notice,currentPage='',generation=0;
+let user=null,library=[],ready=false,dialog,body,account,libraryButton,mobileAccount,saveButton,reportButton,notice,currentPage='',generation=0;
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const button=(text,fn,cls='cm-action')=>{const n=node('button',text,cls);n.type='button';n.onclick=fn;return n};
 const hidden=(n,v)=>{n.hidden=!!v};
@@ -20,7 +20,7 @@ function current(){return typeof detailMovie==='undefined'?null:detailMovie}
 function catalogue(){return typeof movies==='undefined'?[]:movies}
 function status(text,error=false){notice.textContent=text;notice.classList.toggle('cm-error',error)}
 function refreshButtons(){
- account.textContent=user?user.name:'Iniciar sesión';hidden(libraryButton,!user);
+ account.textContent=user?user.name:'Iniciar sesión';hidden(libraryButton,!user);mobileAccount.textContent=user?'Mis pelis':'Mi cuenta';
  const m=current(),saved=m&&library.some(x=>String(x.id)===String(m.id)&&x.saved);
  hidden(saveButton,!m||!ready);saveButton.textContent=saved?'✓ Guardada en Mis pelis':'+ Guardar en Mis pelis';saveButton.setAttribute('aria-pressed',String(!!saved));
  hidden(reportButton,!m||!ready);
@@ -94,6 +94,7 @@ function setup(){
  dialog=node('dialog',undefined,'cm-dialog');dialog.setAttribute('aria-labelledby','cm-dialog-title');
  const close=button('×',()=>dialog.close(),'cm-close');close.setAttribute('aria-label','Cerrar');body=node('div',undefined,'cm-dialog-body');notice=node('p',undefined,'cm-notice');notice.setAttribute('role','status');dialog.append(close,body,notice);document.body.append(dialog);dialog.addEventListener('close',()=>{generation++;currentPage='';body.replaceChildren();status('')});
  const nav=document.querySelector('.header-menu');account=button('Iniciar sesión',()=>user?accountPage():login(),'cm-account-button');libraryButton=button('Mis pelis',myLibrary,'cm-account-button');nav.append(libraryButton,account);
+ const mobileNav=document.querySelector('.mobile-nav');mobileAccount=button('Mi cuenta',()=>user?myLibrary():login(),'cm-mobile-account');mobileNav.append(mobileAccount);
  const actions=node('div',undefined,'cm-film-actions');saveButton=button('+ Guardar en Mis pelis',toggleSaved);reportButton=button('Informar de un problema',report,'cm-link');actions.append(saveButton,reportButton);document.getElementById('screen').after(actions);
  window.addEventListener('cinemate:detail',refreshButtons);window.addEventListener('cinemate:selection',async e=>{if(!user)return;try{library=(await api('select',{id:String(e.detail)})).library;refreshButtons()}catch{}});
  refreshButtons();
