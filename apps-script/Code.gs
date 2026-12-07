@@ -247,7 +247,7 @@ function posterResponse_(id){
 
 // TMDB editorial automation. Uses the original spreadsheet; no new Drive folders,
 // no change to the columns/IDs of Películas, and no automatic publication.
-const TMDB_TAB='TMDB Editorial',TMDB_BATCH=12,TMDB_DAILY=8;
+const TMDB_TAB='TMDB Editorial',TMDB_HOURLY=10,TMDB_RUNTIME_MS=180000;
 const TMDB_TOKEN_PROP='TMDB_READ_TOKEN',TMDB_TRIGGER_PROP='TMDB_AUTOMATION_ACTIVE';
 function tmdbSheet_(create=false){
  const id=PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
@@ -316,8 +316,11 @@ function tmdbInstallTrigger_(){
  const p=PropertiesService.getScriptProperties();
  if(!p.getProperty(TMDB_TOKEN_PROP)||p.getProperty('TMDB_BANK_SEEDED')!=='1')throw Error('Primero ingresá al panel de administración actualizado para sincronizar el banco y la clave.');
  const triggers=ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='tmdbAutomation');
- if(!triggers.length)ScriptApp.newTrigger('tmdbAutomation').timeBased().everyMinutes(30).create();
- else for(const t of triggers.slice(1))ScriptApp.deleteTrigger(t);
+ if(!triggers.length||p.getProperty('TMDB_SCHEDULE_VERSION')!=='hourly-v2'){
+  ScriptApp.newTrigger('tmdbAutomation').timeBased().everyHours(1).create();
+  for(const t of triggers)ScriptApp.deleteTrigger(t);
+  p.setProperty('TMDB_SCHEDULE_VERSION','hourly-v2');
+ }else for(const t of triggers.slice(1))ScriptApp.deleteTrigger(t);
  p.setProperty(TMDB_TRIGGER_PROP,'1');
 }
 function installTmdbAutomation(){
@@ -378,16 +381,17 @@ function tmdbLookup_(m){
  }
  return null;
 }
+function tmdbSettled_(record){
+ return !!record&&(['complete','partial','none'].includes(record.state)||(record.state==='error'&&Number(record.attempts||1)>=3));
+}
 function tmdbDue_(record,now){
  if(!record)return true;
- if(record.state==='complete')return false;
- if(!record.at)return true;
- const delay=record.state==='error'?3600000:record.state==='partial'||record.state==='none'?14*86400000:0;
- return now-Number(record.at)>=delay;
+ if(tmdbSettled_(record))return false;
+ return record.state!=='error'||!record.at||now-Number(record.at)>=55*60000;
 }
 function tmdbResult_(old,result,error){
  const now=Date.now();
- if(error)return {...old,state:'error',at:now};
+ if(error)return {...old,state:'error',attempts:Number(old.state==='error'?(old.attempts||1):0)+1,at:now};
  if(!result)return {...old,state:'none',at:now};
  const next={...old,...result,poster:result.poster||old.poster||'',backdrop:result.backdrop||old.backdrop||'',at:now};
  next.state=next.poster&&next.backdrop?'complete':next.poster||next.backdrop?'partial':'none';return next;
@@ -407,7 +411,10 @@ function tmdbUpdateBank_(bankId){
 function tmdbPreview_(id){
  id=String(id||'');if(!/^(?:classic-\d+|tmdb-\d+)$/.test(id))throw Error('Ficha inválida.');
  if(!PropertiesService.getScriptProperties().getProperty(TMDB_TOKEN_PROP))return {ok:true,film:null};
- return {ok:true,film:tmdbUpdateBank_(id)};
+ const stage=PropertiesService.getScriptProperties().getProperty('TMDB_INITIAL_STAGE')||'published';
+ if(stage==='pending')return {ok:true,film:tmdbUpdateBank_(id)};
+ const old=tmdbRecords_().get('bank:'+id)?.data;
+ return {ok:true,film:old?.film?{...old.film,poster:old.poster||old.film.poster||'',backdrop:old.backdrop||'',tmdbId:old.tmdbId}:null};
 }
 function tmdbLinkBank_(bankId,m){
  const map=tmdbRecords_(),bank=map.get('bank:'+bankId)?.data;if(!bank?.film||!tmdbSame_(bank.film,m))return;
@@ -447,34 +454,48 @@ function tmdbNewFilm_(info){
  return {film,...art,state:art.backdrop?'complete':'partial',at:Date.now()};
 }
 function tmdbDiscover_(deadline){
- const p=PropertiesService.getScriptProperties(),today=Utilities.formatDate(new Date(),'America/Argentina/Cordoba','yyyy-MM-dd'),dayNumber=Math.floor(Date.parse(today+'T00:00:00Z')/86400000);
- let daily;try{daily=JSON.parse(p.getProperty('TMDB_DAILY_STATE')||'{}')}catch(_){daily={}}
- if(daily.day!==today)daily={day:today,count:0,attempt:0};
- if(daily.count>=TMDB_DAILY||daily.attempt>=32)return 0;
- let added=0;
- for(let i=0;i<4&&daily.count<TMDB_DAILY&&daily.attempt<32&&Date.now()<deadline;i++){
-  const offset=daily.attempt++,decade=1920+10*((dayNumber+offset)%8),page=1+Math.floor(dayNumber/8+offset/8)%12;
-  p.setProperty('TMDB_DAILY_STATE',JSON.stringify(daily));
-  const params={language:'es-AR',include_adult:'false',include_video:'false','primary_release_date.gte':decade+'-01-01','primary_release_date.lte':(decade+9)+'-12-31','vote_count.gte':decade<=1930?5:20,'vote_average.gte':6,sort_by:'vote_count.desc',page};
-  if(offset%4===1)params.with_original_language='es';
-  let found;try{found=tmdbRequest_('discover/movie',params)}catch(e){console.warn(String(e.message||e));continue}
-  let candidates=(found.results||[]).filter(x=>x.poster_path&&x.id);
-  if(!candidates.length&&page!==1){try{candidates=(tmdbRequest_('discover/movie',{...params,page:1}).results||[]).filter(x=>x.poster_path&&x.id)}catch(_){}}
+ const p=PropertiesService.getScriptProperties(),hour=Math.floor(Date.now()/3600000);
+ let quota,cursor;
+ try{quota=JSON.parse(p.getProperty('TMDB_HOURLY_STATE')||'{}')}catch(_){quota={}}
+ try{cursor=JSON.parse(p.getProperty('TMDB_DISCOVERY_CURSOR')||'{}')}catch(_){cursor={}}
+ if(quota.hour!==hour)quota={hour,count:0};
+ if(!Array.isArray(cursor.pages)||cursor.pages.length!==9)cursor={lane:0,pages:Array(9).fill(1),pos:0};
+ const save=()=>p.setProperty('TMDB_DISCOVERY_CURSOR',JSON.stringify(cursor));
+ let added=0,pagesScanned=0;
+ while(quota.count<TMDB_HOURLY&&Date.now()<deadline-15000&&pagesScanned<20){
+  if(cursor.pages.every(n=>n===0))break;
+  const lane=cursor.lane%9,page=cursor.pages[lane];
+  if(!page){cursor.lane=(lane+1)%9;cursor.pos=0;save();continue}
+  const decade=1920+10*lane,spanish=lane===8;
+  const params={language:'es-AR',include_adult:'false',include_video:'false','primary_release_date.gte':(spanish?1920:decade)+'-01-01','primary_release_date.lte':(spanish?1999:decade+9)+'-12-31','vote_count.gte':!spanish&&decade<=1930?5:20,'vote_average.gte':6,sort_by:'vote_count.desc',page};
+  if(spanish)params.with_original_language='es';
+  let found;try{found=tmdbRequest_('discover/movie',params)}catch(e){console.warn(String(e.message||e));break}
+  pagesScanned++;
+  const candidates=found.results||[];
   const records=tmdbRecords_(),known=[...tmdbPending_(records),...rows_().map(({m})=>({...m,...tmdbPublicArt_(m,records)}))];
-  for(const x of candidates.slice(0,10)){
-   if(Date.now()>=deadline||daily.count>=TMDB_DAILY)break;
-   const quick={tmdbId:x.id,title:x.title,original:x.original_title,year:tmdbYear_(x.release_date)};
-   if(known.some(m=>tmdbSame_(m,quick)))continue;
-   let info;try{info=tmdbDetails_(x.id);if(!info.overview)info=tmdbDetails_(x.id,'es-ES')}catch(_){continue}
-   const data=tmdbNewFilm_(info);if(!data||known.some(m=>tmdbSame_(m,data.film)||tmdbDirectorYear_(m,data.film)))continue;
-   const lock=LockService.getScriptLock();lock.waitLock(30000);
-   try{
-    const map=tmdbRecords_(),key='bank:'+data.film.bankId;
-    const all=[...tmdbPending_(map),...rows_().map(({m})=>({...m,...tmdbPublicArt_(m,map)}))];
-    if(map.has(key)||all.some(m=>tmdbSame_(m,data.film)||tmdbDirectorYear_(m,data.film)))continue;
-    tmdbPut_(tmdbSheet_(true),map,key,data);daily.count++;added++;p.setProperty('TMDB_DAILY_STATE',JSON.stringify(daily));
-   }finally{lock.releaseLock()}
-   break; // rotate decade/language for each added suggestion
+  while(cursor.pos<candidates.length&&quota.count<TMDB_HOURLY&&Date.now()<deadline-15000){
+   const x=candidates[cursor.pos];
+   let data=null;
+   if(x.poster_path&&x.id&&!known.some(m=>tmdbSame_(m,{tmdbId:x.id,title:x.title,original:x.original_title,year:tmdbYear_(x.release_date)}))){
+    try{let info=tmdbDetails_(x.id);if(!info.overview&&Date.now()<deadline-15000)info=tmdbDetails_(x.id,'es-ES');data=tmdbNewFilm_(info)}
+    catch(e){console.warn(String(e.message||e));if(/TMDB HTTP (?:401|403|429|5\d\d)/.test(String(e.message||e)))return added}
+   }
+   if(data&&!known.some(m=>tmdbSame_(m,data.film)||tmdbDirectorYear_(m,data.film))){
+    const lock=LockService.getScriptLock();lock.waitLock(10000);
+    try{
+     const map=tmdbRecords_(),key='bank:'+data.film.bankId;
+     const all=[...tmdbPending_(map),...rows_().map(({m})=>({...m,...tmdbPublicArt_(m,map)}))];
+     if(!map.has(key)&&!all.some(m=>tmdbSame_(m,data.film)||tmdbDirectorYear_(m,data.film))){
+      quota.count++;p.setProperty('TMDB_HOURLY_STATE',JSON.stringify(quota));
+      tmdbPut_(tmdbSheet_(true),map,key,data);known.push(data.film);added++;
+     }
+    }finally{lock.releaseLock()}
+   }
+   cursor.pos++;save();
+  }
+  if(cursor.pos>=candidates.length){
+   cursor.pages[lane]=page>=Math.min(500,Number(found.total_pages)||page)||!candidates.length?0:page+1;
+   cursor.lane=(lane+1)%9;cursor.pos=0;save();
   }
  }
  return added;
@@ -484,16 +505,38 @@ function tmdbAutomation(){
  try{
   const p=PropertiesService.getScriptProperties();
   if(!p.getProperty(TMDB_TOKEN_PROP)||p.getProperty('TMDB_BANK_SEEDED')!=='1')return {ok:false,error:'Primero ingresá al panel actualizado.'};
-  const started=Date.now(),deadline=started+100000,records=tmdbRecords_(),rows=rows_(),now=Date.now();
-  const movies=rows.map(x=>x.m),work=movies.filter(m=>m.published===true||!m.poster).filter(m=>{const a=records.get('movie:'+m.id)?.data;return tmdbDue_(a?.fingerprint===tmdbFingerprint_(m)?a:null,now)}).sort((a,b)=>Number(b.published===true)-Number(a.published===true));
-  let processed=0,changed=0;
-  for(const m of work){if(processed>=TMDB_BATCH||Date.now()>deadline-45000)break;if(tmdbUpdateMovie_(m))changed++;processed++}
-  const updated=tmdbRecords_();
-  const pending=tmdbPending_(updated).filter(m=>!movies.some(x=>tmdbSame_(x,m))&&tmdbDue_(updated.get('bank:'+m.bankId)?.data,Date.now()));
-  let bankProcessed=0;
-  for(const m of pending){if(bankProcessed>=TMDB_BATCH||Date.now()>deadline-45000)break;tmdbUpdateBank_(m.bankId);bankProcessed++}
-  const added=Date.now()<deadline-20000?tmdbDiscover_(deadline):0;
-  const result={ok:true,publicadasYBorradoresRevisados:processed,caratulasActualizadas:changed,pendientesRevisadas:bankProcessed,nuevasPendientes:added};
+  const deadline=Date.now()+TMDB_RUNTIME_MS;
+  let stage=p.getProperty('TMDB_INITIAL_STAGE')||'published';
+  let pub=0,drafts=0,bankProcessed=0,changed=0,added=0;
+  const movies=()=>rows_().map(x=>x.m);
+  const movieRecord=(map,m)=>{const a=map.get('movie:'+m.id)?.data;return a?.fingerprint===tmdbFingerprint_(m)?a:null};
+  const remainingMovies=published=>{const map=tmdbRecords_();return movies().filter(m=>(published?m.published===true:m.published!==true&&!m.poster)&&!tmdbSettled_(movieRecord(map,m)))};
+  const remainingBank=()=>{const map=tmdbRecords_(),existing=movies();return tmdbPending_(map).filter(m=>!existing.some(x=>tmdbSame_(x,m))&&!tmdbSettled_(map.get('bank:'+m.bankId)?.data))};
+  const runMovies=published=>{
+   const map=tmdbRecords_();
+   for(const m of remainingMovies(published)){
+    if(Date.now()>=deadline-15000)break;
+    if(!tmdbDue_(movieRecord(map,m),Date.now()))continue;
+    if(tmdbUpdateMovie_(m))changed++;
+    if(published)pub++;else drafts++;
+   }
+  };
+  if(stage==='published'){
+   runMovies(true);
+   if(!remainingMovies(true).length){stage='pending';p.setProperty('TMDB_INITIAL_STAGE',stage)}
+  }
+  if(stage==='pending'){
+   runMovies(false);
+   const map=tmdbRecords_();
+   for(const m of remainingBank()){
+    if(Date.now()>=deadline-15000)break;
+    if(!tmdbDue_(map.get('bank:'+m.bankId)?.data,Date.now()))continue;
+    tmdbUpdateBank_(m.bankId);bankProcessed++;
+   }
+   if(!remainingMovies(false).length&&!remainingBank().length){stage='discover';p.setProperty('TMDB_INITIAL_STAGE',stage)}
+  }
+  if(stage==='discover'&&Date.now()<deadline-15000)added=tmdbDiscover_(deadline);
+  const result={ok:true,etapa:stage,publicadasRevisadas:pub,borradoresRevisados:drafts,caratulasActualizadas:changed,pendientesRevisadas:bankProcessed,publicadasPorRevisar:stage==='published'?remainingMovies(true).length:0,pendientesPorRevisar:stage==='discover'?0:remainingBank().length+remainingMovies(false).length,nuevasPendientes:added};
   console.log(JSON.stringify(result));return result;
  }finally{gate.releaseLock()}
 }
