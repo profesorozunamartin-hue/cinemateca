@@ -296,13 +296,14 @@ function render(){
  startDiscovery(grid,groups,groups.at(-1)?.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=6000,HERO_TRANSITION=800,HERO_LIMIT=8;
-let heroMovies=[],heroIndex=0,heroPaused=reducedMotion.matches,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
+const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=3000,HERO_TRANSITION=800,HERO_LIMIT=8;
+let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
 function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
+function heroHasKeyboardFocus(){const active=document.activeElement;return heroFocused&&!!active&&(hero.contains(active)||controls.contains(active))&&active.matches(':focus-visible')}
 function armHero(delay=HERO_INTERVAL){heroNextAt=Date.now()+(typeof delay==='number'?delay:HERO_INTERVAL)}
 // Un único reloj estable: el cursor inmóvil y el reproductor abierto no bloquean la portada.
 setInterval(()=>{
- if(document.body.classList.contains('film-detail')||document.body.classList.contains('catalog-filtered')||hero.dataset.state!=='ready'||heroMovies.length<2||heroPaused||heroFocused||heroTouch||heroDrag||heroPress||heroMoving||document.hidden)return;
+ if(document.body.classList.contains('film-detail')||document.body.classList.contains('catalog-filtered')||hero.dataset.state!=='ready'||heroMovies.length<2||heroPaused||heroHasKeyboardFocus()||heroTouch||heroDrag||heroPress||heroMoving||document.hidden)return;
  if(Date.now()>=heroNextAt){advanceHero(1)}
 },100);
 function updatePause(){const b=$('heroPause');b.textContent=heroPaused?'Reanudar carrusel':'Pausar carrusel';b.setAttribute('aria-label',b.textContent)}
@@ -314,7 +315,10 @@ let heroMoving=false;
 const heroDesktop=window.matchMedia('(any-pointer: fine)');
 // A deliberate desktop navigation uses the requested slide even when system animations are reduced.
 function heroShouldSlide(manual){return !reducedMotion.matches||(manual&&heroDesktop.matches)}
-const heroFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+const heroFrame=()=>new Promise(resolve=>{const timer=setTimeout(resolve,100);requestAnimationFrame(()=>{clearTimeout(timer);resolve()})});
+function heroWaitForMotion(a,b){
+ return new Promise(resolve=>{const timer=setTimeout(resolve,HERO_TRANSITION+150);Promise.allSettled([a.finished,b.finished]).then(()=>{clearTimeout(timer);resolve()})});
+}
 const posterCache=new Map();
 function preparePoster(url){
  if(!https(url))return Promise.resolve(false);
@@ -384,7 +388,7 @@ async function selectHero(index,manual=false,direction=1){
  heroMoving=true;
  const m=heroMovies[next],old=$('heroSlide');
  try{
-  if(!manual&&(heroPaused||heroFocused||heroTouch||heroDrag||heroPress||document.hidden))return;
+  if(!manual&&(heroPaused||heroHasKeyboardFocus()||heroTouch||heroDrag||heroPress||document.hidden))return;
   // Never block a gesture on a network response or image decoding. The poster appears when ready.
   const incoming=old.cloneNode(true);fillHero(incoming,m);
   const canSlide=heroShouldSlide(manual);
@@ -404,7 +408,7 @@ async function selectHero(index,manual=false,direction=1){
     a=old.animate([{transform:center},{transform:to}],options);
     b=incoming.animate([{transform:from},{transform:center}],options);
     // Let the browser set the start times on its next paint.
-    await Promise.allSettled([a.finished,b.finished]);
+    await heroWaitForMotion(a,b);
    }catch{
     a?.cancel();b?.cancel();
     old.style.transform=center;incoming.style.transform=from;
@@ -414,7 +418,7 @@ async function selectHero(index,manual=false,direction=1){
     old.style.transform=to;incoming.style.transform=center;
     await new Promise(resolve=>setTimeout(resolve,HERO_TRANSITION+50));
    }
-   old.remove();incoming.style.transform='';incoming.classList.remove('hero-slide-incoming','hero-slide-css-motion');b?.cancel();
+   old.remove();incoming.style.transform='';incoming.classList.remove('hero-slide-incoming','hero-slide-css-motion');a?.cancel();b?.cancel();
   }else{old.remove();incoming.classList.remove('hero-slide-incoming')}
   incoming.inert=false;incoming.removeAttribute('aria-hidden');heroIndex=next;syncDots();preloadNext();
  }finally{heroMoving=false;armHero();refreshHeroBackdrop()}
@@ -436,6 +440,7 @@ async function feature(){
 }
 $('heroPause').onclick=()=>{heroPaused=!heroPaused;updatePause();armHero()};
 for(const region of [hero,controls]){
+ region.addEventListener('pointerdown',()=>{heroFocused=false});
  region.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){heroFocused=true;stopHero()}});
  region.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget)&&!controls.contains(e.relatedTarget)){heroFocused=false;armHero()}});
 }
