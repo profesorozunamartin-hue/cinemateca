@@ -1277,5 +1277,1149 @@ export const BANK=[
     "genre": "Aventuras, Acción, Suspenso",
     "synopsis": "Una pareja encuentra restos de un naufragio en las Bermudas y atrae a hombres dispuestos a apoderarse del cargamento.",
     "aliases": []
+  },
+  {
+    "bankId": "classic-109",
+    "title": "El pibe",
+    "original": "The Kid",
+    "year": 1921,
+    "director": "Charles Chaplin",
+    "duration": 68,
+    "genre": "Comedia, Drama",
+    "synopsis": "Un vagabundo cría a un niño abandonado y se enfrenta a quienes quieren separarlos.",
+    "aliases": [
+      "El chico"
+    ]
+  },
+  {
+    "bankId": "classic-110",
+    "title": "La quimera del oro",
+    "original": "The Gold Rush",
+    "year": 1925,
+    "director": "Charles Chaplin",
+    "duration": 95,
+    "genre": "Comedia, Aventuras, Romance",
+    "synopsis": "Un buscador de oro afronta el hambre y la soledad durante la fiebre del oro en Alaska.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-111",
+    "title": "El maquinista de la General",
+    "original": "The General",
+    "year": 1926,
+    "director": "Buster Keaton y Clyde Bruckman",
+    "duration": 78,
+    "genre": "Comedia, Acción, Bélico",
+    "synopsis": "Un ferroviario persigue su locomotora robada durante la guerra civil estadounidense.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-112",
+    "title": "El hombre mosca",
+    "original": "Safety Last!",
+    "year": 1923,
+    "director": "Fred C. Newmeyer y Sam Taylor",
+    "duration": 74,
+    "genre": "Comedia, Romance",
+    "synopsis": "Un empleado intenta impresionar a su novia mediante una arriesgada exhibición publicitaria.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-113",
+    "title": "Sopa de ganso",
+    "original": "Duck Soup",
+    "year": 1933,
+    "director": "Leo McCarey",
+    "duration": 69,
+    "genre": "Comedia",
+    "synopsis": "Un gobernante incompetente conduce a un pequeño país hacia una guerra absurda.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-114",
+    "title": "Una noche en la ópera",
+    "original": "A Night at the Opera",
+    "year": 1935,
+    "director": "Sam Wood",
+    "duration": 96,
+    "genre": "Comedia, Musical",
+    "synopsis": "Los hermanos Marx desbaratan las intrigas de una compañía de ópera.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-115",
+    "title": "Sucedió una noche",
+    "original": "It Happened One Night",
+    "year": 1934,
+    "director": "Frank Capra",
+    "duration": 105,
+    "genre": "Comedia, Romance",
+    "synopsis": "Una heredera fugitiva viaja con un periodista que espera conseguir una exclusiva.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-116",
+    "title": "La adorable revoltosa",
+    "original": "Bringing Up Baby",
+    "year": 1938,
+    "director": "Howard Hawks",
+    "duration": 102,
+    "genre": "Comedia, Romance",
+    "synopsis": "Un paleontólogo pierde el control de su vida al conocer a una mujer acompañada por un leopardo.",
+    "aliases": [
+      "La fiera de mi niña"
+    ]
+  },
+  {
+    "bankId": "classic-117",
+    "title": "Ayuno de amor",
+    "original": "His Girl Friday",
+    "year": 1940,
+    "director": "Howard Hawks",
+    "duration": 92,
+    "genre": "Comedia, Romance",
+    "synopsis": "Un editor intenta recuperar a su exesposa y reportera mediante una noticia de última hora.",
+    "aliases": [
+      "Luna nueva"
+    ]
+  },
+  {
+    "bankId": "classic-118",
+    "title": "La historia de Filadelfia",
+    "original": "The Philadelphia Story",
+    "year": 1940,
+    "director": "George Cukor",
+    "duration": 112,
+    "genre": "Comedia, Romance",
+    "synopsis": "Una mujer de la alta sociedad recibe a su exmarido y a dos periodistas antes de casarse.",
+    "aliases": [
+      "Pecadora",
+      "Historias de Filadelfia"
+    ]
+  },
+  {
+    "bankId": "classic-119",
+    "title": "Arsénico y encaje antiguo",
+    "original": "Arsenic and Old Lace",
+    "year": 1944,
+    "director": "Frank Capra",
+    "duration": 118,
+    "genre": "Comedia, Policial",
+    "synopsis": "Un crítico teatral descubre un inquietante secreto familiar el día de su boda.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-120",
+    "title": "Una Eva y dos Adanes",
+    "original": "Some Like It Hot",
+    "year": 1959,
+    "director": "Billy Wilder",
+    "duration": 121,
+    "genre": "Comedia, Romance, Policial",
+    "synopsis": "Dos músicos que presenciaron un crimen se esconden en una orquesta femenina.",
+    "aliases": [
+      "Con faldas y a lo loco"
+    ]
+  },
+  {
+    "bankId": "classic-121",
+    "title": "Piso de soltero",
+    "original": "The Apartment",
+    "year": 1960,
+    "director": "Billy Wilder",
+    "duration": 125,
+    "genre": "Comedia, Drama, Romance",
+    "synopsis": "Un empleado presta su apartamento a sus superiores hasta que se enamora de una ascensorista.",
+    "aliases": [
+      "El apartamento"
+    ]
+  },
+  {
+    "bankId": "classic-122",
+    "title": "El profesor chiflado",
+    "original": "The Nutty Professor",
+    "year": 1963,
+    "director": "Jerry Lewis",
+    "duration": 107,
+    "genre": "Comedia, Ciencia ficción",
+    "synopsis": "Un profesor tímido inventa una fórmula que lo transforma en un hombre seguro y arrogante.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-123",
+    "title": "El mundo está loco, loco, loco",
+    "original": "It's a Mad, Mad, Mad, Mad World",
+    "year": 1963,
+    "director": "Stanley Kramer",
+    "duration": 163,
+    "genre": "Comedia, Aventuras",
+    "synopsis": "Varios automovilistas emprenden una carrera disparatada para encontrar un tesoro oculto.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-124",
+    "title": "La pantera rosa",
+    "original": "The Pink Panther",
+    "year": 1963,
+    "director": "Blake Edwards",
+    "duration": 115,
+    "genre": "Comedia, Policial",
+    "synopsis": "Un inspector torpe intenta atrapar a un ladrón que persigue una joya extraordinaria.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-125",
+    "title": "El joven Frankenstein",
+    "original": "Young Frankenstein",
+    "year": 1974,
+    "director": "Mel Brooks",
+    "duration": 106,
+    "genre": "Comedia, Terror",
+    "synopsis": "Un médico hereda el castillo de su abuelo y retoma sus célebres experimentos.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-126",
+    "title": "Los caballeros de la mesa cuadrada",
+    "original": "Monty Python and the Holy Grail",
+    "year": 1975,
+    "director": "Terry Gilliam y Terry Jones",
+    "duration": 91,
+    "genre": "Comedia, Aventuras, Fantasía",
+    "synopsis": "El rey Arturo reúne a sus caballeros para una búsqueda llena de situaciones absurdas.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-127",
+    "title": "La vida de Brian",
+    "original": "Life of Brian",
+    "year": 1979,
+    "director": "Terry Jones",
+    "duration": 94,
+    "genre": "Comedia",
+    "synopsis": "Un hombre de Judea se convierte involuntariamente en objeto de fervor religioso.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-128",
+    "title": "Hechizo del tiempo",
+    "original": "Groundhog Day",
+    "year": 1993,
+    "director": "Harold Ramis",
+    "duration": 101,
+    "genre": "Comedia, Romance, Fantasía",
+    "synopsis": "Un meteorólogo revive una y otra vez el mismo día en un pequeño pueblo.",
+    "aliases": [
+      "El día de la marmota"
+    ]
+  },
+  {
+    "bankId": "classic-129",
+    "title": "El ladrón de Bagdad",
+    "original": "The Thief of Bagdad",
+    "year": 1924,
+    "director": "Raoul Walsh",
+    "duration": 155,
+    "genre": "Aventuras, Fantasía, Romance",
+    "synopsis": "Un ladrón se enamora de una princesa y emprende una serie de pruebas extraordinarias.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-130",
+    "title": "El signo del Zorro",
+    "original": "The Mark of Zorro",
+    "year": 1920,
+    "director": "Fred Niblo",
+    "duration": 107,
+    "genre": "Aventuras, Acción, Romance",
+    "synopsis": "Un aristócrata californiano adopta una identidad secreta para combatir los abusos del poder.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-131",
+    "title": "Capitán Blood",
+    "original": "Captain Blood",
+    "year": 1935,
+    "director": "Michael Curtiz",
+    "duration": 119,
+    "genre": "Aventuras, Acción, Romance",
+    "synopsis": "Un médico condenado a la esclavitud escapa y se convierte en capitán pirata.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-132",
+    "title": "El halcón de los mares",
+    "original": "The Sea Hawk",
+    "year": 1940,
+    "director": "Michael Curtiz",
+    "duration": 127,
+    "genre": "Aventuras, Acción, Histórico",
+    "synopsis": "Un corsario inglés se enfrenta a una conspiración vinculada a la corona española.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-133",
+    "title": "Los tres mosqueteros",
+    "original": "The Three Musketeers",
+    "year": 1948,
+    "director": "George Sidney",
+    "duration": 125,
+    "genre": "Aventuras, Acción, Romance",
+    "synopsis": "Un joven gascón se une a tres mosqueteros para defender los intereses de la reina.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-134",
+    "title": "El prisionero de Zenda",
+    "original": "The Prisoner of Zenda",
+    "year": 1937,
+    "director": "John Cromwell",
+    "duration": 101,
+    "genre": "Aventuras, Romance",
+    "synopsis": "Un viajero debe suplantar a un monarca amenazado por una conspiración.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-135",
+    "title": "Las minas del rey Salomón",
+    "original": "King Solomon's Mines",
+    "year": 1950,
+    "director": "Compton Bennett y Andrew Marton",
+    "duration": 103,
+    "genre": "Aventuras, Romance",
+    "synopsis": "Un guía acompaña a una mujer por África en busca de su esposo desaparecido.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-136",
+    "title": "Veinte mil leguas de viaje submarino",
+    "original": "20,000 Leagues Under the Sea",
+    "year": 1954,
+    "director": "Richard Fleischer",
+    "duration": 127,
+    "genre": "Aventuras, Ciencia ficción",
+    "synopsis": "Tres náufragos descubren el submarino del capitán Nemo y sus secretos.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-137",
+    "title": "La vuelta al mundo en ochenta días",
+    "original": "Around the World in 80 Days",
+    "year": 1956,
+    "director": "Michael Anderson",
+    "duration": 175,
+    "genre": "Aventuras, Comedia",
+    "synopsis": "Un caballero inglés apuesta que puede dar la vuelta al mundo en ochenta días.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-138",
+    "title": "Viaje al centro de la Tierra",
+    "original": "Journey to the Center of the Earth",
+    "year": 1959,
+    "director": "Henry Levin",
+    "duration": 132,
+    "genre": "Aventuras, Ciencia ficción",
+    "synopsis": "Una expedición desciende por un volcán hacia un mundo subterráneo desconocido.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-139",
+    "title": "Jasón y los argonautas",
+    "original": "Jason and the Argonauts",
+    "year": 1963,
+    "director": "Don Chaffey",
+    "duration": 104,
+    "genre": "Aventuras, Fantasía",
+    "synopsis": "Un héroe griego navega junto a sus compañeros en busca del vellocino de oro.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-140",
+    "title": "El hombre que sería rey",
+    "original": "The Man Who Would Be King",
+    "year": 1975,
+    "director": "John Huston",
+    "duration": 129,
+    "genre": "Aventuras, Drama",
+    "synopsis": "Dos aventureros británicos intentan convertirse en soberanos de una región remota.",
+    "aliases": [
+      "El hombre que pudo reinar"
+    ]
+  },
+  {
+    "bankId": "classic-141",
+    "title": "Los cazadores del arca perdida",
+    "original": "Raiders of the Lost Ark",
+    "year": 1981,
+    "director": "Steven Spielberg",
+    "duration": 115,
+    "genre": "Aventuras, Acción",
+    "synopsis": "Un arqueólogo compite con agentes nazis por encontrar una antigua reliquia.",
+    "aliases": [
+      "En busca del arca perdida"
+    ]
+  },
+  {
+    "bankId": "classic-142",
+    "title": "Indiana Jones y el templo de la perdición",
+    "original": "Indiana Jones and the Temple of Doom",
+    "year": 1984,
+    "director": "Steven Spielberg",
+    "duration": 118,
+    "genre": "Aventuras, Acción",
+    "synopsis": "Indiana Jones llega a una aldea india afectada por una misteriosa desaparición de niños.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-143",
+    "title": "Indiana Jones y la última cruzada",
+    "original": "Indiana Jones and the Last Crusade",
+    "year": 1989,
+    "director": "Steven Spielberg",
+    "duration": 127,
+    "genre": "Aventuras, Acción",
+    "synopsis": "Un arqueólogo busca a su padre y se ve involucrado en la búsqueda del Santo Grial.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-144",
+    "title": "La princesa prometida",
+    "original": "The Princess Bride",
+    "year": 1987,
+    "director": "Rob Reiner",
+    "duration": 98,
+    "genre": "Aventuras, Romance, Fantasía",
+    "synopsis": "Un joven enamorado afronta duelos, engaños y peligros para reunirse con su amada.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-145",
+    "title": "Los Goonies",
+    "original": "The Goonies",
+    "year": 1985,
+    "director": "Richard Donner",
+    "duration": 114,
+    "genre": "Aventuras, Comedia, Familiar",
+    "synopsis": "Un grupo de amigos descubre un mapa que podría salvar sus hogares.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-146",
+    "title": "Willow",
+    "original": "Willow",
+    "year": 1988,
+    "director": "Ron Howard",
+    "duration": 126,
+    "genre": "Aventuras, Fantasía",
+    "synopsis": "Un granjero protege a una niña destinada a desafiar a una reina tiránica.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-147",
+    "title": "Robin Hood: príncipe de los ladrones",
+    "original": "Robin Hood: Prince of Thieves",
+    "year": 1991,
+    "director": "Kevin Reynolds",
+    "duration": 143,
+    "genre": "Aventuras, Acción, Romance",
+    "synopsis": "Un noble regresa a Inglaterra y organiza la resistencia contra un sheriff corrupto.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-148",
+    "title": "La máscara del Zorro",
+    "original": "The Mask of Zorro",
+    "year": 1998,
+    "director": "Martin Campbell",
+    "duration": 136,
+    "genre": "Aventuras, Acción, Romance",
+    "synopsis": "Un antiguo héroe enmascarado entrena a un joven para enfrentarse a sus enemigos.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-149",
+    "title": "Alas",
+    "original": "Wings",
+    "year": 1927,
+    "director": "William A. Wellman",
+    "duration": 144,
+    "genre": "Bélico, Drama, Romance",
+    "synopsis": "Dos jóvenes pilotos comparten experiencias y rivalidades durante la Primera Guerra Mundial.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-150",
+    "title": "La gran ilusión",
+    "original": "La grande illusion",
+    "year": 1937,
+    "director": "Jean Renoir",
+    "duration": 114,
+    "genre": "Bélico, Drama",
+    "synopsis": "Oficiales franceses prisioneros intentan escapar mientras reflexionan sobre las diferencias de clase.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-151",
+    "title": "Sargento York",
+    "original": "Sergeant York",
+    "year": 1941,
+    "director": "Howard Hawks",
+    "duration": 134,
+    "genre": "Bélico, Drama, Biográfico",
+    "synopsis": "Un granjero pacifista enfrenta un conflicto de conciencia al ingresar en el ejército.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-152",
+    "title": "Objetivo Birmania",
+    "original": "Objective, Burma!",
+    "year": 1945,
+    "director": "Raoul Walsh",
+    "duration": 142,
+    "genre": "Bélico, Aventuras, Acción",
+    "synopsis": "Un destacamento aliado queda aislado tras una misión en la selva de Birmania.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-153",
+    "title": "Doce del patíbulo",
+    "original": "The Dirty Dozen",
+    "year": 1967,
+    "director": "Robert Aldrich",
+    "duration": 150,
+    "genre": "Bélico, Acción, Aventuras",
+    "synopsis": "Un oficial prepara a un grupo de presos militares para una misión peligrosa.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-154",
+    "title": "El día más largo",
+    "original": "The Longest Day",
+    "year": 1962,
+    "director": "Ken Annakin, Andrew Marton y Bernhard Wicki",
+    "duration": 178,
+    "genre": "Bélico, Histórico, Drama",
+    "synopsis": "Distintos personajes viven los acontecimientos del desembarco aliado en Normandía.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-155",
+    "title": "La batalla de Argel",
+    "original": "La battaglia di Algeri",
+    "year": 1966,
+    "director": "Gillo Pontecorvo",
+    "duration": 121,
+    "genre": "Bélico, Drama, Histórico",
+    "synopsis": "La lucha por la independencia de Argelia enfrenta a combatientes nacionalistas y fuerzas francesas.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-156",
+    "title": "La batalla de Inglaterra",
+    "original": "Battle of Britain",
+    "year": 1969,
+    "director": "Guy Hamilton",
+    "duration": 132,
+    "genre": "Bélico, Histórico",
+    "synopsis": "Pilotos y mandos militares afrontan la defensa aérea británica durante la Segunda Guerra Mundial.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-157",
+    "title": "Patton",
+    "original": "Patton",
+    "year": 1970,
+    "director": "Franklin J. Schaffner",
+    "duration": 172,
+    "genre": "Bélico, Biográfico, Drama",
+    "synopsis": "La carrera de un general estadounidense revela sus éxitos militares y su carácter controvertido.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-158",
+    "title": "Tora! Tora! Tora!",
+    "original": "Tora! Tora! Tora!",
+    "year": 1970,
+    "director": "Richard Fleischer, Kinji Fukasaku y Toshio Masuda",
+    "duration": 144,
+    "genre": "Bélico, Histórico, Drama",
+    "synopsis": "La película reconstruye los acontecimientos diplomáticos y militares previos a Pearl Harbor.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-159",
+    "title": "Un puente demasiado lejos",
+    "original": "A Bridge Too Far",
+    "year": 1977,
+    "director": "Richard Attenborough",
+    "duration": 175,
+    "genre": "Bélico, Histórico, Drama",
+    "synopsis": "Una operación aliada en los Países Bajos tropieza con dificultades imprevistas.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-160",
+    "title": "El francotirador",
+    "original": "The Deer Hunter",
+    "year": 1978,
+    "director": "Michael Cimino",
+    "duration": 183,
+    "genre": "Bélico, Drama",
+    "synopsis": "La guerra de Vietnam transforma para siempre la vida de tres amigos de una comunidad industrial.",
+    "aliases": [
+      "El cazador"
+    ]
+  },
+  {
+    "bankId": "classic-161",
+    "title": "Apocalipsis ahora",
+    "original": "Apocalypse Now",
+    "year": 1979,
+    "director": "Francis Ford Coppola",
+    "duration": 147,
+    "genre": "Bélico, Drama",
+    "synopsis": "Un capitán remonta un río en Vietnam para localizar a un coronel apartado del mando.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-162",
+    "title": "El submarino",
+    "original": "Das Boot",
+    "year": 1981,
+    "director": "Wolfgang Petersen",
+    "duration": 149,
+    "genre": "Bélico, Drama, Suspenso",
+    "synopsis": "La tripulación de un submarino alemán soporta el miedo y el confinamiento durante una patrulla.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-163",
+    "title": "Pelotón",
+    "original": "Platoon",
+    "year": 1986,
+    "director": "Oliver Stone",
+    "duration": 120,
+    "genre": "Bélico, Drama",
+    "synopsis": "Un joven soldado descubre las divisiones morales dentro de su unidad en Vietnam.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-164",
+    "title": "Nacido para matar",
+    "original": "Full Metal Jacket",
+    "year": 1987,
+    "director": "Stanley Kubrick",
+    "duration": 116,
+    "genre": "Bélico, Drama",
+    "synopsis": "Un grupo de reclutas pasa del entrenamiento militar a los combates de Vietnam.",
+    "aliases": [
+      "La chaqueta metálica"
+    ]
+  },
+  {
+    "bankId": "classic-165",
+    "title": "Buenos días, Vietnam",
+    "original": "Good Morning, Vietnam",
+    "year": 1987,
+    "director": "Barry Levinson",
+    "duration": 121,
+    "genre": "Comedia, Bélico, Drama",
+    "synopsis": "Un locutor militar desafía las convenciones de la radio estadounidense en Saigón.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-166",
+    "title": "La lista de Schindler",
+    "original": "Schindler's List",
+    "year": 1993,
+    "director": "Steven Spielberg",
+    "duration": 195,
+    "genre": "Drama, Histórico, Bélico",
+    "synopsis": "Un empresario alemán emplea sus recursos para proteger a trabajadores judíos durante el Holocausto.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-167",
+    "title": "Rescatando al soldado Ryan",
+    "original": "Saving Private Ryan",
+    "year": 1998,
+    "director": "Steven Spielberg",
+    "duration": 169,
+    "genre": "Bélico, Drama",
+    "synopsis": "Un grupo de soldados recibe la misión de encontrar a un paracaidista tras el desembarco de Normandía.",
+    "aliases": [
+      "Salvar al soldado Ryan"
+    ]
+  },
+  {
+    "bankId": "classic-168",
+    "title": "La delgada línea roja",
+    "original": "The Thin Red Line",
+    "year": 1998,
+    "director": "Terrence Malick",
+    "duration": 170,
+    "genre": "Bélico, Drama",
+    "synopsis": "Varios soldados reflexionan sobre la vida y la muerte durante la campaña de Guadalcanal.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-169",
+    "title": "Amanecer",
+    "original": "Sunrise: A Song of Two Humans",
+    "year": 1927,
+    "director": "F. W. Murnau",
+    "duration": 94,
+    "genre": "Romance, Drama",
+    "synopsis": "Un campesino seducido por una forastera debe reconsiderar su relación con su esposa.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-170",
+    "title": "Lo que el viento se llevó",
+    "original": "Gone with the Wind",
+    "year": 1939,
+    "director": "Victor Fleming",
+    "duration": 238,
+    "genre": "Romance, Drama, Histórico",
+    "synopsis": "Una joven sureña lucha por conservar su hogar y reconstruir su vida durante la guerra civil estadounidense.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-171",
+    "title": "Cumbres borrascosas",
+    "original": "Wuthering Heights",
+    "year": 1939,
+    "director": "William Wyler",
+    "duration": 104,
+    "genre": "Romance, Drama",
+    "synopsis": "El amor entre Catherine y Heathcliff queda marcado por las diferencias sociales y el resentimiento.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-172",
+    "title": "Breve encuentro",
+    "original": "Brief Encounter",
+    "year": 1945,
+    "director": "David Lean",
+    "duration": 86,
+    "genre": "Romance, Drama",
+    "synopsis": "Dos desconocidos casados comienzan una relación tras encontrarse en una estación ferroviaria.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-173",
+    "title": "Vacaciones en Roma",
+    "original": "Roman Holiday",
+    "year": 1953,
+    "director": "William Wyler",
+    "duration": 118,
+    "genre": "Romance, Comedia",
+    "synopsis": "Una princesa escapa de sus obligaciones y pasa un día en Roma con un periodista.",
+    "aliases": [
+      "La princesa que quería vivir"
+    ]
+  },
+  {
+    "bankId": "classic-174",
+    "title": "Sabrina",
+    "original": "Sabrina",
+    "year": 1954,
+    "director": "Billy Wilder",
+    "duration": 113,
+    "genre": "Romance, Comedia",
+    "synopsis": "La hija de un chofer regresa de París y altera la vida de dos hermanos ricos.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-175",
+    "title": "Una aventura inolvidable",
+    "original": "An Affair to Remember",
+    "year": 1957,
+    "director": "Leo McCarey",
+    "duration": 115,
+    "genre": "Romance, Drama",
+    "synopsis": "Dos pasajeros de un transatlántico prometen reencontrarse meses después en Nueva York.",
+    "aliases": [
+      "Algo para recordar"
+    ]
+  },
+  {
+    "bankId": "classic-176",
+    "title": "Desayuno en Tiffany's",
+    "original": "Breakfast at Tiffany's",
+    "year": 1961,
+    "director": "Blake Edwards",
+    "duration": 115,
+    "genre": "Romance, Comedia, Drama",
+    "synopsis": "Una joven neoyorquina y su vecino escritor descubren sus respectivas soledades.",
+    "aliases": [
+      "Muñequita de lujo",
+      "Desayuno con diamantes"
+    ]
+  },
+  {
+    "bankId": "classic-177",
+    "title": "Amor sin barreras",
+    "original": "West Side Story",
+    "year": 1961,
+    "director": "Robert Wise y Jerome Robbins",
+    "duration": 153,
+    "genre": "Romance, Musical, Drama",
+    "synopsis": "Dos jóvenes enamorados quedan atrapados en la rivalidad de pandillas neoyorquinas.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-178",
+    "title": "Doctor Zhivago",
+    "original": "Doctor Zhivago",
+    "year": 1965,
+    "director": "David Lean",
+    "duration": 197,
+    "genre": "Romance, Drama, Histórico",
+    "synopsis": "Un médico y poeta vive un amor imposible durante las convulsiones de la revolución rusa.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-179",
+    "title": "Los paraguas de Cherburgo",
+    "original": "Les parapluies de Cherbourg",
+    "year": 1964,
+    "director": "Jacques Demy",
+    "duration": 91,
+    "genre": "Romance, Musical, Drama",
+    "synopsis": "Dos jóvenes amantes deben separarse cuando él es llamado al servicio militar.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-180",
+    "title": "Historia de amor",
+    "original": "Love Story",
+    "year": 1970,
+    "director": "Arthur Hiller",
+    "duration": 100,
+    "genre": "Romance, Drama",
+    "synopsis": "Dos estudiantes de orígenes sociales distintos construyen una vida juntos ante una adversidad inesperada.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-181",
+    "title": "Dos extraños amantes",
+    "original": "Annie Hall",
+    "year": 1977,
+    "director": "Woody Allen",
+    "duration": 93,
+    "genre": "Romance, Comedia",
+    "synopsis": "Un humorista recuerda las etapas y contradicciones de su relación con una cantante.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-182",
+    "title": "África mía",
+    "original": "Out of Africa",
+    "year": 1985,
+    "director": "Sydney Pollack",
+    "duration": 161,
+    "genre": "Romance, Drama, Biográfico",
+    "synopsis": "Una escritora danesa se instala en Kenia y establece una relación con un aventurero.",
+    "aliases": [
+      "Memorias de África"
+    ]
+  },
+  {
+    "bankId": "classic-183",
+    "title": "Cuando Harry conoció a Sally",
+    "original": "When Harry Met Sally...",
+    "year": 1989,
+    "director": "Rob Reiner",
+    "duration": 96,
+    "genre": "Romance, Comedia",
+    "synopsis": "Dos amigos se preguntan durante años si su vínculo puede convertirse en una relación amorosa.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-184",
+    "title": "Mujer bonita",
+    "original": "Pretty Woman",
+    "year": 1990,
+    "director": "Garry Marshall",
+    "duration": 119,
+    "genre": "Romance, Comedia",
+    "synopsis": "Un empresario contrata a una mujer para acompañarlo durante una semana y cambia sus planes.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-185",
+    "title": "Sintonía de amor",
+    "original": "Sleepless in Seattle",
+    "year": 1993,
+    "director": "Nora Ephron",
+    "duration": 105,
+    "genre": "Romance, Comedia",
+    "synopsis": "Una periodista escucha por radio la historia de un viudo y empieza a imaginar un encuentro.",
+    "aliases": [
+      "Algo para recordar"
+    ]
+  },
+  {
+    "bankId": "classic-186",
+    "title": "Antes del amanecer",
+    "original": "Before Sunrise",
+    "year": 1995,
+    "director": "Richard Linklater",
+    "duration": 101,
+    "genre": "Romance, Drama",
+    "synopsis": "Dos viajeros se conocen en un tren y deciden compartir una noche en Viena.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-187",
+    "title": "Orgullo y prejuicio",
+    "original": "Pride and Prejudice",
+    "year": 1940,
+    "director": "Robert Z. Leonard",
+    "duration": 118,
+    "genre": "Romance, Comedia, Drama",
+    "synopsis": "Elizabeth Bennet enfrenta los prejuicios de su entorno y los suyos al conocer al señor Darcy.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-188",
+    "title": "Titanic",
+    "original": "Titanic",
+    "year": 1997,
+    "director": "James Cameron",
+    "duration": 194,
+    "genre": "Romance, Drama, Histórico",
+    "synopsis": "Dos pasajeros de clases sociales distintas se enamoran a bordo del transatlántico Titanic.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-189",
+    "title": "Entrevista con el vampiro",
+    "original": "Interview with the Vampire",
+    "year": 1994,
+    "director": "Neil Jordan",
+    "duration": 123,
+    "genre": "Terror, Fantasía, Drama",
+    "synopsis": "Un vampiro relata a un periodista su larga existencia y su relación con quien lo convirtió.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-190",
+    "title": "Nosferatu",
+    "original": "Nosferatu, eine Symphonie des Grauens",
+    "year": 1922,
+    "director": "F. W. Murnau",
+    "duration": 94,
+    "genre": "Terror, Fantasía",
+    "synopsis": "Un agente inmobiliario viaja al castillo de un conde cuya presencia amenaza a su ciudad.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-191",
+    "title": "El gabinete del doctor Caligari",
+    "original": "Das Cabinet des Dr. Caligari",
+    "year": 1920,
+    "director": "Robert Wiene",
+    "duration": 67,
+    "genre": "Terror, Misterio",
+    "synopsis": "Un feriante presenta a un sonámbulo mientras una serie de crímenes inquieta a la población.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-192",
+    "title": "Metrópolis",
+    "original": "Metropolis",
+    "year": 1927,
+    "director": "Fritz Lang",
+    "duration": 153,
+    "genre": "Ciencia ficción, Drama",
+    "synopsis": "El hijo de un gobernante descubre las condiciones de vida de los obreros de una ciudad futurista.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-193",
+    "title": "2001: Odisea del espacio",
+    "original": "2001: A Space Odyssey",
+    "year": 1968,
+    "director": "Stanley Kubrick",
+    "duration": 149,
+    "genre": "Ciencia ficción, Aventuras",
+    "synopsis": "La aparición de un objeto misterioso impulsa una expedición espacial marcada por una inteligencia artificial.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-194",
+    "title": "El planeta de los simios",
+    "original": "Planet of the Apes",
+    "year": 1968,
+    "director": "Franklin J. Schaffner",
+    "duration": 112,
+    "genre": "Ciencia ficción, Aventuras",
+    "synopsis": "Un astronauta llega a un mundo donde los simios dominan a los seres humanos.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-195",
+    "title": "La guerra de las galaxias",
+    "original": "Star Wars",
+    "year": 1977,
+    "director": "George Lucas",
+    "duration": 121,
+    "genre": "Ciencia ficción, Aventuras, Acción",
+    "synopsis": "Un joven se une a una rebelión galáctica y aprende a confiar en una fuerza misteriosa.",
+    "aliases": [
+      "Star Wars: Episodio IV - Una nueva esperanza"
+    ]
+  },
+  {
+    "bankId": "classic-196",
+    "title": "Alien, el octavo pasajero",
+    "original": "Alien",
+    "year": 1979,
+    "director": "Ridley Scott",
+    "duration": 117,
+    "genre": "Ciencia ficción, Terror",
+    "synopsis": "La tripulación de una nave comercial encuentra una criatura desconocida que amenaza su regreso.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-197",
+    "title": "Blade Runner",
+    "original": "Blade Runner",
+    "year": 1982,
+    "director": "Ridley Scott",
+    "duration": 117,
+    "genre": "Ciencia ficción, Cine negro, Suspenso",
+    "synopsis": "Un agente retirado debe localizar a seres artificiales fugitivos en una ciudad futurista.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-198",
+    "title": "Volver al futuro",
+    "original": "Back to the Future",
+    "year": 1985,
+    "director": "Robert Zemeckis",
+    "duration": 116,
+    "genre": "Ciencia ficción, Aventuras, Comedia",
+    "synopsis": "Un adolescente viaja al pasado y debe evitar que sus acciones alteren su propia existencia.",
+    "aliases": [
+      "Regreso al futuro"
+    ]
+  },
+  {
+    "bankId": "classic-199",
+    "title": "Terminator",
+    "original": "The Terminator",
+    "year": 1984,
+    "director": "James Cameron",
+    "duration": 107,
+    "genre": "Ciencia ficción, Acción",
+    "synopsis": "Una mujer es perseguida por una máquina enviada desde el futuro.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-200",
+    "title": "Jurassic Park",
+    "original": "Jurassic Park",
+    "year": 1993,
+    "director": "Steven Spielberg",
+    "duration": 127,
+    "genre": "Ciencia ficción, Aventuras, Suspenso",
+    "synopsis": "Un parque de dinosaurios recreados mediante ingeniería genética pierde el control de sus instalaciones.",
+    "aliases": [
+      "Parque Jurásico"
+    ]
+  },
+  {
+    "bankId": "classic-201",
+    "title": "El exorcista",
+    "original": "The Exorcist",
+    "year": 1973,
+    "director": "William Friedkin",
+    "duration": 122,
+    "genre": "Terror, Drama",
+    "synopsis": "Una madre busca ayuda médica y religiosa ante los cambios inquietantes de su hija.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-202",
+    "title": "El resplandor",
+    "original": "The Shining",
+    "year": 1980,
+    "director": "Stanley Kubrick",
+    "duration": 144,
+    "genre": "Terror, Suspenso",
+    "synopsis": "Una familia cuida un hotel aislado durante el invierno y experimenta sucesos perturbadores.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-203",
+    "title": "Drácula de Bram Stoker",
+    "original": "Bram Stoker's Dracula",
+    "year": 1992,
+    "director": "Francis Ford Coppola",
+    "duration": 128,
+    "genre": "Terror, Romance, Fantasía",
+    "synopsis": "Un conde inmortal viaja a Inglaterra atraído por una mujer que le recuerda su pasado.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-204",
+    "title": "Cantando bajo la lluvia",
+    "original": "Singin' in the Rain",
+    "year": 1952,
+    "director": "Gene Kelly y Stanley Donen",
+    "duration": 103,
+    "genre": "Musical, Comedia, Romance",
+    "synopsis": "Estrellas del cine mudo intentan adaptarse a la llegada del sonido.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-205",
+    "title": "El mago de Oz",
+    "original": "The Wizard of Oz",
+    "year": 1939,
+    "director": "Victor Fleming",
+    "duration": 102,
+    "genre": "Fantasía, Musical, Aventuras, Familiar",
+    "synopsis": "Una niña llega a un país fantástico y busca la manera de volver a casa.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-206",
+    "title": "La novicia rebelde",
+    "original": "The Sound of Music",
+    "year": 1965,
+    "director": "Robert Wise",
+    "duration": 174,
+    "genre": "Musical, Romance, Drama",
+    "synopsis": "Una institutriz transforma la vida de una familia austríaca antes de la anexión nazi.",
+    "aliases": [
+      "Sonrisas y lágrimas"
+    ]
+  },
+  {
+    "bankId": "classic-207",
+    "title": "Cinema Paradiso",
+    "original": "Nuovo Cinema Paradiso",
+    "year": 1988,
+    "director": "Giuseppe Tornatore",
+    "duration": 124,
+    "genre": "Drama, Romance",
+    "synopsis": "Un cineasta recuerda su infancia en Sicilia y la amistad que despertó su amor por el cine.",
+    "aliases": []
+  },
+  {
+    "bankId": "classic-208",
+    "title": "La historia oficial",
+    "original": "La historia oficial",
+    "year": 1985,
+    "director": "Luis Puenzo",
+    "duration": 112,
+    "genre": "Drama, Histórico",
+    "synopsis": "Una profesora argentina empieza a investigar el origen de su hija adoptiva al final de la dictadura.",
+    "aliases": []
   }
 ];
