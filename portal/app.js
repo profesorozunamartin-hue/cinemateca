@@ -550,32 +550,67 @@ $('retry').onclick=()=>init(true);
 $('close').onclick=()=>{restoreCatalog();$('cartelera').scrollIntoView()};
 $('shareFilm').onclick=shareCurrentFilm;
 window.addEventListener('popstate',syncRoute);
-// Direction-aware header: keep the original header in normal layout, never shift the catalog.
+// Full-size masthead at the top; a smaller floating masthead when browsing.
 function smartHeader(){
  const header=document.querySelector('.masthead');if(!header)return;
- const root=document.body;
- let lastY=Math.max(0,window.scrollY),direction=0,distance=0,frame=0;
- const show=()=>{header.classList.remove('cm-header-away');distance=0;direction=0};
- const pinned=()=>root.classList.contains('film-detail')||root.classList.contains('cm-account-view')||root.classList.contains('cm-login-open')||!$('genreMenu').hidden||!$('searchPanel').hidden||!!header.querySelector('[aria-expanded="true"]')||!!header.querySelector(':focus-visible');
+ const root=document.body,space=document.createElement('div');
+ space.className='cm-header-space';space.setAttribute('aria-hidden','true');header.after(space);
+ let lastY=Math.max(0,window.scrollY),direction=0,distance=0,frame=0,fullHeight=header.offsetHeight;
+ const compact=()=>header.classList.contains('cm-header-compact');
+ const away=()=>header.classList.contains('cm-header-away');
+ const resetMotion=()=>{direction=0;distance=0};
+ const show=()=>{header.classList.remove('cm-header-away');resetMotion()};
+ const normal=()=>{
+  header.classList.remove('cm-header-compact','cm-header-away','cm-header-arming');
+  if(header.offsetHeight>0)fullHeight=header.offsetHeight;
+  resetMotion();
+ };
+ const special=()=>root.classList.contains('film-detail')||root.classList.contains('cm-account-view')||root.classList.contains('cm-auth-view');
+ const pinned=()=>root.classList.contains('cm-login-open')||!$('genreMenu').hidden||!$('searchPanel').hidden||!!header.querySelector('[aria-expanded="true"]')||!!header.querySelector(':focus-visible');
+ const enterCompact=(visible=false)=>{
+  if(compact())return;
+  if(header.offsetHeight>0)fullHeight=header.offsetHeight;
+  space.style.height=fullHeight+'px';
+  // Establish the hidden position before animating; do not let a fixed-position
+  // change flash the compact header at the top of the viewport.
+  header.classList.add('cm-header-arming','cm-header-compact','cm-header-away');
+  void header.offsetHeight;
+  header.classList.remove('cm-header-arming');
+  if(visible)show();
+ };
  const update=()=>{
   frame=0;
   const y=Math.max(0,window.scrollY),delta=y-lastY;lastY=y;
-  if(y<=8||pinned()){show();return}
+  if(special()||y<=8){if(compact())normal();else if(header.offsetHeight>0)fullHeight=header.offsetHeight;return}
+  if(!compact()){
+   if(header.offsetHeight>0)fullHeight=header.offsetHeight;
+   if(y<fullHeight)return;
+   enterCompact(pinned()||delta<0);
+   if(!pinned()&&delta>=0){direction=1;distance=0}
+   return;
+  }
+  if(pinned()){show();return}
   if(!delta)return;
   const next=delta>0?1:-1;
   if(next!==direction){direction=next;distance=0}
   distance+=Math.abs(delta);
   if(next<0&&distance>=9){header.classList.remove('cm-header-away');distance=0}
-  else if(next>0&&y>Math.max(32,header.offsetHeight*.6)&&distance>=18){header.classList.add('cm-header-away');distance=0}
+  else if(next>0&&distance>=18){header.classList.add('cm-header-away');distance=0}
  };
  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
  header.classList.add('cm-smart-header');
  window.addEventListener('scroll',schedule,{passive:true});
- window.addEventListener('resize',()=>{lastY=Math.max(0,window.scrollY);show()},{passive:true});
+ window.addEventListener('resize',()=>{
+  const wasCompact=compact(),wasAway=away();
+  normal();lastY=Math.max(0,window.scrollY);
+  if(wasCompact&&!special()&&lastY>=fullHeight)enterCompact(!wasAway||pinned());
+ },{passive:true});
  header.addEventListener('focusin',show);
  header.addEventListener('pointerdown',show);
- window.addEventListener('cinemate:detail',()=>{lastY=Math.max(0,window.scrollY);show()});
- window.addEventListener('popstate',show);
+ window.addEventListener('cinemate:detail',()=>{lastY=Math.max(0,window.scrollY);normal()});
+ window.addEventListener('popstate',()=>{normal();schedule()});
+ if(typeof MutationObserver==='function')new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['class']});
+ schedule();
 }
 smartHeader();
 init();
