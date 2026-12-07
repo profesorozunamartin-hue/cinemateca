@@ -1,16 +1,33 @@
 import { BANK } from '../_data/film-bank.js';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivhhn_DGhixQmlWnVYExT2BSjaO_3UVVOEtOWdS0VPEkQ/exec';
 function reply(obj,status=200){return new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
-export async function onRequestPost({request}){
+export async function onRequestPost({request,env}){
  try{
  if(request.headers.get('origin')!==new URL(request.url).origin)return reply({ok:false,error:'Origen no permitido'},403);
  const len=Number(request.headers.get('content-length')||0);if(len>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const raw=await request.text();if(raw.length>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const data=JSON.parse(raw);if(typeof data.key!=='string'||data.key.length>100)return reply({ok:false,error:'Clave incorrecta'},401);
- const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:raw,redirect:'follow'});
- if(!r.ok)return reply({ok:false,error:'Apps Script no disponible'},502);
- const result=await r.json();
- if(result.ok&&data.action==='list')result.pending=BANK;
+ if(!['list','discover','save','delete','tmdbPreview'].includes(data.action))return reply({ok:false,error:'Acción inválida'},400);
+ const forward=async payload=>{
+  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),redirect:'follow'});
+  if(!r.ok)throw Error('Apps Script no disponible');
+  return r.json();
+ };
+ let result=await forward(data);
+ if(result.ok&&data.action==='list'){
+  // Only an authenticated list can initialize the existing script. The token
+  // stays between Cloudflare and Apps Script and never appears in the response.
+  const token=String(env.TMDB_READ_TOKEN||env.TMDB_ACCESS_TOKEN||'').trim();
+  if(token&&result.tmdbAutomation&&(!result.tmdbAutomation.configured||!result.tmdbAutomation.seeded)){
+   try{
+    const configured=await forward({action:'tmdbBootstrap',key:data.key,token,bank:BANK});
+    if(configured.ok)result=configured;
+   }catch{/* Preserve admin access even when initialization needs attention. */}
+  }
+  const persisted=new Map((Array.isArray(result.pending)?result.pending:[]).map(m=>[m.bankId,m]));
+  result.pending=[...BANK.map(m=>persisted.get(m.bankId)||m),...[...persisted.values()].filter(m=>!BANK.some(b=>b.bankId===m.bankId))];
+  result.tmdbAutomation=result.tmdbAutomation||{configured:false,active:false,upgradeRequired:true};
+ }
  if(result.ok&&['save','delete'].includes(data.action)){
   try{await caches.default.delete(new Request(new URL('/api/catalog',request.url).href,{method:'GET'}))}catch{}
  }
