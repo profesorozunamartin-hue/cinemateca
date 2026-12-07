@@ -296,7 +296,7 @@ function render(){
  startDiscovery(grid,groups,groups.at(-1)?.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=6000,HERO_TRANSITION=1200,HERO_LIMIT=8;
+const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=5000,HERO_TRANSITION=1000,HERO_LIMIT=8;
 let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
 function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
 function heroHasKeyboardFocus(){const active=document.activeElement;return heroFocused&&!!active&&(hero.contains(active)||controls.contains(active))&&active.matches(':focus-visible')}
