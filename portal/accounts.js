@@ -1,7 +1,7 @@
 /* CineMATE: cuentas opcionales. No bloquea catálogo ni reproducción. */
 (()=>{
 'use strict';
-let user=null,library=[],ready=false,surface,body,account,libraryButton,mobileAccount,saveButton,reportButton,notice,currentPage='',generation=0,libraryTab='saved';
+let user=null,library=[],ready=false,surface,body,account,profileWrap,profilePanel,mobileAccount,saveButton,reportButton,notice,currentPage='',generation=0,libraryTab='saved';
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const button=(text,fn,cls='cm-action')=>{const n=node('button',text,cls);n.type='button';n.onclick=fn;return n};
 const hidden=(n,v)=>{n.hidden=!!v};
@@ -20,13 +20,14 @@ function current(){return typeof detailMovie==='undefined'?null:detailMovie}
 function catalogue(){return typeof movies==='undefined'?[]:movies}
 function status(text,error=false){notice.textContent=text;notice.classList.toggle('cm-error',error)}
 function refreshButtons(){
- account.textContent=user?user.name:'Iniciar sesión';hidden(libraryButton,!user);mobileAccount.textContent=user?'Mis pelis':'Mi cuenta';
+ renderProfile();mobileAccount.textContent=user?'Mis pelis':'Mi cuenta';
  const m=current(),saved=m&&library.some(x=>String(x.id)===String(m.id)&&x.saved);
  hidden(saveButton,!m||!ready);saveButton.textContent=saved?'✓ Guardada en Mis pelis':'+ Guardar en Mis pelis';saveButton.setAttribute('aria-pressed',String(!!saved));
  hidden(reportButton,!m||!ready);
 }
 const accountHashes={login:'#ingresar',register:'#registro',recover:'#recuperar-clave',reset:'#nueva-clave',verify:'#verificacion',library:'#mis-pelis',account:'#mi-cuenta',privacy:'#privacidad'};
 function hideSurface(){
+ closeProfile();
  if(!currentPage)return;
  generation++;currentPage='';surface.hidden=true;body.replaceChildren();status('');document.body.classList.remove('cm-account-view');
 }
@@ -40,6 +41,7 @@ function goCatalogue(){
  window.scrollTo({top:0,behavior:'instant'});
 }
 function open(page){
+ closeProfile();
  if(page==='report'){
   if(currentPage&&currentPage!=='report')closeSurface();
   document.getElementById('screen').nextElementSibling.after(surface);
@@ -124,7 +126,7 @@ function shelf(title,items,options={},target=body){
  section.append(grid);target.append(section);
 }
 function libraryIcon(kind){
- const paths={saved:'M6 4h12v16l-6-4-6 4z',recent:'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2',recommended:'M12 3l2.5 5.5 6 .8-4.4 4.2 1.1 6L12 16.6l-5.2 2.9 1-6L3.5 9.3l6-.8z',account:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-2a8 8 0 0 1 16 0v2',explore:'M3 5h18v14H3zM3 9h18M7 5l3 4m4-4 3 4',back:'M10 6l-6 6 6 6M4 12h16',logout:'M10 4H4v16h6m5-13 5 5-5 5m-7-5h12',lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3'};
+ const paths={chevron:'M6 9l6 6 6-6',saved:'M6 4h12v16l-6-4-6 4z',recent:'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2',recommended:'M12 3l2.5 5.5 6 .8-4.4 4.2 1.1 6L12 16.6l-5.2 2.9 1-6L3.5 9.3l6-.8z',account:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-2a8 8 0 0 1 16 0v2',explore:'M3 5h18v14H3zM3 9h18M7 5l3 4m4-4 3 4',back:'M10 6l-6 6 6 6M4 12h16',logout:'M10 4H4v16h6m5-13 5 5-5 5m-7-5h12',lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3'};
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');path.setAttribute('d',paths[kind]||paths.saved);svg.append(path);return svg;
 }
@@ -201,10 +203,50 @@ function report(){
  const note=node('label','Comentario adicional (opcional)'),area=node('textarea');area.name='note';area.rows=3;area.maxLength=500;note.append(area);f.append(note);
  submit(f,'Enviar aviso',async(d,g)=>{await api('report',{id:String(m.id),reason:d.get('reason'),note:d.get('note')});if(g!==generation)return;show('report');description('Gracias por ayudarnos a mejorar CineMATE. Recibimos tu aviso.');link('Cerrar',()=>closeSurface())});
 }
+function closeProfile(restoreFocus=false){
+ if(!profilePanel||profilePanel.hidden)return;
+ profilePanel.hidden=true;account.setAttribute('aria-expanded','false');
+ if(restoreFocus)account.focus();
+}
+function openProfile(){
+ if(!user){login();return}
+ if(typeof closeGenreMenu==='function')closeGenreMenu();
+ profilePanel.hidden=false;account.setAttribute('aria-expanded','true');
+}
+function renderProfile(){
+ const wasOpen=!profilePanel.hidden;
+ account.replaceChildren();profilePanel.replaceChildren();
+ const avatar=node('span',undefined,'cm-header-avatar');
+ if(user){avatar.textContent=String(user.name||'C').trim().charAt(0).toUpperCase()||'C'}else avatar.append(libraryIcon('account'));
+ account.append(avatar);
+ account.classList.toggle('cm-guest',!user);
+ if(!user){account.append(node('span','Ingresar','cm-header-guest-label'));account.setAttribute('aria-label','Iniciar sesión');account.title='Iniciar sesión';account.removeAttribute('aria-controls');account.removeAttribute('aria-expanded');profilePanel.hidden=true;return}
+ const arrow=libraryIcon('chevron');arrow.classList.add('cm-profile-chevron');account.append(arrow);
+ account.setAttribute('aria-label','Menú de perfil de '+user.name);account.title='Mi cuenta';account.setAttribute('aria-controls','cm-profile-panel');account.setAttribute('aria-expanded',String(wasOpen));
+ const identity=node('div',undefined,'cm-profile-identity'),mark=node('span',avatar.textContent,'cm-header-avatar');const copy=node('div',undefined,'cm-profile-name');
+ copy.append(node('strong',user.name||'Mi cuenta'));identity.append(mark,copy);profilePanel.append(identity);
+ for(const [label,kind,fn] of [['Mis pelis','saved',myLibrary],['Mi cuenta','account',accountPage],['Cerrar sesión','logout',logoutAccount]]){
+  const b=libraryNav(label,kind,()=>{closeProfile();fn()},'cm-profile-item');profilePanel.append(b);
+ }
+ profilePanel.hidden=!wasOpen;
+}
+function setupProfile(nav){
+ profileWrap=node('div',undefined,'cm-header-profile');
+ account=button('',()=>{if(!user)return login();if(profilePanel.hidden)openProfile();else closeProfile()},'cm-profile-trigger');
+ profilePanel=node('div',undefined,'cm-profile-panel');profilePanel.id='cm-profile-panel';profilePanel.hidden=true;
+ profileWrap.append(account,profilePanel);nav.append(profileWrap);
+ document.addEventListener('pointerdown',e=>{if(!profileWrap.contains(e.target))closeProfile()});
+ document.addEventListener('focusin',e=>{if(!profileWrap.contains(e.target))closeProfile()});
+ profileWrap.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!profilePanel.hidden){e.preventDefault();e.stopPropagation();closeProfile(true)}
+  else if(e.key==='ArrowDown'&&e.target===account&&user){e.preventDefault();openProfile();profilePanel.querySelector('button')?.focus()}
+ });
+ window.addEventListener('popstate',()=>closeProfile());window.addEventListener('hashchange',()=>closeProfile());
+}
 function setup(){
  surface=node('section',undefined,'cm-page');surface.hidden=true;surface.setAttribute('aria-labelledby','cm-page-title');
  const close=button('‹ Volver',()=>currentPage==='report'?closeSurface():goCatalogue(),'cm-page-back');close.setAttribute('aria-label','Volver al catálogo');body=node('div',undefined,'cm-page-body');notice=node('p',undefined,'cm-notice');notice.setAttribute('role','status');surface.append(close,body,notice);document.querySelector('main').prepend(surface);
- const nav=document.querySelector('.header-menu');account=button('Iniciar sesión',()=>user?accountPage():login(),'cm-account-button');libraryButton=button('Mis pelis',myLibrary,'cm-account-button');nav.append(libraryButton,account);
+ const nav=document.querySelector('.header-menu');setupProfile(nav);
  const mobileNav=document.querySelector('.mobile-nav');mobileAccount=button('Mi cuenta',()=>user?myLibrary():login(),'cm-mobile-account');mobileNav.append(mobileAccount);
  const actions=node('div',undefined,'cm-film-actions');saveButton=button('+ Guardar en Mis pelis',toggleSaved);reportButton=button('Informar de un problema',report,'cm-link');actions.append(saveButton,reportButton);document.getElementById('screen').after(actions);
  window.addEventListener('cinemate:detail',()=>{if(current()&&currentPage&&currentPage!=='report')closeSurface();if(!current()&&currentPage==='report')closeSurface();refreshButtons()});
