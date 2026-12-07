@@ -1,4 +1,4 @@
-const ACTIONS=new Set(['health','salt','register','verify','login','recover','reset','report','me','logout','library','save','select','adminList','adminReport','adminState','adminReset']);
+const ACTIONS=new Set(['health','salt','register','verify','login','recover','reset','report','me','logout','library','save','select','adminList','adminCreate','adminReport','adminState','adminReset']);
 const COOKIE='__Host-cinemate_session';
 const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
 function respond(data,status=200,cookie=''){
@@ -17,7 +17,9 @@ export async function onRequestPost({request,env}){
  const raw=await request.text();if(raw.length>12000)return respond({ok:false,error:'Solicitud demasiado grande'},413);
  const input=JSON.parse(raw);
  if(!input||!ACTIONS.has(input.action))return respond({ok:false,error:'Acción inválida'},400);
+ if(input.action==='health')return respond({ok:true,ready:true});
  const session=(request.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(COOKIE+'='))?.slice(COOKIE.length+1)||'';
+ if(input.action==='me'&&!session)return respond({ok:true,user:null,library:[]});
  // Do not forward an IP address or accept a client-supplied session or token.
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.CINEMATE_ACCOUNTS_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
  const client=hex(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(request.headers.get('CF-Connecting-IP')||'unknown'))));
