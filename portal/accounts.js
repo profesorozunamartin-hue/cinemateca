@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 let user=null,library=[],ready=false,surface,body,loadingScreen,account,profileWrap,profilePanel,mobileAccount,saveButton,reportButton,notice,currentPage='',generation=0,libraryTab='saved';
+let confirmedLibrary=[],libraryQueue=Promise.resolve(),saveNotice,saveNoticeTimer;const pendingSaves=new Map();
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const button=(text,fn,cls='cm-action')=>{const n=node('button',text,cls);n.type='button';n.onclick=fn;return n};
 const hidden=(n,v)=>{n.hidden=!!v};
@@ -47,6 +48,46 @@ function setupLoadingScreen(){
  line.append(node('span','Preparando el mate'),dots);line.setAttribute('role','status');
  content.append(mate,brand,line);loadingScreen.append(content);document.body.append(loadingScreen);
 }
+// Reflect favorites immediately; reconcile all server snapshots in request order.
+function rebuildLibrary(){
+ const rows=new Map(confirmedLibrary.map(x=>[String(x.id),{...x}]));
+ for(const [id,op] of pendingSaves){
+  const row=rows.get(id)||{id,saved:false,selected:0,count:0};
+  rows.set(id,{...row,saved:op.saved});
+ }
+ library=[...rows.values()];
+}
+function acceptLibrary(rows){confirmedLibrary=Array.isArray(rows)?rows:[];rebuildLibrary()}
+function resetLibrary(rows=[]){pendingSaves.clear();confirmedLibrary=[];acceptLibrary(rows);libraryQueue=Promise.resolve()}
+function queueLibrary(owner,task){
+ const next=libraryQueue.then(()=>{if(user===owner)return task()});
+ libraryQueue=next.catch(()=>{});return next;
+}
+function redrawFavorites(){
+ refreshButtons();
+ if(currentPage==='library')drawLibrary();
+}
+function favoriteError(message){
+ if(!saveNotice)return;
+ clearTimeout(saveNoticeTimer);saveNotice.textContent=message;saveNotice.hidden=false;
+ saveNoticeTimer=setTimeout(()=>{saveNotice.hidden=true},6500);
+}
+async function setSaved(id,saved){
+ if(!user)return;
+ id=String(id);if(pendingSaves.has(id))return;
+ const owner=user,op={saved};pendingSaves.set(id,op);rebuildLibrary();redrawFavorites();
+ try{
+  await queueLibrary(owner,async()=>{
+   const result=await api('save',{id,saved});
+   if(user!==owner)return;
+   pendingSaves.delete(id);acceptLibrary(result.library);redrawFavorites();
+  });
+ }catch(e){
+  if(user!==owner||pendingSaves.get(id)!==op)return;
+  pendingSaves.delete(id);rebuildLibrary();redrawFavorites();
+  favoriteError(saved?'No se pudo guardar la película. Volvé a intentarlo.':'No se pudo quitar la película. Volvé a intentarlo.');
+ }
+}
 function refreshButtons(){
  renderProfile();
  const label=user?'Mis pelis':'Ingresar';
@@ -56,6 +97,7 @@ function refreshButtons(){
  mobileAccount.hidden=false;
  const m=current(),saved=m&&library.some(x=>String(x.id)===String(m.id)&&x.saved);
  hidden(saveButton,!m||!ready);saveButton.textContent=saved?'✓ Guardada en Mis pelis':'+ Guardar en Mis pelis';saveButton.setAttribute('aria-pressed',String(!!saved));
+ const syncing=!!m&&pendingSaves.has(String(m.id));saveButton.disabled=syncing;saveButton.setAttribute('aria-busy',String(syncing));saveButton.title=syncing?'Sincronizando con tu cuenta':'';
  hidden(reportButton,!m||!ready);
 }
 const accountHashes={login:'#ingresar',register:'#registro',recover:'#recuperar-clave',reset:'#nueva-clave',verify:'#verificacion',library:'#mis-pelis',account:'#mi-cuenta',privacy:'#privacidad'};
@@ -118,13 +160,13 @@ function validatePassword(a,b){if(a!==b)throw Error('Las contraseñas no coincid
 function login(){
  open('login');description('Ingresá para guardar tus películas favoritas.');
  const f=form();field(f,'Correo electrónico o usuario','login','text',{autocomplete:'username'});passwordToggle(field(f,'Contraseña','password','password',{autocomplete:'current-password',max:128}));
- submit(f,'Ingresar',async(d,g)=>{const identifier=String(d.get('login')).trim(),s=await api('salt',{login:identifier});const v=await api('login',{login:identifier,proof:await proof(String(d.get('password')),s.salt)});user=v.user;try{library=(await api('library')).library||[]}catch{library=[]}refreshButtons();if(g===generation)myLibrary()});
+ submit(f,'Ingresar',async(d,g)=>{const identifier=String(d.get('login')).trim(),s=await api('salt',{login:identifier});const v=await api('login',{login:identifier,proof:await proof(String(d.get('password')),s.salt)});user=v.user;resetLibrary();try{const owner=user;await queueLibrary(owner,async()=>{const r=await api('library');if(user===owner)acceptLibrary(r.library)})}catch{}refreshButtons();if(g===generation)myLibrary()});
  link('¿Olvidaste tu contraseña?',recover);const c=node('div',undefined,'cm-create-account');c.append(node('p','¿No tenés cuenta?'),button('Registrarme gratis',register,'cm-secondary'));body.append(c);
 }
 function register(){
  open('register');
  const f=form();field(f,'Nombre','name','text',{max:80,autocomplete:'given-name'});field(f,'Correo electrónico','email','email',{autocomplete:'email'});const pw=field(f,'Contraseña','password','password',{min:10,max:128,autocomplete:'new-password'});passwordToggle(pw);f.append(node('small','Al menos 10 caracteres.','cm-hint'));
- submit(f,'Crear cuenta',async(d,g)=>{const password=String(d.get('password'));validatePassword(password,password);const salt=randomSalt();const result=await api('register',{name:d.get('name'),email:d.get('email'),salt,proof:await proof(password,salt)});if(!result.user)throw Error('El registro todavía no está actualizado. Volvé a intentar más tarde.');user=result.user;library=[];refreshButtons();if(g===generation)myLibrary()});
+ submit(f,'Crear cuenta',async(d,g)=>{const password=String(d.get('password'));validatePassword(password,password);const salt=randomSalt();const result=await api('register',{name:d.get('name'),email:d.get('email'),salt,proof:await proof(password,salt)});if(!result.user)throw Error('El registro todavía no está actualizado. Volvé a intentar más tarde.');user=result.user;resetLibrary();refreshButtons();if(g===generation)myLibrary()});
  link('Ya tengo cuenta',login);link('Privacidad',privacy);
 }
 function recover(){
@@ -154,7 +196,7 @@ function shelf(title,items,options={},target=body){
   card.append(poster,node('span',m.title,'cm-card-title'));
   if(m.year)card.append(node('span',String(m.year),'cm-card-year'));
   wrap.append(card);
-  if(options.saved){const remove=button('×',async()=>{remove.disabled=true;try{library=(await api('save',{id:String(m.id),saved:false})).library;refreshButtons();drawLibrary()}catch(e){status(e.message,true);remove.disabled=false}},'cm-remove');remove.setAttribute('aria-label','Quitar '+m.title+' de Mis pelis');remove.title='Quitar de Mis pelis';wrap.append(remove)}
+  if(options.saved){const remove=button('×',()=>setSaved(String(m.id),false),'cm-remove');remove.disabled=pendingSaves.has(String(m.id));remove.setAttribute('aria-label','Quitar '+m.title+' de Mis pelis');remove.title='Quitar de Mis pelis';wrap.append(remove)}
   grid.append(wrap);
  }
  section.append(grid);target.append(section);
@@ -178,7 +220,7 @@ function featuredDiscovery(target){
  if(list.length)shelf('Descubrí películas',list,{},target);
 }
 async function logoutAccount(){
- try{await api('logout');user=null;library=[];refreshButtons();goCatalogue()}catch(e){status(e.message,true)}
+ try{await api('logout');user=null;resetLibrary();refreshButtons();goCatalogue()}catch(e){status(e.message,true)}
 }
 function drawLibrary(){
  if(!user||currentPage!=='library')return;
@@ -223,12 +265,14 @@ function drawLibrary(){
 }
 function loadLibraryTab(tab){
  if(!user)return login();libraryTab=tab;open('library');drawLibrary();
- const id=user.id;api('library').then(r=>{if(!user||user.id!==id)return;library=r.library||[];refreshButtons();if(currentPage==='library')drawLibrary()}).catch(()=>{});
+ const owner=user;queueLibrary(owner,async()=>{const r=await api('library');if(user!==owner)return;acceptLibrary(r.library);redrawFavorites()}).catch(()=>{});
 }
 function myLibrary(){loadLibraryTab('saved')}
 function accountPage(){loadLibraryTab('account')}
-async function toggleSaved(){
- const m=current();if(!m)return;if(!user)return login();saveButton.disabled=true;try{const saved=!library.some(x=>String(x.id)===String(m.id)&&x.saved);library=(await api('save',{id:String(m.id),saved})).library;refreshButtons()}catch(e){accountPage();status(e.message,true)}finally{saveButton.disabled=false}
+function toggleSaved(){
+ const m=current();if(!m)return;if(!user)return login();
+ const id=String(m.id);if(pendingSaves.has(id))return;
+ return setSaved(id,!library.some(x=>String(x.id)===id&&x.saved));
 }
 function report(){
  const m=current();if(!m)return;open('report');description('¿Qué problema encontraste con '+m.title+'?');
@@ -279,6 +323,7 @@ function setupProfile(nav){
 }
 function setup(){
  setupLoadingScreen();
+ saveNotice=node('div',undefined,'cm-save-notice');saveNotice.hidden=true;saveNotice.setAttribute('role','alert');document.body.append(saveNotice);
  surface=node('section',undefined,'cm-page');surface.hidden=true;surface.setAttribute('aria-labelledby','cm-page-title');
  const close=button('‹ Volver',()=>currentPage==='report'?closeSurface():goCatalogue(),'cm-page-back');close.setAttribute('aria-label','Volver al catálogo');body=node('div',undefined,'cm-page-body');notice=node('p',undefined,'cm-notice');notice.setAttribute('role','status');surface.append(close,body,notice);document.querySelector('main').prepend(surface);
  const nav=document.querySelector('.header-menu');setupProfile(nav);
@@ -291,7 +336,7 @@ function setup(){
  window.addEventListener('cinemate:catalog',()=>{if(currentPage==='library')drawLibrary()});
  document.addEventListener('click',e=>{if(currentPage&&e.target.closest('.masthead .logo,[data-browse-home],[data-browse-catalog],#genreToggle,#searchToggle,.genre-choice'))closeSurface()},true);
  window.addEventListener('popstate',syncAccountRoute);
- window.addEventListener('hashchange',syncAccountRoute);window.addEventListener('cinemate:selection',async e=>{if(!user)return;try{library=(await api('select',{id:String(e.detail)})).library;refreshButtons()}catch{}});
+ window.addEventListener('hashchange',syncAccountRoute);window.addEventListener('cinemate:selection',e=>{if(!user)return;const owner=user;queueLibrary(owner,async()=>{const r=await api('select',{id:String(e.detail)});if(user!==owner)return;acceptLibrary(r.library);redrawFavorites()}).catch(()=>{})});
  refreshButtons();
 }
 function syncAccountRoute(){
@@ -301,7 +346,7 @@ function syncAccountRoute(){
 }
 async function init(){
  setup();
- try{const h=await api('health');ready=!!h.ready;refreshButtons();if(ready){const me=await api('me');if(!user){user=me.user;library=me.library||[]}refreshButtons()}}catch{/* El acceso permanece visible incluso si falla la consulta de sesión. */}
+ try{const h=await api('health');ready=!!h.ready;refreshButtons();if(ready){const me=await api('me');if(!user){user=me.user;resetLibrary(me.library)}refreshButtons()}}catch{/* El acceso permanece visible incluso si falla la consulta de sesión. */}
  const match=location.hash.match(/^#(verificar|recuperar)=([a-f0-9]{64})$/);if(match){history.replaceState(null,'',location.pathname+location.search);if(match[1]==='verificar')verify(match[2]);else reset(match[2])}else syncAccountRoute()
 }
 init();
