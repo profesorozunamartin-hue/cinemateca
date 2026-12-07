@@ -60,8 +60,6 @@
 .cinema .cm-inline h2{font-size:24px}
 .cinema .cm-mobile-account{display:none}
 @media(max-width:600px){
- .cinema .mobile-nav .cm-mobile-account{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:none;border:0;padding:0;font-size:12px;color:var(--text)}
- .cinema .cm-mobile-account:before{content:'';width:22px;height:22px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21v-2a8 8 0 0 1 16 0v2'/%3E%3C/svg%3E") center/contain no-repeat}
  .cinema .cm-page{width:calc(100% - 32px);padding:15px 0 95px;min-height:calc(100vh - 170px)}
  .cinema .cm-form{padding:20px;gap:16px}
  .cinema .cm-page-heading{gap:10px}
@@ -165,3 +163,25 @@
 @media(max-width:720px){.cinema .cm-profile-panel{left:auto;right:0}}
 @media(max-width:600px){.cinema .cm-header-profile{display:none}}
 @media(prefers-reduced-motion:reduce){.cinema .cm-profile-trigger .cm-profile-chevron{transition:none}}
+
+
+/* Branded feedback for account requests, without covering the page. */
+.cinema .cm-mate-loading{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:4px 0 8px;color:var(--gold)}
+.cinema .cm-mate-loading img{width:48px;height:53px;object-fit:contain;filter:drop-shadow(0 4px 10px #0005);animation:cm-mate-breathe 2.2s ease-in-out infinite}
+.cinema .cm-mate-line{display:flex;align-items:baseline;justify-content:center;font:500 15px/1.5 system-ui,sans-serif}
+.cinema .cm-mate-dots{display:inline-flex;margin-left:1px}
+.cinema .cm-mate-dots span{animation:cm-mate-dot 1.5s linear infinite;opacity:0}
+.cinema .cm-mate-dots span:nth-child(2){animation-delay:.22s}
+.cinema .cm-mate-dots span:nth-child(3){animation-delay:.44s}
+@keyframes cm-mate-dot{0%,14%{opacity:0}15%,80%{opacity:1}81%,100%{opacity:0}}
+@keyframes cm-mate-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.cinema .cm-mate-loading img,.cinema .cm-mate-dots span{animation:none;opacity:1}}
+/* Static mobile entry remains visible before authentication completes. */
+.cinema .mobile-nav .cm-mobile-account{display:none}
+@media(max-width:600px){
+ .cinema .mobile-nav{display:flex!important}
+ .cinema .mobile-nav .cm-mobile-account{display:flex!important;flex:1 1 0;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-width:0;min-height:44px;background:none;border:0;padding:0;font:600 12px/1.35 system-ui,sans-serif;color:var(--text);text-decoration:none}
+ .cinema .mobile-nav .cm-mobile-account svg{width:22px;height:22px;flex-shrink:0;fill:none;stroke:currentColor}
+ .cinema .mobile-nav .cm-mobile-account:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+ .cinema .cm-mate-loading img{width:44px;height:49px}
+}
