@@ -1,7 +1,7 @@
 /* CineMATE: cuentas opcionales. No bloquea catálogo ni reproducción. */
 (()=>{
 'use strict';
-let user=null,library=[],ready=false,surface,body,loadingScreen,account,profileWrap,profilePanel,mobileAccount,saveButton,reportButton,notice,currentPage='',generation=0,libraryTab='saved';
+let user=null,library=[],ready=false,surface,body,loadingScreen,loginDialog,surfaceBack,account,profileWrap,profilePanel,mobileAccount,saveButton,reportButton,notice,currentPage='',generation=0,libraryTab='saved';
 let confirmedLibrary=[],libraryQueue=Promise.resolve(),saveNotice,saveNoticeTimer;const pendingSaves=new Map();
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const button=(text,fn,cls='cm-action')=>{const n=node('button',text,cls);n.type='button';n.onclick=fn;return n};
@@ -104,7 +104,9 @@ const accountHashes={login:'#ingresar',register:'#registro',recover:'#recuperar-
 function hideSurface(){
  closeProfile();
  if(!currentPage)return;
- generation++;currentPage='';surface.hidden=true;body.replaceChildren();status('');document.body.classList.remove('cm-account-view','cm-auth-view');
+ generation++;currentPage='';surface.hidden=true;body.replaceChildren();status('');
+ if(loginDialog.open)loginDialog.close();
+ document.body.classList.remove('cm-account-view','cm-auth-view','cm-login-open');
 }
 function closeSurface(){
  const report=currentPage==='report';hideSurface();
@@ -117,6 +119,7 @@ function goCatalogue(){
 }
 function open(page){
  closeProfile();
+ if(page!=='login'&&loginDialog.open){loginDialog.close();document.body.classList.remove('cm-login-open')}
  if(page==='report'){
   if(currentPage&&currentPage!=='report')closeSurface();
   document.getElementById('screen').nextElementSibling.after(surface);
@@ -126,15 +129,24 @@ function open(page){
  if(typeof detailMovie!=='undefined'&&detailMovie)restoreCatalog();
  if(typeof closeGenreMenu==='function')closeGenreMenu();
  if(typeof setSearchOpen==='function')setSearchOpen(false);
- document.querySelector('main').prepend(surface);surface.classList.remove('cm-inline');
- document.body.classList.add('cm-account-view');surface.hidden=false;
+ surface.classList.remove('cm-inline');surface.hidden=false;
  const hash=accountHashes[page];
  if(hash&&location.hash!==hash)history.pushState(null,'','/'+hash);
+ if(page==='login'){
+  document.body.classList.remove('cm-account-view','cm-auth-view');
+  loginDialog.append(surface);show(page);
+  if(!loginDialog.open)loginDialog.showModal();
+  document.body.classList.add('cm-login-open');
+  return;
+ }
+ document.querySelector('main').prepend(surface);
+ document.body.classList.add('cm-account-view');
  show(page);window.scrollTo({top:0,behavior:'instant'});
 }
 function show(page){
  generation++;currentPage=page;body.replaceChildren();status('');surface.dataset.page=page;
- document.body.classList.toggle('cm-auth-view',['login','register','recover','reset','verify','privacy'].includes(page));
+ document.body.classList.toggle('cm-auth-view',['register','recover','reset','verify','privacy'].includes(page));
+ surfaceBack.textContent=page==='login'?'×':'‹ Volver';surfaceBack.setAttribute('aria-label',page==='login'?'Cerrar inicio de sesión':'Volver al catálogo');
  const heading=node('h2',({login:'Iniciar sesión',register:'Creá tu cuenta',recover:'Recuperá tu contraseña',reset:'Creá una nueva contraseña',verify:'Verificá tu cuenta',library:'Mis pelis',report:'Informar de un problema',account:'Mi cuenta',privacy:'Tu privacidad'})[page]||'CineMATE');
  heading.id='cm-page-title';
  if(page==='library')return;
@@ -160,7 +172,7 @@ function validatePassword(a,b){if(a!==b)throw Error('Las contraseñas no coincid
 function login(){
  open('login');description('Ingresá para guardar tus películas favoritas.');
  const f=form();field(f,'Correo electrónico o usuario','login','text',{autocomplete:'username'});passwordToggle(field(f,'Contraseña','password','password',{autocomplete:'current-password',max:128}));
- submit(f,'Ingresar',async(d,g)=>{const identifier=String(d.get('login')).trim(),s=await api('salt',{login:identifier});const v=await api('login',{login:identifier,proof:await proof(String(d.get('password')),s.salt)});user=v.user;resetLibrary();try{const owner=user;await queueLibrary(owner,async()=>{const r=await api('library');if(user===owner)acceptLibrary(r.library)})}catch{}refreshButtons();if(g===generation)myLibrary()});
+ submit(f,'Ingresar',async(d,g)=>{const identifier=String(d.get('login')).trim(),s=await api('salt',{login:identifier});const v=await api('login',{login:identifier,proof:await proof(String(d.get('password')),s.salt)});user=v.user;resetLibrary();try{const owner=user;await queueLibrary(owner,async()=>{const r=await api('library');if(user===owner)acceptLibrary(r.library)})}catch{}refreshButtons();if(g===generation)goCatalogue()});
  link('¿Olvidaste tu contraseña?',recover);const c=node('div',undefined,'cm-create-account');c.append(node('p','¿No tenés cuenta?'),button('Registrarme gratis',register,'cm-secondary'));body.append(c);
 }
 function register(){
@@ -325,7 +337,11 @@ function setup(){
  setupLoadingScreen();
  saveNotice=node('div',undefined,'cm-save-notice');saveNotice.hidden=true;saveNotice.setAttribute('role','alert');document.body.append(saveNotice);
  surface=node('section',undefined,'cm-page');surface.hidden=true;surface.setAttribute('aria-labelledby','cm-page-title');
- const close=button('‹ Volver',()=>currentPage==='report'?closeSurface():goCatalogue(),'cm-page-back');close.setAttribute('aria-label','Volver al catálogo');body=node('div',undefined,'cm-page-body');notice=node('p',undefined,'cm-notice');notice.setAttribute('role','status');surface.append(close,body,notice);document.querySelector('main').prepend(surface);
+ surfaceBack=button('‹ Volver',()=>['report','login'].includes(currentPage)?closeSurface():goCatalogue(),'cm-page-back');surfaceBack.setAttribute('aria-label','Volver al catálogo');body=node('div',undefined,'cm-page-body');notice=node('p',undefined,'cm-notice');notice.setAttribute('role','status');surface.append(surfaceBack,body,notice);document.querySelector('main').prepend(surface);
+ loginDialog=node('dialog',undefined,'cm-login-dialog');loginDialog.setAttribute('aria-labelledby','cm-page-title');
+ loginDialog.addEventListener('cancel',e=>{e.preventDefault();if(!loadingScreen.open&&currentPage==='login')closeSurface()});
+ loginDialog.addEventListener('click',e=>{if(e.target===loginDialog&&!loadingScreen.open&&currentPage==='login')closeSurface()});
+ document.body.append(loginDialog);
  const nav=document.querySelector('.header-menu');setupProfile(nav);
  const mobileNav=document.querySelector('.mobile-nav');
  mobileAccount=document.getElementById('cmMobileAccount');
