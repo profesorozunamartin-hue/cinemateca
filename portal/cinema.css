@@ -373,3 +373,24 @@
 .cinema .masthead.cm-header-measuring,.cinema .masthead.cm-header-measuring .nav,.cinema .masthead.cm-header-measuring .brand-mark,.cinema .masthead.cm-header-measuring .logo span{transition:none!important}
 .cinema #cartelera,.cinema #hero{scroll-margin-top:12px}
 @media(prefers-reduced-motion:reduce){.cinema .masthead.cm-smart-header,.cinema .masthead.cm-smart-header .nav,.cinema .masthead.cm-smart-header .brand-mark,.cinema .masthead.cm-smart-header .logo span,.cinema #grid .film{transition:none}}
+
+
+/* Actor search and filmographies — isolated from the main carousel and player. */
+.cinema .cm-actor-results[hidden]{display:none!important}
+.cinema .cm-actor-results{margin:0 0 30px}
+.cinema .cm-actor-results h3{font-size:24px;margin:0 0 14px}
+.cinema .cm-actor-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:14px;margin-bottom:12px}
+.cinema .cm-actor-card{display:flex;align-items:center;flex-direction:column;gap:8px;background:#171d25;border:1px solid #354451;border-radius:12px;color:var(--text);padding:14px 10px;font-size:16px;text-align:center;cursor:pointer;min-width:0}
+.cinema .cm-actor-card:hover,.cinema .cm-actor-card:focus-visible{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:2px}
+.cinema .cm-actor-portrait{position:relative;display:grid;place-items:center;width:100px;height:132px;overflow:hidden;border-radius:10px;background:#263540;color:#d3dce2;flex-shrink:0}
+.cinema .cm-actor-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.cinema .cm-actor-initials{font-size:27px;font-weight:600}
+.cinema .cm-actor-count{color:var(--muted);font-size:14px}
+.cinema .cm-actor-dialog{box-sizing:border-box;width:min(1050px,calc(100% - 28px));max-height:85vh;max-height:85dvh;overflow:auto;background:#111b23;color:var(--text);border:1px solid #3b5562;border-radius:16px;padding:clamp(16px,4vw,32px);margin:auto}
+.cinema .cm-actor-dialog::backdrop{background:#05090ddd}
+.cinema .cm-actor-head{display:flex;align-items:center;gap:20px;margin-bottom:24px}
+.cinema .cm-actor-head h2{font:600 clamp(24px,4vw,38px)/1.15 Georgia,serif;margin:0 0 8px}
+.cinema .cm-actor-head p{font-size:16px;margin:0;color:var(--muted)}
+.cinema .cm-actor-close{margin-left:auto;align-self:flex-start;padding:10px 15px;min-height:44px;cursor:pointer}
+.cinema .cm-actor-film-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}
+@media(max-width:600px){.cinema .cm-actor-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cinema .cm-actor-film-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cinema .cm-actor-head{gap:12px;flex-wrap:wrap}.cinema .cm-actor-head .cm-actor-portrait{width:78px;height:104px}}
