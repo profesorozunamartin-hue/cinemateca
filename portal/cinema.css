@@ -299,3 +299,40 @@
 .cinema footer:has(#tmdbCredits:not([hidden])){flex-direction:column;gap:12px}
 .cinema #tmdbCredits{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;text-align:center}
 .cinema #tmdbCredits img{width:54px;height:auto;display:block}
+
+
+/* Larger cinematic catalog cards. Keep account cards and the main hero independent. */
+.cinema #grid .shelf-rail{--rail-gap:clamp(14px,1.6vw,24px);grid-auto-columns:calc((100% - 3 * var(--rail-gap)) / 4);padding-block:5px 10px;scroll-padding-inline:2px}
+.cinema #grid.films{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.cinema #grid .film{position:relative;isolation:isolate;display:block;overflow:hidden;border:1px solid #353b46;border-radius:12px;background:#191c22;box-shadow:0 5px 18px #0003;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.cinema #grid .film:hover,.cinema #grid .film:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px #d6b77c,0 6px 18px #0005;transform:translateY(-2px)}
+.cinema #grid .film>.poster{display:block;aspect-ratio:2/3;width:100%;padding:0;outline:none;overflow:hidden}
+.cinema #grid .film>.poster img{object-fit:cover;object-position:center}
+.cinema #grid .film>.poster:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#090b10fa 0%,#090b10e8 9%,#090b1099 21%,#090b1020 36%,transparent 50%)}
+.cinema #grid .film>.poster:after{top:12px;right:12px;bottom:auto;width:38px;height:38px;font-size:14px;background:#10141bdc;border-color:#ffffff66;z-index:2}
+.cinema #grid .film>.details{position:absolute;z-index:2;inset:auto 0 0;display:flex;flex-direction:column;gap:7px;padding:15px 14px 16px;pointer-events:none;text-align:left}
+.cinema #grid .film>.details h3{font:600 clamp(18px,1.8vw,25px)/1.15 Georgia,serif;letter-spacing:-.2px;margin:0;color:#fff;text-shadow:0 2px 6px #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cinema #grid .film>.details p,.cinema #grid .film>.details>p:last-of-type{font:500 13px/1.4 system-ui,sans-serif;color:#f0eeea;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 4px #000}
+.cinema #grid .catalog-shelf.shelf-progressive{contain-intrinsic-block-size:auto clamp(390px,36vw,590px)}
+.cinema #grid .shelf-reserve-details{height:0}
+.cinema #grid .catalog-shelves{min-width:0}
+@media(max-width:960px) and (min-width:601px){
+ .cinema #grid .shelf-rail{grid-auto-columns:calc((100% - 2 * var(--rail-gap)) / 3)}
+ .cinema #grid.films{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .cinema #grid .shelf-rail{--rail-gap:13px;grid-auto-columns:calc((100% - var(--rail-gap)) / 1.85)}
+ .cinema #grid.films{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .cinema #grid .film>.details{padding:10px 10px 12px;gap:5px}
+ .cinema #grid .film>.details h3{font-size:clamp(16px,4.3vw,21px)}
+ .cinema #grid .film>.details p{font-size:12px}
+ .cinema #grid .film>.poster:after{top:8px;right:8px;width:32px;height:32px;font-size:12px}
+ .cinema #grid .catalog-shelf.shelf-progressive{contain-intrinsic-block-size:auto clamp(240px,80vw,350px)}
+}
+/* Direction-aware sticky header, with its original height reserved by normal flow. */
+.cinema .masthead.cm-smart-header{position:sticky;top:0;z-index:40;transform:translateY(0);transition:transform .28s cubic-bezier(.22,.7,.25,1);will-change:transform}
+.cinema .masthead.cm-smart-header.cm-header-away{transform:translateY(calc(-100% - 12px));pointer-events:none}
+.cinema .masthead.cm-smart-header:focus-within:has(:focus-visible){transform:translateY(0);pointer-events:auto}
+.cinema.film-detail .masthead.cm-smart-header,.cinema.cm-account-view .masthead.cm-smart-header,.cinema.cm-login-open .masthead.cm-smart-header{transform:translateY(0);pointer-events:auto}
+.cinema #cartelera,.cinema #hero{scroll-margin-top:12px}
+@media(prefers-reduced-motion:reduce){.cinema .masthead.cm-smart-header,.cinema #grid .film{transition:none}}
