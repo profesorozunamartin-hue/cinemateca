@@ -27,7 +27,7 @@ function cmPublicUser(u){return {id:u.v[0],name:u.v[1],username:u.v[2]}}
 function cmSession(raw){if(!cmHex(raw))return null;const d=cmDigest('session:'+raw),s=cmRows('Sesiones').find(r=>cmEqual(r.v[0],d)&&Number(r.v[2])>cmNow());if(!s)return null;const u=cmUser(s.v[1]);return u&&u.v[6]==='activo'?u:null}
 function cmLogin(u,token){if(!cmHex(token))throw Error('Solicitud inválida');cmRemove('Sesiones',cmRows('Sesiones').filter(r=>Number(r.v[2])<=cmNow()));cmAppend('Sesiones',[cmDigest('session:'+token),u.v[0],cmNow()+30*86400000]);cmActivity(u);return {user:cmPublicUser(u),session:token}}
 function cmActivity(u){const day=Math.floor(cmNow()/86400000);if(!cmRows('Actividad').some(r=>r.v[0]===u.v[0]&&r.v[1]===day)){cmAppend('Actividad',[u.v[0],day]);u.v[8]=cmNow();cmSet('Usuarios',u.row,u.v)}}
-function cmMail(u,kind,token){if(!cmHex(token))throw Error('Solicitud inválida');const id=u.v[0],link=CM_PUBLIC+'/#'+(kind==='verify'?'verificar':'recuperar')+'='+token;
+function cmMail(u,kind,token){if(!cmHex(token))throw Error('Solicitud inválida');const origin=cmProps().getProperty('PUBLIC_ORIGIN')||CM_PUBLIC;if(!/^https:\/\/(?:[a-z0-9-]+\.)?cinemateca\.pages\.dev$/.test(origin))throw Error('Origen de correo inválido');const id=u.v[0],link=origin+'/#'+(kind==='verify'?'verificar':'recuperar')+'='+token;
  cmRate('mail-global',70,3600);if(MailApp.getRemainingDailyQuota()<1)throw Error('Servicio de correo temporalmente agotado.');
  cmRemove('Enlaces',cmRows('Enlaces').filter(r=>Number(r.v[3])<=cmNow()||(r.v[1]===id&&r.v[2]===kind)));
  cmAppend('Enlaces',[cmDigest('link:'+token),id,kind,cmNow()+(kind==='verify'||u.v[6]==='invitado'?24*60:20)*60000]);
