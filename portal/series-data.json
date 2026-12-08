@@ -299,6 +299,278 @@
           "minutes": 42
         }
       ]
+    },
+    {
+      "slug": "campeones-de-la-vida-temporada-1",
+      "title": "Campeones de la vida · Temporada 1",
+      "count": 258,
+      "genre": "Telenovela",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKaox2qh2SLI9SIgwLtkyGR",
+      "poster": "https://i.ytimg.com/vi/bBQ_mW6BLXs/hqdefault.jpg",
+      "first": "bBQ_mW6BLXs",
+      "source": "https://hiox.com.ar/tv/ver/campeones-de-la-vida-temporada-1/",
+      "episodes": [
+        {
+          "id": "bBQ_mW6BLXs"
+        }
+      ]
+    },
+    {
+      "slug": "costumbres-argentinas",
+      "title": "Costumbres argentinas",
+      "count": 255,
+      "genre": "Telenovela · Comedia",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGvi5O_jH7a7p1A9io-6zrXE",
+      "poster": "https://i.ytimg.com/vi/Y_9p4PXNB5U/hqdefault.jpg",
+      "first": "Y_9p4PXNB5U",
+      "source": "https://hiox.com.ar/tv/ver/costumbres-argentinas/",
+      "episodes": [
+        {
+          "id": "Y_9p4PXNB5U"
+        }
+      ]
+    },
+    {
+      "slug": "soy-gitano",
+      "title": "Soy gitano",
+      "count": 251,
+      "genre": "Telenovela",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKBvt_GlP-7qotQN0_agUDT",
+      "poster": "https://i.ytimg.com/vi/LDZzfe8eeyY/hqdefault.jpg",
+      "first": "LDZzfe8eeyY",
+      "source": "https://hiox.com.ar/tv/ver/soy-gitano/",
+      "episodes": [
+        {
+          "id": "LDZzfe8eeyY"
+        }
+      ]
+    },
+    {
+      "slug": "son-de-fierro",
+      "title": "Son de Fierro",
+      "count": 251,
+      "genre": "Comedia · Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxLVweQuCqZ4rhkhYVk-9rHT",
+      "poster": "https://i.ytimg.com/vi/UqLkz8_JQf8/hqdefault.jpg",
+      "first": "UqLkz8_JQf8",
+      "source": "https://hiox.com.ar/tv/ver/son-de-fierro/",
+      "episodes": [
+        {
+          "id": "UqLkz8_JQf8"
+        }
+      ]
+    },
+    {
+      "slug": "por-amor-a-vos",
+      "title": "Por amor a vos",
+      "count": 250,
+      "genre": "Comedia",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxJ-2E-YzB-JdAU9NkWW6ntM",
+      "poster": "https://i.ytimg.com/vi/b1HEymTmWUY/hqdefault.jpg",
+      "first": "b1HEymTmWUY",
+      "source": "https://hiox.com.ar/tv/ver/por-amor-a-vos/",
+      "episodes": [
+        {
+          "id": "b1HEymTmWUY"
+        }
+      ]
+    },
+    {
+      "slug": "campeones-de-la-vida-temporada-2",
+      "title": "Campeones de la vida · Temporada 2",
+      "count": 246,
+      "genre": "Telenovela",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKsGIg0blg2cKOsEset6Arg",
+      "poster": "https://i.ytimg.com/vi/w0_812yG20c/hqdefault.jpg",
+      "first": "w0_812yG20c",
+      "source": "https://hiox.com.ar/tv/ver/campeones-de-la-vida-temporada-2/",
+      "episodes": [
+        {
+          "id": "w0_812yG20c"
+        }
+      ]
+    },
+    {
+      "slug": "sos-mi-vida",
+      "title": "Sos mi vida",
+      "count": 231,
+      "genre": "Telenovela · Comedia",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxLRcjR18tbm2BCZvkI47vQ9",
+      "poster": "https://i.ytimg.com/vi/bYbhK-FaOvw/hqdefault.jpg",
+      "first": "bYbhK-FaOvw",
+      "source": "https://hiox.com.ar/tv/ver/sos-mi-vida/",
+      "episodes": [
+        {
+          "id": "bYbhK-FaOvw"
+        }
+      ]
+    },
+    {
+      "slug": "el-sodero-de-mi-vida",
+      "title": "El sodero de mi vida",
+      "count": 231,
+      "genre": "Telenovela · Comedia",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxK8yweyFvqE60QMCPC3MUfq",
+      "poster": "https://i.ytimg.com/vi/o6QtCSOpF4o/hqdefault.jpg",
+      "first": "o6QtCSOpF4o",
+      "source": "https://hiox.com.ar/tv/ver/el-sodero-de-mi-vida/",
+      "episodes": [
+        {
+          "id": "o6QtCSOpF4o"
+        }
+      ]
+    },
+    {
+      "slug": "solamente-vos",
+      "title": "Solamente vos",
+      "count": 230,
+      "genre": "Telenovela · Comedia",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxJhLTnvA3KmI4lIDScs1CTT",
+      "poster": "https://i.ytimg.com/vi/w4L7Vdin2vI/hqdefault.jpg",
+      "first": "w4L7Vdin2vI",
+      "source": "https://hiox.com.ar/tv/ver/solamente-vos/",
+      "episodes": [
+        {
+          "id": "w4L7Vdin2vI"
+        }
+      ]
+    },
+    {
+      "slug": "amor-en-custodia",
+      "title": "Amor en custodia",
+      "count": 222,
+      "genre": "Telenovela",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGsD6Jlc9QvqgfvWwY343zdN",
+      "poster": "https://i.ytimg.com/vi/4HVk2PCC2lE/hqdefault.jpg",
+      "first": "4HVk2PCC2lE",
+      "source": "https://hiox.com.ar/tv/ver/amor-en-custodia/",
+      "episodes": [
+        {
+          "id": "4HVk2PCC2lE"
+        }
+      ]
+    },
+    {
+      "slug": "resistire",
+      "title": "Resistiré",
+      "count": 220,
+      "genre": "Telenovela · Drama",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGsgW55TFRuupbZjy9V4bsTi",
+      "poster": "https://i.ytimg.com/vi/ZAJ5oqxRoXM/hqdefault.jpg",
+      "first": "ZAJ5oqxRoXM",
+      "source": "https://hiox.com.ar/tv/ver/resistire/",
+      "episodes": [
+        {
+          "id": "ZAJ5oqxRoXM"
+        }
+      ]
+    },
+    {
+      "slug": "herederos-de-una-venganza",
+      "title": "Herederos de una venganza",
+      "count": 219,
+      "genre": "Telenovela · Suspenso",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKBCuD4D9ehYDcCwtOBSowW",
+      "poster": "https://i.ytimg.com/vi/8AK_KjJkGeM/hqdefault.jpg",
+      "first": "8AK_KjJkGeM",
+      "source": "https://hiox.com.ar/tv/ver/herederos-de-una-venganza/",
+      "episodes": [
+        {
+          "id": "8AK_KjJkGeM"
+        }
+      ]
+    },
+    {
+      "slug": "valientes",
+      "title": "Valientes",
+      "count": 217,
+      "genre": "Telenovela · Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxLlo4yjL-_vb_BV1NcUwt0f",
+      "poster": "https://i.ytimg.com/vi/7AwAbZKHZ5g/hqdefault.jpg",
+      "first": "7AwAbZKHZ5g",
+      "source": "https://hiox.com.ar/tv/ver/valientes/",
+      "episodes": [
+        {
+          "id": "7AwAbZKHZ5g"
+        }
+      ]
+    },
+    {
+      "slug": "sos-mi-hombre",
+      "title": "Sos mi hombre",
+      "count": 202,
+      "genre": "Telenovela",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxJzEp4I8qGcV8Pc96J7sBCJ",
+      "poster": "https://i.ytimg.com/vi/sNhLgg7KPDg/hqdefault.jpg",
+      "first": "sNhLgg7KPDg",
+      "source": "https://hiox.com.ar/tv/ver/sos-mi-hombre/",
+      "episodes": [
+        {
+          "id": "sNhLgg7KPDg"
+        }
+      ]
+    },
+    {
+      "slug": "nano",
+      "title": "Nano",
+      "count": 195,
+      "genre": "Telenovela",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxIz3X-bIbWMJsNmraXkqmqX",
+      "poster": "https://i.ytimg.com/vi/ilfTQX6iDbE/hqdefault.jpg",
+      "first": "ilfTQX6iDbE",
+      "source": "https://hiox.com.ar/tv/ver/nano/",
+      "episodes": [
+        {
+          "id": "ilfTQX6iDbE"
+        }
+      ]
+    },
+    {
+      "slug": "padre-coraje",
+      "title": "Padre Coraje",
+      "count": 190,
+      "genre": "Telenovela · Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxL-9ODrf32qmyIpfR2QaLuy",
+      "poster": "https://i.ytimg.com/vi/17vHzjjx_1E/hqdefault.jpg",
+      "first": "17vHzjjx_1E",
+      "source": "https://hiox.com.ar/tv/ver/padre-coraje/",
+      "episodes": [
+        {
+          "id": "17vHzjjx_1E"
+        }
+      ]
     }
   ]
 }
