@@ -1,0 +1,31 @@
+name: Prepare collection episode thumbnails
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prepare-collection-thumbs.yml', 'scripts/prepare_collection_thumbs.py', 'portal/collections-data.json']
+permissions:
+  contents: write
+concurrency:
+  group: cinemate-collection-thumbs
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.12.3
+      - run: python scripts/prepare_collection_thumbs.py
+      - name: Save thumbnail references
+        run: |
+          git config user.name "CineMATE catalog"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portal/collection-thumbs/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Prepare official collection episode thumbnail references"
+          git pull --rebase origin main
+          git push origin HEAD:main

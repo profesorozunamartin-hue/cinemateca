@@ -35,3 +35,32 @@
 .cinema .collection-menu-panel .genre-choice[aria-current=page]{color:var(--gold);background:#29313d}
 .cinema .collection-menu-status{white-space:normal;padding:12px 14px;color:var(--muted);font-size:14px}
 @media(max-width:800px){.cinema .collection-menu-panel{left:0;transform:none;max-width:min(260px,85vw)}.cinema .collection-menu:last-of-type .collection-menu-panel{left:auto;right:0}}
+
+/* Shared visual treatment for Infantil and Documentales episode collections. */
+.cinema .series-heading[hidden],.cinema #collectionGrid[hidden],.cinema .collection-screen[hidden]{display:none!important}
+.collection-intro{position:relative;isolation:isolate;overflow:hidden;border-radius:10px;border:1px solid var(--line);min-height:clamp(220px,30vw,380px);display:flex;align-items:center;background:var(--panel);margin:0 0 28px}
+.collection-intro-art{position:absolute;inset:0 0 0 auto;width:65%;height:100%;object-fit:cover;z-index:-2}
+.collection-intro:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--panel) 4%,#16181ce8 35%,#16181c30 100%);z-index:-1}
+.collection-intro-copy{padding:clamp(22px,4vw,54px);width:min(680px,85%)}
+.cinema .collection-intro-copy .collection-detail-title{font:600 clamp(32px,4.5vw,62px)/1.06 Georgia,serif;margin:0 0 16px;letter-spacing:-.6px}
+.collection-intro-copy .hero-meta{margin:0 0 16px}
+.collection-intro-copy .hero-synopsis{margin-bottom:18px}
+.collection-episodes{margin-top:30px}
+.collection-episodes h2{margin:0 0 14px}
+.cinema .collection-episode-rail.shelf-rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 4 * var(--rail-gap))/5);grid-template-rows:auto;scroll-snap-type:x mandatory;cursor:grab;min-width:0}
+.cinema .collection-episode-rail.episode-dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
+.cinema .collection-episode-card{display:block;text-align:left;border:0;background:transparent;box-shadow:none;padding:0;color:var(--text);min-width:0;border-radius:8px;scroll-snap-align:start;cursor:inherit;user-select:none;outline-offset:-2px}
+.collection-episode-art{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:radial-gradient(ellipse at 72% 20%,#354252,#1b2028 45%,#101114 90%);isolation:isolate}
+.collection-episode-cover{position:absolute;left:9%;right:25%;top:25%;font:600 clamp(18px,2vw,32px)/1.05 Georgia,serif;color:var(--text);letter-spacing:-.5px;text-shadow:0 2px 9px #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.collection-episode-number{position:absolute;bottom:10%;left:9%;font-size:12px;color:var(--muted);letter-spacing:.12em}
+.collection-episode-mate{position:absolute;width:18%;height:33%;object-fit:contain;top:8%;right:6%;z-index:2;filter:drop-shadow(0 2px 4px #0008)}
+.collection-episode-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;visibility:hidden}
+.collection-episode-art.has-thumb .collection-episode-thumb{visibility:visible}
+.collection-episode-art.has-thumb .collection-episode-mate,.collection-episode-art.has-thumb .collection-episode-cover,.collection-episode-art.has-thumb .collection-episode-number{visibility:hidden}
+.collection-episode-play{position:absolute;right:8px;bottom:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#101114d9;color:#fff;font-size:12px;border:1px solid #ffffff55;z-index:2}
+.collection-episode-card strong{display:block;font-size:15px;font-weight:600;margin-top:8px}
+.collection-episode-card[aria-pressed=true] .collection-episode-art,.collection-episode-card:hover .collection-episode-art{border-color:var(--gold)}
+.collection-episode-card[aria-pressed=true] strong{color:var(--gold)}
+.collection-episode-duration{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+@media(max-width:1050px){.cinema .collection-episode-rail.shelf-rail{grid-auto-columns:calc((100% - 2 * var(--rail-gap))/3)}}
+@media(max-width:600px){.cinema .collection-episode-rail.shelf-rail{grid-auto-columns:calc((100% - var(--rail-gap))/1.85);--rail-gap:12px}.collection-episode-cover{font-size:21px}.collection-intro-art{width:100%;opacity:.7}.collection-intro:after{background:linear-gradient(90deg,#16181cef,#16181c80)}.collection-intro-copy{width:100%}}
