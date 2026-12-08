@@ -1078,6 +1078,186 @@
           "minutes": 19
         }
       ]
+    },
+    {
+      "slug": "pobre-rico",
+      "title": "Pobre Rico",
+      "count": 227,
+      "genre": "Telenovela · Comedia",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV_iOxqS4SRstQ6ZzFc7YEad",
+      "poster": "https://i.ytimg.com/vi/er6upS62-b8/hqdefault.jpg",
+      "first": "er6upS62-b8",
+      "source": "https://hiox.com.ar/tv/ver/pobre-rico/",
+      "episodes": [
+        {
+          "id": "er6upS62-b8",
+          "minutes": 43
+        }
+      ]
+    },
+    {
+      "slug": "wena-profe-2017",
+      "title": "Wena Profe (2017)",
+      "count": 166,
+      "genre": "Ficción",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV-VIrp6iUIdgTddrlaprVrU",
+      "poster": "https://i.ytimg.com/vi/BiACG_NKJus/hqdefault.jpg",
+      "first": "BiACG_NKJus",
+      "source": "https://hiox.com.ar/tv/ver/wena-profe-2017/",
+      "episodes": [
+        {
+          "id": "BiACG_NKJus",
+          "minutes": 52
+        }
+      ]
+    },
+    {
+      "slug": "dama-y-obrero",
+      "title": "Dama y obrero",
+      "count": 150,
+      "genre": "Telenovela",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV9SCVZiUCcNnDB2hYgHO58o",
+      "poster": "https://i.ytimg.com/vi/4oHhcj61IBQ/hqdefault.jpg",
+      "first": "4oHhcj61IBQ",
+      "source": "https://hiox.com.ar/tv/ver/dama-y-obrero/",
+      "episodes": [
+        {
+          "id": "4oHhcj61IBQ",
+          "minutes": 26
+        }
+      ]
+    },
+    {
+      "slug": "solamente-julia-2013",
+      "title": "Solamente Julia (2013)",
+      "count": 150,
+      "genre": "Ficción",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV-eq92dAMG1aFMx-ND0bz4z",
+      "poster": "https://i.ytimg.com/vi/SjRfHoXM04M/hqdefault.jpg",
+      "first": "SjRfHoXM04M",
+      "source": "https://hiox.com.ar/tv/ver/solamente-julia-2013/",
+      "episodes": [
+        {
+          "id": "SjRfHoXM04M",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "slug": "el-amor-lo-manejo-yo-2014",
+      "title": "El amor lo manejo yo (2014)",
+      "count": 149,
+      "genre": "Ficción",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV-uDhFgeh9HCWY1WdUpQMQE",
+      "poster": "https://i.ytimg.com/vi/Knr5KtF5M8M/hqdefault.jpg",
+      "first": "Knr5KtF5M8M",
+      "source": "https://hiox.com.ar/tv/ver/el-amor-lo-manejo-yo-2014/",
+      "episodes": [
+        {
+          "id": "Knr5KtF5M8M",
+          "minutes": 48
+        }
+      ]
+    },
+    {
+      "slug": "40-y-tantos",
+      "title": "40 y tantos",
+      "count": 134,
+      "genre": "Telenovela",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV-vl62Uhia3ndbrbYFPz5lu",
+      "poster": "https://i.ytimg.com/vi/243dhA82g-Y/hqdefault.jpg",
+      "first": "243dhA82g-Y",
+      "source": "https://hiox.com.ar/tv/ver/40-y-tantos/",
+      "episodes": [
+        {
+          "id": "243dhA82g-Y",
+          "minutes": 63
+        }
+      ]
+    },
+    {
+      "slug": "amar-a-morir",
+      "title": "Amar a morir",
+      "count": 126,
+      "genre": "Telenovela",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV9OzuGOMqovVBq0KaS9Xr31",
+      "poster": "https://i.ytimg.com/vi/XmdZpz4hk8o/hqdefault.jpg",
+      "first": "XmdZpz4hk8o",
+      "source": "https://hiox.com.ar/tv/ver/amar-a-morir/",
+      "episodes": [
+        {
+          "id": "XmdZpz4hk8o",
+          "minutes": 49
+        }
+      ]
+    },
+    {
+      "slug": "martin-rivas",
+      "title": "Martín Rivas",
+      "count": 125,
+      "genre": "Telenovela · Época",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV-nLLifBsXzUf2lQvTVHul0",
+      "poster": "https://i.ytimg.com/vi/HwcMp8F_e0o/hqdefault.jpg",
+      "first": "HwcMp8F_e0o",
+      "source": "https://hiox.com.ar/tv/ver/martin-rivas/",
+      "episodes": [
+        {
+          "id": "HwcMp8F_e0o",
+          "minutes": 40
+        }
+      ]
+    },
+    {
+      "slug": "la-familia-de-al-lado",
+      "title": "La familia de al lado",
+      "count": 125,
+      "genre": "Suspenso · Telenovela",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV9U6KXAoUyURUwjo_uB5B5e",
+      "poster": "https://i.ytimg.com/vi/IBGbqxYKRUY/hqdefault.jpg",
+      "first": "IBGbqxYKRUY",
+      "source": "https://hiox.com.ar/tv/ver/la-familia-de-al-lado/",
+      "episodes": [
+        {
+          "id": "IBGbqxYKRUY",
+          "minutes": 38
+        }
+      ]
+    },
+    {
+      "slug": "el-laberinto-de-alicia",
+      "title": "El laberinto de Alicia",
+      "count": 111,
+      "genre": "Suspenso · Telenovela",
+      "country": "Chile",
+      "publisher": "TVN (Chile)",
+      "playlist": "PLd5MCGg25bV-MIcZt2kn5mdb31ATl0qJm",
+      "poster": "https://i.ytimg.com/vi/0UZQrpsbbKo/hqdefault.jpg",
+      "first": "0UZQrpsbbKo",
+      "source": "https://hiox.com.ar/tv/ver/el-laberinto-de-alicia/",
+      "episodes": [
+        {
+          "id": "0UZQrpsbbKo",
+          "minutes": 52
+        }
+      ]
     }
   ]
 }
