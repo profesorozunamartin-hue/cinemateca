@@ -437,7 +437,7 @@ function tmdbChooseBackdrop_(info){
  list.sort((a,b)=>Number(b.iso_639_1==null)-Number(a.iso_639_1==null)||Number(b.width>=1920)-Number(a.width>=1920)||(b.vote_average||0)-(a.vote_average||0)||(b.vote_count||0)-(a.vote_count||0)||b.width-a.width);
  return list.length?tmdbImageUrl_(list[0].file_path,'w1280'):'';
 }
-function tmdbFromInfo_(info){return {tmdbId:Number(info.id),poster:tmdbChoosePoster_(info),backdrop:tmdbChooseBackdrop_(info),cast:tmdbCast_(info)}}
+function tmdbFromInfo_(info){return {tmdbId:Number(info.id),poster:tmdbChoosePoster_(info),backdrop:tmdbChooseBackdrop_(info),cast:tmdbCast_(info),genres:cmMovieGenreNames_(info)}}
 function tmdbMatchInfo_(m,info,allowDirector){
  if(!info||!info.id||tmdbYear_(m.year)!==tmdbYear_(info.release_date))return false;
  const names=new Set(tmdbNames_(m)),titles=[info.title,info.original_title,...(info.alternative_titles?.titles||[]).map(x=>x.title)].map(tmdbFold_);
@@ -636,6 +636,7 @@ function tmdbAutomation(){
   const p=PropertiesService.getScriptProperties();
   if(!p.getProperty(TMDB_TOKEN_PROP)||p.getProperty('TMDB_BANK_SEEDED')!=='1')return {ok:false,error:'Primero ingresá al panel actualizado.'};
   const deadline=Date.now()+TMDB_RUNTIME_MS;
+  const genresSync=cmReviewGenres_(Math.min(deadline-60000,Date.now()+35000),12);
   const castSync=tmdbSyncPublishedCast_(deadline-30000);
   let stage=p.getProperty('TMDB_INITIAL_STAGE')||'published';
   let pub=0,drafts=0,bankProcessed=0,changed=0,added=0;
@@ -667,7 +668,7 @@ function tmdbAutomation(){
    if(!remainingMovies(false).length&&!remainingBank().length){stage='discover';p.setProperty('TMDB_INITIAL_STAGE',stage)}
   }
   if(stage==='discover'&&Date.now()<deadline-15000)added=tmdbDiscover_(deadline);
-  const result={ok:true,etapa:stage,publicadasRevisadas:pub,borradoresRevisados:drafts,caratulasActualizadas:changed,pendientesRevisadas:bankProcessed,publicadasPorRevisar:stage==='published'?remainingMovies(true).length:0,pendientesPorRevisar:stage==='discover'?0:remainingBank().length+remainingMovies(false).length,nuevasPendientes:added,repartosRevisados:castSync.checked,repartosActualizados:castSync.updated,...tmdbCastCoverage_()};
+  const result={ok:true,etapa:stage,publicadasRevisadas:pub,borradoresRevisados:drafts,caratulasActualizadas:changed,pendientesRevisadas:bankProcessed,publicadasPorRevisar:stage==='published'?remainingMovies(true).length:0,pendientesPorRevisar:stage==='discover'?0:remainingBank().length+remainingMovies(false).length,nuevasPendientes:added,repartosRevisados:castSync.checked,repartosActualizados:castSync.updated,...tmdbCastCoverage_(),generosRevisados:genresSync.revisadas,generosActualizados:genresSync.actualizadas.length,generosPendientes:genresSync.restantes};
   console.log(JSON.stringify(result));return result;
  }finally{gate.releaseLock()}
 }
@@ -1038,4 +1039,75 @@ function importarPowerRangers1995(){
   sh.appendRow(FIELDS.map(k=>typeof m[k]==='string'?safeText_(m[k]):m[k]??''));
   console.log('Publicada: '+m.title);
  }finally{lock.releaseLock();}
+}
+
+
+/** Complete film genres from the already configured TMDB account.
+ * Only the genre column is modified. Existing editorial tags are retained.
+ * No film, link, image, publication status or actor record is replaced.
+ */
+const CM_GENRE_NAMES=Object.freeze({"accion":"Acción","action":"Acción","aventura":"Aventuras","aventuras":"Aventuras","adventure":"Aventuras","animacion":"Animación","animation":"Animación","comedia":"Comedia","comedy":"Comedia","crimen":"Crimen","crime":"Crimen","policial":"Crimen","policiales":"Crimen","policiaco":"Crimen","policiaca":"Crimen","criminal":"Crimen","drama":"Drama","documental":"Documental","documentales":"Documental","documentary":"Documental","familia":"Familiar","familiar":"Familiar","family":"Familiar","fantasia":"Fantasía","fantasy":"Fantasía","historia":"Historia","historico":"Historia","history":"Historia","terror":"Terror","horror":"Terror","musica":"Música","music":"Música","misterio":"Misterio","mystery":"Misterio","romance":"Romance","romantica":"Romance","romantico":"Romance","ciencia ficcion":"Ciencia ficción","science fiction":"Ciencia ficción","sci fi":"Ciencia ficción","suspenso":"Suspenso","suspense":"Suspenso","thriller":"Suspenso","belico":"Bélico","belica":"Bélico","guerra":"Bélico","war":"Bélico","western":"Western","oeste":"Western","cine del oeste":"Western","cine negro":"Cine negro","film noir":"Cine negro","noir":"Cine negro","pelicula de tv":"Película de TV","tv movie":"Película de TV"});
+const CM_TMDB_GENRES=Object.freeze({"28":"Acción","12":"Aventuras","16":"Animación","35":"Comedia","80":"Crimen","99":"Documental","18":"Drama","10751":"Familiar","14":"Fantasía","36":"Historia","27":"Terror","10402":"Música","9648":"Misterio","10749":"Romance","878":"Ciencia ficción","10770":"Película de TV","53":"Suspenso","10752":"Bélico","37":"Western"});
+function cmMovieGenreNames_(info){
+ return [...new Set((info?.genres||[]).map(g=>CM_TMDB_GENRES[g.id]).filter(Boolean))];
+}
+function cmMergeGenres_(existing,confirmed=[]){
+ const out=[],seen=new Set();
+ for(const raw of [...String(existing||'').split(/[,;|·/]+/),...confirmed]){
+  const label=String(raw||'').trim();if(!label)continue;
+  const name=CM_GENRE_NAMES[tmdbFold_(label)]||label,key=tmdbFold_(name);
+  if(!key||seen.has(key))continue;seen.add(key);out.push(name);
+ }
+ return out.join(', ');
+}
+function cmReviewGenres_(deadline,limit,force=false){
+ const initial=tmdbRecords_(),now=Date.now(),sh=sheet_();
+ const report={revisadas:0,actualizadas:[],sinCambios:[],sinCoincidencia:[],errores:[],restantes:0,total:0,porGenero:{}};
+ const candidates=rows_().filter(({m})=>m.published===true&&!issues_(m).length&&(!m.expiresAt||m.expiresAt.getTime()>now));
+ report.total=candidates.length;
+ for(const {m} of candidates){
+  if(report.revisadas>=limit||Date.now()>deadline-15000)break;
+  const fp=tmdbFingerprint_(m),key='genres:'+m.id,prior=initial.get(key)?.data;
+  if(prior?.fingerprint===fp&&prior.state==='complete'&&prior.result===String(m.genre||''))continue;
+  if(!force&&prior?.fingerprint===fp&&prior.state!=='complete'&&now-Number(prior.at||0)<86400000)continue;
+  report.revisadas++;
+  let confirmed=[],matchId=0,error='';
+  try{
+   const art=initial.get('movie:'+m.id)?.data,linked=art?.fingerprint===fp?Number(art.tmdbId):0;
+   if(Number.isSafeInteger(linked)&&linked>0){
+    const info=tmdbRequest_('movie/'+linked,{language:'es-AR',append_to_response:'credits,alternative_titles'});
+    if(info.adult!==true&&tmdbMatchInfo_(m,info,true)){
+     confirmed=cmMovieGenreNames_(info);matchId=linked;
+    }
+   }
+   if(!confirmed.length){
+    const match=tmdbLookup_(m);
+    if(match?.tmdbId&&Array.isArray(match.genres)&&match.genres.length){confirmed=match.genres;matchId=Number(match.tmdbId)}
+   }
+  }catch(e){error=String(e.message||e);report.errores.push({title:m.title,motivo:error})}
+  const lock=LockService.getScriptLock();if(!lock.tryLock(5000)){report.errores.push({title:m.title,motivo:'Catálogo ocupado'});continue;}
+  try{
+   const current=rows_().find(x=>String(x.m.id)===String(m.id));
+   if(!current||current.m.published!==true||tmdbFingerprint_(current.m)!==fp)continue;
+   const before=String(current.m.genre||''),after=cmMergeGenres_(before,confirmed);
+   if(after!==before){sh.getRange(current.row,FIELDS.indexOf('genre')+1).setValue(safeText_(after));report.actualizadas.push({title:m.title,antes:before,despues:after})}
+   else if(confirmed.length)report.sinCambios.push(m.title);
+   if(!confirmed.length&&!error)report.sinCoincidencia.push(m.title);
+   const map=tmdbRecords_();
+   tmdbPut_(tmdbSheet_(true),map,key,{fingerprint:fp,state:confirmed.length?'complete':error?'error':'unmatched',result:after,tmdbId:matchId,genres:confirmed,at:Date.now()});
+  }finally{lock.releaseLock()}
+  if(/TMDB HTTP (?:401|403|429|5\\d\\d)/.test(error))break;
+ }
+ const map=tmdbRecords_(),remaining=rows_().filter(({m})=>m.published===true&&!issues_(m).length&&(!m.expiresAt||m.expiresAt.getTime()>Date.now()));
+ report.restantes=remaining.filter(({m})=>{const a=map.get('genres:'+m.id)?.data;return a?.fingerprint!==tmdbFingerprint_(m)||a.state!=='complete'||a.result!==String(m.genre||'')}).length;
+ for(const {m} of remaining)for(const name of cmMergeGenres_(m.genre).split(', ').filter(Boolean))report.porGenero[name]=(report.porGenero[name]||0)+1;
+ return report;
+}
+function completarGenerosCineMATE(){
+ const gate=LockService.getUserLock();if(!gate.tryLock(5000))throw Error('La actualización automática está ejecutándose.');
+ try{
+  if(!PropertiesService.getScriptProperties().getProperty(TMDB_TOKEN_PROP))throw Error('TMDB no está configurado.');
+  const report=cmReviewGenres_(Date.now()+235000,500,true);
+  console.log(JSON.stringify(report,null,2));return report;
+ }finally{gate.releaseLock()}
 }
