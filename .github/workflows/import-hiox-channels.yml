@@ -1,0 +1,35 @@
+name: Import HIOX channel directory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-hiox-channels.yml'
+      - 'scripts/import_hiox_channels.py'
+permissions:
+  contents: write
+concurrency:
+  group: import-hiox-channels
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/import_hiox_channels.py
+      - name: Publish catalog
+        run: |
+          if git diff --quiet -- portal/tv-channels.json portal/tv.html; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portal/tv-channels.json portal/tv.html
+          git commit -m "Import official HIOX TV channel directory"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Verify full directory count
+        run: |
+          python -c 'import json; c=json.load(open("portal/tv-channels.json"))["channels"]; print("Channels:",len(c)); assert len(c)>=86, "Some sources remain unresolved"'
