@@ -9,7 +9,7 @@
     if(!response.ok)throw Error('No se pudo cargar la serie.');
     const catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);family=window.CineMATESeasons?.families(catalog.series).get(slug)||null;
     if(!data||!data.title||!data.playlist||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
-  }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;return;}
+  }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;window.CineMATEMask?.hide();return;}
   const series=Object.freeze({title:family?.title||data.title,episodeCount:data.count,playlistId:data.playlist});
   summary.textContent=data.synopsis||'';summary.hidden=!summary.textContent;title.textContent=series.title;document.title=series.title+' | CineMATE';
   // A local editorial synopsis takes priority. TMDB is queried only if needed.
@@ -85,7 +85,7 @@
     button.append(art,title);
     if(Number.isFinite(data.episodes?.[i]?.minutes)){const meta=document.createElement('span');meta.className='episode-duration';meta.textContent=data.episodes[i].minutes+' min';button.append(meta);}button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
   }
-  requestAnimationFrame(updateRail);
+  requestAnimationFrame(updateRail);window.CineMATEMask?.hide();
   function mark(i){
     if(i<0||i>=buttons.length)return;
     selected=i; buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -189,7 +189,7 @@
     frame.id='ytSeriesPlayer';frame.src=url.href;frame.title=series.title+' — Episodio '+(i+1);
     frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
     frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-    el('screen').replaceChildren(frame);el('player').scrollIntoView({block:'start',behavior:'smooth'});
+    if(window.CineMATEMask)window.CineMATEMask.playback(el('screen'),frame,series.title+' · Episodio '+(i+1),data.poster);else el('screen').replaceChildren(frame);el('player').scrollIntoView({block:'start',behavior:'smooth'});
     apiReady.then(ok=>{
       if(!ok||token!==generation||!frame.isConnected)return;
       try{player=new YT.Player(frame,{events:{
