@@ -8347,6 +8347,22 @@
       ],
       "source": "https://www.youtube.com/playlist?list=PLZFywf-9AMzzgs1Y9yW2h61iNb7mTurnY",
       "synopsis": "En cuatro clases abiertas de 2013, Ricardo Piglia propone una lectura de Jorge Luis Borges a partir de su poética, la memoria, la violencia, la biblioteca, la historia y la política. Una coproducción de la Biblioteca Nacional Mariano Moreno y la TV Pública."
+    },
+    {
+      "section": "documentales",
+      "slug": "teselas-de-gustavo-bueno",
+      "title": "Teselas de Gustavo Bueno",
+      "genre": "Filosofía",
+      "publisher": "Gustavo Bueno · Fundación Gustavo Bueno",
+      "count": 132,
+      "playlist": "PL09DB3A96B117C86A",
+      "video": "",
+      "minutes": 0,
+      "image": "h5yjX5e1ZEw",
+      "episodes": [],
+      "source": "https://www.youtube.com/playlist?list=PL09DB3A96B117C86A",
+      "synopsis": "Gustavo Bueno expone en breves intervenciones las ideas y problemas del materialismo filosófico. Una colección de piezas sobre filosofía, política, ética, cultura, conocimiento y la condición humana, realizada entre 2009 y 2016.",
+      "dynamicPlaylist": true
     }
   ]
 }
