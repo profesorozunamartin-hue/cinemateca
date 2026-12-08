@@ -1,7 +1,7 @@
 {
   "playlist": "https://www.youtube.com/playlist?list=PLE-F9hLrTNLafdu0nUt3mudcamcpOtBDY",
   "publisher": "UCQJZ7iNyu1wBhwmkfB9lS5g",
-  "checkedAt": "2026-12-08T19:16:09.934865+00:00",
+  "checkedAt": "2026-12-08T19:17:23.501777+00:00",
   "movies": [
     {
       "position": 1,
@@ -10,7 +10,7 @@
       "suggestedTitle": "Hasta el último momento",
       "genre": "Drama",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 2,
@@ -19,7 +19,7 @@
       "suggestedTitle": "El superagente 86, ¡otra vez!",
       "genre": "Comedia, Acción",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 3,
@@ -46,7 +46,7 @@
       "suggestedTitle": "Amanecer negro",
       "genre": "Acción",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 5,
@@ -55,7 +55,7 @@
       "suggestedTitle": "Lejos de casa",
       "genre": "Suspenso",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 6,
@@ -64,7 +64,7 @@
       "suggestedTitle": "",
       "genre": "Western",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 7,
@@ -73,7 +73,7 @@
       "suggestedTitle": "El secreto de mi vecino",
       "genre": "Comedia, Drama",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 8,
@@ -82,7 +82,7 @@
       "suggestedTitle": "Implicación criminal",
       "genre": "Crimen, Drama",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 9,
@@ -91,7 +91,7 @@
       "suggestedTitle": "Desde los ojos de un desconocido",
       "genre": "Suspenso",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 10,
@@ -100,7 +100,7 @@
       "suggestedTitle": "Tras la tormenta",
       "genre": "Acción, Suspenso",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 11,
@@ -136,7 +136,7 @@
       "suggestedTitle": "La cinta de Alex",
       "genre": "Familiar",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 14,
@@ -145,7 +145,7 @@
       "suggestedTitle": "Una hija americana",
       "genre": "Drama",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 15,
@@ -199,7 +199,7 @@
       "suggestedTitle": "Heatseeker",
       "genre": "Acción, Ciencia ficción",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 19,
@@ -208,7 +208,7 @@
       "suggestedTitle": "El otro lado del infierno",
       "genre": "Drama",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 20,
@@ -217,7 +217,7 @@
       "suggestedTitle": "Evolver: Pesadilla virtual",
       "genre": "Acción, Terror",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 21,
@@ -226,7 +226,7 @@
       "suggestedTitle": "Splat",
       "genre": "Familiar",
       "status": "unresolved",
-      "reason": "Publisher or title mismatch"
+      "reason": "Duration mismatch"
     },
     {
       "position": 22,
@@ -234,9 +234,17 @@
       "durationSeconds": 6086,
       "suggestedTitle": "",
       "genre": "Romance",
-      "status": "unresolved",
-      "reason": "Individual distribution license not found",
-      "video": "8mT6OquH-3k"
+      "status": "ready",
+      "video": "8mT6OquH-3k",
+      "url": "https://www.youtube.com/watch?v=8mT6OquH-3k",
+      "sourceTitle": "Le Propuso Matrimonio el Mismo Día que la Conoció | Película de Romance Full HD",
+      "title": "Una boda para Bella",
+      "year": 2001,
+      "director": "Melissa Martin",
+      "castHint": "Scott Baio, John Seitz, Kim Martin",
+      "license": "Movie Central declara licencias de distribución para el contenido de su canal",
+      "rightsSource": "https://www.youtube.com/watch?v=8mT6OquH-3k",
+      "embedding": "oEmbed confirmed; actual playback not tested"
     },
     {
       "position": 23,
