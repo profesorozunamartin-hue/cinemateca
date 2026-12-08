@@ -8,7 +8,7 @@
  function approved(m,ids){const lic=norm(m.license);return m.linearApproved===true||m.broadcastAllowed===true||ids.has(String(m.id))||/^(dominio publico|public domain|cc0|creative commons zero)(\b|$)/.test(lic)}
  function build(items){const unique=new Map();for(const p of items)if(p&&!unique.has(p.id))unique.set(p.id,p);return [...unique.values()].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)}
  function isNoir(p){return /cine negro|film noir|neo[ -]?noir|\bnoir\b/.test(p.genre)}
- function isKids(p){return /infantil|animacion|dibujos animados/.test(p.genre)}
+ function isKids(p){return /infantil|\bfamiliar\b|\bpara ninos\b/.test(p.genre)}
  const choices=[['Western',/western|oeste/],['Terror',/terror|horror/],['Drama',/drama/],['Comedia',/comedia/],['Acción',/accion/],['Ciencia ficción',/ciencia ficcion/],['Suspenso',/suspenso|thriller/],['Aventuras',/aventura/]];
  const officialDocs=new Set(['DW Documental','Canal Encuentro','Televisión Pública','Señal Colombia','CONICET Documental']);
  let promise;
