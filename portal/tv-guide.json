@@ -1,1 +1,79 @@
-{"programs":{}}
+{
+  "programs": {},
+  "weekly": {
+    "Canal26.ar": {
+      "source": "https://www.canal26.com/programacion-de-canal-26/",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checkedAt": "2026-12-08",
+      "validUntil": "2026-12-15T03:00:00Z",
+      "slots": [
+        [
+          0,
+          "26 Resumen"
+        ],
+        [
+          60,
+          "26 Extra"
+        ],
+        [
+          180,
+          "Resumen Internacional"
+        ],
+        [
+          240,
+          "26 AM"
+        ],
+        [
+          360,
+          "El Pulso de Eduardo Serenellini"
+        ],
+        [
+          480,
+          "8AM"
+        ],
+        [
+          600,
+          "26 News"
+        ],
+        [
+          720,
+          "Vivo al mediodía"
+        ],
+        [
+          840,
+          "La tarde de Canal 26"
+        ],
+        [
+          960,
+          "26 Directo"
+        ],
+        [
+          1080,
+          "26 PM"
+        ],
+        [
+          1200,
+          "La noche de Canal 26"
+        ],
+        [
+          1320,
+          "26 Global"
+        ],
+        [
+          1350,
+          "Resumen France 24"
+        ],
+        [
+          1365,
+          "26 Resumen"
+        ]
+      ]
+    }
+  }
+}
