@@ -1159,6 +1159,22 @@
     },
     {
       "section": "documentales",
+      "slug": "el-rati-horror-show",
+      "title": "El Rati Horror Show",
+      "genre": "Derechos humanos",
+      "publisher": "Enrique Piñeyro y Pablo Tesoriere",
+      "year": 2010,
+      "count": 1,
+      "playlist": "",
+      "video": "OjNvQUgwjCs",
+      "minutes": 86,
+      "image": "OjNvQUgwjCs",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=OjNvQUgwjCs",
+      "synopsis": "A partir del caso de Fernando Ariel Carrera y los hechos conocidos como la masacre de Pompeya, el documental examina las irregularidades de la investigación policial y judicial que condujeron a una condena de treinta años de prisión. Una investigación cinematográfica sobre la violencia institucional y el funcionamiento de la justicia."
+    },
+    {
+      "section": "documentales",
       "slug": "el-unicornio-tras-las-huellas-de-una-criatura-magica",
       "title": "El unicornio: tras las huellas de una criatura mágica",
       "genre": "Documental",
