@@ -873,6 +873,7 @@ function importarCineArgentinoHiox(){
 function movieCentralMatch_(row){
  // Independently cross-checked original titles for ambiguous translations.
  const hints={
+  1:{names:['And Then There Was One'],directors:['David Jones','David Hugh Jones']},
   2:{names:['Get Smart, Again!']},
   4:{names:['Black Dawn'],directors:['John De Bello','John DeBello']},
   5:{names:['Far from Home']},
@@ -881,13 +882,24 @@ function movieCentralMatch_(row){
   9:{names:['In the Eyes of a Stranger']},
   10:{names:['After the Storm','Después de la tormenta']},
   11:{names:['My Father Is a Hero','The Enforcer','Kap ba ba dik sung','Gei ba ba de xin','給爸爸的信'],directors:['Corey Yuen','Yuen Kwai']},
-  14:{names:['An American Daughter']},
-  17:{names:["A Soldier's Revenge"],directors:['Michael Feifer','Mike Feifer']},
+  14:{names:['An American Daughter','Trial by Media']},
+  17:{names:["A Soldier's Revenge","Soldier's Heart"],directors:['Michael Feifer','Mike Feifer']},
   19:{names:['The Other Side of Hell']},
   21:{names:['Splat!','In Your Face'],year:2002,directors:['Tim Tommasino','Tim Tommasion']},
   22:{names:['A Wedding for Bella','The Bread, My Sweet']}
  };
  const hint=hints[row.position]||{};
+ // Identifiers verified against public film credits and the distributor metadata.
+ // A direct IMDb match avoids localized title and abbreviated director mismatches.
+ const imdbByPosition={1:'tt0109115',2:'tt0097423',7:'tt0295552',9:'tt0104498',11:'tt0113153',14:'tt0217249',17:'tt9302994',19:'tt0078043',21:'tt0327940',22:'tt0281680'};
+ if(imdbByPosition[row.position]){
+  const result=tmdbRequest_('find/'+imdbByPosition[row.position],{external_source:'imdb_id',language:'es-AR'});
+  const matches=(result.movie_results||[]).filter(x=>Number.isInteger(x.id));
+  if(matches.length===1){
+   const info=tmdbDetails_(matches[0].id);
+   if(info.adult!==true&&tmdbYear_(info.release_date)===tmdbYear_(row.year||hint.year))return info;
+  }
+ }
  const year=tmdbYear_(row.year||hint.year),director=tmdbFold_(row.director);
  const directors=[...new Set([row.director,...(hint.directors||[])].filter(Boolean))];
  const names=[...new Set([row.originalTitle,...(hint.names||[]),row.title,row.suggestedTitle].map(x=>String(x||'').trim()).filter(Boolean))];
@@ -943,9 +955,21 @@ function importarMovieCentral23(){
   try{
    const info=movieCentralMatch_(row);
    if(!info){report.pendientes.push({title,motivo:'No se identificó la película de manera inequívoca en TMDB'});continue}
-   const art=tmdbFromInfo_(info),synopsis=String(info.overview||'').trim(),genre=(info.genres||[]).map(g=>g.name).filter(Boolean).join(', ')||row.genre;
-   const name=String(info.title||info.original_title||'').trim(),dirs=tmdbDirectors_(info).join(', ');
-   if(!art.poster||!art.cast?.length||!synopsis||!name||!dirs){report.pendientes.push({title,motivo:'Ficha incompleta: carátula, reparto, sinopsis o dirección'});continue}
+   let art=tmdbFromInfo_(info),synopsis=String(info.overview||'').trim();
+   // Use the film's official TMDB poster even if no HD scan exists.
+   if(!art.poster&&tmdbPath_(info.poster_path))art.poster=tmdbImageUrl_(info.poster_path,'w780');
+   if(!art.poster||!art.cast?.length||!synopsis){
+    const es=tmdbDetails_(info.id,'es-ES');
+    const en=tmdbDetails_(info.id,'en-US');
+    const esArt=tmdbFromInfo_(es),enArt=tmdbFromInfo_(en);
+    art={...art,poster:art.poster||esArt.poster||enArt.poster||tmdbImageUrl_(es.poster_path||en.poster_path,'w780'),backdrop:art.backdrop||esArt.backdrop||enArt.backdrop,cast:art.cast?.length?art.cast:esArt.cast?.length?esArt.cast:enArt.cast};
+    synopsis=synopsis||String(es.overview||'').trim();
+    if(!synopsis&&en.overview)synopsis=LanguageApp.translate(en.overview,'en','es');
+   }
+   const genre=(info.genres||[]).map(g=>g.name).filter(Boolean).join(', ')||row.genre;
+   const name=String(row.suggestedTitle||row.title||info.title||info.original_title||'').trim(),dirs=tmdbDirectors_(info).join(', ')||row.director;
+   const missing=[!art.poster?'afiche':null,!art.cast?.length?'reparto':null,!synopsis?'sinopsis':null,!name?'título':null,!dirs?'dirección':null].filter(Boolean);
+   if(missing.length){report.pendientes.push({title,motivo:'Falta '+missing.join(', '),tmdbId:info.id});continue}
    const m={id:Utilities.getUuid(),title:name,year:tmdbYear_(info.release_date),director:dirs,genre,duration:Math.round(row.durationSeconds/60),synopsis,poster:art.poster,provider:'youtube',url,license:String(row.license),rightsSource:url,featured:false,published:true,channel:false,order:0,playerCover:true,expiresAt:''};
    const issues=issues_(m);if(issues.length)throw Error(issues.join('; '));
    const lock=LockService.getScriptLock();lock.waitLock(30000);
