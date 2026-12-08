@@ -37,7 +37,7 @@ const FILMS=[
     "genre": "Crimen, Drama, Suspenso, Cine argentino",
     "duration": 89,
     "synopsis": "Facundo acaba de terminar la secundaria y necesita trabajar. Una oferta de empleo aparentemente respetable lo introduce en un mundo de engaños y delitos del que tendrá que encontrar una salida.",
-    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local:%2F%2F%2Fcinenacional%2Fposters%2F2228%2Fposter.jpg",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZThkZjZlNzUtYzNkMS00YmRlLWFlNTYtZWFjMWFlNjRjOWZhXkEyXkFqcGc%40._V1_.jpg",
     "url": "https://www.youtube.com/watch?v=A3q7nlNE9_U",
     "rightsSource": "https://cinenacional.com/pelicula/gallito-ciego",
     "castNames": [
@@ -70,5 +70,5 @@ export function mergeEditorialFilms(movies){
   const cast=castNames.map(n=>actors.get(fold(n))).filter(m=>m?.size===1).map(m=>[...m.values()][0]);
   result.push({...row,cast});
  }
- return result;
+ return result.map(m=>m.id==='editorial-gallito-ciego-2001'||m.url==='https://www.youtube.com/watch?v=A3q7nlNE9_U'?{...m,poster:"https://m.media-amazon.com/images/M/MV5BZThkZjZlNzUtYzNkMS00YmRlLWFlNTYtZWFjMWFlNjRjOWZhXkEyXkFqcGc%40._V1_.jpg",posterFallbacks:["https://i.ytimg.com/vi/A3q7nlNE9_U/hqdefault.jpg"]}:m);
 }
