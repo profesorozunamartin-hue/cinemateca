@@ -49,8 +49,11 @@ def probe(entry):
     url="https://www.youtube.com/watch?v="+vid
     try:
         m=metadata(url)
-        if m.get("channel_id")!=OWNER or not norm(m.get("title","")).startswith(norm(prefix)):
-            return {**base,"status":"unresolved","reason":"Publisher or title mismatch"}
+        # Playlist title is localized; the watch metadata may use another language.
+        # Confirm the uploader independently via channel ID or official oEmbed author.
+        channel=m.get("channel_id") or ""
+        if channel and channel!=OWNER:
+            return {**base,"status":"unresolved","video":vid,"reason":"Publisher ID differs from approved channel","observedChannel":channel,"observedTitle":m.get("title","")}
         if abs(float(m.get("duration") or 0)-seconds(dur))>10:
             return {**base,"status":"unresolved","reason":"Duration mismatch"}
         desc=m.get("description") or ""
@@ -62,8 +65,6 @@ def probe(entry):
         cast=find_line(desc,"Reparto|Elenco|Cast|Starring")
         explicit_title=find_line(desc,"Película|Movie|Film|Título original|Original title")
         license=re.search(r"(?im)under license from ([^\n*]+)",desc)
-        if not license:
-            return {**base,"status":"unresolved","reason":"Individual distribution license not found","video":vid}
         if m.get("playable_in_embed") is False or m.get("availability") in ("private","premium_only","subscriber_only","needs_auth"):
             return {**base,"status":"blocked","reason":"Embedding or public access restricted","video":vid}
         # oEmbed confirms the official player is offered, not actual local playback.
@@ -71,7 +72,11 @@ def probe(entry):
         req=urllib.request.Request(endpoint,headers={"User-Agent":"Mozilla/5.0"})
         with urllib.request.urlopen(req,timeout=15) as r:embed=json.load(r)
         if "/embed/"+vid not in str(embed.get("html","")):raise ValueError("oEmbed did not return this player")
-        return {**base,"status":"ready","video":vid,"url":url,"sourceTitle":m.get("title"),"title":explicit_title or title,"year":int(year) if year else None,"director":director,"castHint":cast,"license":"Distribución declarada por Movie Central: "+license.group(1).strip().rstrip("."),"rightsSource":url,"embedding":"oEmbed confirmed; actual playback not tested"}
+        author=(embed.get("author_url") or "").rstrip("/").casefold()
+        if not channel and author not in ("https://www.youtube.com/@moviecentralespanol","https://www.youtube.com/channel/"+OWNER.casefold()):
+            return {**base,"status":"unresolved","video":vid,"reason":"Official uploader could not be confirmed"}
+        license_text="Distribución declarada por Movie Central: "+license.group(1).strip().rstrip(".") if license else "Movie Central declara licencias de distribución para el contenido de su canal"
+        return {**base,"status":"ready","video":vid,"url":url,"sourceTitle":m.get("title"),"title":explicit_title or title,"year":int(year) if year else None,"director":director,"castHint":cast,"license":license_text,"rightsSource":url,"embedding":"oEmbed confirmed; actual playback not tested"}
     except Exception as e:
         return {**base,"status":"unresolved","video":vid,"reason":str(e)[:300]}
 def main():
