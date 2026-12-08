@@ -2,15 +2,15 @@
 (async () => {
   const slug=new URLSearchParams(location.search).get('id')||'';
   const title=document.getElementById('seriesTitle'),summary=document.getElementById('seriesSummary');
-  let data;
+  let data,family=null;
   try{
     if(!/^[a-z0-9-]{1,150}$/i.test(slug))throw Error('Serie no encontrada');
     const response=await fetch('/series-data.json',{cache:'no-cache'});
     if(!response.ok)throw Error('No se pudo cargar la serie.');
-    const catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);
+    const catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);family=window.CineMATESeasons?.families(catalog.series).get(slug)||null;
     if(!data||!data.title||!data.playlist||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
   }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;return;}
-  const series=Object.freeze({title:data.title,episodeCount:data.count,playlistId:data.playlist});
+  const series=Object.freeze({title:family?.title||data.title,episodeCount:data.count,playlistId:data.playlist});
   summary.textContent=data.synopsis||'';summary.hidden=!summary.textContent;title.textContent=series.title;document.title=series.title+' | CineMATE';
   // A local editorial synopsis takes priority. TMDB is queried only if needed.
   async function loadSynopsis(){
@@ -24,6 +24,19 @@
   loadSynopsis();
   document.getElementById('seriesMeta').textContent=[data.genre,data.publisher,data.count+' episodios'].filter(Boolean).join(' · ');
   document.getElementById('episodeCount').textContent=data.count+' episodios';
+  if(family){
+    const nav=document.getElementById('seasonSelector'),links=document.getElementById('seasonLinks'),current=family.entries.find(e=>e.item.slug===slug);
+    for(const entry of family.entries){
+      const link=document.createElement('a');link.className='season-choice';link.href='/serie.html?id='+encodeURIComponent(entry.item.slug)+'#temporadas';
+      link.textContent=entry.label;link.setAttribute('aria-label',entry.label+' · '+entry.item.count+' episodios');
+      if(entry.item.slug===slug)link.setAttribute('aria-current','page');
+      links.append(link);
+    }
+    nav.hidden=false;
+    document.getElementById('episodeHeading').textContent='Episodios · '+current.label;
+    document.getElementById('seriesMeta').textContent=[data.genre,data.publisher,current.label,data.count+' episodios'].filter(Boolean).join(' · ');
+    if(location.hash==='#temporadas')requestAnimationFrame(()=>nav.scrollIntoView({block:'start'}));
+  }
   if(data.poster){const img=document.getElementById('seriesHeroImage');img.src=data.poster;img.hidden=false;img.onerror=()=>{img.hidden=true;};}
   document.getElementById('playSeries').disabled=false;
   const el = id => document.getElementById(id);
@@ -76,7 +89,7 @@
   function mark(i){
     if(i<0||i>=buttons.length)return;
     selected=i; buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
-    el('watchTitle').textContent=series.title+' · Episodio '+(i+1);
+    el('watchTitle').textContent=series.title+(family?' · '+family.entries.find(e=>e.item.slug===slug).label:'')+' · Episodio '+(i+1);
   }
   function sync(){
     if(!ready||!player)return;
