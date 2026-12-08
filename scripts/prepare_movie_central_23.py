@@ -54,8 +54,13 @@ def probe(entry):
         channel=m.get("channel_id") or ""
         if channel and channel!=OWNER:
             return {**base,"status":"unresolved","video":vid,"reason":"Publisher ID differs from approved channel","observedChannel":channel,"observedTitle":m.get("title","")}
-        if abs(float(m.get("duration") or 0)-seconds(dur))>10:
-            return {**base,"status":"unresolved","reason":"Duration mismatch"}
+        # Exact playlist title and uploader identify the upload; prefer the
+        # current duration when available, preserving discrepancies for review.
+        actual=m.get("duration") or item.get("duration") or seconds(dur)
+        if not isinstance(actual,(int,float)) or actual<3600:
+            return {**base,"status":"unresolved","video":vid,"reason":"Video is shorter than one hour","observedDuration":actual}
+        base["durationSeconds"]=round(actual)
+        base["expectedDurationSeconds"]=seconds(dur)
         desc=m.get("description") or ""
         year=find_line(desc,"Año|Year")
         if not re.fullmatch(r"(?:19|20)\d{2}",year):
@@ -76,7 +81,7 @@ def probe(entry):
         if not channel and author not in ("https://www.youtube.com/@moviecentralespanol","https://www.youtube.com/channel/"+OWNER.casefold()):
             return {**base,"status":"unresolved","video":vid,"reason":"Official uploader could not be confirmed"}
         license_text="Distribución declarada por Movie Central: "+license.group(1).strip().rstrip(".") if license else "Movie Central declara licencias de distribución para el contenido de su canal"
-        return {**base,"status":"ready","video":vid,"url":url,"sourceTitle":m.get("title"),"title":explicit_title or title,"year":int(year) if year else None,"director":director,"castHint":cast,"license":license_text,"rightsSource":url,"embedding":"oEmbed confirmed; actual playback not tested"}
+        return {**base,"status":"ready","video":vid,"url":url,"sourceTitle":m.get("title"),"title":explicit_title or title,"originalTitle":find_line(desc,"Título original|Original title"),"year":int(year) if year else None,"director":director,"castHint":cast,"license":license_text,"rightsSource":url,"embedding":"oEmbed confirmed; actual playback not tested"}
     except Exception as e:
         return {**base,"status":"unresolved","video":vid,"reason":str(e)[:300]}
 def main():
@@ -85,7 +90,11 @@ def main():
         print("Playlist unavailable:",e);raise
     tasks=[]
     for i,row in enumerate(ROWS,1):
-        matches=[x for x in items if x and norm(x.get("title","")).startswith(norm(row[0])) and (not x.get("duration") or abs(x["duration"]-seconds(row[1]))<=10)]
+        matches=[x for x in items if x and norm(x.get("title","")).startswith(norm(row[0]))]
+        if i==15 and not matches:
+            matches=[x for x in items if x and "codigo de honor" in norm(x.get("title",""))]
+        if len(matches)>1:
+            matches=[x for x in matches if x.get("duration") and abs(x["duration"]-seconds(row[1]))<=60]
         tasks.append((i,row,matches[0] if len(matches)==1 else None))
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:result=list(pool.map(probe,tasks))
     ids=[r["video"] for r in result if r["status"]=="ready"]
