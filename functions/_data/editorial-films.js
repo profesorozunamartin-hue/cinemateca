@@ -159,6 +159,81 @@ const FILMS=[
   "order": 0,
   "playerCover": true,
   "published": true
+},
+{
+  "id": "editorial-filmisnow-mi-billonario-secreto",
+  "title": "Mi billonario secreto",
+  "year": "2011",
+  "original": "My Secret Billionaire",
+  "director": "Fraydun Manocherian",
+  "genre": "Comedia, Romance",
+  "duration": 88,
+  "synopsis": "Un empresario adinerado decide vivir de incógnito en Nueva York para descubrir qué es lo verdaderamente importante en su vida.",
+  "poster": "https://i.ytimg.com/vi/H-clK2B-AgY/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=H-clK2B-AgY",
+  "rightsSource": "https://www.youtube.com/watch?v=H-clK2B-AgY",
+  "castNames": [
+    "Victor Alfieri",
+    "Ione Skye",
+    "Gerry Bamman"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-filmisnow-masacre-familia-manson",
+  "title": "La masacre de la familia Manson",
+  "year": "",
+  "original": "",
+  "director": "Andrew Jones",
+  "genre": "Terror, Suspenso",
+  "duration": 81,
+  "synopsis": "Una película de terror que entrelaza dos épocas y explora el legado de unos crímenes que conmocionaron a Estados Unidos.",
+  "poster": "https://i.ytimg.com/vi/RBRh4rtaB9I/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=RBRh4rtaB9I",
+  "rightsSource": "https://www.youtube.com/watch?v=RBRh4rtaB9I",
+  "castNames": [
+    "Brendee Green",
+    "Ciaron Davies",
+    "Michael David"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-filmisnow-tan-solo-otro-sueno",
+  "title": "Tan solo otro sueño",
+  "year": "2021",
+  "original": "Just Another Dream",
+  "director": "Paul Schneider",
+  "genre": "Suspenso",
+  "duration": 92,
+  "synopsis": "Una joven descubre que sus sueños anticipan acontecimientos futuros y debe enfrentarse a las consecuencias de esas premoniciones.",
+  "poster": "https://i.ytimg.com/vi/pUHrW1mdw4g/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=pUHrW1mdw4g",
+  "rightsSource": "https://www.youtube.com/watch?v=pUHrW1mdw4g",
+  "castNames": [
+    "Kristy Swanson",
+    "Dean Cain",
+    "Eugene Brave Rock"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
 }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
