@@ -1,0 +1,922 @@
+{
+  "es-mi-sueno-con-guido-kaczka": {
+    "known": 113,
+    "total": 113,
+    "status": "complete"
+  },
+  "099-central": {
+    "known": 146,
+    "total": 146,
+    "status": "complete"
+  },
+  "100-dias-para-enamorarse": {
+    "known": 1,
+    "total": 126,
+    "status": "partial"
+  },
+  "22-el-loco": {
+    "known": 96,
+    "total": 96,
+    "status": "complete"
+  },
+  "40-abriles": {
+    "known": 6,
+    "total": 6,
+    "status": "complete"
+  },
+  "40-y-tantos": {
+    "known": 134,
+    "total": 134,
+    "status": "complete"
+  },
+  "a-traves-de-la-niebla": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "adda-amar-despues-de-amar": {
+    "known": 69,
+    "total": 69,
+    "status": "complete"
+  },
+  "al-habla": {
+    "known": 68,
+    "total": 68,
+    "status": "complete"
+  },
+  "alguien-que-me-quiera": {
+    "known": 187,
+    "total": 187,
+    "status": "complete"
+  },
+  "aliados-temporada-1": {
+    "known": 23,
+    "total": 23,
+    "status": "complete"
+  },
+  "aliados-temporada-2": {
+    "known": 16,
+    "total": 16,
+    "status": "complete"
+  },
+  "almorzando-con-juana-temporada-2026": {
+    "known": 43,
+    "total": 43,
+    "status": "complete"
+  },
+  "amar-a-morir": {
+    "known": 126,
+    "total": 126,
+    "status": "complete"
+  },
+  "amor-en-custodia": {
+    "known": 24,
+    "total": 222,
+    "status": "partial"
+  },
+  "amor-sagrado": {
+    "known": 54,
+    "total": 54,
+    "status": "complete"
+  },
+  "ana-y-los-siete-temporada-1": {
+    "known": 17,
+    "total": 17,
+    "status": "complete"
+  },
+  "ana-y-los-siete-temporada-2": {
+    "known": 24,
+    "total": 24,
+    "status": "complete"
+  },
+  "botineras": {
+    "known": 67,
+    "total": 67,
+    "status": "complete"
+  },
+  "brigada-cola": {
+    "known": 55,
+    "total": 55,
+    "status": "complete"
+  },
+  "buenos-chicos": {
+    "known": 125,
+    "total": 125,
+    "status": "complete"
+  },
+  "buenos-vecinos": {
+    "known": 43,
+    "total": 43,
+    "status": "complete"
+  },
+  "cabecita": {
+    "known": 55,
+    "total": 55,
+    "status": "complete"
+  },
+  "camino-al-amor": {
+    "known": 115,
+    "total": 115,
+    "status": "complete"
+  },
+  "campanas-en-la-noche": {
+    "known": 79,
+    "total": 79,
+    "status": "complete"
+  },
+  "campeones-de-la-vida-temporada-1": {
+    "known": 258,
+    "total": 258,
+    "status": "complete"
+  },
+  "campeones-de-la-vida-temporada-2": {
+    "known": 246,
+    "total": 246,
+    "status": "complete"
+  },
+  "celeste": {
+    "known": 51,
+    "total": 51,
+    "status": "complete"
+  },
+  "celeste-siempre-celeste": {
+    "known": 182,
+    "total": 182,
+    "status": "complete"
+  },
+  "celia": {
+    "known": 6,
+    "total": 6,
+    "status": "complete"
+  },
+  "cervantes": {
+    "known": 9,
+    "total": 9,
+    "status": "complete"
+  },
+  "concubinos": {
+    "known": 28,
+    "total": 28,
+    "status": "complete"
+  },
+  "costumbres-argentinas": {
+    "known": 255,
+    "total": 255,
+    "status": "complete"
+  },
+  "crimen-y-castigo": {
+    "known": 15,
+    "total": 15,
+    "status": "complete"
+  },
+  "cronicas-de-un-pueblo": {
+    "known": 108,
+    "total": 108,
+    "status": "complete"
+  },
+  "cronicas-del-mal": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "culpables": {
+    "known": 39,
+    "total": 39,
+    "status": "complete"
+  },
+  "curro-jimenez": {
+    "known": 22,
+    "total": 41,
+    "status": "partial"
+  },
+  "condor-uno-cero-cinco": {
+    "known": 8,
+    "total": 8,
+    "status": "complete"
+  },
+  "dama-y-obrero": {
+    "known": 150,
+    "total": 150,
+    "status": "complete"
+  },
+  "del-dicho-al-hecho": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "delirios-de-amor": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "dime-quien-fue": {
+    "known": 97,
+    "total": 97,
+    "status": "complete"
+  },
+  "disputas": {
+    "known": 11,
+    "total": 11,
+    "status": "complete"
+  },
+  "don-juan-y-su-bella-dama": {
+    "known": 75,
+    "total": 75,
+    "status": "complete"
+  },
+  "dos-20": {
+    "known": 23,
+    "total": 23,
+    "status": "complete"
+  },
+  "dulce-amor": {
+    "known": 303,
+    "total": 303,
+    "status": "complete"
+  },
+  "durmiendo-con-mi-jefe": {
+    "known": 29,
+    "total": 29,
+    "status": "complete"
+  },
+  "el-album-la-figurita-dificil": {
+    "known": 20,
+    "total": 20,
+    "status": "complete"
+  },
+  "el-amor-lo-manejo-yo-2014": {
+    "known": 149,
+    "total": 149,
+    "status": "complete"
+  },
+  "el-conde-de-montecristo": {
+    "known": 17,
+    "total": 17,
+    "status": "complete"
+  },
+  "el-deseo": {
+    "known": 47,
+    "total": 47,
+    "status": "complete"
+  },
+  "el-donante": {
+    "known": 10,
+    "total": 10,
+    "status": "complete"
+  },
+  "el-dia-menos-pensado": {
+    "known": 16,
+    "total": 16,
+    "status": "complete"
+  },
+  "el-elegido": {
+    "known": 84,
+    "total": 84,
+    "status": "complete"
+  },
+  "el-hombre": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "el-hombre-que-volvio-de-la-muerte": {
+    "known": 14,
+    "total": 14,
+    "status": "complete"
+  },
+  "el-insomne": {
+    "known": 3,
+    "total": 3,
+    "status": "complete"
+  },
+  "el-laberinto-de-alicia": {
+    "known": 111,
+    "total": 111,
+    "status": "complete"
+  },
+  "el-quijote": {
+    "known": 5,
+    "total": 5,
+    "status": "complete"
+  },
+  "el-sodero-de-mi-vida": {
+    "known": 231,
+    "total": 231,
+    "status": "complete"
+  },
+  "en-viaje": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "ensename-a-vivir": {
+    "known": 137,
+    "total": 137,
+    "status": "complete"
+  },
+  "es-mi-sueno-temporada-2-con-guido-kaczka": {
+    "known": 77,
+    "total": 77,
+    "status": "complete"
+  },
+  "especial-delfina-guzman-19282026": {
+    "known": 23,
+    "total": 23,
+    "status": "complete"
+  },
+  "esperanza": {
+    "known": 106,
+    "total": 106,
+    "status": "complete"
+  },
+  "este-senor-de-negro": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "farsantes": {
+    "known": 124,
+    "total": 124,
+    "status": "complete"
+  },
+  "franco-buenaventura-el-profe": {
+    "known": 169,
+    "total": 169,
+    "status": "complete"
+  },
+  "gasoleros": {
+    "known": 462,
+    "total": 462,
+    "status": "complete"
+  },
+  "geografia-del-deseo-2004": {
+    "known": 8,
+    "total": 8,
+    "status": "complete"
+  },
+  "golpe-al-corazon": {
+    "known": 107,
+    "total": 107,
+    "status": "complete"
+  },
+  "gordis": {
+    "known": 83,
+    "total": 83,
+    "status": "complete"
+  },
+  "grande-pa": {
+    "known": 174,
+    "total": 174,
+    "status": "complete"
+  },
+  "guapas": {
+    "known": 173,
+    "total": 173,
+    "status": "complete"
+  },
+  "herederos-de-una-venganza": {
+    "known": 219,
+    "total": 219,
+    "status": "complete"
+  },
+  "hombres-de-honor": {
+    "known": 152,
+    "total": 152,
+    "status": "complete"
+  },
+  "hotel-para-dos-2007": {
+    "known": 12,
+    "total": 12,
+    "status": "complete"
+  },
+  "ilusiones": {
+    "known": 138,
+    "total": 138,
+    "status": "complete"
+  },
+  "infiltradas": {
+    "known": 78,
+    "total": 78,
+    "status": "complete"
+  },
+  "ivan-de-viaje-mundial-temporada-2026": {
+    "known": 8,
+    "total": 8,
+    "status": "complete"
+  },
+  "jaguar-yu-1993": {
+    "known": 39,
+    "total": 39,
+    "status": "complete"
+  },
+  "juanita-la-soltera": {
+    "known": 116,
+    "total": 116,
+    "status": "complete"
+  },
+  "kety-no-para": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "la-cocina-rebelde": {
+    "known": 239,
+    "total": 239,
+    "status": "complete"
+  },
+  "la-duena": {
+    "known": 31,
+    "total": 31,
+    "status": "complete"
+  },
+  "la-familia-de-al-lado": {
+    "known": 125,
+    "total": 125,
+    "status": "complete"
+  },
+  "la-pandilla-1996": {
+    "known": 12,
+    "total": 12,
+    "status": "complete"
+  },
+  "la-pulpera": {
+    "known": 8,
+    "total": 8,
+    "status": "complete"
+  },
+  "la-quintrala": {
+    "known": 10,
+    "total": 10,
+    "status": "complete"
+  },
+  "la-saga-de-los-rius": {
+    "known": 14,
+    "total": 14,
+    "status": "complete"
+  },
+  "la-teoria-del-promedio": {
+    "known": 6,
+    "total": 6,
+    "status": "complete"
+  },
+  "la-vida-en-el-aire": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "la-virtud-del-asesino": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "la-vuelta-al-mundial-en-80-risas-2026": {
+    "known": 10,
+    "total": 10,
+    "status": "complete"
+  },
+  "lobo": {
+    "known": 0,
+    "total": 53,
+    "status": "partial"
+  },
+  "locas-de-amor": {
+    "known": 35,
+    "total": 35,
+    "status": "complete"
+  },
+  "los-camioneros": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "los-cuentos-de-fontanarrosa": {
+    "known": 6,
+    "total": 6,
+    "status": "complete"
+  },
+  "los-exitosos-pells": {
+    "known": 117,
+    "total": 117,
+    "status": "complete"
+  },
+  "los-miserables": {
+    "known": 19,
+    "total": 19,
+    "status": "complete"
+  },
+  "los-pensionados": {
+    "known": 117,
+    "total": 117,
+    "status": "complete"
+  },
+  "los-roldan": {
+    "known": 88,
+    "total": 88,
+    "status": "complete"
+  },
+  "los-tres-mosqueteros": {
+    "known": 20,
+    "total": 20,
+    "status": "complete"
+  },
+  "los-unicos-temporada-1": {
+    "known": 190,
+    "total": 190,
+    "status": "complete"
+  },
+  "los-unicos-temporada-2": {
+    "known": 53,
+    "total": 53,
+    "status": "complete"
+  },
+  "luna-negra": {
+    "known": 75,
+    "total": 75,
+    "status": "complete"
+  },
+  "luna-salvaje": {
+    "known": 141,
+    "total": 141,
+    "status": "complete"
+  },
+  "malparida": {
+    "known": 181,
+    "total": 181,
+    "status": "complete"
+  },
+  "martin-rivas": {
+    "known": 125,
+    "total": 125,
+    "status": "complete"
+  },
+  "mea-culpa-primera-temporada": {
+    "known": 12,
+    "total": 12,
+    "status": "complete"
+  },
+  "mea-culpa-t12-2007": {
+    "known": 12,
+    "total": 12,
+    "status": "complete"
+  },
+  "mea-culpa-t13-2008": {
+    "known": 16,
+    "total": 16,
+    "status": "complete"
+  },
+  "media-falta": {
+    "known": 153,
+    "total": 153,
+    "status": "complete"
+  },
+  "mi-amor-mi-amor": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "mi-bella-genio": {
+    "known": 28,
+    "total": 28,
+    "status": "complete"
+  },
+  "mi-familia-es-un-dibujo": {
+    "known": 76,
+    "total": 76,
+    "status": "complete"
+  },
+  "mordisquito": {
+    "known": 6,
+    "total": 6,
+    "status": "complete"
+  },
+  "mosca-y-smith": {
+    "known": 16,
+    "total": 16,
+    "status": "complete"
+  },
+  "mujeres-asesinas": {
+    "known": 55,
+    "total": 55,
+    "status": "complete"
+  },
+  "mujeres-de-nadie-temporada-1": {
+    "known": 146,
+    "total": 146,
+    "status": "complete"
+  },
+  "mujeres-de-nadie-temporada-2": {
+    "known": 170,
+    "total": 170,
+    "status": "complete"
+  },
+  "maximo-corazon": {
+    "known": 79,
+    "total": 79,
+    "status": "complete"
+  },
+  "nano": {
+    "known": 195,
+    "total": 195,
+    "status": "complete"
+  },
+  "naranja-y-media": {
+    "known": 127,
+    "total": 127,
+    "status": "complete"
+  },
+  "no-abras-la-puerta": {
+    "known": 74,
+    "total": 74,
+    "status": "complete"
+  },
+  "otros-lugares-otros-caminos": {
+    "known": 10,
+    "total": 10,
+    "status": "complete"
+  },
+  "padre-coraje": {
+    "known": 190,
+    "total": 190,
+    "status": "complete"
+  },
+  "par-de-tres": {
+    "known": 6,
+    "total": 6,
+    "status": "complete"
+  },
+  "para-vestir-santos": {
+    "known": 37,
+    "total": 37,
+    "status": "complete"
+  },
+  "pepa-y-pepe": {
+    "known": 34,
+    "total": 34,
+    "status": "complete"
+  },
+  "plinio": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "pobre-rico": {
+    "known": 227,
+    "total": 227,
+    "status": "complete"
+  },
+  "poliladron": {
+    "known": 113,
+    "total": 113,
+    "status": "complete"
+  },
+  "por-amarte-asi": {
+    "known": 59,
+    "total": 59,
+    "status": "complete"
+  },
+  "por-amor-a-vos": {
+    "known": 250,
+    "total": 250,
+    "status": "complete"
+  },
+  "por-el-nombre-de-dios": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "proceso-a-mariana-pineda": {
+    "known": 4,
+    "total": 4,
+    "status": "complete"
+  },
+  "provocame": {
+    "known": 124,
+    "total": 124,
+    "status": "complete"
+  },
+  "pulseras-rojas": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "pagina-web": {
+    "known": 10,
+    "total": 10,
+    "status": "complete"
+  },
+  "raspando-la-olla-2007": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "rebelde-way": {
+    "known": 25,
+    "total": 25,
+    "status": "complete"
+  },
+  "recuerda-cuando": {
+    "known": 9,
+    "total": 9,
+    "status": "complete"
+  },
+  "resistire": {
+    "known": 220,
+    "total": 220,
+    "status": "complete"
+  },
+  "rrdt": {
+    "known": 30,
+    "total": 30,
+    "status": "complete"
+  },
+  "sangre-fria": {
+    "known": 12,
+    "total": 12,
+    "status": "complete"
+  },
+  "senores-papis": {
+    "known": 184,
+    "total": 184,
+    "status": "complete"
+  },
+  "si-lo-se-no-vengo": {
+    "known": 61,
+    "total": 61,
+    "status": "complete"
+  },
+  "si-lo-se-no-vengo-2o-etapa": {
+    "known": 72,
+    "total": 72,
+    "status": "complete"
+  },
+  "sin-codigo": {
+    "known": 95,
+    "total": 95,
+    "status": "complete"
+  },
+  "sin-codigo-miniserie": {
+    "known": 4,
+    "total": 4,
+    "status": "complete"
+  },
+  "socias": {
+    "known": 47,
+    "total": 47,
+    "status": "complete"
+  },
+  "solamente-julia-2013": {
+    "known": 150,
+    "total": 150,
+    "status": "complete"
+  },
+  "solamente-vos": {
+    "known": 230,
+    "total": 230,
+    "status": "complete"
+  },
+  "somos-familia": {
+    "known": 185,
+    "total": 185,
+    "status": "complete"
+  },
+  "son-amores": {
+    "known": 400,
+    "total": 400,
+    "status": "complete"
+  },
+  "son-de-fierro": {
+    "known": 251,
+    "total": 251,
+    "status": "complete"
+  },
+  "sos-mi-hombre": {
+    "known": 202,
+    "total": 202,
+    "status": "complete"
+  },
+  "sos-mi-vida": {
+    "known": 231,
+    "total": 231,
+    "status": "complete"
+  },
+  "soy-gitano": {
+    "known": 251,
+    "total": 251,
+    "status": "complete"
+  },
+  "taller-mecanico": {
+    "known": 16,
+    "total": 16,
+    "status": "complete"
+  },
+  "taxxi-amores-cruzados": {
+    "known": 52,
+    "total": 52,
+    "status": "complete"
+  },
+  "teresa-de-los-andes": {
+    "known": 5,
+    "total": 5,
+    "status": "complete"
+  },
+  "tiempos-compulsivos": {
+    "known": 27,
+    "total": 27,
+    "status": "complete"
+  },
+  "tratame-bien": {
+    "known": 37,
+    "total": 37,
+    "status": "complete"
+  },
+  "trillizos": {
+    "known": 79,
+    "total": 79,
+    "status": "complete"
+  },
+  "un-hombre-solo": {
+    "known": 13,
+    "total": 13,
+    "status": "complete"
+  },
+  "una-familia-especial": {
+    "known": 82,
+    "total": 82,
+    "status": "complete"
+  },
+  "una-gloria-nacional": {
+    "known": 10,
+    "total": 10,
+    "status": "complete"
+  },
+  "valientes": {
+    "known": 217,
+    "total": 217,
+    "status": "complete"
+  },
+  "vecinos-en-guerra": {
+    "known": 136,
+    "total": 136,
+    "status": "complete"
+  },
+  "verano-del-98-temporada-1": {
+    "known": 75,
+    "total": 75,
+    "status": "complete"
+  },
+  "verano-del-98-temporada-2": {
+    "known": 166,
+    "total": 166,
+    "status": "complete"
+  },
+  "verano-del-98-temporada-3": {
+    "known": 225,
+    "total": 225,
+    "status": "complete"
+  },
+  "verdad-consecuencia": {
+    "known": 132,
+    "total": 132,
+    "status": "complete"
+  },
+  "vidas-robadas": {
+    "known": 66,
+    "total": 66,
+    "status": "complete"
+  },
+  "viudas-e-hijos-del-rock-roll": {
+    "known": 152,
+    "total": 152,
+    "status": "complete"
+  },
+  "vuelve-temprano-2014": {
+    "known": 3,
+    "total": 3,
+    "status": "complete"
+  },
+  "vulnerables-temporada-1": {
+    "known": 38,
+    "total": 38,
+    "status": "complete"
+  },
+  "vulnerables-temporada-2": {
+    "known": 39,
+    "total": 39,
+    "status": "complete"
+  },
+  "wena-profe-2017": {
+    "known": 166,
+    "total": 166,
+    "status": "complete"
+  },
+  "yago-pasion-morena": {
+    "known": 123,
+    "total": 123,
+    "status": "complete"
+  },
+  "el-puntero": {
+    "known": 39,
+    "total": 39,
+    "status": "complete"
+  }
+}
