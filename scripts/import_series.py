@@ -24,7 +24,7 @@ def get(url):
 def txt(node):
     return node.get_text(' ',strip=True) if node else ''
 def slug(href):
-    u=urllib.parse.urlsplit(urllib.parse.urljoin(BASE,href))
+    u=urllib.parse.urlsplit(urllib.parse.urljoin(INDEX,href))
     m=re.fullmatch(r'/tv/ver/([a-z0-9-]{1,150})/?',u.path)
     return m[1] if m and u.hostname=='hiox.com.ar' and not u.query else None
 def image_id(node):
@@ -78,7 +78,7 @@ def parse_detail(soup,key,card):
     if genre.endswith(card['publisher']):genre=genre[:-len(card['publisher'])].strip(' ·')
     episodes=[{} for _ in range(n)]
     for a in soup.select('a[href]'):
-        u=urllib.parse.urlsplit(urllib.parse.urljoin(BASE,a['href']))
+        u=urllib.parse.urlsplit(urllib.parse.urljoin(BASE+'/tv/ver/'+key+'/',a['href']))
         if u.hostname!='hiox.com.ar' or u.path.rstrip('/')!='/tv/ver/'+key:continue
         ep=urllib.parse.parse_qs(u.query).get('e',[''])[0]
         if not ep.isdigit() or not 1<=int(ep)<=n:continue
@@ -104,12 +104,15 @@ def main():
             row=parse_detail(get(BASE+'/tv/ver/'+key+'/'),key,card)
             old=saved.get(key,{})
             if not row['poster']:row['poster']=old.get('poster','')
+            if old.get('playlist')==row['playlist']:
+                for i,ep in enumerate(old.get('episodes',[])):
+                    if i<len(row['episodes']):row['episodes'][i]={**ep,**row['episodes'][i]}
             saved[key]=row
             print('Imported',key,row['count'],flush=True)
         except Exception as exc:
             errors[key]=str(exc)
             print('Skipped',key,str(exc),flush=True)
-        time.sleep(.35)
+        time.sleep(.2)
     rows=sorted(saved.values(),key=lambda x:x['title'].casefold())
     assert len(rows)==len({r['slug'] for r in rows})
     assert all(re.fullmatch(r'[\w-]{10,100}',r['playlist']) and 0<r['count']<=2000 for r in rows)
