@@ -64,3 +64,9 @@
 .collection-episode-duration{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 @media(max-width:1050px){.cinema .collection-episode-rail.shelf-rail{grid-auto-columns:calc((100% - 2 * var(--rail-gap))/3)}}
 @media(max-width:600px){.cinema .collection-episode-rail.shelf-rail{grid-auto-columns:calc((100% - var(--rail-gap))/1.85);--rail-gap:12px}.collection-episode-cover{font-size:21px}.collection-intro-art{width:100%;opacity:.7}.collection-intro:after{background:linear-gradient(90deg,#16181cef,#16181c80)}.collection-intro-copy{width:100%}}
+
+/* The original Abraham photograph is served locally; only this title gets a custom crop. */
+.collection-card.collection-abraham .collection-art{object-position:66% center}
+.collection-intro.collection-abraham .collection-intro-art{object-position:64% 32%;opacity:1}
+.collection-intro.collection-abraham:after{background:linear-gradient(90deg,#16181c 5%,#16181cf5 28%,#16181cbb 44%,#16181c38 62%,transparent 82%),linear-gradient(0deg,#16181c55,transparent 34%)}
+@media(max-width:600px){.collection-intro.collection-abraham .collection-intro-art{object-position:68% 30%;opacity:.85}.collection-intro.collection-abraham:after{background:linear-gradient(90deg,#16181cf5,#16181c9e 54%,#16181c22),linear-gradient(0deg,#16181c77,transparent 40%)}}
