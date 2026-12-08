@@ -813,5 +813,10 @@
     "known": 18,
     "total": 18,
     "status": "complete"
+  },
+  "documentales-borges-por-piglia": {
+    "known": 4,
+    "total": 4,
+    "status": "HTTP Error 404: Not Found"
   }
 }
