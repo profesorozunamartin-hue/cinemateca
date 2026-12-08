@@ -867,3 +867,78 @@ function importarCineArgentinoHiox(){
  }
  console.log(JSON.stringify(report,null,2));return report;
 }
+
+
+// Movie Central: importación exacta de las 23 películas seleccionadas.
+function movieCentralMatch_(row){
+ const year=tmdbYear_(row.year),director=tmdbFold_(row.director);
+ const names=[...new Set([row.title,row.suggestedTitle].map(x=>String(x||'').trim()).filter(Boolean))];
+ if(!year||!director)return null;
+ const duration=Math.round(row.durationSeconds/60), tried=new Set(), exact=[];
+ for(const query of names){
+  const result=tmdbRequest_('search/movie',{query,year,language:'es-AR',include_adult:'false',page:1});
+  for(const hit of (result.results||[]).slice(0,8)){
+   if(tried.has(hit.id))continue;tried.add(hit.id);
+   if(tmdbYear_(hit.release_date)!==year)continue;
+   const info=tmdbDetails_(hit.id);
+   if(info.adult===true||!info.runtime||Math.abs(Number(info.runtime)-duration)>18)continue;
+   if(!tmdbMatchInfo_({year,director:row.director,title:names[0],aliases:names.slice(1)},info,false))continue;
+   exact.push(info);
+  }
+ }
+ if(exact.length===1)return exact[0];
+ if(exact.length>1)return null;
+ // Promotional titles sometimes omit the film's name. Require independent
+ // agreement of director, year, runtime and at least two source cast names.
+ if(!row.castHint)return null;
+ const people=tmdbRequest_('search/person',{query:row.director,language:'es-AR',include_adult:'false',page:1});
+ const dirs=(people.results||[]).filter(x=>tmdbFold_(x.name)===director);
+ if(dirs.length!==1)return null;
+ const result=tmdbRequest_('discover/movie',{with_crew:dirs[0].id,primary_release_year:year,language:'es-AR',include_adult:'false',page:1});
+ if(Number(result.total_pages)>1)return null;
+ const matches=[];
+ for(const hit of (result.results||[]).slice(0,20)){
+  const info=tmdbDetails_(hit.id);
+  if(info.adult===true||tmdbYear_(info.release_date)!==year||!info.runtime||Math.abs(Number(info.runtime)-duration)>18)continue;
+  if(!tmdbDirectors_(info).some(n=>tmdbFold_(n)===director))continue;
+  const cast=tmdbFold_(row.castHint);
+  const agreeing=(info.credits?.cast||[]).filter(a=>tmdbFold_(a.name).split(' ').length>=2&&(' '+cast+' ').includes(' '+tmdbFold_(a.name)+' '));
+  if(agreeing.length>=2)matches.push(info);
+ }
+ return matches.length===1?matches[0]:null;
+}
+function importarMovieCentral23(){
+ const deadline=Date.now()+240000;
+ if(!PropertiesService.getScriptProperties().getProperty(TMDB_TOKEN_PROP))throw Error('TMDB no está configurado.');
+ const response=UrlFetchApp.fetch('https://cinemateca.pages.dev/movie-central-23.json',{muteHttpExceptions:true});
+ if(response.getResponseCode()!==200)throw Error('La preparación de enlaces todavía no está disponible.');
+ const manifest=JSON.parse(response.getContentText());
+ if(manifest.publisher!=='UCQJZ7iNyu1wBhwmkfB9lS5g'||manifest.playlist!=='https://www.youtube.com/playlist?list=PLE-F9hLrTNLafdu0nUt3mudcamcpOtBDY'||!Array.isArray(manifest.movies)||manifest.movies.length!==23)throw Error('Colección no válida.');
+ const report={publicadas:[],duplicadas:[],pendientes:[]},sh=sheet_();
+ {const lock=LockService.getScriptLock();lock.waitLock(30000);try{ensurePlayerCover_(sh);updateProviders_(sh,sh.getParent().getSheetByName('Instrucciones'));}finally{lock.releaseLock()}}
+ for(const row of manifest.movies){
+  const title=row.suggestedTitle||row.playlistTitle;
+  if(row.status!=='ready'||!/^[A-Za-z0-9_-]{11}$/.test(row.video||'')||!row.license){report.pendientes.push({title,motivo:row.reason||'Enlace no confirmado'});continue}
+  if(Date.now()>deadline){report.pendientes.push({title,motivo:'Límite de ejecución; ejecutar nuevamente'});continue}
+  const url='https://www.youtube.com/watch?v='+row.video;
+  if(rows_().some(x=>normalizeLink_(x.m.url)?.url===url)){report.duplicadas.push(title);continue;}
+  try{
+   const info=movieCentralMatch_(row);
+   if(!info){report.pendientes.push({title,motivo:'No se identificó la película de manera inequívoca en TMDB'});continue}
+   const art=tmdbFromInfo_(info),synopsis=String(info.overview||'').trim(),genre=(info.genres||[]).map(g=>g.name).filter(Boolean).join(', ')||row.genre;
+   const name=String(info.title||info.original_title||'').trim(),dirs=tmdbDirectors_(info).join(', ');
+   if(!art.poster||!art.cast?.length||!synopsis||!name||!dirs){report.pendientes.push({title,motivo:'Ficha incompleta: carátula, reparto, sinopsis o dirección'});continue}
+   const m={id:Utilities.getUuid(),title:name,year:tmdbYear_(info.release_date),director:dirs,genre,duration:Math.round(row.durationSeconds/60),synopsis,poster:art.poster,provider:'youtube',url,license:String(row.license),rightsSource:url,featured:false,published:true,channel:false,order:0,playerCover:true,expiresAt:''};
+   const issues=issues_(m);if(issues.length)throw Error(issues.join('; '));
+   const lock=LockService.getScriptLock();lock.waitLock(30000);
+   try{
+    const records=tmdbRecords_();
+    if(rows_().some(x=>normalizeLink_(x.m.url)?.url===url||tmdbSame_({...m,tmdbId:art.tmdbId},{...x.m,...tmdbPublicArt_(x.m,records)}))){report.duplicadas.push(title);continue}
+    tmdbPut_(tmdbSheet_(true),records,'movie:'+m.id,{...art,fingerprint:tmdbFingerprint_(m),posterAtSync:m.poster,state:art.backdrop?'complete':'partial',at:Date.now()});
+    sh.appendRow(FIELDS.map(k=>typeof m[k]==='string'?safeText_(m[k]):m[k]??''));
+    report.publicadas.push(name);
+   }finally{lock.releaseLock()}
+  }catch(e){report.pendientes.push({title,motivo:String(e.message||e)})}
+ }
+ console.log(JSON.stringify(report,null,2));return report;
+}
