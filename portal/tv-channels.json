@@ -1,36 +1,24 @@
 {
   "channels": [
     {
-      "id": "canal26",
-      "name": "Canal 26",
-      "short": "26",
-      "category": "Noticias",
-      "country": "Argentina",
-      "channel": "UCrpMfcQNog595v5gAS-oUsQ",
-      "official": "https://www.canal26.com/canal26-en-vivo/",
-      "hls": "https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8",
-      "guide": "https://www.canal26.com/programacion-de-canal-26/",
-      "epg": "Canal26.ar"
-    },
-    {
-      "id": "tn",
-      "name": "Todo Noticias",
-      "short": "TN",
-      "category": "Noticias",
-      "country": "Argentina",
-      "channel": "UCj6PcyLvpnIRT_2W_mwa9Aw",
-      "official": "https://www.youtube.com/channel/UCj6PcyLvpnIRT_2W_mwa9Aw/live",
-      "epg": "TodoNoticias.ar"
-    },
-    {
       "id": "c5n",
       "name": "C5N",
       "short": "C5N",
       "category": "Noticias",
       "country": "Argentina",
-      "channel": "UCFgk2Q2mVO1BklRQhSv6p0w",
-      "official": "https://www.youtube.com/channel/UCFgk2Q2mVO1BklRQhSv6p0w/live",
-      "epg": "C5N.ar"
+      "epg": "C5N.ar",
+      "video": "rZtTUCxpPuI",
+      "official": "https://www.c5n.com/vivo"
+    },
+    {
+      "id": "tn",
+      "name": "TN",
+      "short": "TN",
+      "category": "Noticias",
+      "country": "Argentina",
+      "epg": "TodoNoticias.ar",
+      "video": "cb12KmMMDJA",
+      "official": "https://www.youtube.com/@todonoticias/live"
     },
     {
       "id": "a24",
@@ -38,97 +26,77 @@
       "short": "A24",
       "category": "Noticias",
       "country": "Argentina",
-      "channel": "UCR9120YBAqMfntqgRTKmkjQ",
-      "official": "https://www.youtube.com/channel/UCR9120YBAqMfntqgRTKmkjQ/live",
-      "epg": "A24.ar"
+      "epg": "A24.ar",
+      "video": "ArKbAx1K-2U",
+      "official": "https://www.youtube.com/@A24com/live"
+    },
+    {
+      "id": "lnmas",
+      "name": "LN+",
+      "short": "LN+",
+      "category": "Noticias",
+      "country": "Argentina",
+      "epg": "LaNacionPlus.ar",
+      "video": "FEWZjXJ7M0c",
+      "official": "https://www.youtube.com/watch?v=FEWZjXJ7M0c"
     },
     {
       "id": "cronica",
       "name": "Crónica TV",
-      "short": "CRÓNICA",
+      "short": "CR",
       "category": "Noticias",
       "country": "Argentina",
-      "channel": "UCT7KFGv6s2a-rh2Jq8ZdM1g",
-      "official": "https://www.youtube.com/channel/UCT7KFGv6s2a-rh2Jq8ZdM1g/live",
-      "epg": "CronicaTV.ar"
+      "epg": "CronicaTV.ar",
+      "video": "hw4uHyct4vg",
+      "official": "https://www.youtube.com/@cronicatv/live"
     },
     {
-      "id": "lnmas",
-      "name": "La Nación",
-      "short": "LN+",
+      "id": "canal26",
+      "name": "Canal 26",
+      "short": "26",
       "category": "Noticias",
       "country": "Argentina",
-      "channel": "UCba3hpU7EFBSk817y9qZkiA",
-      "official": "https://www.youtube.com/channel/UCba3hpU7EFBSk817y9qZkiA/live",
-      "epg": "LaNacionPlus.ar"
+      "guide": "https://www.canal26.com/programacion-de-canal-26/",
+      "epg": "Canal26.ar",
+      "video": "dLekkWwTB7M",
+      "official": "https://www.youtube.com/watch?v=dLekkWwTB7M"
+    },
+    {
+      "id": "argentina12",
+      "name": "Argentina 12",
+      "category": "Noticias",
+      "short": "A12",
+      "country": "Argentina",
+      "video": "21UP3XoRIBU",
+      "official": "https://www.youtube.com/watch?v=21UP3XoRIBU"
     },
     {
       "id": "tvpublica",
-      "name": "Televisión Pública",
+      "name": "TV Pública",
       "short": "TVP",
       "category": "Aire",
       "country": "Argentina",
-      "channel": "UCs231K71Bnu5295_x0MB5Pg",
-      "official": "https://www.youtube.com/channel/UCs231K71Bnu5295_x0MB5Pg/live",
-      "epg": "TVPublica.ar"
+      "epg": "TVPublica.ar",
+      "video": "AeKp5wFkjNc",
+      "official": "https://www.youtube.com/watch?v=AeKp5wFkjNc"
     },
     {
-      "id": "canal10",
-      "name": "Canal 10 Córdoba",
-      "short": "10",
+      "id": "elnueve",
+      "name": "El Nueve",
       "category": "Aire",
+      "short": "9",
       "country": "Argentina",
-      "channel": "UCUzonpa3XKurQVycdMY70XQ",
-      "official": "https://www.youtube.com/channel/UCUzonpa3XKurQVycdMY70XQ/live"
-    },
-    {
-      "id": "deportv",
-      "name": "DeporTV",
-      "short": "DTV",
-      "category": "Deportes",
-      "country": "Argentina",
-      "channel": "UCSmh3DFxBwFurMttT60PQ1g",
-      "official": "https://www.youtube.com/channel/UCSmh3DFxBwFurMttT60PQ1g/live",
-      "hls": "https://5fb24b460df87.streamlock.net/live-cont.ar/deportv/playlist.m3u8",
-      "epg": "DeporTV.ar"
-    },
-    {
-      "id": "encuentro",
-      "name": "Encuentro",
-      "short": "E",
-      "category": "Cultura",
-      "country": "Argentina",
-      "channel": "UC1zLDoKL-eKmd_K7qkUZ-ow",
-      "official": "https://www.youtube.com/channel/UC1zLDoKL-eKmd_K7qkUZ-ow/live",
-      "epg": "Encuentro.ar"
-    },
-    {
-      "id": "pakapaka",
-      "name": "Pakapaka",
-      "short": "PAKA",
-      "category": "Infantil",
-      "country": "Argentina",
-      "channel": "UCVVNYxncuD4EfHpKDlPIYcQ",
-      "official": "https://www.youtube.com/channel/UCVVNYxncuD4EfHpKDlPIYcQ/live",
-      "epg": "Pakapaka.ar"
-    },
-    {
-      "id": "senado",
-      "name": "Senado TV",
-      "short": "S",
-      "category": "Institucional",
-      "country": "Argentina",
-      "channel": "UCStm2uvQKowSXrnCzTWAn6Q",
-      "official": "https://www.youtube.com/channel/UCStm2uvQKowSXrnCzTWAn6Q/live"
+      "video": "yGLVhAklLyM",
+      "official": "https://www.youtube.com/watch?v=yGLVhAklLyM"
     },
     {
       "id": "diputados",
       "name": "Diputados TV",
-      "short": "D",
+      "short": "DTV",
       "category": "Institucional",
       "country": "Argentina",
-      "channel": "UC5KfW9_wv4tqbIPgY8tMG-w",
-      "official": "https://www.youtube.com/channel/UC5KfW9_wv4tqbIPgY8tMG-w/live"
+      "video": "6Rx2CMf6QiU",
+      "official": "https://www.youtube.com/watch?v=6Rx2CMf6QiU"
     },
     {
       "id": "luzu",
@@ -158,35 +126,6 @@
       "official": "https://www.youtube.com/channel/UCUdOoVWuWmgo1wByzcsyKDQ/live"
     },
     {
-      "id": "tvunlp",
-      "name": "TV Universidad",
-      "short": "UNLP",
-      "category": "Cultura",
-      "country": "Argentina",
-      "hls": "https://stratus.stream.cespi.unlp.edu.ar/hls/tvunlp.m3u8",
-      "official": "https://tv.unlp.edu.ar/",
-      "epg": "TVUniversidad.ar"
-    },
-    {
-      "id": "cinear",
-      "name": "CINE.AR TV",
-      "short": "CINE.AR",
-      "category": "Cine",
-      "country": "Argentina",
-      "hls": "https://5fb24b460df87.streamlock.net/live-cont.ar/cinear/playlist.m3u8",
-      "official": "https://www.cine.ar/",
-      "epg": "CineAr.ar"
-    },
-    {
-      "id": "milenio",
-      "name": "Milenio Noticias",
-      "short": "MILENIO",
-      "category": "Noticias",
-      "country": "México",
-      "channel": "UCFxHplbcoJK9m70c4VyTIxg",
-      "official": "https://www.youtube.com/channel/UCFxHplbcoJK9m70c4VyTIxg/live"
-    },
-    {
       "id": "nmas",
       "name": "N+ FORO",
       "short": "N+",
@@ -203,15 +142,6 @@
       "country": "Colombia",
       "channel": "UCEJs1fTF3KszRJGxJY14VrA",
       "official": "https://www.youtube.com/channel/UCEJs1fTF3KszRJGxJY14VrA/live"
-    },
-    {
-      "id": "caracol",
-      "name": "Noticias Caracol",
-      "short": "CARACOL",
-      "category": "Noticias",
-      "country": "Colombia",
-      "channel": "UC2Xq2PK-got3Rtz9ZJ32hLQ",
-      "official": "https://www.youtube.com/channel/UC2Xq2PK-got3Rtz9ZJ32hLQ/live"
     },
     {
       "id": "rcn",
@@ -232,15 +162,6 @@
       "official": "https://www.youtube.com/channel/UCRsUoZYC1ULUspipMRnMhwg/live"
     },
     {
-      "id": "cnnes",
-      "name": "CNN en Español",
-      "short": "CNN",
-      "category": "Noticias",
-      "country": "Estados Unidos",
-      "channel": "UC_lEiu6917IJz03TnntWUaQ",
-      "official": "https://www.youtube.com/channel/UC_lEiu6917IJz03TnntWUaQ/live"
-    },
-    {
       "id": "univision",
       "name": "N+ Univision",
       "short": "UNIV.",
@@ -248,24 +169,6 @@
       "country": "Estados Unidos",
       "channel": "UC32TdiIsh_5X8tKr_9rKQyA",
       "official": "https://www.youtube.com/channel/UC32TdiIsh_5X8tKr_9rKQyA/live"
-    },
-    {
-      "id": "telemundo",
-      "name": "Noticias Telemundo",
-      "short": "TELE",
-      "category": "Noticias",
-      "country": "Estados Unidos",
-      "channel": "UCRwA1NUcUnwsly35ikGhp0A",
-      "official": "https://www.youtube.com/channel/UCRwA1NUcUnwsly35ikGhp0A/live"
-    },
-    {
-      "id": "abctv",
-      "name": "ABC TV Paraguay",
-      "short": "ABC",
-      "category": "Noticias",
-      "country": "Paraguay",
-      "channel": "UCEklbFbPoMaV1ciEb-0mAxg",
-      "official": "https://www.youtube.com/channel/UCEklbFbPoMaV1ciEb-0mAxg/live"
     },
     {
       "id": "telefuturo",
@@ -286,15 +189,6 @@
       "official": "https://www.youtube.com/channel/UCyoGb3SMlTlB8CLGVH4c8Rw/live"
     },
     {
-      "id": "reinoinfantil",
-      "name": "El Reino Infantil Live",
-      "short": "REINO",
-      "category": "Infantil",
-      "country": "Argentina",
-      "channel": "UCIvZt-Vuvk9MuCWxiSQyyuw",
-      "official": "https://www.youtube.com/channel/UCIvZt-Vuvk9MuCWxiSQyyuw/live"
-    },
-    {
       "id": "peppa",
       "name": "Peppa Pig Español Latino",
       "short": "PEPPA",
@@ -311,15 +205,6 @@
       "country": "España",
       "channel": "UCnB5W_ZJgiDFnklejRGADxw",
       "official": "https://www.youtube.com/channel/UCnB5W_ZJgiDFnklejRGADxw/live"
-    },
-    {
-      "id": "toycantando",
-      "name": "Toy Cantando",
-      "short": "TOY",
-      "category": "Infantil",
-      "country": "Colombia",
-      "channel": "UC2xjgvWb9cx5F637XjsUNxw",
-      "official": "https://www.youtube.com/channel/UC2xjgvWb9cx5F637XjsUNxw/live"
     }
   ]
 }
