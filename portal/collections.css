@@ -70,3 +70,8 @@
 .collection-intro.collection-abraham .collection-intro-art{object-position:64% 32%;opacity:1}
 .collection-intro.collection-abraham:after{background:linear-gradient(90deg,#16181c 5%,#16181cf5 28%,#16181cbb 44%,#16181c38 62%,transparent 82%),linear-gradient(0deg,#16181c55,transparent 34%)}
 @media(max-width:600px){.collection-intro.collection-abraham .collection-intro-art{object-position:68% 30%;opacity:.85}.collection-intro.collection-abraham:after{background:linear-gradient(90deg,#16181cf5,#16181c9e 54%,#16181c22),linear-gradient(0deg,#16181c77,transparent 40%)}}
+
+.collection-card.collection-rati .collection-art{object-fit:contain;background:#e8e5df}
+.collection-intro.collection-rati .collection-intro-art{object-position:55% center;opacity:1}
+.collection-intro.collection-rati:after{background:linear-gradient(90deg,#16181c 5%,#16181cf5 28%,#16181ca0 48%,#16181c20 70%,transparent 92%),linear-gradient(0deg,#16181c55,transparent 34%)}
+@media(max-width:600px){.collection-intro.collection-rati .collection-intro-art{object-position:60% center;opacity:.8}.collection-intro.collection-rati:after{background:linear-gradient(90deg,#16181cf5,#16181ca8 50%,#16181c22)}}
