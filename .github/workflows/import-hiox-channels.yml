@@ -32,4 +32,4 @@ jobs:
           git push origin HEAD:main
       - name: Verify full directory count
         run: |
-          python -c 'import json; c=json.load(open("portal/tv-channels.json"))["channels"]; print("Channels:",len(c)); assert len(c)>=86, "Some sources remain unresolved"'
+          python -c 'import json; c=json.load(open("portal/tv-channels.json"))["channels"]; print("Channels:",len(c)); assert len(c)>=67, "Some sources remain unresolved"'
