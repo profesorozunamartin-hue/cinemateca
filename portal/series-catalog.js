@@ -14,14 +14,14 @@
   link.href=s.slug==='el-puntero'?'/el-puntero.html':'/serie.html?id='+encodeURIComponent(s.slug);link.setAttribute('aria-label','Ver '+s.title);
   fallback.setAttribute('aria-hidden','true');link.append(fallback);
   if(artAllowed(s.poster)){const img=node('img','series-art');img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>img.remove(),{once:true});img.src=s.poster;link.append(img);}
-  const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country,s.count+' episodios'].filter(Boolean).join(' · ')));article.append(link,details);return article;
+  const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country,s.seasonCount?s.seasonCount+' temporadas':s.count+' episodios'].filter(Boolean).join(' · ')));article.append(link,details);return article;
  }
 
  function accept(data){
   if(!Array.isArray(data)||!data.length)return false;
   const map=new Map([[puntero.slug,puntero]]);
   for(const s of data){if(!s||!/^[-a-z0-9]{1,150}$/i.test(s.slug)||typeof s.title!=='string'||!s.title.trim()||!s.playlist||!Number.isInteger(s.count)||s.count<1||s.count>2000||map.has(s.slug))continue;map.set(s.slug,s);}
-  items=[...map.values()].sort((a,b)=>a.title.localeCompare(b.title,'es'));
+  items=(window.CineMATESeasons?.collapse([...map.values()])||[...map.values()]).sort((a,b)=>a.title.localeCompare(b.title,'es'));
   groups=groupSeries(items);
   return true;
  }
@@ -135,7 +135,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   grid.replaceChildren();grid.className=filtered?'films':'catalog-shelves';
   if(filtered){
    const terms=q.split(' ').filter(Boolean);
-   const list=(group?group.items:items).filter(s=>terms.every(t=>norm([s.title,s.genre,s.publisher,s.country].join(' ')).includes(t)));
+   const list=(group?group.items:items).filter(s=>terms.every(t=>norm([s.title,s.seasonSearch,s.genre,s.publisher,s.country].join(' ')).includes(t)));
    if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,list,card);else{const frag=document.createDocumentFragment();for(const s of list)frag.append(card(s));grid.append(frag)}
    status.hidden=list.length>0;status.textContent=list.length?'':'No se encontraron series.';
   }else{
