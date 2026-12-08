@@ -19,3 +19,9 @@
 @media(max-width:600px){.cinema .collection-home .shelf-rail,.cinema #collectionGrid .shelf-rail{grid-auto-columns:calc((100% - var(--rail-gap))/1.85);--rail-gap:13px}.collection-episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .cinema #grid > .collection-home{margin:0;min-width:0;gap:inherit}
+
+.cinema .collection-reference-note{color:var(--muted);font-size:15px;margin:0 0 20px}
+.collection-reference-layout{display:flex;gap:clamp(16px,3vw,36px);align-items:flex-start;margin:24px 0}
+.collection-reference-poster{width:min(30%,220px);aspect-ratio:2/3;object-fit:cover;border-radius:8px}
+.collection-reference-layout>div{flex:1;min-width:0}
+@media(max-width:600px){.collection-reference-poster{width:32%}}

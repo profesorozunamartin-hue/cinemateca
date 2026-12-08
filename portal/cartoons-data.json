@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "section": "infantil",
+      "slug": "lacartoons-162",
+      "title": "¡Oye, Arnold!",
+      "network": "Nickelodeon",
+      "year": 1996,
+      "count": 100,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/162",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-141",
+      "title": "Bob Esponja",
+      "network": "Nickelodeon",
+      "year": 0,
+      "count": 351,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/141",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-1",
+      "title": "2 Perros Tontos",
+      "network": "Cartoon Network",
+      "year": 1993,
+      "count": 12,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/1",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-268",
+      "title": "Dragon Quest",
+      "network": "Fox Kids",
+      "year": 1991,
+      "count": 0,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/268",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-261",
+      "title": "Los Centuriones",
+      "network": "Hanna-Barbera",
+      "year": 1986,
+      "count": 65,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/261",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-267",
+      "title": "101 Dálmatas",
+      "network": "Disney",
+      "year": 2018,
+      "count": 0,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/267",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-266",
+      "title": "El Gallo Claudio",
+      "network": "Warner Channel",
+      "year": 1946,
+      "count": 28,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/266",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-292",
+      "title": "Iron Man: La serie animada",
+      "network": "Marvel",
+      "year": 0,
+      "count": 26,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/292",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-275",
+      "title": "Super Agente Cobra",
+      "network": "Otros",
+      "year": 1982,
+      "count": 0,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/275",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-157",
+      "title": "Los Thornberrys",
+      "network": "Nickelodeon",
+      "year": 0,
+      "count": 75,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/157",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-391",
+      "title": "El espectacular Hombre Araña",
+      "network": "Marvel",
+      "year": 0,
+      "count": 26,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/391",
+      "poster": ""
+    },
+    {
+      "section": "infantil",
+      "slug": "lacartoons-170",
+      "title": "Los Vengadores: los héroes más poderosos del planeta",
+      "network": "Marvel",
+      "year": 0,
+      "count": 52,
+      "genre": "Dibujos clásicos",
+      "reference": true,
+      "source": "https://www.lacartoons.com/serie/170",
+      "poster": ""
+    }
+  ]
+}
