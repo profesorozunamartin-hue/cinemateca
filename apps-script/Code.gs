@@ -27,7 +27,7 @@ function setup(){
  sh.setFrozenRows(1);sh.setColumnWidths(1,FIELDS.length,145);sh.setColumnWidth(2,240);sh.setColumnWidth(7,340);sh.setColumnWidth(10,350);sh.setColumnWidth(12,350);
  sh.getRange('A2:B').setNumberFormat('@');sh.getRange('G2:L').setNumberFormat('@');
  sh.getRange('M2:O').setDataValidation(SpreadsheetApp.newDataValidation().requireCheckbox().build());
- sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['drive','archive','mega','dropbox','okru','tokyvideo'],true).setAllowInvalid(false).build());
+ sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['drive','archive','mega','dropbox','okru','tokyvideo','youtube'],true).setAllowInvalid(false).build());
  sh.getRange('Q2:Q').setNumberFormat('yyyy-mm-dd hh:mm');
  sh.getRange(1,1,sh.getMaxRows(),FIELDS.length).createFilter();
  }else ensurePlayerCover_(sh);
@@ -35,7 +35,7 @@ function setup(){
  ['CINEMATECA','Administración privada'],
  ['1','Subí videos MP4 a Películas y ejecutá importDrive desde Apps Script.'],
  ['2','Completá título, año, director, género, duración en minutos y sinopsis.'],
- ['3','provider: drive, archive, mega, dropbox, okru o tokyvideo. url: enlace público de archivo.'],
+ ['3','provider: drive, archive, mega, dropbox, okru, tokyvideo o youtube. url: enlace público de archivo.'],
  ['4','license y rightsSource: campos informativos opcionales.'],
  ['5','published: marcar para publicar; featured: destacar; channel: programar.'],
  ['6','Compartí únicamente los archivos autorizados como lector con enlace. No compartas esta hoja.'],
@@ -73,7 +73,7 @@ function issues_(m){
  const e=[],u=String(m.url||'');
  if(!String(m.title||'').trim())e.push('Falta título');
  if(!String(m.id||'').trim())e.push('Falta ID');
- const patterns={tokyvideo:/^https:\/\/www\.tokyvideo\.com\/embed\/[1-9]\d{0,14}$/,okru:/^https:\/\/(?:www\.)?ok\.ru\/(?:video|videoembed)\/[0-9]+\/?(?:\?[^#]*)?$/,drive:/^https:\/\/drive\.google\.com\/(?:file\/d\/[\w-]{10,}(?:[/?#]|$)|(?:open|uc)\?[^#]*\bid=[\w-]{10,})/,archive:/^https:\/\/archive\.org\/(?:details|embed)\/[\w.-]+\/?(?:\?[^#]*)?$|^https:\/\/archive\.org\/download\/.+\.(?:mp4|webm)(?:\?[^#]*)?$/i,mega:/^https:\/\/mega\.nz\/(?:file|embed)\/[\w-]+#[\w-]+$/,dropbox:/^https:\/\/(?:www\.)?dropbox\.com\/(?:s|scl\/fi)\/.+/};
+ const patterns={youtube:/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/,tokyvideo:/^https:\/\/www\.tokyvideo\.com\/embed\/[1-9]\d{0,14}$/,okru:/^https:\/\/(?:www\.)?ok\.ru\/(?:video|videoembed)\/[0-9]+\/?(?:\?[^#]*)?$/,drive:/^https:\/\/drive\.google\.com\/(?:file\/d\/[\w-]{10,}(?:[/?#]|$)|(?:open|uc)\?[^#]*\bid=[\w-]{10,})/,archive:/^https:\/\/archive\.org\/(?:details|embed)\/[\w.-]+\/?(?:\?[^#]*)?$|^https:\/\/archive\.org\/download\/.+\.(?:mp4|webm)(?:\?[^#]*)?$/i,mega:/^https:\/\/mega\.nz\/(?:file|embed)\/[\w-]+#[\w-]+$/,dropbox:/^https:\/\/(?:www\.)?dropbox\.com\/(?:s|scl\/fi)\/.+/};
  if(!https_(u)||!patterns[m.provider]||!patterns[m.provider].test(u))e.push('Enlace incompatible');
  if(m.poster&&!https_(m.poster))e.push('Afiche inválido');
  if(m.channel===true&&!(Number(m.duration)>0))e.push('Duración inválida');
@@ -109,8 +109,8 @@ function validateCatalog(){
 }
 
 function updateProviders_(sh,guide){
- sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['drive','archive','mega','dropbox','okru','tokyvideo'],true).setAllowInvalid(false).build());
- if(guide)guide.getRange('B4').setValue('provider: drive, archive, mega, dropbox, okru o tokyvideo. url: enlace público de archivo o video.');
+ sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['drive','archive','mega','dropbox','okru','tokyvideo','youtube'],true).setAllowInvalid(false).build());
+ if(guide)guide.getRange('B4').setValue('provider: drive, archive, mega, dropbox, okru, tokyvideo o youtube. url: enlace público de archivo o video.');
 }
 function upgradeProviders(){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
@@ -136,6 +136,7 @@ function installAdmin(){
 function normalizeLink_(raw){
  const u=String(raw||'').trim();if(!https_(u)||u.length>2000)return null;
  let m;
+ if((m=u.match(/^https:\/\/(?:www\.)?youtube\.com\/watch\?(?:[^#]*&)?v=([A-Za-z0-9_-]{11})(?:&[^#]*)?$/))||(m=u.match(/^https:\/\/(?:www\.)?youtube\.com\/embed\/([A-Za-z0-9_-]{11})\/?(?:\?[^#]*)?$/))||(m=u.match(/^https:\/\/youtu\.be\/([A-Za-z0-9_-]{11})\/?(?:\?[^#]*)?$/)))return {provider:'youtube',url:'https://www.youtube.com/watch?v='+m[1],id:m[1]};
  if((m=u.match(/^https:\/\/(?:www\.)?tokyvideo\.com\/(?:[a-z]{2}\/)?embed\/([1-9]\d{0,14})\/?(?:\?[^#]*)?$/i)))return {provider:'tokyvideo',url:'https://www.tokyvideo.com/embed/'+m[1],id:m[1]};
  if((m=u.match(/^https:\/\/(?:www\.)?tokyvideo\.com\/(?:([a-z]{2})\/)?video\/([a-z0-9][a-z0-9_-]{0,250})\/?(?:\?[^#]*)?$/i)))return {provider:'tokyvideo',url:'https://www.tokyvideo.com/'+(m[1]?m[1].toLowerCase()+'/':'')+'video/'+m[2],page:true};
  if((m=u.match(/^https:\/\/(?:www\.)?ok\.ru\/(?:video|videoembed)\/(\d+)\/?(?:\?[^#]*)?$/)))return {provider:'okru',url:'https://ok.ru/video/'+m[1],id:m[1]};
@@ -256,6 +257,7 @@ function doPost(e){
  try{
  if(upload){created=savePoster_(upload,m.id);m.poster=posterUrl_(created.getId());}
  const row=FIELDS.map(k=>typeof m[k]==='string'?safeText_(m[k]):m[k]??'');
+ if(link.provider==='youtube')updateProviders_(sh,sh.getParent().getSheetByName('Instrucciones'));
  if(link.provider==='tokyvideo'&&PropertiesService.getScriptProperties().getProperty('TOKYVIDEO_VALIDATION_V1')!=='1'){
   updateProviders_(sh,sh.getParent().getSheetByName('Instrucciones'));
   PropertiesService.getScriptProperties().setProperty('TOKYVIDEO_VALIDATION_V1','1');
@@ -668,4 +670,200 @@ function tmdbAutomation(){
   const result={ok:true,etapa:stage,publicadasRevisadas:pub,borradoresRevisados:drafts,caratulasActualizadas:changed,pendientesRevisadas:bankProcessed,publicadasPorRevisar:stage==='published'?remainingMovies(true).length:0,pendientesPorRevisar:stage==='discover'?0:remainingBank().length+remainingMovies(false).length,nuevasPendientes:added,repartosRevisados:castSync.checked,repartosActualizados:castSync.updated,...tmdbCastCoverage_()};
   console.log(JSON.stringify(result));return result;
  }finally{gate.releaseLock()}
+}
+
+
+// Selección cerrada de veinte películas argentinas publicadas en YouTube.
+const HIOX_ARGENTINAS=[
+  [
+    "La Tigra, Chaco",
+    "f2RJNwwcSeU",
+    75,
+    "Federico Godfrid, Juan Pablo Sasiaín",
+    "Drama"
+  ],
+  [
+    "Mochila de plomo",
+    "qFkRRODvqqU",
+    68,
+    "Darío Mascambroni",
+    "Drama, Suspenso"
+  ],
+  [
+    "Igual si llueve",
+    "W9kDo9RIqBw",
+    64,
+    "Fernando Gatti",
+    "Drama"
+  ],
+  [
+    "Tres D",
+    "3eJIyYrfXVI",
+    91,
+    "Rosendo Ruiz",
+    "Drama, Romance"
+  ],
+  [
+    "Infierno grande",
+    "iBA7qpePHFo",
+    74,
+    "Alberto Romero",
+    "Drama, Suspenso"
+  ],
+  [
+    "Expiación",
+    "3M7YuYNPGmY",
+    87,
+    "Raúl Perrone",
+    "Drama"
+  ],
+  [
+    "El cuento del tío",
+    "Xh6iW7g9x5w",
+    72,
+    "Nacho Guggiari",
+    "Comedia"
+  ],
+  [
+    "Traslasierra",
+    "8OjgvHxhMG8",
+    84,
+    "Juanpa Sasiaín",
+    "Drama"
+  ],
+  [
+    "Paula",
+    "k1PDQT88TZI",
+    93,
+    "Florencia Wehbe",
+    "Drama"
+  ],
+  [
+    "Anuncian sismos",
+    "t_N-XHQVmGw",
+    67,
+    "Caliri Marcow",
+    "Drama"
+  ],
+  [
+    "La máquina que escupe monstruos y la chica de mis sueños",
+    "DxjmITCyIT8",
+    87,
+    "",
+    "Ciencia ficción, Comedia"
+  ],
+  [
+    "Primero enero",
+    "nwJikb_SLmc",
+    59,
+    "Darío Mascambroni",
+    "Drama"
+  ],
+  [
+    "La estrella",
+    "L8L7R7DgO4Y",
+    64,
+    "",
+    "Drama"
+  ],
+  [
+    "Maturita",
+    "S6-OuCUrxGU",
+    75,
+    "Rosendo Ruiz",
+    "Drama"
+  ],
+  [
+    "Flipper",
+    "qY7wOb2ZeaI",
+    123,
+    "Matías Szulanski",
+    "Comedia, Policial"
+  ],
+  [
+    "Ahora y siempre",
+    "DtVyZ4IA1ME",
+    65,
+    "Rosendo Ruiz",
+    "Drama"
+  ],
+  [
+    "Mañana tal vez",
+    "Xph-QWdKaoU",
+    62,
+    "Florencia Wehbe",
+    "Drama"
+  ],
+  [
+    "Minievo",
+    "ymn5u3nhbdM",
+    62,
+    "Rosendo Ruiz",
+    "Aventuras, Fantasía"
+  ],
+  [
+    "El colchón",
+    "tkK1TbaETfg",
+    61,
+    "María Eugenia Verón",
+    "Comedia, Drama"
+  ],
+  [
+    "Historias de hotel",
+    "__6LrU854Z0",
+    70,
+    "Juanjo Martínez",
+    "Comedia"
+  ]
+];
+
+function hioxMatchMovie_(row){
+ const [title,video,duration,director]=row;
+ const names=new Set([tmdbFold_(title)]);
+ const search=tmdbRequest_('search/movie',{query:title,language:'es-AR',include_adult:'false',page:1});
+ const hits=(search.results||[]).filter(x=>Number.isInteger(x.id)&&(names.has(tmdbFold_(x.title))||names.has(tmdbFold_(x.original_title)))).slice(0,8);
+ const matches=[];
+ for(const hit of hits){
+  const info=tmdbDetails_(hit.id);
+  if(info.adult===true||!(info.production_countries||[]).some(c=>c.iso_3166_1==='AR')||!tmdbYear_(info.release_date))continue;
+  const dirs=tmdbDirectors_(info),expected=tmdbFold_(director);
+  if(expected){
+   const compatible=dirs.some(name=>{const n=tmdbFold_(name);return (' '+expected+' ').includes(' '+n+' ')||(' '+n+' ').includes(' '+expected+' ')||(expected.includes('sasiain')&&n.includes('sasiain'));});
+   if(!compatible)continue;
+  }
+  if(info.runtime&&Math.abs(Number(info.runtime)-duration)>20)continue;
+  matches.push(info);
+ }
+ return matches.length===1?matches[0]:null;
+}
+// Ejecutar manualmente en el proyecto existente. No altera fichas guardadas.
+function importarCineArgentinoHiox(){
+ const deadline=Date.now()+240000;
+ if(!PropertiesService.getScriptProperties().getProperty(TMDB_TOKEN_PROP))throw Error('TMDB no está configurado.');
+ const sh=sheet_();
+ {const lock=LockService.getScriptLock();lock.waitLock(30000);try{ensurePlayerCover_(sh);updateProviders_(sh,sh.getParent().getSheetByName('Instrucciones'));}finally{lock.releaseLock()}}
+ const report={publicadas:[],duplicadas:[],pendientes:[]};
+ for(const row of HIOX_ARGENTINAS){
+  const [title,video,duration,director,genre]=row,url='https://www.youtube.com/watch?v='+video;
+  if(Date.now()>deadline){report.pendientes.push({title,motivo:'Límite de ejecución; ejecutar nuevamente'});continue;}
+  if(rows_().some(x=>normalizeLink_(x.m.url)?.url===url)){report.duplicadas.push(title);continue;}
+  try{
+   const info=hioxMatchMovie_(row);
+   if(!info){report.pendientes.push({title,motivo:'No se encontró una ficha inequívoca en TMDB'});continue;}
+   const art=tmdbFromInfo_(info);
+   if(!art.poster||!art.cast?.length){report.pendientes.push({title,motivo:'Falta carátula HD o reparto en TMDB'});continue;}
+   const m={id:Utilities.getUuid(),title,year:tmdbYear_(info.release_date),director:tmdbDirectors_(info).join(', ')||director,genre:(info.genres||[]).map(g=>g.name).filter(Boolean).join(', ')||genre,duration,synopsis:String(info.overview||''),poster:art.poster,provider:'youtube',url,license:'',rightsSource:'',featured:false,published:true,channel:false,order:0,playerCover:true,expiresAt:''};
+   const issues=issues_(m);if(issues.length)throw Error(issues.join('; '));
+   const lock=LockService.getScriptLock();lock.waitLock(30000);
+   try{
+    const records=tmdbRecords_();
+    if(rows_().some(x=>normalizeLink_(x.m.url)?.url===url||tmdbSame_({...m,tmdbId:art.tmdbId},{...x.m,...tmdbPublicArt_(x.m,records)}))){report.duplicadas.push(title);continue;}
+    const record={...art,fingerprint:tmdbFingerprint_(m),posterAtSync:m.poster,state:art.backdrop?'complete':'partial',at:Date.now()};
+    tmdbPut_(tmdbSheet_(true),records,'movie:'+m.id,record);
+    sh.appendRow(FIELDS.map(k=>typeof m[k]==='string'?safeText_(m[k]):m[k]??''));
+    report.publicadas.push(title);
+   }finally{lock.releaseLock();}
+  }catch(e){report.pendientes.push({title,motivo:String(e.message||e)});}
+ }
+ console.log(JSON.stringify(report,null,2));return report;
 }
