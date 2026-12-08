@@ -8311,6 +8311,42 @@
         {}
       ],
       "source": "https://hiox.com.ar/tv/ver/zamba-todo-sobre-san-martin/"
+    },
+    {
+      "section": "documentales",
+      "slug": "borges-por-piglia",
+      "title": "Borges por Piglia",
+      "genre": "Literatura",
+      "publisher": "Ricardo Piglia · Biblioteca Nacional Mariano Moreno · TV Pública",
+      "count": 4,
+      "playlist": "PLZFywf-9AMzzgs1Y9yW2h61iNb7mTurnY",
+      "video": "",
+      "minutes": 0,
+      "image": "yelG-mQKnMc",
+      "episodes": [
+        {
+          "id": "yelG-mQKnMc",
+          "title": "¿Por qué Borges es un buen escritor?",
+          "minutes": 62
+        },
+        {
+          "id": "DM5uy4Ndt0E",
+          "title": "Memoria y violencia en Borges",
+          "minutes": 73
+        },
+        {
+          "id": "qp93XMyKcXM",
+          "title": "La biblioteca y el lector en Borges",
+          "minutes": 74
+        },
+        {
+          "id": "UeC1PJ1_2l8",
+          "title": "Historia y política en Borges",
+          "minutes": 76
+        }
+      ],
+      "source": "https://www.youtube.com/playlist?list=PLZFywf-9AMzzgs1Y9yW2h61iNb7mTurnY",
+      "synopsis": "En cuatro clases abiertas de 2013, Ricardo Piglia propone una lectura de Jorge Luis Borges a partir de su poética, la memoria, la violencia, la biblioteca, la historia y la política. Una coproducción de la Biblioteca Nacional Mariano Moreno y la TV Pública."
     }
   ]
 }
