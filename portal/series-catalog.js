@@ -27,7 +27,7 @@
  function render(){
   const q=norm(search.value),c=country.value,filtered=items.filter(s=>(!c||s.country===c)&&(!q||norm([s.title,s.genre,s.publisher,s.country].join(' ')).includes(q)));
   const frag=document.createDocumentFragment();for(const s of filtered)frag.append(card(s));grid.replaceChildren(frag);
-  if(loaded)status.textContent=filtered.length?filtered.length+' fichas de series y temporadas':'No se encontraron series.';
+  if(loaded){status.textContent=filtered.length?'':'No se encontraron series.';status.hidden=filtered.length>0;}
  }
  search.addEventListener('input',render);country.addEventListener('change',render);
  async function refresh(){
