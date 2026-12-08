@@ -1,5 +1,83 @@
 {
   "approvedMovieIds": [],
-  "programs": [],
+  "programs": [
+    {
+      "id": "noir-stranger",
+      "channel": "cm-noir",
+      "title": "El extraño (1946) · versión original",
+      "genre": "Cine negro",
+      "durationSeconds": 5698,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/The_stranger_%281946%29.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:The_stranger_(1946).webm",
+      "license": "Dominio público según Wikimedia Commons (EE. UU.)",
+      "linearApproved": true
+    },
+    {
+      "id": "noir-detour",
+      "channel": "cm-noir",
+      "title": "Desvío (1945) · versión original",
+      "genre": "Cine negro",
+      "durationSeconds": 4079,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Detour_%281945%29_by_Edgar_G._Ulmer.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:Detour_(1945)_by_Edgar_G._Ulmer.webm",
+      "license": "Dominio público según Wikimedia Commons (EE. UU.)",
+      "linearApproved": true
+    },
+    {
+      "id": "western-angel",
+      "channel": "cm-select",
+      "title": "El ángel y el pistolero (1947) · versión original",
+      "genre": "Western",
+      "durationSeconds": 5974,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Angel_and_the_Badman_%281947%29.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:Angel_and_the_Badman_(1947).webm",
+      "license": "Dominio público según Wikimedia Commons",
+      "linearApproved": true
+    },
+    {
+      "id": "western-train",
+      "channel": "cm-select",
+      "title": "Asalto y robo de un tren (1903) · cine mudo",
+      "genre": "Western",
+      "durationSeconds": 808,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/The_Great_Train_Robbery_%281903%29.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903).webm",
+      "license": "Dominio público",
+      "linearApproved": true
+    },
+    {
+      "id": "kids-zenon",
+      "channel": "cm-kids",
+      "title": "La Granja de Zenón · maratón de canciones",
+      "genre": "Infantil",
+      "durationSeconds": 3360,
+      "url": "https://www.youtube.com/watch?v=MQzESHwcfv4",
+      "source": "https://www.youtube.com/watch?v=MQzESHwcfv4",
+      "license": "Reproductor oficial de El Reino Infantil; bloque editorial de 56 minutos",
+      "linearApproved": true
+    },
+    {
+      "id": "kids-cleo",
+      "channel": "cm-kids",
+      "title": "Cleo y Cuquín · canciones infantiles",
+      "genre": "Infantil",
+      "durationSeconds": 1800,
+      "url": "https://www.youtube.com/watch?v=rtejSq0VCGo",
+      "source": "https://www.youtube.com/watch?v=rtejSq0VCGo",
+      "license": "Reproductor oficial de El Reino Infantil; bloque editorial de 30 minutos",
+      "linearApproved": true
+    },
+    {
+      "id": "kids-llamigos",
+      "channel": "cm-kids",
+      "title": "Caminandes: Llamigos · Blender",
+      "genre": "Infantil",
+      "durationSeconds": 150,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+      "license": "CC BY 3.0 — Blender; https://creativecommons.org/licenses/by/3.0/",
+      "linearApproved": true
+    }
+  ],
   "notes": "Approved movie IDs or programs with linearApproved:true, channel (cm-noir/cm-kids/cm-docs/cm-select), title, url and actual durationSeconds. Public official YouTube embeds remain controlled by the original publisher; do not proxy or retransmit."
 }
