@@ -123,7 +123,11 @@ function play(m,offset=0,navigate=true){
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function searchText(value){return normalize(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
 function movieCast(m){
- return (Array.isArray(m?.cast)?m.cast:[]).filter(a=>a&&Number.isSafeInteger(Number(a.id))&&Number(a.id)>0&&typeof a.name==='string'&&a.name.trim()).map(a=>({id:String(a.id),name:a.name.trim(),photo:typeof a.photo==='string'&&/^https:\/\/image\.tmdb\.org\/t\/p\/w185\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(a.photo)?a.photo:''}));
+ return (Array.isArray(m?.cast)?m.cast:[]).filter(a=>a&&Number.isSafeInteger(Number(a.id))&&Number(a.id)>0&&typeof a.name==='string'&&a.name.trim()).map(a=>{
+  const automatic=typeof a.photo==='string'&&/^https:\/\/image\.tmdb\.org\/t\/p\/w185\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(a.photo)?a.photo:'';
+  const manual=typeof a.manualPhoto==='string'&&a.manualPhoto.length<=2000&&/^https:\/\/[a-z0-9.-]+(?::443)?(?:[/?#]|$)/i.test(a.manualPhoto)&&!/[\\\s]/.test(a.manualPhoto)?a.manualPhoto:'';
+  return {id:String(a.id),name:a.name.trim(),photo:manual||automatic,manualPhoto:manual,automatic};
+ });
 }
 function matchesSearch(m,query){
  const terms=searchText(query).split(/\s+/).filter(Boolean);
@@ -134,7 +138,7 @@ function actorIndex(source){
  const people=new Map();
  for(const m of source)for(const a of movieCast(m)){
   let p=people.get(a.id);if(!p){p={...a,films:new Map()};people.set(a.id,p)}
-  if(!p.photo&&a.photo)p.photo=a.photo;
+  if(a.manualPhoto&&!p.manualPhoto){p.manualPhoto=a.manualPhoto;p.photo=a.manualPhoto}if(!p.automatic&&a.automatic)p.automatic=a.automatic;if(!p.photo&&a.photo)p.photo=a.photo;
   p.films.set(String(m.id),m);
  }
  return people;
@@ -147,7 +151,7 @@ function findActors(source,query,all=false){
 function actorPortrait(a){
  const portrait=el('span',null,'cm-actor-portrait'),initials=el('span',a.name.split(/\s+/).slice(0,2).map(n=>n[0]).join(''),'cm-actor-initials');
  portrait.append(initials);
- if(a.photo){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=a.photo;img.onerror=()=>img.remove();portrait.append(img)}
+ if(a.photo){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.src=a.photo;img.onerror=()=>{if(a.manualPhoto&&a.automatic&&img.src!==a.automatic)img.src=a.automatic;else img.remove()};portrait.append(img)}
  return portrait;
 }
 // Reuse stored TMDB credits and the existing actor filmography dialog.

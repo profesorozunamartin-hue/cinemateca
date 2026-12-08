@@ -219,6 +219,7 @@ function doPost(e){
  if(body.action==='list')return adminJson_(tmdbAdminList_());
  if(body.action==='tmdbBootstrap')return adminJson_(tmdbBootstrap_(body));
  if(body.action==='tmdbPreview')return adminJson_(tmdbPreview_(body.bankId));
+ if(body.action==='actorPhoto')return adminJson_(actorPhotoSave_(body));
  if(body.action==='discover')return adminJson_({ok:true,...discover_(body.url)});
  if(!['save','delete'].includes(body.action))throw Error('Acción inválida');
  // Resolve a public Tokyvideo page before acquiring the spreadsheet lock.
@@ -281,7 +282,7 @@ function savePoster_(bytes,movieId){
 function posterResponse_(id){
  try{
  id=String(id||'');if(!/^[\w-]{10,120}$/.test(id))throw Error('Imagen no disponible');
- const url=posterUrl_(id);if(!publicCatalog_().some(m=>m.poster===url))throw Error('Imagen no disponible');
+ const url=posterUrl_(id);if(!publicCatalog_().some(m=>m.poster===url||m.cast?.some(a=>a.manualPhoto===url)))throw Error('Imagen no disponible');
  const folderId=PropertiesService.getScriptProperties().getProperty('POSTERS_ID'),file=DriveApp.getFileById(id),parents=file.getParents();let allowed=false;
  while(parents.hasNext()){if(parents.next().getId()===folderId){allowed=true;break}}
  if(!allowed||file.getMimeType()!=='image/jpeg'||file.getSize()>975000||file.isTrashed())throw Error('Imagen no disponible');
@@ -328,8 +329,9 @@ function tmdbPublicArt_(m,records){
  const fp=tmdbFingerprint_(m),data=records.get('movie:'+m.id)?.data,castRecord=records.get('cast:'+m.id)?.data;
  const art=data?.fingerprint===fp?data:{};
  const cast=castRecord?.fingerprint===fp&&Array.isArray(castRecord.cast)&&castRecord.cast.length?castRecord.cast:art.cast;
- return {...(art.tmdbId?{tmdbId:art.tmdbId}:{}),...(tmdbSafeArt_(art.backdrop,'w1280')?{backdrop:art.backdrop}:{}),...(Array.isArray(cast)?{cast:tmdbCleanCast_(cast)}:{})};
+ return {...(art.tmdbId?{tmdbId:art.tmdbId}:{}),...(tmdbSafeArt_(art.backdrop,'w1280')?{backdrop:art.backdrop}:{}),...(Array.isArray(cast)?{cast:tmdbCleanCast_(cast).map(a=>{const manual=records.get('person:'+a.id)?.data?.photo;return actorPhotoSafe_(manual)?{...a,manualPhoto:manual}:a})}:{})};
 }
+function actorPhotoSafe_(url){return typeof url==='string'&&url.length<=2000&&https_(url)}
 function tmdbCleanCast_(list){
  const seen=new Set(),out=[];
  for(const a of Array.isArray(list)?list:[]){
@@ -340,6 +342,26 @@ function tmdbCleanCast_(list){
  }
  return out;
 }
+// Store manual portraits independently from TMDB movie data.
+function actorPhotoSave_(body){
+ const id=Number(body.id),mode=body.mode;
+ if(!Number.isSafeInteger(id)||id<=0)throw Error('Actor inválido.');
+ if(!['upload','url','remove'].includes(mode))throw Error('Acción inválida.');
+ const bytes=mode==='upload'?parsePoster_(body.photoData):null;
+ const external=mode==='url'?String(body.photo||'').trim():'';
+ if(mode==='url'&&(!actorPhotoSafe_(external)||/^https:\/\/(?:www\.)?cinemateca\.pages\.dev(?::443)?(?:[/?#]|$)/i.test(external)))throw Error('Ingresá una URL HTTPS pública de imagen externa.');
+ const lock=LockService.getScriptLock();lock.waitLock(30000);
+ try{
+  const map=tmdbRecords_(),now=Date.now();
+  if(!rows_().some(({m})=>m.published===true&&!issues_(m).length&&(!m.expiresAt||m.expiresAt.getTime()>now)&&tmdbPublicArt_(m,map).cast?.some(a=>a.id===id)))throw Error('El actor no tiene películas publicadas.');
+  let created=null,photo=external;
+  try{
+   if(bytes){created=savePoster_(bytes,'actor-'+id);photo=posterUrl_(created.getId())}
+   tmdbPut_(tmdbSheet_(true),map,'person:'+id,{photo,updatedAt:Date.now()});
+  }catch(err){if(created)try{created.setTrashed(true)}catch(_){}throw err}
+  return {ok:true,id,manualPhoto:photo};
+ }finally{lock.releaseLock()}
+}
 function tmdbCast_(info){
  return tmdbCleanCast_((info.credits?.cast||info.cast||[]).map(a=>({id:a.id,name:a.name,photo:tmdbImageUrl_(a.profile_path,'w185')})));
 }
@@ -348,7 +370,7 @@ function tmdbPending_(records){
 }
 function tmdbAdminList_(){
  const p=PropertiesService.getScriptProperties(),records=tmdbRecords_(),movies=rows_().map(({m})=>({...m,...tmdbPublicArt_(m,records)}));
- return {ok:true,posterUploads:true,playerCoverSupported:true,movies,pending:tmdbPending_(records),tmdbAutomation:{configured:!!p.getProperty(TMDB_TOKEN_PROP),active:p.getProperty(TMDB_TRIGGER_PROP)==='1',seeded:p.getProperty('TMDB_BANK_SEEDED')==='1'}};
+ return {ok:true,posterUploads:true,actorPhotosSupported:true,playerCoverSupported:true,movies,pending:tmdbPending_(records),tmdbAutomation:{configured:!!p.getProperty(TMDB_TOKEN_PROP),active:p.getProperty(TMDB_TRIGGER_PROP)==='1',seeded:p.getProperty('TMDB_BANK_SEEDED')==='1'}};
 }
 function tmdbBootstrap_(body){
  const p=PropertiesService.getScriptProperties(),token=String(body.token||'').trim();

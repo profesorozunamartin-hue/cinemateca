@@ -7,7 +7,7 @@ export async function onRequestPost({request,env}){
  const len=Number(request.headers.get('content-length')||0);if(len>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const raw=await request.text();if(raw.length>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const data=JSON.parse(raw);if(typeof data.key!=='string'||data.key.length>100)return reply({ok:false,error:'Clave incorrecta'},401);
- if(!['list','discover','save','delete','tmdbPreview'].includes(data.action))return reply({ok:false,error:'Acción inválida'},400);
+ if(!['list','discover','save','delete','tmdbPreview','actorPhoto'].includes(data.action))return reply({ok:false,error:'Acción inválida'},400);
  const forward=async payload=>{
   const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),redirect:'follow'});
   if(!r.ok)throw Error('Apps Script no disponible');
@@ -28,7 +28,7 @@ export async function onRequestPost({request,env}){
   result.pending=[...BANK.map(m=>persisted.get(m.bankId)||m),...[...persisted.values()].filter(m=>!BANK.some(b=>b.bankId===m.bankId))];
   result.tmdbAutomation=result.tmdbAutomation||{configured:false,active:false,upgradeRequired:true};
  }
- if(result.ok&&['save','delete'].includes(data.action)){
+ if(result.ok&&['save','delete','actorPhoto'].includes(data.action)){
   try{await caches.default.delete(new Request(new URL('/api/catalog',request.url).href,{method:'GET'}))}catch{}
  }
  return reply(result,result.ok?200:400);
