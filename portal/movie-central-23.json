@@ -1,0 +1,260 @@
+{
+  "playlist": "https://www.youtube.com/playlist?list=PLE-F9hLrTNLafdu0nUt3mudcamcpOtBDY",
+  "publisher": "UCQJZ7iNyu1wBhwmkfB9lS5g",
+  "checkedAt": "2026-12-08T19:16:09.934865+00:00",
+  "movies": [
+    {
+      "position": 1,
+      "playlistTitle": "Hasta el Último Momento",
+      "durationSeconds": 5414,
+      "suggestedTitle": "Hasta el último momento",
+      "genre": "Drama",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 2,
+      "playlistTitle": "El Superagente 86 ¡Otra vez!",
+      "durationSeconds": 5635,
+      "suggestedTitle": "El superagente 86, ¡otra vez!",
+      "genre": "Comedia, Acción",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 3,
+      "playlistTitle": "Los Chicos del Maíz",
+      "durationSeconds": 5484,
+      "suggestedTitle": "Los chicos del maíz",
+      "genre": "Terror",
+      "status": "ready",
+      "video": "Qleg-A8cW6s",
+      "url": "https://www.youtube.com/watch?v=Qleg-A8cW6s",
+      "sourceTitle": "Los Chicos del Maíz – Película de Terror Clásico Completa",
+      "title": "Los chicos del maíz",
+      "year": 1984,
+      "director": "Fritz Kiersch",
+      "castHint": "Peter Horton, Linda Hamilton, John Franklin, Courtney Gains",
+      "license": "Distribución declarada por Movie Central: Great Movies / Cinema Group. All rights reserved",
+      "rightsSource": "https://www.youtube.com/watch?v=Qleg-A8cW6s",
+      "embedding": "oEmbed confirmed; actual playback not tested"
+    },
+    {
+      "position": 4,
+      "playlistTitle": "AMANECER NEGRO",
+      "durationSeconds": 6139,
+      "suggestedTitle": "Amanecer negro",
+      "genre": "Acción",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 5,
+      "playlistTitle": "Lejos de Casa",
+      "durationSeconds": 5289,
+      "suggestedTitle": "Lejos de casa",
+      "genre": "Suspenso",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 6,
+      "playlistTitle": "Lo Hallaron Moribundo y el Desierto Cambió su Destino",
+      "durationSeconds": 3889,
+      "suggestedTitle": "",
+      "genre": "Western",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 7,
+      "playlistTitle": "El Secreto de Mi Vecino",
+      "durationSeconds": 6087,
+      "suggestedTitle": "El secreto de mi vecino",
+      "genre": "Comedia, Drama",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 8,
+      "playlistTitle": "Implicación Criminal",
+      "durationSeconds": 5667,
+      "suggestedTitle": "Implicación criminal",
+      "genre": "Crimen, Drama",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 9,
+      "playlistTitle": "Desde los Ojos de un Desconocido",
+      "durationSeconds": 5664,
+      "suggestedTitle": "Desde los ojos de un desconocido",
+      "genre": "Suspenso",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 10,
+      "playlistTitle": "Tras la Tormenta",
+      "durationSeconds": 6189,
+      "suggestedTitle": "Tras la tormenta",
+      "genre": "Acción, Suspenso",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 11,
+      "playlistTitle": "Mi padre es un héroe",
+      "durationSeconds": 6287,
+      "suggestedTitle": "Mi padre es un héroe",
+      "genre": "Acción",
+      "status": "ready",
+      "video": "x_nPYTfG-t4",
+      "url": "https://www.youtube.com/watch?v=x_nPYTfG-t4",
+      "sourceTitle": "Mi padre es un héroe | Película completa de acción FULL HD",
+      "title": "Mi padre es un héroe",
+      "year": 1995,
+      "director": "Corey Yuen",
+      "castHint": "Jet Li, Anita Mui, Miao Xie",
+      "license": "Distribución declarada por Movie Central: Great Movies. All rights reserved",
+      "rightsSource": "https://www.youtube.com/watch?v=x_nPYTfG-t4",
+      "embedding": "oEmbed confirmed; actual playback not tested"
+    },
+    {
+      "position": 12,
+      "playlistTitle": "MARY ESTÁ DE REGRESO",
+      "durationSeconds": 6304,
+      "suggestedTitle": "Mary está de regreso",
+      "genre": "Comedia, Romance",
+      "status": "unresolved",
+      "reason": "No unique exact title in playlist"
+    },
+    {
+      "position": 13,
+      "playlistTitle": "La Cinta de Alex",
+      "durationSeconds": 6568,
+      "suggestedTitle": "La cinta de Alex",
+      "genre": "Familiar",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 14,
+      "playlistTitle": "Una Hija Americana",
+      "durationSeconds": 5480,
+      "suggestedTitle": "Una hija americana",
+      "genre": "Drama",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 15,
+      "playlistTitle": "Honor Vs Traición",
+      "durationSeconds": 5287,
+      "suggestedTitle": "Código de honor",
+      "genre": "Acción",
+      "status": "unresolved",
+      "reason": "No unique exact title in playlist"
+    },
+    {
+      "position": 16,
+      "playlistTitle": "Los Dalton: Una Aventura Del Oeste",
+      "durationSeconds": 4818,
+      "suggestedTitle": "Los Dalton",
+      "genre": "Western",
+      "status": "ready",
+      "video": "uGC6vXUGAbc",
+      "url": "https://www.youtube.com/watch?v=uGC6vXUGAbc",
+      "sourceTitle": "Los Dalton: Una Aventura Del Oeste Completa En Español Latino",
+      "title": "Los Dalton",
+      "year": 2020,
+      "director": "Christopher Forbes",
+      "castHint": "William Adams, Jezibell Anat, Gunner Bridger",
+      "license": "Distribución declarada por Movie Central: Great Movies. All rights reserved",
+      "rightsSource": "https://www.youtube.com/watch?v=uGC6vXUGAbc",
+      "embedding": "oEmbed confirmed; actual playback not tested"
+    },
+    {
+      "position": 17,
+      "playlistTitle": "El Cazador de Recompensas",
+      "durationSeconds": 8374,
+      "suggestedTitle": "El cazador de recompensas",
+      "genre": "Western",
+      "status": "ready",
+      "video": "NKZGzwl5Syw",
+      "url": "https://www.youtube.com/watch?v=NKZGzwl5Syw",
+      "sourceTitle": "El Cazador de Recompensas – Película del Oeste Completa en Español Latino",
+      "title": "El cazador de recompensas",
+      "year": 2020,
+      "director": "Michael Feifer",
+      "castHint": "Val Kilmer, AnnaLynne McCord, Neal Bledsoe",
+      "license": "Distribución declarada por Movie Central: Great Movies. All rights reserved",
+      "rightsSource": "https://www.youtube.com/watch?v=NKZGzwl5Syw",
+      "embedding": "oEmbed confirmed; actual playback not tested"
+    },
+    {
+      "position": 18,
+      "playlistTitle": "Heatseeker",
+      "durationSeconds": 5486,
+      "suggestedTitle": "Heatseeker",
+      "genre": "Acción, Ciencia ficción",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 19,
+      "playlistTitle": "El Otro Lado Del Infierno",
+      "durationSeconds": 8962,
+      "suggestedTitle": "El otro lado del infierno",
+      "genre": "Drama",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 20,
+      "playlistTitle": "Evolver: Pesadilla Virtual",
+      "durationSeconds": 5503,
+      "suggestedTitle": "Evolver: Pesadilla virtual",
+      "genre": "Acción, Terror",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 21,
+      "playlistTitle": "Splat (Spanish)",
+      "durationSeconds": 5724,
+      "suggestedTitle": "Splat",
+      "genre": "Familiar",
+      "status": "unresolved",
+      "reason": "Publisher or title mismatch"
+    },
+    {
+      "position": 22,
+      "playlistTitle": "Le Propuso Matrimonio el Mismo Día que la Conoció",
+      "durationSeconds": 6086,
+      "suggestedTitle": "",
+      "genre": "Romance",
+      "status": "unresolved",
+      "reason": "Individual distribution license not found",
+      "video": "8mT6OquH-3k"
+    },
+    {
+      "position": 23,
+      "playlistTitle": "Pasaron de Perseguir Forajidos a Convertirse en los Más Buscados",
+      "durationSeconds": 4818,
+      "suggestedTitle": "",
+      "genre": "Western",
+      "status": "ready",
+      "video": "b9Xhx8Tw-5g",
+      "url": "https://www.youtube.com/watch?v=b9Xhx8Tw-5g",
+      "sourceTitle": "Pasaron de Perseguir Forajidos a Convertirse en los Más Buscados | Película del Oeste",
+      "title": "Del otro lado de la ley",
+      "year": 2020,
+      "director": "Christopher Forbes",
+      "castHint": "William Adams, Jezibell Anat, Gunner Bridger",
+      "license": "Distribución declarada por Movie Central: Great Movies. All rights reserved",
+      "rightsSource": "https://www.youtube.com/watch?v=b9Xhx8Tw-5g",
+      "embedding": "oEmbed confirmed; actual playback not tested"
+    }
+  ]
+}
