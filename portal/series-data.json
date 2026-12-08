@@ -1258,6 +1258,243 @@
           "minutes": 52
         }
       ]
+    },
+    {
+      "slug": "verano-del-98-temporada-3",
+      "title": "Verano del 98 · Temporada 3",
+      "count": 225,
+      "genre": "Telenovela juvenil",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGtIOhVpCuU_5SuuU7-Gh3c9",
+      "poster": "https://i.ytimg.com/vi/39kGbLZSDL8/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/verano-del-98-temporada-3/",
+      "episodes": [
+        {
+          "id": "39kGbLZSDL8",
+          "minutes": 33
+        }
+      ]
+    },
+    {
+      "slug": "los-unicos-temporada-1",
+      "title": "Los Únicos · Temporada 1",
+      "count": 190,
+      "genre": "Comedia · Acción",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxLOMgYjoD3qdoJnxoDio6Xl",
+      "poster": "https://i.ytimg.com/vi/lqBR3eq-_90/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/los-unicos-temporada-1/",
+      "episodes": [
+        {
+          "id": "lqBR3eq-_90",
+          "minutes": 54
+        }
+      ]
+    },
+    {
+      "slug": "alguien-que-me-quiera",
+      "title": "Alguien que me quiera",
+      "count": 187,
+      "genre": "Telenovela",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKeDnvZCQIs8l1zUil-4RTI",
+      "poster": "https://i.ytimg.com/vi/xP4TJI4alew/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/alguien-que-me-quiera/",
+      "episodes": [
+        {
+          "id": "xP4TJI4alew",
+          "minutes": 68
+        }
+      ]
+    },
+    {
+      "slug": "somos-familia",
+      "title": "Somos familia",
+      "count": 185,
+      "genre": "Telenovela",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGtz_LPDnSWJNuupbTczzPSE",
+      "poster": "https://i.ytimg.com/vi/RgFUIcbS_OA/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/somos-familia/",
+      "episodes": [
+        {
+          "id": "RgFUIcbS_OA",
+          "minutes": 51
+        }
+      ]
+    },
+    {
+      "slug": "senores-papis",
+      "title": "Señores papis",
+      "count": 184,
+      "genre": "Comedia",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGuFpDZkHUyeAM0lsJbqqIwW",
+      "poster": "https://i.ytimg.com/vi/fcHu2lEpfvw/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/senores-papis/",
+      "episodes": [
+        {
+          "id": "fcHu2lEpfvw",
+          "minutes": 59
+        }
+      ]
+    },
+    {
+      "slug": "celeste-siempre-celeste",
+      "title": "Celeste, siempre Celeste",
+      "count": 182,
+      "genre": "Telenovela",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGucA786H6AZImjDaqAkDYy2",
+      "poster": "https://i.ytimg.com/vi/4fhc9S3IAkw/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/celeste-siempre-celeste/",
+      "episodes": [
+        {
+          "id": "4fhc9S3IAkw",
+          "minutes": 45
+        }
+      ]
+    },
+    {
+      "slug": "malparida",
+      "title": "Malparida",
+      "count": 181,
+      "genre": "Telenovela · Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxIzU_zp-trlSyC_-OOGpZ-D",
+      "poster": "https://i.ytimg.com/vi/xu_ElK4F-A0/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/malparida/",
+      "episodes": [
+        {
+          "id": "xu_ElK4F-A0",
+          "minutes": 50
+        }
+      ]
+    },
+    {
+      "slug": "guapas",
+      "title": "Guapas",
+      "count": 173,
+      "genre": "Comedia dramática",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxJgy3EiW64iUoBav1DLw-9m",
+      "poster": "https://i.ytimg.com/vi/iifMrcUak8A/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/guapas/",
+      "episodes": [
+        {
+          "id": "iifMrcUak8A",
+          "minutes": 57
+        }
+      ]
+    },
+    {
+      "slug": "mujeres-de-nadie-temporada-2",
+      "title": "Mujeres de nadie · Temporada 2",
+      "count": 170,
+      "genre": "Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxJkIzBZc6LSD_XR3YzLST81",
+      "poster": "https://i.ytimg.com/vi/xggGzqkOtnI/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/mujeres-de-nadie-temporada-2/",
+      "episodes": [
+        {
+          "id": "xggGzqkOtnI",
+          "minutes": 54
+        }
+      ]
+    },
+    {
+      "slug": "franco-buenaventura-el-profe",
+      "title": "Franco Buenaventura, el profe",
+      "count": 169,
+      "genre": "Telenovela",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGsMajHypwVq6MFh4AgoaBjQ",
+      "poster": "https://i.ytimg.com/vi/Vk-1xk4m4x4/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/franco-buenaventura-el-profe/",
+      "episodes": [
+        {
+          "id": "Vk-1xk4m4x4",
+          "minutes": 45
+        }
+      ]
+    },
+    {
+      "slug": "verano-del-98-temporada-2",
+      "title": "Verano del 98 · Temporada 2",
+      "count": 166,
+      "genre": "Telenovela juvenil",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGtTW5PAxbjjNKVQI5AgLwl2",
+      "poster": "https://i.ytimg.com/vi/DSeF3cqRQNM/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/verano-del-98-temporada-2/",
+      "episodes": [
+        {
+          "id": "DSeF3cqRQNM",
+          "minutes": 43
+        }
+      ]
+    },
+    {
+      "slug": "media-falta",
+      "title": "Media falta",
+      "count": 153,
+      "genre": "Telenovela juvenil",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKP8nD-sas5XID2BZ9Mw8ej",
+      "poster": "https://i.ytimg.com/vi/lopJmPdx9wo/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/media-falta/",
+      "episodes": [
+        {
+          "id": "lopJmPdx9wo",
+          "minutes": 37
+        }
+      ]
+    },
+    {
+      "slug": "viudas-e-hijos-del-rock-roll",
+      "title": "Viudas e hijos del Rock & Roll",
+      "count": 152,
+      "genre": "Telecomedia",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGtjDNz0P0HxGtSRLEAc-dzV",
+      "poster": "https://i.ytimg.com/vi/rurV8ov7n1g/hqdefault.jpg",
+      "source": "https://hiox.com.ar/tv/ver/viudas-e-hijos-del-rock-roll/",
+      "episodes": [
+        {
+          "id": "rurV8ov7n1g",
+          "minutes": 67
+        }
+      ]
+    },
+    {
+      "slug": "hombres-de-honor",
+      "title": "Hombres de honor",
+      "count": 152,
+      "genre": "Telenovela · Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxLFjYxMJv6XZ_DoD7Qw9VwW",
+      "poster": "",
+      "source": "https://hiox.com.ar/tv/ver/hombres-de-honor/",
+      "episodes": [
+        {
+          "minutes": 55
+        }
+      ]
     }
   ]
 }
