@@ -1,38 +1,153 @@
 'use strict';
 (()=>{
- const grid=document.getElementById('grid'),status=document.getElementById('seriesStatus'),search=document.getElementById('seriesSearch'),country=document.getElementById('seriesCountry');
+ const elId=id=>document.getElementById(id),grid=elId('grid'),status=elId('seriesStatus'),search=elId('seriesSearch'),back=elId('seriesBack'),heading=elId('seriesHeading');
  const puntero={slug:'el-puntero',title:'El puntero',country:'Argentina',genre:'Drama político',publisher:'eltrece',count:39,poster:'https://www.eltrecetv.com.ar/resizer/v2/el-puntero-3NHJTBVVRFAIPOOBQ23DCBZ4ZQ.jpg?auth=12fd87f4b69a94f7fe25f1b928cc9a92f68dabdddb254a3cf6ce6c3d8fb94897&width=767'};
- let items=[puntero],loaded=false;
- const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ let items=[puntero],loaded=false,activeGroup='',groups=[],shelfObserver=null,shelfPreloadObserver=null,rowObserver=null;
+ const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap(),revealedShelves=new Set();
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const artAllowed=url=>url===puntero.poster||/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/(?:hqdefault|mqdefault)\.jpg$/.test(url||'');
+ function el(tag,text,cls){return node(tag,cls,text);}
  function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
  function card(s){
   const article=node('article','film'),link=node('a','poster'),fallback=node('span','series-fallback',s.title);
   link.href=s.slug==='el-puntero'?'/el-puntero.html':'/serie.html?id='+encodeURIComponent(s.slug);link.setAttribute('aria-label','Ver '+s.title);
   fallback.setAttribute('aria-hidden','true');link.append(fallback);
   if(artAllowed(s.poster)){const img=node('img','series-art');img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>img.remove(),{once:true});img.src=s.poster;link.append(img);}
-  const mate=node('img','series-mate');mate.src='/mate-transparent-icon.webp';mate.alt='';link.append(mate);
-  const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country].filter(Boolean).join(' · ')),node('p','',s.count+' episodios'));article.append(link,details);return article;
+  const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country,s.count+' episodios'].filter(Boolean).join(' · ')));article.append(link,details);return article;
  }
+
  function accept(data){
-  if(!Array.isArray(data)||data.length<1)return false;
+  if(!Array.isArray(data)||!data.length)return false;
   const map=new Map([[puntero.slug,puntero]]);
   for(const s of data){if(!s||!/^[-a-z0-9]{1,150}$/i.test(s.slug)||typeof s.title!=='string'||!s.title.trim()||!s.playlist||!Number.isInteger(s.count)||s.count<1||s.count>2000||map.has(s.slug))continue;map.set(s.slug,s);}
-  items=[...map.values()].sort((a,b)=>(a.slug===puntero.slug?-1:b.slug===puntero.slug?1:(a.country==='Argentina'?0:1)-(b.country==='Argentina'?0:1)||a.title.localeCompare(b.title,'es')));
-  const chosen=country.value;country.replaceChildren(new Option('Todos los países',''));
-  [...new Set(items.map(s=>s.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).forEach(c=>country.add(new Option(c,c)));
-  if([...country.options].some(o=>o.value===chosen))country.value=chosen;
+  items=[...map.values()].sort((a,b)=>a.title.localeCompare(b.title,'es'));
+  groups=groupSeries(items);
   return true;
  }
- function render(){
-  const q=norm(search.value),c=country.value,filtered=items.filter(s=>(!c||s.country===c)&&(!q||norm([s.title,s.genre,s.publisher,s.country].join(' ')).includes(q)));
-  const frag=document.createDocumentFragment();for(const s of filtered)frag.append(card(s));grid.replaceChildren(frag);
-  if(loaded){status.textContent=filtered.length?'':'No se encontraron series.';status.hidden=filtered.length>0;}
+ function groupSeries(list){
+  const definitions=[
+   ['argentinas','Series argentinas',s=>s.country==='Argentina'],
+   ['internacionales','Series internacionales',s=>Boolean(s.country)&&s.country!=='Argentina'],
+   ['drama','Drama',s=>/\bdrama\b|dramatic/.test(norm(s.genre))],
+   ['comedia','Comedia',s=>/comedia|humor|sitcom/.test(norm(s.genre))],
+   ['policial','Policial',s=>/\bpolicial\b/.test(norm(s.genre))],
+   ['suspenso','Suspenso y misterio',s=>/suspenso|misterio/.test(norm(s.genre))],
+   ['telenovela','Telenovelas',s=>/\btelenovela\b/.test(norm(s.genre))],
+   ['juvenil','Juveniles y familiares',s=>/juvenil|familiar/.test(norm(s.genre))],
+   ['aventuras','Acción y aventuras',s=>/accion|aventuras/.test(norm(s.genre))],
+   ['historia','Históricas y de época',s=>/historic|epoca/.test(norm(s.genre))],
+   ['fantastico','Fantasía',s=>/fantastic|fantasia/.test(norm(s.genre))],
+   ['unitarios','Miniseries y unitarios',s=>/miniserie|unitario/.test(norm(s.genre))]
+  ];
+  const result=definitions.map(([key,title,test])=>({key,title,items:list.filter(test)})).filter(g=>g.items.length);
+  const classified=new Set(result.slice(2).flatMap(g=>g.items.map(s=>s.slug)));
+  const other=list.filter(s=>!classified.has(s.slug));
+  if(other.length)result.push({key:'otras',title:'Más series y programas',items:other});
+  return result;
  }
- search.addEventListener('input',render);country.addEventListener('change',render);
+ function randomSample(list,limit){const out=list.slice(),n=Math.min(limit,out.length);for(let i=0;i<n;i++){const j=i+Math.floor(Math.random()*(out.length-i));[out[i],out[j]]=[out[j],out[i]]}return out.slice(0,n)}
+ const selections=new Map();
+ function shelfItems(group){
+  if(!selections.has(group.key)){
+   let result=randomSample(group.items,20);
+   if(group.key==='argentinas')result=[puntero,...result.filter(s=>s.slug!==puntero.slug)].slice(0,20);
+   selections.set(group.key,result);
+  }
+  return selections.get(group.key);
+ }
+ function setupObservers(){
+  shelfObserver?.disconnect();shelfPreloadObserver?.disconnect();rowObserver?.disconnect();
+  shelfPreloadObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);shelfPreparation.get(entry.target)?.();}},{rootMargin:'500px 0px',threshold:0}):null;
+  shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting&&entry.intersectionRatio>=.2){observer.unobserve(entry.target);shelfActivation.get(entry.target)?.();}},{threshold:.2}):null;
+  rowObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const entry of entries)entry.target.dispatchEvent(new Event('scroll'))}):null;
+ }
+function addShelf(container,title,list,key=null,before=null,repeat=false,options={}){
+ if(!list.length)return;
+ const section=el('section',null,'catalog-shelf'),head=el('div',null,'shelf-head'),heading=el('h3',title,'shelf-title'),actions=el('div',null,'shelf-actions'),rail=el('div',null,'films shelf-rail');
+ section.dataset.shelfKey=key===null?'recent':key;rail.setAttribute('aria-label',title);rail.tabIndex=0;
+ const frame=el('div',null,'shelf-frame'),prev=el('button','‹','shelf-arrow shelf-prev'),next=el('button','›','shelf-arrow shelf-next');
+ prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+title);next.setAttribute('aria-label','Siguiente: '+title);
+ function update(){const max=rail.scrollWidth-rail.clientWidth;prev.hidden=rail.scrollLeft<=2;next.hidden=max<=2||rail.scrollLeft>=max-2}
+ function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+ prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});
+ if(key!==null){const all=el('button','Ver todas','shelf-all');all.type='button';all.onclick=options.onAll||(()=>openGroup(key));actions.append(all)}
+ head.append(heading,actions);
+ // Only the first shelf builds its cards immediately. The others reserve one
+ // row's height and create actual cards as the visitor approaches.
+ const defer=key!==null&&!!shelfPreloadObserver;
+ let prepared=false;
+ function prepare(){
+  if(prepared)return;prepared=true;
+  if(shelfPreloadObserver)shelfPreloadObserver.unobserve(section);
+  const fragment=document.createDocumentFragment();
+  for(const m of list)fragment.append(card(m));
+  rail.replaceChildren(fragment);
+ }
+ if(defer){
+  const placeholder=el('div',null,'shelf-reserve');placeholder.setAttribute('aria-hidden','true');
+  placeholder.append(el('div',null,'shelf-reserve-poster'),el('div',null,'shelf-reserve-details'));
+  rail.append(placeholder);
+ }else prepare();
+ frame.append(rail,prev,next);section.append(head,frame);container.insertBefore(section,before);
+ if(defer){shelfPreparation.set(section,prepare);shelfPreloadObserver.observe(section)}
+
+ prev.hidden=next.hidden=true;
+ let activated=false;
+ const activate=()=>{
+  if(activated||!section.isConnected)return;activated=true;
+  prepare();
+  section.classList.remove('shelf-pending');
+  if(key!==null&&(repeat||!revealedShelves.has(key))){
+   if(!repeat)revealedShelves.add(key);
+   if(!reducedMotion.matches)section.classList.add('shelf-enter');
+  }
+  update();requestAnimationFrame(()=>{if(section.isConnected)update()});if(rowObserver)rowObserver.observe(rail);
+ };
+ if(key!==null&&shelfObserver){
+  section.classList.add('shelf-progressive');
+  if((repeat||!revealedShelves.has(key))&&!reducedMotion.matches)section.classList.add('shelf-pending');
+  shelfActivation.set(section,activate);
+  shelfObserver.observe(section);
+  section.addEventListener('focusin',()=>{if(shelfObserver)shelfObserver.unobserve(section);activate()},{once:true});
+ }else{
+  // First shelf and browsers without IntersectionObserver stay immediately available.
+  if(key!==null&&!repeat)revealedShelves.add(key);
+  activate();
+ }
+ return section;
+}
+
+
+ function openGroup(key){
+  activeGroup=groups.some(g=>g.key===key)?key:'';
+  search.value='';
+  const url=new URL(location.href);if(activeGroup)url.searchParams.set('grupo',activeGroup);else url.searchParams.delete('grupo');
+  if(url.href!==location.href)history.pushState(null,'',url);
+  render();heading.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
+ }
+ function render(){
+  setupObservers();
+  const q=norm(search.value),group=groups.find(g=>g.key===activeGroup);
+  const filtered=Boolean(q||group);
+  heading.textContent=group?.title||'Series';back.hidden=!filtered;
+  grid.replaceChildren();grid.className=filtered?'films':'catalog-shelves';
+  if(filtered){
+   const terms=q.split(' ').filter(Boolean);
+   const list=(group?group.items:items).filter(s=>terms.every(t=>norm([s.title,s.genre,s.publisher,s.country].join(' ')).includes(t)));
+   const frag=document.createDocumentFragment();for(const s of list)frag.append(card(s));grid.append(frag);
+   status.hidden=list.length>0;status.textContent=list.length?'':'No se encontraron series.';
+  }else{
+   status.hidden=true;status.textContent='';
+   for(const g of groups)addShelf(grid,g.title,shelfItems(g),g.key,null,false,{onAll:()=>openGroup(g.key)});
+  }
+ }
+ search.addEventListener('input',()=>{if(loaded)render()});
+ back.addEventListener('click',()=>openGroup(''));
+ window.addEventListener('popstate',()=>{activeGroup=new URLSearchParams(location.search).get('grupo')||'';search.value='';if(loaded)render()});
  async function refresh(){
-  try{const response=await fetch('/series-data.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(!accept(data.series))throw Error();loaded=true;render();}
-  catch{if(!loaded){status.replaceChildren(document.createTextNode('No se pudo cargar el catálogo completo. '));const retry=node('button','shelf-all','Reintentar');retry.type='button';retry.onclick=()=>{status.textContent='Cargando series…';refresh();};status.append(retry);}}
+  try{const response=await fetch('/series-data.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(!accept(data.series))throw Error();loaded=true;activeGroup=new URLSearchParams(location.search).get('grupo')||'';render();}
+  catch{if(!loaded){status.hidden=false;status.replaceChildren(document.createTextNode('No se pudo cargar el catálogo completo. '));const retry=node('button','shelf-all','Reintentar');retry.type='button';retry.onclick=()=>{status.textContent='Cargando series…';refresh();};status.append(retry);}}
  }
  refresh();
 })();
