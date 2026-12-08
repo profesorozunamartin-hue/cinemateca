@@ -2528,6 +2528,52 @@
     },
     {
       "section": "documentales",
+      "slug": "los-maestros-del-pensamiento-tomas-abraham",
+      "title": "Los maestros del pensamiento",
+      "genre": "Filosofía",
+      "publisher": "Tomás Abraham",
+      "year": 2019,
+      "count": 12,
+      "playlist": "PL2TvViJHdRxVxvyM8HIbN24fPp93HZdEB",
+      "video": "",
+      "minutes": 0,
+      "image": "ybVQaiTa5i4",
+      "poster": "https://www.elgrafico.com.ar/media/cache/pub_news_details_large/media/i/55/cf/55cf80f25f713.jpg",
+      "episodes": [
+        {
+          "title": "Giorgio Colli",
+          "minutes": 90
+        },
+        {
+          "title": "Friedrich Nietzsche"
+        },
+        {
+          "title": "Jean-Paul Sartre",
+          "id": "bpnPydffJN4",
+          "minutes": 94
+        },
+        {
+          "title": "Michel Foucault",
+          "id": "ybVQaiTa5i4",
+          "minutes": 82
+        },
+        {
+          "title": "Paul Veyne"
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "source": "https://www.youtube.com/playlist?list=PL2TvViJHdRxVxvyM8HIbN24fPp93HZdEB",
+      "synopsis": "En un ciclo de clases dictadas en la Biblioteca Nacional Mariano Moreno, Tomás Abraham aborda a doce autores que marcaron su formación intelectual. Sus lecturas recorren la filosofía, la literatura y la historia, desde Giorgio Colli y Nietzsche hasta Sartre, Foucault y otros maestros del pensamiento.",
+      "dynamicPlaylist": true
+    },
+    {
+      "section": "documentales",
       "slug": "los-recursos-de-afganistan",
       "title": "Los recursos de Afganistán",
       "genre": "Documental",
