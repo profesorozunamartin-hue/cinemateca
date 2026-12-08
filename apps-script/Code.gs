@@ -282,7 +282,7 @@ function tmdbSafeArt_(url,size){return typeof url==='string'&&new RegExp('^https
 function tmdbPublicArt_(m,records){
  const fp=tmdbFingerprint_(m),data=records.get('movie:'+m.id)?.data,castRecord=records.get('cast:'+m.id)?.data;
  const art=data?.fingerprint===fp?data:{};
- const cast=castRecord?.fingerprint===fp&&Array.isArray(castRecord.cast)?castRecord.cast:art.cast;
+ const cast=castRecord?.fingerprint===fp&&Array.isArray(castRecord.cast)&&castRecord.cast.length?castRecord.cast:art.cast;
  return {...(art.tmdbId?{tmdbId:art.tmdbId}:{}),...(tmdbSafeArt_(art.backdrop,'w1280')?{backdrop:art.backdrop}:{}),...(Array.isArray(cast)?{cast:tmdbCleanCast_(cast)}:{})};
 }
 function tmdbCleanCast_(list){
@@ -515,14 +515,14 @@ function tmdbDiscover_(deadline){
  return added;
 }
 // Enrich already published titles without changing any existing movie cells or artwork.
-function tmdbSyncPublishedCast_(deadline){
+function tmdbSyncPublishedCast_(deadline,retryUnmatched=false){
  const initial=tmdbRecords_(),now=Date.now();let checked=0,updated=0;
  for(const {m} of rows_()){
   if(m.published!==true||issues_(m).length||m.expiresAt&&m.expiresAt.getTime()<=now)continue;
   const fp=tmdbFingerprint_(m),key='cast:'+m.id,old=initial.get(key)?.data,art=initial.get('movie:'+m.id)?.data;
   if(art?.fingerprint===fp&&Array.isArray(art.cast)&&art.cast.length)continue;
-  if(old?.fingerprint===fp&&(Array.isArray(old.cast)&&old.cast.length||now-Number(old.at||0)<86400000))continue;
-  if(checked>=10||Date.now()>=deadline-5000)break;
+  if(old?.fingerprint===fp&&(Array.isArray(old.cast)&&old.cast.length||!retryUnmatched&&now-Number(old.at||0)<86400000))continue;
+  if(Date.now()>=deadline-15000)break;
   checked++;let cast=null;
   try{
    const id=art?.fingerprint===fp?Number(art.tmdbId):0;
@@ -539,13 +539,35 @@ function tmdbSyncPublishedCast_(deadline){
  }
  return {checked,updated};
 }
+// Manual backfill: only published films, no discovery, no fixed batch size.
+function tmdbCastCoverage_(){
+ const records=tmdbRecords_(),now=Date.now();let total=0,withCast=0,unmatched=0,notChecked=0;
+ for(const {m} of rows_()){
+  if(m.published!==true||issues_(m).length||m.expiresAt&&m.expiresAt.getTime()<=now)continue;
+  total++;
+  if(tmdbPublicArt_(m,records).cast?.length){withCast++;continue}
+  const old=records.get('cast:'+m.id)?.data;
+  if(old?.fingerprint===tmdbFingerprint_(m))unmatched++;else notChecked++;
+ }
+ return {publicadas:total,conReparto:withCast,sinReparto:total-withCast,sinCoincidenciaOReintento:unmatched,repartosPorRevisar:notChecked};
+}
+function syncPublishedCast(){
+ const gate=LockService.getUserLock();
+ if(!gate.tryLock(1000)){const busy={ok:true,busy:true};console.log(JSON.stringify(busy));return busy}
+ try{
+  if(!PropertiesService.getScriptProperties().getProperty(TMDB_TOKEN_PROP))throw Error('TMDB no está configurado.');
+  const sync=tmdbSyncPublishedCast_(Date.now()+270000,true);
+  const result={ok:true,repartosRevisados:sync.checked,repartosActualizados:sync.updated,...tmdbCastCoverage_()};
+  console.log(JSON.stringify(result));return result;
+ }finally{gate.releaseLock()}
+}
 function tmdbAutomation(){
  const gate=LockService.getUserLock();if(!gate.tryLock(1000))return {ok:true,busy:true};
  try{
   const p=PropertiesService.getScriptProperties();
   if(!p.getProperty(TMDB_TOKEN_PROP)||p.getProperty('TMDB_BANK_SEEDED')!=='1')return {ok:false,error:'Primero ingresá al panel actualizado.'};
   const deadline=Date.now()+TMDB_RUNTIME_MS;
-  const castSync=tmdbSyncPublishedCast_(Math.min(deadline-30000,Date.now()+45000));
+  const castSync=tmdbSyncPublishedCast_(deadline-30000);
   let stage=p.getProperty('TMDB_INITIAL_STAGE')||'published';
   let pub=0,drafts=0,bankProcessed=0,changed=0,added=0;
   const movies=()=>rows_().map(x=>x.m);
@@ -576,7 +598,7 @@ function tmdbAutomation(){
    if(!remainingMovies(false).length&&!remainingBank().length){stage='discover';p.setProperty('TMDB_INITIAL_STAGE',stage)}
   }
   if(stage==='discover'&&Date.now()<deadline-15000)added=tmdbDiscover_(deadline);
-  const result={ok:true,etapa:stage,publicadasRevisadas:pub,borradoresRevisados:drafts,caratulasActualizadas:changed,pendientesRevisadas:bankProcessed,publicadasPorRevisar:stage==='published'?remainingMovies(true).length:0,pendientesPorRevisar:stage==='discover'?0:remainingBank().length+remainingMovies(false).length,nuevasPendientes:added,repartosRevisados:castSync.checked,repartosActualizados:castSync.updated};
+  const result={ok:true,etapa:stage,publicadasRevisadas:pub,borradoresRevisados:drafts,caratulasActualizadas:changed,pendientesRevisadas:bankProcessed,publicadasPorRevisar:stage==='published'?remainingMovies(true).length:0,pendientesPorRevisar:stage==='discover'?0:remainingBank().length+remainingMovies(false).length,nuevasPendientes:added,repartosRevisados:castSync.checked,repartosActualizados:castSync.updated,...tmdbCastCoverage_()};
   console.log(JSON.stringify(result));return result;
  }finally{gate.releaseLock()}
 }
