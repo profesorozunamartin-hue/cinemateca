@@ -126,7 +126,8 @@ function movieCast(m){
  return (Array.isArray(m?.cast)?m.cast:[]).filter(a=>a&&Number.isSafeInteger(Number(a.id))&&Number(a.id)>0&&typeof a.name==='string'&&a.name.trim()).map(a=>{
   const automatic=typeof a.photo==='string'&&/^https:\/\/image\.tmdb\.org\/t\/p\/w185\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(a.photo)?a.photo:'';
   const manual=typeof a.manualPhoto==='string'&&a.manualPhoto.length<=2000&&/^https:\/\/[a-z0-9.-]+(?::443)?(?:[/?#]|$)/i.test(a.manualPhoto)&&!/[\\\s]/.test(a.manualPhoto)?a.manualPhoto:'';
-  return {id:String(a.id),name:a.name.trim(),photo:manual||automatic,manualPhoto:manual,automatic};
+  const reference=typeof a.referencePhoto==='string'&&/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//.test(a.referencePhoto)?a.referencePhoto:'';
+  return {id:String(a.id),name:a.name.trim(),photo:manual||automatic||reference,manualPhoto:manual,automatic:automatic||reference};
  });
 }
 function matchesSearch(m,query){

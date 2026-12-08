@@ -94,12 +94,14 @@ function actorAdminIndex(source){
   if(m.published!==true||(m.expiresAt&&Number.isFinite(Date.parse(m.expiresAt))&&Date.parse(m.expiresAt)<=now))continue;
   for(const a of Array.isArray(m.cast)?m.cast:[]){
    const id=Number(a?.id),name=String(a?.name||'').trim();if(!Number.isSafeInteger(id)||id<=0||!name)continue;
-   let p=people.get(id);if(!p){p={id,name,photo:'',manualPhoto:'',films:new Map()};people.set(id,p)}
+   let p=people.get(id);if(!p){p={id,name,photo:'',manualPhoto:'',referencePhoto:'',films:new Map()};people.set(id,p)}
    if(!p.photo&&actorUrl(a.photo))p.photo=a.photo;
    if(!p.manualPhoto&&actorUrl(a.manualPhoto))p.manualPhoto=a.manualPhoto;
+   if(!p.referencePhoto&&actorUrl(a.referencePhoto))p.referencePhoto=a.referencePhoto;
    p.films.set(String(m.id),m);
   }
  }
+ for(const p of people.values())if(!p.photo&&p.referencePhoto)p.photo=p.referencePhoto;
  return [...people.values()].sort((a,b)=>a.name.localeCompare(b.name,'es'));
 }
 function actorPortraitAdmin(person){
@@ -123,7 +125,7 @@ function renderActorAdmin(){
  $('actorCount').textContent=rows.length+' actores · '+people.filter(a=>!a.manualPhoto&&!a.photo).length+' sin fotografía en el catálogo';
  for(const a of rows.slice(actorPage*ACTORS_PAGE_SIZE,(actorPage+1)*ACTORS_PAGE_SIZE)){
   const row=node('div');row.className='actor-admin-row';const info=node('div');
-  info.append(node('strong',a.name),node('p',a.films.size+(a.films.size===1?' película':' películas')+' · '+(a.manualPhoto?'Foto manual':a.photo?'Foto de TMDB':'Sin fotografía')));
+  info.append(node('strong',a.name),node('p',a.films.size+(a.films.size===1?' película':' películas')+' · '+(a.manualPhoto?'Foto manual':a.photo?(a.referencePhoto&&a.photo===a.referencePhoto?'Foto de Wikimedia':'Foto de TMDB'):'Sin fotografía')));
   const edit=node('button',a.manualPhoto||a.photo?'Editar foto':'Cargar foto');edit.type='button';edit.onclick=()=>openActorEditor(a);row.append(actorPortraitAdmin(a),info,edit);list.append(row);
  }
  if(!rows.length)list.append(node('p','No hay actores en esta selección.'));

@@ -1,3 +1,4 @@
+import { applyReferencePhotos } from '../_data/actor-references.js';
 import { BANK } from '../_data/film-bank.js';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivhhn_DGhixQmlWnVYExT2BSjaO_3UVVOEtOWdS0VPEkQ/exec';
 function reply(obj,status=200){return new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
@@ -24,6 +25,7 @@ export async function onRequestPost({request,env}){
     if(configured.ok)result=configured;
    }catch{/* Preserve admin access even when initialization needs attention. */}
   }
+  result.movies=applyReferencePhotos(result.movies);
   const persisted=new Map((Array.isArray(result.pending)?result.pending:[]).map(m=>[m.bankId,m]));
   result.pending=[...BANK.map(m=>persisted.get(m.bankId)||m),...[...persisted.values()].filter(m=>!BANK.some(b=>b.bankId===m.bankId))];
   result.tmdbAutomation=result.tmdbAutomation||{configured:false,active:false,upgradeRequired:true};

@@ -1,3 +1,4 @@
+import { applyReferencePhotos } from '../_data/actor-references.js';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivhhn_DGhixQmlWnVYExT2BSjaO_3UVVOEtOWdS0VPEkQ/exec';
 const FRESH_TTL=60,RETAIN_TTL=900;
 function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
@@ -9,7 +10,7 @@ async function upstream(){
   const r=await fetch(ENDPOINT,{redirect:'follow',headers:{Accept:'application/json'}});
   if(!r.ok)return reply({error:'Apps Script respondió HTTP '+r.status},502);
   const data=await r.json();if(!Array.isArray(data.movies))return reply({error:'Apps Script no devolvió un catálogo válido'},502);
-  const response=reply({movies:data.movies});
+  const response=reply({movies:applyReferencePhotos(data.movies)});
   response.headers.set('X-CineMATE-Cached-At',String(Date.now()));
   response.headers.set('Server-Timing','apps-script;dur='+(Date.now()-started));
   return response;
