@@ -475,3 +475,9 @@
  .cinema .masthead.cm-smart-header{--cm-mate-large-w:84px;--cm-mate-large-h:91px;--cm-mate-small-w:62px;--cm-mate-small-h:68px;--cm-word-large:clamp(38px,10vw,50px);--cm-word-small:clamp(34px,8.5vw,43px)}
  .cinema .mobile-nav a{font-size:12px}
 }
+
+/* Feinmann only: crop the original high-resolution photograph and preserve live overlay text. */
+.cinema .hero-slide.hero-feinmann .hero-art{left:25%;overflow:hidden}
+.cinema .hero-slide.hero-feinmann .hero-art img{object-fit:cover;object-position:55% 32%;opacity:1}
+.cinema .hero-slide.hero-feinmann:after{background:linear-gradient(90deg,#13161b 0%,#13161bf5 24%,#13161bc7 40%,#13161b40 62%,transparent 85%),linear-gradient(0deg,#13161b85,transparent 32%)}
+@media(max-width:600px){.cinema .hero-slide.hero-feinmann .hero-art{left:12%}.cinema .hero-slide.hero-feinmann .hero-art img{object-position:53% 32%}.cinema .hero-slide.hero-feinmann:after{background:linear-gradient(90deg,#13161bf5,#13161ba8 45%,#13161b22 100%),linear-gradient(0deg,#13161bc9,transparent 42%)}}
