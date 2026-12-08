@@ -57,7 +57,109 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
-  }
+  },
+{
+  "id": "editorial-filmisnow-7-cajas",
+  "title": "7 cajas",
+  "year": "2012",
+  "original": "7 Boxes",
+  "director": "Juan Carlos Maneglia, Tana Schémbori",
+  "genre": "Crimen, Suspenso",
+  "duration": 101,
+  "synopsis": "Víctor, un adolescente de Asunción, acepta transportar siete cajas por el mercado. El encargo lo involucra en una trama criminal.",
+  "poster": "https://i.ytimg.com/vi/uhUnr9kI22M/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=uhUnr9kI22M",
+  "rightsSource": "https://www.youtube.com/watch?v=uhUnr9kI22M",
+  "castNames": [
+    "Celso Franco",
+    "Lali González",
+    "Víctor Sosa"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-filmisnow-creados-iguales",
+  "title": "Creados iguales",
+  "year": "2017",
+  "original": "Created Equal",
+  "director": "Bill Duke",
+  "genre": "Drama, Suspenso",
+  "duration": 91,
+  "synopsis": "Un abogado representa a una mujer que busca ingresar al sacerdocio. La demanda por discriminación enfrenta a ambos con poderosos adversarios.",
+  "poster": "https://i.ytimg.com/vi/uXaGyA3tBoo/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=uXaGyA3tBoo",
+  "rightsSource": "https://www.youtube.com/watch?v=uXaGyA3tBoo",
+  "castNames": [
+    "Aaron Tveit",
+    "Edy Ganem",
+    "Lou Diamond Phillips",
+    "Gregory Alan Williams"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-filmisnow-ojos-grises",
+  "title": "Ojos grises",
+  "year": "2018",
+  "original": "Grey Eyes",
+  "director": "Santiago Ventura",
+  "genre": "Ciencia ficción, Acción, Suspenso",
+  "duration": 106,
+  "synopsis": "En una sociedad que ha perdido la visión de los colores, una niña se convierte en la pieza clave de una búsqueda desesperada por recuperar esa capacidad.",
+  "poster": "https://i.ytimg.com/vi/CHtmvKDyGTE/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=CHtmvKDyGTE",
+  "rightsSource": "https://www.youtube.com/watch?v=CHtmvKDyGTE",
+  "castNames": [
+    "Cecilia Milano",
+    "William Prociuk",
+    "Rafael Soliwoda"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-filmisnow-la-noche-del-raton",
+  "title": "La noche del ratón",
+  "year": "2015",
+  "original": "Night of the Rat",
+  "director": "David R. Losada",
+  "genre": "Suspenso, Terror",
+  "duration": 84,
+  "synopsis": "Durante un viaje nocturno, dos compañeros de trabajo se detienen en una gasolinera aislada. Allí comienza una pesadilla que los obliga a luchar por sobrevivir.",
+  "poster": "https://i.ytimg.com/vi/uhOyrD9YPcU/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=uhOyrD9YPcU",
+  "rightsSource": "https://www.youtube.com/watch?v=uhOyrD9YPcU",
+  "castNames": [
+    "Unai García",
+    "Miriam Cabeza",
+    "Tania Aparicio",
+    "Alfonso Torregrosa"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+}
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export function mergeEditorialFilms(movies){
