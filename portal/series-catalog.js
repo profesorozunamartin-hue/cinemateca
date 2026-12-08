@@ -1,10 +1,10 @@
 'use strict';
 (()=>{
  const grid=document.getElementById('grid'),status=document.getElementById('seriesStatus'),search=document.getElementById('seriesSearch'),country=document.getElementById('seriesCountry');
- const puntero={slug:'el-puntero',title:'El puntero',country:'Argentina',genre:'Drama político',publisher:'eltrece',count:39,poster:'https://i.ytimg.com/vi/S6KQkxnvglw/hqdefault.jpg'};
+ const puntero={slug:'el-puntero',title:'El puntero',country:'Argentina',genre:'Drama político',publisher:'eltrece',count:39,poster:'https://www.eltrecetv.com.ar/resizer/v2/el-puntero-3NHJTBVVRFAIPOOBQ23DCBZ4ZQ.jpg?auth=12fd87f4b69a94f7fe25f1b928cc9a92f68dabdddb254a3cf6ce6c3d8fb94897&width=767'};
  let items=[puntero],loaded=false;
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const artAllowed=url=>/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/(?:hqdefault|mqdefault)\.jpg$/.test(url||'');
+ const artAllowed=url=>url===puntero.poster||/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/(?:hqdefault|mqdefault)\.jpg$/.test(url||'');
  function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
  function card(s){
   const article=node('article','film'),link=node('a','poster'),fallback=node('span','series-fallback',s.title);
