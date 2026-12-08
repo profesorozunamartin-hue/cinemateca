@@ -12,7 +12,7 @@
  const choices=[['Western',/western|oeste/],['Terror',/terror|horror/],['Drama',/drama/],['Comedia',/comedia/],['Acción',/accion/],['Ciencia ficción',/ciencia ficcion/],['Suspenso',/suspenso|thriller/],['Aventuras',/aventura/]];
  const officialDocs=new Set(['DW Documental','Canal Encuentro','Televisión Pública','Señal Colombia','CONICET Documental']);
  let promise;
- async function load(){const [cat,coll,config]=await Promise.all([fetchJSON('/api/catalog'),fetchJSON('/collections-data.json'),fetchJSON('/tv-linear-programs.json')]);
+ async function load(){const [cat,coll,config]=await Promise.all([fetchJSON('/api/catalog'),fetchJSON('/collections-data.json'),fetchJSON('/tv-linear-programs.json?v=2')]);
  const ids=new Set((config?.approvedMovieIds||[]).map(String)), movies=(Array.isArray(cat?.movies)?cat.movies:[]).filter(m=>approved(m,ids)).map(make).filter(Boolean);
  const curated=(Array.isArray(config?.programs)?config.programs:[]).filter(p=>p.linearApproved===true).map(p=>({channel:p.channel,program:make(p)})).filter(p=>p.program);
  const extra=id=>curated.filter(p=>p.channel===id).map(p=>p.program);
@@ -22,7 +22,7 @@
  byId.set('cm-docs',build([...docs,...movies.filter(p=>/documental/.test(p.genre)),...extra('cm-docs')]));
  const pool=movies.filter(p=>!isNoir(p)&&!isKids(p)&&!/documental/.test(p.genre));
  const ranked=choices.map(([name,re])=>({name,items:pool.filter(p=>re.test(p.genre))})).sort((a,b)=>b.items.length-a.items.length||b.items.reduce((s,p)=>s+p.seconds,0)-a.items.reduce((s,p)=>s+p.seconds,0));
- const best=ranked[0];if(best?.items.length){definitions[3].name='CineMATE '+best.name;definitions[3].category=best.name}
+ const best=extra('cm-select').length?{name:'Western',items:pool.filter(p=>/western|oeste/.test(p.genre))}:ranked[0];if(best?.items.length){definitions[3].name='CineMATE '+best.name;definitions[3].category=best.name}
  byId.set('cm-select',build([...(best?.items||[]),...extra('cm-select')]));
  return definitions;
  }
