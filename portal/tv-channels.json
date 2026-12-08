@@ -625,54 +625,6 @@
       "logo": "https://yt3.googleusercontent.com/htkscWIOrPdUqfKOaPPjB4keqvFXhpF9-ETdbfGGdkEiQJZV_QGyVPQM9sLjMC8XW8dlNsoTPs0=s900-c-k-c0x00ffffff-no-rj"
     },
     {
-      "id": "hiox-cnn-chile",
-      "name": "CNN Chile",
-      "short": "CNN Chile",
-      "country": "Chile",
-      "category": "Noticias",
-      "channel": "UCpOAcjJNAp0Y0fhznRrXIJQ",
-      "official": "https://www.youtube.com/channel/UCpOAcjJNAp0Y0fhznRrXIJQ/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/cnn-chile/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/_Yzud1GJYQIzqUk1FldZZF6fURyye1Mq1M-DdH3TSlhyKTFhaZMq8KrUWZwcXobj4opImtBfGQ=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-canal-13-chile",
-      "name": "Canal 13 (Chile)",
-      "short": "Canal 13 (",
-      "country": "Chile",
-      "category": "Aire",
-      "channel": "UCd4D3LfXC_9MY2zSv_3gMgw",
-      "official": "https://www.youtube.com/channel/UCd4D3LfXC_9MY2zSv_3gMgw/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/canal-13-chile/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/d1lMOILbNU6iqX_NNkLhR2ih_kXjXtAH-8JD7N1PWDLXCBJRHiu-H4ndswgew12T0SHFexWMaeE=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-tv-unam",
-      "name": "TV UNAM (México)",
-      "short": "TV UNAM (M",
-      "country": "México",
-      "category": "Aire",
-      "channel": "UCrnbT_nd9Dvg87PXefx7pQA",
-      "official": "https://www.youtube.com/channel/UCrnbT_nd9Dvg87PXefx7pQA/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/tv-unam/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/fgi0MhqezOSfwe4Q_DepGwy0Vpj4Ph5_295gzkMvuZAik1KmEfODsWncJZoAhB8m8kwQulsjRg=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-canal-capital",
-      "name": "Canal Capital (Bogotá)",
-      "short": "Canal Capi",
-      "country": "Colombia",
-      "category": "Aire",
-      "channel": "UCeSx6aU8UGIIHxGCQPbYY_A",
-      "official": "https://www.youtube.com/channel/UCeSx6aU8UGIIHxGCQPbYY_A/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/canal-capital/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/FaZKCubc5EwXTf1i0FNEH339m3wsNqyL3RpOZkUS-RLhJWmr75pxRkmvFFapxHOJzbmBrxKpqw=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
       "id": "hiox-milenio",
       "name": "Milenio (México)",
       "short": "Milenio (M",
@@ -709,42 +661,6 @@
       "logo": "https://yt3.googleusercontent.com/Z2CnLurvyguBHorZn0_yWTd3hLT8boFN_SaZbmXg5_I3KvwqOftVTHIHH8_JoMCKDD57Up1P=s900-c-k-c0x00ffffff-no-rj"
     },
     {
-      "id": "hiox-noticias-caracol",
-      "name": "Noticias Caracol (Colombia)",
-      "short": "Noticias C",
-      "country": "Colombia",
-      "category": "Noticias",
-      "channel": "UC2Xq2PK-got3Rtz9ZJ32hLQ",
-      "official": "https://www.youtube.com/channel/UC2Xq2PK-got3Rtz9ZJ32hLQ/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/noticias-caracol/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/dHWWoN9qQQz6IXAAU7VdROXXhql4QA_1Nc1W4pYzHcbnrSy4YOtrXwyrqbIEdyWv_gnddgWY=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-rpp",
-      "name": "RPP Noticias (Perú)",
-      "short": "RPP Notici",
-      "country": "Perú",
-      "category": "Noticias",
-      "channel": "UC5j8-2FT0ZMMBkmK72R4aeA",
-      "official": "https://www.youtube.com/channel/UC5j8-2FT0ZMMBkmK72R4aeA/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/rpp/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/Yd3oyMv37d7AqK0NQstYS3ZhE3mCxGS4dw8WohWLybXYQimIkSnQBCQkDMG2YjKnr4NUeptTpA=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-latina-noticias",
-      "name": "Latina Noticias (Perú)",
-      "short": "Latina Not",
-      "country": "Perú",
-      "category": "Noticias",
-      "channel": "UCpSJ5fGhmAME9Kx2D3ZvN3Q",
-      "official": "https://www.youtube.com/channel/UCpSJ5fGhmAME9Kx2D3ZvN3Q/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/latina-noticias/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/UuSi-PdGuOiWKYEyjSAsuYtU-QcOrFK7dBE_QaBQVCfcZoH8FC_1U4nogj7NKgJHx_JG99w0MA=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
       "short": "TVPerú Not",
@@ -755,54 +671,6 @@
       "directorySource": "https://hiox.com.ar/tv/en-vivo/tvperu-noticias/",
       "language": "Español",
       "logo": "https://yt3.googleusercontent.com/-FsNFt1h3DdL_LLqqOVqJ1r-HsOIE3AaJ5hqLdetUIujE9Bj2itayp0AbBZvm93ApZ3ne6z-2g=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-exitosa",
-      "name": "Exitosa (Perú)",
-      "short": "Exitosa (P",
-      "country": "Perú",
-      "category": "Radios",
-      "channel": "UCxgO_rak_BKZP8VNVmYqbWg",
-      "official": "https://www.youtube.com/channel/UCxgO_rak_BKZP8VNVmYqbWg/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/exitosa/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/WS_VtveabSs00D1LpuT7xdG8fdXLgs5MaIg_r6gL2Zal3YF4JSr3YsbHeH1Eswd-JD8MSkYNKpI=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-radio-nacional-peru",
-      "name": "Radio Nacional (Perú)",
-      "short": "Radio Naci",
-      "country": "Perú",
-      "category": "Radios",
-      "channel": "UCVW7J-lF26d3G3X8i2zmKow",
-      "official": "https://www.youtube.com/channel/UCVW7J-lF26d3G3X8i2zmKow/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/radio-nacional-peru/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/-fJ0anDq1sy-YclY0SqAfiU_SVZmngXklZ-2-ZWBop_AXDsHgiX3_MZB6seRDQBXdeIrrhSzQqs=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-canal-5-uruguay",
-      "name": "Canal 5 (Uruguay)",
-      "short": "Canal 5 (U",
-      "country": "Uruguay",
-      "category": "Aire",
-      "channel": "UCMHQqhtbpxfcnPPYpryapHA",
-      "official": "https://www.youtube.com/channel/UCMHQqhtbpxfcnPPYpryapHA/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/canal-5-uruguay/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/Yx2-052tdmt_WmFEYdu81gYlRfbP2aZrZ1hIM8-WX-l6VvaIvuSQcQur0_7_447eWSP0UFaT=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-subrayado",
-      "name": "Subrayado (Uruguay)",
-      "short": "Subrayado ",
-      "country": "Uruguay",
-      "category": "Noticias",
-      "channel": "UCA-_7rvJyEjwCrdUMqWHZEw",
-      "official": "https://www.youtube.com/channel/UCA-_7rvJyEjwCrdUMqWHZEw/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/subrayado/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/e-9ZZh64Ph7geZ3--NdZ-p6t4X3wlArOSMjcJu8jdlTs8Jbuvjcfu8B8tPT6yVynp4QwagbU_g=s900-c-k-c0x00ffffff-no-rj"
     },
     {
       "id": "hiox-abc-tv-paraguay",
@@ -817,18 +685,6 @@
       "logo": "https://yt3.googleusercontent.com/Bo7R-1TgvF6-8zCGVeLJzLz455Y-cdNPHtpEZxyPPHT1tQEHxpS4VOnSe_nrbxDQzm6y4S2Z=s900-c-k-c0x00ffffff-no-rj"
     },
     {
-      "id": "hiox-ecuavisa",
-      "name": "Ecuavisa (Ecuador)",
-      "short": "Ecuavisa (",
-      "country": "Ecuador",
-      "category": "Aire",
-      "channel": "UCRUV3nUNSc-xpBrTwQOCQQg",
-      "official": "https://www.youtube.com/channel/UCRUV3nUNSc-xpBrTwQOCQQg/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/ecuavisa/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/pxBeLtaGpOncNQNj4QnpBckzXAZt16gv_kwBRDrNnnuJWXMitUMzWfnRFYK8oa0E0qpPBB6w9JI=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
       "id": "hiox-teleamazonas",
       "name": "Teleamazonas (Ecuador)",
       "short": "Teleamazon",
@@ -839,18 +695,6 @@
       "directorySource": "https://hiox.com.ar/tv/en-vivo/teleamazonas/",
       "language": "Español",
       "logo": "https://yt3.googleusercontent.com/k36tmau5ICdDZ_pKcvCXWYUDBYhFMAMn_8lsDJJv5nXIBTprwcQ3gOz5Aop6D-xi7U4Te2vPCQ=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-tvn-panama",
-      "name": "TVN Noticias (Panamá)",
-      "short": "TVN Notici",
-      "country": "Panamá",
-      "category": "Noticias",
-      "channel": "UC_r4iEfF8Nx6IAIZydux7yg",
-      "official": "https://www.youtube.com/channel/UC_r4iEfF8Nx6IAIZydux7yg/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/tvn-panama/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/Pv7AlW_yemfHAkOZpmCZn1BVZg6FDmcIyq0ua0MWneCLZVwQa5ZjjZwaH1Vxb6qf_tm6ShFrVg=s900-c-k-c0x00ffffff-no-rj"
     },
     {
       "id": "hiox-vpitv",
@@ -875,42 +719,6 @@
       "directorySource": "https://hiox.com.ar/tv/en-vivo/rtve-24h/",
       "language": "Español",
       "logo": "https://yt3.googleusercontent.com/ytc/AIdro_kbUogYAMt4zNR7yq8JAh5DfwnDLaFhXqPOVzjXwWjJBm4=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-cnn-en-espanol",
-      "name": "CNN en Español",
-      "short": "CNN en Esp",
-      "country": "Estados Unidos",
-      "category": "Noticias",
-      "channel": "UC_lEiu6917IJz03TnntWUaQ",
-      "official": "https://www.youtube.com/channel/UC_lEiu6917IJz03TnntWUaQ/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/cnn-en-espanol/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/qJilPlEd7fVYRubTX0mCPq1zIi9ackBZX3klGEXycg4juHDFAsV7Xc2D_pY43Jii-vUM-d7Ycw=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-noticias-telemundo",
-      "name": "Noticias Telemundo",
-      "short": "Noticias T",
-      "country": "Estados Unidos",
-      "category": "Noticias",
-      "channel": "UCRwA1NUcUnwsly35ikGhp0A",
-      "official": "https://www.youtube.com/channel/UCRwA1NUcUnwsly35ikGhp0A/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/noticias-telemundo/",
-      "language": "Español",
-      "logo": "https://yt3.googleusercontent.com/ytc/AIdro_lrAFsc7C4t12A8gv6_XmQkv3vn30y-N4nmFVoP1h9tT9M=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-sky-news",
-      "name": "Sky News",
-      "short": "Sky News",
-      "country": "Reino Unido",
-      "category": "Noticias",
-      "channel": "UCoMdktPbSTixAyNGwb-UYkQ",
-      "official": "https://www.youtube.com/channel/UCoMdktPbSTixAyNGwb-UYkQ/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/sky-news/",
-      "language": "Inglés",
-      "logo": "https://yt3.googleusercontent.com/dGnkztdrLtXRlzkdqReeL-NES2761xxmNVcJhGKqFpR0vQBoP9XaxnXF95FDpwrjyFr2iJvV8Es=s900-c-k-c0x00ffffff-no-rj"
     },
     {
       "id": "hiox-al-jazeera",
@@ -959,42 +767,6 @@
       "directorySource": "https://hiox.com.ar/tv/en-vivo/abc-news-australia/",
       "language": "Inglés",
       "logo": "https://yt3.googleusercontent.com/sc9xa2bYk6pIuKX3qgMHSrxEkuPmg57JMl_lRaJqCZxuSIeQt1B6BV23c-16Q3b7Aep0on1b=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-nasa",
-      "name": "NASA",
-      "short": "NASA",
-      "country": "Estados Unidos",
-      "category": "Ciencia",
-      "channel": "UCLA_DiR1FfKNvjuUpBHmylQ",
-      "official": "https://www.youtube.com/channel/UCLA_DiR1FfKNvjuUpBHmylQ/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/nasa/",
-      "language": "Inglés",
-      "logo": "https://yt3.googleusercontent.com/eIf5fNPcIcj9ig-wZBeq4stFy1lgjWTW1nLT5dYlFkHZprZ03QBiMcbpwNMB6XSBjrSFGtAGQg=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-cnn-brasil",
-      "name": "CNN Brasil",
-      "short": "CNN Brasil",
-      "country": "Brasil",
-      "category": "Noticias",
-      "channel": "UCvdwhh_fDyWccR42-rReZLw",
-      "official": "https://www.youtube.com/channel/UCvdwhh_fDyWccR42-rReZLw/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/cnn-brasil/",
-      "language": "Portugués",
-      "logo": "https://yt3.googleusercontent.com/5YL-zwHIAMhDZkRYCxzcPJBI4UwN5cuthbsYdtaqvWelN1xer6VtAurbBtf6XVG7wrevPs_0=s900-c-k-c0x00ffffff-no-rj"
-    },
-    {
-      "id": "hiox-record-news",
-      "name": "Record News (Brasil)",
-      "short": "Record New",
-      "country": "Brasil",
-      "category": "Noticias",
-      "channel": "UCuiLR4p6wQ3xLEm15pEn1Xw",
-      "official": "https://www.youtube.com/channel/UCuiLR4p6wQ3xLEm15pEn1Xw/live",
-      "directorySource": "https://hiox.com.ar/tv/en-vivo/record-news/",
-      "language": "Portugués",
-      "logo": "https://yt3.googleusercontent.com/HCLS0suaZ1ZqXvIzGsxElF0RKkonHsd7LqMsgJOoJhtHcrj2sS61NYSciv7okzmIQ5Fj9gRyZA=s900-c-k-c0x00ffffff-no-rj"
     }
   ]
 }
