@@ -254,7 +254,8 @@ function renderActorMatches(source,q,all=false){
 }
 function genreKey(value){return normalize(value).trim().replace(/\s+/g,' ')}
 function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,' ');return label?label[0].toLocaleUpperCase('es')+label.slice(1):'Sin género'}
-function movieGenres(m){const seen=new Set();return String(m.genre||'').split(/[,;|·]+/).map(s=>s.trim()).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true})}
+const MOVIE_GENRE_ALIASES=Object.freeze({"accion":"Acción","action":"Acción","aventura":"Aventuras","aventuras":"Aventuras","adventure":"Aventuras","animacion":"Animación","animation":"Animación","comedia":"Comedia","comedy":"Comedia","crimen":"Crimen","crime":"Crimen","policial":"Crimen","policiales":"Crimen","policiaco":"Crimen","policiaca":"Crimen","criminal":"Crimen","drama":"Drama","documental":"Documentales","documentales":"Documentales","documentary":"Documentales","familia":"Familiar","familiar":"Familiar","family":"Familiar","fantasia":"Fantasía","fantasy":"Fantasía","historia":"Historia","historico":"Historia","history":"Historia","terror":"Terror","horror":"Terror","musica":"Música","music":"Música","misterio":"Misterio","mystery":"Misterio","romance":"Romance","romantica":"Romance","romantico":"Romance","ciencia ficcion":"Ciencia ficción","science fiction":"Ciencia ficción","sci-fi":"Ciencia ficción","suspenso":"Suspenso","suspense":"Suspenso","thriller":"Suspenso","belico":"Bélico","belica":"Bélico","guerra":"Bélico","war":"Bélico","western":"Western","oeste":"Western","cine del oeste":"Western","cine negro":"Cine negro","film noir":"Cine negro","noir":"Cine negro","pelicula de tv":"Película de TV","tv movie":"Película de TV"});
+function movieGenres(m){const seen=new Set();return String(m.genre||'').split(/[,;|·/]+/).map(s=>s.trim()).map(s=>MOVIE_GENRE_ALIASES[genreKey(s)]||s).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true})}
 function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
 function filmCard(m){
  const card=el('article',null,'film'),poster=el('div',null,'poster'),details=el('div',null,'details');
@@ -265,16 +266,23 @@ function filmCard(m){
  card.append(poster,details);return card;
 }
 // Keep the navigation alphabetical; editorial order applies only to home shelves.
-const EDITORIAL_GENRES=['cine negro','western','terror'];
-const homeGenreOrder=[],revealedShelves=new Set();
+const homeGenreOrder=[],homeMovieOrder=new Map(),revealedShelves=new Set();
 let rowObserver=null,shelfObserver=null,shelfPreloadObserver=null;
 const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap();
 function homeGroups(list){
  const groups=genreGroups(list),byKey=new Map(groups.map(group=>[group.key,group]));
- const rest=groups.filter(group=>!EDITORIAL_GENRES.includes(group.key)&&group.key!=='__sin_genero');
+ const rest=groups.filter(group=>group.key!=='__sin_genero');
  const known=new Set(homeGenreOrder);
  for(const group of randomSample(rest.filter(group=>!known.has(group.key)),rest.length))homeGenreOrder.push(group.key);
- return [...EDITORIAL_GENRES,...homeGenreOrder,'__sin_genero'].map(key=>byKey.get(key)).filter(Boolean);
+ return [...homeGenreOrder,'__sin_genero'].map(key=>byKey.get(key)).filter(Boolean);
+}
+function randomHomeMovies(group){
+ const id=m=>String(m.id),byId=new Map(group.movies.map(m=>[id(m),m]));
+ const previous=(homeMovieOrder.get(group.key)||[]).filter(k=>byId.has(k));
+ const seen=new Set(previous);
+ const order=[...previous,...randomSample([...byId.keys()].filter(k=>!seen.has(k)),byId.size)];
+ homeMovieOrder.set(group.key,order);
+ return order.map(k=>byId.get(k));
 }
 function setupShelfObserver(){
  if(shelfObserver)shelfObserver.disconnect();
@@ -357,7 +365,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
 
 // All home content uses the same lazy-loading shelf and bounded discovery engine.
 let homeCollectionData={items:[],card:null};
-const homeExtraSamples=new Map();
+const homeExtraSamples=new Map(),homeExtraOrder=randomSample(['__series_ar','__infantil','__series_int','__documentales'],4);
 function extraGroup(key,label,type,items,card){
  return {key,label,type,movies:items,card};
 }
@@ -402,13 +410,13 @@ function insertHomeSeries(){
  const recent=grid.querySelector('[data-shelf-key="recent"]');
  if(!recent)return;
  const extras=[...homeSeriesGroups(),...collectionHomeGroups()];
- const initialKeys=['__series_ar','__infantil','__series_int','__documentales'];
+ const initialKeys=homeExtraOrder;
  const anchors=[recent,...Array.from(grid.children).filter(s=>s.classList.contains('catalog-shelf')&&!s.dataset.shelfKey?.startsWith('__')&&s!==recent&&!discovery?.rows.includes(s))];
  for(let i=0;i<initialKeys.length;i++){
   const g=extras.find(x=>x.key===initialKeys[i]);
   if(!g||Array.from(grid.children).some(s=>s.dataset.shelfKey===g.key))continue;
   let sample=homeExtraSamples.get(g.key);
-  if(!sample){sample=randomSample(g.movies,20);if(g.key==='__series_ar'&&g.movies.includes(searchPuntero)){sample=[searchPuntero,...randomSample(g.movies.filter(s=>s.slug!==searchPuntero.slug),19)]}homeExtraSamples.set(g.key,sample)}
+  if(!sample){sample=randomSample(g.movies,20);homeExtraSamples.set(g.key,sample)}
   const anchor=anchors[Math.min(i,anchors.length-1)];
   addShelf(grid,g.label,sample,g.key,anchor.nextElementSibling,false,{card:g.card});
  }
@@ -508,7 +516,7 @@ function startDiscovery(grid,groups,last){
  const marker=el('div',null,'discovery-tail'),more=el('button','Seguir explorando','shelf-all discovery-more');
  more.type='button';marker.append(more);grid.append(marker);
  const state={grid,marker,movieGroups:groups,groups:eligible,typeOrder:['peliculas','series','infantil','documentales'],lastType:'peliculas',groupQueues:new Map(),lastGroup:new Map([['peliculas',last]]),itemQueues:new Map(),previous:new Map(),rows:[],busy:false};
- for(const g of eligible)state.previous.set(g.key,(homeExtraSamples.get(g.key)||g.movies.slice(0,DISCOVERY_FILMS)).map(m=>String(m.id??m.slug??m.title)));
+ for(const g of eligible)state.previous.set(g.key,(homeExtraSamples.get(g.key)|| (g.type==='peliculas'?randomHomeMovies(g):g.movies).slice(0,DISCOVERY_FILMS)).map(m=>String(m.id??m.slug??m.title)));
  discovery=state;lastDiscoveryScroll=window.scrollY;
  more.onclick=()=>extendDiscovery(state,true);
 }
@@ -571,7 +579,7 @@ function render(){
  // Apps Script returns rows in insertion order; take the last twenty catalog entries.
  addShelf(grid,'Agregadas recientemente',movies.slice(-20).reverse());
  const groups=homeGroups(list);
- for(const group of groups)addShelf(grid,group.label,group.movies,group.key);
+ for(const group of groups)addShelf(grid,group.label,randomHomeMovies(group),group.key);
  if(!moviesOnly){insertHomeSeries();loadSearchSeries();}
  startDiscovery(grid,groups,groups.at(-1)?.key);
 }
