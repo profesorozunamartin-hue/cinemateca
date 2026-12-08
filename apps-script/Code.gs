@@ -889,6 +889,21 @@ function movieCentralMatch_(row){
   22:{names:['A Wedding for Bella','The Bread, My Sweet']}
  };
  const hint=hints[row.position]||{};
+ // Reviewed film identities: IMDb, distributor and cast records.
+ const reviewed={12:{imdb:'tt0325651',years:[2005,2006],names:['Jesus, Mary and Joey','Welcome Back Miss Mary'],cast:['Stacy Keach','Tess Harper','Olympia Dukakis']},13:{imdb:'tt6587216',years:[2018,2019,2020],names:['La cinta de Alex',"Alex's Strip"],directors:['Irene Zoe Alameda']},17:{imdb:'tt9302994',years:[2019,2020],names:["A Soldier's Revenge","Soldier's Heart"],directors:['Michael Feifer','Mike Feifer'],cast:['Neal Bledsoe','Val Kilmer','AnnaLynne McCord']},21:{imdb:'tt0327940',years:[2002],names:['In Your Face','Splat'],directors:['Tim Tommasino','Tim Tommasion']}};
+ const review=reviewed[row.position];
+ if(review){
+  const found=tmdbRequest_('find/'+review.imdb,{external_source:'imdb_id',language:'en-US'});
+  const hits=(found.movie_results||[]).filter(x=>Number.isInteger(x.id));
+  if(hits.length===1){
+   const info=tmdbDetails_(hits[0].id);
+   if(info.adult!==true&&review.years.includes(tmdbYear_(info.release_date)))return info;
+  }
+  return null;
+ }
+ // Position 16's official credits match The Dalton Gang, already published
+ // from position 23. Do not assign the same film to a distinct upload without review.
+ if(row.position===16)return null;
  // Identifiers verified against public film credits and the distributor metadata.
  // A direct IMDb match avoids localized title and abbreviated director mismatches.
  const imdbByPosition={1:'tt0109115',2:'tt0097423',7:'tt0295552',9:'tt0104498',11:'tt0113153',14:'tt0217249',17:'tt9302994',19:'tt0078043',21:'tt0327940',22:'tt0281680'};
@@ -940,7 +955,7 @@ function movieCentralMatch_(row){
 function importarMovieCentral23(){
  const deadline=Date.now()+240000;
  if(!PropertiesService.getScriptProperties().getProperty(TMDB_TOKEN_PROP))throw Error('TMDB no está configurado.');
- const response=UrlFetchApp.fetch('https://cinemateca.pages.dev/movie-central-23.json',{muteHttpExceptions:true});
+ const response=UrlFetchApp.fetch('https://cinemateca.pages.dev/movie-central-23.json?v=4',{muteHttpExceptions:true});
  if(response.getResponseCode()!==200)throw Error('La preparación de enlaces todavía no está disponible.');
  const manifest=JSON.parse(response.getContentText());
  if(manifest.publisher!=='UCQJZ7iNyu1wBhwmkfB9lS5g'||manifest.playlist!=='https://www.youtube.com/playlist?list=PLE-F9hLrTNLafdu0nUt3mudcamcpOtBDY'||!Array.isArray(manifest.movies)||manifest.movies.length!==23)throw Error('Colección no válida.');
@@ -966,8 +981,19 @@ function importarMovieCentral23(){
     synopsis=synopsis||String(es.overview||'').trim();
     if(!synopsis&&en.overview)synopsis=LanguageApp.translate(en.overview,'en','es');
    }
+   // Recover missing credits for Splat from independently verified cast names.
+   if(row.position===21&&!art.cast?.length){
+    const names=["Keir O'Donnell","Kyle Walls","D'Destin Kauffmann","Michelle Borth","Stacy Matulis","Zakk Moore","Scott Halberstadt","Joey Acuna Jr.","Michael Gaarde"];
+    const cast=[];
+    for(const name of names){
+     const res=tmdbRequest_('search/person',{query:name,language:'en-US',page:1,include_adult:'false'});
+     const hits=(res.results||[]).filter(p=>tmdbFold_(p.name)===tmdbFold_(name));
+     if(hits.length===1)cast.push({id:hits[0].id,name,photo:tmdbImageUrl_(hits[0].profile_path,'w185')});
+    }
+    art.cast=tmdbCleanCast_(cast);
+   }
    const genre=(info.genres||[]).map(g=>g.name).filter(Boolean).join(', ')||row.genre;
-   const name=String(row.suggestedTitle||row.title||info.title||info.original_title||'').trim(),dirs=tmdbDirectors_(info).join(', ')||row.director;
+   const name=String(row.suggestedTitle||row.title||info.title||info.original_title||'').trim(),dirs=tmdbDirectors_(info).join(', ')||row.director||(row.position===13?'Irene Zoe Alameda':row.position===21?'Tim Tommasino':'');
    const missing=[!art.poster?'afiche':null,!art.cast?.length?'reparto':null,!synopsis?'sinopsis':null,!name?'título':null,!dirs?'dirección':null].filter(Boolean);
    if(missing.length){report.pendientes.push({title,motivo:'Falta '+missing.join(', '),tmdbId:info.id});continue}
    const m={id:Utilities.getUuid(),title:name,year:tmdbYear_(info.release_date),director:dirs,genre,duration:Math.round(row.durationSeconds/60),synopsis,poster:art.poster,provider:'youtube',url,license:String(row.license),rightsSource:url,featured:false,published:true,channel:false,order:0,playerCover:true,expiresAt:''};
