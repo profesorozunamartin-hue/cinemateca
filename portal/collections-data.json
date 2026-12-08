@@ -2,6 +2,182 @@
   "items": [
     {
       "section": "documentales",
+      "slug": "aventura-vina-del-mar-2011",
+      "title": "Aventura en Viña del Mar (2011)",
+      "genre": "Música · Bachata",
+      "publisher": "Aventura · Romeo Santos",
+      "count": 1,
+      "playlist": "",
+      "video": "WqGOxRoEQHQ",
+      "minutes": 0,
+      "image": "WqGOxRoEQHQ",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=WqGOxRoEQHQ",
+      "synopsis": "Presentación de Aventura, con Romeo Santos, en el Festival Internacional de la Canción de Viña del Mar de 2011. Un concierto dedicado a los grandes éxitos de la bachata del grupo."
+    },
+    {
+      "section": "documentales",
+      "slug": "el-dia-que-se-alinearon-los-astros",
+      "title": "El día que se alinearon los astros",
+      "genre": "Historia · Ciencia",
+      "publisher": "Documental argentino · Chaco",
+      "count": 1,
+      "playlist": "",
+      "video": "2ioATolf5ag",
+      "minutes": 0,
+      "image": "2ioATolf5ag",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=2ioATolf5ag",
+      "synopsis": "A los dieciséis años, Remigio fue traductor de una misión científica francesa que lanzó cohetes en el Chaco. Décadas después, su nieto Valentín lo acompaña en una búsqueda de fotografías, testimonios y vestigios del lugar de lanzamiento para reconstruir aquella historia."
+    },
+    {
+      "section": "documentales",
+      "slug": "maria-becerra-vina-del-mar-2024",
+      "title": "María Becerra en Viña del Mar (2024)",
+      "genre": "Música · Pop",
+      "publisher": "María Becerra · Festival de Viña del Mar",
+      "count": 1,
+      "playlist": "",
+      "video": "uaRYpvcRCAI",
+      "minutes": 0,
+      "image": "uaRYpvcRCAI",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=uaRYpvcRCAI",
+      "synopsis": "Presentación completa de la artista argentina María Becerra en el Festival Internacional de la Canción de Viña del Mar de 2024, difundida por el canal histórico oficial del festival."
+    },
+    {
+      "section": "documentales",
+      "slug": "la-historia-del-mate",
+      "title": "La historia del mate",
+      "genre": "Historia · Cultura",
+      "publisher": "Guillermo Stacco · A3 Vision",
+      "count": 1,
+      "playlist": "",
+      "video": "TbJp91Z_wd0",
+      "minutes": 0,
+      "image": "TbJp91Z_wd0",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=TbJp91Z_wd0",
+      "synopsis": "Un documental sobre la historia del mate, su tradición y su importancia cultural. Dirección de Guillermo Stacco y producción de A3 Vision."
+    },
+    {
+      "section": "documentales",
+      "slug": "caminantes-2001",
+      "title": "Caminantes (2001)",
+      "genre": "Sociedad · Historia",
+      "publisher": "Fernando León de Aranoa",
+      "count": 1,
+      "playlist": "",
+      "video": "j-BcpRIOJXM",
+      "minutes": 55,
+      "image": "j-BcpRIOJXM",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=j-BcpRIOJXM",
+      "synopsis": "Fernando León de Aranoa retrata la vida de comunidades indígenas de México, especialmente del pueblo purépecha, y las consecuencias sociales de la pobreza y la emigración, en el contexto de la movilización zapatista de 2001."
+    },
+    {
+      "section": "documentales",
+      "slug": "indio-solari-la-plata-2008",
+      "title": "Indio Solari en concierto: La Plata (2008)",
+      "genre": "Música · Rock",
+      "publisher": "Indio Solari",
+      "count": 1,
+      "playlist": "",
+      "video": "JMzihl_sStA",
+      "minutes": 0,
+      "image": "JMzihl_sStA",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=JMzihl_sStA",
+      "synopsis": "Registro del concierto de Indio Solari en el Estadio Único de La Plata en 2008, con su banda y su repertorio de rock argentino."
+    },
+    {
+      "section": "documentales",
+      "slug": "tan-bionica-la-ultima-noche-magica-2023",
+      "title": "Tan Biónica: La última noche mágica (2023)",
+      "genre": "Música · Pop rock",
+      "publisher": "Tan Biónica",
+      "count": 1,
+      "playlist": "",
+      "video": "NN1FHVftE_0",
+      "minutes": 0,
+      "image": "NN1FHVftE_0",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=NN1FHVftE_0",
+      "synopsis": "Concierto registrado en el estadio de River Plate el 8 de diciembre de 2023, en Buenos Aires. Esta edición incluye la presentación y ocho canciones adicionales."
+    },
+    {
+      "section": "documentales",
+      "slug": "tyson-documental",
+      "title": "Tyson",
+      "genre": "Deportes · Biografía",
+      "publisher": "Mike Tyson",
+      "count": 1,
+      "playlist": "",
+      "video": "EpYO5vEFTxg",
+      "minutes": 0,
+      "image": "EpYO5vEFTxg",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=EpYO5vEFTxg",
+      "synopsis": "Documental dedicado a la trayectoria de Mike Tyson, su ascenso en el boxeo profesional y los acontecimientos que marcaron su vida dentro y fuera del cuadrilátero."
+    },
+    {
+      "section": "documentales",
+      "slug": "lautaro-dapelo-introduccion-a-la-filosofia",
+      "title": "Curso de Introducción a la Filosofía",
+      "genre": "Filosofía",
+      "publisher": "Lautaro Dapelo · Filosofía en Red",
+      "count": 12,
+      "playlist": "PLWgn98igpSaKZ1jqg6uLeyIIveqIyEoFE",
+      "video": "",
+      "minutes": 0,
+      "image": "EJ7k9_NHAkY",
+      "episodes": [
+        {
+          "id": "EJ7k9_NHAkY",
+          "title": "La filosofía y sus orígenes"
+        },
+        {
+          "id": "rr82UZXQ1RQ",
+          "title": "Los primeros filósofos (presocráticos)"
+        },
+        {
+          "title": "Heráclito y Parménides"
+        },
+        {
+          "title": "Sócrates y los sofistas"
+        },
+        {
+          "title": "Platón"
+        },
+        {
+          "title": "Aristóteles"
+        },
+        {
+          "title": "Cínicos, estoicos y epicúreos"
+        },
+        {
+          "title": "Filosofía medieval"
+        },
+        {
+          "id": "6WSEeTyKKcI",
+          "title": "Filosofía moderna: racionalismo y empirismo"
+        },
+        {
+          "title": "La teoría del conocimiento de Kant"
+        },
+        {
+          "title": "Hegel"
+        },
+        {
+          "title": "Kierkegaard"
+        }
+      ],
+      "source": "https://www.youtube.com/playlist?list=PLWgn98igpSaKZ1jqg6uLeyIIveqIyEoFE",
+      "synopsis": "El profesor Lautaro Dapelo ofrece una introducción a la historia del pensamiento filosófico en doce clases, desde el surgimiento de la filosofía griega hasta Kierkegaard. Un curso de Filosofía en Red, abierto a estudiantes y a la comunidad en general.",
+      "dynamicPlaylist": true
+    },
+    {
+      "section": "documentales",
       "slug": "ia-fuera-de-control-los-expertos-en-inteligencia-artificial-hacen-sona",
       "title": "¿IA fuera de control? Los expertos en inteligencia artificial hacen sonar la alarma",
       "genre": "Documental",
