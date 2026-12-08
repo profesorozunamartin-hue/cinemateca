@@ -8379,6 +8379,21 @@
       "source": "https://www.youtube.com/playlist?list=PLUTo9-5-PxijmGtBLuvJPVWFw0QpgrFZv",
       "synopsis": "Jesús G. Maestro, catedrático de Teoría de la Literatura y Literatura Comparada y autor de Crítica de la razón literaria, presenta un curso de quince sesiones dedicado al estudio teórico y crítico de la literatura desde su propuesta académica.",
       "dynamicPlaylist": true
+    },
+    {
+      "section": "documentales",
+      "slug": "debate-foucault-chomsky",
+      "title": "Michel Foucault y Noam Chomsky: naturaleza humana, justicia y poder",
+      "genre": "Filosofía",
+      "publisher": "Michel Foucault · Noam Chomsky · Fons Elders",
+      "count": 1,
+      "playlist": "",
+      "video": "09uLcWMQOfY",
+      "minutes": 0,
+      "image": "09uLcWMQOfY",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=09uLcWMQOfY",
+      "synopsis": "Debate televisivo celebrado en los Países Bajos en 1971, moderado por Fons Elders. Michel Foucault y Noam Chomsky discuten la naturaleza humana, el conocimiento, la creatividad, la libertad y las relaciones entre la justicia y el poder."
     }
   ]
 }
