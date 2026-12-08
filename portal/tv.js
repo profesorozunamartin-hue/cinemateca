@@ -31,9 +31,9 @@ function success(token,active=true){if(token!==generation)return;clearTimeout(pl
 function fail(token,c){if(token!==generation)return;generation++;clear();loading.hidden=true;cover.hidden=true;error.hidden=false;$('tvErrorText').textContent='Señal no disponible.';updateBar()}
 function timeLimit(token,c,fallback){clearTimeout(playerTimer);playerTimer=setTimeout(()=>{if(token!==generation)return;fallback?fallback():fail(token,c)},20000)}
 async function youtube(c,token,useDirect=true){
- if(token!==generation)return;clear();loading.hidden=false;if(!c.channel){fail(token,c);return}
- const entry=live[c.id],age=Date.now()-Date.parse(entry?.checkedAt||''),video=useDirect&&age>=0&&age<90*60*1000&&/^[A-Za-z0-9_-]{11}$/.test(entry?.video||'')?entry.video:'';
- let failed=false;const retry=()=>{if(token!==generation||failed)return;failed=true;if(video)youtube(c,++generation,false);else fail(token,c)};
+ if(token!==generation)return;clear();loading.hidden=false;if(!c.channel&&!c.video){fail(token,c);return}
+ const entry=live[c.id],age=Date.now()-Date.parse(entry?.checkedAt||''),video=/^[A-Za-z0-9_-]{11}$/.test(c.video||'')?c.video:(useDirect&&age>=0&&age<90*60*1000&&/^[A-Za-z0-9_-]{11}$/.test(entry?.video||'')?entry.video:'');
+ let failed=false;const retry=()=>{if(token!==generation||failed)return;failed=true;if(video&&!c.video&&c.channel)youtube(c,++generation,false);else fail(token,c)};
  const iframe=el('iframe'),src=new URL(video?'https://www.youtube.com/embed/'+video:'https://www.youtube.com/embed/live_stream');
  if(!video)src.searchParams.set('channel',c.channel);for(const [k,v] of Object.entries({autoplay:'1',playsinline:'1',enablejsapi:'1',origin:location.origin}))src.searchParams.set(k,v);
  iframe.src=src.href;iframe.title=c.name+' en vivo';iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';media.append(iframe);timeLimit(token,c,retry);
