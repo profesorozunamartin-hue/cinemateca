@@ -1,0 +1,14 @@
+{
+  "source_counts": {
+    "infantil": 75,
+    "documentales": 165
+  },
+  "imported": {
+    "infantil": 74,
+    "documentales": 164
+  },
+  "failed": {
+    "infantil/alicia-en-el-pais-de-las-maravillas-1915": "Missing official publication declaration",
+    "documentales/chang-1927": "Missing official publication declaration"
+  }
+}
