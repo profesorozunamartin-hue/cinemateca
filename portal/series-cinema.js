@@ -4,16 +4,37 @@
   const el = id => document.getElementById(id);
   let player=null, ready=false, selected=0, generation=0, ids=[];
   const list=el('episodeGrid'), buttons=[];
+  const durations=[57,54,56,52,51,52,50,49,56,53,54,52,51,50,49,51,50,52,48,50,51,51,48,49,47,49,48,47,47,49,47,50,46,50,49,47,51,54,48];
+  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prev=el('episodePrev'),next=el('episodeNext');
+  function updateRail(){const max=list.scrollWidth-list.clientWidth;prev.hidden=list.scrollLeft<=2;next.hidden=max<=2||list.scrollLeft>=max-2;}
+  function shift(dir){const c=list.firstElementChild;if(!c)return;const step=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(list).columnGap)||0);list.scrollBy({left:dir*step*Math.max(1,Math.floor(list.clientWidth/step)),behavior:reduced()?'instant':'smooth'});}
+  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);
+  list.addEventListener('scroll',updateRail,{passive:true});
+  list.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1);}});
+  let drag=null,suppressClick=false;
+  list.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;suppressClick=false;drag={id:e.pointerId,x:e.clientX,left:list.scrollLeft,moved:false};});
+  list.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<7)return;if(!drag.moved){drag.moved=true;list.classList.add('episode-dragging');try{list.setPointerCapture(e.pointerId);}catch(_){}}e.preventDefault();list.scrollLeft=drag.left-dx;});
+  function endDrag(e){if(!drag||e.pointerId!==drag.id)return;suppressClick=drag.moved;drag=null;list.classList.remove('episode-dragging');if(list.hasPointerCapture(e.pointerId))list.releasePointerCapture(e.pointerId);}
+  list.addEventListener('pointerup',endDrag);list.addEventListener('pointercancel',endDrag);list.addEventListener('lostpointercapture',endDrag);
+  list.addEventListener('pointerleave',()=>{if(drag&&!drag.moved)drag=null;});
+  list.addEventListener('click',e=>{if(suppressClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}},true);
+  list.addEventListener('dragstart',e=>e.preventDefault());
+  window.addEventListener('resize',updateRail);
   for(let i=0;i<series.episodeCount;i++){
     const button=document.createElement('button');
     button.type='button'; button.className='episode-card'; button.setAttribute('aria-pressed',String(i===0));
     const art=document.createElement('span'); art.className='episode-art';
     const number=document.createElement('span'); number.className='episode-number'; number.textContent=String(i+1).padStart(2,'0');
     const play=document.createElement('span');play.className='episode-play';play.textContent='▶';play.setAttribute('aria-hidden','true');
-    art.append(number,play);
+    const cover=document.createElement('span');cover.className='episode-cover-title';cover.textContent=series.title;
+    const mate=document.createElement('img');mate.className='episode-mate';mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;
+    art.append(cover,number,mate,play);
     const title=document.createElement('strong');title.textContent='Episodio '+(i+1);
-    button.append(art,title);button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
+    const meta=document.createElement('span');meta.className='episode-duration';meta.textContent=durations[i]+' min';
+    button.append(art,title,meta);button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
   }
+  requestAnimationFrame(updateRail);
   function mark(i){
     if(i<0||i>=buttons.length)return;
     selected=i; buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -28,9 +49,9 @@
         ids.slice(0,buttons.length).forEach((id,i)=>{
           if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
           const art=buttons[i].querySelector('.episode-art');
-          if(art.querySelector('img'))return;
-          const img=document.createElement('img');img.alt='';img.loading='lazy';img.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
-          img.addEventListener('error',()=>img.remove(),{once:true});art.prepend(img);
+          if(art.querySelector('.episode-thumb'))return;
+          const img=document.createElement('img');img.className='episode-thumb';img.alt='';img.loading='lazy';img.draggable=false;img.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
+          img.addEventListener('load',()=>art.classList.add('has-thumb'),{once:true});img.addEventListener('error',()=>{img.remove();art.classList.remove('has-thumb');},{once:true});art.prepend(img);
         });
         buttons.forEach((b,i)=>{b.disabled=i>=ids.length;});
       }
@@ -49,7 +70,7 @@
     mark(i);
     el('hero').hidden=true;el('player').hidden=false;
     if(ready&&player){
-      try{player.playVideoAt(i);return;}catch(_){}
+      try{player.playVideoAt(i);el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});return;}catch(_){}
     }
     const token=++generation;
     if(player){try{player.destroy();}catch(_){}player=null;ready=false;}
