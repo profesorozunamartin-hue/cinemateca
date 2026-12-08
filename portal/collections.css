@@ -75,3 +75,12 @@
 .collection-intro.collection-rati .collection-intro-art{object-position:55% center;opacity:1}
 .collection-intro.collection-rati:after{background:linear-gradient(90deg,#16181c 5%,#16181cf5 28%,#16181ca0 48%,#16181c20 70%,transparent 92%),linear-gradient(0deg,#16181c55,transparent 34%)}
 @media(max-width:600px){.collection-intro.collection-rati .collection-intro-art{object-position:60% center;opacity:.8}.collection-intro.collection-rati:after{background:linear-gradient(90deg,#16181cf5,#16181ca8 50%,#16181c22)}}
+
+/* Collection loading: only reveal the branded mate if the request is perceptibly slow. */
+.collection-card .collection-art:not([src]){visibility:hidden}
+.cinema .collection-loading{display:grid;place-items:center;min-height:130px;margin:8px 0 18px;opacity:0;animation:cm-collection-loader-reveal .18s .25s forwards}
+.cinema .collection-loading img{width:82px;height:82px;object-fit:contain;animation:cm-collection-loader-pulse 1.35s ease-in-out infinite}
+.cinema .collection-loading[hidden]{display:none!important}
+@keyframes cm-collection-loader-reveal{to{opacity:1}}
+@keyframes cm-collection-loader-pulse{0%,100%{opacity:.65;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.cinema .collection-loading img{animation:none}}
