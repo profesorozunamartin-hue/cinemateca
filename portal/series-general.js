@@ -25,8 +25,8 @@
     if(previous?.dataset.videoId===id)return;
     if(previous)previous.remove();
     art.classList.remove('has-thumb');
-    const img=document.createElement('img');img.className='episode-thumb';img.dataset.videoId=id;img.alt='';img.loading='lazy';img.draggable=false;
-    const variants=['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg'];let attempt=0;
+    const img=document.createElement('img');img.className='episode-thumb';img.dataset.videoId=id;img.alt='';img.loading=art.dataset.priority==='1'?'eager':'lazy';img.fetchPriority=art.dataset.priority==='1'?'high':'auto';img.decoding='async';img.draggable=false;
+    const variants=['hqdefault.jpg','sddefault.jpg','maxresdefault.jpg'];let attempt=0;
     const loadNext=()=>{if(!img.isConnected)return;if(++attempt>=variants.length){img.remove();art.classList.remove('has-thumb');return;}img.src='https://i.ytimg.com/vi/'+id+'/'+variants[attempt];};
     img.addEventListener('load',()=>{if(img.naturalWidth<300){loadNext();return;}art.classList.add('has-thumb');});
     img.addEventListener('error',loadNext);
@@ -51,7 +51,7 @@
   for(let i=0;i<series.episodeCount;i++){
     const button=document.createElement('button');
     button.type='button'; button.className='episode-card'; button.setAttribute('aria-pressed',String(i===0));
-    const art=document.createElement('span'); art.className='episode-art';
+    const art=document.createElement('span'); art.className='episode-art';art.dataset.priority=i<8?'1':'0';
     const number=document.createElement('span'); number.className='episode-number'; number.textContent=String(i+1).padStart(2,'0');
     const play=document.createElement('span');play.className='episode-play';play.textContent='▶';play.setAttribute('aria-hidden','true');
     const cover=document.createElement('span');cover.className='episode-cover-title';cover.textContent=series.title;
@@ -91,8 +91,65 @@
     script.onerror=()=>resolve(false);document.head.append(script);
     setTimeout(()=>resolve(Boolean(window.YT&&window.YT.Player)),10000);
   });
+
+  // Preload only metadata, never start playback. Keep this separate from the visible player.
+  let thumbProbe=null,thumbProbeFrame=null,thumbProbeTimer=null;
+  const thumbSlug=slug;
+  function applyThumbnailIds(values){
+    if(!Array.isArray(values))return;
+    values.slice(0,buttons.length).forEach((id,i)=>{
+      if(/^[A-Za-z0-9_-]{11}$/.test(id||''))addThumb(buttons[i].querySelector('.episode-art'),id);
+    });
+  }
+  function stopThumbProbe(){
+    clearTimeout(thumbProbeTimer);
+    if(thumbProbe){try{thumbProbe.destroy();}catch(_){}thumbProbe=null;}
+    if(thumbProbeFrame){thumbProbeFrame.remove();thumbProbeFrame=null;}
+  }
+  async function preloadThumbnails(){
+    let saved=null;
+    try{
+      const response=await fetch('/episode-thumbs/'+encodeURIComponent(thumbSlug)+'.json',{cache:'no-cache'});
+      if(response.ok){
+        const entry=await response.json();
+        if(entry.playlist===series.playlistId&&Array.isArray(entry.ids)&&entry.ids.length===buttons.length){saved=entry.ids;applyThumbnailIds(saved);}
+      }
+    }catch(_){}
+    if(generation||player||buttons.every(b=>b.querySelector('.episode-thumb')))return;
+    const ok=await apiReady;if(!ok||generation||player)return;
+    if(buttons.every(b=>b.querySelector('.episode-thumb')))return;
+    const frame=document.createElement('iframe');
+    const url=new URL('https://www.youtube.com/embed/videoseries');
+    url.searchParams.set('list',series.playlistId);
+    url.searchParams.set('autoplay','0');
+    url.searchParams.set('playsinline','1');
+    url.searchParams.set('enablejsapi','1');
+    url.searchParams.set('origin',location.origin);
+    frame.src=url.href;frame.title='Metadatos de episodios';
+    frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.style.cssText='position:absolute;width:200px;height:200px;left:-10000px;top:0;pointer-events:none;border:0;';
+    thumbProbeFrame=frame;document.body.append(frame);
+    const check=target=>{
+      if(thumbProbeFrame!==frame)return;
+      try{
+        const playlist=target.getPlaylist();
+        if(Array.isArray(playlist)&&playlist.length){applyThumbnailIds(playlist);if(playlist.length>=buttons.length)stopThumbProbe();}
+      }catch(_){}
+    };
+    try{
+      thumbProbe=new YT.Player(frame,{events:{
+        onReady:e=>{if(thumbProbeFrame!==frame)return;try{e.target.cuePlaylist({listType:'playlist',list:series.playlistId,index:0});}catch(_){}check(e.target);},
+        onStateChange:e=>check(e.target),
+        onError:()=>{if(thumbProbeFrame===frame)stopThumbProbe();}
+      }});
+      thumbProbeTimer=setTimeout(()=>{if(thumbProbe){check(thumbProbe);stopThumbProbe();}},12000);
+    }catch(_){stopThumbProbe();}
+  }
+  preloadThumbnails();
   function openEpisode(i){
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
+    stopThumbProbe();
     mark(i);
     el('hero').hidden=true;el('player').hidden=false;
     if(ready&&player){
