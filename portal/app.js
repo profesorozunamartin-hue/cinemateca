@@ -133,7 +133,7 @@ function restoreCatalog(path='/'){
  window.dispatchEvent(new Event('cinemate:detail'));
  return wasDetail;
 }
-function detailError(message){setDetailMode(true);detailMovie=null;renderFilmCast(null);$('screen').replaceChildren();$('screen').hidden=true;$('watchTitle').textContent='Película no disponible';$('watchInfo').textContent=message;$('rights').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;$('player').hidden=false;document.title='Película no disponible | CineMATE';window.dispatchEvent(new Event('cinemate:detail'))}
+function detailError(message){setDetailMode(true);detailMovie=null;renderFilmCast(null);$('screen').replaceChildren();$('screen').hidden=true;$('watchTitle').textContent='Película no disponible';$('watchInfo').textContent=message;$('shareFilm').hidden=true;$('shareStatus').hidden=true;$('player').hidden=false;document.title='Película no disponible | CineMATE';window.dispatchEvent(new Event('cinemate:detail'))}
 function syncRoute(){
  if(actorDialog?.open)actorDialog.close();
  const id=routeId();
@@ -158,7 +158,7 @@ function play(m,offset=0,navigate=true){
  detailMovie=m;setDetailMode(true);$('screen').hidden=false;$('shareFilm').hidden=false;$('shareStatus').hidden=true;document.title=m.title+(m.year?' ('+m.year+')':'')+' | CineMATE';
  // The CineMATE opening cover is mandatory for every movie, including legacy entries.
  $('screen').replaceChildren(makePlayerCover(m,p,offset));
- $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');const rights=$('rights');const source=https(m.rightsSource);rights.hidden=!source;if(source)rights.href=source.href;else rights.removeAttribute('href');$('player').hidden=false;renderFilmCast(m);window.dispatchEvent(new Event('cinemate:detail'));window.scrollTo({top:0,behavior:'instant'});
+ $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis].filter(Boolean).join(' · ');$('player').hidden=false;renderFilmCast(m);window.dispatchEvent(new Event('cinemate:detail'));window.scrollTo({top:0,behavior:'instant'});
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function searchText(value){return normalize(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
