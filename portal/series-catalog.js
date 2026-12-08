@@ -71,7 +71,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  function update(){const max=rail.scrollWidth-rail.clientWidth;prev.hidden=rail.scrollLeft<=2;next.hidden=max<=2||rail.scrollLeft>=max-2}
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});
- if(key!==null){const all=el('button','Ver todas','shelf-all');all.type='button';all.onclick=options.onAll||(()=>openGroup(key));actions.append(all)}
+ 
  head.append(heading,actions);
  // Only the first shelf builds its cards immediately. The others reserve one
  // row's height and create actual cards as the visitor approaches.
