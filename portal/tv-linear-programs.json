@@ -1,0 +1,5 @@
+{
+  "approvedMovieIds": [],
+  "programs": [],
+  "notes": "Approved movie IDs or programs with linearApproved:true, channel (cm-noir/cm-kids/cm-docs/cm-select), title, url and actual durationSeconds. Public official YouTube embeds remain controlled by the original publisher; do not proxy or retransmit."
+}
