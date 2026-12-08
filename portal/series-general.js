@@ -5,14 +5,14 @@
   let data;
   try{
     if(!/^[a-z0-9-]{1,150}$/i.test(slug))throw Error('Serie no encontrada');
-    const response=await fetch('/api/series?slug='+encodeURIComponent(slug));
+    const response=await fetch('/series-data.json',{cache:'no-cache'});
     if(!response.ok)throw Error('No se pudo cargar la serie.');
-    data=await response.json();
-    if(!data.title||!data.playlist||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
+    const catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);
+    if(!data||!data.title||!data.playlist||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
   }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;return;}
   const series=Object.freeze({title:data.title,episodeCount:data.count,playlistId:data.playlist});
-  title.textContent=series.title;document.title=series.title+' | CineMATE';
-  document.getElementById('seriesMeta').textContent=[data.publisher,data.count+' episodios'].filter(Boolean).join(' · ');
+  summary.textContent=data.synopsis||'';title.textContent=series.title;document.title=series.title+' | CineMATE';
+  document.getElementById('seriesMeta').textContent=[data.genre,data.publisher,data.count+' episodios'].filter(Boolean).join(' · ');
   document.getElementById('episodeCount').textContent=data.count+' episodios';
   if(data.poster){const img=document.getElementById('seriesHeroImage');img.src=data.poster;img.hidden=false;img.onerror=()=>{img.hidden=true;};}
   document.getElementById('playSeries').disabled=false;
@@ -20,9 +20,17 @@
   let player=null, ready=false, selected=0, generation=0, ids=[];
   const list=el('episodeGrid'), buttons=[];
   function addThumb(art,id){
-    if(!/^[A-Za-z0-9_-]{11}$/.test(id||'')||art.querySelector('.episode-thumb'))return;
-    const img=document.createElement('img');img.className='episode-thumb';img.alt='';img.loading='lazy';img.draggable=false;img.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
-    img.addEventListener('load',()=>art.classList.add('has-thumb'),{once:true});img.addEventListener('error',()=>{img.remove();art.classList.remove('has-thumb');},{once:true});art.prepend(img);
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return;
+    const previous=art.querySelector('.episode-thumb');
+    if(previous?.dataset.videoId===id)return;
+    if(previous)previous.remove();
+    art.classList.remove('has-thumb');
+    const img=document.createElement('img');img.className='episode-thumb';img.dataset.videoId=id;img.alt='';img.loading='lazy';img.draggable=false;
+    const variants=['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg'];let attempt=0;
+    const loadNext=()=>{if(!img.isConnected)return;if(++attempt>=variants.length){img.remove();art.classList.remove('has-thumb');return;}img.src='https://i.ytimg.com/vi/'+id+'/'+variants[attempt];};
+    img.addEventListener('load',()=>{if(img.naturalWidth<300){loadNext();return;}art.classList.add('has-thumb');});
+    img.addEventListener('error',loadNext);
+    art.prepend(img);img.src='https://i.ytimg.com/vi/'+id+'/'+variants[0];
   }
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const prev=el('episodePrev'),next=el('episodeNext');
@@ -49,8 +57,10 @@
     const cover=document.createElement('span');cover.className='episode-cover-title';cover.textContent=series.title;
     const mate=document.createElement('img');mate.className='episode-mate';mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;
     art.append(cover,number,mate,play);
+    if(data.episodes?.[i]?.id)addThumb(art,data.episodes[i].id);
     const title=document.createElement('strong');title.textContent='Episodio '+(i+1);
-    button.append(art,title);button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
+    button.append(art,title);
+    if(Number.isFinite(data.episodes?.[i]?.minutes)){const meta=document.createElement('span');meta.className='episode-duration';meta.textContent=data.episodes[i].minutes+' min';button.append(meta);}button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
   }
   requestAnimationFrame(updateRail);
   function mark(i){
@@ -103,7 +113,7 @@
     apiReady.then(ok=>{
       if(!ok||token!==generation||!frame.isConnected)return;
       try{player=new YT.Player(frame,{events:{
-        onReady:event=>{if(token!==generation)return;ready=true;try{event.target.playVideoAt(selected);}catch(_){}},
+        onReady:event=>{if(token!==generation)return;ready=true;sync();try{event.target.playVideoAt(selected);}catch(_){}},
         onStateChange:()=>{if(token===generation)sync();}
       }});}catch(_){}
     });
