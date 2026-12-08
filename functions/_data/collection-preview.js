@@ -21,7 +21,13 @@ export async function collectionPage(context,section){
   const id=[row.image,row.video,...(row.episodes||[]).map(e=>e.id)].find(x=>/^[\w-]{11}$/.test(x||''));
   const thumbnail=id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'';
   const title=row.title+' | CineMATE',description=row.synopsis||[row.genre,row.publisher,row.count>1?row.count+' episodios':''].filter(Boolean).join(' · ');
-  const image=art[slug]||row.poster||thumbnail;
+  let image=art[slug]||row.poster||thumbnail;
+  if(slug==='debate-foucault-chomsky'){
+   try{
+    const cover=await asset(env,'/featured/foucault-chomsky-poster.webp',u.origin);
+    if(cover.ok&&/^image\//i.test(cover.headers.get('content-type')||''))image='/featured/foucault-chomsky-poster.webp';
+   }catch{}
+  }
   const url=SITE+'/'+section+'.html?id='+encodeURIComponent(slug)+(u.searchParams.get('v')==='2'?'&v=2':'');
   const html=shareMeta(await page.clone().text(),{title,description,image,url,type:row.count>1?'video.tv_show':'video.other',fallbackImages:[thumbnail]});
   return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff'}});
