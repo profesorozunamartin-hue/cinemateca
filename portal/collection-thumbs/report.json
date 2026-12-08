@@ -64,16 +64,6 @@
     "total": 4,
     "status": "complete"
   },
-  "documentales-colombia-verso-a-verso": {
-    "known": 21,
-    "total": 21,
-    "status": "complete"
-  },
-  "documentales-crimenes": {
-    "known": 11,
-    "total": 11,
-    "status": "complete"
-  },
   "documentales-codigo-viaje-temporada-2": {
     "known": 10,
     "total": 10,
@@ -97,6 +87,16 @@
   "documentales-codigo-viaje-temporada-7": {
     "known": 8,
     "total": 8,
+    "status": "complete"
+  },
+  "documentales-colombia-verso-a-verso": {
+    "known": 21,
+    "total": 21,
+    "status": "complete"
+  },
+  "documentales-crimenes": {
+    "known": 11,
+    "total": 11,
     "status": "complete"
   },
   "documentales-data-animal": {
@@ -138,6 +138,11 @@
     "known": 156,
     "total": 156,
     "status": "complete"
+  },
+  "documentales-filosofia-aqui-y-ahora": {
+    "known": 7,
+    "total": 23,
+    "status": "HTTP Error 404: Not Found"
   },
   "documentales-funcional-el-diseno-que-nos-rodea": {
     "known": 4,
@@ -219,12 +224,12 @@
     "total": 7,
     "status": "complete"
   },
-  "documentales-la-vida-de-jorge-newbery-serie-espiritu-newbery": {
+  "documentales-la-utlima-cena": {
     "known": 4,
     "total": 4,
     "status": "complete"
   },
-  "documentales-la-utlima-cena": {
+  "documentales-la-vida-de-jorge-newbery-serie-espiritu-newbery": {
     "known": 4,
     "total": 4,
     "status": "complete"
@@ -319,14 +324,14 @@
     "total": 4,
     "status": "complete"
   },
-  "documentales-proyecto-tierras": {
-    "known": 10,
-    "total": 10,
-    "status": "complete"
-  },
   "documentales-procer": {
     "known": 6,
     "total": 6,
+    "status": "complete"
+  },
+  "documentales-proyecto-tierras": {
+    "known": 10,
+    "total": 10,
     "status": "complete"
   },
   "documentales-rebelion-en-los-llanos": {
@@ -430,6 +435,31 @@
     "status": "complete"
   },
   "documentales-zona-mixta-modo-finde": {
+    "known": 10,
+    "total": 10,
+    "status": "complete"
+  },
+  "infantil-especial-olimpiadas": {
+    "known": 11,
+    "total": 11,
+    "status": "complete"
+  },
+  "infantil-fin-de-semana-de-la-diversidad": {
+    "known": 5,
+    "total": 5,
+    "status": "complete"
+  },
+  "infantil-pakapaka-13-anos": {
+    "known": 24,
+    "total": 85,
+    "status": "partial"
+  },
+  "infantil-refrescate-en-verano-con-las-series-de-clan": {
+    "known": 53,
+    "total": 53,
+    "status": "complete"
+  },
+  "infantil-mi-unicornio-lo-mejor-del-arcoiris": {
     "known": 10,
     "total": 10,
     "status": "complete"
@@ -777,31 +807,6 @@
   "infantil-zamba-todo-sobre-san-martin": {
     "known": 18,
     "total": 18,
-    "status": "complete"
-  },
-  "infantil-especial-olimpiadas": {
-    "known": 11,
-    "total": 11,
-    "status": "complete"
-  },
-  "infantil-fin-de-semana-de-la-diversidad": {
-    "known": 5,
-    "total": 5,
-    "status": "complete"
-  },
-  "infantil-pakapaka-13-anos": {
-    "known": 24,
-    "total": 85,
-    "status": "partial"
-  },
-  "infantil-refrescate-en-verano-con-las-series-de-clan": {
-    "known": 53,
-    "total": 53,
-    "status": "complete"
-  },
-  "infantil-mi-unicornio-lo-mejor-del-arcoiris": {
-    "known": 10,
-    "total": 10,
     "status": "complete"
   }
 }
