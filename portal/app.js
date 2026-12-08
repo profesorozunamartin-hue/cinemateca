@@ -586,6 +586,7 @@ function render(){
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=5000,HERO_TRANSITION=1200,HERO_LIMIT=8;
 const PINNED_HERO=Object.freeze({"id":"featured-filosofia-aqui-y-ahora","title":"Filosofía aquí y ahora","genre":"Documental · Filosofía","director":"José Pablo Feinmann","synopsis":"José Pablo Feinmann recorre la historia de la filosofía y examina las ideas de grandes pensadores en relación con la política, la sociedad, la cultura y la historia argentina y latinoamericana.","poster":"/featured/feinmann.webp","posterFallbacks":["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg/1280px-Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg/3840px-Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/maxresdefault.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/sddefault.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/hqdefault.jpg"],"collectionPath":"/documentales.html?id=filosofia-aqui-y-ahora"});
+const PIGLIA_HERO=Object.freeze({"id":"featured-borges-por-piglia","title":"Borges por Piglia","year":2013,"genre":"Documental · Literatura","director":"Ricardo Piglia","synopsis":"En cuatro clases abiertas de 2013, Ricardo Piglia propone una lectura de Jorge Luis Borges a partir de su poética, la memoria, la violencia, la biblioteca, la historia y la política. Una coproducción de la Biblioteca Nacional Mariano Moreno y la TV Pública.","poster":"https://www.cadena3.com/admin/playerswf/fotos/ARCHI_896471.jpg","posterFallbacks":["https://i.ytimg.com/vi/yelG-mQKnMc/hqdefault.jpg"],"collectionPath":"/documentales.html?id=borges-por-piglia"});
 let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
 function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
 function heroHasKeyboardFocus(){const active=document.activeElement;return heroFocused&&!!active&&(hero.contains(active)||controls.contains(active))&&active.matches(':focus-visible')}
@@ -770,7 +771,7 @@ function randomSample(list,limit){
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
 async function feature(){
  stopHero();const first=openingPick&&movies.find(m=>String(m.id)===String(openingPick.id)&&localOpeningArt(m));
- heroMovies=first?[first,PINNED_HERO,...randomSample(movies.filter(m=>String(m.id)!==String(first.id)),HERO_LIMIT-2)]:randomSample(movies,HERO_LIMIT-1);if(!first)heroMovies.splice(Math.min(1,heroMovies.length),0,PINNED_HERO);heroIndex=0;dots.replaceChildren();controls.hidden=true;
+ heroMovies=first?[first,PINNED_HERO,PIGLIA_HERO,...randomSample(movies.filter(m=>String(m.id)!==String(first.id)),HERO_LIMIT-3)]:randomSample(movies,HERO_LIMIT-2);if(!first)heroMovies.splice(Math.min(1,heroMovies.length),0,PINNED_HERO,PIGLIA_HERO);heroIndex=0;dots.replaceChildren();controls.hidden=true;
  if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
  if(!heroMovies.length){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return}
  showHero(!!first);
@@ -900,7 +901,7 @@ async function refreshLocalCatalog(previous){
   // Keep the active slideshow and gestures intact during a background refresh.
   // If a featured movie changed or disappeared, reconcile on explicit navigation home.
   const byId=new Map(fresh.movies.map(m=>[String(m.id),m]));
-  const sameHero=heroMovies.every(m=>m===PINNED_HERO||JSON.stringify(byId.get(String(m.id)))===JSON.stringify(m));
+  const sameHero=heroMovies.every(m=>(m===PINNED_HERO||m===PIGLIA_HERO)||JSON.stringify(byId.get(String(m.id)))===JSON.stringify(m));
   if(sameHero&&routeId()===null&&!selectedGenre&&!$('search').value&&window.scrollY<80&&!heroMoving&&!heroTouch&&!heroDrag&&!heroPress&&!heroFocused&&$('searchPanel').hidden&&$('genreMenu').hidden&&!document.hidden){
    movies=fresh.movies;creditCatalogArt(movies);pendingCatalog=null;genres();render();
   }
