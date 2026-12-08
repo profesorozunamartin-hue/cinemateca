@@ -1,0 +1,118 @@
+'use strict';
+(async () => {
+  const slug=new URLSearchParams(location.search).get('id')||'';
+  const title=document.getElementById('seriesTitle'),summary=document.getElementById('seriesSummary');
+  let data;
+  try{
+    if(!/^[a-z0-9-]{1,150}$/i.test(slug))throw Error('Serie no encontrada');
+    const response=await fetch('/api/series?slug='+encodeURIComponent(slug));
+    if(!response.ok)throw Error('No se pudo cargar la serie.');
+    data=await response.json();
+    if(!data.title||!data.playlist||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
+  }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;return;}
+  const series=Object.freeze({title:data.title,episodeCount:data.count,playlistId:data.playlist});
+  title.textContent=series.title;document.title=series.title+' | CineMATE';
+  document.getElementById('seriesMeta').textContent=[data.publisher,data.count+' episodios'].filter(Boolean).join(' · ');
+  document.getElementById('episodeCount').textContent=data.count+' episodios';
+  if(data.poster){const img=document.getElementById('seriesHeroImage');img.src=data.poster;img.hidden=false;img.onerror=()=>{img.hidden=true;};}
+  document.getElementById('playSeries').disabled=false;
+  const el = id => document.getElementById(id);
+  let player=null, ready=false, selected=0, generation=0, ids=[];
+  const list=el('episodeGrid'), buttons=[];
+  function addThumb(art,id){
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id||'')||art.querySelector('.episode-thumb'))return;
+    const img=document.createElement('img');img.className='episode-thumb';img.alt='';img.loading='lazy';img.draggable=false;img.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
+    img.addEventListener('load',()=>art.classList.add('has-thumb'),{once:true});img.addEventListener('error',()=>{img.remove();art.classList.remove('has-thumb');},{once:true});art.prepend(img);
+  }
+  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prev=el('episodePrev'),next=el('episodeNext');
+  function updateRail(){const max=list.scrollWidth-list.clientWidth;prev.hidden=list.scrollLeft<=2;next.hidden=max<=2||list.scrollLeft>=max-2;}
+  function shift(dir){const c=list.firstElementChild;if(!c)return;const step=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(list).columnGap)||0);list.scrollBy({left:dir*step*Math.max(1,Math.floor(list.clientWidth/step)),behavior:reduced()?'instant':'smooth'});}
+  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);
+  list.addEventListener('scroll',updateRail,{passive:true});
+  list.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1);}});
+  let drag=null,suppressClick=false;
+  list.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;suppressClick=false;drag={id:e.pointerId,x:e.clientX,left:list.scrollLeft,moved:false};});
+  list.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<7)return;if(!drag.moved){drag.moved=true;list.classList.add('episode-dragging');try{list.setPointerCapture(e.pointerId);}catch(_){}}e.preventDefault();list.scrollLeft=drag.left-dx;});
+  function endDrag(e){if(!drag||e.pointerId!==drag.id)return;suppressClick=drag.moved;drag=null;list.classList.remove('episode-dragging');if(list.hasPointerCapture(e.pointerId))list.releasePointerCapture(e.pointerId);}
+  list.addEventListener('pointerup',endDrag);list.addEventListener('pointercancel',endDrag);list.addEventListener('lostpointercapture',endDrag);
+  list.addEventListener('pointerleave',()=>{if(drag&&!drag.moved)drag=null;});
+  list.addEventListener('click',e=>{if(suppressClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}},true);
+  list.addEventListener('dragstart',e=>e.preventDefault());
+  window.addEventListener('resize',updateRail);
+  for(let i=0;i<series.episodeCount;i++){
+    const button=document.createElement('button');
+    button.type='button'; button.className='episode-card'; button.setAttribute('aria-pressed',String(i===0));
+    const art=document.createElement('span'); art.className='episode-art';
+    const number=document.createElement('span'); number.className='episode-number'; number.textContent=String(i+1).padStart(2,'0');
+    const play=document.createElement('span');play.className='episode-play';play.textContent='▶';play.setAttribute('aria-hidden','true');
+    const cover=document.createElement('span');cover.className='episode-cover-title';cover.textContent=series.title;
+    const mate=document.createElement('img');mate.className='episode-mate';mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;
+    art.append(cover,number,mate,play);
+    const title=document.createElement('strong');title.textContent='Episodio '+(i+1);
+    button.append(art,title);button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
+  }
+  requestAnimationFrame(updateRail);
+  function mark(i){
+    if(i<0||i>=buttons.length)return;
+    selected=i; buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+    el('watchTitle').textContent=series.title+' · Episodio '+(i+1);
+  }
+  function sync(){
+    if(!ready||!player)return;
+    try {
+      const playlist=player.getPlaylist();
+      if(Array.isArray(playlist)&&playlist.length){
+        ids=playlist;
+        ids.slice(0,buttons.length).forEach((id,i)=>{
+          if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
+          const art=buttons[i].querySelector('.episode-art');
+          addThumb(art,id);
+        });
+        buttons.forEach((b,i)=>{b.disabled=i>=ids.length;});
+      }
+      const i=player.getPlaylistIndex();if(Number.isInteger(i)&&i>=0)mark(i);
+    } catch (_) {}
+  }
+  const apiReady=new Promise(resolve=>{
+    if(window.YT&&window.YT.Player){resolve(true);return;}
+    window.onYouTubeIframeAPIReady=()=>resolve(true);
+    const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
+    script.onerror=()=>resolve(false);document.head.append(script);
+    setTimeout(()=>resolve(Boolean(window.YT&&window.YT.Player)),10000);
+  });
+  function openEpisode(i){
+    if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
+    mark(i);
+    el('hero').hidden=true;el('player').hidden=false;
+    if(ready&&player){
+      try{player.playVideoAt(i);el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});return;}catch(_){}
+    }
+    const token=++generation;
+    if(player){try{player.destroy();}catch(_){}player=null;ready=false;}
+    const frame=document.createElement('iframe');
+    const url=new URL('https://www.youtube.com/embed/videoseries');
+    url.searchParams.set('list',series.playlistId);
+    url.searchParams.set('index',String(i+1));
+    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');
+    url.searchParams.set('enablejsapi','1');url.searchParams.set('origin',location.origin);
+    frame.id='ytSeriesPlayer';frame.src=url.href;frame.title=series.title+' — Episodio '+(i+1);
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+    el('screen').replaceChildren(frame);el('player').scrollIntoView({block:'start',behavior:'smooth'});
+    apiReady.then(ok=>{
+      if(!ok||token!==generation||!frame.isConnected)return;
+      try{player=new YT.Player(frame,{events:{
+        onReady:event=>{if(token!==generation)return;ready=true;try{event.target.playVideoAt(selected);}catch(_){}},
+        onStateChange:()=>{if(token===generation)sync();}
+      }});}catch(_){}
+    });
+  }
+  el('playSeries').addEventListener('click',()=>openEpisode(selected));
+  el('close').addEventListener('click',()=>{
+    generation++;ready=false;
+    if(player){try{player.destroy();}catch(_){}player=null;}
+    el('screen').replaceChildren();el('player').hidden=true;el('hero').hidden=false;
+    el('hero').scrollIntoView({block:'start'});
+  });
+})();
