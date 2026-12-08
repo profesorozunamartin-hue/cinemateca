@@ -522,6 +522,7 @@ function render(){
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=5000,HERO_TRANSITION=1200,HERO_LIMIT=8;
+const PINNED_HERO=Object.freeze({"id":"featured-filosofia-aqui-y-ahora","title":"Filosofía aquí y ahora","genre":"Documental · Filosofía","director":"José Pablo Feinmann","synopsis":"José Pablo Feinmann recorre la historia de la filosofía y examina las ideas de grandes pensadores en relación con la política, la sociedad, la cultura y la historia argentina y latinoamericana.","poster":"https://i.ytimg.com/vi/MMPwE6Uv5Tw/hqdefault.jpg","collectionPath":"/documentales.html?id=filosofia-aqui-y-ahora"});
 let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
 function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
 function heroHasKeyboardFocus(){const active=document.activeElement;return heroFocused&&!!active&&(hero.contains(active)||controls.contains(active))&&active.matches(':focus-visible')}
@@ -620,6 +621,7 @@ function refreshHeroBackdrop(){
  if(wide&&img&&img.dataset.cmHeroKey===heroArtKey(m)&&img.hidden&&(!img.getAttribute('src')||(img.complete&&!img.naturalWidth)))setHeroArt(img,m,wide);
 }
 function requestHeroBackdrop(m){
+ if(m.collectionPath)return;
  const key=heroArtKey(m);
  if(storedWideArt(m)||heroBackdropsDisabled||heroBackdropRequests.has(key))return;
  const task=(async()=>{
@@ -647,7 +649,7 @@ function fillHero(slide,m,keepOpening=false){
  at('heroTitle').textContent=m.title;
  at('heroMeta').textContent=[m.year,m.genre,m.duration?m.duration+' min':'',m.director].filter(Boolean).join(' · ');
  at('heroSynopsis').textContent=m.synopsis||'Disponible en la cartelera de CineMATE.';
- const button=at('heroPlay');button.hidden=false;button.onclick=()=>play(m);
+ const button=at('heroPlay');button.hidden=false;button.textContent=m.collectionPath?'▶ Ver documental':'▶ Ver película';button.onclick=()=>{if(m.collectionPath){location.href=m.collectionPath;return}play(m)};
  const img=at('heroImage');img.decoding='async';img.fetchPriority='high';const local=localOpeningArt(m);
  if(local){
   if(!keepOpening||img.getAttribute('src')!==local.url){
@@ -695,7 +697,7 @@ function randomSample(list,limit){
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
 async function feature(){
  stopHero();const first=openingPick&&movies.find(m=>String(m.id)===String(openingPick.id)&&localOpeningArt(m));
- heroMovies=first?[first,...randomSample(movies.filter(m=>String(m.id)!==String(first.id)),HERO_LIMIT-1)]:randomSample(movies,HERO_LIMIT);heroIndex=0;dots.replaceChildren();controls.hidden=true;
+ heroMovies=first?[first,PINNED_HERO,...randomSample(movies.filter(m=>String(m.id)!==String(first.id)),HERO_LIMIT-2)]:randomSample(movies,HERO_LIMIT-1);if(!first)heroMovies.splice(Math.min(1,heroMovies.length),0,PINNED_HERO);heroIndex=0;dots.replaceChildren();controls.hidden=true;
  if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
  if(!heroMovies.length){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return}
  showHero(!!first);
@@ -824,7 +826,7 @@ async function refreshLocalCatalog(previous){
   // Keep the active slideshow and gestures intact during a background refresh.
   // If a featured movie changed or disappeared, reconcile on explicit navigation home.
   const byId=new Map(fresh.movies.map(m=>[String(m.id),m]));
-  const sameHero=heroMovies.every(m=>JSON.stringify(byId.get(String(m.id)))===JSON.stringify(m));
+  const sameHero=heroMovies.every(m=>m===PINNED_HERO||JSON.stringify(byId.get(String(m.id)))===JSON.stringify(m));
   if(sameHero&&routeId()===null&&!selectedGenre&&!$('search').value&&window.scrollY<80&&!heroMoving&&!heroTouch&&!heroDrag&&!heroPress&&!heroFocused&&$('searchPanel').hidden&&$('genreMenu').hidden&&!document.hidden){
    movies=fresh.movies;creditCatalogArt(movies);pendingCatalog=null;genres();render();
   }
