@@ -88,11 +88,11 @@ function startHomeHero(){if(catalogReady&&!heroStarted){heroStarted=true;hero.hi
 function setDetailMode(on){document.body.classList.toggle('film-detail',on);if(on){closeGenreMenu();setSearchOpen(false)}}
 function restoreCatalog(path='/'){
  const wasDetail=document.body.classList.contains('film-detail');
- if(wasDetail){detailMovie=null;$('screen').replaceChildren();$('screen').hidden=false;$('player').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;document.body.classList.remove('film-detail');document.title='CineMATE';if(path&&routeId()!==null)history.pushState(null,'',path);if(catalogReady&&!heroStarted){heroStarted=true;feature()}armHero()}
+ if(wasDetail){detailMovie=null;renderFilmCast(null);$('screen').replaceChildren();$('screen').hidden=false;$('player').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;document.body.classList.remove('film-detail');document.title='CineMATE';if(path&&routeId()!==null)history.pushState(null,'',path);if(catalogReady&&!heroStarted){heroStarted=true;feature()}armHero()}
  window.dispatchEvent(new Event('cinemate:detail'));
  return wasDetail;
 }
-function detailError(message){setDetailMode(true);detailMovie=null;$('screen').replaceChildren();$('screen').hidden=true;$('watchTitle').textContent='Película no disponible';$('watchInfo').textContent=message;$('rights').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;$('player').hidden=false;document.title='Película no disponible | CineMATE';window.dispatchEvent(new Event('cinemate:detail'))}
+function detailError(message){setDetailMode(true);detailMovie=null;renderFilmCast(null);$('screen').replaceChildren();$('screen').hidden=true;$('watchTitle').textContent='Película no disponible';$('watchInfo').textContent=message;$('rights').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;$('player').hidden=false;document.title='Película no disponible | CineMATE';window.dispatchEvent(new Event('cinemate:detail'))}
 function syncRoute(){
  if(actorDialog?.open)actorDialog.close();
  const id=routeId();
@@ -117,7 +117,7 @@ function play(m,offset=0,navigate=true){
  detailMovie=m;setDetailMode(true);$('screen').hidden=false;$('shareFilm').hidden=false;$('shareStatus').hidden=true;document.title=m.title+(m.year?' ('+m.year+')':'')+' | CineMATE';
  // The CineMATE opening cover is mandatory for every movie, including legacy entries.
  $('screen').replaceChildren(makePlayerCover(m,p,offset));
- $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');const rights=$('rights');const source=https(m.rightsSource);rights.hidden=!source;if(source)rights.href=source.href;else rights.removeAttribute('href');$('player').hidden=false;window.dispatchEvent(new Event('cinemate:detail'));window.scrollTo({top:0,behavior:'instant'});
+ $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis,m.license].filter(Boolean).join(' · ');const rights=$('rights');const source=https(m.rightsSource);rights.hidden=!source;if(source)rights.href=source.href;else rights.removeAttribute('href');$('player').hidden=false;renderFilmCast(m);window.dispatchEvent(new Event('cinemate:detail'));window.scrollTo({top:0,behavior:'instant'});
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function searchText(value){return normalize(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
@@ -148,6 +148,30 @@ function actorPortrait(a){
  portrait.append(initials);
  if(a.photo){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=a.photo;img.onerror=()=>img.remove();portrait.append(img)}
  return portrait;
+}
+// Reuse stored TMDB credits and the existing actor filmography dialog.
+function renderFilmCast(movie){
+ const section=$('filmCast'),rail=$('filmCastRail'),more=$('filmCastMore');
+ const current=movie?(pendingCatalog?pendingCatalog.movies.find(m=>String(m.id)===String(movie.id)):movie):null;
+ const seen=new Set(),cast=movieCast(current).filter(a=>{if(seen.has(a.id))return false;seen.add(a.id);return true});
+ const signature=JSON.stringify([current?.id||'',cast]);
+ if(section.dataset.signature===signature)return;
+ section.dataset.signature=signature;section.hidden=!cast.length;rail.replaceChildren();more.hidden=true;
+ more.setAttribute('aria-expanded','false');more.textContent='Ver reparto completo';
+ if(!cast.length){more.onclick=null;return}
+ let expanded=false;
+ const visible=8;
+ function draw(){
+  rail.replaceChildren();
+  for(const a of (expanded?cast:cast.slice(0,visible))){
+   const card=el('button',null,'cm-film-cast-card');card.type='button';
+   card.setAttribute('aria-label','Ver películas de '+a.name);
+   card.append(actorPortrait(a),el('strong',a.name));card.onclick=()=>showActor(a.id);rail.append(card);
+  }
+  more.hidden=cast.length<=visible;more.textContent=expanded?'Ver menos':'Ver reparto completo';
+  more.setAttribute('aria-expanded',String(expanded));
+ }
+ more.onclick=()=>{expanded=!expanded;draw()};draw();
 }
 let actorDialog=null;
 function showActor(id){
@@ -720,6 +744,7 @@ async function refreshLocalCatalog(previous){
   const fresh=await fetchPublicCatalog();
   if(JSON.stringify(previous.movies)===JSON.stringify(fresh.movies))return;
   pendingCatalog=fresh;
+  if(detailMovie)renderFilmCast(detailMovie);
   if(routeId()===null&&(selectedGenre||!$('searchPanel').hidden)){render();return}
   // Keep the active slideshow and gestures intact during a background refresh.
   // If a featured movie changed or disappeared, reconcile on explicit navigation home.
