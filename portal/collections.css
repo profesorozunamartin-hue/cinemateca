@@ -84,3 +84,6 @@
 @keyframes cm-collection-loader-reveal{to{opacity:1}}
 @keyframes cm-collection-loader-pulse{0%,100%{opacity:.65;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.cinema .collection-loading img{animation:none}}
+
+/* Mobile: Documentales opens inward, to the right of its left-side anchor. */
+@media(max-width:800px){.cinema #cmMenu-documentales.collection-menu-panel{left:0;right:auto;transform:none;min-width:0;width:min(260px,72vw);max-width:min(260px,72vw);box-sizing:border-box}}
