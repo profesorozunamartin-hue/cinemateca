@@ -15,7 +15,7 @@ export async function onRequestGet(context){
   let description=row.synopsis||'';
   if(!description){try{const local=await asset(env,'/series-synopses.json',u.origin);if(local.ok)description=(await local.json())[slug]||''}catch{}}
   description=description||[row.genre,row.country,row.publisher,row.count+' episodios'].filter(Boolean).join(' · ');
-  const html=shareMeta(await page.clone().text(),{title:row.title+' | CineMATE',description,image:row.poster,url:SITE+'/serie.html?id='+encodeURIComponent(slug),type:'video.tv_show'});
+  const html=shareMeta(await page.clone().text(),{title:row.title+' | CineMATE',description,image:row.poster,url:SITE+'/serie.html?id='+encodeURIComponent(slug)+(u.searchParams.get('v')==='2'?'&v=2':''),type:'video.tv_show'});
   return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff'}});
  }catch{return page}
 }
