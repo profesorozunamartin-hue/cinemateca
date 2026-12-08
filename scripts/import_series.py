@@ -37,12 +37,23 @@ def parse_index(soup):
     cards={}
     for a in soup.select('a[href]'):
         key=slug(a['href'])
-        raw=txt(a)
-        count=re.search(r'(\d+)\s+episodios?',raw,re.I)
-        if not key or not count or key in cards:continue
-        publisher=next((p for p in PUBLISHERS if raw.endswith(p)),None)
-        if not publisher:continue
-        cards[key]={'count':int(count[1]),'publisher':publisher,'country':PUBLISHERS[publisher],'raw':raw,'image':image_id(a)}
+        if not key:continue
+        if key not in cards:
+            cards[key]={'count':0,'publisher':'','country':'','raw':'','image':None}
+        row=cards[key]
+        for node in [a,*list(a.parents)[:3]]:
+            raw=txt(node)
+            if len(raw)>600:continue
+            count=re.search(r'(\d+)\s*episodios?',raw,re.I)
+            if not count:continue
+            publisher=next((p for p in PUBLISHERS if p.casefold() in raw.casefold()),'')
+            if not row['count']:
+                row.update(count=int(count[1]),publisher=publisher,country=PUBLISHERS.get(publisher,''),raw=raw,image=image_id(node))
+            break
+    print('Index links:',len(cards),'title:',txt(soup.title),'anchors:',len(soup.select('a[href]')),flush=True)
+    if len(cards)<100:
+        print('Sample public hrefs:',[a.get('href') for a in soup.select('a[href]')[:30]],flush=True)
+        print('Page text:',txt(soup)[:350],flush=True)
     return cards
 def parse_detail(soup,key,card):
     heading=txt(soup.find('h1'))
@@ -51,9 +62,14 @@ def parse_detail(soup,key,card):
     # Require source declaration and original playlist in the series page.
     src=re.search(r'Fuente:\s*YouTube\s*·\s*(?:https?://)?(?:www\.)?youtube\.com/playlist\?list=([\w-]{10,100})',text,re.I)
     if not src:raise ValueError('No official playlist declaration')
-    if not re.search(r'canal oficial',text,re.I):raise ValueError('No official publisher declaration')
+    official=re.search(r'Publicad[ao]\s+por\s+(.{1,100}?)\s+en\s+su\s+canal\s+oficial',text,re.I)
+    if not official:raise ValueError('No official publisher declaration')
+    publisher=next((p for p in PUBLISHERS if p.casefold()==official[1].strip().casefold()),None)
+    if not publisher:raise ValueError('Unrecognized publisher: '+official[1])
+    card=dict(card,publisher=publisher,country=PUBLISHERS[publisher])
     count=next((re.search(r'^Episodios\s+(\d+)$',txt(h),re.I) for h in soup.find_all(['h2','h3']) if re.search(r'^Episodios\s+(\d+)$',txt(h),re.I)),None)
-    n=int(count[1]) if count else card['count']
+    fallback=re.search(r'Episodios\s*(\d+)',text,re.I)
+    n=int(count[1]) if count else int(fallback[1]) if fallback else card['count']
     if not 0<n<=2000:raise ValueError('Invalid episode count')
     raw=card['raw']
     rest=re.sub(r'^\d+\s+episodios?\s*','',raw,flags=re.I)
