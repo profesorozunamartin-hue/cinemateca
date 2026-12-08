@@ -83,6 +83,222 @@
       "poster": "https://i.ytimg.com/vi/XgxQqYU1nKU/hqdefault.jpg",
       "first": "XgxQqYU1nKU",
       "source": "https://hiox.com.ar/tv/ver/mujeres-asesinas/"
+    },
+    {
+      "slug": "099-central",
+      "title": "099 Central",
+      "count": 146,
+      "genre": "Policial · Acción",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKvgOu-BNsPgCUTUHLsAgxZ",
+      "poster": "https://i.ytimg.com/vi/O7RasExkVdo/hqdefault.jpg",
+      "first": "O7RasExkVdo",
+      "source": "https://hiox.com.ar/tv/ver/099-central/",
+      "episodes": [
+        {
+          "id": "O7RasExkVdo",
+          "minutes": 45
+        }
+      ]
+    },
+    {
+      "slug": "22-el-loco",
+      "title": "22, el loco",
+      "count": 96,
+      "genre": "Policial · Telenovela",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxJ_UeLo6LGL3eosEEF4kUmR",
+      "poster": "https://i.ytimg.com/vi/bqrKVlg1FKE/hqdefault.jpg",
+      "first": "bqrKVlg1FKE",
+      "source": "https://hiox.com.ar/tv/ver/22-el-loco/",
+      "episodes": [
+        {
+          "id": "bqrKVlg1FKE",
+          "minutes": 41
+        }
+      ]
+    },
+    {
+      "slug": "sin-codigo",
+      "title": "Sin código",
+      "count": 95,
+      "genre": "Policial · Comedia",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxLH_h0w698cu633kwKIVmus",
+      "poster": "https://i.ytimg.com/vi/l3AYGj0WQLk/hqdefault.jpg",
+      "first": "l3AYGj0WQLk",
+      "source": "https://hiox.com.ar/tv/ver/sin-codigo/",
+      "episodes": [
+        {
+          "id": "l3AYGj0WQLk",
+          "minutes": 49
+        }
+      ]
+    },
+    {
+      "slug": "culpables",
+      "title": "Culpables",
+      "count": 39,
+      "genre": "Unitario · Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxL-_NwxvRZkdfXdb2CZ5RXc",
+      "poster": "https://i.ytimg.com/vi/p5PXJCja3gE/hqdefault.jpg",
+      "first": "p5PXJCja3gE",
+      "source": "https://hiox.com.ar/tv/ver/culpables/",
+      "episodes": [
+        {
+          "id": "p5PXJCja3gE",
+          "minutes": 44
+        }
+      ]
+    },
+    {
+      "slug": "tratame-bien",
+      "title": "Tratame bien",
+      "count": 37,
+      "genre": "Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKPl3Avrj1PnUuFs9YMNBKl",
+      "poster": "https://i.ytimg.com/vi/CRlAgLcSUDk/hqdefault.jpg",
+      "first": "CRlAgLcSUDk",
+      "source": "https://hiox.com.ar/tv/ver/tratame-bien/",
+      "episodes": [
+        {
+          "id": "CRlAgLcSUDk",
+          "minutes": 52
+        }
+      ]
+    },
+    {
+      "slug": "para-vestir-santos",
+      "title": "Para vestir santos",
+      "count": 37,
+      "genre": "Drama · Comedia",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKzG4M9oIj49OwqnS9MQW3z",
+      "poster": "https://i.ytimg.com/vi/9N2cIIC0WPM/hqdefault.jpg",
+      "first": "9N2cIIC0WPM",
+      "source": "https://hiox.com.ar/tv/ver/para-vestir-santos/",
+      "episodes": [
+        {
+          "id": "9N2cIIC0WPM",
+          "minutes": 47
+        }
+      ]
+    },
+    {
+      "slug": "locas-de-amor",
+      "title": "Locas de amor",
+      "count": 35,
+      "genre": "Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKYxrJXehs5GcgKIxra9qz7",
+      "poster": "https://i.ytimg.com/vi/s7nr4R9YZpw/hqdefault.jpg",
+      "first": "s7nr4R9YZpw",
+      "source": "https://hiox.com.ar/tv/ver/locas-de-amor/",
+      "episodes": [
+        {
+          "id": "s7nr4R9YZpw",
+          "minutes": 46
+        }
+      ]
+    },
+    {
+      "slug": "rrdt",
+      "title": "RRDT",
+      "count": 30,
+      "genre": "Comedia",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxIGyVjgHk6IB4xP1UFwoRIi",
+      "poster": "https://i.ytimg.com/vi/WjfnkfhQLPM/hqdefault.jpg",
+      "first": "WjfnkfhQLPM",
+      "source": "https://hiox.com.ar/tv/ver/rrdt/",
+      "episodes": [
+        {
+          "id": "WjfnkfhQLPM",
+          "minutes": 47
+        }
+      ]
+    },
+    {
+      "slug": "tiempos-compulsivos",
+      "title": "Tiempos compulsivos",
+      "count": 27,
+      "genre": "Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxJixFO4B96KDV9Oc9TV_6HQ",
+      "poster": "https://i.ytimg.com/vi/ZEmxRzaxUPc/hqdefault.jpg",
+      "first": "ZEmxRzaxUPc",
+      "source": "https://hiox.com.ar/tv/ver/tiempos-compulsivos/",
+      "episodes": [
+        {
+          "id": "ZEmxRzaxUPc",
+          "minutes": 50
+        }
+      ]
+    },
+    {
+      "slug": "el-hombre-que-volvio-de-la-muerte",
+      "title": "El hombre que volvió de la muerte",
+      "count": 14,
+      "genre": "Unitario",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKgA62Hb7otd6JmkvJ75pHE",
+      "poster": "https://i.ytimg.com/vi/ERnPmx3kZd8/hqdefault.jpg",
+      "first": "ERnPmx3kZd8",
+      "source": "https://hiox.com.ar/tv/ver/el-hombre-que-volvio-de-la-muerte/",
+      "episodes": [
+        {
+          "id": "ERnPmx3kZd8",
+          "minutes": 46
+        }
+      ]
+    },
+    {
+      "slug": "el-hombre",
+      "title": "El hombre",
+      "count": 13,
+      "genre": "Drama político",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxKopfQYui7NDLqhew_sORLl",
+      "poster": "https://i.ytimg.com/vi/GMYeX8YIOVg/hqdefault.jpg",
+      "first": "GMYeX8YIOVg",
+      "source": "https://hiox.com.ar/tv/ver/el-hombre/",
+      "episodes": [
+        {
+          "id": "GMYeX8YIOVg",
+          "minutes": 45
+        }
+      ]
+    },
+    {
+      "slug": "por-el-nombre-de-dios",
+      "title": "Por el nombre de Dios",
+      "count": 13,
+      "genre": "Unitario · Suspenso",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxJjR-VdyS6QPxX_QyX8JAsZ",
+      "poster": "https://i.ytimg.com/vi/jQAwZHEY3yk/hqdefault.jpg",
+      "first": "jQAwZHEY3yk",
+      "source": "https://hiox.com.ar/tv/ver/por-el-nombre-de-dios/",
+      "episodes": [
+        {
+          "id": "jQAwZHEY3yk",
+          "minutes": 42
+        }
+      ]
     }
   ]
 }
