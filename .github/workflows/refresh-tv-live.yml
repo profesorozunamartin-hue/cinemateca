@@ -27,10 +27,10 @@ jobs:
       - run: python scripts/refresh_tv_live.py
       - name: Publish changes
         run: |
-          if git diff --quiet -- portal/tv-live.json; then exit 0; fi
+          if git diff --quiet -- portal/tv-live.json tv-audit.json && test -z "$(git ls-files --others --exclude-standard -- tv-audit.json)"; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add portal/tv-live.json
+          git add portal/tv-live.json tv-audit.json
           git commit -m "Refresh live TV metadata"
           git pull --rebase origin main
           git push origin HEAD:main
