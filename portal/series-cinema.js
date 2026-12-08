@@ -4,14 +4,20 @@
   const el = id => document.getElementById(id);
   let player=null, ready=false, selected=0, generation=0, ids=[];
   const list=el('episodeGrid'), buttons=[];
-  const verifiedThumbs=["S6KQkxnvglw","uab-uPAQQSI","Y1Tla_Bdjks","hZWeQYPXww4","OOhFojrrrag","8OG15Rf2L3M","w2Y1zM72JoM","B_2AULlPiPw","raOqjc2JBqE","nXXI38yvzGY","JauyG9xY1Lk","yuK3_tlUfU0","C6F83dyZXQQ","v9YF3QHhUzk","ZqM29fep7A8","EqWT0bxzEpw","3Knj347fEwU","hBaAXNweRwU","_m-UIeceBrQ","3leEHWNM4hA","OQNhBzsFC8g","dJD7JJeCbJQ","F_JcZIX8rzQ","HYjT4T-N1eg",null,"ujcrtK1tEGI","tJA7rt_0DFA",null,null,null,null,"OlnHBclr4r4",null,"FNyVxjD42Zk","WPX2S2kkJO0",null,"4pbotQkUz14",null,"SjVJ8FADurk"];
-  const previewThumbs={25:'D7F93hhJRj0',36:'M1DOLCCzpo8',38:'sWk-mcAQ4ts'};
+  const verifiedThumbs=["S6KQkxnvglw","uab-uPAQQSI","Y1Tla_Bdjks","hZWeQYPXww4","OOhFojrrrag","8OG15Rf2L3M","w2Y1zM72JoM","B_2AULlPiPw","raOqjc2JBqE","nXXI38yvzGY","JauyG9xY1Lk","yuK3_tlUfU0","C6F83dyZXQQ","v9YF3QHhUzk","ZqM29fep7A8","EqWT0bxzEpw","3Knj347fEwU","hBaAXNweRwU","_m-UIeceBrQ","3leEHWNM4hA","OQNhBzsFC8g","dJD7JJeCbJQ","F_JcZIX8rzQ","HYjT4T-N1eg",null,"ujcrtK1tEGI","tJA7rt_0DFA",null,"fMTTVmKU8ds",null,null,"OlnHBclr4r4",null,"FNyVxjD42Zk","WPX2S2kkJO0",null,"4pbotQkUz14",null,"SjVJ8FADurk"];
+  const seriesPoster="https://www.eltrecetv.com.ar/resizer/v2/el-puntero-3NHJTBVVRFAIPOOBQ23DCBZ4ZQ.jpg?auth=12fd87f4b69a94f7fe25f1b928cc9a92f68dabdddb254a3cf6ce6c3d8fb94897&width=767";
   function addThumb(art,id){
     if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return;
-    const previous=art.querySelector('.episode-thumb');if(previous?.dataset.videoId===id)return;
+    const previous=art.querySelector('.episode-thumb');
+    if(previous?.dataset.videoId===id)return;
     if(previous)previous.remove();
-    const img=document.createElement('img');img.className='episode-thumb';img.dataset.videoId=id;img.alt='';img.loading='lazy';img.draggable=false;img.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
-    img.addEventListener('load',()=>art.classList.add('has-thumb'),{once:true});img.addEventListener('error',()=>{img.remove();art.classList.remove('has-thumb');},{once:true});art.prepend(img);
+    art.classList.remove('has-thumb');
+    const img=document.createElement('img');img.className='episode-thumb';img.dataset.videoId=id;img.alt='';img.loading='lazy';img.draggable=false;
+    const variants=['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg'];let attempt=0;
+    const loadNext=()=>{if(!img.isConnected)return;if(++attempt>=variants.length){img.remove();art.classList.remove('has-thumb');return;}img.src='https://i.ytimg.com/vi/'+id+'/'+variants[attempt];};
+    img.addEventListener('load',()=>{if(img.naturalWidth<300){loadNext();return;}art.classList.add('has-thumb');});
+    img.addEventListener('error',loadNext);
+    art.prepend(img);img.src='https://i.ytimg.com/vi/'+id+'/'+variants[0];
   }
   const durations=[57,54,56,52,51,52,50,49,56,53,54,52,51,50,49,51,50,52,48,50,51,51,48,49,47,49,48,47,47,49,47,50,46,50,49,47,51,54,48];
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,10 +44,11 @@
     const play=document.createElement('span');play.className='episode-play';play.textContent='▶';play.setAttribute('aria-hidden','true');
     const cover=document.createElement('span');cover.className='episode-cover-title';cover.textContent=series.title;
     const mate=document.createElement('img');mate.className='episode-mate';mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;
-    art.append(cover,number,mate,play);
+    const fallback=document.createElement('img');fallback.className='episode-fallback-art';fallback.alt='';fallback.draggable=false;fallback.loading='lazy';
+    fallback.addEventListener('error',()=>{fallback.remove();art.classList.remove('has-series-art');},{once:true});
+    fallback.addEventListener('load',()=>art.classList.add('has-series-art'),{once:true});
+    art.append(fallback,cover,number,mate,play);fallback.src=seriesPoster;
     if(verifiedThumbs[i])addThumb(art,verifiedThumbs[i]);
-    else if(previewThumbs[i+1])addThumb(art,previewThumbs[i+1]);
-    else {art.classList.add('episode-series-fallback');art.style.backgroundImage="linear-gradient(90deg,#101114bb,#10111422),url('https://i.ytimg.com/vi/S6KQkxnvglw/hqdefault.jpg')";art.style.backgroundSize='cover';art.style.backgroundPosition='center';}
     const title=document.createElement('strong');title.textContent='Episodio '+(i+1);
     const meta=document.createElement('span');meta.className='episode-duration';meta.textContent=durations[i]+' min';
     button.append(art,title,meta);button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
