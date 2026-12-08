@@ -4,6 +4,12 @@
   const el = id => document.getElementById(id);
   let player=null, ready=false, selected=0, generation=0, ids=[];
   const list=el('episodeGrid'), buttons=[];
+  const verifiedThumbs=["S6KQkxnvglw","uab-uPAQQSI","Y1Tla_Bdjks","hZWeQYPXww4","OOhFojrrrag","8OG15Rf2L3M","w2Y1zM72JoM","B_2AULlPiPw","raOqjc2JBqE","nXXI38yvzGY","JauyG9xY1Lk","yuK3_tlUfU0","C6F83dyZXQQ","v9YF3QHhUzk","ZqM29fep7A8","EqWT0bxzEpw","3Knj347fEwU","hBaAXNweRwU","_m-UIeceBrQ","3leEHWNM4hA","OQNhBzsFC8g","dJD7JJeCbJQ","F_JcZIX8rzQ","HYjT4T-N1eg",null,null,null,null,null,null,null,"OlnHBclr4r4",null,"FNyVxjD42Zk",null,null,null,null,"SjVJ8FADurk"];
+  function addThumb(art,id){
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id||'')||art.querySelector('.episode-thumb'))return;
+    const img=document.createElement('img');img.className='episode-thumb';img.alt='';img.loading='lazy';img.draggable=false;img.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
+    img.addEventListener('load',()=>art.classList.add('has-thumb'),{once:true});img.addEventListener('error',()=>{img.remove();art.classList.remove('has-thumb');},{once:true});art.prepend(img);
+  }
   const durations=[57,54,56,52,51,52,50,49,56,53,54,52,51,50,49,51,50,52,48,50,51,51,48,49,47,49,48,47,47,49,47,50,46,50,49,47,51,54,48];
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const prev=el('episodePrev'),next=el('episodeNext');
@@ -29,7 +35,7 @@
     const play=document.createElement('span');play.className='episode-play';play.textContent='▶';play.setAttribute('aria-hidden','true');
     const cover=document.createElement('span');cover.className='episode-cover-title';cover.textContent=series.title;
     const mate=document.createElement('img');mate.className='episode-mate';mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;
-    art.append(cover,number,mate,play);
+    art.append(cover,number,mate,play);addThumb(art,verifiedThumbs[i]);
     const title=document.createElement('strong');title.textContent='Episodio '+(i+1);
     const meta=document.createElement('span');meta.className='episode-duration';meta.textContent=durations[i]+' min';
     button.append(art,title,meta);button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
@@ -49,9 +55,7 @@
         ids.slice(0,buttons.length).forEach((id,i)=>{
           if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
           const art=buttons[i].querySelector('.episode-art');
-          if(art.querySelector('.episode-thumb'))return;
-          const img=document.createElement('img');img.className='episode-thumb';img.alt='';img.loading='lazy';img.draggable=false;img.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
-          img.addEventListener('load',()=>art.classList.add('has-thumb'),{once:true});img.addEventListener('error',()=>{img.remove();art.classList.remove('has-thumb');},{once:true});art.prepend(img);
+          addThumb(art,id);
         });
         buttons.forEach((b,i)=>{b.disabled=i>=ids.length;});
       }
