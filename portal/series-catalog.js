@@ -127,6 +127,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   render();heading.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
  }
  function render(){
+  window.CineMATECatalogScroll?.stop(grid);
   setupObservers();
   const q=norm(search.value),group=groups.find(g=>g.key===activeGroup);
   const filtered=Boolean(q||group);
@@ -135,11 +136,12 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   if(filtered){
    const terms=q.split(' ').filter(Boolean);
    const list=(group?group.items:items).filter(s=>terms.every(t=>norm([s.title,s.genre,s.publisher,s.country].join(' ')).includes(t)));
-   const frag=document.createDocumentFragment();for(const s of list)frag.append(card(s));grid.append(frag);
+   if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,list,card);else{const frag=document.createDocumentFragment();for(const s of list)frag.append(card(s));grid.append(frag)}
    status.hidden=list.length>0;status.textContent=list.length?'':'No se encontraron series.';
   }else{
    status.hidden=true;status.textContent='';
    for(const g of groups)addShelf(grid,g.title,shelfItems(g),g.key,null,false,{onAll:()=>openGroup(g.key)});
+   window.CineMATECatalogScroll?.shelves(grid,groups.map(g=>({...g,initial:shelfItems(g)})),(g,list,tail)=>addShelf(grid,g.title,list,g.key,tail,true),{remove:row=>{shelfObserver?.unobserve(row);shelfPreloadObserver?.unobserve(row);const rail=row.querySelector('.shelf-rail');if(rail)rowObserver?.unobserve(rail)}});
   }
  }
  search.addEventListener('input',()=>{if(loaded)render()});
