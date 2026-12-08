@@ -1,0 +1,19 @@
+
+.cinema .collection-home[hidden],.cinema #collectionDetail[hidden],.cinema #collectionStatus[hidden]{display:none!important}
+.cinema .collection-home{display:grid;gap:clamp(24px,4vw,44px);margin:0 0 clamp(24px,4vw,44px)}
+.cinema .collection-home .shelf-rail,.cinema #collectionGrid .shelf-rail{grid-auto-columns:calc((100% - 3 * var(--rail-gap))/4)}
+.cinema .collection-card .poster{position:relative;display:block;overflow:hidden;color:var(--text);text-decoration:none}
+.collection-card .collection-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.collection-card .collection-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;font:600 clamp(20px,3vw,34px)/1.12 Georgia,serif}
+.cinema #collectionDetail{margin-bottom:30px}
+.collection-detail-title{font:600 clamp(26px,4vw,44px)/1.1 Georgia,serif;margin:18px 0}
+.collection-screen{width:100%;aspect-ratio:16/9;background:#000;margin:18px 0}
+.collection-screen iframe{width:100%;height:100%;border:0;display:block}
+.collection-episode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0}
+.collection-episode-grid button{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:left;cursor:pointer}
+.collection-episode-grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:8px}
+.collection-episode-grid button[aria-pressed=true]{border-color:var(--gold)}
+.cinema .header-menu .collection-current{color:var(--gold)!important}
+@media(max-width:1050px){.cinema .collection-home .shelf-rail,.cinema #collectionGrid .shelf-rail{grid-auto-columns:calc((100% - 2 * var(--rail-gap))/3)}}
+@media(max-width:800px){.cinema .masthead .header-menu{flex-wrap:wrap;row-gap:8px;justify-content:center}}
+@media(max-width:600px){.cinema .collection-home .shelf-rail,.cinema #collectionGrid .shelf-rail{grid-auto-columns:calc((100% - var(--rail-gap))/1.85);--rail-gap:13px}.collection-episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
