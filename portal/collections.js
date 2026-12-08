@@ -12,7 +12,7 @@ if(!home&&!kind)return;
 const networkOrder=['Nickelodeon','Cartoon Network','Fox Kids','Hanna-Barbera','Disney','Warner Channel','Marvel','Otros'];
 const referenceOk=s=>s?.reference===true&&/^https:\/\/(?:www\.)?lacartoons\.com\/serie\/\d+\/?$/.test(s.source||'')&&networkOrder.includes(s.network);
 const posterOk=s=>{try{const u=new URL(s);return u.protocol==='https:'&&['lacartoons.com','www.lacartoons.com'].includes(u.hostname)&&!u.username&&!u.password}catch{return false}};
-const rowUrl=(s)=>'/'+s.section+'.html?id='+encodeURIComponent(s.slug);
+const rowUrl=(s)=>'/'+s.section+'.html?id='+encodeURIComponent(s.slug)+'&v=2';
 function setYoutubeArt(img,id,priority=false,success=()=>{},failure=()=>img.remove()){
  if(!videoOk(id)){failure();return}
  const variants=img.classList.contains('collection-art')?['sddefault.jpg','hqdefault.jpg','maxresdefault.jpg']:['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg'];let i=0;
