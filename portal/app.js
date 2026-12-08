@@ -80,7 +80,7 @@ function loadSearchSeries(){
   if(!Array.isArray(data.series))throw Error('Series');
   const map=new Map([[searchPuntero.slug,searchPuntero]]);
   for(const item of data.series){if(item&&typeof item.title==='string'&&/^[a-z0-9-]{1,150}$/i.test(item.slug||'')&&item.playlist&&Number.isInteger(item.count)&&item.count>0&&!map.has(item.slug))map.set(item.slug,item)}
-  searchableSeries=[...map.values()];seriesSearchState='ready';
+  searchableSeries=window.CineMATESeasons?.collapse([...map.values()])||[...map.values()];seriesSearchState='ready';
  }).catch(()=>{seriesSearchState='error'}).finally(()=>{clearTimeout(timer);if(!$('searchPanel').hidden)render();else insertHomeSeries()});
 }
 function seriesSearchCard(s){
@@ -89,7 +89,7 @@ function seriesSearchCard(s){
  poster.setAttribute('aria-label','Ver serie: '+s.title);
  const fallback=el('span',s.title,'cm-series-search-fallback');fallback.setAttribute('aria-hidden','true');poster.append(fallback);
  if(https(s.poster)){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.remove();img.src=s.poster;poster.append(img)}
- details.append(el('h3',s.title),el('p',[s.year,s.country,s.genre,s.count+' episodios'].filter(Boolean).join(' · ')));
+ details.append(el('h3',s.title),el('p',[s.year,s.country,s.genre,s.seasonCount?s.seasonCount+' temporadas':s.count+' episodios'].filter(Boolean).join(' · ')));
  card.append(poster,details);return card;
 }
 function renderSeriesSearch(q){
@@ -99,7 +99,7 @@ function renderSeriesSearch(q){
  loadSearchSeries();
  const terms=searchText(q).split(/\s+/).filter(Boolean);
  const rank=s=>{const title=searchText(s.title),query=searchText(q);return title===query?0:title.startsWith(query)?1:title.includes(query)?2:3};
- let list=searchableSeries.filter(s=>terms.every(t=>searchText([s.title,s.year,s.genre,s.country,s.publisher].filter(Boolean).join(' ')).includes(t)));
+ let list=searchableSeries.filter(s=>terms.every(t=>searchText([s.title,s.seasonSearch,s.year,s.genre,s.country,s.publisher].filter(Boolean).join(' ')).includes(t)));
  list.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title,'es'));
  if(!q&&searchType==='todo')list=list.slice(0,12);
  if(seriesSearchState==='loading')note.textContent='Cargando series…';
