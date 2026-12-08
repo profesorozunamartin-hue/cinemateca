@@ -871,8 +871,26 @@ function importarCineArgentinoHiox(){
 
 // Movie Central: importación exacta de las 23 películas seleccionadas.
 function movieCentralMatch_(row){
- const year=tmdbYear_(row.year),director=tmdbFold_(row.director);
- const names=[...new Set([row.title,row.suggestedTitle].map(x=>String(x||'').trim()).filter(Boolean))];
+ // Independently cross-checked original titles for ambiguous translations.
+ const hints={
+  2:{names:['Get Smart, Again!']},
+  4:{names:['Black Dawn'],directors:['John De Bello','John DeBello']},
+  5:{names:['Far from Home']},
+  7:{names:['Rare Birds']},
+  8:{names:['A Killing in a Small Town']},
+  9:{names:['In the Eyes of a Stranger']},
+  10:{names:['After the Storm','Después de la tormenta']},
+  11:{names:['My Father Is a Hero','The Enforcer','Kap ba ba dik sung','Gei ba ba de xin','給爸爸的信'],directors:['Corey Yuen','Yuen Kwai']},
+  14:{names:['An American Daughter']},
+  17:{names:["A Soldier's Revenge"],directors:['Michael Feifer','Mike Feifer']},
+  19:{names:['The Other Side of Hell']},
+  21:{names:['Splat!','In Your Face'],year:2002,directors:['Tim Tommasino','Tim Tommasion']},
+  22:{names:['A Wedding for Bella','The Bread, My Sweet']}
+ };
+ const hint=hints[row.position]||{};
+ const year=tmdbYear_(row.year||hint.year),director=tmdbFold_(row.director);
+ const directors=[...new Set([row.director,...(hint.directors||[])].filter(Boolean))];
+ const names=[...new Set([row.originalTitle,...(hint.names||[]),row.title,row.suggestedTitle].map(x=>String(x||'').trim()).filter(Boolean))];
  if(!year||!director)return null;
  const duration=Math.round(row.durationSeconds/60), tried=new Set(), exact=[];
  for(const query of names){
@@ -882,7 +900,7 @@ function movieCentralMatch_(row){
    if(tmdbYear_(hit.release_date)!==year)continue;
    const info=tmdbDetails_(hit.id);
    if(info.adult===true||!info.runtime||Math.abs(Number(info.runtime)-duration)>18)continue;
-   if(!tmdbMatchInfo_({year,director:row.director,title:names[0],aliases:names.slice(1)},info,false))continue;
+   if(!directors.some(d=>tmdbMatchInfo_({year,director:d,title:names[0],aliases:names.slice(1)},info,false)))continue;
    exact.push(info);
   }
  }
