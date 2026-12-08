@@ -1010,3 +1010,32 @@ function importarMovieCentral23(){
  }
  console.log(JSON.stringify(report,null,2));return report;
 }
+
+
+function importarPowerRangers1995(){
+ const url='https://www.youtube.com/watch?v=-au72ahRuJk';
+ if(rows_().some(x=>normalizeLink_(x.m.url)?.url===url)){console.log('La película ya está cargada.');return;}
+ const probe=UrlFetchApp.fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(url),{muteHttpExceptions:true});
+ if(probe.getResponseCode()!==200)throw Error('YouTube no confirmó el reproductor de este enlace: '+probe.getResponseCode());
+ const embed=JSON.parse(probe.getContentText());
+ if(!String(embed.html||'').includes('/embed/-au72ahRuJk')||!/power\s*rangers/i.test(String(embed.title||'')))throw Error('El enlace no pudo identificarse como Power Rangers.');
+ const found=tmdbRequest_('find/tt0113820',{external_source:'imdb_id',language:'es-AR'});
+ const hits=(found.movie_results||[]).filter(x=>tmdbYear_(x.release_date)===1995);
+ if(hits.length!==1)throw Error('Ficha cinematográfica no identificada.');
+ const info=tmdbDetails_(hits[0].id);
+ if(!tmdbDirectors_(info).some(n=>tmdbFold_(n)==='bryan spicer'))throw Error('Director no coincide.');
+ const art=tmdbFromInfo_(info);
+ if(!art.poster&&tmdbPath_(info.poster_path))art.poster=tmdbImageUrl_(info.poster_path,'w780');
+ if(!art.poster||!art.cast?.length)throw Error('Falta carátula o reparto.');
+ const m={id:Utilities.getUuid(),title:'Power Rangers: la película',year:1995,director:'Bryan Spicer',genre:'Acción, Aventuras, Fantasía, Ciencia ficción, Familiar',duration:Number(info.runtime)||95,synopsis:'Los Power Rangers deben recuperar sus poderes y detener a Ivan Ooze, un antiguo enemigo liberado que amenaza a Zordon y a la Tierra.',poster:art.poster,provider:'youtube',url,license:'',rightsSource:'',featured:false,published:true,channel:false,order:0,playerCover:true,expiresAt:''};
+ const lock=LockService.getScriptLock();lock.waitLock(30000);
+ try{
+  const records=tmdbRecords_();
+  if(rows_().some(x=>normalizeLink_(x.m.url)?.url===url||tmdbSame_({...m,tmdbId:art.tmdbId},{...x.m,...tmdbPublicArt_(x.m,records)}))){console.log('La película ya está cargada.');return;}
+  const errors=issues_(m);if(errors.length)throw Error(errors.join('; '));
+  const sh=sheet_();ensurePlayerCover_(sh);updateProviders_(sh,sh.getParent().getSheetByName('Instrucciones'));
+  tmdbPut_(tmdbSheet_(true),records,'movie:'+m.id,{...art,fingerprint:tmdbFingerprint_(m),posterAtSync:m.poster,state:art.backdrop?'complete':'partial',at:Date.now()});
+  sh.appendRow(FIELDS.map(k=>typeof m[k]==='string'?safeText_(m[k]):m[k]??''));
+  console.log('Publicada: '+m.title);
+ }finally{lock.releaseLock();}
+}
