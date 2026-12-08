@@ -4,6 +4,7 @@ let movies=[],selectedGenre='',detailMovie=null,catalogReady=false,heroStarted=f
 function https(s){try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u:null}catch{return null}}
 function player(m){
  const u=https(m.url);if(!u)return null;
+ if(m.provider==='youtube'&&['www.youtube.com','youtube.com','youtu.be'].includes(u.hostname)&&!u.port){const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.match(/^\/embed\/([A-Za-z0-9_-]{11})\/?$/)?.[1];return /^[A-Za-z0-9_-]{11}$/.test(id||'')?{type:'iframe',src:'https://www.youtube.com/embed/'+id}:null}
  if(m.provider==='tokyvideo'&&['tokyvideo.com','www.tokyvideo.com'].includes(u.hostname)&&!u.port&&!u.username&&!u.password){const id=u.pathname.match(/^\/embed\/([1-9]\d{0,14})\/?$/)?.[1];return id?{type:'iframe',src:'https://www.tokyvideo.com/embed/'+id}:null}
  if(m.provider==='okru'&&['ok.ru','www.ok.ru'].includes(u.hostname)){const id=u.pathname.match(/^\/(?:video|videoembed)\/([0-9]+)\/?$/)?.[1];if(id)return {type:'iframe',src:'https://ok.ru/videoembed/'+id};return null}
  if(m.provider==='drive'&&u.hostname==='drive.google.com'){
@@ -41,9 +42,9 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   if(loading)loading.hidden=false;
   n.addEventListener(p.type==='iframe'?'load':'playing',reveal,{once:true});
  }
- if(p.type==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy='no-referrer';
+ if(p.type==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy=m.provider==='youtube'?'strict-origin-when-cross-origin':'no-referrer';
   // The official embed may require a second click; iframe load does not prove playback.
-  if(autoplay&&m.provider==='okru'){const u=new URL(p.src);u.searchParams.set('autoplay','1');n.src=u.href}else n.src=p.src;
+  if(autoplay&&['okru','youtube'].includes(m.provider)){const u=new URL(p.src);u.searchParams.set('autoplay','1');n.src=u.href}else n.src=p.src;
  }else{n.controls=true;n.playsInline=true;n.preload='metadata';n.src=p.src;n.addEventListener('loadedmetadata',()=>{if(offset>0&&Number.isFinite(n.duration))n.currentTime=Math.min(offset,n.duration)},{once:true})}
  if(cover){screen.prepend(n);readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS)}else screen.replaceChildren(n);
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
