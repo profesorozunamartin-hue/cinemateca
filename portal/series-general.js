@@ -11,7 +11,17 @@
     if(!data||!data.title||!data.playlist||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
   }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;return;}
   const series=Object.freeze({title:data.title,episodeCount:data.count,playlistId:data.playlist});
-  summary.textContent=data.synopsis||'';title.textContent=series.title;document.title=series.title+' | CineMATE';
+  summary.textContent=data.synopsis||'';summary.hidden=!summary.textContent;title.textContent=series.title;document.title=series.title+' | CineMATE';
+  // A local editorial synopsis takes priority. TMDB is queried only if needed.
+  async function loadSynopsis(){
+    if(summary.textContent.trim())return;
+    const read=async url=>{const response=await fetch(url,{signal:AbortSignal.timeout(15000)});return response.ok?response.json():null;};
+    let description='';
+    try{const local=await read('/series-synopses.json');if(typeof local?.[slug]==='string')description=local[slug];}catch(_){}
+    if(!description){try{const info=await read('/api/series-summary?id='+encodeURIComponent(slug));if(typeof info?.synopsis==='string')description=info.synopsis;}catch(_){}}
+    if(description.trim()){summary.textContent=description.trim();summary.hidden=false;}
+  }
+  loadSynopsis();
   document.getElementById('seriesMeta').textContent=[data.genre,data.publisher,data.count+' episodios'].filter(Boolean).join(' · ');
   document.getElementById('episodeCount').textContent=data.count+' episodios';
   if(data.poster){const img=document.getElementById('seriesHeroImage');img.src=data.poster;img.hidden=false;img.onerror=()=>{img.hidden=true;};}
