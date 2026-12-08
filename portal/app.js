@@ -364,24 +364,17 @@ function collectionHomeGroups(){
  const {items,card}=homeCollectionData;
  if(!card)return [];
  const out=[];
- for(const [type,label] of [['infantil','Infantil'],['documentales','Documentales']]){
-  const rows=items.filter(x=>x.section===type&&!x.reference);
-  if(rows.length)out.push(extraGroup('__'+type,label,type,rows,card));
-  const byGroup=new Map();
-  for(const x of rows){
-   const group=type==='infantil'?(x.network||x.genre?.split(' · ')[0]||'Dibujos animados'):(x.publisher||x.genre?.split(' · ')[0]||'Documentales');
-   if(!byGroup.has(group))byGroup.set(group,[]);
-   byGroup.get(group).push(x);
-  }
-  for(const [group,list] of byGroup)if(list.length&&list.length!==rows.length)out.push(extraGroup('__'+type+':'+group,group===label?label:label+' · '+group,type,list,card));
+ const documentaries=items.filter(x=>x.section==='documentales'&&!x.reference);
+ if(documentaries.length)out.push(extraGroup('__documentales','Documentales','documentales',documentaries,card));
+ const children=items.filter(x=>x.section==='infantil'&&!x.reference);
+ if(children.length)out.push(extraGroup('__infantil','Infantil','infantil',children,card));
+ const byGroup=new Map();
+ for(const x of items.filter(x=>x.section==='infantil')){
+  const group=x.network||x.genre?.split(' · ')[0]||'Dibujos animados';
+  if(!byGroup.has(group))byGroup.set(group,[]);
+  byGroup.get(group).push(x);
  }
- const references=new Map();
- for(const x of items.filter(x=>x.section==='infantil'&&x.reference)){
-  const group=x.network||'Dibujos clásicos';
-  if(!references.has(group))references.set(group,[]);
-  references.get(group).push(x);
- }
- for(const [group,list] of references)out.push(extraGroup('__referencias:'+group,group+' · Fichas de referencia','infantil',list,card));
+ for(const [group,list] of byGroup)if(list.length)out.push(extraGroup('__infantil:'+group,group,'infantil',list,card));
  return out;
 }
 function homeSeriesGroups(){
