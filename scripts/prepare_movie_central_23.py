@@ -95,6 +95,10 @@ def main():
             matches=[x for x in items if x and "codigo de honor" in norm(x.get("title",""))]
         if len(matches)>1:
             matches=[x for x in matches if x.get("duration") and abs(x["duration"]-seconds(row[1]))<=60]
+        if i==12 and len(matches)!=1:
+            # Exact approved upload located independently by its public title.
+            # probe() still checks publisher, availability and official oEmbed.
+            matches=[{"id":"BA4n4chzq88","title":row[0]}]
         tasks.append((i,row,matches[0] if len(matches)==1 else None))
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:result=list(pool.map(probe,tasks))
     ids=[r["video"] for r in result if r["status"]=="ready"]
