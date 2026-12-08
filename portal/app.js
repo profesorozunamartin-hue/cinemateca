@@ -69,7 +69,46 @@ function makePlayerCover(m,p,offset){
 function filmPath(m){const slug=normalize([m.title,m.year].filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,100).replace(/-+$/,'')||'pelicula';return '/pelicula/'+slug+'--'+encodeURIComponent(String(m.id))}
 function routeId(){const match=location.pathname.match(/^\/pelicula\/([^/]+)\/?$/);if(!match)return null;const part=match[1],cut=part.lastIndexOf('--');if(cut<0)return '';try{return decodeURIComponent(part.slice(cut+2))}catch{return ''}}
 let searchType='todo';
-const searchTypes=['todo','peliculas','actores'];
+const searchTypes=['todo','peliculas','series','actores'];
+const searchPuntero={slug:'el-puntero',title:'El puntero',year:2011,count:39,country:'Argentina',genre:'Drama político',publisher:'eltrece',poster:'https://www.eltrecetv.com.ar/resizer/v2/el-puntero-3NHJTBVVRFAIPOOBQ23DCBZ4ZQ.jpg?auth=12fd87f4b69a94f7fe25f1b928cc9a92f68dabdddb254a3cf6ce6c3d8fb94897&width=767'};
+let searchableSeries=[searchPuntero],seriesSearchState='idle';
+function loadSearchSeries(){
+ if(seriesSearchState!=='idle')return;
+ seriesSearchState='loading';
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+ fetch('/series-data.json',{cache:'no-cache',signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Series');return r.json()}).then(data=>{
+  if(!Array.isArray(data.series))throw Error('Series');
+  const map=new Map([[searchPuntero.slug,searchPuntero]]);
+  for(const item of data.series){if(item&&typeof item.title==='string'&&/^[a-z0-9-]{1,150}$/i.test(item.slug||'')&&item.playlist&&Number.isInteger(item.count)&&item.count>0&&!map.has(item.slug))map.set(item.slug,item)}
+  searchableSeries=[...map.values()];seriesSearchState='ready';
+ }).catch(()=>{seriesSearchState='error'}).finally(()=>{clearTimeout(timer);if(!$('searchPanel').hidden)render()});
+}
+function seriesSearchCard(s){
+ const card=el('article',null,'film'),poster=el('a',null,'poster cm-series-search-poster'),details=el('div',null,'details');
+ poster.href=s.slug==='el-puntero'?'/el-puntero.html':'/serie.html?id='+encodeURIComponent(s.slug);
+ poster.setAttribute('aria-label','Ver serie: '+s.title);
+ const fallback=el('span',s.title,'cm-series-search-fallback');fallback.setAttribute('aria-hidden','true');poster.append(fallback);
+ if(https(s.poster)){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.remove();img.src=s.poster;poster.append(img)}
+ details.append(el('h3',s.title),el('p',[s.year,s.country,s.genre,s.count+' episodios'].filter(Boolean).join(' · ')));
+ card.append(poster,details);return card;
+}
+function renderSeriesSearch(q){
+ const section=$('seriesMatches'),grid=$('seriesSearchGrid'),note=$('seriesSearchNotice');
+ const enabled=searchType==='todo'||searchType==='series';
+ grid.replaceChildren();note.replaceChildren();section.hidden=!enabled;if(!enabled)return 0;
+ loadSearchSeries();
+ const terms=searchText(q).split(/\s+/).filter(Boolean);
+ const rank=s=>{const title=searchText(s.title),query=searchText(q);return title===query?0:title.startsWith(query)?1:title.includes(query)?2:3};
+ let list=searchableSeries.filter(s=>terms.every(t=>searchText([s.title,s.year,s.genre,s.country,s.publisher].filter(Boolean).join(' ')).includes(t)));
+ list.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title,'es'));
+ if(!q&&searchType==='todo')list=list.slice(0,12);
+ if(seriesSearchState==='loading')note.textContent='Cargando series…';
+ if(seriesSearchState==='error'){note.append(document.createTextNode('No se pudo cargar el catálogo completo de series. '));const retry=el('button','Reintentar','shelf-all');retry.type='button';retry.onclick=()=>{seriesSearchState='idle';render()};note.append(retry)}
+ if(!list.length&&seriesSearchState==='ready')note.textContent=searchType==='series'?'No encontramos series que coincidan con la búsqueda.':'';
+ section.hidden=!list.length&&!note.textContent;
+ const frag=document.createDocumentFragment();for(const item of list)frag.append(seriesSearchCard(item));grid.append(frag);
+ return list.length;
+}
 function searchRoute(){return location.pathname==='/'&&new URLSearchParams(location.search).has('buscar')}
 function searchUrl(query='',type='todo'){
  const params=new URLSearchParams();params.set('buscar',query);
@@ -258,7 +297,7 @@ function setupShelfObserver(){
  },{threshold:0.2}):null;
 }
 
-function showGenre(key){restoreCatalog();leaveSearch();selectedGenre=key;closeGenreMenu();startHomeHero();render();if(key)$('cartelera').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+function showGenre(key){restoreCatalog();leaveSearch();selectedGenre=key;closeGenreMenu();startHomeHero();render();$('cartelera').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
 function addShelf(container,title,list,key=null,before=null,repeat=false){
  if(!list.length)return;
  const section=el('section',null,'catalog-shelf'),head=el('div',null,'shelf-head'),heading=el('h3',title,'shelf-title'),actions=el('div',null,'shelf-actions'),rail=el('div',null,'films shelf-rail');
@@ -409,30 +448,34 @@ function renderSearch(){
  $('clearSearch').hidden=!$('search').value;
  for(const b of $('searchTypes').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.type===searchType));
  $('genreLabel').textContent='Géneros';for(const b of $('genreMenu').children)b.setAttribute('aria-pressed',String(b.dataset.genre===''));
- const showActors=searchType!=='peliculas'&&(!!q||searchType==='actores');
+ const showActors=(searchType==='todo'||searchType==='actores')&&(!!q||searchType==='actores');
  const actors=renderActorMatches(source,showActors?q:'',showActors&&searchType==='actores'&&!q)||0;
- let list=searchType==='actores'?[]:source.filter(m=>matchesSearch(m,q));
+ const seriesCount=renderSeriesSearch(q);
+ let list=searchType==='todo'||searchType==='peliculas'?source.filter(m=>matchesSearch(m,q)):[];
  if(!q&&searchType==='todo')list=list.slice(-12).reverse();
  else list.sort((a,b)=>a.title.localeCompare(b.title,'es'));
  filmsHeading.hidden=!list.length;filmsHeading.textContent=!q&&searchType==='todo'?'Agregadas recientemente':'Películas';
  $('count').textContent='';
- if(!catalogReady){
-  summary.textContent='';$('catalogState').hidden=false;
-  if($('retry').hidden)$('status').textContent='Cargando catálogo…';
-  return;
+ const filmCount=list.length+' '+(list.length===1?'película':'películas'),actorCount=actors+' '+(actors===1?'actor':'actores'),serieCount=seriesCount+' '+(seriesCount===1?'serie':'series');
+ const includeFilms=searchType==='todo'||searchType==='peliculas',includeSeries=searchType==='todo'||searchType==='series',includeActors=searchType==='todo'||searchType==='actores';
+ const movieLoading=!catalogReady&&(includeFilms||includeActors)&&$('retry').hidden;
+ const seriesLoading=includeSeries&&seriesSearchState==='loading';
+ const parts=[];if(includeFilms&&catalogReady)parts.push(filmCount);if(includeSeries&&seriesSearchState==='ready')parts.push(serieCount);if(includeActors&&catalogReady&&(q||searchType==='actores'))parts.push(actorCount);
+ summary.textContent=parts.join(' · ');
+ const total=list.length+actors+seriesCount;
+ if(!catalogReady&&(includeFilms||includeActors)){
+  $('catalogState').hidden=false;if(movieLoading)$('status').textContent='Cargando películas y repartos…';
+ }else{
+  $('retry').hidden=true;$('catalogState').hidden=total>0||seriesLoading||(includeSeries&&seriesSearchState==='error');
+  $('status').textContent=total?'':q?'No encontramos coincidencias. Probá con otro nombre o título.':searchType==='actores'?'Todavía no hay repartos disponibles.':searchType==='series'?'No hay series disponibles.':'No hay películas disponibles.';
  }
- const total=list.length+actors;
- const filmCount=list.length+' '+(list.length===1?'película':'películas'),actorCount=actors+' '+(actors===1?'actor':'actores');
- summary.textContent=q?(searchType==='actores'?actorCount:searchType==='peliculas'?filmCount:filmCount+' · '+actorCount):searchType==='actores'?actorCount+' en el catálogo':searchType==='peliculas'?filmCount+' en el catálogo':'';
- $('catalogState').hidden=total>0;$('retry').hidden=true;
- $('status').textContent=total?'':q?'No encontramos coincidencias. Probá con otro nombre o título.':searchType==='actores'?'Todavía no hay repartos disponibles.':'No hay películas disponibles.';
  for(const m of list)grid.append(filmCard(m));
 }
 function render(){
  stopDiscovery();
  if(rowObserver)rowObserver.disconnect();
  if(!$('searchPanel').hidden){if(shelfObserver)shelfObserver.disconnect();if(shelfPreloadObserver)shelfPreloadObserver.disconnect();renderSearch();return}
- $('searchSummary').textContent='';$('searchFilmsHeading').hidden=true;
+ $('searchSummary').textContent='';$('searchFilmsHeading').hidden=true;$('seriesMatches').hidden=true;$('seriesSearchGrid').replaceChildren();
  setupShelfObserver();
  rowObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
  const q='',g=selectedGenre;
@@ -662,14 +705,14 @@ window.addEventListener('pointerup',e=>{if(!heroDrag||e.pointerId!==heroDrag.poi
 window.addEventListener('pointercancel',()=>{heroDrag=null;hero.classList.remove('hero-mouse-dragging');armHero()});
 window.addEventListener('blur',()=>{heroDrag=null;hero.classList.remove('hero-mouse-dragging');heroTouch=null;heroPress=false;heroFocused=false;armHero()});
 document.addEventListener('visibilitychange',()=>{heroDrag=null;hero.classList.remove('hero-mouse-dragging');heroTouch=null;heroPress=false;armHero()});
-function genres(){const all=genreGroups(movies);$('genreMenu').replaceChildren();for(const item of [{key:'',label:'Todos los géneros'},...all]){const b=el('button',item.label,'genre-choice');b.dataset.genre=item.key;b.type='button';b.setAttribute('aria-pressed',String(item.key===selectedGenre));b.onclick=()=>{showGenre(item.key);$('genreToggle').focus({preventScroll:true})};$('genreMenu').append(b)}}
+function genres(){const all=genreGroups(movies);$('genreMenu').replaceChildren();for(const item of [{key:'',label:'Todas las películas'},...all]){const b=el('button',item.label,'genre-choice');b.dataset.genre=item.key;b.type='button';b.setAttribute('aria-pressed',String(item.key===selectedGenre));b.onclick=()=>{showGenre(item.key);$('genreToggle').focus({preventScroll:true})};$('genreMenu').append(b)}}
 function closeGenreMenu(){ $('genreMenu').hidden=true;$('genreToggle').setAttribute('aria-expanded','false') }
 function setSearchOpen(open,focus=true){
  const wasOpen=!$('searchPanel').hidden;
  $('searchPanel').hidden=!open;
  document.body.classList.toggle('cm-search-view',open);
  $('searchToggle').setAttribute('aria-expanded',String(open));
- $('searchToggle').setAttribute('aria-label',open?'Cerrar búsqueda':'Buscar películas y actores');
+ $('searchToggle').setAttribute('aria-label',open?'Cerrar búsqueda':'Buscar películas, series y actores');
  if(open){closeGenreMenu();document.title='Buscar | CineMATE';if(focus)$('search').focus({preventScroll:true})}
  else if(wasOpen){
   document.body.classList.remove('catalog-filtered');
