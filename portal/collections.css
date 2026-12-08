@@ -25,3 +25,13 @@
 .collection-reference-poster{width:min(30%,220px);aspect-ratio:2/3;object-fit:cover;border-radius:8px}
 .collection-reference-layout>div{flex:1;min-width:0}
 @media(max-width:600px){.collection-reference-poster{width:32%}}
+
+.cinema .collection-menu{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.cinema .collection-menu>a{font:600 15px/1.4 system-ui,sans-serif;color:var(--text)}
+.cinema .collection-menu .header-link{padding:8px 2px}
+.cinema .collection-menu .header-link svg{width:15px;height:15px}
+.cinema .collection-menu-panel[hidden]{display:none!important}
+.cinema .collection-menu-panel .genre-choice{display:block;text-decoration:none;font-weight:500}
+.cinema .collection-menu-panel .genre-choice[aria-current=page]{color:var(--gold);background:#29313d}
+.cinema .collection-menu-status{white-space:normal;padding:12px 14px;color:var(--muted);font-size:14px}
+@media(max-width:800px){.cinema .collection-menu-panel{left:0;transform:none;max-width:min(260px,85vw)}.cinema .collection-menu:last-of-type .collection-menu-panel{left:auto;right:0}}
