@@ -431,6 +431,22 @@
     },
     {
       "section": "documentales",
+      "slug": "belgrano-una-pelicula-pirata",
+      "title": "Belgrano, una película pirata",
+      "genre": "Deportes",
+      "publisher": "Martina Faux Marambio y Gastón Bailo",
+      "year": 2013,
+      "count": 1,
+      "playlist": "",
+      "video": "QIvZANM_zlA",
+      "minutes": 0,
+      "image": "QIvZANM_zlA",
+      "episodes": [],
+      "source": "https://www.youtube.com/watch?v=QIvZANM_zlA",
+      "synopsis": "Desde su fundación en 1905 en el barrio Alberdi, el Club Atlético Belgrano de Córdoba entrelaza su historia con la de su comunidad. A través de la voz de sus hinchas, el documental explora la pasión por el fútbol, la identidad barrial, la pertenencia y la lucha colectiva."
+    },
+    {
+      "section": "documentales",
       "slug": "bien-dateado",
       "title": "Bien Dateado",
       "genre": "Documental",
