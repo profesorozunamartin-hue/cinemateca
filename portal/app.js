@@ -522,7 +522,7 @@ function render(){
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=5000,HERO_TRANSITION=1200,HERO_LIMIT=8;
-const PINNED_HERO=Object.freeze({"id":"featured-filosofia-aqui-y-ahora","title":"Filosofía aquí y ahora","genre":"Documental · Filosofía","director":"José Pablo Feinmann","synopsis":"José Pablo Feinmann recorre la historia de la filosofía y examina las ideas de grandes pensadores en relación con la política, la sociedad, la cultura y la historia argentina y latinoamericana.","poster":"https://i.ytimg.com/vi/MMPwE6Uv5Tw/hqdefault.jpg","collectionPath":"/documentales.html?id=filosofia-aqui-y-ahora"});
+const PINNED_HERO=Object.freeze({"id":"featured-filosofia-aqui-y-ahora","title":"Filosofía aquí y ahora","genre":"Documental · Filosofía","director":"José Pablo Feinmann","synopsis":"José Pablo Feinmann recorre la historia de la filosofía y examina las ideas de grandes pensadores en relación con la política, la sociedad, la cultura y la historia argentina y latinoamericana.","poster":"https://i.ytimg.com/vi/MMPwE6Uv5Tw/maxresdefault.jpg","posterFallbacks":["https://i.ytimg.com/vi/MMPwE6Uv5Tw/sddefault.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/hqdefault.jpg"],"collectionPath":"/documentales.html?id=filosofia-aqui-y-ahora"});
 let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
 function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
 function heroHasKeyboardFocus(){const active=document.activeElement;return heroFocused&&!!active&&(hero.contains(active)||controls.contains(active))&&active.matches(':focus-visible')}
@@ -604,6 +604,14 @@ function setHeroArt(img,m,wide=''){
  const fallback=heroImageSource(m.poster);wide=heroImageSource(wide);
  img.onerror=null;img.onload=null;img.hidden=true;img.removeAttribute('src');delete img.dataset.cmWide;
  img.dataset.cmHeroKey=heroArtKey(m);
+ if(m.collectionPath&&Array.isArray(m.posterFallbacks)){
+  const candidates=[m.poster,...m.posterFallbacks].map(heroImageSource).filter(Boolean);let index=0;
+  const advance=()=>{if(++index>=candidates.length){img.hidden=true;img.onload=img.onerror=null;return}img.src=candidates[index]};
+  img.onload=()=>{if(img.naturalWidth<300){advance();return}img.hidden=false};
+  img.onerror=advance;
+  if(candidates.length)img.src=candidates[0];
+  return;
+ }
  const show=(url,isWide)=>{
   if(!url){img.hidden=true;return}
   if(isWide){img.dataset.cmWide='1';markTMDB()}else delete img.dataset.cmWide;
