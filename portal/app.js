@@ -354,55 +354,116 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  return section;
 }
 
-// Series share the existing shelf engine, but never enter the movie catalog or discovery pool.
-let homeSeriesSelection=null;
+// All home content uses the same lazy-loading shelf and bounded discovery engine.
+let homeCollectionData={items:[],card:null};
+const homeExtraSamples=new Map();
+function extraGroup(key,label,type,items,card){
+ return {key,label,type,movies:items,card};
+}
+function collectionHomeGroups(){
+ const {items,card}=homeCollectionData;
+ if(!card)return [];
+ const out=[];
+ for(const [type,label] of [['infantil','Infantil'],['documentales','Documentales']]){
+  const rows=items.filter(x=>x.section===type&&!x.reference);
+  if(rows.length)out.push(extraGroup('__'+type,label,type,rows,card));
+  const byGroup=new Map();
+  for(const x of rows){
+   const group=type==='infantil'?(x.network||x.genre?.split(' · ')[0]||'Dibujos animados'):(x.publisher||x.genre?.split(' · ')[0]||'Documentales');
+   if(!byGroup.has(group))byGroup.set(group,[]);
+   byGroup.get(group).push(x);
+  }
+  for(const [group,list] of byGroup)if(list.length&&list.length!==rows.length)out.push(extraGroup('__'+type+':'+group,group===label?label:label+' · '+group,type,list,card));
+ }
+ const references=new Map();
+ for(const x of items.filter(x=>x.section==='infantil'&&x.reference)){
+  const group=x.network||'Dibujos clásicos';
+  if(!references.has(group))references.set(group,[]);
+  references.get(group).push(x);
+ }
+ for(const [group,list] of references)out.push(extraGroup('__referencias:'+group,group+' · Fichas de referencia','infantil',list,card));
+ return out;
+}
 function homeSeriesGroups(){
- if(homeSeriesSelection)return homeSeriesSelection;
- const eligible=searchableSeries.filter(s=>s.country&&s.poster);
- const arg=eligible.filter(s=>s.country==='Argentina'&&s.slug!=='el-puntero');
- const international=eligible.filter(s=>s.country!=='Argentina');
- // Keep selection stable during navigation/render; refresh the selection on a new visit.
- homeSeriesSelection=[
-  {key:'__series_ar',title:'Series argentinas',items:[searchPuntero,...randomSample(arg,19)]},
-  {key:'__series_int',title:'Series internacionales',items:randomSample(international,20)}
- ];
- return homeSeriesSelection;
+ if(seriesSearchState!=='ready')return [];
+ const arg=searchableSeries.filter(s=>s.country==='Argentina'),international=searchableSeries.filter(s=>s.country!=='Argentina');
+ const out=[extraGroup('__series_ar','Series argentinas','series',arg,seriesSearchCard),extraGroup('__series_int','Series internacionales','series',international,seriesSearchCard)];
+ const genres=new Map();
+ for(const s of searchableSeries){
+  for(const name of String(s.genre||'').split(/[,;|·]+/).map(x=>x.trim()).filter(Boolean)){
+   const key=genreKey(name);
+   if(!genres.has(key))genres.set(key,{name,items:[]});
+   const list=genres.get(key).items;if(!list.some(x=>x.slug===s.slug))list.push(s);
+  }
+ }
+ for(const [key,g] of genres)out.push(extraGroup('__series_genre:'+key,'Series · '+g.name,'series',g.items,seriesSearchCard));
+ return out.filter(g=>g.movies.length);
+}
+function allDiscoveryGroups(groups){
+ return [...groups.map(g=>({...g,type:'peliculas'})),...homeSeriesGroups(),...collectionHomeGroups()].filter(g=>g.movies.length);
 }
 function insertHomeSeries(){
  const grid=$('grid');
- if(!catalogReady||seriesSearchState!=='ready'||selectedGenre||!$('searchPanel').hidden||document.body.classList.contains('film-detail')||!grid.classList.contains('catalog-shelves'))return;
+ if(!catalogReady||selectedGenre||!$('searchPanel').hidden||document.body.classList.contains('film-detail')||!grid.classList.contains('catalog-shelves'))return;
  const recent=grid.querySelector('[data-shelf-key="recent"]');
  if(!recent)return;
- const groups=homeSeriesGroups();
- for(const g of groups){
-  if(!g.items.length||grid.querySelector('[data-shelf-key="'+g.key+'"]'))continue;
-  const anchor=g.key==='__series_ar'?recent:(grid.querySelector('[data-shelf-key="cine negro"]')||grid.querySelector('[data-shelf-key="__series_ar"]')||recent);
-  addShelf(grid,g.title,g.items,g.key,anchor.nextElementSibling,false,{card:seriesSearchCard,onAll:()=>{location.href='/series.html'}});
+ const extras=[...homeSeriesGroups(),...collectionHomeGroups()];
+ const initialKeys=['__series_ar','__infantil','__series_int','__documentales'];
+ const anchors=[recent,...Array.from(grid.children).filter(s=>s.classList.contains('catalog-shelf')&&!s.dataset.shelfKey?.startsWith('__')&&s!==recent&&!discovery?.rows.includes(s))];
+ for(let i=0;i<initialKeys.length;i++){
+  const g=extras.find(x=>x.key===initialKeys[i]);
+  if(!g||Array.from(grid.children).some(s=>s.dataset.shelfKey===g.key))continue;
+  let sample=homeExtraSamples.get(g.key);
+  if(!sample){sample=randomSample(g.movies,20);if(g.key==='__series_ar'&&g.movies.includes(searchPuntero)){sample=[searchPuntero,...randomSample(g.movies.filter(s=>s.slug!==searchPuntero.slug),19)]}homeExtraSamples.set(g.key,sample)}
+  const anchor=anchors[Math.min(i,anchors.length-1)];
+  addShelf(grid,g.label,sample,g.key,anchor.nextElementSibling,false,{card:g.card});
+ }
+ if(discovery?.grid===grid){
+  discovery.groups=allDiscoveryGroups(discovery.movieGroups);
+  // Incorporate late arrivals without resetting visible rows or the scroll position.
+  for(const type of new Set(discovery.groups.map(g=>g.type)))if(!discovery.typeOrder.includes(type))discovery.typeOrder.push(type);
  }
 }
+window.addEventListener('cinemate:home-collections',e=>{
+ const d=e.detail;if(!Array.isArray(d?.items)||typeof d.card!=='function')return;
+ homeCollectionData={items:d.items,card:d.card};insertHomeSeries();
+});
 
 // A bounded rolling discovery window, below the complete editorial catalog.
 // No new catalog requests; discard only extra rows that have left the viewport.
 const DISCOVERY_LIMIT=6,DISCOVERY_BATCH=2,DISCOVERY_FILMS=12;
 let discovery=null,discoveryFrame=0,lastDiscoveryScroll=window.scrollY;
 function nextDiscoveryGroup(state){
- if(!state.queue.length){
-  state.queue=randomSample(state.groups,state.groups.length);
-  if(state.queue.length>1&&state.queue[0].key===state.last){
-   const other=state.queue.findIndex(g=>g.key!==state.last);
-   [state.queue[0],state.queue[other]]=[state.queue[other],state.queue[0]];
-  }
+ const types=state.typeOrder.filter(t=>state.groups.some(g=>g.type===t));
+ if(!types.length)return null;
+ const index=types.indexOf(state.lastType);
+ const type=types[(index+1)%types.length];
+ state.lastType=type;
+ const available=state.groups.filter(g=>g.type===type);
+ let queue=(state.groupQueues.get(type)||[]).filter(key=>available.some(g=>g.key===key));
+ if(!queue.length){
+  queue=randomSample(available,available.length).map(g=>g.key);
+  if(queue.length>1&&queue[0]===state.lastGroup.get(type))queue.push(queue.shift());
  }
- const group=state.queue.shift();
- if(group)state.last=group.key;
- return group;
+ const key=queue.shift();state.groupQueues.set(type,queue);state.lastGroup.set(type,key);
+ return available.find(g=>g.key===key);
 }
 function discoveryMovies(state,group){
- const list=randomSample(group.movies,DISCOVERY_FILMS);
- const previous=state.previous.get(group.key);
- if(list.length>1&&previous===list.map(m=>m.id).join('|'))list.push(list.shift());
- state.previous.set(group.key,list.map(m=>m.id).join('|'));
- return list;
+ const keyOf=m=>String(m.id??m.slug??m.title);
+ const list=group.movies,byId=new Map(list.map(m=>[keyOf(m),m]));
+ let queue=(state.itemQueues.get(group.key)||[]).filter(k=>byId.has(k));
+ const previous=state.previous.get(group.key)||[];
+ const picked=[],seen=new Set(),limit=Math.min(DISCOVERY_FILMS,byId.size);
+ while(picked.length<limit){
+  if(!queue.length){
+   const fresh=randomSample([...byId.keys()],byId.size);
+   queue=[...fresh.filter(k=>!previous.includes(k)),...fresh.filter(k=>previous.includes(k))];
+  }
+  const key=queue.shift();if(seen.has(key))continue;
+  seen.add(key);picked.push(byId.get(key));
+ }
+ state.itemQueues.set(group.key,queue);state.previous.set(group.key,picked.map(keyOf));
+ return picked;
 }
 function stopDiscovery(){
  discovery=null;
@@ -437,7 +498,7 @@ function extendDiscovery(state,manual=false){
   for(let i=0;i<DISCOVERY_BATCH;i++){
    if(state.rows.length>=DISCOVERY_LIMIT&&!discardDiscoveryRow(state))break;
    const group=nextDiscoveryGroup(state);if(!group)break;
-   const section=addShelf(state.grid,group.label,discoveryMovies(state,group),group.key,state.marker,true);
+   const section=addShelf(state.grid,group.label,discoveryMovies(state,group),group.key,state.marker,true,{card:group.card});
    if(section){state.rows.push(section);if(!firstNew)firstNew=section}
   }
   if(manual&&firstNew){
@@ -448,13 +509,12 @@ function extendDiscovery(state,manual=false){
  }finally{state.busy=false;lastDiscoveryScroll=window.scrollY}
 }
 function startDiscovery(grid,groups,last){
- const eligible=groups.filter(g=>g.key!=='__sin_genero'&&g.movies.length);
- if(eligible.length<2)return;
+ const eligible=allDiscoveryGroups(groups);
+ if(!eligible.length)return;
  const marker=el('div',null,'discovery-tail'),more=el('button','Seguir explorando','shelf-all discovery-more');
  more.type='button';marker.append(more);grid.append(marker);
- const state={grid,marker,groups:eligible,last,queue:[],previous:new Map(),rows:[],busy:false};
- // Seed the first cycle with the existing order so repeated rows vary immediately.
- for(const g of eligible)state.previous.set(g.key,g.movies.slice(0,DISCOVERY_FILMS).map(m=>m.id).join('|'));
+ const state={grid,marker,movieGroups:groups,groups:eligible,typeOrder:['peliculas','series','infantil','documentales'],lastType:'peliculas',groupQueues:new Map(),lastGroup:new Map([['peliculas',last]]),itemQueues:new Map(),previous:new Map(),rows:[],busy:false};
+ for(const g of eligible)state.previous.set(g.key,(homeExtraSamples.get(g.key)||g.movies.slice(0,DISCOVERY_FILMS)).map(m=>String(m.id??m.slug??m.title)));
  discovery=state;lastDiscoveryScroll=window.scrollY;
  more.onclick=()=>extendDiscovery(state,true);
 }
