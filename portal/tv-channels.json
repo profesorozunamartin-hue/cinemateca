@@ -1,0 +1,181 @@
+{
+  "channels": [
+    {
+      "id": "canal26",
+      "name": "Canal 26",
+      "short": "26",
+      "category": "Noticias",
+      "country": "Argentina",
+      "channel": "UCrpMfcQNog595v5gAS-oUsQ",
+      "official": "https://www.canal26.com/canal26-en-vivo/",
+      "hls": "https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8",
+      "guide": "https://www.canal26.com/programacion-de-canal-26/",
+      "epg": "Canal26.ar"
+    },
+    {
+      "id": "tn",
+      "name": "Todo Noticias",
+      "short": "TN",
+      "category": "Noticias",
+      "country": "Argentina",
+      "channel": "UCj6PcyLvpnIRT_2W_mwa9Aw",
+      "official": "https://www.youtube.com/channel/UCj6PcyLvpnIRT_2W_mwa9Aw/live",
+      "epg": "TodoNoticias.ar"
+    },
+    {
+      "id": "c5n",
+      "name": "C5N",
+      "short": "C5N",
+      "category": "Noticias",
+      "country": "Argentina",
+      "channel": "UCFgk2Q2mVO1BklRQhSv6p0w",
+      "official": "https://www.youtube.com/channel/UCFgk2Q2mVO1BklRQhSv6p0w/live",
+      "epg": "C5N.ar"
+    },
+    {
+      "id": "a24",
+      "name": "A24",
+      "short": "A24",
+      "category": "Noticias",
+      "country": "Argentina",
+      "channel": "UCR9120YBAqMfntqgRTKmkjQ",
+      "official": "https://www.youtube.com/channel/UCR9120YBAqMfntqgRTKmkjQ/live",
+      "epg": "A24.ar"
+    },
+    {
+      "id": "cronica",
+      "name": "Crónica TV",
+      "short": "CRÓNICA",
+      "category": "Noticias",
+      "country": "Argentina",
+      "channel": "UCT7KFGv6s2a-rh2Jq8ZdM1g",
+      "official": "https://www.youtube.com/channel/UCT7KFGv6s2a-rh2Jq8ZdM1g/live",
+      "epg": "CronicaTV.ar"
+    },
+    {
+      "id": "lnmas",
+      "name": "La Nación",
+      "short": "LN+",
+      "category": "Noticias",
+      "country": "Argentina",
+      "channel": "UCba3hpU7EFBSk817y9qZkiA",
+      "official": "https://www.youtube.com/channel/UCba3hpU7EFBSk817y9qZkiA/live",
+      "epg": "LaNacionPlus.ar"
+    },
+    {
+      "id": "tvpublica",
+      "name": "Televisión Pública",
+      "short": "TVP",
+      "category": "Aire",
+      "country": "Argentina",
+      "channel": "UCs231K71Bnu5295_x0MB5Pg",
+      "official": "https://www.youtube.com/channel/UCs231K71Bnu5295_x0MB5Pg/live",
+      "epg": "TVPublica.ar"
+    },
+    {
+      "id": "canal10",
+      "name": "Canal 10 Córdoba",
+      "short": "10",
+      "category": "Aire",
+      "country": "Argentina",
+      "channel": "UCUzonpa3XKurQVycdMY70XQ",
+      "official": "https://www.youtube.com/channel/UCUzonpa3XKurQVycdMY70XQ/live"
+    },
+    {
+      "id": "deportv",
+      "name": "DeporTV",
+      "short": "DTV",
+      "category": "Deportes",
+      "country": "Argentina",
+      "channel": "UCSmh3DFxBwFurMttT60PQ1g",
+      "official": "https://www.youtube.com/channel/UCSmh3DFxBwFurMttT60PQ1g/live",
+      "hls": "https://5fb24b460df87.streamlock.net/live-cont.ar/deportv/playlist.m3u8",
+      "epg": "DeporTV.ar"
+    },
+    {
+      "id": "encuentro",
+      "name": "Encuentro",
+      "short": "E",
+      "category": "Cultura",
+      "country": "Argentina",
+      "channel": "UC1zLDoKL-eKmd_K7qkUZ-ow",
+      "official": "https://www.youtube.com/channel/UC1zLDoKL-eKmd_K7qkUZ-ow/live",
+      "epg": "Encuentro.ar"
+    },
+    {
+      "id": "pakapaka",
+      "name": "Pakapaka",
+      "short": "PAKA",
+      "category": "Infantil",
+      "country": "Argentina",
+      "channel": "UCVVNYxncuD4EfHpKDlPIYcQ",
+      "official": "https://www.youtube.com/channel/UCVVNYxncuD4EfHpKDlPIYcQ/live",
+      "epg": "Pakapaka.ar"
+    },
+    {
+      "id": "senado",
+      "name": "Senado TV",
+      "short": "S",
+      "category": "Institucional",
+      "country": "Argentina",
+      "channel": "UCStm2uvQKowSXrnCzTWAn6Q",
+      "official": "https://www.youtube.com/channel/UCStm2uvQKowSXrnCzTWAn6Q/live"
+    },
+    {
+      "id": "diputados",
+      "name": "Diputados TV",
+      "short": "D",
+      "category": "Institucional",
+      "country": "Argentina",
+      "channel": "UC5KfW9_wv4tqbIPgY8tMG-w",
+      "official": "https://www.youtube.com/channel/UC5KfW9_wv4tqbIPgY8tMG-w/live"
+    },
+    {
+      "id": "luzu",
+      "name": "Luzu TV",
+      "short": "LUZU",
+      "category": "Streaming",
+      "country": "Argentina",
+      "channel": "UCTHaNTsP7hsVgBxARZTuajw",
+      "official": "https://www.youtube.com/channel/UCTHaNTsP7hsVgBxARZTuajw/live"
+    },
+    {
+      "id": "dw",
+      "name": "DW Español",
+      "short": "DW",
+      "category": "Noticias",
+      "country": "Alemania",
+      "channel": "UCT4Jg8h03dD0iN3Pb5L0PMA",
+      "official": "https://www.youtube.com/channel/UCT4Jg8h03dD0iN3Pb5L0PMA/live"
+    },
+    {
+      "id": "france24",
+      "name": "France 24 Español",
+      "short": "F24",
+      "category": "Noticias",
+      "country": "Francia",
+      "channel": "UCUdOoVWuWmgo1wByzcsyKDQ",
+      "official": "https://www.youtube.com/channel/UCUdOoVWuWmgo1wByzcsyKDQ/live"
+    },
+    {
+      "id": "tvunlp",
+      "name": "TV Universidad",
+      "short": "UNLP",
+      "category": "Cultura",
+      "country": "Argentina",
+      "hls": "https://stratus.stream.cespi.unlp.edu.ar/hls/tvunlp.m3u8",
+      "official": "https://tv.unlp.edu.ar/",
+      "epg": "TVUniversidad.ar"
+    },
+    {
+      "id": "cinear",
+      "name": "CINE.AR TV",
+      "short": "CINE.AR",
+      "category": "Cine",
+      "country": "Argentina",
+      "hls": "https://5fb24b460df87.streamlock.net/live-cont.ar/cinear/playlist.m3u8",
+      "official": "https://www.cine.ar/",
+      "epg": "CineAr.ar"
+    }
+  ]
+}
