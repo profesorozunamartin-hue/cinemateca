@@ -1,1 +1,20 @@
-{"channels":{}}
+{
+  "channels": {
+    "nmas": {
+      "video": "p2AzyIEuFak",
+      "checkedAt": "2026-12-08T16:46:46.795557+00:00"
+    },
+    "ntn24": {
+      "video": "jwPDuxta-p0",
+      "checkedAt": "2026-12-08T16:46:46.795557+00:00"
+    },
+    "peppa": {
+      "video": "nhnBv6GQj50",
+      "checkedAt": "2026-12-08T16:46:46.795557+00:00"
+    },
+    "pocoyo": {
+      "video": "jFcH8a0tBtE",
+      "checkedAt": "2026-12-08T16:46:46.795557+00:00"
+    }
+  }
+}
