@@ -384,7 +384,8 @@
 .cinema .cm-actor-card:hover,.cinema .cm-actor-card:focus-visible{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:2px}
 .cinema .cm-actor-portrait{position:relative;display:grid;place-items:center;width:100px;height:132px;overflow:hidden;border-radius:10px;background:#263540;color:#d3dce2;flex-shrink:0}
 .cinema .cm-actor-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-.cinema .cm-actor-initials{font-size:27px;font-weight:600}
+.cinema .cm-actor-initials{font-size:27px;font-weight:600;visibility:hidden}
+.cinema .cm-actor-portrait{background:#061f24 url('/actor-placeholder.webp') center/contain no-repeat}
 .cinema .cm-actor-count{color:var(--muted);font-size:14px}
 .cinema .cm-actor-dialog{box-sizing:border-box;width:min(1050px,calc(100% - 28px));max-height:85vh;max-height:85dvh;overflow:auto;background:#111b23;color:var(--text);border:1px solid #3b5562;border-radius:16px;padding:clamp(16px,4vw,32px);margin:auto}
 .cinema .cm-actor-dialog::backdrop{background:#05090ddd}
