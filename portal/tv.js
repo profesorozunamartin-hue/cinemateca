@@ -46,7 +46,7 @@ async function linearPlay(c,token){
   try{const YT=await getYT();if(token!==generation)return;yt=new YT.Player(iframe,{events:{onReady:e=>{if(token!==generation)return;loading.hidden=true;try{e.target.seekTo(Math.max(0,(Date.now()-slot.start)/1000),true);e.target.playVideo()}catch(_){}},onStateChange:e=>{if(token!==generation)return;if(e.data===YT.PlayerState.PLAYING)success(token,true);if(e.data===YT.PlayerState.ENDED){playing=false;updateBar()}},onError:failed}})}catch(_){failed()}
  }else{
   const v=el('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';v.src=program.url;media.append(v);
-  v.addEventListener('loadedmetadata',()=>{if(token!==generation)return;try{v.currentTime=Math.min(Math.max(0,(Date.now()-slot.start)/1000),Number.isFinite(v.duration)?Math.max(0,v.duration-0.1):Infinity)}catch(_){}loading.hidden=true;v.play().catch(()=>{})},{once:true});
+  v.addEventListener('loadedmetadata',()=>{if(token!==generation)return;try{v.currentTime=Math.min(Math.max(0,(Date.now()-slot.start)/1000),Number.isFinite(v.duration)?Math.max(0,v.duration-0.1):Infinity)}catch(_){}loading.hidden=true;v.play().catch(e=>{if(token===generation&&e.name==='NotAllowedError')clearTimeout(playerTimer)})},{once:true});
   v.addEventListener('playing',()=>success(token,true),{once:true});v.addEventListener('error',failed,{once:true});v.addEventListener('ended',()=>{if(token===generation){playing=false;updateBar()}});
  }
 }
