@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/import-series.yml']
+    paths: ['.github/workflows/import-series.yml', 'scripts/import_series.py']
 permissions:
   contents: write
 concurrency:
