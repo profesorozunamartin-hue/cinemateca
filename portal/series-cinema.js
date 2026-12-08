@@ -53,7 +53,7 @@
     const meta=document.createElement('span');meta.className='episode-duration';meta.textContent=durations[i]+' min';
     button.append(art,title,meta);button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
   }
-  requestAnimationFrame(updateRail);
+  requestAnimationFrame(updateRail);window.CineMATEMask?.hide();
   function mark(i){
     if(i<0||i>=buttons.length)return;
     selected=i; buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -157,7 +157,7 @@
     frame.id='ytSeriesPlayer';frame.src=url.href;frame.title=series.title+' — Episodio '+(i+1);
     frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
     frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-    el('screen').replaceChildren(frame);el('player').scrollIntoView({block:'start',behavior:'smooth'});
+    if(window.CineMATEMask)window.CineMATEMask.playback(el('screen'),frame,series.title+' · Episodio '+(i+1),seriesPoster);else el('screen').replaceChildren(frame);el('player').scrollIntoView({block:'start',behavior:'smooth'});
     apiReady.then(ok=>{
       if(!ok||token!==generation||!frame.isConnected)return;
       try{player=new YT.Player(frame,{events:{
