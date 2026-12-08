@@ -1,7 +1,7 @@
 {
   "playlist": "https://www.youtube.com/playlist?list=PLE-F9hLrTNLafdu0nUt3mudcamcpOtBDY",
   "publisher": "UCQJZ7iNyu1wBhwmkfB9lS5g",
-  "checkedAt": "2026-12-08T19:25:22.977935+00:00",
+  "checkedAt": "2026-12-08T19:34:02.681773+00:00",
   "movies": [
     {
       "position": 1,
@@ -226,11 +226,22 @@
     {
       "position": 12,
       "playlistTitle": "MARY ESTÁ DE REGRESO",
-      "durationSeconds": 6304,
+      "durationSeconds": 6303,
       "suggestedTitle": "Mary está de regreso",
       "genre": "Comedia, Romance",
-      "status": "unresolved",
-      "reason": "No unique exact title in playlist"
+      "expectedDurationSeconds": 6304,
+      "status": "ready",
+      "video": "BA4n4chzq88",
+      "url": "https://www.youtube.com/watch?v=BA4n4chzq88",
+      "sourceTitle": "MARY ESTÁ DE REGRESO | Película de COMEDIA ROMÁNTICA completa en español | Gratis",
+      "title": "Mary está de regreso",
+      "originalTitle": "",
+      "year": 2005,
+      "director": "James Quattrochi",
+      "castHint": "Stacy Keach, Tess Harper, Olympia Dukakis",
+      "license": "Movie Central declara licencias de distribución para el contenido de su canal",
+      "rightsSource": "https://www.youtube.com/watch?v=BA4n4chzq88",
+      "embedding": "oEmbed confirmed; actual playback not tested"
     },
     {
       "position": 13,
