@@ -1,0 +1,28 @@
+name: Optimize Feinmann featured image
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/optimize-feinmann.py', '.github/workflows/optimize-feinmann.yml']
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/optimize-feinmann.py
+      - name: Publish local artwork
+        run: |
+          git config user.name "CineMATE catalog"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portal/featured/feinmann.webp portal/featured/feinmann-mobile.webp portal/app.js portal/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Serve optimized Feinmann photograph locally"
+          git pull --rebase origin main
+          git push origin HEAD:main
