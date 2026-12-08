@@ -81,7 +81,7 @@ function loadSearchSeries(){
   const map=new Map([[searchPuntero.slug,searchPuntero]]);
   for(const item of data.series){if(item&&typeof item.title==='string'&&/^[a-z0-9-]{1,150}$/i.test(item.slug||'')&&item.playlist&&Number.isInteger(item.count)&&item.count>0&&!map.has(item.slug))map.set(item.slug,item)}
   searchableSeries=[...map.values()];seriesSearchState='ready';
- }).catch(()=>{seriesSearchState='error'}).finally(()=>{clearTimeout(timer);if(!$('searchPanel').hidden)render()});
+ }).catch(()=>{seriesSearchState='error'}).finally(()=>{clearTimeout(timer);if(!$('searchPanel').hidden)render();else insertHomeSeries()});
 }
 function seriesSearchCard(s){
  const card=el('article',null,'film'),poster=el('a',null,'poster cm-series-search-poster'),details=el('div',null,'details');
@@ -298,16 +298,16 @@ function setupShelfObserver(){
 }
 
 function showGenre(key){restoreCatalog();leaveSearch();selectedGenre=key;closeGenreMenu();startHomeHero();render();$('cartelera').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
-function addShelf(container,title,list,key=null,before=null,repeat=false){
+function addShelf(container,title,list,key=null,before=null,repeat=false,options={}){
  if(!list.length)return;
  const section=el('section',null,'catalog-shelf'),head=el('div',null,'shelf-head'),heading=el('h3',title,'shelf-title'),actions=el('div',null,'shelf-actions'),rail=el('div',null,'films shelf-rail');
- rail.setAttribute('aria-label',title);rail.tabIndex=0;
+ section.dataset.shelfKey=key===null?'recent':key;rail.setAttribute('aria-label',title);rail.tabIndex=0;
  const frame=el('div',null,'shelf-frame'),prev=el('button','‹','shelf-arrow shelf-prev'),next=el('button','›','shelf-arrow shelf-next');
  prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+title);next.setAttribute('aria-label','Siguiente: '+title);
  function update(){const max=rail.scrollWidth-rail.clientWidth;prev.hidden=rail.scrollLeft<=2;next.hidden=max<=2||rail.scrollLeft>=max-2}
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});
- if(key!==null){const all=el('button','Ver todas','shelf-all');all.type='button';all.onclick=()=>showGenre(key);actions.append(all)}
+ if(key!==null){const all=el('button','Ver todas','shelf-all');all.type='button';all.onclick=options.onAll||(()=>showGenre(key));actions.append(all)}
  head.append(heading,actions);
  // Only the first shelf builds its cards immediately. The others reserve one
  // row's height and create actual cards as the visitor approaches.
@@ -317,7 +317,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false){
   if(prepared)return;prepared=true;
   if(shelfPreloadObserver)shelfPreloadObserver.unobserve(section);
   const fragment=document.createDocumentFragment();
-  for(const m of list)fragment.append(filmCard(m));
+  for(const m of list)fragment.append((options.card||filmCard)(m));
   rail.replaceChildren(fragment);
  }
  if(defer){
@@ -352,6 +352,33 @@ function addShelf(container,title,list,key=null,before=null,repeat=false){
   activate();
  }
  return section;
+}
+
+// Series share the existing shelf engine, but never enter the movie catalog or discovery pool.
+let homeSeriesSelection=null;
+function homeSeriesGroups(){
+ if(homeSeriesSelection)return homeSeriesSelection;
+ const eligible=searchableSeries.filter(s=>s.country&&s.poster);
+ const arg=eligible.filter(s=>s.country==='Argentina'&&s.slug!=='el-puntero');
+ const international=eligible.filter(s=>s.country!=='Argentina');
+ // Keep selection stable during navigation/render; refresh the selection on a new visit.
+ homeSeriesSelection=[
+  {key:'__series_ar',title:'Series argentinas',items:[searchPuntero,...randomSample(arg,19)]},
+  {key:'__series_int',title:'Series internacionales',items:randomSample(international,20)}
+ ];
+ return homeSeriesSelection;
+}
+function insertHomeSeries(){
+ const grid=$('grid');
+ if(!catalogReady||seriesSearchState!=='ready'||selectedGenre||!$('searchPanel').hidden||document.body.classList.contains('film-detail')||!grid.classList.contains('catalog-shelves'))return;
+ const recent=grid.querySelector('[data-shelf-key="recent"]');
+ if(!recent)return;
+ const groups=homeSeriesGroups();
+ for(const g of groups){
+  if(!g.items.length||grid.querySelector('[data-shelf-key="'+g.key+'"]'))continue;
+  const anchor=g.key==='__series_ar'?recent:(grid.querySelector('[data-shelf-key="cine negro"]')||grid.querySelector('[data-shelf-key="__series_ar"]')||recent);
+  addShelf(grid,g.title,g.items,g.key,anchor.nextElementSibling,false,{card:seriesSearchCard,onAll:()=>{location.href='/series.html'}});
+ }
 }
 
 // A bounded rolling discovery window, below the complete editorial catalog.
@@ -493,6 +520,7 @@ function render(){
  addShelf(grid,'Agregadas recientemente',movies.slice(-20).reverse());
  const groups=homeGroups(list);
  for(const group of groups)addShelf(grid,group.label,group.movies,group.key);
+ insertHomeSeries();loadSearchSeries();
  startDiscovery(grid,groups,groups.at(-1)?.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
