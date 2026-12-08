@@ -27,7 +27,7 @@ function setup(){
  sh.setFrozenRows(1);sh.setColumnWidths(1,FIELDS.length,145);sh.setColumnWidth(2,240);sh.setColumnWidth(7,340);sh.setColumnWidth(10,350);sh.setColumnWidth(12,350);
  sh.getRange('A2:B').setNumberFormat('@');sh.getRange('G2:L').setNumberFormat('@');
  sh.getRange('M2:O').setDataValidation(SpreadsheetApp.newDataValidation().requireCheckbox().build());
- sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['drive','archive','mega','dropbox','okru'],true).setAllowInvalid(false).build());
+ sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['drive','archive','mega','dropbox','okru','tokyvideo'],true).setAllowInvalid(false).build());
  sh.getRange('Q2:Q').setNumberFormat('yyyy-mm-dd hh:mm');
  sh.getRange(1,1,sh.getMaxRows(),FIELDS.length).createFilter();
  }else ensurePlayerCover_(sh);
@@ -35,7 +35,7 @@ function setup(){
  ['CINEMATECA','Administración privada'],
  ['1','Subí videos MP4 a Películas y ejecutá importDrive desde Apps Script.'],
  ['2','Completá título, año, director, género, duración en minutos y sinopsis.'],
- ['3','provider: drive, archive, mega, dropbox u okru. url: enlace público de archivo.'],
+ ['3','provider: drive, archive, mega, dropbox, okru o tokyvideo. url: enlace público de archivo.'],
  ['4','license y rightsSource: campos informativos opcionales.'],
  ['5','published: marcar para publicar; featured: destacar; channel: programar.'],
  ['6','Compartí únicamente los archivos autorizados como lector con enlace. No compartas esta hoja.'],
@@ -73,7 +73,7 @@ function issues_(m){
  const e=[],u=String(m.url||'');
  if(!String(m.title||'').trim())e.push('Falta título');
  if(!String(m.id||'').trim())e.push('Falta ID');
- const patterns={okru:/^https:\/\/(?:www\.)?ok\.ru\/(?:video|videoembed)\/[0-9]+\/?(?:\?[^#]*)?$/,drive:/^https:\/\/drive\.google\.com\/(?:file\/d\/[\w-]{10,}(?:[/?#]|$)|(?:open|uc)\?[^#]*\bid=[\w-]{10,})/,archive:/^https:\/\/archive\.org\/(?:details|embed)\/[\w.-]+\/?(?:\?[^#]*)?$|^https:\/\/archive\.org\/download\/.+\.(?:mp4|webm)(?:\?[^#]*)?$/i,mega:/^https:\/\/mega\.nz\/(?:file|embed)\/[\w-]+#[\w-]+$/,dropbox:/^https:\/\/(?:www\.)?dropbox\.com\/(?:s|scl\/fi)\/.+/};
+ const patterns={tokyvideo:/^https:\/\/www\.tokyvideo\.com\/embed\/[1-9]\d{0,14}$/,okru:/^https:\/\/(?:www\.)?ok\.ru\/(?:video|videoembed)\/[0-9]+\/?(?:\?[^#]*)?$/,drive:/^https:\/\/drive\.google\.com\/(?:file\/d\/[\w-]{10,}(?:[/?#]|$)|(?:open|uc)\?[^#]*\bid=[\w-]{10,})/,archive:/^https:\/\/archive\.org\/(?:details|embed)\/[\w.-]+\/?(?:\?[^#]*)?$|^https:\/\/archive\.org\/download\/.+\.(?:mp4|webm)(?:\?[^#]*)?$/i,mega:/^https:\/\/mega\.nz\/(?:file|embed)\/[\w-]+#[\w-]+$/,dropbox:/^https:\/\/(?:www\.)?dropbox\.com\/(?:s|scl\/fi)\/.+/};
  if(!https_(u)||!patterns[m.provider]||!patterns[m.provider].test(u))e.push('Enlace incompatible');
  if(m.poster&&!https_(m.poster))e.push('Afiche inválido');
  if(m.channel===true&&!(Number(m.duration)>0))e.push('Duración inválida');
@@ -109,12 +109,12 @@ function validateCatalog(){
 }
 
 function updateProviders_(sh,guide){
- sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['drive','archive','mega','dropbox','okru'],true).setAllowInvalid(false).build());
- if(guide)guide.getRange('B4').setValue('provider: drive, archive, mega, dropbox u okru. url: enlace público de archivo o video.');
+ sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['drive','archive','mega','dropbox','okru','tokyvideo'],true).setAllowInvalid(false).build());
+ if(guide)guide.getRange('B4').setValue('provider: drive, archive, mega, dropbox, okru o tokyvideo. url: enlace público de archivo o video.');
 }
 function upgradeProviders(){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
- try{const sh=sheet_();updateProviders_(sh,sh.getParent().getSheetByName('Instrucciones'));console.log('Proveedores actualizados: drive, archive, mega, dropbox, okru. Catálogo conservado.');}finally{lock.releaseLock()}
+ try{const sh=sheet_();updateProviders_(sh,sh.getParent().getSheetByName('Instrucciones'));console.log('Proveedores actualizados: drive, archive, mega, dropbox, okru, tokyvideo. Catálogo conservado.');}finally{lock.releaseLock()}
 }
 
 function installAdmin(){
@@ -136,6 +136,8 @@ function installAdmin(){
 function normalizeLink_(raw){
  const u=String(raw||'').trim();if(!https_(u)||u.length>2000)return null;
  let m;
+ if((m=u.match(/^https:\/\/(?:www\.)?tokyvideo\.com\/(?:[a-z]{2}\/)?embed\/([1-9]\d{0,14})\/?(?:\?[^#]*)?$/i)))return {provider:'tokyvideo',url:'https://www.tokyvideo.com/embed/'+m[1],id:m[1]};
+ if((m=u.match(/^https:\/\/(?:www\.)?tokyvideo\.com\/(?:([a-z]{2})\/)?video\/([a-z0-9][a-z0-9_-]{0,250})\/?(?:\?[^#]*)?$/i)))return {provider:'tokyvideo',url:'https://www.tokyvideo.com/'+(m[1]?m[1].toLowerCase()+'/':'')+'video/'+m[2],page:true};
  if((m=u.match(/^https:\/\/(?:www\.)?ok\.ru\/(?:video|videoembed)\/(\d+)\/?(?:\?[^#]*)?$/)))return {provider:'okru',url:'https://ok.ru/video/'+m[1],id:m[1]};
  if((m=u.match(/^https:\/\/archive\.org\/(?:details|embed)\/([\w.-]+)\/?(?:\?[^#]*)?$/)))return {provider:'archive',url:'https://archive.org/details/'+m[1],id:m[1]};
  if(/^https:\/\/archive\.org\/download\/.+\.(?:mp4|webm)(?:\?[^#]*)?$/i.test(u))return {provider:'archive',url:u};
@@ -150,12 +152,44 @@ function og_(html,name){
  for(const t of tags){const a={};for(const v of t.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g))a[v[1].toLowerCase()]=v[2]??v[3];if((a.property||a.name)===name)return decodeMeta_(a.content)}
  return '';
 }
+// Only official Tokyvideo embeds are accepted; never extract a media stream.
+function tokyEmbedFromHtml_(html){
+ const candidates=new Set();
+ function add(raw){
+  const u=String(raw||'').replace(/&amp;/g,'&').trim();
+  const m=u.match(/^https:\/\/(?:www\.)?tokyvideo\.com\/(?:[a-z]{2}\/)?embed\/([1-9]\d{0,14})\/?(?:\?[^#]*)?$/i);
+  if(m)candidates.add(m[1]);
+ }
+ for(const key of ['og:video','og:video:url','og:video:secure_url','twitter:player'])add(og_(html,key));
+ if(candidates.size===1)return 'https://www.tokyvideo.com/embed/'+[...candidates][0];
+ if(candidates.size>1)return '';
+ // Share dialogs may contain escaped HTML or a JSON-escaped embed URL.
+ const normalized=String(html).replace(/\\\//g,'/').replace(/&quot;|&#34;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+ for(const m of normalized.matchAll(/https:\/\/(?:www\.)?tokyvideo\.com\/(?:[a-z]{2}\/)?embed\/([1-9]\d{0,14})(?=[/?#"'\\\s<>]|$)/gi))candidates.add(m[1]);
+ return candidates.size===1?'https://www.tokyvideo.com/embed/'+[...candidates][0]:'';
+}
+function resolveTokyLink_(link){
+ if(!link.page)return {link,html:''};
+ const fallback='Tokyvideo no devolvió un código de inserción único. En Compartir, copiá el enlace oficial de inserción (https://www.tokyvideo.com/embed/...) y pegalo en CineMATE.';
+ let html;
+ try{
+  const r=UrlFetchApp.fetch(link.url,{muteHttpExceptions:true,followRedirects:false});
+  if(r.getResponseCode()!==200)throw Error(fallback);
+  html=r.getContentText();
+ }catch(e){throw Error(fallback)}
+ const embed=tokyEmbedFromHtml_(html);if(!embed)throw Error(fallback);
+ return {link:normalizeLink_(embed),html};
+}
 function discover_(raw){
- const link=normalizeLink_(raw);if(!link)throw Error('Enlace de proveedor no admitido.');
+ let link=normalizeLink_(raw);if(!link)throw Error('Enlace de proveedor no admitido.');
+ let tokyHtml='';
+ if(link.provider==='tokyvideo'){const resolved=resolveTokyLink_(link);link=resolved.link;tokyHtml=resolved.html;}
  const m={provider:link.provider,url:link.url,title:'',year:'',director:'',genre:'',duration:'',synopsis:'',poster:'',license:'',rightsSource:''};
  const warnings=[];
  try{
- if(link.provider==='okru'){
+ if(link.provider==='tokyvideo'){
+ if(tokyHtml){m.title=og_(tokyHtml,'og:title').replace(/\s*[|—-]\s*TokyVideo.*$/i,'');m.synopsis=og_(tokyHtml,'og:description');m.poster=og_(tokyHtml,'og:image')}
+ }else if(link.provider==='okru'){
  const r=UrlFetchApp.fetch(link.url,{muteHttpExceptions:true,followRedirects:false});if(r.getResponseCode()!==200)throw Error('Metadatos no disponibles');
  const html=r.getContentText();m.title=og_(html,'og:title').replace(/\s*[|—-]\s*(OK\.RU|Odnoklassniki).*$/i,'');m.synopsis=og_(html,'og:description');m.poster=og_(html,'og:image');
  }else if(link.provider==='archive'&&link.id){
@@ -187,6 +221,13 @@ function doPost(e){
  if(body.action==='tmdbPreview')return adminJson_(tmdbPreview_(body.bankId));
  if(body.action==='discover')return adminJson_({ok:true,...discover_(body.url)});
  if(!['save','delete'].includes(body.action))throw Error('Acción inválida');
+ // Resolve a public Tokyvideo page before acquiring the spreadsheet lock.
+ let resolvedLink=null;
+ if(body.action==='save'){
+  const parsed=normalizeLink_(body.movie?.url);
+  if(!parsed)throw Error('Enlace inválido');
+  resolvedLink=parsed.provider==='tokyvideo'?resolveTokyLink_(parsed).link:parsed;
+ }
  const lock=LockService.getScriptLock();lock.waitLock(30000);
  try{
  const sh=sheet_();if(body.action==='save')ensurePlayerCover_(sh);const rows=rows_();
@@ -194,7 +235,7 @@ function doPost(e){
  const old=rows.find(x=>String(x.m.id)===String(body.id));if(!old)throw Error('Ficha no encontrada');
  sh.deleteRow(old.row);return adminJson_({ok:true});
  }
- const input=body.movie||{},link=normalizeLink_(input.url);if(!link)throw Error('Enlace inválido');
+ const input=body.movie||{},link=resolvedLink;if(!link)throw Error('Enlace inválido');
  const existing=rows.find(x=>String(x.m.id)===String(input.id||''));
  if(input.id&&!existing)throw Error('Ficha no encontrada');
  const duplicate=rows.find(x=>x.row!==existing?.row&&normalizeLink_(x.m.url)?.url===link.url);
@@ -214,6 +255,10 @@ function doPost(e){
  try{
  if(upload){created=savePoster_(upload,m.id);m.poster=posterUrl_(created.getId());}
  const row=FIELDS.map(k=>typeof m[k]==='string'?safeText_(m[k]):m[k]??'');
+ if(link.provider==='tokyvideo'&&PropertiesService.getScriptProperties().getProperty('TOKYVIDEO_VALIDATION_V1')!=='1'){
+  updateProviders_(sh,sh.getParent().getSheetByName('Instrucciones'));
+  PropertiesService.getScriptProperties().setProperty('TOKYVIDEO_VALIDATION_V1','1');
+ }
  if(existing)sh.getRange(existing.row,1,1,FIELDS.length).setValues([row]);else sh.appendRow(row);
  if(body.bankId)try{tmdbLinkBank_(String(body.bankId),m)}catch(err){console.error('No se pudo vincular el fondo TMDB: '+String(err.message||err))}
  }catch(err){if(created)try{created.setTrashed(true)}catch(_){}throw err;}
