@@ -1,0 +1,32 @@
+/* Responsive menu spacing, scoped to the public masthead. */
+.cinema .masthead .header-menu{display:flex;align-items:center;flex-wrap:wrap;column-gap:clamp(13px,1.1vw,21px);row-gap:4px;min-width:0}
+.cinema .masthead .header-menu>*{flex:0 0 auto;min-width:max-content}
+.cinema .masthead .header-menu .cm-movie-menu{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cinema .masthead .header-menu .cm-movie-menu>a,.cinema .masthead .header-menu .header-link{flex:none;white-space:nowrap}
+.cinema .masthead .header-menu .header-link{padding-inline:2px}
+.cinema .masthead .header-menu .header-search{flex:none}
+.cinema .masthead .header-menu .cm-tv-link{white-space:nowrap}
+@media(min-width:1151px) and (max-width:1499px){
+ .cinema .masthead .nav,.cinema .masthead.cm-smart-header .nav{gap:clamp(18px,1.7vw,25px);padding-inline:clamp(16px,2vw,30px)}
+ .cinema .masthead .header-menu{flex:1 1 0;margin-right:0;justify-content:flex-start;column-gap:clamp(12px,1.1vw,17px)}
+ .cinema .masthead .header-menu>a:not(.header-search),.cinema .masthead .cm-movie-menu>a,.cinema .masthead .cm-header-guest-label{font-size:17px}
+ .cinema .masthead .brand-mark{width:80px;height:87px}
+ .cinema .masthead .logo span{font-size:clamp(42px,3.6vw,54px)}
+ .cinema .masthead.cm-smart-header{--cm-mate-large-w:80px;--cm-mate-large-h:87px;--cm-mate-small-w:64px;--cm-mate-small-h:70px;--cm-word-large:clamp(42px,3.6vw,54px);--cm-word-small:clamp(35px,3vw,44px);--cm-nav-large:114px;--cm-nav-small:90px}
+}
+@media(min-width:1500px){
+ .cinema .masthead .nav,.cinema .masthead.cm-smart-header .nav{gap:24px;padding-inline:24px}
+ .cinema .masthead .header-menu{flex:1 1 0;margin-right:0;justify-content:flex-start}
+}
+@media(max-width:1150px){
+ .cinema .masthead .nav,.cinema .masthead.cm-smart-header .nav{flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-inline:16px}
+ .cinema .masthead .logo{order:0;flex:none}
+ .cinema .masthead .header-menu{order:1;width:100%;flex:none;margin:0;justify-content:center;column-gap:16px;row-gap:4px}
+}
+@media(max-width:600px){
+ .cinema .masthead .header-menu{column-gap:13px;row-gap:2px}
+ .cinema .masthead .header-menu>a:not(.header-search),.cinema .masthead .cm-movie-menu>a{font-size:15px}
+ .cinema .masthead .genre-menu-panel{left:50%;transform:translateX(-50%);min-width:0;max-width:min(250px,85vw)}
+ .cinema .masthead .collection-menu:last-of-type .genre-menu-panel{left:auto;right:0;transform:none}
+ .cinema .mobile-nav .cm-tv-link{white-space:nowrap;font-size:11px}
+}
