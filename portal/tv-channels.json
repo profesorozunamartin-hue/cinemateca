@@ -8,7 +8,8 @@
       "country": "Argentina",
       "epg": "C5N.ar",
       "video": "rZtTUCxpPuI",
-      "official": "https://www.c5n.com/vivo"
+      "official": "https://www.c5n.com/vivo",
+      "logo": "https://www.c5n.com/css-custom/326/images/logo-c5n.svg"
     },
     {
       "id": "tn",
@@ -18,7 +19,8 @@
       "country": "Argentina",
       "epg": "TodoNoticias.ar",
       "video": "cb12KmMMDJA",
-      "official": "https://www.youtube.com/@todonoticias/live"
+      "official": "https://www.youtube.com/@todonoticias/live",
+      "logo": "https://i.imgur.com/vFwPhPS.png"
     },
     {
       "id": "a24",
@@ -28,7 +30,8 @@
       "country": "Argentina",
       "epg": "A24.ar",
       "video": "ArKbAx1K-2U",
-      "official": "https://www.youtube.com/@A24com/live"
+      "official": "https://www.youtube.com/@A24com/live",
+      "logo": "https://i.ibb.co/TxJWSBds/A24-2025-svg.png"
     },
     {
       "id": "lnmas",
@@ -38,7 +41,8 @@
       "country": "Argentina",
       "epg": "LaNacionPlus.ar",
       "video": "FEWZjXJ7M0c",
-      "official": "https://www.youtube.com/watch?v=FEWZjXJ7M0c"
+      "official": "https://www.youtube.com/watch?v=FEWZjXJ7M0c",
+      "logo": "https://i.imgur.com/Gj1kqH5.png"
     },
     {
       "id": "cronica",
@@ -48,7 +52,8 @@
       "country": "Argentina",
       "epg": "CronicaTV.ar",
       "video": "hw4uHyct4vg",
-      "official": "https://www.youtube.com/@cronicatv/live"
+      "official": "https://www.youtube.com/@cronicatv/live",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Cr%C3%B3nica_TV_logotipo_%282008-2015%29.png"
     },
     {
       "id": "canal26",
@@ -59,7 +64,8 @@
       "guide": "https://www.canal26.com/programacion-de-canal-26/",
       "epg": "Canal26.ar",
       "video": "dLekkWwTB7M",
-      "official": "https://www.youtube.com/watch?v=dLekkWwTB7M"
+      "official": "https://www.youtube.com/watch?v=dLekkWwTB7M",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Canal_26_logo_%282022%29.svg/500px-Canal_26_logo_%282022%29.svg.png"
     },
     {
       "id": "argentina12",
@@ -68,7 +74,8 @@
       "short": "A12",
       "country": "Argentina",
       "video": "21UP3XoRIBU",
-      "official": "https://www.youtube.com/watch?v=21UP3XoRIBU"
+      "official": "https://www.youtube.com/watch?v=21UP3XoRIBU",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argentina12_2025.svg/330px-Argentina12_2025.svg.png"
     },
     {
       "id": "tvpublica",
@@ -78,7 +85,8 @@
       "country": "Argentina",
       "epg": "TVPublica.ar",
       "video": "AeKp5wFkjNc",
-      "official": "https://www.youtube.com/watch?v=AeKp5wFkjNc"
+      "official": "https://www.youtube.com/watch?v=AeKp5wFkjNc",
+      "logo": "https://i.imgur.com/XGrkzN3.png"
     },
     {
       "id": "elnueve",
@@ -87,7 +95,8 @@
       "short": "9",
       "country": "Argentina",
       "video": "yGLVhAklLyM",
-      "official": "https://www.youtube.com/watch?v=yGLVhAklLyM"
+      "official": "https://www.youtube.com/watch?v=yGLVhAklLyM",
+      "logo": "https://i.imgur.com/cJHP7bU.png"
     },
     {
       "id": "diputados",
@@ -96,7 +105,8 @@
       "category": "Institucional",
       "country": "Argentina",
       "video": "6Rx2CMf6QiU",
-      "official": "https://www.youtube.com/watch?v=6Rx2CMf6QiU"
+      "official": "https://www.youtube.com/watch?v=6Rx2CMf6QiU",
+      "logo": "https://i.imgur.com/UscKOIc.png"
     },
     {
       "id": "luzu",
@@ -105,7 +115,8 @@
       "category": "Streaming",
       "country": "Argentina",
       "channel": "UCTHaNTsP7hsVgBxARZTuajw",
-      "official": "https://www.youtube.com/channel/UCTHaNTsP7hsVgBxARZTuajw/live"
+      "official": "https://www.youtube.com/channel/UCTHaNTsP7hsVgBxARZTuajw/live",
+      "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Luzu_Tv%21_2025.png?width=160"
     },
     {
       "id": "dw",
@@ -114,7 +125,8 @@
       "category": "Noticias",
       "country": "Alemania",
       "channel": "UCT4Jg8h03dD0iN3Pb5L0PMA",
-      "official": "https://www.youtube.com/channel/UCT4Jg8h03dD0iN3Pb5L0PMA/live"
+      "official": "https://www.youtube.com/channel/UCT4Jg8h03dD0iN3Pb5L0PMA/live",
+      "logo": "https://i.imgur.com/8MRNFb9.png"
     },
     {
       "id": "france24",
@@ -123,7 +135,8 @@
       "category": "Noticias",
       "country": "Francia",
       "channel": "UCUdOoVWuWmgo1wByzcsyKDQ",
-      "official": "https://www.youtube.com/channel/UCUdOoVWuWmgo1wByzcsyKDQ/live"
+      "official": "https://www.youtube.com/channel/UCUdOoVWuWmgo1wByzcsyKDQ/live",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/c/c1/France_24_logo_%282013%29.svg"
     },
     {
       "id": "nmas",
@@ -132,7 +145,8 @@
       "category": "Noticias",
       "country": "México",
       "channel": "UCUsm-fannqOY02PNN67C0KA",
-      "official": "https://www.youtube.com/channel/UCUsm-fannqOY02PNN67C0KA/live"
+      "official": "https://www.youtube.com/channel/UCUsm-fannqOY02PNN67C0KA/live",
+      "logo": "https://i.imgur.com/dDFrONz.png"
     },
     {
       "id": "ntn24",
@@ -141,7 +155,8 @@
       "category": "Noticias",
       "country": "Colombia",
       "channel": "UCEJs1fTF3KszRJGxJY14VrA",
-      "official": "https://www.youtube.com/channel/UCEJs1fTF3KszRJGxJY14VrA/live"
+      "official": "https://www.youtube.com/channel/UCEJs1fTF3KszRJGxJY14VrA/live",
+      "logo": "https://i.imgur.com/UoKmSAP.png"
     },
     {
       "id": "rcn",
@@ -150,7 +165,8 @@
       "category": "Noticias",
       "country": "Colombia",
       "channel": "UCnr6pbeXJmkNQJ9PSYle7QQ",
-      "official": "https://www.youtube.com/channel/UCnr6pbeXJmkNQJ9PSYle7QQ/live"
+      "official": "https://www.youtube.com/channel/UCnr6pbeXJmkNQJ9PSYle7QQ/live",
+      "logo": "https://i.imgur.com/FMX4QCM.png"
     },
     {
       "id": "chv",
@@ -159,7 +175,8 @@
       "category": "Noticias",
       "country": "Chile",
       "channel": "UCRsUoZYC1ULUspipMRnMhwg",
-      "official": "https://www.youtube.com/channel/UCRsUoZYC1ULUspipMRnMhwg/live"
+      "official": "https://www.youtube.com/channel/UCRsUoZYC1ULUspipMRnMhwg/live",
+      "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logotipo_de_Chilevisi%C3%B3n_Noticias.svg?width=240"
     },
     {
       "id": "univision",
@@ -168,7 +185,8 @@
       "category": "Noticias",
       "country": "Estados Unidos",
       "channel": "UC32TdiIsh_5X8tKr_9rKQyA",
-      "official": "https://www.youtube.com/channel/UC32TdiIsh_5X8tKr_9rKQyA/live"
+      "official": "https://www.youtube.com/channel/UC32TdiIsh_5X8tKr_9rKQyA/live",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Logo_Univision_2019.svg/960px-Logo_Univision_2019.svg.png"
     },
     {
       "id": "telefuturo",
@@ -177,7 +195,8 @@
       "category": "Aire",
       "country": "Paraguay",
       "channel": "UCtM-kY8-zx8zzsrWKVUffyA",
-      "official": "https://www.youtube.com/channel/UCtM-kY8-zx8zzsrWKVUffyA/live"
+      "official": "https://www.youtube.com/channel/UCtM-kY8-zx8zzsrWKVUffyA/live",
+      "logo": "https://i.imgur.com/6lVrFvb.png"
     },
     {
       "id": "euronews",
@@ -186,7 +205,8 @@
       "category": "Noticias",
       "country": "Francia",
       "channel": "UCyoGb3SMlTlB8CLGVH4c8Rw",
-      "official": "https://www.youtube.com/channel/UCyoGb3SMlTlB8CLGVH4c8Rw/live"
+      "official": "https://www.youtube.com/channel/UCyoGb3SMlTlB8CLGVH4c8Rw/live",
+      "logo": "https://a.jsrdn.com/hls/22886/euronews-spa/extras/1080_logo.png"
     },
     {
       "id": "peppa",
@@ -195,7 +215,8 @@
       "category": "Infantil",
       "country": "Reino Unido",
       "channel": "UCrreHSUa5rnuCVDeO8dX4eA",
-      "official": "https://www.youtube.com/channel/UCrreHSUa5rnuCVDeO8dX4eA/live"
+      "official": "https://www.youtube.com/channel/UCrreHSUa5rnuCVDeO8dX4eA/live",
+      "logo": "https://images.pluto.tv/channels/5d14fb6c84dd37df3b4290c5/colorLogoPNG_1730733871298.png"
     },
     {
       "id": "pocoyo",
@@ -204,7 +225,8 @@
       "category": "Infantil",
       "country": "España",
       "channel": "UCnB5W_ZJgiDFnklejRGADxw",
-      "official": "https://www.youtube.com/channel/UCnB5W_ZJgiDFnklejRGADxw/live"
+      "official": "https://www.youtube.com/channel/UCnB5W_ZJgiDFnklejRGADxw/live",
+      "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pocoyo_2024_logo.svg?width=240"
     }
   ]
 }
