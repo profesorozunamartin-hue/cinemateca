@@ -1,0 +1,88 @@
+{
+  "series": [
+    {
+      "slug": "gasoleros",
+      "title": "Gasoleros",
+      "count": 462,
+      "genre": "Comedia costumbrista",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxIHSLOUOoD7Y03O0O3Eldmz",
+      "poster": "https://i.ytimg.com/vi/43Ii6fhWvQo/hqdefault.jpg",
+      "first": "43Ii6fhWvQo",
+      "source": "https://hiox.com.ar/tv/ver/gasoleros/"
+    },
+    {
+      "slug": "son-amores",
+      "title": "Son amores",
+      "count": 400,
+      "genre": "Comedia",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxJ-Kkspwxeudwc2ZQlLW9Yq",
+      "poster": "https://i.ytimg.com/vi/gdSV88yOwrM/hqdefault.jpg",
+      "first": "gdSV88yOwrM",
+      "source": "https://hiox.com.ar/tv/ver/son-amores/"
+    },
+    {
+      "slug": "dulce-amor",
+      "title": "Dulce amor",
+      "count": 303,
+      "genre": "Telenovela",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGu43kv1Gkl-u1UwR9P-fANU",
+      "poster": "https://i.ytimg.com/vi/KhAA9mM1J-w/hqdefault.jpg",
+      "first": "KhAA9mM1J-w",
+      "source": "https://hiox.com.ar/tv/ver/dulce-amor/"
+    },
+    {
+      "slug": "grande-pa",
+      "title": "Grande Pá",
+      "count": 174,
+      "genre": "Comedia",
+      "publisher": "Telefe",
+      "country": "Argentina",
+      "playlist": "PL1N7BKTuLUGv4IUwzGFhQTc1C-jYl8A3g",
+      "poster": "https://i.ytimg.com/vi/mm0iaumNlsw/hqdefault.jpg",
+      "first": "mm0iaumNlsw",
+      "source": "https://hiox.com.ar/tv/ver/grande-pa/"
+    },
+    {
+      "slug": "poliladron",
+      "title": "Poliladron",
+      "count": 113,
+      "genre": "Policial · Comedia",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxK__5rneLx5s857NfqsSrBm",
+      "poster": "https://i.ytimg.com/vi/7iAFrpsO_DM/hqdefault.jpg",
+      "first": "7iAFrpsO_DM",
+      "source": "https://hiox.com.ar/tv/ver/poliladron/"
+    },
+    {
+      "slug": "farsantes",
+      "title": "Farsantes",
+      "count": 124,
+      "genre": "Drama",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxIMK7MBgihSLOW9vCXmzVlU",
+      "poster": "https://i.ytimg.com/vi/Um_LdCvuKr0/hqdefault.jpg",
+      "first": "Um_LdCvuKr0",
+      "source": "https://hiox.com.ar/tv/ver/farsantes/"
+    },
+    {
+      "slug": "mujeres-asesinas",
+      "title": "Mujeres asesinas",
+      "count": 55,
+      "genre": "Policial · Unitario",
+      "publisher": "eltrece",
+      "country": "Argentina",
+      "playlist": "PL-4I35YERBxLoIzolfe7x7G9LbJbPPEvS",
+      "poster": "https://i.ytimg.com/vi/XgxQqYU1nKU/hqdefault.jpg",
+      "first": "XgxQqYU1nKU",
+      "source": "https://hiox.com.ar/tv/ver/mujeres-asesinas/"
+    }
+  ]
+}
