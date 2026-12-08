@@ -176,6 +176,150 @@
       "hls": "https://5fb24b460df87.streamlock.net/live-cont.ar/cinear/playlist.m3u8",
       "official": "https://www.cine.ar/",
       "epg": "CineAr.ar"
+    },
+    {
+      "id": "milenio",
+      "name": "Milenio Noticias",
+      "short": "MILENIO",
+      "category": "Noticias",
+      "country": "México",
+      "channel": "UCFxHplbcoJK9m70c4VyTIxg",
+      "official": "https://www.youtube.com/channel/UCFxHplbcoJK9m70c4VyTIxg/live"
+    },
+    {
+      "id": "nmas",
+      "name": "N+ FORO",
+      "short": "N+",
+      "category": "Noticias",
+      "country": "México",
+      "channel": "UCUsm-fannqOY02PNN67C0KA",
+      "official": "https://www.youtube.com/channel/UCUsm-fannqOY02PNN67C0KA/live"
+    },
+    {
+      "id": "ntn24",
+      "name": "NTN24",
+      "short": "NTN24",
+      "category": "Noticias",
+      "country": "Colombia",
+      "channel": "UCEJs1fTF3KszRJGxJY14VrA",
+      "official": "https://www.youtube.com/channel/UCEJs1fTF3KszRJGxJY14VrA/live"
+    },
+    {
+      "id": "caracol",
+      "name": "Noticias Caracol",
+      "short": "CARACOL",
+      "category": "Noticias",
+      "country": "Colombia",
+      "channel": "UC2Xq2PK-got3Rtz9ZJ32hLQ",
+      "official": "https://www.youtube.com/channel/UC2Xq2PK-got3Rtz9ZJ32hLQ/live"
+    },
+    {
+      "id": "rcn",
+      "name": "Noticias RCN",
+      "short": "RCN",
+      "category": "Noticias",
+      "country": "Colombia",
+      "channel": "UCnr6pbeXJmkNQJ9PSYle7QQ",
+      "official": "https://www.youtube.com/channel/UCnr6pbeXJmkNQJ9PSYle7QQ/live"
+    },
+    {
+      "id": "chv",
+      "name": "CHV Noticias",
+      "short": "CHV",
+      "category": "Noticias",
+      "country": "Chile",
+      "channel": "UCRsUoZYC1ULUspipMRnMhwg",
+      "official": "https://www.youtube.com/channel/UCRsUoZYC1ULUspipMRnMhwg/live"
+    },
+    {
+      "id": "cnnes",
+      "name": "CNN en Español",
+      "short": "CNN",
+      "category": "Noticias",
+      "country": "Estados Unidos",
+      "channel": "UC_lEiu6917IJz03TnntWUaQ",
+      "official": "https://www.youtube.com/channel/UC_lEiu6917IJz03TnntWUaQ/live"
+    },
+    {
+      "id": "univision",
+      "name": "N+ Univision",
+      "short": "UNIV.",
+      "category": "Noticias",
+      "country": "Estados Unidos",
+      "channel": "UC32TdiIsh_5X8tKr_9rKQyA",
+      "official": "https://www.youtube.com/channel/UC32TdiIsh_5X8tKr_9rKQyA/live"
+    },
+    {
+      "id": "telemundo",
+      "name": "Noticias Telemundo",
+      "short": "TELE",
+      "category": "Noticias",
+      "country": "Estados Unidos",
+      "channel": "UCRwA1NUcUnwsly35ikGhp0A",
+      "official": "https://www.youtube.com/channel/UCRwA1NUcUnwsly35ikGhp0A/live"
+    },
+    {
+      "id": "abctv",
+      "name": "ABC TV Paraguay",
+      "short": "ABC",
+      "category": "Noticias",
+      "country": "Paraguay",
+      "channel": "UCEklbFbPoMaV1ciEb-0mAxg",
+      "official": "https://www.youtube.com/channel/UCEklbFbPoMaV1ciEb-0mAxg/live"
+    },
+    {
+      "id": "telefuturo",
+      "name": "Telefuturo",
+      "short": "TF",
+      "category": "Aire",
+      "country": "Paraguay",
+      "channel": "UCtM-kY8-zx8zzsrWKVUffyA",
+      "official": "https://www.youtube.com/channel/UCtM-kY8-zx8zzsrWKVUffyA/live"
+    },
+    {
+      "id": "euronews",
+      "name": "Euronews Español",
+      "short": "EURONEWS",
+      "category": "Noticias",
+      "country": "Francia",
+      "channel": "UCyoGb3SMlTlB8CLGVH4c8Rw",
+      "official": "https://www.youtube.com/channel/UCyoGb3SMlTlB8CLGVH4c8Rw/live"
+    },
+    {
+      "id": "reinoinfantil",
+      "name": "El Reino Infantil Live",
+      "short": "REINO",
+      "category": "Infantil",
+      "country": "Argentina",
+      "channel": "UCIvZt-Vuvk9MuCWxiSQyyuw",
+      "official": "https://www.youtube.com/channel/UCIvZt-Vuvk9MuCWxiSQyyuw/live"
+    },
+    {
+      "id": "peppa",
+      "name": "Peppa Pig Español Latino",
+      "short": "PEPPA",
+      "category": "Infantil",
+      "country": "Reino Unido",
+      "channel": "UCrreHSUa5rnuCVDeO8dX4eA",
+      "official": "https://www.youtube.com/channel/UCrreHSUa5rnuCVDeO8dX4eA/live"
+    },
+    {
+      "id": "pocoyo",
+      "name": "Pocoyó Español",
+      "short": "POCOYÓ",
+      "category": "Infantil",
+      "country": "España",
+      "channel": "UCnB5W_ZJgiDFnklejRGADxw",
+      "official": "https://www.youtube.com/channel/UCnB5W_ZJgiDFnklejRGADxw/live"
+    },
+    {
+      "id": "toycantando",
+      "name": "Toy Cantando",
+      "short": "TOY",
+      "category": "Infantil",
+      "country": "Colombia",
+      "channel": "UC2xjgvWb9cx5F637XjsUNxw",
+      "official": "https://www.youtube.com/channel/UC2xjgvWb9cx5F637XjsUNxw/live"
     }
   ]
 }
