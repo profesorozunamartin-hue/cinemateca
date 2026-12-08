@@ -50,6 +50,7 @@ GROUPS = [
 EXISTING = {
 "TV Pública":"tvpublica","El Nueve":"elnueve","TN":"tn","C5N":"c5n","A24":"a24","LN+":"lnmas","Crónica TV":"cronica","Canal 26":"canal26","Diputados TV":"diputados","Argentina 12":"argentina12","Luzu TV":"luzu","CHV Noticias (Chile)":"chv","N+ (México)":"nmas","Noticias RCN (Colombia)":"rcn","NTN24":"ntn24","Telefuturo (Paraguay)":"telefuturo","DW Español":"dw","France 24 Español":"france24","Euronews en español":"euronews","N+ Univision":"univision",
 }
+EXCLUDED = ["CNN Chile","Canal 13 (Chile)","TV UNAM (México)","Canal Capital (Bogotá)","Noticias Caracol (Colombia)","RPP Noticias (Perú)","Latina Noticias (Perú)","Exitosa (Perú)","Radio Nacional (Perú)","Canal 5 (Uruguay)","Subrayado (Uruguay)","Ecuavisa (Ecuador)","TVN Noticias (Panamá)","CNN en Español","Noticias Telemundo","Sky News","NASA","CNN Brasil","Record News (Brasil)"]
 OTHER_LANG = {"Sky News":"Inglés","Al Jazeera English":"Inglés","DW News":"Inglés","NHK World-Japan":"Inglés","ABC News (Australia)":"Inglés","NASA":"Inglés","CNN Brasil":"Portugués","Record News (Brasil)":"Portugués"}
 class Page(HTMLParser):
     def __init__(self, markup):
@@ -126,7 +127,7 @@ def main():
     tasks=[]
     missing=[]
     for name,country,category in roster:
-        if name in EXISTING:
+        if name in EXISTING or name in EXCLUDED:
             continue
         url=links.get(norm(name))
         if not url:
