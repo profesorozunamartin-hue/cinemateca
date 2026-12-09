@@ -1,0 +1,407 @@
+{
+  "checkedAt": "2026-12-09T02:11:16.354465+00:00",
+  "channels": [
+    {
+      "id": "c5n",
+      "name": "C5N",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "tn",
+      "name": "TN",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "a24",
+      "name": "A24",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "lnmas",
+      "name": "LN+",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "cronica",
+      "name": "Crónica TV",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "canal26",
+      "name": "Canal 26",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "argentina12",
+      "name": "Argentina 12",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "tvpublica",
+      "name": "TV Pública",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "elnueve",
+      "name": "El Nueve",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "diputados",
+      "name": "Diputados TV",
+      "status": "offline",
+      "detail": "Live status: None"
+    },
+    {
+      "id": "luzu",
+      "name": "Luzu TV",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "dw",
+      "name": "DW Español",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "france24",
+      "name": "France 24 Español",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "nmas",
+      "name": "N+ FORO",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCUsm-fannqOY02PNN67C0KA: The channel is not currently live"
+    },
+    {
+      "id": "ntn24",
+      "name": "NTN24",
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
+    },
+    {
+      "id": "rcn",
+      "name": "Noticias RCN",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "chv",
+      "name": "CHV Noticias",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "univision",
+      "name": "N+ Univision",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "telefuturo",
+      "name": "Telefuturo",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "euronews",
+      "name": "Euronews Español",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "peppa",
+      "name": "Peppa Pig Español Latino",
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
+    },
+    {
+      "id": "pocoyo",
+      "name": "Pocoyó Español",
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
+    },
+    {
+      "id": "hiox-telefe",
+      "name": "Telefe",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-eltrece",
+      "name": "eltrece",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-america",
+      "name": "América TV",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-ciudad",
+      "name": "Canal de la Ciudad",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-net",
+      "name": "Net TV",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-eldoce",
+      "name": "El Doce (Córdoba)",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-canal10",
+      "name": "Canal 10 Córdoba",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-siete-mendoza",
+      "name": "Canal 7 Mendoza",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-eltres-rosario",
+      "name": "El Tres (Rosario)",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
+    },
+    {
+      "id": "hiox-senado",
+      "name": "Senado TV",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-infobae",
+      "name": "Infobae",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-canale",
+      "name": "Canal E",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-mitre",
+      "name": "Radio Mitre",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-destape",
+      "name": "El Destape",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC5wAqJ9NF0fpGH9dVf3h6HA: The channel is not currently live"
+    },
+    {
+      "id": "hiox-neura",
+      "name": "Neura",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC-40U87JsevMIMn7PMw4jPw: The channel is not currently live"
+    },
+    {
+      "id": "hiox-carajo",
+      "name": "Carajo",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC4mdhKZXjrKoq5aVG6juHEg: The channel is not currently live"
+    },
+    {
+      "id": "hiox-olga",
+      "name": "Olga",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC7mJ2EDXFomeDIRFu5FtEbA: The channel is not currently live"
+    },
+    {
+      "id": "hiox-blender",
+      "name": "Blender",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC6pJGaMdx5Ter_8zYbLoRgA: The channel is not currently live"
+    },
+    {
+      "id": "hiox-gelatina",
+      "name": "Gelatina",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-vorterix",
+      "name": "Vorterix",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCvCTWHCbBC0b9UIeLeNs8ug: The channel is not currently live"
+    },
+    {
+      "id": "hiox-urbana",
+      "name": "Urbana Play",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-futurock",
+      "name": "Futurock",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCMIoDzB2T3H-eCPtWNWuGow: The channel is not currently live"
+    },
+    {
+      "id": "hiox-bondi",
+      "name": "Bondi",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCYFH1ooxytwG5ICHbHJ1S6Q: The channel is not currently live"
+    },
+    {
+      "id": "hiox-la100",
+      "name": "La 100",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC2zO2jZCDplwm8SVsXUcxCQ: The channel is not currently live"
+    },
+    {
+      "id": "hiox-convos",
+      "name": "Radio con Vos",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCxDteokWBemJvLI_I0VUGdA: The channel is not currently live"
+    },
+    {
+      "id": "hiox-somos",
+      "name": "Somos Radio AM 530",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-radio-nacional",
+      "name": "Radio Nacional AM 870",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCgcUYL6ODQniPuwD4N-Tlvg: The channel is not currently live"
+    },
+    {
+      "id": "hiox-deportv",
+      "name": "DeporTV",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCSmh3DFxBwFurMttT60PQ1g: The channel is not currently live"
+    },
+    {
+      "id": "hiox-hector-perez-picaro",
+      "name": "Héctor Pérez Pícaro",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-telemetrico",
+      "name": "Telemétrico",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCgDAnKZngqzL2sJHTI7eUuA: The channel is not currently live"
+    },
+    {
+      "id": "hiox-t13",
+      "name": "T13 (Chile)",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-24-horas-tvn",
+      "name": "24 Horas (Chile)",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-meganoticias",
+      "name": "Meganoticias (Chile)",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-milenio",
+      "name": "Milenio (México)",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-telediario",
+      "name": "Telediario (México)",
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
+    },
+    {
+      "id": "hiox-imagen-noticias",
+      "name": "Imagen Noticias (México)",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-tvperu-noticias",
+      "name": "TVPerú Noticias",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-abc-tv-paraguay",
+      "name": "ABC TV (Paraguay)",
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
+    },
+    {
+      "id": "hiox-teleamazonas",
+      "name": "Teleamazonas (Ecuador)",
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCCwRtme3lumNRQXMO2EvCvw: The channel is not currently live"
+    },
+    {
+      "id": "hiox-vpitv",
+      "name": "VPItv (Venezuela)",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-rtve-24h",
+      "name": "Canal 24 horas (RTVE)",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-al-jazeera",
+      "name": "Al Jazeera English",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-dw-news",
+      "name": "DW News",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-nhk-world",
+      "name": "NHK World-Japan",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    },
+    {
+      "id": "hiox-abc-news-australia",
+      "name": "ABC News (Australia)",
+      "status": "unknown",
+      "detail": "Identifier mismatch"
+    }
+  ]
+}
