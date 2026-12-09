@@ -833,5 +833,15 @@
     "known": 0,
     "total": 15,
     "status": "HTTP Error 404: Not Found"
+  },
+  "infantil-winx-club-latino": {
+    "known": 0,
+    "total": 182,
+    "status": "HTTP Error 404: Not Found"
+  },
+  "infantil-yu-gi-oh-gx-latino": {
+    "known": 1,
+    "total": 52,
+    "status": "HTTP Error 404: Not Found"
   }
 }
