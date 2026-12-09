@@ -47967,6 +47967,64 @@
           "minutes": 13
         }
       ]
+    },
+    {
+      "slug": "street-fighter-1995",
+      "title": "Street Fighter (1995)",
+      "count": 26,
+      "genre": "Animación · Acción · Aventura",
+      "publisher": "the Big Channel dibujos",
+      "country": "Estados Unidos",
+      "playlist": "PLd9gFgjMthRnV88VRc4Ea73WI5SzRiXQ7",
+      "poster": "https://i.ytimg.com/vi/aU-mPnom4ic/hqdefault.jpg",
+      "source": "https://www.youtube.com/playlist?list=PLd9gFgjMthRnV88VRc4Ea73WI5SzRiXQ7",
+      "synopsis": "Guile reúne a un grupo internacional de luchadores de artes marciales para combatir a M. Bison y su organización criminal. Adaptación animada de los videojuegos de Capcom, emitida entre 1995 y 1997 en dos temporadas de trece episodios.",
+      "episodes": [
+        {
+          "id": "aU-mPnom4ic",
+          "minutes": 20,
+          "title": "La aventura comienza"
+        },
+        {
+          "minutes": 21,
+          "title": "La mujer más fuerte del mundo"
+        },
+        {
+          "minutes": 21,
+          "title": "Alcanzando a Guile"
+        },
+        {
+          "minutes": 21,
+          "title": "Sin salida"
+        },
+        {
+          "title": "La isla demoníaca"
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "id": "NWeAluB8nOU",
+          "title": "Extraños compañeros"
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
     }
   ]
 }
