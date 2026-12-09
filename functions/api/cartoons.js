@@ -33,9 +33,14 @@ export async function onRequestGet(ctx){
   if(series){
    const episodes=[],seen=new Set();
    const r=await page('/serie/'+series);
+   let current=null;
    const rewriter=new HTMLRewriter().on('a[href]',{
-    element(el){this.current=episode(el.getAttribute('href'));this.label='';if(!this.current)return;el.onEndTag(()=>{const item=this.current;const title=this.label.trim().replace(/\s+/g,' ');if(item&&/^cap[ií]tulo\s*\d+/i.test(title)){const k=item.id+':'+item.season;if(!seen.has(k)){seen.add(k);episodes.push({...item,title})}}this.current=null})},
-    text(chunk){if(this.current)this.label+=chunk.text}
+    element(el){
+     const item=episode(el.getAttribute('href'));if(!item)return;
+     const row={...item,label:''};current=row;
+     el.onEndTag(()=>{const title=row.label.trim().replace(/\s+/g,' ');if(/^cap[ií]tulo\s*\d+/i.test(title)){const k=row.id+':'+row.season;if(!seen.has(k)){seen.add(k);episodes.push({id:row.id,season:row.season,title})}}if(current===row)current=null});
+    },
+    text(chunk){if(current)current.label+=chunk.text}
    });
    await rewriter.transform(r).arrayBuffer();
    result=episodes.length?reply({episodes:episodes.slice(0,2500)},200,3600):reply({error:'No se encontraron episodios'},404);
