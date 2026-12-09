@@ -656,6 +656,34 @@ const FILMS=[
   "order": 0,
   "playerCover": true,
   "published": true
+},
+{
+  "id": "editorial-gorgeous-1999",
+  "title": "Amor inesperado",
+  "year": "1999",
+  "original": "Gorgeous",
+  "director": "Vincent Kok",
+  "genre": "Acción, Comedia, Romance, Artes marciales",
+  "duration": 121,
+  "synopsis": "Una joven taiwanesa encuentra una botella con un mensaje de amor y viaja a Hong Kong en busca de su destinatario. Allí conoce a un empresario experto en artes marciales, cuya vida cambiará con su llegada.",
+  "poster": "https://i.ytimg.com/vi/A2Z7bon96vY/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=A2Z7bon96vY",
+  "rightsSource": "https://www.youtube.com/watch?v=A2Z7bon96vY",
+  "castNames": [
+    "Jackie Chan",
+    "Shu Qi",
+    "Tony Leung Chiu-wai",
+    "Emil Chau",
+    "Richie Jen",
+    "Bradley James Allan"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
 }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
