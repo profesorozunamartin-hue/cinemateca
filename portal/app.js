@@ -70,7 +70,7 @@ function makePlayerCover(m,p,offset){
 function filmPath(m){const slug=normalize([m.title,m.year].filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,100).replace(/-+$/,'')||'pelicula';return '/pelicula/'+slug+'--'+encodeURIComponent(String(m.id))}
 function routeId(){const match=location.pathname.match(/^\/pelicula\/([^/]+)\/?$/);if(!match)return null;const part=match[1],cut=part.lastIndexOf('--');if(cut<0)return '';try{return decodeURIComponent(part.slice(cut+2))}catch{return ''}}
 let searchType='todo';
-const searchTypes=['todo','peliculas','series','infantil','documentales','actores'];
+const searchTypes=['todo','peliculas','series','infantil','documentales','musica','actores'];
 const searchPuntero={slug:'el-puntero',title:'El puntero',year:2011,count:39,country:'Argentina',genre:'Drama político',publisher:'eltrece',poster:'https://www.eltrecetv.com.ar/resizer/v2/el-puntero-3NHJTBVVRFAIPOOBQ23DCBZ4ZQ.jpg?auth=12fd87f4b69a94f7fe25f1b928cc9a92f68dabdddb254a3cf6ce6c3d8fb94897&width=767'};
 let searchableSeries=[searchPuntero],seriesSearchState='idle';
 function loadSearchSeries(){
@@ -367,7 +367,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
 // All home content uses the same lazy-loading shelf and bounded discovery engine.
 let homeCollectionData={items:[],card:null};
 let homeCollectionState='loading';
-const homeExtraSamples=new Map(),homeExtraOrder=randomSample(['__series_ar','__infantil','__series_int','__documentales'],4);
+const homeExtraSamples=new Map(),homeExtraOrder=randomSample(['__series_ar','__infantil','__series_int','__documentales','__musica'],5);
 function extraGroup(key,label,type,items,card){
  return {key,label,type,movies:items,card};
 }
@@ -377,6 +377,8 @@ function collectionHomeGroups(){
  const out=[];
  const documentaries=items.filter(x=>x.section==='documentales'&&!x.reference);
  if(documentaries.length)out.push(extraGroup('__documentales','Documentales','documentales',documentaries,card));
+ const music=items.filter(x=>x.section==='musica');
+ if(music.length)out.push(extraGroup('__musica','Música','musica',music,card));
  const children=items.filter(x=>x.section==='infantil'&&!x.reference);
  if(children.length)out.push(extraGroup('__infantil','Infantil','infantil',children,card));
  const byGroup=new Map();
@@ -519,7 +521,7 @@ function startDiscovery(grid,groups,last){
  if(!eligible.length)return;
  const marker=el('div',null,'discovery-tail'),more=el('button','Seguir explorando','shelf-all discovery-more');
  more.type='button';marker.append(more);grid.append(marker);
- const state={grid,marker,movieGroups:groups,groups:eligible,typeOrder:['peliculas','series','infantil','documentales'],lastType:'peliculas',groupQueues:new Map(),lastGroup:new Map([['peliculas',last]]),itemQueues:new Map(),previous:new Map(),rows:[],busy:false};
+ const state={grid,marker,movieGroups:groups,groups:eligible,typeOrder:['peliculas','series','infantil','documentales','musica'],lastType:'peliculas',groupQueues:new Map(),lastGroup:new Map([['peliculas',last]]),itemQueues:new Map(),previous:new Map(),rows:[],busy:false};
  for(const g of eligible)state.previous.set(g.key,(homeExtraSamples.get(g.key)|| (g.type==='peliculas'?randomHomeMovies(g):g.movies).slice(0,DISCOVERY_FILMS)).map(m=>String(m.id??m.slug??m.title)));
  discovery=state;lastDiscoveryScroll=window.scrollY;
  more.onclick=()=>extendDiscovery(state,true);
@@ -536,7 +538,7 @@ window.addEventListener('scroll',()=>{
 function renderCollectionSearch(q){
  const terms=searchText(q).split(/\s+/).filter(Boolean),query=searchText(q);
  let total=0;
- for(const [type,label] of [['infantil','Infantil'],['documentales','Documentales']]){
+ for(const [type,label] of [['infantil','Infantil'],['documentales','Documentales'],['musica','Música']]){
   const section=$('searchCollection-'+type),grid=$('searchCollectionGrid-'+type),note=$('searchCollectionNotice-'+type);
   if(!section||!grid||!note)continue;
   grid.replaceChildren();note.replaceChildren();
@@ -574,7 +576,7 @@ function renderSearch(){
  const includeFilms=searchType==='todo'||searchType==='peliculas',includeSeries=searchType==='todo'||searchType==='series',includeActors=searchType==='todo'||searchType==='actores';
  const movieLoading=!catalogReady&&(includeFilms||includeActors)&&$('retry').hidden;
  const seriesLoading=includeSeries&&seriesSearchState==='loading';
- const includeCollections=['todo','infantil','documentales'].includes(searchType),collectionsPending=includeCollections&&homeCollectionState!=='ready';
+ const includeCollections=['todo','infantil','documentales','musica'].includes(searchType),collectionsPending=includeCollections&&homeCollectionState!=='ready';
  const total=list.length+actors+seriesCount+collectionCount;
  if(!catalogReady&&(includeFilms||includeActors)){
   $('catalogState').hidden=false;if(movieLoading)$('status').textContent='Cargando películas y repartos…';
@@ -590,7 +592,7 @@ function render(){
  if(rowObserver)rowObserver.disconnect();
  if(!$('searchPanel').hidden){if(shelfObserver)shelfObserver.disconnect();if(shelfPreloadObserver)shelfPreloadObserver.disconnect();renderSearch();return}
  $('searchFilmsHeading').hidden=true;$('seriesMatches').hidden=true;$('seriesSearchGrid').replaceChildren();
- for(const type of ['infantil','documentales']){const section=$('searchCollection-'+type),grid=$('searchCollectionGrid-'+type);if(section)section.hidden=true;if(grid)grid.replaceChildren()}
+ for(const type of ['infantil','documentales','musica']){const section=$('searchCollection-'+type),grid=$('searchCollectionGrid-'+type);if(section)section.hidden=true;if(grid)grid.replaceChildren()}
  setupShelfObserver();
  rowObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
  const q='',g=selectedGenre;
