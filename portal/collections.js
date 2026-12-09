@@ -80,12 +80,32 @@ function detail(s){
  }
  preload();
 }
-function referenceDetail(s){
+async function referenceDetail(s){
  const box=document.getElementById('collectionDetail'),grid=document.getElementById('collectionGrid'),search=document.getElementById('collectionSearch');box.hidden=false;grid.hidden=true;search.parentElement.hidden=true;document.title=s.title+' | CineMATE';
  const heading=document.querySelector('.series-heading');if(heading)heading.hidden=true;
- const layout=node('div','collection-reference-layout');if(posterOk(s.poster)){const img=node('img','collection-reference-poster');img.src=s.poster;img.alt=s.title;img.onerror=()=>img.remove();layout.append(img)}
- const info=node('div');info.append(node('h2','collection-detail-title',s.title),node('p','hero-meta',[s.network,s.year?String(s.year):'',s.count>0?s.count+' episodios (según el catálogo)':''].filter(Boolean).join(' · ')),node('p','','Ficha de referencia. La reproducción dentro de CineMATE todavía no está disponible para este título. La clasificación por canal no garantiza que el contenido sea apto para todos los niños.'));
- const source=node('a','shelf-all','Consultar ficha de origen');source.href=s.source;source.target='_blank';source.rel='noopener noreferrer';info.append(source);layout.append(info);box.append(layout);
+ const intro=node('div','collection-intro'),copy=node('div','collection-intro-copy'),screen=node('div','collection-screen'),notice=node('p','hero-meta','Cargando episodios…'),play=node('button','primary','▶ Reproducir');play.type='button';play.disabled=true;screen.hidden=true;
+ if(posterOk(s.poster)){const img=node('img','collection-intro-art');img.src=s.poster;img.alt=s.title;img.onerror=()=>img.remove();intro.append(img)}
+ const meta=node('p','hero-meta',[s.network,s.year?String(s.year):''].filter(Boolean).join(' · '));copy.append(node('h1','collection-detail-title',s.title),meta,play,notice);intro.append(copy);box.append(intro,screen);
+ const section=node('section','collection-episodes'),seasons=node('div','shelf-actions'),frame=node('div','shelf-frame'),rail=node('div','shelf-rail collection-episode-rail'),prev=node('button','shelf-arrow shelf-prev','‹'),next=node('button','shelf-arrow shelf-next','›');section.hidden=true;rail.tabIndex=0;rail.setAttribute('aria-label','Episodios de '+s.title);prev.type=next.type='button';prev.setAttribute('aria-label','Episodios anteriores');next.setAttribute('aria-label','Episodios siguientes');frame.append(rail,prev,next);section.append(node('h2','','Episodios'),seasons,frame);box.append(section);
+ let episodes=[],active=null,requestNumber=0;
+ const update=()=>{prev.hidden=rail.scrollLeft<=2;next.hidden=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-2};const shift=d=>rail.scrollBy({left:d*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}});
+ async function api(query){const res=await fetch('/api/cartoons?'+query,{signal:AbortSignal.timeout(12000)});const data=await res.json();if(!res.ok)throw Error(data.error||'No disponible');return data}
+ function validPlayer(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&((u.hostname==='ok.ru'&&/^\/videoembed\/\d+$/.test(u.pathname))||(u.hostname==='www.youtube-nocookie.com'&&/^\/embed\/[\w-]{11}$/.test(u.pathname)))}catch{return false}}
+ async function start(ep){
+  const seq=++requestNumber;active=ep;for(const btn of rail.querySelectorAll('button[data-episode]'))btn.setAttribute('aria-pressed',String(btn.dataset.episode===ep.id));notice.textContent='Cargando episodio…';screen.hidden=true;screen.replaceChildren();
+  try{const data=await api('episode='+encodeURIComponent(ep.id)+'&season='+encodeURIComponent(ep.season));if(seq!==requestNumber)return;if(!validPlayer(data.player))throw Error('Reproductor no compatible');
+   const iframe=node('iframe');iframe.src=data.player+(data.player.includes('?')?'&':'?')+'autoplay=1';iframe.title=s.title+' · '+ep.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+   if(window.CineMATEMask)window.CineMATEMask.playback(screen,iframe,iframe.title,posterOk(s.poster)?s.poster:'');else screen.replaceChildren(iframe);screen.hidden=false;notice.textContent='';screen.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }catch(_){if(seq!==requestNumber)return;notice.replaceChildren(node('span','','No se pudo cargar este episodio. '));const retry=node('button','primary','Reintentar');retry.type='button';retry.onclick=()=>start(ep);notice.append(retry)}
+ }
+ function renderSeason(season){rail.replaceChildren();rail.scrollLeft=0;for(const b of seasons.querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.season)===season));for(const [i,ep] of episodes.filter(e=>e.season===season).entries()){
+  const btn=node('button','collection-episode-card'),art=node('span','collection-episode-art'),cover=node('span','collection-episode-cover',s.title),num=node('span','collection-episode-number',String(i+1).padStart(2,'0')),mate=node('img','collection-episode-mate'),glyph=node('span','collection-episode-play','▶');btn.type='button';btn.dataset.episode=ep.id;btn.setAttribute('aria-pressed',String(active?.id===ep.id));mate.src='/mate-transparent-icon.webp';mate.alt='';glyph.setAttribute('aria-hidden','true');art.append(cover,num,mate,glyph);btn.append(art,node('strong','',ep.title));btn.onclick=()=>start(ep);rail.append(btn)
+ }requestAnimationFrame(update)}
+ async function loadEpisodes(){
+  notice.textContent='Cargando episodios…';try{const data=await api('series='+encodeURIComponent(s.slug.replace(/^lacartoons-/,'')));episodes=(data.episodes||[]).filter(e=>/^\d{1,12}$/.test(e.id)&&Number.isInteger(e.season)&&typeof e.title==='string');if(!episodes.length)throw Error('Sin episodios');const order=[...new Set(episodes.map(e=>e.season))];seasons.replaceChildren();for(const season of order){const b=node('button','primary','Temporada '+season);b.type='button';b.dataset.season=season;b.onclick=()=>renderSeason(season);seasons.append(b)}seasons.hidden=order.length===1;meta.textContent=[s.network,s.year?String(s.year):'',episodes.length+' episodios'].filter(Boolean).join(' · ');section.hidden=false;renderSeason(order[0]);play.disabled=false;play.onclick=()=>start(active||episodes[0]);notice.textContent='';
+  }catch(_){notice.replaceChildren(node('span','','No se pudieron cargar los episodios. '));const retry=node('button','primary','Reintentar');retry.type='button';retry.onclick=loadEpisodes;notice.append(retry)}
+ }
+ await loadEpisodes();
 }
 function playableItems(data){return data.items.filter(s=>s&&sections[s.section]&&typeof s.title==='string'&&/^[a-z0-9-]{1,150}$/.test(s.slug)&&Number.isInteger(s.count)&&s.count>0&&s.count<=2000&&(videoOk(s.video)||playlistOk(s.playlist)))}
 async function load(){
