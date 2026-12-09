@@ -8,8 +8,10 @@
     const response=await fetch('/series-data.json',{cache:'no-cache'});
     if(!response.ok)throw Error('No se pudo cargar la serie.');
     const catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);family=window.CineMATESeasons?.families(catalog.series).get(slug)||null;
-    if(!data||!data.title||!data.playlist||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
+    if(!data||!data.title||(!data.playlist&&!(data.directEpisodes===true&&Array.isArray(data.episodes)&&data.episodes.length===data.count&&data.episodes.every(e=>/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
   }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;window.CineMATEMask?.hide();return;}
+  const direct=data.directEpisodes===true&&!data.playlist;
+  const episodeLabel=i=>direct?(data.episodes[i].title||'Episodio '+(i+1)):'Episodio '+(i+1);
   const series=Object.freeze({title:family?.title||data.title,episodeCount:data.count,playlistId:data.playlist});
   summary.textContent=data.synopsis||'';summary.hidden=!summary.textContent;title.textContent=series.title;document.title=series.title+' | CineMATE';
   // A local editorial synopsis takes priority. TMDB is queried only if needed.
@@ -75,13 +77,13 @@
     const button=document.createElement('button');
     button.type='button'; button.className='episode-card'; button.setAttribute('aria-pressed',String(i===0));
     const art=document.createElement('span'); art.className='episode-art';art.dataset.priority=i<8?'1':'0';
-    const number=document.createElement('span'); number.className='episode-number'; number.textContent=String(i+1).padStart(2,'0');
+    const number=document.createElement('span'); number.className='episode-number'; number.textContent=String(direct?(data.episodes[i].number||i+1):i+1).padStart(2,'0');
     const play=document.createElement('span');play.className='episode-play';play.textContent='▶';play.setAttribute('aria-hidden','true');
     const cover=document.createElement('span');cover.className='episode-cover-title';cover.textContent=series.title;
     const mate=document.createElement('img');mate.className='episode-mate';mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;
     art.append(cover,number,mate,play);
     if(data.episodes?.[i]?.id)addThumb(art,data.episodes[i].id);
-    const title=document.createElement('strong');title.textContent='Episodio '+(i+1);
+    const title=document.createElement('strong');title.textContent=episodeLabel(i);
     button.append(art,title);
     if(Number.isFinite(data.episodes?.[i]?.minutes)){const meta=document.createElement('span');meta.className='episode-duration';meta.textContent=data.episodes[i].minutes+' min';button.append(meta);}button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
   }
@@ -89,7 +91,7 @@
   function mark(i){
     if(i<0||i>=buttons.length)return;
     selected=i; buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
-    el('watchTitle').textContent=series.title+(family?' · '+family.entries.find(e=>e.item.slug===slug).label:'')+' · Episodio '+(i+1);
+    el('watchTitle').textContent=series.title+(family?' · '+family.entries.find(e=>e.item.slug===slug).label:'')+' · '+episodeLabel(i);
   }
   function sync(){
     if(!ready||!player)return;
@@ -169,12 +171,21 @@
       thumbProbeTimer=setTimeout(()=>{if(thumbProbe){check(thumbProbe);stopThumbProbe();}},12000);
     }catch(_){stopThumbProbe();}
   }
-  preloadThumbnails();
+  if(!direct)preloadThumbnails();
   function openEpisode(i){
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
     stopThumbProbe();
     mark(i);
     el('hero').hidden=true;el('player').hidden=false;
+    if(direct){
+      const frame=document.createElement('iframe'),id=data.episodes[i].id;
+      frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1';
+      frame.title=series.title+' · '+episodeLabel(i);
+      frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+      frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+      if(window.CineMATEMask)window.CineMATEMask.playback(el('screen'),frame,frame.title,'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');else el('screen').replaceChildren(frame);
+      el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});return;
+    }
     if(ready&&player){
       try{player.playVideoAt(i);el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});return;}catch(_){}
     }
