@@ -16,7 +16,7 @@ export async function onRequestGet({request,env,waitUntil}){
    try{
     const response=await env.ASSETS.fetch(new Request(u.origin+'/tv-supervisor.json'));
     const row=(await response.json()).channels?.[id],age=Date.now()-Date.parse(row?.checkedAt||'');
-    if(age>=0&&age<45*60000&&row?.status==='upcoming'&&Date.parse(row.nextAt)>Date.now())result=row;
+    if(age>=0&&age<45*60000&&((row?.status==='upcoming'&&Date.parse(row.nextAt)>Date.now())||(row?.status==='live_metadata'&&age<15*60000&&c.channel&&row.channelId===c.channel)))result=row;
    }catch{}
   }
   const response=Response.json(result,{headers});

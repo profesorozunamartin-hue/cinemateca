@@ -51,7 +51,7 @@ async function superviseFailure(c,failedGeneration,detail){
   else if(x.status==='live_metadata')text.textContent=c.name+': se detectó una transmisión, pero no se pudo reproducir. Volveremos a intentarlo.';
   else text.textContent=c.name+': no pudimos confirmar una señal disponible. No hay un próximo horario confirmado. Volveremos a comprobarla.';
   const last=supervisorTried.get(c.id);
-  if(x.status==='live_metadata'&&age<180000&&c.channel&&x.channelId===c.channel&&/^[A-Za-z0-9_-]{11}$/.test(x.video||'')&&x.video!==c.video&&x.video!==live[c.id]?.video&&(!last||last.video!==x.video||Date.now()-last.at>300000)){
+  if(x.status==='live_metadata'&&age<15*60000&&c.channel&&x.channelId===c.channel&&/^[A-Za-z0-9_-]{11}$/.test(x.video||'')&&x.video!==c.video&&x.video!==live[c.id]?.video&&(!last||last.video!==x.video||Date.now()-last.at>300000)){
    supervisorTried.set(c.id,{video:x.video,at:Date.now()});error.hidden=true;loading.hidden=false;youtube({...c,video:x.video},++generation);
   }
  }catch(_){}
