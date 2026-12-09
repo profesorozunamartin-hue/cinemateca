@@ -148,14 +148,14 @@ function syncRoute(){
  const m=(pendingCatalog?.movies||movies).find(x=>String(x.id)===id);
  if(m)play(m,0,false);else detailError('Esta película ya no está disponible en el catálogo.');
 }
-async function shareCurrentFilm(){if(!detailMovie)return;const m=detailMovie,url=new URL(filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=3':'?v=2'),location.origin).href;const status=$('shareStatus');status.hidden=true;
+async function shareCurrentFilm(){if(!detailMovie)return;const m=detailMovie,url=new URL(filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=4':'?v=2'),location.origin).href;const status=$('shareStatus');status.hidden=true;
  if(navigator.share){try{await navigator.share({title:m.title+' | CineMATE',url});return}catch(e){if(e.name==='AbortError')return}}
  try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(url);status.textContent='Enlace copiado.';status.hidden=false}catch{window.prompt('Copiá el enlace de la película:',url)}
 }
 
 function play(m,offset=0,navigate=true){
  const p=player(m);if(!p)return;
- if(navigate&&location.pathname!==filmPath(m))history.pushState(searchRoute()?{cmSearchReturn:true}:null,'',filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=3':'?v=2'));
+ if(navigate&&location.pathname!==filmPath(m))history.pushState(searchRoute()?{cmSearchReturn:true}:null,'',filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=4':'?v=2'));
  detailMovie=m;setDetailMode(true);$('screen').hidden=false;$('shareFilm').hidden=false;$('shareStatus').hidden=true;document.title=m.title+(m.year?' ('+m.year+')':'')+' | CineMATE';
  // The CineMATE opening cover is mandatory for every movie, including legacy entries.
  $('screen').replaceChildren(makePlayerCover(m,p,offset));
