@@ -13,8 +13,7 @@ const networkOrder=['Nickelodeon','Cartoon Network','Fox Kids','Hanna-Barbera','
 const referenceOk=s=>s?.reference===true&&/^https:\/\/(?:www\.)?lacartoons\.com\/serie\/\d+\/?$/.test(s.source||'')&&networkOrder.includes(s.network);
 const posterOk=s=>{try{const u=new URL(s);return u.protocol==='https:'&&['lacartoons.com','www.lacartoons.com'].includes(u.hostname)&&!u.username&&!u.password}catch{return false}};
 const nickelodeonReview=kind==='infantil'&&new URLSearchParams(location.search).get('revision')==='nickelodeon';
-const zodiacReview=kind==='infantil'&&new URLSearchParams(location.search).get('revision')==='zodiaco';
-const rowUrl=(s)=>'/'+s.section+'.html?id='+encodeURIComponent(s.slug)+'&v=2'+(zodiacReview&&s.reference?'&revision=zodiaco':nickelodeonReview&&s.reference?'&revision=nickelodeon':'');
+const rowUrl=(s)=>'/'+s.section+'.html?id='+encodeURIComponent(s.slug)+'&v=2'+(nickelodeonReview&&s.reference?'&revision=nickelodeon':'');
 function setYoutubeArt(img,id,priority=false,success=()=>{},failure=()=>img.remove()){
  if(!videoOk(id)){failure();return}
  const variants=img.classList.contains('collection-art')?['sddefault.jpg','hqdefault.jpg','maxresdefault.jpg']:['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg'];let i=0;
@@ -92,11 +91,11 @@ async function referenceDetail(s){
  let episodes=[],active=null,requestNumber=0;
  const update=()=>{prev.hidden=rail.scrollLeft<=2;next.hidden=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-2};const shift=d=>rail.scrollBy({left:d*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}});
  async function api(query){const res=await fetch('/api/cartoons?'+query,{signal:AbortSignal.timeout(12000)});const data=await res.json();if(!res.ok)throw Error(data.error||'No disponible');return data}
- function validPlayer(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&((zodiacReview&&u.hostname==='cubeembed.rpmvid.com'&&u.pathname.length<=512&&u.search.length<=1024&&u.pathname!=='/')||(u.hostname==='embedorigin.cc'&&/^\/e\/[a-zA-Z0-9_-]{6,80}$/.test(u.pathname))||(u.hostname==='ok.ru'&&/^\/videoembed\/\d+$/.test(u.pathname))||(u.hostname==='www.youtube-nocookie.com'&&/^\/embed\/[\w-]{11}$/.test(u.pathname)))}catch{return false}}
+ function validPlayer(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&((u.hostname==='embedorigin.cc'&&/^\/e\/[a-zA-Z0-9_-]{6,80}$/.test(u.pathname))||(u.hostname==='ok.ru'&&/^\/videoembed\/\d+$/.test(u.pathname))||(u.hostname==='www.youtube-nocookie.com'&&/^\/embed\/[\w-]{11}$/.test(u.pathname)))}catch{return false}}
  async function start(ep){
   const seq=++requestNumber;active=ep;for(const btn of rail.querySelectorAll('button[data-episode]'))btn.setAttribute('aria-pressed',String(btn.dataset.episode===ep.id));notice.textContent='Cargando episodio…';screen.hidden=true;screen.replaceChildren();
   try{const data=await api('episode='+encodeURIComponent(ep.id)+'&season='+encodeURIComponent(ep.season));if(seq!==requestNumber)return;if(!validPlayer(data.player))throw Error('Reproductor no compatible');
-   const iframe=node('iframe');iframe.src=data.player+(data.player.includes('?')?'&':'?')+'autoplay=1';iframe.title=s.title+' · '+ep.title;if(['embedorigin.cc','cubeembed.rpmvid.com'].includes(new URL(data.player).hostname))iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+   const iframe=node('iframe');iframe.src=data.player+(data.player.includes('?')?'&':'?')+'autoplay=1';iframe.title=s.title+' · '+ep.title;if(new URL(data.player).hostname==='embedorigin.cc')iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
    if(window.CineMATEMask)window.CineMATEMask.playback(screen,iframe,iframe.title,posterOk(s.poster)?s.poster:'');else screen.replaceChildren(iframe);screen.hidden=false;notice.textContent='';screen.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }catch(_){if(seq!==requestNumber)return;notice.replaceChildren(node('span','','No se pudo cargar este episodio. '));const retry=node('button','primary','Reintentar');retry.type='button';retry.onclick=()=>start(ep);notice.append(retry)}
  }
@@ -115,10 +114,6 @@ function playableItems(data){return data.items.filter(s=>s&&sections[s.section]&
 async function load(){
  const id=new URLSearchParams(location.search).get('id');
  if(kind==='documentales'&&embeddedCatalog&&(!id||embeddedCatalog.items.some(s=>s.slug===id)))return playableItems(embeddedCatalog);
- if(zodiacReview){
-  const data=await catalogJSON('/cartoons-data.json');
-  return (data.items||[]).filter(s=>referenceOk(s)&&s.slug==='lacartoons-2');
- }
  if(nickelodeonReview){
   const data=await catalogJSON('/cartoons-data.json');
   return (data.items||[]).filter(s=>referenceOk(s)&&s.section==='infantil'&&s.network==='Nickelodeon'&&/^lacartoons-\d+$/.test(s.slug));
