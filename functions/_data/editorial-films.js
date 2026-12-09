@@ -718,7 +718,8 @@ const FILMS=[
   "genre": "Documental, Docudrama, Histórico, Cine argentino",
   "duration": 90,
   "synopsis": "A través de testimonios y reconstrucciones dramáticas, la película indaga en la vida de Isidro Velázquez, un trabajador rural del nordeste argentino que se enfrentó a las autoridades durante la década de 1960. El relato examina las circunstancias de su rebelión y la persistencia de su figura en la memoria popular chaqueña.",
-  "poster": "https://i.ytimg.com/vi/m2MGtREFeGA/hqdefault.jpg",
+  "poster": "https://cinemateca.pages.dev/isidro-miniatura.webp",
+  "backdrop": "https://cinemateca.pages.dev/isidro-portada.webp",
   "url": "https://www.youtube.com/watch?v=m2MGtREFeGA",
   "rightsSource": "https://www.youtube.com/watch?v=m2MGtREFeGA",
   "castNames": [
