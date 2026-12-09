@@ -1,7 +1,7 @@
 
 'use strict';
 (()=>{
-const sections={infantil:'Infantil',documentales:'Documentales'},kind=document.body.dataset.collection,home=!!document.getElementById('cartelera'),node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n},norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),videoOk=s=>/^[\w-]{11}$/.test(s||''),playlistOk=s=>/^[\w-]{10,100}$/.test(s||''),art=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+const sections={infantil:'Infantil',documentales:'Documentales',musica:'Música'},kind=document.body.dataset.collection,home=!!document.getElementById('cartelera'),node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n},norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),videoOk=s=>/^[\w-]{11}$/.test(s||''),playlistOk=s=>/^[\w-]{10,100}$/.test(s||''),art=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
 const nav=document.querySelector('.header-menu'),series=nav?.querySelector('a[href="/series.html"]');
 if(series){let last=series;for(const [key,label] of Object.entries(sections)){const a=node('a',key===kind?'collection-current':'',label);a.href='/'+key+'.html';if(key===kind)a.setAttribute('aria-current','page');last.after(a);last=a;}}
 const catalogRequests=new Map();
@@ -61,7 +61,7 @@ function detail(s){
   box.append(seasons)
  }
  box.append(screen);
- const buttons=[],arts=[],known=Array.from({length:s.count},(_,i)=>videoOk(s.episodes?.[i]?.id)?s.episodes[i].id:null);
+ const buttons=[],arts=[],known=Array.from({length:s.count},(_,i)=>videoOk(s.episodes?.[i]?.id)?s.episodes[i].id:s.section==='musica'&&i===0&&videoOk(s.image)?s.image:null);
  let played=false,stopProbe=()=>{};
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  function start(i){const ep=s.episodes?.[i]||{},iframe=node('iframe');let url;const id=s.dynamicPlaylist?known[i]:ep.id;if(videoOk(id))url='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';else if(videoOk(s.video))url='https://www.youtube-nocookie.com/embed/'+s.video+'?autoplay=1';else if(playlistOk(s.playlist))url='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(s.playlist)+'&index='+(s.dynamicPlaylist&&!s.playlistZeroBased?i+1:i)+'&autoplay=1';else return;played=true;stopProbe();iframe.src=url;iframe.title=s.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';if(window.CineMATEMask)window.CineMATEMask.playback(screen,iframe,s.title+(s.count>1?' · Episodio '+(i+1):''),editorialPoster(s,true)||(videoOk(s.image)?'https://i.ytimg.com/vi/'+s.image+'/hqdefault.jpg':''));else screen.replaceChildren(iframe);screen.hidden=false;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));screen.scrollIntoView({block:'nearest',behavior:reduced()?'instant':'smooth'})}
@@ -164,7 +164,7 @@ load().then(items=>{if(home){window.dispatchEvent(new CustomEvent('cinemate:home
 
 function setupCatalogMenus(){
  if(!nav)return;
- const definitions=[['series','Series','Todas las series'],['infantil','Infantil','Todo Infantil'],['documentales','Documentales','Todos los documentales']];
+ const definitions=[['series','Series','Todas las series'],['infantil','Infantil','Todo Infantil'],['documentales','Documentales','Todos los documentales'],['musica','Música','Toda la música']];
  let openMenu=null;
  const seriesNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   function groupSeries(list){
