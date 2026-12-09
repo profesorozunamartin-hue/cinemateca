@@ -108,7 +108,8 @@ async function referenceDetail(s){
  }
  await loadEpisodes();
 }
-function marvelItems(data){return (data.items||[]).filter(s=>referenceOk(s)&&s.section==='infantil'&&s.network==='Marvel'&&/^lacartoons-\d+$/.test(s.slug))}
+const unavailableMarvel=new Set(["lacartoons-391","lacartoons-211","lacartoons-213","lacartoons-170","lacartoons-390","lacartoons-210"]);
+function marvelItems(data){return (data.items||[]).filter(s=>referenceOk(s)&&s.section==='infantil'&&s.network==='Marvel'&&/^lacartoons-\d+$/.test(s.slug)&&!unavailableMarvel.has(s.slug))}
 function playableItems(data){return data.items.filter(s=>s&&sections[s.section]&&typeof s.title==='string'&&/^[a-z0-9-]{1,150}$/.test(s.slug)&&Number.isInteger(s.count)&&s.count>0&&s.count<=2000&&(videoOk(s.video)||playlistOk(s.playlist)))}
 async function load(){
  const id=new URLSearchParams(location.search).get('id');
