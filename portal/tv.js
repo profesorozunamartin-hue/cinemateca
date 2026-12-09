@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id),linearEngine=window.CineMATELinear,catalog=[...(linearEngine?.definitions||[]),...JSON.parse($('tvCatalog').textContent)],media=$('tvMedia'),screen=$('tvScreen'),cover=$('tvCover'),loading=$('tvLoading'),error=$('tvError'),normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),el=(tag,cls='',text='')=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
-let selected=catalog[0],generation=0,hls=null,yt=null,playerTimer=null,linearTimer=null,started=false,playing=false,hlsLib=null,ytLib=null,live={};
+let selected=catalog[0],generation=0,hls=null,yt=null,playerTimer=null,linearTimer=null,started=false,playing=false,hlsLib=null,ytLib=null,live={},gelatinaTimer=null;
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch(_){return fallback}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const requested=new URLSearchParams(location.search).get('canal');const startupPool=catalog.filter(c=>!c.directorySource);const startupChoices=startupPool.length?startupPool:catalog;selected=catalog.find(c=>c.id===requested)||startupChoices[Math.floor(Math.random()*startupChoices.length)];
 let power=true, muted=false, audioTouched=false,audioBlocked=false,volume=Math.max(0,Math.min(100,Number(read('cm-tv-volume',75))||0));
@@ -16,14 +16,24 @@ function render(){const list=$('tvChannels');list.replaceChildren();const q=norm
 function updateBar(){syncControls();$('tvTitle').textContent=selected.name;$('tvMeta').textContent=[selected.country,selected.category,playing?'En reproducción':''].filter(Boolean).join(' · ');$('tvCoverTitle').textContent=selected.name;}
 async function loadMetadata(){try{const r=await fetch('/tv-live.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)});if(r.ok){const l=await r.json();if(l?.channels&&typeof l.channels==='object')live=l.channels}}catch(_){}}
 loadMetadata();setInterval(loadMetadata,300000);
-function clear(){clearTimeout(linearTimer);clearTimeout(playerTimer);if(hls){try{hls.destroy()}catch(_){}hls=null}if(yt){try{yt.destroy()}catch(_){}yt=null}for(const v of media.querySelectorAll('video')){v.pause();v.removeAttribute('src');v.load()}media.replaceChildren();playing=false}
+function clear(){clearTimeout(gelatinaTimer);clearTimeout(linearTimer);clearTimeout(playerTimer);if(hls){try{hls.destroy()}catch(_){}hls=null}if(yt){try{yt.destroy()}catch(_){}yt=null}for(const v of media.querySelectorAll('video')){v.pause();v.removeAttribute('src');v.load()}media.replaceChildren();playing=false}
 function select(c,play){selected=c;write('cm-tv-channel',c.id);const u=new URL(location.href);u.searchParams.set('canal',c.id);history.replaceState(history.state,'',u);updateBar();render();if(play)start();else{generation++;clear();cover.hidden=false;loading.hidden=true;error.hidden=true}}
 function script(url,ready,timeout=10000){return new Promise((resolve,reject)=>{if(ready())return resolve();const s=el('script');s.src=url;s.async=true;let timer=setTimeout(()=>{s.remove();reject(Error('Tiempo de carga'))},timeout);s.onload=()=>{clearTimeout(timer);resolve()};s.onerror=()=>{clearTimeout(timer);s.remove();reject(Error('No se pudo cargar el reproductor'))};document.head.append(s)})}
 function getHls(){if(!hlsLib)hlsLib=script('https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js',()=>!!window.Hls).then(()=>{if(!window.Hls)throw Error('HLS no disponible');return window.Hls}).catch(e=>{hlsLib=null;throw e});return hlsLib}
 function getYT(){if(window.YT?.Player)return Promise.resolve(window.YT);if(!ytLib)ytLib=new Promise((resolve,reject)=>{let timer=setTimeout(()=>{ytLib=null;reject(Error('YouTube no disponible'))},10000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);resolve(window.YT)};const s=el('script');s.src='https://www.youtube.com/iframe_api';s.async=true;s.onerror=()=>{clearTimeout(timer);s.remove();ytLib=null;reject(Error('YouTube no disponible'))};document.head.append(s)});return ytLib}
 function success(token,active=true){if(token!==generation)return;clearTimeout(playerTimer);loading.hidden=true;cover.hidden=true;error.hidden=true;playing=active;updateBar();showRemote()}
-function fail(token,c,detail=''){if(token!==generation)return;generation++;clear();loading.hidden=true;cover.hidden=true;error.hidden=false;$('tvErrorText').textContent='El canal no está disponible en este momento.'+(c.id==='magic-kids'&&detail?' ('+detail+')':'');updateBar()}
+function fail(token,c,detail=''){if(token!==generation)return;generation++;clear();loading.hidden=true;cover.hidden=true;error.hidden=false;$('tvErrorText').textContent=c.id==='hiox-gelatina'?(detail||'Buscando la próxima transmisión en vivo de Gelatina…'):'El canal no está disponible en este momento.'+(c.id==='magic-kids'&&detail?' ('+detail+')':'');updateBar();if(c.id==='hiox-gelatina'){const next=generation;gelatinaTimer=setTimeout(()=>{if(power&&selected.id===c.id&&next===generation)start()},90000)}}
 function timeLimit(token,c,fallback){clearTimeout(playerTimer);playerTimer=setTimeout(()=>{if(token!==generation)return;fallback?fallback():fail(token,c)},20000)}
+async function gelatina(c,token){
+ let data=null;
+ try{const r=await fetch('/api/tv-current?id=hiox-gelatina',{signal:AbortSignal.timeout(10000)});if(r.ok)data=await r.json()}catch(_){}
+ if(token!==generation)return;
+ if(data?.status==='embedding_disabled'){fail(token,c,'Gelatina no permite insertar esta emisión. Se buscará la próxima.');return}
+ if(data?.status==='offline'){fail(token,c,'Gelatina está fuera del aire. Se buscará la próxima emisión.');return}
+ if(data?.status==='live'&&/^[A-Za-z0-9_-]{11}$/.test(data.video||'')){youtube({...c,video:data.video},token);return}
+ await loadMetadata();if(token!==generation)return;
+ youtube(c,token);
+}
 async function youtube(c,token,useDirect=true){
  if(token!==generation)return;clear();loading.hidden=false;if(!c.channel&&!c.video){fail(token,c);return}
  const entry=live[c.id],age=Date.now()-Date.parse(entry?.checkedAt||''),video=/^[A-Za-z0-9_-]{11}$/.test(c.video||'')?c.video:(useDirect&&age>=0&&age<90*60*1000&&/^[A-Za-z0-9_-]{11}$/.test(entry?.video||'')?entry.video:'');
@@ -35,7 +45,7 @@ async function youtube(c,token,useDirect=true){
  onReady:e=>{if(token!==generation)return;yt=e.target;applyAudio();loading.hidden=true;try{e.target.playVideo()}catch(_){}},
  onAutoplayBlocked:()=>{if(token!==generation)return;loading.hidden=true;if(!muted&&volume>0){audioBlocked=true;muted=true;applyAudio();try{yt?.playVideo()}catch(_){}return}clearTimeout(playerTimer)},
  onStateChange:e=>{if(token!==generation)return;if(e.data===YT.PlayerState.PLAYING)success(token,true);else if(e.data===YT.PlayerState.PAUSED){playing=false;updateBar()}else if(e.data===YT.PlayerState.ENDED)retry()},
- onError:retry
+ onError:e=>{if(c.id==='hiox-gelatina'&&[101,150].includes(e.data)){fail(token,c,'YouTube no permite insertar esta emisión. Se buscará la próxima.');return}retry()}
  }})}catch(_){retry()}
 }
 async function stream(c,token){const v=el('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';v.muted=muted||!volume;v.volume=volume/100;media.append(v);let failed=false;const fallback=()=>{if(token!==generation||failed)return;failed=true;c.channel?youtube(c,++generation):fail(token,c)};v.addEventListener('playing',()=>success(token),{once:true});v.addEventListener('loadedmetadata',()=>{if(token!==generation)return;loading.hidden=true;v.play().catch(e=>{if(token===generation&&e.name==='NotAllowedError')clearTimeout(playerTimer)})},{once:true});v.addEventListener('error',fallback,{once:true});timeLimit(token,c,fallback);try{if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls;v.play().catch(()=>{});return}const Hls=await getHls();if(token!==generation||failed)return;if(!Hls.isSupported()){fallback();return}hls=new Hls({enableWorker:true,lowLatencyMode:true,maxBufferLength:12,backBufferLength:20});hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fallback()});hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===generation)v.play().catch(()=>{})});hls.loadSource(c.hls);hls.attachMedia(v)}catch(_){fallback()}}
@@ -76,7 +86,7 @@ async function linearPlay(c,token){
   v.addEventListener('playing',()=>success(token,true),{once:true});v.addEventListener('error',failed,{once:true});v.addEventListener('ended',()=>{if(token===generation){playing=false;updateBar()}});
  }
 }
-function start(force=false){power=true;showRemote();const token=++generation,c=selected;clear();started=true;cover.hidden=true;error.hidden=true;loading.hidden=false;updateBar();if(c.id==='magic-kids'&&c.hls)magicStream(c,token);else if(c.linear)linearPlay(c,token);else if(c.hls)stream(c,token);else youtube(c,token)}
+function start(force=false){power=true;showRemote();const token=++generation,c=selected;clear();started=true;cover.hidden=true;error.hidden=true;loading.hidden=false;updateBar();if(c.id==='magic-kids'&&c.hls)magicStream(c,token);else if(c.id==='hiox-gelatina')gelatina(c,token);else if(c.linear)linearPlay(c,token);else if(c.hls)stream(c,token);else youtube(c,token)}
 $('tvPower').onclick=()=>{if(!power){start();return}power=false;generation++;clear();cover.hidden=false;loading.hidden=true;error.hidden=true;updateBar()};$('tvSound').onclick=()=>setSound(muted||!volume);$('tvPrevious').onclick=()=>stepChannel(-1);$('tvNext').onclick=()=>stepChannel(1);document.addEventListener('click',e=>{if((audioTouched&&!audioBlocked)||!e.isTrusted||!power||e.target.closest('a,#tvSound,#tvPower'))return;setSound(true)},true);$('tvStart').onclick=()=>start(true);$('tvSearch').addEventListener('input',render);const theater=$('tvTheater'),expand=$('tvFullscreen'),reveal=$('tvReveal');let theaterTimer=null,expanded=false,fallbackHistory=false;
 function showRemote(){if(!expanded)return;theater.classList.remove('tv-controls-hidden');reveal.hidden=true;clearTimeout(theaterTimer);theaterTimer=setTimeout(()=>{if(expanded&&playing&&!theater.querySelector('.tv-remote :focus-visible')&&!expand.matches(':focus-visible')){theater.classList.add('tv-controls-hidden');reveal.hidden=false}},3500)}
 function setExpanded(on){expanded=on;theater.classList.toggle('tv-expanded',on);document.body.classList.toggle('tv-theater-open',on);expand.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa');expand.title=expand.getAttribute('aria-label');expand.querySelector('span').textContent=on?'Salir':'Ampliar';clearTimeout(theaterTimer);theater.classList.remove('tv-controls-hidden');reveal.hidden=true;if(on)showRemote()}
