@@ -5,6 +5,7 @@ function embed(raw){
  try{
   const u=new URL(raw,origin);
   if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+  if(u.hostname==='cubeembed.rpmvid.com'&&u.pathname.length<=512&&u.search.length<=1024&&u.pathname!=='/')return u.href;
   if(u.hostname==='embedorigin.cc'&&/^\/e\/[a-zA-Z0-9_-]{6,80}\/?$/.test(u.pathname))return 'https://embedorigin.cc'+u.pathname.replace(/\/$/,'');
   if(['ok.ru','www.ok.ru'].includes(u.hostname)&&/^\/videoembed\/\d+\/?$/.test(u.pathname))return 'https://ok.ru'+u.pathname.replace(/\/$/,'');
   if(['youtube.com','www.youtube.com','www.youtube-nocookie.com','youtube-nocookie.com'].includes(u.hostname)&&/^\/embed\/[\w-]{11}$/.test(u.pathname))return 'https://www.youtube-nocookie.com'+u.pathname;
