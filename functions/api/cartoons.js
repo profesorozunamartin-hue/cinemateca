@@ -11,6 +11,22 @@ function embed(raw){
  }catch{}
  return null;
 }
+function publicPoster(raw,base){
+ try{const u=new URL(raw,base);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&/(^|\.)okcdn\.ru$/.test(u.hostname)&&u.href.length<=4096)return u.href}catch{}
+ return '';
+}
+async function episodePoster(player){
+ if(!player)return '';
+ try{const u=new URL(player);
+  if(u.hostname==='www.youtube-nocookie.com')return 'https://i.ytimg.com/vi/'+u.pathname.split('/').pop()+'/hqdefault.jpg';
+  if(u.hostname!=='ok.ru')return '';
+  const response=await fetch(u.href,{redirect:'manual',headers:{Accept:'text/html'},signal:AbortSignal.timeout(4500)});
+  if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))return '';
+  let meta='',img='',poster='';
+  await new HTMLRewriter().on('meta',{element(el){if(['og:image','og:image:secure_url','twitter:image'].includes(el.getAttribute('property')||el.getAttribute('name')))meta ||= publicPoster(el.getAttribute('content'),u.href)}}).on('img',{element(el){img ||= publicPoster(el.getAttribute('src')||el.getAttribute('data-src'),u.href)}}).on('div[data-options]',{element(el){try{const data=JSON.parse(el.getAttribute('data-options'));const raw=data?.flashvars?.metadata;const movie=typeof raw==='string'?JSON.parse(raw)?.movie:raw?.movie;poster ||= publicPoster(movie?.poster,u.href)}catch{}}}).transform(response).arrayBuffer();
+  return meta||poster||img;
+ }catch{return ''}
+}
 function episode(raw){
  try{const u=new URL(raw,origin);if(u.origin!==origin&&u.origin!=='https://lacartoons.com')return null;
  const match=u.pathname.match(/^\/serie\/capitulo\/(\d{1,12})\/?$/),season=u.searchParams.get('t');
@@ -26,7 +42,8 @@ async function page(path){
 export async function onRequestGet(ctx){
  const url=new URL(ctx.request.url),series=url.searchParams.get('series'),id=url.searchParams.get('episode'),season=url.searchParams.get('season');
  if(series&&(!/^\d{1,12}$/.test(series)||id)||!series&&(!id||!/^\d{1,12}$/.test(id)||!season||!/^\d{1,4}$/.test(season)))return reply({error:'Consulta no válida'},400);
- const key=new Request(url.origin+'/api/cartoons?'+(series?'series='+series:'episode='+id+'&season='+season));
+ const art=!series&&url.searchParams.get('art')==='1';
+ const key=new Request(url.origin+'/api/cartoons?'+(series?'series='+series:'episode='+id+'&season='+season+(art?'&art=1':'')));
  let cache;try{cache=caches.default;const hit=await cache.match(key);if(hit)return hit}catch{}
  try{
   let result;
@@ -48,7 +65,8 @@ export async function onRequestGet(ctx){
    let player=null;
    const r=await page('/serie/capitulo/'+id+'?t='+season);
    await new HTMLRewriter().on('iframe[src]',{element(el){player ||= embed(el.getAttribute('src'))}}).transform(r).arrayBuffer();
-   result=player?reply({player},200,300):reply({error:'No hay un reproductor compatible disponible'},404);
+   if(art){const thumbnail=await episodePoster(player);result=reply({thumbnail},200,thumbnail?86400:600)}
+   else result=player?reply({player},200,300):reply({error:'No hay un reproductor compatible disponible'},404);
   }
   if(cache&&result.ok)ctx.waitUntil(cache.put(key,result.clone()).catch(()=>{}));
   return result;
