@@ -47967,6 +47967,61 @@
           "minutes": 13
         }
       ]
+    },
+    {
+      "slug": "cafe-con-aroma-de-mujer-1994",
+      "title": "Café con aroma de mujer (1994)",
+      "year": 1994,
+      "count": 8,
+      "country": "Colombia",
+      "genre": "Drama · Romance · Telenovela",
+      "publisher": "Canal RCN",
+      "directEpisodes": true,
+      "poster": "https://i.ytimg.com/vi/fHznBI8hCmU/hqdefault.jpg",
+      "synopsis": "Gaviota, una recolectora de café, y Sebastián Vallejo, heredero de una familia cafetera, se enamoran pese a las diferencias sociales y los obstáculos que los separan.",
+      "episodes": [
+        {
+          "number": 1,
+          "id": "fHznBI8hCmU",
+          "title": "Capítulo 1"
+        },
+        {
+          "number": 3,
+          "id": "oqa0FyFc-hk",
+          "title": "Capítulo 3"
+        },
+        {
+          "number": 4,
+          "id": "C6kHsPKxKAM",
+          "title": "Capítulo 4"
+        },
+        {
+          "number": 5,
+          "id": "DOOOvdl2MJU",
+          "title": "Capítulo 5"
+        },
+        {
+          "number": 6,
+          "id": "60YCuBX8hHE",
+          "title": "Capítulo 6"
+        },
+        {
+          "number": 7,
+          "id": "VqC4tnUvfA8",
+          "title": "Capítulo 7"
+        },
+        {
+          "number": 9,
+          "id": "ne_iIxOHzA0",
+          "title": "Capítulo 9"
+        },
+        {
+          "number": 94,
+          "id": "Xcpsvc6LtXg",
+          "title": "Capítulo 94"
+        }
+      ],
+      "source": "https://guiadex.org/ver/s/cafe-con-aroma-de-mujer/"
     }
   ]
 }
