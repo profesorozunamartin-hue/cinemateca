@@ -234,6 +234,208 @@ const FILMS=[
   "order": 0,
   "playerCover": true,
   "published": true
+},
+{
+  "id": "editorial-western-reza-al-muerto-mata-al-vivo",
+  "title": "Reza al muerto, mata al vivo",
+  "year": "1971",
+  "original": "Prega il morto e ammazza il vivo",
+  "director": "Giuseppe Vari",
+  "genre": "Western",
+  "duration": 90,
+  "synopsis": "Una banda de ladrones acepta que un desconocido la guíe hacia México a cambio de una parte del botín, sin conocer sus verdaderas intenciones.",
+  "poster": "https://image.tmdb.org/t/p/w342/c8mCFarZ8RCwNdem5IuUrC3pJaS.jpg",
+  "posterFallbacks": [
+    "https://i.ytimg.com/vi/g2jaD2XHS4U/hqdefault.jpg"
+  ],
+  "url": "https://www.youtube.com/watch?v=g2jaD2XHS4U",
+  "rightsSource": "https://www.youtube.com/watch?v=g2jaD2XHS4U",
+  "castNames": [
+    "Klaus Kinski",
+    "Victoria Zinny",
+    "Paolo Casella",
+    "Dino Strano"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-western-condenados-a-vivir",
+  "title": "Condenados a vivir",
+  "year": "1972",
+  "original": "Cut-Throats Nine",
+  "director": "Joaquín Luis Romero Marchent",
+  "genre": "Western",
+  "duration": 87,
+  "synopsis": "Un sargento y su hija escoltan a un grupo de presos por las montañas. Un accidente transforma el viaje en una lucha por sobrevivir.",
+  "poster": "https://image.tmdb.org/t/p/w342/y16MGhx0KG6VVSdENzGfOR6fAvj.jpg",
+  "posterFallbacks": [
+    "https://i.ytimg.com/vi/0RrbUs1CFeM/hqdefault.jpg"
+  ],
+  "url": "https://www.youtube.com/watch?v=0RrbUs1CFeM",
+  "rightsSource": "https://www.youtube.com/watch?v=0RrbUs1CFeM",
+  "castNames": [
+    "Robert Hundar",
+    "Emma Cohen",
+    "Alberto Dalbés",
+    "Antonio Iranzo"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-western-un-dolar-entre-los-dientes",
+  "title": "Un dólar entre los dientes",
+  "year": "1967",
+  "original": "Un dollaro tra i denti",
+  "director": "Luigi Vanzi",
+  "genre": "Western",
+  "duration": 87,
+  "synopsis": "Un pistolero se une a una banda por una parte del oro robado. Traicionado por sus socios, decide recuperar su parte.",
+  "poster": "https://i.ytimg.com/vi/vUwcASabUVI/hqdefault.jpg",
+  "posterFallbacks": [
+    "https://i.ytimg.com/vi/vUwcASabUVI/hqdefault.jpg"
+  ],
+  "url": "https://www.youtube.com/watch?v=vUwcASabUVI",
+  "rightsSource": "https://www.youtube.com/watch?v=vUwcASabUVI",
+  "castNames": [
+    "Tony Anthony",
+    "Frank Wolff",
+    "Jolanda Modio",
+    "Raf Baldassarre"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-western-joe-implacable",
+  "title": "Joe, el implacable",
+  "year": "1967",
+  "original": "Joe l'implacabile",
+  "director": "Antonio Margheriti",
+  "genre": "Western",
+  "duration": 95,
+  "synopsis": "Joe Ford recibe la misión de custodiar un importante cargamento de oro ante una sucesión de asaltos que amenaza las finanzas del gobierno.",
+  "poster": "https://i.ytimg.com/vi/u3VNQwfmU5M/hqdefault.jpg",
+  "posterFallbacks": [
+    "https://i.ytimg.com/vi/u3VNQwfmU5M/hqdefault.jpg"
+  ],
+  "url": "https://www.youtube.com/watch?v=u3VNQwfmU5M",
+  "rightsSource": "https://www.youtube.com/watch?v=u3VNQwfmU5M",
+  "castNames": [
+    "Rik Van Nutter",
+    "Halina Zalewska",
+    "Mercedes Castro",
+    "Renato Baldini"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-western-un-agujero-en-la-frente",
+  "title": "Un agujero en la frente",
+  "year": "1968",
+  "original": "Un buco in fronte",
+  "director": "Giuseppe Vari",
+  "genre": "Western",
+  "duration": 84,
+  "synopsis": "Un pistolero y un bandido buscan tres cartas que podrían revelar el lugar donde se oculta un tesoro.",
+  "poster": "https://image.tmdb.org/t/p/w342/imEbgr1ABw19TR1usmDvpGgKPNM.jpg",
+  "posterFallbacks": [
+    "https://i.ytimg.com/vi/SVZRAevwLBk/hqdefault.jpg"
+  ],
+  "url": "https://www.youtube.com/watch?v=SVZRAevwLBk",
+  "rightsSource": "https://www.youtube.com/watch?v=SVZRAevwLBk",
+  "castNames": [
+    "Dragomir Bojanic-Gidra",
+    "Robert Hundar",
+    "Rosy Zichel",
+    "Gianni Brezza"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-western-vamos-a-matar-companeros",
+  "title": "Vamos a matar compañeros",
+  "year": "1970",
+  "original": "Vamos a matar, compañeros",
+  "director": "Sergio Corbucci",
+  "genre": "Western",
+  "duration": 120,
+  "synopsis": "Durante la Revolución mexicana, un traficante de armas y un campesino se ven envueltos en una misión para rescatar a un dirigente revolucionario.",
+  "poster": "https://i.ytimg.com/vi/0PZID3ITFRQ/hqdefault.jpg",
+  "posterFallbacks": [
+    "https://i.ytimg.com/vi/0PZID3ITFRQ/hqdefault.jpg"
+  ],
+  "url": "https://www.youtube.com/watch?v=0PZID3ITFRQ",
+  "rightsSource": "https://www.youtube.com/watch?v=0PZID3ITFRQ",
+  "castNames": [
+    "Franco Nero",
+    "Tomás Milián",
+    "Fernando Rey"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
+},
+{
+  "id": "editorial-western-el-momento-de-matar",
+  "title": "El momento de matar",
+  "year": "1968",
+  "original": "Il momento di uccidere",
+  "director": "Giuliano Carnimeo",
+  "genre": "Western",
+  "duration": 84,
+  "synopsis": "Dos pistoleros buscan un tesoro confederado y se enfrentan a una familia poderosa que también quiere apoderarse de él.",
+  "poster": "https://i.ytimg.com/vi/yuH9u0mS4t0/hqdefault.jpg",
+  "posterFallbacks": [
+    "https://i.ytimg.com/vi/yuH9u0mS4t0/hqdefault.jpg"
+  ],
+  "url": "https://www.youtube.com/watch?v=yuH9u0mS4t0",
+  "rightsSource": "https://www.youtube.com/watch?v=yuH9u0mS4t0",
+  "castNames": [
+    "George Hilton",
+    "Walter Barnes",
+    "Horst Frank",
+    "Loni von Friedl"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
 }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
