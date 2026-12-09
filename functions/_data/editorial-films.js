@@ -684,6 +684,31 @@ const FILMS=[
   "order": 0,
   "playerCover": true,
   "published": true
+},
+{
+  "id": "editorial-potemkin-1925",
+  "title": "El acorazado Potemkin",
+  "year": "1925",
+  "original": "Bronenosets Potyomkin",
+  "director": "Serguéi Eisenstein",
+  "genre": "Drama, Histórico, Cine mudo, Cine clásico",
+  "duration": 74,
+  "synopsis": "En 1905, los marineros del acorazado Potemkin se rebelan contra las condiciones de vida y la disciplina de sus oficiales. Su levantamiento despierta la solidaridad de la población de Odesa y se enfrenta a la represión del régimen zarista.",
+  "poster": "https://i.ytimg.com/vi/a_bkBbrdyyw/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=a_bkBbrdyyw",
+  "rightsSource": "https://www.youtube.com/watch?v=a_bkBbrdyyw",
+  "castNames": [
+    "Aleksandr Antonov",
+    "Vladimir Barsky",
+    "Grigori Aleksandrov"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
 }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
