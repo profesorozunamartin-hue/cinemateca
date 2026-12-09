@@ -638,6 +638,7 @@ const FILMS=[
   "duration": 123,
   "synopsis": "En la Alemania de 1963, un periodista encuentra el diario de un sobreviviente del Holocausto. Su investigación lo conduce a una organización clandestina que protege a antiguos miembros de las SS y lo enfrenta a un criminal de guerra que vive bajo una identidad falsa.",
   "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFtO6TAgWUSFfZc28zAFBdoShySQf7SZZm7Im3BIO_3g&s=10",
+  "backdrop": "https://m.media-amazon.com/images/S/pv-target-images/3cec9681476ee963f694d54cc7da71faee8789606b91734d09c607a0dda5292c._SX1080_FMjpg_.jpg",
   "url": "https://ok.ru/video/2620222540470",
   "rightsSource": "https://ok.ru/video/2620222540470",
   "castNames": [
