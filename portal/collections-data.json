@@ -1,10 +1,10 @@
 {
   "items": [
     {
-      "section": "documentales",
+      "section": "musica",
       "slug": "aventura-vina-del-mar-2011",
       "title": "Aventura en Viña del Mar (2011)",
-      "genre": "Música",
+      "genre": "Conciertos y recitales",
       "publisher": "Aventura · Romeo Santos",
       "count": 1,
       "playlist": "",
@@ -33,10 +33,10 @@
       "originalGenre": "Historia · Ciencia"
     },
     {
-      "section": "documentales",
+      "section": "musica",
       "slug": "maria-becerra-vina-del-mar-2024",
       "title": "María Becerra en Viña del Mar (2024)",
-      "genre": "Música",
+      "genre": "Conciertos y recitales",
       "publisher": "María Becerra · Festival de Viña del Mar",
       "count": 1,
       "playlist": "",
@@ -81,10 +81,10 @@
       "originalGenre": "Sociedad · Historia"
     },
     {
-      "section": "documentales",
+      "section": "musica",
       "slug": "indio-solari-la-plata-2008",
       "title": "Indio Solari en concierto: La Plata (2008)",
-      "genre": "Música",
+      "genre": "Conciertos y recitales",
       "publisher": "Indio Solari",
       "count": 1,
       "playlist": "",
@@ -97,10 +97,10 @@
       "originalGenre": "Música · Rock"
     },
     {
-      "section": "documentales",
+      "section": "musica",
       "slug": "tan-bionica-la-ultima-noche-magica-2023",
       "title": "Tan Biónica: La última noche mágica (2023)",
-      "genre": "Música",
+      "genre": "Conciertos y recitales",
       "publisher": "Tan Biónica",
       "count": 1,
       "playlist": "",
@@ -1501,10 +1501,10 @@
       "originalGenre": "Entrevista"
     },
     {
-      "section": "documentales",
+      "section": "musica",
       "slug": "encandilan-luces-viaje-psicotropico-con-los-siquicos-litoralenos",
       "title": "ENCANDILAN LUCES, viaje psicotrópico con Los Síquicos Litoraleños",
-      "genre": "Música",
+      "genre": "Documentales musicales",
       "publisher": "Changuita Films",
       "count": 1,
       "playlist": "",
@@ -2365,10 +2365,10 @@
       "originalGenre": "Documental"
     },
     {
-      "section": "documentales",
+      "section": "musica",
       "slug": "impulso-sonoro-podcast",
       "title": "Impulso sonoro (Podcast)",
-      "genre": "Música",
+      "genre": "Sesiones y entrevistas",
       "publisher": "Canal Encuentro",
       "count": 4,
       "playlist": "PLZ6TIj4tHEIt-Xcs2f1Kl4b_RRl9-gc7F",
@@ -3172,10 +3172,10 @@
       "originalGenre": "Biografía"
     },
     {
-      "section": "documentales",
+      "section": "musica",
       "slug": "musica-por-la-ciencia",
       "title": "Música por la ciencia",
-      "genre": "Ciencia y tecnología",
+      "genre": "Programas musicales",
       "publisher": "Televisión Pública",
       "count": 7,
       "playlist": "PLxaulh35hPBtD-oc1QgCxTHE6BNDZl2xY",
@@ -4208,10 +4208,10 @@
       "originalGenre": "Naturaleza · Viajes"
     },
     {
-      "section": "documentales",
+      "section": "musica",
       "slug": "tradicion-musica-y-folclore-argentino-serie-el-origen-de-las-especies",
       "title": "Tradición, Música y Folclore argentino | Serie El origen de las Especies",
-      "genre": "Música",
+      "genre": "Folclore",
       "publisher": "Canal Encuentro",
       "count": 8,
       "playlist": "PLZ6TIj4tHEIvz8X6VTvBd3spGk1zElpTr",
