@@ -1,0 +1,50 @@
+// Resolve public series metadata and standard embedded players from LACartoons.
+const origin='https://www.lacartoons.com';
+function reply(value,status=200,ttl=0){return Response.json(value,{status,headers:{'Cache-Control':ttl?'public, max-age='+ttl:'no-store','X-Content-Type-Options':'nosniff'}})}
+function embed(raw){
+ try{
+  const u=new URL(raw,origin);
+  if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+  if(['ok.ru','www.ok.ru'].includes(u.hostname)&&/^\/videoembed\/\d+\/?$/.test(u.pathname))return 'https://ok.ru'+u.pathname.replace(/\/$/,'');
+  if(['youtube.com','www.youtube.com','www.youtube-nocookie.com','youtube-nocookie.com'].includes(u.hostname)&&/^\/embed\/[\w-]{11}$/.test(u.pathname))return 'https://www.youtube-nocookie.com'+u.pathname;
+ }catch{}
+ return null;
+}
+function episode(raw){
+ try{const u=new URL(raw,origin);if(u.origin!==origin&&u.origin!=='https://lacartoons.com')return null;
+ const match=u.pathname.match(/^\/serie\/capitulo\/(\d{1,12})\/?$/),season=u.searchParams.get('t');
+ if(!match||!season||!/^\d{1,4}$/.test(season))return null;
+ return {id:match[1],season:Number(season)};
+ }catch{return null}
+}
+async function page(path){
+ const response=await fetch(origin+path,{redirect:'manual',headers:{Accept:'text/html'},signal:AbortSignal.timeout(8000)});
+ if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))throw Error('Fuente no disponible');
+ return response;
+}
+export async function onRequestGet(ctx){
+ const url=new URL(ctx.request.url),series=url.searchParams.get('series'),id=url.searchParams.get('episode'),season=url.searchParams.get('season');
+ if(series&&(!/^\d{1,12}$/.test(series)||id)||!series&&(!id||!/^\d{1,12}$/.test(id)||!season||!/^\d{1,4}$/.test(season)))return reply({error:'Consulta no válida'},400);
+ const key=new Request(url.origin+'/api/cartoons?'+(series?'series='+series:'episode='+id+'&season='+season));
+ let cache;try{cache=caches.default;const hit=await cache.match(key);if(hit)return hit}catch{}
+ try{
+  let result;
+  if(series){
+   const episodes=[],seen=new Set();
+   const r=await page('/serie/'+series);
+   const rewriter=new HTMLRewriter().on('a[href]',{
+    element(el){this.current=episode(el.getAttribute('href'));this.label='';if(!this.current)return;el.onEndTag(()=>{const item=this.current;const title=this.label.trim().replace(/\s+/g,' ');if(item&&/^cap[ií]tulo\s*\d+/i.test(title)){const k=item.id+':'+item.season;if(!seen.has(k)){seen.add(k);episodes.push({...item,title})}}this.current=null})},
+    text(chunk){if(this.current)this.label+=chunk.text}
+   });
+   await rewriter.transform(r).arrayBuffer();
+   result=episodes.length?reply({episodes:episodes.slice(0,2500)},200,3600):reply({error:'No se encontraron episodios'},404);
+  }else{
+   let player=null;
+   const r=await page('/serie/capitulo/'+id+'?t='+season);
+   await new HTMLRewriter().on('iframe[src]',{element(el){player ||= embed(el.getAttribute('src'))}}).transform(r).arrayBuffer();
+   result=player?reply({player},200,300):reply({error:'No hay un reproductor compatible disponible'},404);
+  }
+  if(cache&&result.ok)ctx.waitUntil(cache.put(key,result.clone()).catch(()=>{}));
+  return result;
+ }catch{return reply({error:'No se pudo consultar LACartoons'},502)}
+}
