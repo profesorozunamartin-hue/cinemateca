@@ -111,9 +111,8 @@ function playableItems(data){return data.items.filter(s=>s&&sections[s.section]&
 async function load(){
  const id=new URLSearchParams(location.search).get('id');
  if(kind==='documentales'&&embeddedCatalog&&(!id||embeddedCatalog.items.some(s=>s.slug===id)))return playableItems(embeddedCatalog);
- const cartoons=(home||kind==='infantil')?catalogJSON('/cartoons-data.json').catch(()=>null):Promise.resolve(null);
- const playable=playableItems(await catalogJSON('/collections-data.json'));if(!home&&kind!=='infantil')return playable;
- let refs=[];try{const d=await cartoons;if(d&&Array.isArray(d.items)){refs=d.items.filter(s=>referenceOk(s)&&s.section==='infantil'&&/^lacartoons-\d+$/.test(s.slug)&&typeof s.title==='string'&&s.title.trim())}}catch(_){}return [...playable,...refs]}
+ return playableItems(await catalogJSON('/collections-data.json'));
+}
 load().then(items=>{if(home){window.dispatchEvent(new CustomEvent('cinemate:home-collections',{detail:{items,card}}));return}const grid=document.getElementById('collectionGrid'),status=document.getElementById('collectionStatus'),search=document.getElementById('collectionSearch'),params=new URLSearchParams(location.search),id=params.get('id'),group=params.get('grupo');let list=items.filter(s=>s.section===kind);status.classList.remove('collection-loading');status.removeAttribute('aria-busy');if(id){const s=list.find(x=>x.slug===id);if(s){status.hidden=true;detail(s);return}status.textContent='Título no disponible.';return}function render(){window.CineMATECatalogScroll?.stop(grid);for(const row of grid.children)row.cmDispose?.();grid.replaceChildren();const q=norm(search.value),filtered=list.filter(s=>(!group||(s.network||s.genre?.split(' · ')[0]||'Más títulos')===group)&&norm([s.title,s.genre,s.publisher,s.network].join(' ')).includes(q));status.hidden=!!filtered.length;status.textContent='No se encontraron títulos.';if(q||group){grid.className='films';if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,filtered,card);else filtered.forEach(s=>grid.append(card(s)))}else{grid.className='catalog-shelves';const sets=groups(filtered);const entries=sets.filter(([,rows])=>rows.length).map(([name,rows])=>({key:name,title:name,items:rows,initial:rows.slice(0,20)}));for(const g of entries)shelf(grid,g.title,g.initial,'/'+kind+'.html?grupo='+encodeURIComponent(g.title));window.CineMATECatalogScroll?.shelves(grid,entries,(g,rows,tail)=>{const row=shelf(grid,g.title,rows,'/'+kind+'.html?grupo='+encodeURIComponent(g.title));if(row)grid.insertBefore(row,tail);return row},{remove:row=>{row.cmDispose?.();for(const poster of row.querySelectorAll('.poster')){artObserver?.unobserve(poster);pendingArt.delete(poster)}}})}}search.oninput=render;if(group){const h=document.querySelector('.series-heading h1');if(h)h.textContent=group}render();if(kind==='documentales'&&embeddedCatalog){catalogJSON('/collections-data.json').then(data=>{const fresh=playableItems(data).filter(s=>s.section===kind);if(!fresh.length||JSON.stringify(fresh)===JSON.stringify(list))return;list=fresh;if(window.scrollY<80&&!grid.contains(document.activeElement)&&!search.value)render()}).catch(()=>{})}}).catch(()=>{const status=document.getElementById('collectionStatus');if(status){status.classList.remove('collection-loading');status.removeAttribute('aria-busy');status.replaceChildren(node('span','','No se pudo cargar el catálogo. '));const retry=node('button','primary','Reintentar');retry.type='button';retry.onclick=()=>location.reload();status.append(retry);status.hidden=false}}).finally(()=>{if(!home)window.CineMATEMask?.hide()});
 
 function setupCatalogMenus(){
@@ -144,10 +143,9 @@ function setupCatalogMenus(){
  }
 
  const json=catalogJSON;
- let seriesPromise=null,collectionsPromise=null,cartoonsPromise=null;
+ let seriesPromise=null,collectionsPromise=null;
  function memoSeries(){return seriesPromise||(seriesPromise=json('/series-data.json').catch(e=>{seriesPromise=null;throw e}))}
  function memoCollections(){return collectionsPromise||(collectionsPromise=json('/collections-data.json').catch(e=>{collectionsPromise=null;throw e}))}
- function memoCartoons(){return cartoonsPromise||(cartoonsPromise=json('/cartoons-data.json').catch(e=>{cartoonsPromise=null;throw e}))}
  async function categories(key){
   if(key==='series'){
    const data=await memoSeries(),valid=(data.series||[]).filter(s=>s&&s.slug!=='el-puntero'&&typeof s.title==='string'&&s.playlist&&Number.isInteger(s.count)&&s.count>=1&&s.count<=2000);
@@ -155,7 +153,6 @@ function setupCatalogMenus(){
   }
   const data=key==='documentales'&&embeddedCatalog?embeddedCatalog:await memoCollections();
   let items=(data.items||[]).filter(s=>s&&s.section===key&&typeof s.title==='string'&&Number.isInteger(s.count)&&s.count>=1&&s.count<=2000&&(videoOk(s.video)||playlistOk(s.playlist)));
-  if(key==='infantil'){try{const d=await memoCartoons();items=items.concat((d.items||[]).filter(s=>s&&s.section==='infantil'&&s.reference===true&&['Nickelodeon','Cartoon Network','Fox Kids','Hanna-Barbera','Disney','Warner Channel','Marvel','Otros'].includes(s.network)&&/^https:\/\/(?:www\.)?lacartoons\.com\/serie\/\d+\/?$/.test(s.source||'')&&typeof s.title==='string'&&s.title.trim()))}catch(_){}}
   const counts=new Map(),order=['Nickelodeon','Cartoon Network','Fox Kids','Hanna-Barbera','Disney','Warner Channel','Marvel','Otros'];
   for(const s of items){const name=s.network||s.genre?.split(' · ')[0]||'Más títulos';counts.set(name,(counts.get(name)||0)+1)}
   return [...counts.keys()].sort((a,b)=>{const ai=order.indexOf(a),bi=order.indexOf(b);if(ai>=0&&bi>=0)return ai-bi;if(ai>=0)return 1;if(bi>=0)return -1;return counts.get(b)-counts.get(a)||a.localeCompare(b,'es')}).map(g=>[g,g]);
