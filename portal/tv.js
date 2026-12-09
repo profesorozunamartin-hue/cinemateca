@@ -22,7 +22,7 @@ function script(url,ready,timeout=10000){return new Promise((resolve,reject)=>{i
 function getHls(){if(!hlsLib)hlsLib=script('https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js',()=>!!window.Hls).then(()=>{if(!window.Hls)throw Error('HLS no disponible');return window.Hls}).catch(e=>{hlsLib=null;throw e});return hlsLib}
 function getYT(){if(window.YT?.Player)return Promise.resolve(window.YT);if(!ytLib)ytLib=new Promise((resolve,reject)=>{let timer=setTimeout(()=>{ytLib=null;reject(Error('YouTube no disponible'))},10000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);resolve(window.YT)};const s=el('script');s.src='https://www.youtube.com/iframe_api';s.async=true;s.onerror=()=>{clearTimeout(timer);s.remove();ytLib=null;reject(Error('YouTube no disponible'))};document.head.append(s)});return ytLib}
 function success(token,active=true){if(token!==generation)return;clearTimeout(playerTimer);loading.hidden=true;cover.hidden=true;error.hidden=true;playing=active;updateBar();showRemote()}
-function fail(token,c){if(token!==generation)return;generation++;clear();loading.hidden=true;cover.hidden=true;error.hidden=false;$('tvErrorText').textContent='El canal no está disponible en este momento.';updateBar()}
+function fail(token,c,detail=''){if(token!==generation)return;generation++;clear();loading.hidden=true;cover.hidden=true;error.hidden=false;$('tvErrorText').textContent='El canal no está disponible en este momento.'+(c.id==='magic-kids'&&detail?' ('+detail+')':'');updateBar()}
 function timeLimit(token,c,fallback){clearTimeout(playerTimer);playerTimer=setTimeout(()=>{if(token!==generation)return;fallback?fallback():fail(token,c)},20000)}
 async function youtube(c,token,useDirect=true){
  if(token!==generation)return;clear();loading.hidden=false;if(!c.channel&&!c.video){fail(token,c);return}
@@ -39,6 +39,25 @@ async function youtube(c,token,useDirect=true){
  }})}catch(_){retry()}
 }
 async function stream(c,token){const v=el('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';v.muted=muted||!volume;v.volume=volume/100;media.append(v);let failed=false;const fallback=()=>{if(token!==generation||failed)return;failed=true;c.channel?youtube(c,++generation):fail(token,c)};v.addEventListener('playing',()=>success(token),{once:true});v.addEventListener('loadedmetadata',()=>{if(token!==generation)return;loading.hidden=true;v.play().catch(e=>{if(token===generation&&e.name==='NotAllowedError')clearTimeout(playerTimer)})},{once:true});v.addEventListener('error',fallback,{once:true});timeLimit(token,c,fallback);try{if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls;v.play().catch(()=>{});return}const Hls=await getHls();if(token!==generation||failed)return;if(!Hls.isSupported()){fallback();return}hls=new Hls({enableWorker:true,lowLatencyMode:true,maxBufferLength:12,backBufferLength:20});hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fallback()});hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===generation)v.play().catch(()=>{})});hls.loadSource(c.hls);hls.attachMedia(v)}catch(_){fallback()}}
+async function magicStream(c,token){
+ const v=el('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';v.muted=muted||!volume;v.volume=volume/100;media.append(v);
+ let failed=false;
+ const reject=detail=>{if(token!==generation||failed)return;failed=true;fail(token,c,detail)};
+ const play=()=>{if(token!==generation||failed)return;v.play().catch(e=>{if(token!==generation||failed)return;if(e.name==='NotAllowedError'){clearTimeout(playerTimer);loading.hidden=true}else if(e.name!=='AbortError'){reject('Reproducción: '+e.name)}})};
+ v.addEventListener('playing',()=>success(token),{once:true});
+ v.addEventListener('loadedmetadata',()=>{if(token!==generation||failed)return;loading.hidden=true;play()},{once:true});
+ v.addEventListener('error',()=>reject('Error multimedia '+(v.error?.code||'desconocido')),{once:true});
+ clearTimeout(playerTimer);playerTimer=setTimeout(()=>reject('Tiempo de conexión agotado'),45000);
+ try{
+  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls;play();return}
+  const Hls=await getHls();if(token!==generation||failed)return;
+  if(!Hls.isSupported()){reject('HLS no compatible');return}
+  hls=new Hls({enableWorker:true,lowLatencyMode:false});
+  hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){const status=Number(d.response?.code);reject(String(d.details||d.type||'Error HLS')+(status>0?' / HTTP '+status:''))}});
+  hls.on(Hls.Events.MANIFEST_PARSED,play);
+  hls.loadSource(c.hls);hls.attachMedia(v)
+ }catch(e){reject('No se pudo iniciar HLS: '+(e?.name||'Error'))}
+}
 async function linearPlay(c,token){
  await linearEngine.ready();if(token!==generation)return;
  const slot=linearEngine.at(c.id);if(!slot){fail(token,c);$('tvErrorText').textContent='El canal no está disponible en este momento.';return}
@@ -57,8 +76,8 @@ async function linearPlay(c,token){
   v.addEventListener('playing',()=>success(token,true),{once:true});v.addEventListener('error',failed,{once:true});v.addEventListener('ended',()=>{if(token===generation){playing=false;updateBar()}});
  }
 }
-function start(){power=true;showRemote();const token=++generation,c=selected;clear();started=true;cover.hidden=true;error.hidden=true;loading.hidden=false;updateBar();if(c.linear)linearPlay(c,token);else if(c.hls)stream(c,token);else youtube(c,token)}
-$('tvPower').onclick=()=>{if(!power){start();return}power=false;generation++;clear();cover.hidden=false;loading.hidden=true;error.hidden=true;updateBar()};$('tvSound').onclick=()=>setSound(muted||!volume);$('tvPrevious').onclick=()=>stepChannel(-1);$('tvNext').onclick=()=>stepChannel(1);document.addEventListener('click',e=>{if((audioTouched&&!audioBlocked)||!e.isTrusted||!power||e.target.closest('a,#tvSound,#tvPower'))return;setSound(true)},true);$('tvStart').onclick=start;$('tvSearch').addEventListener('input',render);const theater=$('tvTheater'),expand=$('tvFullscreen'),reveal=$('tvReveal');let theaterTimer=null,expanded=false,fallbackHistory=false;
+function start(force=false){power=true;showRemote();const token=++generation,c=selected;clear();if(c.id==='magic-kids'&&force!==true){started=false;cover.hidden=false;error.hidden=true;loading.hidden=true;updateBar();return}started=true;cover.hidden=true;error.hidden=true;loading.hidden=false;updateBar();if(c.id==='magic-kids'&&c.hls)magicStream(c,token);else if(c.linear)linearPlay(c,token);else if(c.hls)stream(c,token);else youtube(c,token)}
+$('tvPower').onclick=()=>{if(!power){start();return}power=false;generation++;clear();cover.hidden=false;loading.hidden=true;error.hidden=true;updateBar()};$('tvSound').onclick=()=>setSound(muted||!volume);$('tvPrevious').onclick=()=>stepChannel(-1);$('tvNext').onclick=()=>stepChannel(1);document.addEventListener('click',e=>{if((audioTouched&&!audioBlocked)||!e.isTrusted||!power||e.target.closest('a,#tvSound,#tvPower'))return;setSound(true)},true);$('tvStart').onclick=()=>start(true);$('tvSearch').addEventListener('input',render);const theater=$('tvTheater'),expand=$('tvFullscreen'),reveal=$('tvReveal');let theaterTimer=null,expanded=false,fallbackHistory=false;
 function showRemote(){if(!expanded)return;theater.classList.remove('tv-controls-hidden');reveal.hidden=true;clearTimeout(theaterTimer);theaterTimer=setTimeout(()=>{if(expanded&&playing&&!theater.querySelector('.tv-remote :focus-visible')&&!expand.matches(':focus-visible')){theater.classList.add('tv-controls-hidden');reveal.hidden=false}},3500)}
 function setExpanded(on){expanded=on;theater.classList.toggle('tv-expanded',on);document.body.classList.toggle('tv-theater-open',on);expand.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa');expand.title=expand.getAttribute('aria-label');expand.querySelector('span').textContent=on?'Salir':'Ampliar';clearTimeout(theaterTimer);theater.classList.remove('tv-controls-hidden');reveal.hidden=true;if(on)showRemote()}
 async function exitTheater(){if(document.fullscreenElement===theater){try{await document.exitFullscreen()}catch(_){}return}if(fallbackHistory&&history.state?.cmTvTheater){history.back();return}fallbackHistory=false;setExpanded(false)}
