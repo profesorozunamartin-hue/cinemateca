@@ -545,7 +545,7 @@ function renderCollectionSearch(q){
   const enabled=searchType==='todo'||searchType===type;
   section.hidden=!enabled;if(!enabled)continue;
   const rank=s=>{const title=searchText(s.title);return title===query?0:title.startsWith(query)?1:title.includes(query)?2:3};
-  let list=homeCollectionData.items.filter(s=>s.section===type&&terms.every(t=>searchText([s.title,s.year,s.genre,s.network,s.publisher,s.synopsis,s.director].filter(Boolean).join(' ')).includes(t)));
+  let list=homeCollectionData.items.filter(s=>s.section===type&&terms.every(t=>searchText([s.title,s.year,s.genre,s.originalGenre,s.network,s.publisher,s.synopsis,s.director,...(s.episodes||[]).map(e=>e?.title)].filter(Boolean).join(' ')).includes(t)));
   list.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title,'es'));
   if(!q&&searchType==='todo')list=list.slice(0,12);
   if(homeCollectionState==='loading')note.textContent='Cargando '+label.toLowerCase()+'…';
