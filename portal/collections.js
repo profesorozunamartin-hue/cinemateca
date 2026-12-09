@@ -23,6 +23,9 @@ function setYoutubeArt(img,id,priority=false,success=()=>{},failure=()=>img.remo
 function editorialPoster(s,hero=false){if(s.slug==='debate-foucault-chomsky')return '/featured/foucault-chomsky-'+(hero?'hero':'poster')+'.webp';if(s.slug==='borges-por-piglia')return 'https://www.cadena3.com/admin/playerswf/fotos/ARCHI_896471.jpg';if(s.slug==="el-rati-horror-show")return hero?"https://aquafilms.com.ar/wp-content/uploads/2014/03/img-fernando-carrera01.jpg":"https://aquafilms.com.ar/wp-content/uploads/2014/03/ERHS-400x600.jpg";return s.slug==="los-maestros-del-pensamiento-tomas-abraham"?'/featured/abraham-'+(hero?'hero':'poster')+'.webp':''}
 function setCollectionArt(img,s,priority=false){
  const custom=editorialPoster(s,priority);
+ if(s.slug==='banglades-se-hunde-millones-obligados-a-huir'){
+  setYoutubeArt(img,s.image,priority,()=>{},()=>{img.onload=null;img.onerror=()=>{img.onerror=null;img.src='https://static.dw.com/image/18858503_605.webp';};img.src='https://i.ytimg.com/vi_webp/'+s.image+'/mqdefault.webp';});return;
+ }
  if(!custom){setYoutubeArt(img,s.image,priority);return}
  img.alt='';img.loading=priority?'eager':'lazy';img.decoding='async';img.fetchPriority=priority?'high':'auto';img.draggable=false;
  img.onerror=()=>{img.onerror=null;if(videoOk(s.image))setYoutubeArt(img,s.image,priority);else img.remove()};
