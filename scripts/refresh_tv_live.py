@@ -38,8 +38,34 @@ def check(c):
         return result("live_metadata","Actual browser playback not verified",{"video":mid,"checkedAt":now.isoformat()})
     except (ValueError,OSError,subprocess.TimeoutExpired) as e:
         return result("unknown",str(e))
+def check_with_fallback(c):
+    row, video = check(c)
+    if c["id"] != "hiox-gelatina" or video or row["status"] == "embedding_disabled":
+        return row, video
+    # The streams tab may expose a current broadcast even if /live cannot resolve it.
+    candidates = []
+    try:
+        p = subprocess.run(["yt-dlp", "--skip-download", "--flat-playlist",
+                            "--playlist-end", "5", "--dump-single-json",
+                            "https://www.youtube.com/channel/" + c["channel"] + "/streams"],
+                           capture_output=True, text=True, timeout=35)
+        if not p.returncode:
+            for entry in json.loads(p.stdout).get("entries", []):
+                if not entry or entry.get("live_status") in ("was_live", "not_live", "is_upcoming", "post_live"):
+                    continue
+                vid = entry.get("id", "")
+                if re.fullmatch(r"[A-Za-z0-9_-]{11}", vid) and vid not in candidates:
+                    candidates.append(vid)
+    except (ValueError, OSError, subprocess.TimeoutExpired):
+        pass
+    # Each candidate is independently checked for live status and the same channel ID.
+    for vid in candidates[:3]:
+        alternative, verified = check(dict(c, video=vid))
+        if verified or alternative["status"] == "embedding_disabled":
+            return alternative, verified
+    return row, video
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-    results=list(pool.map(check,catalog))
+    results=list(pool.map(check_with_fallback,catalog))
 verified={r["id"]:v for r,v in results if v}
 status={r["id"]:r["status"] for r,v in results}
 for key,value in old.items():
