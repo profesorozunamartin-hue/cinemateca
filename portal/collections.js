@@ -113,7 +113,7 @@ async function referenceDetail(s){
   return thumbCache.get(key);
  }
  function pumpThumbs(){while(thumbJobs<3&&thumbQueue.length){const {ep,resolve}=thumbQueue.shift();thumbJobs++;api('episode='+encodeURIComponent(ep.id)+'&season='+encodeURIComponent(ep.season)+'&art=1').then(d=>resolve(validThumb(d.thumbnail)?d.thumbnail:'')).catch(()=>resolve('')).finally(()=>{thumbJobs--;pumpThumbs()})}}
- function showReferenceThumb(art,url){if(!url)return;const img=node('img','collection-episode-thumb');img.alt='';img.decoding='async';img.draggable=false;img.onload=()=>{const old=art.querySelector('.collection-episode-thumb');if(old&&old!==img)old.remove();art.prepend(img);art.classList.add('has-thumb')};img.onerror=()=>img.remove();img.src=url}
+ function showReferenceThumb(art,url){if(!url)return;const img=node('img','collection-episode-thumb');img.alt='';img.decoding='async';img.draggable=false;img.onload=()=>{const old=art.querySelector('.collection-episode-thumb');if(old&&validThumb(old.src)&&!validThumb(img.src))return;if(old&&old!==img)old.remove();art.prepend(img);art.classList.add('has-thumb')};img.onerror=()=>img.remove();img.src=url}
  function queueReferenceThumb(btn,art,ep,i){
   if(!thumbsEnabled)return;
   if(posterOk(s.poster))showReferenceThumb(art,s.poster);
@@ -122,7 +122,7 @@ async function referenceDetail(s){
   else{btn.cmThumbLoad=load;thumbObserver?.observe(btn)}
  }
  const update=()=>{prev.hidden=rail.scrollLeft<=2;next.hidden=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-2};const shift=d=>rail.scrollBy({left:d*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}});
- async function api(query){const res=await fetch('/api/cartoons?'+query,{signal:AbortSignal.timeout(12000)});const data=await res.json();if(!res.ok)throw Error(data.error||'No disponible');return data}
+ async function api(query){const res=await fetch('/api/cartoons?'+query,{signal:AbortSignal.timeout(query.includes('&art=1')?16000:12000)});const data=await res.json();if(!res.ok)throw Error(data.error||'No disponible');return data}
  function validPlayer(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&((u.hostname==='embedorigin.cc'&&/^\/e\/[a-zA-Z0-9_-]{6,80}$/.test(u.pathname))||(u.hostname==='ok.ru'&&/^\/videoembed\/\d+$/.test(u.pathname))||(u.hostname==='www.youtube-nocookie.com'&&/^\/embed\/[\w-]{11}$/.test(u.pathname)))}catch{return false}}
  async function start(ep){
   const seq=++requestNumber;active=ep;for(const btn of rail.querySelectorAll('button[data-episode]'))btn.setAttribute('aria-pressed',String(btn.dataset.episode===ep.id));notice.textContent='Cargando episodio…';screen.hidden=true;screen.replaceChildren();
