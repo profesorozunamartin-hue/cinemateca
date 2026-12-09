@@ -51,7 +51,7 @@
     if(previous)previous.remove();
     art.classList.remove('has-thumb');
     const img=document.createElement('img');img.className='episode-thumb';img.dataset.videoId=id;img.alt='';img.loading=art.dataset.priority==='1'?'eager':'lazy';img.fetchPriority=art.dataset.priority==='1'?'high':'auto';img.decoding='async';img.draggable=false;
-    const variants=['hqdefault.jpg','sddefault.jpg','maxresdefault.jpg'];let attempt=0;
+    const variants=slug==='street-fighter-1995'?['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg']:['hqdefault.jpg','sddefault.jpg','maxresdefault.jpg'];let attempt=0;
     const loadNext=()=>{if(!img.isConnected)return;if(++attempt>=variants.length){img.remove();art.classList.remove('has-thumb');return;}img.src='https://i.ytimg.com/vi/'+id+'/'+variants[attempt];};
     img.addEventListener('load',()=>{if(img.naturalWidth<300){loadNext();return;}art.classList.add('has-thumb');});
     img.addEventListener('error',loadNext);
