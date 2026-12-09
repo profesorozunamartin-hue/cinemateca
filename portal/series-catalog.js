@@ -20,7 +20,7 @@
  function accept(data){
   if(!Array.isArray(data)||!data.length)return false;
   const map=new Map([[puntero.slug,puntero]]);
-  for(const s of data){if(!s||!/^[-a-z0-9]{1,150}$/i.test(s.slug)||typeof s.title!=='string'||!s.title.trim()||!s.playlist||!Number.isInteger(s.count)||s.count<1||s.count>2000||map.has(s.slug))continue;map.set(s.slug,s);}
+  for(const s of data){if(!s||!/^[-a-z0-9]{1,150}$/i.test(s.slug)||typeof s.title!=='string'||!s.title.trim()||(!s.playlist&&!(s.directEpisodes===true&&Array.isArray(s.episodes)&&s.episodes.length===s.count&&s.episodes.every(e=>/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(s.count)||s.count<1||s.count>2000||map.has(s.slug))continue;map.set(s.slug,s);}
   items=(window.CineMATESeasons?.collapse([...map.values()])||[...map.values()]).sort((a,b)=>a.title.localeCompare(b.title,'es'));
   groups=groupSeries(items);
   return true;
