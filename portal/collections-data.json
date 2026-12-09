@@ -8735,6 +8735,88 @@
       "source": "https://www.youtube.com/watch?v=Ha8DgoMuBA0",
       "synopsis": "Documental de 2012 dirigido por Marcelo González que reconstruye la masacre de Margarita Belén, ocurrida el 13 de diciembre de 1976 en Chaco durante la última dictadura argentina. Recupera la memoria de las víctimas y sus trayectorias políticas, así como el proceso de búsqueda de verdad y justicia.",
       "originalGenre": "Historia · Derechos humanos"
+    },
+    {
+      "section": "infantil",
+      "slug": "winx-club-latino",
+      "title": "El Club Winx",
+      "network": "Nickelodeon",
+      "year": 2004,
+      "genre": "Fantasía, Aventuras",
+      "publisher": "Winx Club Español",
+      "count": 182,
+      "playlist": "PLJN-li1uNbvSi5K73npKg8iBTH6b8GK2F",
+      "video": "",
+      "image": "dDhB4_mt2f4",
+      "dynamicPlaylist": true,
+      "playlistZeroBased": true,
+      "synopsis": "Bloom descubre sus poderes y se une a un grupo de hadas en Alfea, donde viven aventuras en la dimensión mágica.",
+      "source": "https://www.youtube.com/playlist?list=PLJN-li1uNbvSi5K73npKg8iBTH6b8GK2F",
+      "officialSeasons": [
+        {
+          "playlist": "PLJN-li1uNbvSi5K73npKg8iBTH6b8GK2F",
+          "count": 26,
+          "episodes": [
+            {
+              "id": "dDhB4_mt2f4",
+              "title": "Un evento inesperado"
+            }
+          ]
+        },
+        {
+          "playlist": "PLJN-li1uNbvSyskxirfjCOVM3ocQ8pkBx",
+          "count": 26,
+          "episodes": []
+        },
+        {
+          "playlist": "PLJN-li1uNbvS_8lq65uB4uqJlM92p9B96",
+          "count": 26,
+          "episodes": []
+        },
+        {
+          "playlist": "PLJN-li1uNbvT9cwA99gX5cO8KgQyTciuM",
+          "count": 26,
+          "episodes": []
+        },
+        {
+          "playlist": "PLJN-li1uNbvSlPxaOV8R1XBHOHM0PBAb9",
+          "count": 26,
+          "episodes": []
+        },
+        {
+          "playlist": "PLJN-li1uNbvSIUVkLQgkamn08qnYE6PBc",
+          "count": 26,
+          "episodes": []
+        },
+        {
+          "playlist": "PLJN-li1uNbvSoMMuYv5g0vR30gfjhECok",
+          "count": 26,
+          "episodes": []
+        }
+      ]
+    },
+    {
+      "section": "infantil",
+      "slug": "yu-gi-oh-gx-latino",
+      "title": "Yu-Gi-Oh! GX",
+      "network": "Nickelodeon",
+      "year": 2004,
+      "genre": "Anime, Aventuras",
+      "publisher": "Yu-Gi-Oh! Español Oficial",
+      "count": 52,
+      "playlist": "PLt_9I3vissJzPMWbvDnpW1wvZCG6LdBV8",
+      "video": "",
+      "image": "lsrfVmIatTk",
+      "dynamicPlaylist": true,
+      "playlistZeroBased": true,
+      "episodes": [
+        {
+          "id": "lsrfVmIatTk",
+          "title": "El próximo Rey de los Juegos"
+        }
+      ],
+      "synopsis": "Jaden Yuki ingresa en la Academia de Duelos para perfeccionar sus habilidades y enfrentarse a nuevos rivales.",
+      "source": "https://www.youtube.com/playlist?list=PLt_9I3vissJzPMWbvDnpW1wvZCG6LdBV8"
     }
   ]
 }
