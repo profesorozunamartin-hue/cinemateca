@@ -595,6 +595,38 @@ const FILMS=[
   "order": 0,
   "playerCover": true,
   "published": true
+},
+{
+  "id": "editorial-doce-del-patibulo-1967",
+  "title": "Doce del patíbulo",
+  "year": "1967",
+  "original": "The Dirty Dozen",
+  "director": "Robert Aldrich",
+  "genre": "Bélico, Acción, Aventura",
+  "duration": 150,
+  "synopsis": "Durante la Segunda Guerra Mundial, un mayor del ejército estadounidense recibe la misión de entrenar a doce presidiarios para una peligrosa operación contra altos mandos alemanes. La posibilidad de obtener el perdón de sus condenas une a un grupo de hombres enfrentados a una misión casi imposible.",
+  "poster": "https://i.ytimg.com/vi/kWOT1B9Hd6E/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=kWOT1B9Hd6E",
+  "rightsSource": "https://www.youtube.com/watch?v=kWOT1B9Hd6E",
+  "castNames": [
+    "Lee Marvin",
+    "Ernest Borgnine",
+    "Charles Bronson",
+    "Jim Brown",
+    "John Cassavetes",
+    "Richard Jaeckel",
+    "George Kennedy",
+    "Telly Savalas",
+    "Donald Sutherland",
+    "Robert Ryan"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
 }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
