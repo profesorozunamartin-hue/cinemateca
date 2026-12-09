@@ -798,7 +798,8 @@ function randomSample(list,limit){
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
 async function feature(){
  stopHero();const first=openingPick&&movies.find(m=>String(m.id)===String(openingPick.id)&&localOpeningArt(m));
- heroMovies=first?[first,PINNED_HERO,PIGLIA_HERO,...randomSample(movies.filter(m=>String(m.id)!==String(first.id)),HERO_LIMIT-3)]:randomSample(movies,HERO_LIMIT-2);if(!first)heroMovies.splice(Math.min(1,heroMovies.length),0,PINNED_HERO,PIGLIA_HERO);heroIndex=0;dots.replaceChildren();controls.hidden=true;
+ const pool=[...movies,PINNED_HERO,PIGLIA_HERO];
+ heroMovies=first?[first,...randomSample(pool.filter(m=>String(m.id)!==String(first.id)),HERO_LIMIT-1)]:randomSample(pool,HERO_LIMIT);heroIndex=0;dots.replaceChildren();controls.hidden=true;
  if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
  if(!heroMovies.length){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return}
  showHero(!!first);
