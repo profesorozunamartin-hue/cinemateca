@@ -124,7 +124,7 @@ async function referenceDetail(s){
  await loadEpisodes();
 }
 const unavailableMarvel=new Set(["lacartoons-391","lacartoons-211","lacartoons-213","lacartoons-170","lacartoons-390","lacartoons-210"]);
-const selectedNickelodeon=new Set(["lacartoons-372","lacartoons-455","lacartoons-446","lacartoons-199","lacartoons-370","lacartoons-448","lacartoons-191","lacartoons-445","lacartoons-364","lacartoons-163","lacartoons-399","lacartoons-367","lacartoons-169","lacartoons-198","lacartoons-167","lacartoons-454","lacartoons-151","lacartoons-155","lacartoons-138","lacartoons-200","lacartoons-447","lacartoons-154","lacartoons-168","lacartoons-149"]);
+const selectedNickelodeon=new Set(["lacartoons-446","lacartoons-199","lacartoons-370","lacartoons-448","lacartoons-191","lacartoons-445","lacartoons-364","lacartoons-399","lacartoons-367","lacartoons-198","lacartoons-167","lacartoons-454","lacartoons-151","lacartoons-155","lacartoons-138","lacartoons-200","lacartoons-447","lacartoons-154","lacartoons-149"]);
 function nickelodeonItems(data){return (data.items||[]).filter(s=>referenceOk(s)&&s.section==='infantil'&&s.network==='Nickelodeon'&&selectedNickelodeon.has(s.slug))}
 function marvelItems(data){return (data.items||[]).filter(s=>referenceOk(s)&&s.section==='infantil'&&s.network==='Marvel'&&/^lacartoons-\d+$/.test(s.slug)&&!unavailableMarvel.has(s.slug))}
 function playableItems(data){return data.items.filter(s=>s&&sections[s.section]&&typeof s.title==='string'&&/^[a-z0-9-]{1,150}$/.test(s.slug)&&Number.isInteger(s.count)&&s.count>0&&s.count<=2000&&(videoOk(s.video)||playlistOk(s.playlist)))}
