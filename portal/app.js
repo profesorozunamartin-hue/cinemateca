@@ -52,7 +52,8 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
 }
 function makePlayerCover(m,p,offset){
  const cover=el('div',null,'player-cover');
- if(https(m.poster)){const background=el('img',null,'player-cover-art');background.alt='';background.src=m.poster;background.onerror=()=>background.remove();cover.append(background)}
+ const coverArt=m.id==='editorial-isidro-velazquez-2010'&&https(m.backdrop)?m.backdrop:m.poster;
+ if(https(coverArt)){const background=el('img',null,'player-cover-art');background.alt='';background.src=coverArt;background.onerror=()=>{if(background.src!==m.poster&&https(m.poster)){background.src=m.poster}else background.remove()};cover.append(background)}
  const mark=el('img',null,'player-cover-mate');mark.src='/mate-transparent-hd.webp';mark.onerror=()=>{mark.onerror=null;mark.src='/mate.svg'};mark.alt='';mark.setAttribute('aria-hidden','true');cover.append(mark);
  const brand=el('div','CineMATE','player-cover-brand');cover.append(brand);
  const button=el('button','▶','player-cover-play');button.type='button';button.setAttribute('aria-label','Reproducir '+m.title);
@@ -689,7 +690,7 @@ function preparePoster(url,priority='auto'){
 const heroBackdrops=new Map(),heroBackdropRequests=new Map();let heroBackdropsDisabled=false;
 function heroArtKey(m){return JSON.stringify([String(m.id),m.title,m.year,m.director])}
 function storedWideArt(m){const u=https(m?.backdrop);return u&&u.hostname==='image.tmdb.org'&&/^\/t\/p\/w1280\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(u.pathname)?u.href:''}
-function wideArt(m){return storedWideArt(m)||heroBackdrops.get(heroArtKey(m))||''}
+function wideArt(m){return (m.id==='editorial-isidro-velazquez-2010'&&https(m.backdrop)?.href==='https://cinemateca.pages.dev/isidro-portada.webp'?m.backdrop:'')||storedWideArt(m)||heroBackdrops.get(heroArtKey(m))||''}
 function markTMDB(){const credits=$('tmdbCredits');if(credits)credits.hidden=false}
 function creditCatalogArt(list){if(list.some(m=>https(m.poster)?.hostname==='image.tmdb.org'||storedWideArt(m)||movieCast(m).some(a=>a.photo)))markTMDB()}
 function setHeroArt(img,m,wide=''){
@@ -721,7 +722,7 @@ function refreshHeroBackdrop(){
  if(wide&&img&&img.dataset.cmHeroKey===heroArtKey(m)&&img.hidden&&(!img.getAttribute('src')||(img.complete&&!img.naturalWidth)))setHeroArt(img,m,wide);
 }
 function requestHeroBackdrop(m){
- if(m.collectionPath)return;
+ if(m.collectionPath||m.id==='editorial-isidro-velazquez-2010'&&wideArt(m))return;
  const key=heroArtKey(m);
  if(storedWideArt(m)||heroBackdropsDisabled||heroBackdropRequests.has(key))return;
  const task=(async()=>{
