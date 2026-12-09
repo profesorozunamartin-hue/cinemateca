@@ -23,7 +23,39 @@ function script(url,ready,timeout=10000){return new Promise((resolve,reject)=>{i
 function getHls(){if(!hlsLib)hlsLib=script('https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js',()=>!!window.Hls).then(()=>{if(!window.Hls)throw Error('HLS no disponible');return window.Hls}).catch(e=>{hlsLib=null;throw e});return hlsLib}
 function getYT(){if(window.YT?.Player)return Promise.resolve(window.YT);if(!ytLib)ytLib=new Promise((resolve,reject)=>{let timer=setTimeout(()=>{ytLib=null;reject(Error('YouTube no disponible'))},10000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);resolve(window.YT)};const s=el('script');s.src='https://www.youtube.com/iframe_api';s.async=true;s.onerror=()=>{clearTimeout(timer);s.remove();ytLib=null;reject(Error('YouTube no disponible'))};document.head.append(s)});return ytLib}
 function success(token,active=true){if(token!==generation)return;clearTimeout(playerTimer);loading.hidden=true;cover.hidden=true;error.hidden=true;playing=active;updateBar();showRemote()}
-function fail(token,c,detail=''){if(token!==generation)return;generation++;clear();loading.hidden=true;cover.hidden=true;error.hidden=false;$('tvErrorText').textContent=c.id==='hiox-gelatina'?(detail||'Buscando la próxima transmisión en vivo de Gelatina…'):'El canal no está disponible en este momento.'+(c.id==='magic-kids'&&detail?' ('+detail+')':'');updateBar();if(c.id==='hiox-gelatina'){const next=generation;gelatinaTimer=setTimeout(()=>{if(power&&selected.id===c.id&&next===generation)start()},90000)}}
+function fail(token,c,detail=''){if(token!==generation)return;generation++;clear();loading.hidden=true;cover.hidden=true;error.hidden=false;$('tvErrorText').textContent=c.id==='hiox-gelatina'?(detail||'Buscando la próxima transmisión en vivo de Gelatina…'):'El canal no está disponible en este momento.'+(c.id==='magic-kids'&&detail?' ('+detail+')':'');updateBar();if(c.id==='hiox-gelatina'){const next=generation;gelatinaTimer=setTimeout(()=>{if(power&&selected.id===c.id&&next===generation)start()},90000)};if(c.id!=='magic-kids'&&!c.linear&&!c.hls)void superviseFailure(c,generation,detail)}
+
+// Failure-only enhancement: no request, timer or source change while playback succeeds.
+const supervisorTried=new Map();
+async function superviseFailure(c,failedGeneration,detail){
+ const current=()=>power&&generation===failedGeneration&&selected.id===c.id&&!error.hidden;
+ if(!current())return;
+ const blocked=/no permite insertar|solo.*youtube|reproducci[oó]n integrada/i.test(detail);
+ let message=blocked?c.name+': esta emisión no permite reproducción en CineMATE.':c.name+': señal temporalmente no disponible.';
+ const text=$('tvErrorText');
+ text.textContent=message+' Buscaremos una nueva emisión.';
+ // Preserve Gelatina's existing retry; add retries only for other failed external YouTube channels.
+ if(c.id!=='hiox-gelatina')gelatinaTimer=setTimeout(()=>{if(current())start()},120000);
+ try{
+  const r=await fetch('/api/tv-supervisor?id='+encodeURIComponent(c.id),{signal:AbortSignal.timeout(10000)});
+  if(!r.ok||!current())return;
+  const x=await r.json();if(!current())return;
+  const age=Date.now()-Date.parse(x.checkedAt||'');
+  if(!(age>=0&&age<45*60000))return;
+  if(x.status==='upcoming'&&Date.parse(x.nextAt)>Date.now()){
+   const when=new Intl.DateTimeFormat('es-AR',{timeZone:'America/Argentina/Buenos_Aires',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(new Date(x.nextAt));
+   text.textContent=c.name+' · Próxima emisión anunciada: '+when+' (hora argentina). CineMATE volverá a comprobar la señal.';return;
+  }
+  if(blocked||x.status==='embedding_disabled'){text.textContent=c.name+': esta emisión no permite reproducción integrada. Buscaremos la próxima señal disponible.';return}
+  if(x.status==='ended'||x.status==='offline')text.textContent=c.name+': la emisión consultada terminó o está fuera del aire. No hay un próximo horario confirmado. Volveremos a comprobar la señal.';
+  else if(x.status==='live_metadata')text.textContent=c.name+': se detectó una transmisión, pero no se pudo reproducir. Volveremos a intentarlo.';
+  else text.textContent=c.name+': no pudimos confirmar una señal disponible. No hay un próximo horario confirmado. Volveremos a comprobarla.';
+  const last=supervisorTried.get(c.id);
+  if(x.status==='live_metadata'&&age<180000&&c.channel&&x.channelId===c.channel&&/^[A-Za-z0-9_-]{11}$/.test(x.video||'')&&x.video!==c.video&&x.video!==live[c.id]?.video&&(!last||last.video!==x.video||Date.now()-last.at>300000)){
+   supervisorTried.set(c.id,{video:x.video,at:Date.now()});error.hidden=true;loading.hidden=false;youtube({...c,video:x.video},++generation);
+  }
+ }catch(_){}
+}
 function timeLimit(token,c,fallback){clearTimeout(playerTimer);playerTimer=setTimeout(()=>{if(token!==generation)return;fallback?fallback():fail(token,c)},20000)}
 async function gelatina(c,token){
  let data=null;
@@ -38,7 +70,7 @@ async function gelatina(c,token){
 async function youtube(c,token,useDirect=true){
  if(token!==generation)return;clear();loading.hidden=false;if(!c.channel&&!c.video){fail(token,c);return}
  const entry=live[c.id],age=Date.now()-Date.parse(entry?.checkedAt||''),video=/^[A-Za-z0-9_-]{11}$/.test(c.video||'')?c.video:(useDirect&&age>=0&&age<90*60*1000&&/^[A-Za-z0-9_-]{11}$/.test(entry?.video||'')?entry.video:'');
- let failed=false;const retry=()=>{if(token!==generation||failed)return;failed=true;if(video&&!c.video&&c.channel)youtube(c,++generation,false);else fail(token,c)};
+ let failed=false;const retry=(reason='')=>{if(token!==generation||failed)return;failed=true;if(video&&!c.video&&c.channel)youtube(c,++generation,false);else fail(token,c,reason)};
  const iframe=el('iframe'),src=new URL(video?'https://www.youtube.com/embed/'+video:'https://www.youtube.com/embed/live_stream');
  if(!video)src.searchParams.set('channel',c.channel);for(const [k,v] of Object.entries({autoplay:'1',playsinline:'1',fs:'0',enablejsapi:'1',origin:location.origin,mute:muted||!volume?'1':'0'}))src.searchParams.set(k,v);
  iframe.src=src.href;iframe.title=c.name+' en vivo';iframe.allow='autoplay; encrypted-media; picture-in-picture';iframe.allowFullscreen=false;iframe.referrerPolicy='strict-origin-when-cross-origin';media.append(iframe);timeLimit(token,c,retry);
@@ -46,7 +78,7 @@ async function youtube(c,token,useDirect=true){
  onReady:e=>{if(token!==generation)return;yt=e.target;applyAudio();loading.hidden=true;try{e.target.playVideo()}catch(_){}},
  onAutoplayBlocked:()=>{if(token!==generation)return;loading.hidden=true;if(!muted&&volume>0){audioBlocked=true;muted=true;applyAudio();try{yt?.playVideo()}catch(_){}return}clearTimeout(playerTimer)},
  onStateChange:e=>{if(token!==generation)return;if(e.data===YT.PlayerState.PLAYING)success(token,true);else if(e.data===YT.PlayerState.PAUSED){playing=false;updateBar()}else if(e.data===YT.PlayerState.ENDED)retry()},
- onError:e=>{if(c.id==='hiox-gelatina'&&[101,150].includes(e.data)){fail(token,c,'YouTube no permite insertar esta emisión. Se buscará la próxima.');return}retry()}
+ onError:e=>{if(c.id==='hiox-gelatina'&&[101,150].includes(e.data)){fail(token,c,'YouTube no permite insertar esta emisión. Se buscará la próxima.');return}retry([101,150].includes(e.data)?'YouTube no permite insertar esta emisión.':'')}
  }})}catch(_){retry()}
 }
 async function stream(c,token){const v=el('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';v.muted=muted||!volume;v.volume=volume/100;media.append(v);let failed=false;const fallback=()=>{if(token!==generation||failed)return;failed=true;c.channel?youtube(c,++generation):fail(token,c)};v.addEventListener('playing',()=>success(token),{once:true});v.addEventListener('loadedmetadata',()=>{if(token!==generation)return;loading.hidden=true;v.play().catch(e=>{if(token===generation&&e.name==='NotAllowedError')clearTimeout(playerTimer)})},{once:true});v.addEventListener('error',fallback,{once:true});timeLimit(token,c,fallback);try{if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls;v.play().catch(()=>{});return}const Hls=await getHls();if(token!==generation||failed)return;if(!Hls.isSupported()){fallback();return}hls=new Hls({enableWorker:true,lowLatencyMode:true,maxBufferLength:12,backBufferLength:20});hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fallback()});hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===generation)v.play().catch(()=>{})});hls.loadSource(c.hls);hls.attachMedia(v)}catch(_){fallback()}}

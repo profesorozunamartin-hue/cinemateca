@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {classify,playerData,inspectChannel} from '../functions/_data/tv-supervisor.js';
+const c={id:'demo',channel:'UC'+'a'.repeat(22)}, video='abcdefghijk', now=Date.parse('2026-12-09T23:00:00Z');
+const data=(details={},broadcast={},status={})=>({videoDetails:{videoId:video,channelId:c.channel,...details},microformat:{playerMicroformatRenderer:{liveBroadcastDetails:broadcast}},playabilityStatus:{status:'OK',...status}});
+test('metadata is not proof of browser playback',()=>assert.equal(classify(c,data({isLiveNow:true}),now).status,'live_metadata'));
+test('unrelated uploader rejected',()=>assert.equal(classify(c,data({channelId:'other',isLiveNow:true}),now).status,'unknown'));
+test('embedding forbidden',()=>assert.equal(classify(c,data({isLiveNow:true},{},{playableInEmbed:false}),now).status,'embedding_disabled'));
+test('future scheduled start',()=>assert.equal(classify(c,data({isUpcoming:true},{startTimestamp:'2026-12-10T01:00:00Z'},{status:'LIVE_STREAM_OFFLINE'}),now).nextAt,'2026-12-10T01:00:00.000Z'));
+test('ended vs unknown',()=>{assert.equal(classify(c,data({},{endTimestamp:'2026-12-09T21:00:00Z'}),now).status,'ended');assert.equal(classify(c,data(),now).status,'unknown')});
+test('Magic Kids excluded before any fetch',async()=>assert.equal((await inspectChannel({id:'magic-kids'},()=>{throw Error('must not fetch')})).status,'excluded'));
+test('parse metadata',()=>assert.deepEqual(playerData('var ytInitialPlayerResponse = '+JSON.stringify(data())+';'),data()));
