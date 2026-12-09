@@ -79,7 +79,7 @@ function loadSearchSeries(){
  fetch('/series-data.json',{cache:'no-cache',signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Series');return r.json()}).then(data=>{
   if(!Array.isArray(data.series))throw Error('Series');
   const map=new Map([[searchPuntero.slug,searchPuntero]]);
-  for(const item of data.series){if(item&&typeof item.title==='string'&&/^[a-z0-9-]{1,150}$/i.test(item.slug||'')&&item.playlist&&Number.isInteger(item.count)&&item.count>0&&!map.has(item.slug))map.set(item.slug,item)}
+  for(const item of data.series){if(item&&typeof item.title==='string'&&/^[a-z0-9-]{1,150}$/i.test(item.slug||'')&&(item.playlist||(item.directEpisodes===true&&Array.isArray(item.episodes)&&item.episodes.length===item.count&&item.episodes.every(e=>/^[\w-]{11}$/.test(e?.id||''))))&&Number.isInteger(item.count)&&item.count>0&&!map.has(item.slug))map.set(item.slug,item)}
   searchableSeries=window.CineMATESeasons?.collapse([...map.values()])||[...map.values()];seriesSearchState='ready';
  }).catch(()=>{seriesSearchState='error'}).finally(()=>{clearTimeout(timer);if(!$('searchPanel').hidden)render();else insertHomeSeries()});
 }
