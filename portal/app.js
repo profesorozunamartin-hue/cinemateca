@@ -69,7 +69,7 @@ function makePlayerCover(m,p,offset){
 function filmPath(m){const slug=normalize([m.title,m.year].filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,100).replace(/-+$/,'')||'pelicula';return '/pelicula/'+slug+'--'+encodeURIComponent(String(m.id))}
 function routeId(){const match=location.pathname.match(/^\/pelicula\/([^/]+)\/?$/);if(!match)return null;const part=match[1],cut=part.lastIndexOf('--');if(cut<0)return '';try{return decodeURIComponent(part.slice(cut+2))}catch{return ''}}
 let searchType='todo';
-const searchTypes=['todo','peliculas','series','actores'];
+const searchTypes=['todo','peliculas','series','infantil','documentales','actores'];
 const searchPuntero={slug:'el-puntero',title:'El puntero',year:2011,count:39,country:'Argentina',genre:'Drama político',publisher:'eltrece',poster:'https://www.eltrecetv.com.ar/resizer/v2/el-puntero-3NHJTBVVRFAIPOOBQ23DCBZ4ZQ.jpg?auth=12fd87f4b69a94f7fe25f1b928cc9a92f68dabdddb254a3cf6ce6c3d8fb94897&width=767'};
 let searchableSeries=[searchPuntero],seriesSearchState='idle';
 function loadSearchSeries(){
@@ -365,6 +365,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
 
 // All home content uses the same lazy-loading shelf and bounded discovery engine.
 let homeCollectionData={items:[],card:null};
+let homeCollectionState='loading';
 const homeExtraSamples=new Map(),homeExtraOrder=randomSample(['__series_ar','__infantil','__series_int','__documentales'],4);
 function extraGroup(key,label,type,items,card){
  return {key,label,type,movies:items,card};
@@ -428,8 +429,10 @@ function insertHomeSeries(){
 }
 window.addEventListener('cinemate:home-collections',e=>{
  const d=e.detail;if(!Array.isArray(d?.items)||typeof d.card!=='function')return;
- homeCollectionData={items:d.items,card:d.card};insertHomeSeries();
+ homeCollectionData={items:d.items,card:d.card};homeCollectionState='ready';if(!$('searchPanel').hidden)render();else insertHomeSeries();
 });
+
+window.addEventListener('cinemate:home-collections-error',()=>{homeCollectionState='error';if(!$('searchPanel').hidden)render()});
 
 // A bounded rolling discovery window, below the complete editorial catalog.
 // No new catalog requests; discard only extra rows that have left the viewport.
@@ -529,6 +532,28 @@ window.addEventListener('scroll',()=>{
   if(discoveryVisible(state)&&state.marker.getBoundingClientRect().top<window.innerHeight+240)extendDiscovery(state);
  });
 },{passive:true});
+function renderCollectionSearch(q){
+ const terms=searchText(q).split(/\s+/).filter(Boolean),query=searchText(q);
+ let total=0;
+ for(const [type,label] of [['infantil','Infantil'],['documentales','Documentales']]){
+  const section=$('searchCollection-'+type),grid=$('searchCollectionGrid-'+type),note=$('searchCollectionNotice-'+type);
+  if(!section||!grid||!note)continue;
+  grid.replaceChildren();note.replaceChildren();
+  const enabled=searchType==='todo'||searchType===type;
+  section.hidden=!enabled;if(!enabled)continue;
+  const rank=s=>{const title=searchText(s.title);return title===query?0:title.startsWith(query)?1:title.includes(query)?2:3};
+  let list=homeCollectionData.items.filter(s=>s.section===type&&terms.every(t=>searchText([s.title,s.year,s.genre,s.network,s.publisher,s.synopsis,s.director].filter(Boolean).join(' ')).includes(t)));
+  list.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title,'es'));
+  if(!q&&searchType==='todo')list=list.slice(0,12);
+  if(homeCollectionState==='loading')note.textContent='Cargando '+label.toLowerCase()+'…';
+  if(homeCollectionState==='error'){note.append(document.createTextNode('No se pudo cargar esta sección. '));const retry=el('button','Reintentar','shelf-all');retry.type='button';retry.onclick=()=>location.reload();note.append(retry)}
+  if(!list.length&&homeCollectionState==='ready'&&searchType===type)note.textContent='No encontramos títulos que coincidan con la búsqueda.';
+  if(homeCollectionData.card){const frag=document.createDocumentFragment();for(const item of list)frag.append(homeCollectionData.card(item));grid.append(frag)}
+  section.hidden=!list.length&&!note.textContent;
+  total+=list.length;
+ }
+ return total;
+}
 function renderSearch(){
  const q=$('search').value.trim(),source=pendingCatalog?.movies||movies,grid=$('grid');
  const filmsHeading=$('searchFilmsHeading');
@@ -539,7 +564,7 @@ function renderSearch(){
  $('genreLabel').textContent='Géneros';for(const b of $('genreMenu').children)b.setAttribute('aria-pressed',String(b.dataset.genre===''));
  const showActors=(searchType==='todo'||searchType==='actores')&&(!!q||searchType==='actores');
  const actors=renderActorMatches(source,showActors?q:'',showActors&&searchType==='actores'&&!q)||0;
- const seriesCount=renderSeriesSearch(q);
+ const seriesCount=renderSeriesSearch(q),collectionCount=renderCollectionSearch(q);
  let list=searchType==='todo'||searchType==='peliculas'?source.filter(m=>matchesSearch(m,q)):[];
  if(!q&&searchType==='todo')list=list.slice(-12).reverse();
  else list.sort((a,b)=>a.title.localeCompare(b.title,'es'));
@@ -548,12 +573,13 @@ function renderSearch(){
  const includeFilms=searchType==='todo'||searchType==='peliculas',includeSeries=searchType==='todo'||searchType==='series',includeActors=searchType==='todo'||searchType==='actores';
  const movieLoading=!catalogReady&&(includeFilms||includeActors)&&$('retry').hidden;
  const seriesLoading=includeSeries&&seriesSearchState==='loading';
- const total=list.length+actors+seriesCount;
+ const includeCollections=['todo','infantil','documentales'].includes(searchType),collectionsPending=includeCollections&&homeCollectionState!=='ready';
+ const total=list.length+actors+seriesCount+collectionCount;
  if(!catalogReady&&(includeFilms||includeActors)){
   $('catalogState').hidden=false;if(movieLoading)$('status').textContent='Cargando películas y repartos…';
  }else{
-  $('retry').hidden=true;$('catalogState').hidden=total>0||seriesLoading||(includeSeries&&seriesSearchState==='error');
-  $('status').textContent=total?'':q?'No encontramos coincidencias. Probá con otro nombre o título.':searchType==='actores'?'Todavía no hay repartos disponibles.':searchType==='series'?'No hay series disponibles.':'No hay películas disponibles.';
+  $('retry').hidden=true;$('catalogState').hidden=total>0||seriesLoading||collectionsPending||(includeSeries&&seriesSearchState==='error');
+  $('status').textContent=total?'':q?'No encontramos coincidencias. Probá con otro nombre o título.':searchType==='actores'?'Todavía no hay repartos disponibles.':searchType==='series'?'No hay series disponibles.':includeCollections?'No hay títulos disponibles.':'No hay películas disponibles.';
  }
  for(const m of list)grid.append(filmCard(m));
 }
@@ -563,6 +589,7 @@ function render(){
  if(rowObserver)rowObserver.disconnect();
  if(!$('searchPanel').hidden){if(shelfObserver)shelfObserver.disconnect();if(shelfPreloadObserver)shelfPreloadObserver.disconnect();renderSearch();return}
  $('searchFilmsHeading').hidden=true;$('seriesMatches').hidden=true;$('seriesSearchGrid').replaceChildren();
+ for(const type of ['infantil','documentales']){const section=$('searchCollection-'+type),grid=$('searchCollectionGrid-'+type);if(section)section.hidden=true;if(grid)grid.replaceChildren()}
  setupShelfObserver();
  rowObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
  const q='',g=selectedGenre;
@@ -813,7 +840,7 @@ function setSearchOpen(open,focus=true){
  $('searchPanel').hidden=!open;
  document.body.classList.toggle('cm-search-view',open);
  $('searchToggle').setAttribute('aria-expanded',String(open));
- $('searchToggle').setAttribute('aria-label',open?'Cerrar búsqueda':'Buscar películas, series y actores');
+ $('searchToggle').setAttribute('aria-label',open?'Cerrar búsqueda':'Buscar en todo CineMATE');
  if(open){closeGenreMenu();document.title='Buscar | CineMATE';if(focus)$('search').focus({preventScroll:true})}
  else if(wasOpen){
   document.body.classList.remove('catalog-filtered');
