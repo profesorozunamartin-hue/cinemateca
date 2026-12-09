@@ -667,7 +667,7 @@ const FILMS=[
   "genre": "Acción, Comedia, Romance, Artes marciales",
   "duration": 121,
   "synopsis": "Una joven taiwanesa encuentra una botella con un mensaje de amor y viaja a Hong Kong en busca de su destinatario. Allí conoce a un empresario experto en artes marciales, cuya vida cambiará con su llegada.",
-  "poster": "https://i.ytimg.com/vi/A2Z7bon96vY/hqdefault.jpg",
+  "poster": "https://i.pinimg.com/736x/f0/51/61/f05161f2cf2d81dbb307ea1c3b58c6e8.jpg",
   "url": "https://www.youtube.com/watch?v=A2Z7bon96vY",
   "rightsSource": "https://www.youtube.com/watch?v=A2Z7bon96vY",
   "castNames": [
