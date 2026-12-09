@@ -627,6 +627,35 @@ const FILMS=[
   "order": 0,
   "playerCover": true,
   "published": true
+},
+{
+  "id": "editorial-odessa-1974",
+  "title": "El archivo de Odessa",
+  "year": "1974",
+  "original": "The Odessa File",
+  "director": "Ronald Neame",
+  "genre": "Suspenso, Drama, Espionaje",
+  "duration": 123,
+  "synopsis": "En la Alemania de 1963, un periodista encuentra el diario de un sobreviviente del Holocausto. Su investigación lo conduce a una organización clandestina que protege a antiguos miembros de las SS y lo enfrenta a un criminal de guerra que vive bajo una identidad falsa.",
+  "poster": "https://pics.filmaffinity.com/the_odessa_file-812196692-large.jpg",
+  "url": "https://ok.ru/video/2620222540470",
+  "rightsSource": "https://ok.ru/video/2620222540470",
+  "castNames": [
+    "Jon Voight",
+    "Maximilian Schell",
+    "Maria Schell",
+    "Mary Tamm",
+    "Derek Jacobi",
+    "Peter Jeffrey",
+    "Klaus Löwitsch"
+  ],
+  "provider": "okru",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true
 }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
