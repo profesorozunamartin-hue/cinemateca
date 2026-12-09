@@ -7,11 +7,13 @@ function makePage(template, data, m, fresh=false){
  const title=m?m.title+(m.year?' ('+m.year+')':'')+' | CineMATE':'Película no disponible | CineMATE';
  const description=m?String(m.synopsis||[m.year,m.director,m.genre].filter(Boolean).join(' · ')||'Disponible en CineMATE.'):'Consultá el catálogo de CineMATE.';
  const image=previewImage(m?.poster||m?.backdrop);
- const url=m?SITE+filmPath(m)+(fresh?'?v=2':''):SITE;
+ const isIsidro=m?.id==='editorial-isidro-velazquez-2010';
+ const url=m?SITE+filmPath(m)+(isIsidro?'?v=3':fresh?'?v=2':''):SITE;
  const video=m?.provider==='youtube'?String(m.url||'').match(/[?&]v=([\w-]{11})(?:&|$)/)?.[1]:'';
  const thumb=video?'https://i.ytimg.com/vi/'+video+'/hqdefault.jpg':'';
- const primary=m?.poster||m?.backdrop||thumb||image;
- let html=shareMeta(template,{title,description,image:primary,url,type:m?'video.movie':'website',fallbackImages:[m?.backdrop,thumb]});
+ const primary=(isIsidro?m?.backdrop:null)||m?.poster||m?.backdrop||thumb||image;
+ let html=shareMeta(template,{title,description,image:primary,url,type:m?'video.movie':'website',fallbackImages:isIsidro?[m?.poster,thumb]:[m?.backdrop,thumb]});
+ if(isIsidro&&primary===SITE+'/isidro-portada.webp')html=html.replace(/(<meta property="og:image:secure_url"[^>]*>)/, '$1\n<meta property="og:image:type" content="image/webp">\n<meta property="og:image:width" content="1600">\n<meta property="og:image:height" content="900">');
  if(!m)html=html.replace('</head>','<meta name="robots" content="noindex"></head>');
  html=html.replace('<body class="cinema">','<body class="cinema film-detail">');
  if(data){const json=JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');html=html.replace('</body>',()=>'<script type="application/json" id="filmCatalog">'+json+'</script></body>')}
