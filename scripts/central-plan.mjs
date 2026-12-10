@@ -11,7 +11,10 @@ const activation=Date.parse(config.activationDate+'T00:00:00-03:00');
 if(!/^\d{4}-\d{2}-\d{2}$/.test(config.activationDate||'')||!Number.isFinite(activation)||activation!==dayStart(activation))throw Error('Fecha de activación inválida');
 const from=Math.max(activation,dayStart(now));
 if(!state.rows?.length&&activation<dayStart(now))throw Error('Primera publicación requiere fecha de activación de hoy o posterior');
-const result=plan({config,inventory,checks:health.checks||{},state,from,now,outcomes:outcomes.slots||{}});
+const autoMissed={...(state.autoMissed||{})};
+for(const r of state.rows||[]){if(r.program?.seriesId&&r.start<=now&&now<r.end&&health.checks?.[r.program.id]?.status==='blocked')autoMissed[r.id]='missed'}
+const result=plan({config,inventory,checks:health.checks||{},state,from,now,outcomes:{...autoMissed,...(outcomes.slots||{})}});
+result.autoMissed=autoMissed;
 const publicPlan={version:result.version,channel:result.channel,from:result.from,to:result.to,rows:result.rows};
 await write('config/central-state.json',result);
 await write('portal/central-plan.json',publicPlan);
