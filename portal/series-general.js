@@ -175,13 +175,14 @@
 
   // Opt-in pilot: do not alter any other series or playlist player.
   const continuousPilot=direct&&slug==='chisme-corporativo';
-  let transitionTimer=null,transitionPanel=null,transitionAuto=true;
+  let transitionTimer=null,transitionPanel=null,transitionAuto=true,pilotPoll=null,pilotWait=null,pilotStatus=null,pilotControls=null;
   if(continuousPilot){try{transitionAuto=localStorage.getItem('cm-next-episode')!=='off';}catch(_){}}
   function clearTransition(){
     if(transitionTimer!==null){clearInterval(transitionTimer);transitionTimer=null;}
     if(transitionPanel){transitionPanel.remove();transitionPanel=null;}
   }
   function disposePilotPlayer(){
+    clearInterval(pilotPoll);pilotPoll=null;clearTimeout(pilotWait);pilotWait=null;
     generation++;ready=false;
     if(player){try{player.destroy();}catch(_){}player=null;}
   }
@@ -191,6 +192,7 @@
     const following=i+1<buttons.length?i+1:null;
     disposePilotPlayer();
     const screen=el('screen');
+    pilotMessage(failed?'Episodio no disponible':'Episodio finalizado');
     // Remove the ended iframe rather than overlaying YouTube controls.
     if(document.fullscreenElement===screen||screen.contains(document.fullscreenElement)){
       try{document.exitFullscreen()?.catch(()=>{});}catch(_){}
@@ -234,28 +236,64 @@
     panel.append(mate,label,heading,status,actions);if(following!==null)panel.append(toggleLabel);
     screen.replaceChildren(panel);countdown();
   }
+  function pilotMessage(message){if(pilotStatus)pilotStatus.textContent=message;}
+  if(continuousPilot){
+    pilotControls=document.createElement('div');
+    pilotControls.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;color:var(--muted);font-size:13px';
+    pilotStatus=document.createElement('span');pilotStatus.setAttribute('role','status');
+    const advance=document.createElement('button');advance.type='button';advance.textContent='Siguiente episodio ›';advance.style.cssText='padding:8px 14px;border-radius:6px;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer';
+    advance.onclick=()=>{if(selected+1<buttons.length)openEpisode(selected+1);};
+    pilotControls.append(pilotStatus,advance);el('screen').after(pilotControls);
+  }
   function attachPilot(frame,i,token){
-    apiReady.then(ok=>{
-      if(!ok||token!==generation||!frame.isConnected)return;
+    // Wait for the API itself, not for a promise that may already have timed out.
+    const started=Date.now();
+    function connect(){
+      if(token!==generation||!frame.isConnected)return;
+      if(!window.YT?.Player){
+        if(Date.now()-started<15000){pilotWait=setTimeout(connect,250);return;}
+        pilotMessage('Continuidad automática no disponible. Podés avanzar manualmente.');
+        try{frame.src=frame.src.replace('autoplay=0','autoplay=1');}catch(_){}
+        return;
+      }
+      const failed=()=>{if(token===generation){pilotMessage('No se pudo conectar la continuidad. Usá el botón Siguiente episodio.');}};
       try{
-        player=new YT.Player(frame,{events:{
-          onReady:()=>{if(token===generation)ready=true;},
-          onStateChange:e=>{if(token===generation&&e.data===0)showEpisodeTransition(i,token);},
+        player=new window.YT.Player(frame.id,{events:{
+          onReady:e=>{
+            if(token!==generation)return;
+            clearTimeout(pilotWait);pilotWait=null;ready=true;
+            pilotMessage('Continuidad automática disponible');
+            // Independent confirmation of ENDED in case the event is missed.
+            pilotPoll=setInterval(()=>{
+              if(token!==generation)return;
+              try{if(e.target.getPlayerState()===0)showEpisodeTransition(i,token);}catch(_){}
+            },500);
+            try{e.target.playVideo();}catch(_){}
+          },
+          onStateChange:e=>{
+            if(token!==generation)return;
+            if(e.data===0){showEpisodeTransition(i,token);return;}
+            if(e.data===1)pilotMessage('Continuidad automática disponible');
+          },
           onError:()=>{if(token===generation)showEpisodeTransition(i,token,true);},
-          onAutoplayBlocked:()=>{if(token===generation)el('watchTitle').textContent=series.title+' · '+episodeLabel(i)+' · Presioná reproducir';}
+          onAutoplayBlocked:()=>{if(token===generation)pilotMessage('Presioná reproducir en el video para comenzar.');}
         }});
-      }catch(_){/* The regular embedded player remains available. */}
-    });
+        pilotWait=setTimeout(()=>{if(token===generation&&!ready){failed();try{player?.destroy();}catch(_){}player=null;const fallback=document.createElement('iframe');fallback.src='https://www.youtube.com/embed/'+data.episodes[i].id+'?autoplay=1&playsinline=1';fallback.title=series.title+' · '+episodeLabel(i);fallback.allow=frame.allow;fallback.allowFullscreen=true;fallback.referrerPolicy='strict-origin-when-cross-origin';generation++;el('screen').replaceChildren(fallback);}},12000);
+      }catch(_){failed();frame.src=frame.src.replace('autoplay=0','autoplay=1');}
+    }
+    pilotMessage('Conectando reproducción continua…');
+    connect();
   }
   function openEpisode(i){
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
     stopThumbProbe();
-    if(continuousPilot){clearTransition();disposePilotPlayer();}
+    if(continuousPilot){clearTransition();disposePilotPlayer();pilotControls.lastElementChild.disabled=i+1>=buttons.length;}
     mark(i);
     el('hero').hidden=true;el('player').hidden=false;
     if(direct){
       const frame=document.createElement('iframe'),id=data.episodes[i].id;
-      frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1'+(continuousPilot?'&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');
+      if(continuousPilot)frame.id='cm-pilot-player-'+generation;
+      frame.src='https://www.youtube.com/embed/'+id+'?autoplay='+(continuousPilot?'0':'1')+'&playsinline=1'+(continuousPilot?'&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');
       frame.title=series.title+' · '+episodeLabel(i);
       frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
       frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
@@ -288,7 +326,7 @@
   }
   el('playSeries').addEventListener('click',()=>openEpisode(selected));
   el('close').addEventListener('click',()=>{
-    if(continuousPilot)clearTransition();
+    if(continuousPilot){clearTransition();clearInterval(pilotPoll);pilotPoll=null;clearTimeout(pilotWait);pilotWait=null;}
     generation++;ready=false;
     if(player){try{player.destroy();}catch(_){}player=null;}
     el('screen').replaceChildren();el('player').hidden=true;el('hero').hidden=false;
