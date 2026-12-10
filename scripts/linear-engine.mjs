@@ -9,7 +9,7 @@ const sort=(p,seed)=>[...p].sort((a,b)=>hash(seed+'|'+a.id)-hash(seed+'|'+b.id)|
 const arr=x=>Array.isArray(x)?x:[];
 const matches=(p,r)=>!p.seriesId&&(!r.kinds?.length||r.kinds.includes(p.kind))&&(!r.genres?.length||r.genres.some(g=>p.tags.includes(norm(g))))&&(!r.familyOnly||p.familySafe===true);
 function media(p){if(p.video&&/^[A-Za-z0-9_-]{11}$/.test(p.video))return 'yt:'+p.video;if(typeof p.url==='string'&&/^https:\/\/[^ ]+$/i.test(p.url))return 'url:'+p.url;return ''}
-function unique(p){return p.workId?'work:'+p.workId:p.seriesId?'episode:'+p.seriesId+':'+p.season+':'+p.episode:p.kind==='film'?'film:'+norm(p.title)+':'+String(p.year||''):media(p)}
+function unique(p){return p.seriesId?'episode:'+p.seriesId+':'+p.season+':'+p.episode:p.workId?'work:'+p.workId:p.kind==='film'?'film:'+norm(p.title)+':'+String(p.year||''):media(p)}
 export function normalizeInventory(items,checks={}){
  const out=[],ids=new Set(),sources=new Set(),episodes=new Set();
  for(const raw of arr(items)){
@@ -29,9 +29,11 @@ export function normalizeInventory(items,checks={}){
 function validate(config){
  if(!config||typeof config.id!=='string'||!config.id||!Number.isInteger(config.horizonDays)||config.horizonDays<1||config.horizonDays>31)throw Error('Configuración de canal inválida');
  const ids=new Set();for(const r of arr(config.rules)){if(!r.id||ids.has(r.id))throw Error('Regla duplicada');ids.add(r.id);if(!['random','series','filler'].includes(r.mode)||clock(r.start)>=clock(r.end)||!arr(r.days).length||r.days.some(d=>!Number.isInteger(d)||d<0||d>6))throw Error('Regla inválida: '+r.id);if(r.mode==='series'&&!arr(r.seriesIds).length)throw Error('Falta seleccionar series: '+r.id)}
- for(let d=0;d<7;d++){let end=0;for(const r of arr(config.rules).filter(r=>r.days.includes(d)).sort((a,b)=>clock(a.start)-clock(b.start))){if(clock(r.start)<end)throw Error('Horarios superpuestos: '+r.id);end=clock(r.end)}}
+ for(let w=1;w<=2;w++)for(let d=0;d<7;d++){let end=0;for(const r of arr(config.rules).filter(r=>r.days.includes(d)&&(!r.weeks?.length||r.weeks.includes(w))).sort((a,b)=>clock(a.start)-clock(b.start))){if(clock(r.start)<end)throw Error('Horarios superpuestos: '+r.id);end=clock(r.end)}}
 }
-function windows(config,t){const d=dayOf(t),out=[];let last=0;for(const r of arr(config.rules).filter(r=>r.days.includes(d)).sort((a,b)=>clock(a.start)-clock(b.start))){const a=clock(r.start),b=clock(r.end);if(a>last)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:a});out.push({...r,start:a,end:b});last=b}if(last<1440)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:1440});return out}
+const cycleWeek=(config,t)=>((Math.floor((dayStart(t)-Date.parse((config.cycleAnchor||'2026-12-07')+'T00:00:00-03:00'))/(7*DAY))%2)+2)%2+1;
+const activeRule=(r,config,t)=>r.days.includes(dayOf(t))&&(!r.weeks?.length||r.weeks.includes(cycleWeek(config,t)));
+function windows(config,t){const d=dayOf(t),out=[];let last=0;for(const r of arr(config.rules).filter(r=>activeRule(r,config,t)).sort((a,b)=>clock(a.start)-clock(b.start))){const a=clock(r.start),b=clock(r.end);if(a>last)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:a});out.push({...r,start:a,end:b});last=b}if(last<1440)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:1440});return out}
 const fillerKinds=new Set(['promo','ident','ad','short','reserve']);
 const seenAt=(memory,key)=>Number(memory.recent[key]||-Infinity);
 function snapshot(p){const {id,title,kind,seconds,genre,tags,seriesId,season,episode,video,url,source,license,publisher,workId,familySafe,year}=p;return {id,title,kind,seconds,genre:genre||tags.join(', '),tags,seriesId,season,episode,video,url,source,license,publisher,workId,familySafe,year}}
@@ -74,7 +76,14 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
    }else if(next){incidents.push({at:start,ruleId:r.id,id:next.id,detail:checks[next.id]?.status==='blocked'?'Episodio pendiente: fuente bloqueada':'Episodio pendiente: duración o clasificación incompatible'})}
     fillWindow(rows,eligible,r,start,stop,used,config);continue;
    }
-   if(r.mode==='random'){while(start<stop){const room=Math.floor((stop-start)/1000),p=sort(eligible.filter(p=>matches(p,r)&&!fillerKinds.has(p.kind)&&p.seconds<=room&&seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY),config.id+'|'+start)[0];if(!p)break;const finish=start+p.seconds*1000;const rr=row(config,r,start,finish,p,reservations(eligible,p,r,p.seconds,memory,start,config));rows.push(rr);record(memory,rr);start=finish}}
+   if(r.mode==='random'){let count=0;while(start<stop&&count<(r.maxPrograms||Infinity)){
+    const room=Math.floor((stop-start)/1000),base=eligible.filter(p=>!used.has(p.id)&&!fillerKinds.has(p.kind)&&p.seconds<=room),fresh=p=>seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY;
+    const fallback=r.fallbackGenres?{...r,genres:r.fallbackGenres}:r;
+    const pick=(list)=>sort(list,config.id+'|'+start).sort((a,b)=>{if(!r.preferYears)return 0;const inEra=p=>+p.year>=r.preferYears[0]&&+p.year<=r.preferYears[1];return Number(inEra(b))-Number(inEra(a))})[0];
+    let p=pick(base.filter(p=>matches(p,r)&&fresh(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)));
+    if(!p&&r.allowRepeatWhenExhausted){p=pick(base.filter(p=>matches(p,r)&&seenAt(memory,unique(p))<start-DAY))||pick(base.filter(p=>matches(p,fallback)&&seenAt(memory,unique(p))<start-DAY))}
+    if(!p)break;const finish=start+p.seconds*1000;const rr=row(config,r,start,finish,p,reservations(eligible,p,fallback,p.seconds,memory,start,config));rows.push(rr);record(memory,rr);used.add(p.id);start=finish;count++;
+   }}
    fillWindow(rows,eligible,r,start,stop,used,config)
   }
  }
