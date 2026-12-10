@@ -323,7 +323,7 @@ function eligibleHomeGroups(groups){return groups.map(g=>({...g,movies:distinctS
 function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
 function filmCard(m){
  const card=el('article',null,'film'),poster=el('div',null,'poster'),details=el('div',null,'details');
- if(https(m.poster)){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';const art=https(m.poster);if(art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[342,500,780].map(w=>m.poster.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width: 600px) 55vw, (max-width: 1000px) 33vw, 25vw';img.src=m.poster.replace('/w780/','/w500/')}else img.src=m.poster;const backups=(m.id==='editorial-gallito-ciego-2001'||m.url==='https://www.youtube.com/watch?v=A3q7nlNE9_U')?["https://i.ytimg.com/vi/A3q7nlNE9_U/hqdefault.jpg"]:[];img.onerror=()=>{const next=backups.shift();if(next){img.removeAttribute('srcset');img.src=next}else img.remove()};poster.append(img)}
+ if(https(m.poster)){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';const art=https(m.poster);if(art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[342,500,780].map(w=>m.poster.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width: 600px) 55vw, (max-width: 1000px) 33vw, 25vw';img.src=m.poster.replace('/w780/','/w500/')}else img.src=m.poster;const backups=[...new Set([...(Array.isArray(m.posterFallbacks)?m.posterFallbacks:[]),...((m.id==='editorial-gallito-ciego-2001'||m.url==='https://www.youtube.com/watch?v=A3q7nlNE9_U')?["https://i.ytimg.com/vi/A3q7nlNE9_U/hqdefault.jpg"]:[])])].filter(u=>https(u)&&u!==m.poster);img.onerror=()=>{const next=backups.shift();if(next){img.removeAttribute('srcset');img.src=next}else img.remove()};if(m.posterSource)img.onload=()=>{if(img.naturalWidth<300&&backups.length)img.onerror()};poster.append(img)}
  poster.tabIndex=0;poster.setAttribute('role','button');poster.setAttribute('aria-label','Ver película: '+m.title);
  poster.onclick=()=>play(m);poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(m)}};
  details.append(el('h3',m.title),el('p',[m.year,m.genre,m.duration?m.duration+' min':''].filter(Boolean).join(' · ')));
@@ -968,7 +968,7 @@ document.addEventListener('keydown',e=>{
  else if(!$('searchPanel').hidden){browseHome();$('searchToggle').focus()}
 });
 // Cache only the public catalog, never credentials or private administrative data.
-const LOCAL_CATALOG_KEY='cinemate-public-catalog-v2',LOCAL_CATALOG_MAX_AGE=6*60*60*1000;
+const LOCAL_CATALOG_KEY='cinemate-public-catalog-v3',LOCAL_CATALOG_MAX_AGE=6*60*60*1000;
 let pendingCatalog=null,splashTimer=0;
 function validatePublicCatalog(data){
  if(!data||!Array.isArray(data.movies))throw Error(data?.error||'Respuesta inválida');
