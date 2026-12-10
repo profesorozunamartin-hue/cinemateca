@@ -28,7 +28,12 @@
         "film"
       ],
       "genres": [],
-      "allowRepeatWhenExhausted": true
+      "allowRepeatWhenExhausted": true,
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": []
     },
     {
       "id": "musica",
@@ -196,7 +201,12 @@
         "acción"
       ],
       "allowRepeatWhenExhausted": true,
-      "maxPrograms": 1
+      "maxPrograms": 1,
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": []
     },
     {
       "id": "sabado-comedia",
@@ -214,7 +224,12 @@
         "comedia"
       ],
       "allowRepeatWhenExhausted": true,
-      "maxPrograms": 1
+      "maxPrograms": 1,
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": []
     },
     {
       "id": "domingo-familiar",
@@ -658,7 +673,11 @@
       ],
       "fallbackGenres": [],
       "allowRepeatWhenExhausted": true,
-      "maxPrograms": 1
+      "maxPrograms": 1,
+      "preferYears": [
+        1980,
+        1999
+      ]
     },
     {
       "id": "noche-3",
@@ -677,7 +696,11 @@
       ],
       "fallbackGenres": [],
       "allowRepeatWhenExhausted": true,
-      "maxPrograms": 1
+      "maxPrograms": 1,
+      "preferYears": [
+        1980,
+        1999
+      ]
     },
     {
       "id": "noche-4",
@@ -696,7 +719,11 @@
       ],
       "fallbackGenres": [],
       "allowRepeatWhenExhausted": true,
-      "maxPrograms": 1
+      "maxPrograms": 1,
+      "preferYears": [
+        1980,
+        1999
+      ]
     },
     {
       "id": "noche-5",
@@ -718,7 +745,11 @@
         "suspenso"
       ],
       "allowRepeatWhenExhausted": true,
-      "maxPrograms": 1
+      "maxPrograms": 1,
+      "preferYears": [
+        1980,
+        1999
+      ]
     },
     {
       "id": "noche-6",
@@ -737,7 +768,11 @@
       ],
       "fallbackGenres": [],
       "allowRepeatWhenExhausted": true,
-      "maxPrograms": 1
+      "maxPrograms": 1,
+      "preferYears": [
+        1980,
+        1999
+      ]
     }
   ]
 }
