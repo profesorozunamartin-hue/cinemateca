@@ -48025,6 +48025,729 @@
         {},
         {}
       ]
+    },
+    {
+      "slug": "chisme-corporativo",
+      "title": "Chisme Corporativo",
+      "count": 142,
+      "genre": "Podcast · Negocios",
+      "publisher": "Chisme Corporativo Podcast",
+      "directEpisodes": true,
+      "poster": "https://i.ytimg.com/vi/4uhXhcmBvxo/hqdefault.jpg",
+      "source": "https://www.youtube.com/playlist?list=PLBAg8Sf7mmcHAwCFTept03K4S-vqKDQSs",
+      "synopsis": "Rosalaura López y Macarena Riva analizan las historias, los modelos de negocio, los éxitos y las controversias de grandes empresas y emprendimientos, con un tono distendido.",
+      "episodes": [
+        {
+          "id": "4uhXhcmBvxo",
+          "minutes": 102,
+          "title": "Pudieron ganarle a ChatGPT y decidieron esperar: cómo Anthropic llegó a Wall Street"
+        },
+        {
+          "id": "5FPbrnbk8nM",
+          "minutes": 153,
+          "title": "¿Cómo Alex Cooper se quedó con un podcast de $500 MILLONES y su socia con $0?"
+        },
+        {
+          "id": "UjfXAjSRMXw",
+          "minutes": 101,
+          "title": "Sospechas de espionaje, chips en China y una renuncia: la semana que sacudió a NVIDIA"
+        },
+        {
+          "id": "FEgrO8Mskuk",
+          "minutes": 66,
+          "title": "El futuro del RETAIL está cambiando"
+        },
+        {
+          "id": "lqA7OsWTptk",
+          "minutes": 62,
+          "title": "Mondelēz: Cómo una galleta Oreo llegó a valer 92 mil dólares"
+        },
+        {
+          "id": "e4aLF29Y_PQ",
+          "minutes": 98,
+          "title": "Cisco: ¿Cómo terminas fuera de la empresa que fundaste?"
+        },
+        {
+          "id": "1I_2jWUDVSc",
+          "minutes": 114,
+          "title": "Le declaró la guerra a la IA: cómo Substack cambió el periodismo"
+        },
+        {
+          "id": "NU3sRC7Ay3Q",
+          "minutes": 84,
+          "title": "Lindsay Clancy: el caso que dividió a Estados Unidos"
+        },
+        {
+          "id": "g_0FGGea_mk",
+          "minutes": 37,
+          "title": "La Historia del Crédito en México"
+        },
+        {
+          "id": "J1IAdg0PGRg",
+          "minutes": 103,
+          "title": "De vender maquillaje en el súper a comprar la marca de Hailey Bieber: la historia de e.l.f."
+        },
+        {
+          "id": "ow6zBVoosFo",
+          "minutes": 38,
+          "title": "Emprender en México SIN RED DE APOYO - Pronail"
+        },
+        {
+          "id": "xSd0tPf15QQ",
+          "minutes": 120,
+          "title": "La historia completa de Crumbl: De una crepería abandonada a un imperio de $2,000M"
+        },
+        {
+          "id": "lZYdPat-5YA",
+          "minutes": 36,
+          "title": "Emprender en México SIENDO MAMÁ!!! - Chispa Experience"
+        },
+        {
+          "id": "UADTXxbiQJA",
+          "minutes": 71,
+          "title": "De BASURA reciclada a un IMPERIO"
+        },
+        {
+          "id": "zRVqQ8hrbto",
+          "minutes": 42,
+          "title": "Emprender en México: ENDEUDADO - The Green Corner"
+        },
+        {
+          "id": "BBicY8z6k_g",
+          "minutes": 47,
+          "title": "La empresa que hizo que COMPRAR CASA dejara de ser un MISTERIO"
+        },
+        {
+          "id": "7Ez-YRZ6ils",
+          "minutes": 76,
+          "title": "El secreto de $200 mil millones para multiplicar el valor de una marca"
+        },
+        {
+          "id": "F9n3EXKOSl0",
+          "minutes": 75,
+          "title": "La VERDAD INCÓMODA del desempleo tecnológico en 2026"
+        },
+        {
+          "id": "VKOZUXZEDEA",
+          "minutes": 113,
+          "title": "La guerra secreta que destruyó la marca de helados más famosa del mundo"
+        },
+        {
+          "id": "TEEkhdzGbp8",
+          "minutes": 81,
+          "title": "Cómo 3 palabras en una etiqueta crearon una industria de millones!!!"
+        },
+        {
+          "id": "WuZy3qlK7ec",
+          "minutes": 87,
+          "title": "El Palacio de Hierro no gana dinero como tú crees"
+        },
+        {
+          "id": "ojiQ2Y6Jefg",
+          "minutes": 67,
+          "title": "La historia que nunca te contaron de Chespirito"
+        },
+        {
+          "id": "MrwI8kXaFz0",
+          "minutes": 79,
+          "title": "El fundador que destruyó Lululemon... Hablando"
+        },
+        {
+          "id": "WdiRXUGKENQ",
+          "minutes": 88,
+          "title": "Unfiltered - DATA CENTERS: El cuello de botella de la IA explicado"
+        },
+        {
+          "id": "wFrhzFZLBCc",
+          "minutes": 82,
+          "title": "La aerolínea que voló alto y cayó en picada"
+        },
+        {
+          "id": "ipyD9Fgyj68",
+          "minutes": 81,
+          "title": "El nerd que no pudo comprar ser cool"
+        },
+        {
+          "id": "AlzphaD7dgA",
+          "minutes": 70,
+          "title": "La guerra secreta: Club vs Selección"
+        },
+        {
+          "id": "FR16n9tLl4o",
+          "minutes": 76,
+          "title": "Unfiltered - EL IPO DE SPACE X: te dejaron entrar a la fiesta más cara de la historia"
+        },
+        {
+          "id": "vev-z_nFqwo",
+          "minutes": 77,
+          "title": "¿Por qué los países pelean por organizar un torneo de fútbol?"
+        },
+        {
+          "id": "e7YIH9Ee0tc",
+          "minutes": 82,
+          "title": "El negocio más grande del fútbol no está en la cancha"
+        },
+        {
+          "id": "SvhlZfdSSN0",
+          "minutes": 73,
+          "title": "¿Cuánto gana un jugador de fútbol?"
+        },
+        {
+          "id": "Vf28T8jr4g0",
+          "minutes": 64,
+          "title": "¿Por qué los fans del fútbol gastan tanto?"
+        },
+        {
+          "id": "eH-xVwxeQk8",
+          "minutes": 89,
+          "title": "Peter Thiel: el secreto incómodo detrás de PayPal"
+        },
+        {
+          "id": "Etabzy2FPtI",
+          "minutes": 89,
+          "title": "Google compró un problema… y creó YouTube"
+        },
+        {
+          "id": "D5Z68ND2CR4",
+          "minutes": 123,
+          "title": "El origen de TikTok: cómo dos ideas en 2012 lo terminaron creando"
+        },
+        {
+          "id": "04O03x7r2nY",
+          "minutes": 43,
+          "title": "3 desastres financieros que nadie vio venir"
+        },
+        {
+          "id": "02wfgWfGEao",
+          "minutes": 122,
+          "title": "La historia completa de Televisa: el imperio que controló a México"
+        },
+        {
+          "id": "jMUb3l-QsPQ",
+          "minutes": 61,
+          "title": "La historia de 4 mujeres que construyeron imperios"
+        },
+        {
+          "id": "earvt-3OcCk",
+          "minutes": 125,
+          "title": "Epstein Files: la historia completa del caso"
+        },
+        {
+          "id": "mKteLcgi8a4",
+          "minutes": 74,
+          "title": "Google creó la tecnología de ChatGPT… y casi pierde la carrera"
+        },
+        {
+          "id": "ycD-JSjESLs",
+          "minutes": 72,
+          "title": "La guerra de la IA: cómo Anthropic desafió al Pentágono"
+        },
+        {
+          "id": "11HR_x496R0",
+          "minutes": 128,
+          "title": "Google: El gigante que controla el internet (p.1)"
+        },
+        {
+          "id": "mOhLIwprCMg",
+          "minutes": 90,
+          "title": "Chobani: de fábrica abandonada a imperio multimillonario"
+        },
+        {
+          "id": "vZlcjA28agk",
+          "minutes": 97,
+          "title": "La Guerra por Warner: la batalla que puede redefinir el streaming"
+        },
+        {
+          "id": "Hz2xeivCMBI",
+          "minutes": 65,
+          "title": "Nadie tomaba en serio a Pinterest… hasta que empezó a imprimir dinero"
+        },
+        {
+          "id": "JVmjnRKwo24",
+          "minutes": 62,
+          "title": "El CEO que nadie veía y dominó Apple (p.3)"
+        },
+        {
+          "id": "LsE52w39QkE",
+          "minutes": 58,
+          "title": "Apple al borde de la quiebra: el exilio y regreso de Steve Jobs (p.2)"
+        },
+        {
+          "id": "eQ_ypqaulWg",
+          "minutes": 67,
+          "title": "Apple: de un garaje a dominar la tecnología (p.1)"
+        },
+        {
+          "id": "mpqMJskX0hs",
+          "minutes": 71,
+          "title": "Los casos más controversiales de Mckinsey"
+        },
+        {
+          "id": "D95l-gY4s-Y",
+          "minutes": 61,
+          "title": "La jugada maestra de Pepsi: aceptar ser el #2 en refrescos para ser un imperio"
+        },
+        {
+          "id": "y6Mfq-hIfqQ",
+          "minutes": 70,
+          "title": "El nacimiento de la computadora: genios, egos y la pelea por el crédito"
+        },
+        {
+          "id": "Tony3fkZNQg",
+          "minutes": 82,
+          "title": "Cómo Oracle pasó de casi quebrar a convertirse en un proveedor clave de la IA"
+        },
+        {
+          "id": "7KUaydyKnkM",
+          "minutes": 76,
+          "title": "¿Qué importa más para el éxito de una empresa: el chisme o el número?"
+        },
+        {
+          "id": "DHp2REm5zPo",
+          "minutes": 61,
+          "title": "Alsea: el gigante que construyó un imperio de restaurantes en LATAM y sobrevivió a su peor crisis"
+        },
+        {
+          "id": "NkCpcdAQSwo",
+          "minutes": 59,
+          "title": "Cómo el cacao conquistó al mundo… y terminó atrapado en un sistema estructural de terror"
+        },
+        {
+          "id": "IaHMmgARbcY",
+          "minutes": 75,
+          "title": "Las promesas de los negocios que terminaron en juicio"
+        },
+        {
+          "id": "_whEiyFjK2k",
+          "minutes": 95,
+          "title": "El regreso de GM: De “Government Motors” a Tesla Killer"
+        },
+        {
+          "id": "7sePvNXKIM8",
+          "minutes": 76,
+          "title": "De Google a Coca-Cola: 5 ideas millonarias que fracasaron con estilo 💥"
+        },
+        {
+          "id": "Dp6kL8zvW1g",
+          "minutes": 42,
+          "title": "Fórmula 1 - El negocio detrás de la velocidad"
+        },
+        {
+          "id": "_pPUwelAIyE",
+          "minutes": 53,
+          "title": "Inditex, la máquina que convirtió la moda en un negocio de datos, velocidad y poder"
+        },
+        {
+          "id": "02fvATRd6gM",
+          "minutes": 45,
+          "title": "Los CEOs que pasaron del consejo directivo… a la cárcel"
+        },
+        {
+          "id": "9t_Mzr8Xot0",
+          "minutes": 73,
+          "title": "El millonario que planea resucitar Banamex (y nadie lo vio venir)"
+        },
+        {
+          "id": "ZWE9b-7l4Co",
+          "minutes": 71,
+          "title": "BIMBO: La panificadora más grande del mundo"
+        },
+        {
+          "id": "N6bZUC2zMRE",
+          "minutes": 71,
+          "title": "Chanel: De Coco a Karl, los secretos de un imperio de lujo"
+        },
+        {
+          "id": "6N96KJbqCYU",
+          "minutes": 83,
+          "title": "¿Cómo Adidas pasó del resentimiento familiar al contrato de Messi?"
+        },
+        {
+          "id": "0XHYHodSDwI",
+          "minutes": 83,
+          "title": "¿Target está a punto de quebrar?"
+        },
+        {
+          "id": "k31qOUiP9ZU",
+          "minutes": 65,
+          "title": "73. De Facebook a la Superinteligencia: el plan más ambicioso de Zuckerberg"
+        },
+        {
+          "id": "guESCW5asjI",
+          "minutes": 62,
+          "title": "El secreto mejor guardado de Amazon (y por qué el gobierno lo demandó)"
+        },
+        {
+          "id": "TQbAX_s9peY",
+          "minutes": 57,
+          "title": "71. OpenAI vs Microsoft: la cláusula que puede romperlo todo"
+        },
+        {
+          "id": "uNKkpaVGE88",
+          "minutes": 60,
+          "title": "70. BTS: De milagro KPop a Escándalo Millonario"
+        },
+        {
+          "id": "Jq-N93PmFWs",
+          "minutes": 55,
+          "title": "Palantir: El arma secreta del gobierno de EE.UU."
+        },
+        {
+          "id": "U6ZBRtWc7hw",
+          "minutes": 42,
+          "title": "Affairs corporativos: los escándalos que tambalearon imperios"
+        },
+        {
+          "id": "Xh6yQyXXToE",
+          "minutes": 49,
+          "title": "¿Cómo Tiendas 3B gana millones vendiendo barato? La historia real"
+        },
+        {
+          "id": "-Mp2f3_ddFY",
+          "minutes": 86,
+          "title": "La historia completa del último caballero de los negocios"
+        },
+        {
+          "id": "y4lVmr2sals",
+          "minutes": 44,
+          "title": "65. McDonald’s y el robo del siglo: La historia real detrás del imperio"
+        },
+        {
+          "id": "oOaE_iCCRuI",
+          "minutes": 41,
+          "title": "64. Estée Lauder en crisis: ¿Fracaso inevitable o el regreso más inesperado?"
+        },
+        {
+          "id": "SU3s1pG8jnk",
+          "minutes": 72,
+          "title": "63. El oscuro origen de Porsche y la traición familiar que lo cambió todo"
+        },
+        {
+          "id": "yyQFP3Ng_dg",
+          "minutes": 47,
+          "title": "62. La guerra de aranceles que está frenando a TEMU y su modelo de negocio"
+        },
+        {
+          "id": "04i8qZqfrWE",
+          "minutes": 52,
+          "title": "61. ¿Obsesión o Talento? La historia detrás de MrBeast y su dominio de YouTube"
+        },
+        {
+          "id": "RjAkuqFsJYk",
+          "minutes": 57,
+          "title": "60. Prada: la marca que hizo del “antifashion” el nuevo lujo y rompió las reglas"
+        },
+        {
+          "id": "P7eHNGZWrvE",
+          "minutes": 53,
+          "title": "59. ¿Cómo NU logró 10 millones de clientes en México en solo 6 años? | El caso de la Moradita"
+        },
+        {
+          "id": "tVIwOjJWUJQ",
+          "minutes": 72,
+          "title": "58. Jeff Bezos: El genio obsesivo que construyó Amazon y redefinió el poder"
+        },
+        {
+          "id": "OgxqV7sXNk0",
+          "minutes": 82,
+          "title": "57. Careless People: El libro que Mark Zuckerberg trató de censurar | El lado oscuro de META"
+        },
+        {
+          "id": "qIGlFBbryRk",
+          "minutes": 108,
+          "title": "56. Millones de views y cero pesos: la realidad de tener un podcast (con Dinstinto)"
+        },
+        {
+          "id": "G11ygmOUHhY",
+          "minutes": 54,
+          "title": "55. Taylor Swift: La estrategia millonaria detrás de Taylor’s Version y su imperio musical"
+        },
+        {
+          "id": "BnsAH4mUu1Q",
+          "minutes": 68,
+          "title": "54. Cómo Satya Nadella salvó a Microsoft y lo convirtió en un titán de la IA"
+        },
+        {
+          "id": "gXEBv0nFfcU",
+          "minutes": 89,
+          "title": "53. La historia de Microsoft: De sus inicios hasta la renuncia de Gates"
+        },
+        {
+          "id": "OUJaq-gZSvI",
+          "minutes": 71,
+          "title": "52. Bill Gates hizo esto a los 13 años y cambió el mundo para siempre"
+        },
+        {
+          "id": "kgms2jNw_Ng",
+          "minutes": 50,
+          "title": "51. AMD: De la sombra de Intel al liderazgo en IA"
+        },
+        {
+          "id": "WtWumd9Doh4",
+          "minutes": 47,
+          "title": "50. IBM es MUCHO más poderoso de lo que te imaginas"
+        },
+        {
+          "id": "Naarft0-7WU",
+          "minutes": 51,
+          "title": "Liverpool: ¿La joya oculta para inversionistas en México? | Análisis y Oportunidades"
+        },
+        {
+          "id": "L4o66cgB4t4",
+          "minutes": 72,
+          "title": "49. ¿El Futuro de la Tecnología Depende de Esta Empresa?"
+        },
+        {
+          "id": "WwysQi-AiQE",
+          "minutes": 80,
+          "title": "48. El ERROR que le costó a INTEL $100,000 millones"
+        },
+        {
+          "id": "F3c08U3xDSc",
+          "minutes": 49,
+          "title": "47. El escándalo que cambió Hollywood"
+        },
+        {
+          "id": "F99NExexFAU",
+          "minutes": 79,
+          "title": "46. De icono global a error empresarial: Cómo Victoria’s Secret se desplomó ante nuestros ojos"
+        },
+        {
+          "id": "aafJZ0eGawM",
+          "minutes": 56,
+          "title": "¿Quién está detrás de OXXO y cuál es su estrategia?"
+        },
+        {
+          "id": "9hglKq94VPI",
+          "minutes": 52,
+          "title": "45. ¿Podemos olvidar lo que hizo Abercrombie?"
+        },
+        {
+          "id": "3exbosK7asA",
+          "minutes": 78,
+          "title": "44. Twitter: Libertad de Expresión o Censura Unilateral"
+        },
+        {
+          "id": "rrRGo0XUJqk",
+          "minutes": 77,
+          "title": "43. SpaceX: La startup que monetizó el espacio (Ep 43)"
+        },
+        {
+          "id": "TR8QiDoLJtc",
+          "minutes": 97,
+          "title": "42. TESLA: La verdadera historia de su fundación"
+        },
+        {
+          "id": "uDZdh75-LZo",
+          "minutes": 93,
+          "title": "41. El esquema Ponzi más grande de la historia"
+        },
+        {
+          "id": "Xgw8LYAamow",
+          "minutes": 90,
+          "title": "40. FIFA Gate: El obscuro secreto del mundial Qatar 2022"
+        },
+        {
+          "id": "HstIL_7ku6E",
+          "minutes": 83,
+          "title": "39. El fraude de ENRON: La primera GRAN ESTAFA que sacudió a Wall Street"
+        },
+        {
+          "id": "azzMv2ogAMo",
+          "minutes": 61,
+          "title": "38. WAZE: ¿Podrá sobrevivir a la compra de Google?"
+        },
+        {
+          "id": "bko5VWxROgg",
+          "minutes": 85,
+          "title": "37. Nintendo: ¿Por qué dejó de ser el rey de los videojuegos?"
+        },
+        {
+          "id": "Y8G_GbmlcwQ",
+          "minutes": 80,
+          "title": "36. Samsung: ¿Cómo llegaron a dominar la economía de todo un país?"
+        },
+        {
+          "id": "Fd_3JsZ6yM8",
+          "minutes": 57,
+          "title": "35. Whatsapp: El humilde hombre que se hizo billonario vendiendo la privacidad de millones"
+        },
+        {
+          "id": "2YzRXOGPBJY",
+          "minutes": 49,
+          "title": "34. LEGO: De la quiebra al imperio familiar de juguetes más grande del mundo"
+        },
+        {
+          "id": "kpvtbde8YVA",
+          "minutes": 88,
+          "title": "33. Yahoo: De gigante del internet a empresa en el olvido"
+        },
+        {
+          "id": "uimFObwzlao",
+          "minutes": 104,
+          "title": "32. Spotify: El proyecto personal que terminó como el salvador de la industria musical"
+        },
+        {
+          "id": "I28VVaXrAmo",
+          "minutes": 68,
+          "title": "31. Monsanto: El legado del mal heredado a Bayer"
+        },
+        {
+          "id": "5D4TNMYTBDQ",
+          "minutes": 57,
+          "title": "30. La verdad detrás del supuesto IPO mas grande de la historia"
+        },
+        {
+          "id": "HoDd7tJFrWc",
+          "minutes": 64,
+          "title": "29. Kodak: El creador de la cámara digital que perdió la batalla contra ella misma"
+        },
+        {
+          "id": "uWbj-FgopEU",
+          "minutes": 93,
+          "title": "28. Disney: La innovación y los egos al centro del flywheel"
+        },
+        {
+          "id": "plfJxVf5jkM",
+          "minutes": 96,
+          "title": "27. Starbucks: el imperio del café que casi colapsa por su propio éxito"
+        },
+        {
+          "id": "Oufx9Qogkl8",
+          "minutes": 59,
+          "title": "26. Hermès: el legado familiar que humilló a LVMH"
+        },
+        {
+          "id": "zEyeSYDZxCg",
+          "minutes": 76,
+          "title": "25. Nike: ¿se levantará de nuevo la leyenda?"
+        },
+        {
+          "id": "Wx2zQueZOMc",
+          "minutes": 81,
+          "title": "24. WeWork: Subida y caída del unicornio más grande de la historia"
+        },
+        {
+          "id": "Lu50O2hI-A8",
+          "minutes": 61,
+          "title": "23. L’Oréal: la polémica historia de la mujer más rica del mundo"
+        },
+        {
+          "id": "xQp1R0a9aVY",
+          "minutes": 89,
+          "title": "22. Novo Nordisk: ¿Se ganó al fin la batalla contra la obesidad?"
+        },
+        {
+          "id": "hmgKgC8w_PU",
+          "minutes": 70,
+          "title": "21. Alibaba: La pelea de Jack Ma con el Gobierno Chino"
+        },
+        {
+          "id": "8NggXIiPWWE",
+          "minutes": 94,
+          "title": "20.b. Softbank: La locura de Masayoshi, Grandes Apuestas y Polémicas Billonarias"
+        },
+        {
+          "id": "6cE0RDznQwo",
+          "minutes": 93,
+          "title": "20. Softbank: La locura de Masayoshi, Grandes Apuestas y Polémicas Billonarias"
+        },
+        {
+          "id": "d_6aJEYmWKc",
+          "minutes": 89,
+          "title": "19. Airbnb: El crecimiento imparable de la compañía de alojamiento más grande del mundo"
+        },
+        {
+          "id": "3YfYMII3MlE",
+          "minutes": 71,
+          "title": "18. COSTCO: El 3er retailer más grande del mundo"
+        },
+        {
+          "id": "lXJEe40xZK8",
+          "minutes": 72,
+          "title": "17. LVMH: la estrategia del conglomerado de lujo más grande del mundo"
+        },
+        {
+          "id": "qsfDiqxYDkY",
+          "minutes": 41,
+          "title": "16. Meta: Niñas Influencers y Depredadores"
+        },
+        {
+          "id": "i-iDXm2Plps",
+          "minutes": 67,
+          "title": "15. NETFLIX: Innovación, Supervivencia y Éxito"
+        },
+        {
+          "id": "hoT_BYjHwKo",
+          "minutes": 72,
+          "title": "14. OnlyFans: La revolución del contenido XXX"
+        },
+        {
+          "id": "Y40KNjxok44",
+          "minutes": 64,
+          "title": "13. BlackRock: ¿El dueño del mundo?"
+        },
+        {
+          "id": "IJsPrdoWB-Q",
+          "minutes": 47,
+          "title": "12. THERANOS: Sangre, Mentiras y Billones"
+        },
+        {
+          "id": "J4_1vAQyhZ4",
+          "minutes": 50,
+          "title": "11. YOGOME: La startup mexicana que defraudó a inversionistas y empleados con más de 27mdd"
+        },
+        {
+          "id": "LarEZtmya80",
+          "minutes": 51,
+          "title": "10. RYANAIR: El Éxito y la Controversia"
+        },
+        {
+          "id": "CkcP-JucRhI",
+          "minutes": 80,
+          "title": "9. Nvidia: La compañía que va ganando la carrera de AI y vale $2T USD"
+        },
+        {
+          "id": "XPA3pFnQ-xU",
+          "minutes": 73,
+          "title": "8. FTX: El ascenso y caída de Sam Bankman-Fried, de Forbes Under 30 a criminal y estafador"
+        },
+        {
+          "id": "QzlQriKzAyY",
+          "minutes": 45,
+          "title": "7. Boeing: El “accidente” que destapó la verdad"
+        },
+        {
+          "id": "lIaR4Rx6zl4",
+          "minutes": 48,
+          "title": "6. La crisis de los opioides: La verdad detrás de Purdue Pharma"
+        },
+        {
+          "id": "PL-DluNsOvE",
+          "minutes": 70,
+          "title": "5. Open Ai: Sam Altman, el bien de la humanidad, y la batalla por el futuro de Open Ai"
+        },
+        {
+          "id": "vSuEh71gfSc",
+          "minutes": 47,
+          "title": "4. SHEIN: Explotación, plagio y escándalos detrás del gigante del fast fashion"
+        },
+        {
+          "id": "W3ZQ_WYgVww",
+          "minutes": 37,
+          "title": "3. Bumble: Whitney Wolfe, acoso sexual en Tinder, éxito y el dating en la Generación Z"
+        },
+        {
+          "id": "rkpQ0BJOs-I",
+          "minutes": 51,
+          "title": "2. Uber: Del caos al éxito, la historia de una de las empresas más valiosas del mercado"
+        },
+        {
+          "id": "oWdVZU-B7Yo",
+          "minutes": 51,
+          "title": "1. Herbalife: Network marketing, controversias y la guerra de Bill Ackman vs. Carl Icahn."
+        }
+      ]
     }
   ]
 }
