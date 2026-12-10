@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "id": "cinemate-central",
+  "name": "CineMATE Central",
+  "horizonDays": 14,
+  "noRepeatDays": 14,
+  "allowAds": false,
+  "rebuildFuture": false,
+  "activationDate": null,
+  "rules": []
+}
