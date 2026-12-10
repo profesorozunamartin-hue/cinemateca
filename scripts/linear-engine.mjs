@@ -1,0 +1,84 @@
+// CineMATE: independent, deterministic linear programming engine.
+export const DAY=86400000, AR=10800000;
+export const dayStart=t=>Math.floor((t-AR)/DAY)*DAY+AR;
+export const dayOf=t=>new Date(t-AR).getUTCDay();
+const clock=s=>{if(s==='24:00')return 1440;const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(s||'');if(!m)throw Error('Horario inválido: '+s);return +m[1]*60+ +m[2]};
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const sort=(p,seed)=>[...p].sort((a,b)=>hash(seed+'|'+a.id)-hash(seed+'|'+b.id)||(a.id<b.id?-1:a.id>b.id?1:0));
+const arr=x=>Array.isArray(x)?x:[];
+const matches=(p,r)=>!p.seriesId&&(!r.kinds?.length||r.kinds.includes(p.kind))&&(!r.genres?.length||r.genres.some(g=>p.tags.includes(norm(g))))&&(!r.familyOnly||p.familySafe===true);
+function media(p){if(p.video&&/^[A-Za-z0-9_-]{11}$/.test(p.video))return 'yt:'+p.video;if(typeof p.url==='string'&&/^https:\/\/[^ ]+$/i.test(p.url))return 'url:'+p.url;return ''}
+function unique(p){return p.workId?'work:'+p.workId:p.seriesId?'episode:'+p.seriesId+':'+p.season+':'+p.episode:p.kind==='film'?'film:'+norm(p.title)+':'+String(p.year||''):media(p)}
+export function normalizeInventory(items,checks={}){
+ const out=[],ids=new Set(),sources=new Set(),episodes=new Set();
+ for(const raw of arr(items)){
+  if(!raw||raw.approved!==true)continue;
+  if(typeof raw.id!=='string'||!raw.id||ids.has(raw.id)||typeof raw.title!=='string'||!raw.title.trim()||!media(raw))throw Error('Contenido aprobado inválido o duplicado: '+raw.id);
+  const actual=checks[raw.id]?.seconds,seconds=Number.isInteger(actual)&&actual>0?actual:Number(raw.seconds??Number(raw.duration)*60);
+  if(!Number.isInteger(seconds)||seconds<=0||seconds>86400)throw Error('Duración inválida: '+raw.id);
+  const kind=raw.kind||'film';if(!['film','episode','documentary','music','short','promo','ident','ad','reserve'].includes(kind))throw Error('Tipo inválido: '+raw.id);
+  const p={...raw,kind,seconds,tags:[...new Set([...arr(raw.tags),...String(raw.genre||'').split(/[,;|·/]/)].map(norm).filter(Boolean))]};
+  if(kind==='episode'){if(!p.seriesId||!Number.isInteger(p.season)||p.season<1||!Number.isInteger(p.episode)||p.episode<1)throw Error('Episodio sin orden explícito: '+p.id);const key=unique(p);if(episodes.has(key))throw Error('Episodio duplicado: '+key);episodes.add(key)}else if(p.seriesId)throw Error('seriesId reservado a episodios: '+p.id);
+  if(sources.has(media(p)))throw Error('Fuente duplicada: '+p.id);
+  ids.add(p.id);sources.add(media(p));out.push(p);
+ }
+ return out.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)
+}
+function validate(config){
+ if(!config||typeof config.id!=='string'||!config.id||!Number.isInteger(config.horizonDays)||config.horizonDays<1||config.horizonDays>31)throw Error('Configuración de canal inválida');
+ const ids=new Set();for(const r of arr(config.rules)){if(!r.id||ids.has(r.id))throw Error('Regla duplicada');ids.add(r.id);if(!['random','series','filler'].includes(r.mode)||clock(r.start)>=clock(r.end)||!arr(r.days).length||r.days.some(d=>!Number.isInteger(d)||d<0||d>6))throw Error('Regla inválida: '+r.id);if(r.mode==='series'&&!arr(r.seriesIds).length)throw Error('Falta seleccionar series: '+r.id)}
+ for(let d=0;d<7;d++){let end=0;for(const r of arr(config.rules).filter(r=>r.days.includes(d)).sort((a,b)=>clock(a.start)-clock(b.start))){if(clock(r.start)<end)throw Error('Horarios superpuestos: '+r.id);end=clock(r.end)}}
+}
+function windows(config,t){const d=dayOf(t),out=[];let last=0;for(const r of arr(config.rules).filter(r=>r.days.includes(d)).sort((a,b)=>clock(a.start)-clock(b.start))){const a=clock(r.start),b=clock(r.end);if(a>last)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:a});out.push({...r,start:a,end:b});last=b}if(last<1440)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:1440});return out}
+const fillerKinds=new Set(['promo','ident','ad','short','reserve']);
+const seenAt=(memory,key)=>Number(memory.recent[key]||-Infinity);
+function snapshot(p){const {id,title,kind,seconds,genre,tags,seriesId,season,episode,video,url,source,license,publisher,workId,familySafe,year}=p;return {id,title,kind,seconds,genre:genre||tags.join(', '),tags,seriesId,season,episode,video,url,source,license,publisher,workId,familySafe,year}}
+function row(config,rule,start,end,p,reserves=[]){return {id:config.id+':'+start,start,end,label:rule.label||rule.id,ruleId:rule.id,mode:rule.mode,familyOnly:rule.familyOnly===true,program:p?snapshot(p):null,reserves:reserves.map(snapshot)}}
+function record(memory,r,status='elapsed'){
+ if(!r.program||status==='missed')return;
+ const p=r.program;if(p.seriesId){const k=unique(p);memory.episodes[k]=r.start;return}
+ if(!fillerKinds.has(p.kind))memory.recent[unique(p)]=r.start;
+}
+function nextEpisode(pool,r,memory){for(const id of r.seriesIds){const episodes=pool.filter(p=>p.seriesId===id).sort((a,b)=>a.season-b.season||a.episode-b.episode);if(!episodes.length)continue;const next=episodes.find(p=>!Object.hasOwn(memory.episodes,unique(p)));if(next)return next}return null}
+function filler(pool,r,room,used,seed,config){return sort(pool.filter(p=>fillerKinds.has(p.kind)&&p.seconds<=room&&!used.has(p.id)&&(!r.familyOnly||p.familySafe===true)&&(p.kind!=='ad'||config.allowAds===true&&p.commercialApproved===true&&!p.video)),seed).sort((a,b)=>b.seconds-a.seconds)[0]}
+function reservations(pool,p,r,room,memory,now,config){return sort(pool.filter(x=>x.id!==p?.id&&unique(x)!==unique(p||{})&&x.seconds<=room&&!x.seriesId&&matches(x,r)&&!fillerKinds.has(x.kind)&&seenAt(memory,unique(x))<now-(config.noRepeatDays??14)*DAY),now).slice(0,4)}
+function fillWindow(rows,pool,r,start,end,used,config){while(start<end){const p=filler(pool,r,Math.floor((end-start)/1000),used,start,config);if(!p){rows.push(row(config,r,start,end,null));break}const stop=start+p.seconds*1000;rows.push(row(config,r,start,stop,p));used.add(p.id);start=stop}}
+export function plan({config,inventory,checks={},state={},from,now=from,outcomes={}}){
+ validate(config);if(!Number.isFinite(from)||!Number.isFinite(now)||from!==dayStart(from))throw Error('Inicio debe ser medianoche argentina');
+ const pool=normalizeInventory(inventory,checks),eligible=pool.filter(p=>checks[p.id]?.status!=='blocked'), memory={episodes:{...(state.memory?.episodes||{})},recent:{...(state.memory?.recent||{})}},previous=arr(state.rows).sort((a,b)=>a.start-b.start),rows=[],used=new Set();
+ const end=from+config.horizonDays*DAY,incidents=[];
+ // Archive elapsed slots as elapsed plans, never as independently verified playback.
+ // An explicit missed outcome leaves an episode pending; later future slots are rebuilt.
+ const archivedThrough=Number(state.archivedThrough||0);
+ for(const r of previous){if(r.end<=from&&r.end>archivedThrough)record(memory,r,outcomes[r.id]==='missed'?'missed':'elapsed')}
+ const baseMemory=JSON.parse(JSON.stringify(memory));
+ // Preserve the entire current Argentine day if already published, except explicit future rebuilds.
+ // A missed episode cannot be silently replaced by a later one: mark its future sequence pending.
+ const missedSeries=new Set(previous.filter(r=>r.program?.seriesId&&outcomes[r.id]==='missed').map(r=>r.program.seriesId));
+ for(const r of previous){if(r.start>=from&&r.start<dayStart(now)+DAY&&r.end<=end){rows.push(r);record(memory,r,outcomes[r.id]==='missed'?'missed':'elapsed')}}
+ // Preserve existing future publication when there is no relevant failure or requested rebuild.
+ if(!config.rebuildFuture&&!missedSeries.size){for(const r of previous){if(r.start>=dayStart(now)+DAY&&r.start>=from&&r.end<=end){rows.push(r);record(memory,r)}}}
+ for(let d=from;d<end;d+=DAY){
+  used.clear();const existing=rows.filter(r=>r.start>=d&&r.start<d+DAY).sort((a,b)=>a.start-b.start);
+  if(existing.length){ // Keep only coherent full-day snapshots; if an episode is missed, rebuild from the first unstarted affected slot.
+   const firstGap=existing.reduce((v,r)=>v===r.start?r.end:v,d);
+   if(firstGap===d+DAY)continue;
+   // Retain all contiguous already-started slots; drop future partial rows from memory and rebuild below.
+   throw Error('Grilla parcial requiere reparación explícita antes de publicar: '+new Date(d).toISOString());
+  }
+  for(const r of windows(config,d)){let start=d+r.start*60000,stop=d+r.end*60000;
+   if(r.mode==='series'){const next=nextEpisode(pool,r,memory);if(next&&checks[next.id]?.status!=='blocked'&&next.seconds*1000<=stop-start&&(!r.familyOnly||next.familySafe===true)){
+    const finish=start+next.seconds*1000;const rr=row(config,r,start,finish,next);rows.push(rr);record(memory,rr);start=finish;
+   }else if(next){incidents.push({at:start,ruleId:r.id,id:next.id,detail:checks[next.id]?.status==='blocked'?'Episodio pendiente: fuente bloqueada':'Episodio pendiente: duración o clasificación incompatible'})}
+    fillWindow(rows,eligible,r,start,stop,used,config);continue;
+   }
+   if(r.mode==='random'){while(start<stop){const room=Math.floor((stop-start)/1000),p=sort(eligible.filter(p=>matches(p,r)&&!fillerKinds.has(p.kind)&&p.seconds<=room&&seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY),config.id+'|'+start)[0];if(!p)break;const finish=start+p.seconds*1000;const rr=row(config,r,start,finish,p,reservations(eligible,p,r,p.seconds,memory,start,config));rows.push(rr);record(memory,rr);start=finish}}
+   fillWindow(rows,eligible,r,start,stop,used,config)
+  }
+ }
+ rows.sort((a,b)=>a.start-b.start);if(!rows.length||rows[0].start!==from||rows.at(-1).end!==end||rows.some((r,i)=>r.end<=r.start||i&&r.start!==rows[i-1].end||r.program&&r.program.seconds*1000!==r.end-r.start))throw Error('Grilla no continua; se conserva la publicación anterior');
+ return {version:2,channel:config.id,from,to:end,rows,memory:baseMemory,archivedThrough:from,incidents};
+}
+export function at(plan,t){return arr(plan?.rows).find(r=>r.start<=t&&t<r.end)||null}
+export function replacement(slot,checks={},offset=0,excluded=[]){if(!slot||slot.program?.seriesId)return null;const bad=new Set(excluded);return arr(slot.reserves).find(p=>checks[p.id]?.status!=='blocked'&&!bad.has(p.id)&&p.seconds>offset+1&&p.seconds*1000<=slot.end-slot.start)||null}
