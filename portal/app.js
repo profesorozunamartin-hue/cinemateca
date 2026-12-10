@@ -173,7 +173,7 @@ function movieCast(m){
 }
 function matchesSearch(m,query){
  const terms=searchText(query).split(/\s+/).filter(Boolean);
- const base=searchText([m.title,m.director,m.year,m.genre].filter(Boolean).join(' '));
+ const base=searchText([m.title,m.director,m.year,m.genre,...movieGenres(m)].filter(Boolean).join(' '));
  return terms.every(term=>base.includes(term))||movieCast(m).some(a=>{const name=searchText(a.name);return terms.every(term=>base.includes(term)||name.includes(term))});
 }
 function actorIndex(source){
@@ -256,16 +256,26 @@ function renderActorMatches(source,q,all=false){
 function genreKey(value){return normalize(value).trim().replace(/\s+/g,' ')}
 function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,' ');return label?label[0].toLocaleUpperCase('es')+label.slice(1):'Sin género'}
 const MOVIE_GENRE_ALIASES=Object.freeze({"accion":"Acción","action":"Acción","aventura":"Aventuras","aventuras":"Aventuras","adventure":"Aventuras","animacion":"Animación","animation":"Animación","comedia":"Comedia","comedy":"Comedia","crimen":"Crimen","crime":"Crimen","policial":"Crimen","policiales":"Crimen","policiaco":"Crimen","policiaca":"Crimen","criminal":"Crimen","drama":"Drama","documental":"Documentales","documentales":"Documentales","documentary":"Documentales","familia":"Familiar","familiar":"Familiar","family":"Familiar","fantasia":"Fantasía","fantasy":"Fantasía","historia":"Historia","historico":"Historia","history":"Historia","terror":"Terror","horror":"Terror","musica":"Música","music":"Música","misterio":"Misterio","mystery":"Misterio","romance":"Romance","romantica":"Romance","romantico":"Romance","ciencia ficcion":"Ciencia ficción","science fiction":"Ciencia ficción","sci-fi":"Ciencia ficción","suspenso":"Suspenso","suspense":"Suspenso","thriller":"Suspenso","belico":"Bélico","belica":"Bélico","guerra":"Bélico","war":"Bélico","western":"Western","oeste":"Western","cine del oeste":"Western","cine negro":"Cine negro","film noir":"Cine negro","noir":"Cine negro","pelicula de tv":"Película de TV","tv movie":"Película de TV"});
-const EXTRA_GENRE_ALIASES=Object.freeze({'cine policiaco':'Crimen','cine policial':'Crimen','police':'Crimen','policial criminal':'Crimen','thriller policiaco':'Crimen','thriller psicologico':'Suspenso','suspenso psicologico':'Suspenso','cine de terror':'Terror','ciencia-ficcion':'Ciencia ficción','sci fi':'Ciencia ficción','clasico':'Cine clásico','clasicos':'Cine clásico','classic':'Cine clásico','musicales':'Musical','musical':'Musical','cine musical':'Musical','concierto':'Música','conciertos':'Música','recital':'Música','recitales':'Música','conciertos y recitales':'Música','argentine cinema':'Cine argentino','cine nacional argentino':'Cine argentino','historica':'Historia','biografia':'Biográfico'});
+const EXTRA_GENRE_ALIASES=Object.freeze({'anime':'Anime','japanese animation':'Anime','animacion japonesa':'Anime','cine mexicano':'Cine mexicano','mexican cinema':'Cine mexicano','peliculas familiares':'Familiar','infantil y familiar':'Familiar','biografico':'Biográfico','artes marciales':'Artes marciales','martial arts':'Artes marciales','docudrama':'Docudrama','cine policiaco':'Crimen','cine policial':'Crimen','police':'Crimen','policial criminal':'Crimen','thriller policiaco':'Crimen','thriller psicologico':'Suspenso','suspenso psicologico':'Suspenso','cine de terror':'Terror','ciencia-ficcion':'Ciencia ficción','sci fi':'Ciencia ficción','clasico':'Cine clásico','clasicos':'Cine clásico','classic':'Cine clásico','musicales':'Musical','musical':'Musical','cine musical':'Musical','concierto':'Música','conciertos':'Música','recital':'Música','recitales':'Música','conciertos y recitales':'Música','argentine cinema':'Cine argentino','cine nacional argentino':'Cine argentino','historica':'Historia','biografia':'Biográfico'});
 function movieGenres(m){
  const seen=new Set(),values=[m.genre,m.genres].flat(2).filter(Boolean).flatMap(s=>String(typeof s==='object'?s.name||'':s).split(/[,;|·/]+/)).map(s=>s.trim()).filter(Boolean);
  const year=String(m.year??'').trim();
  if(/^\d{4}$/.test(year)&&Number(year)>=1888&&Number(year)<=1999)values.push('Cine clásico');
  const countries=[m.country,m.countries,m.productionCountry,m.production_countries].flat(2).filter(Boolean).map(x=>typeof x==='object'?[x.name,x.iso_3166_1].filter(Boolean).join(' '):String(x));
  if(countries.some(x=>/(^|[^a-z])(argentina|argentine|argentin[oa]|ar)([^a-z]|$)/.test(normalize(x))))values.push('Cine argentino');
+ if(countries.some(x=>/(^|[^a-z])(mexico|mexican[oa]?|mx)([^a-z]|$)/.test(normalize(x))))values.push('Cine mexicano');
+ const animation=values.some(x=>['animacion','animation','anime','animacion japonesa','japanese animation'].includes(genreKey(x)));
+ if(animation&&countries.some(x=>/(^|[^a-z])(japon|japan|jp)([^a-z]|$)/.test(normalize(x))))values.push('Anime');
+ if(values.some(x=>['anime','animacion japonesa','japanese animation'].includes(genreKey(x))))values.push('Animación');
+ if(/^\d{4}$/.test(year)&&Number(year)>=1930&&Number(year)<=1999)values.push('Cine de los años '+String(Math.floor(Number(year)/10)*10).slice(-2));
  return values.map(s=>MOVIE_GENRE_ALIASES[genreKey(s)]||EXTRA_GENRE_ALIASES[genreKey(s)]||s).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true});
 }
 const HOME_SHELF_MIN=10;
+// Decade collections are available through the movie menu; keep the home shelves concise.
+const decadeGenre=key=>/^cine de los anos [3-9]0$/.test(key);
+const homePriority=['terror','western','cine negro','anime','animacion','cine mexicano'];
+const collectionGenre=key=>decadeGenre(key)||['cine clasico','cine argentino','cine mexicano','cine mudo'].includes(key);
+const formatGenre=key=>['anime','animacion','documentales','musica','pelicula de tv','docudrama'].includes(key);
 function distinctShelf(list){const ids=new Set(),works=new Set();return list.filter(m=>{const id=String(m.id??m.slug??'');const year=String(m.year??'').trim();const title=genreKey(m.title);const work=year&&title?title+'|'+year+'|'+genreKey(m.director):'';if((id&&ids.has(id))||(work&&works.has(work)))return false;if(id)ids.add(id);if(work)works.add(work);return true})}
 // Homepage art ranking is separate from catalog eligibility and player data.
 // Prefer genuine source resolution, never upscale or discard a title.
@@ -334,11 +344,11 @@ const homeGenreOrder=[],homeMovieOrder=new Map(),revealedShelves=new Set();
 let rowObserver=null,shelfObserver=null,shelfPreloadObserver=null;
 const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap();
 function homeGroups(list){
- const all=genreGroups(list),groups=moviesOnly?all:eligibleHomeGroups(all),byKey=new Map(groups.map(group=>[group.key,group]));
- const rest=groups.filter(group=>group.key!=='__sin_genero');
+ const all=genreGroups(list).filter(group=>!decadeGenre(group.key)),groups=moviesOnly?all:eligibleHomeGroups(all),byKey=new Map(groups.map(group=>[group.key,group]));
+ const rest=groups.filter(group=>group.key!=='__sin_genero'&&!homePriority.includes(group.key));
  const known=new Set(homeGenreOrder);
  for(const group of randomSample(rest.filter(group=>!known.has(group.key)),rest.length))homeGenreOrder.push(group.key);
- return [...homeGenreOrder,'__sin_genero'].map(key=>byKey.get(key)).filter(Boolean);
+ return [...homePriority,...homeGenreOrder.filter(key=>!homePriority.includes(key)),'__sin_genero'].map(key=>byKey.get(key)).filter(Boolean);
 }
 function randomHomeMovies(group){
  const id=m=>String(m.id),byId=new Map(group.movies.map(m=>[id(m),m]));
@@ -641,7 +651,7 @@ function renderSearch(){
  $('resultHeader').hidden=true;grid.replaceChildren();grid.className='films';
  $('clearSearch').hidden=!$('search').value;
  for(const b of $('searchTypes').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.type===searchType));
- $('genreLabel').textContent='Géneros';for(const b of $('genreMenu').children)b.setAttribute('aria-pressed',String(b.dataset.genre===''));
+ $('genreLabel').textContent='Géneros';for(const b of $('genreMenu').querySelectorAll('button[data-genre]'))b.setAttribute('aria-pressed',String(b.dataset.genre===''));
  const showActors=(searchType==='todo'||searchType==='actores')&&(!!q||searchType==='actores');
  const actors=renderActorMatches(source,showActors?q:'',showActors&&searchType==='actores'&&!q)||0;
  const seriesCount=renderSeriesSearch(q),collectionCount=renderCollectionSearch(q);
@@ -677,7 +687,7 @@ function render(){
  const list=source.filter(m=>(!g||(movieGenres(m).length?movieGenres(m).map(genreKey).includes(g):g==='__sin_genero'))&&matchesSearch(m,q));
  list.sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||a.title.localeCompare(b.title,'es'));
  const grid=$('grid');grid.replaceChildren();grid.className=q||g?'films':'catalog-shelves';renderActorMatches(source,q);
- $('count').textContent='';if(catalogReady){$('catalogState').hidden=list.length>0;$('status').textContent=list.length?'':source.length?'No hay películas que coincidan con la búsqueda.':'La cartelera todavía no tiene películas publicadas.';$('retry').hidden=true;}const filtered=Boolean(q||g);document.body.classList.toggle('catalog-filtered',filtered);$('resultHeader').hidden=!filtered;$('resultTitle').textContent=q?'Resultados de búsqueda':(genreGroups(movies).find(x=>x.key===g)?.label||'Películas');$('genreLabel').textContent=g?(genreGroups(movies).find(x=>x.key===g)?.label||'Géneros'):'Géneros';$('clearSearch').hidden=!$('search').value;for(const b of $('genreMenu').children)b.setAttribute('aria-pressed',String(b.dataset.genre===g));
+ $('count').textContent='';if(catalogReady){$('catalogState').hidden=list.length>0;$('status').textContent=list.length?'':source.length?'No hay películas que coincidan con la búsqueda.':'La cartelera todavía no tiene películas publicadas.';$('retry').hidden=true;}const filtered=Boolean(q||g);document.body.classList.toggle('catalog-filtered',filtered);$('resultHeader').hidden=!filtered;$('resultTitle').textContent=q?'Resultados de búsqueda':(genreGroups(movies).find(x=>x.key===g)?.label||'Películas');$('genreLabel').textContent=g?(genreGroups(movies).find(x=>x.key===g)?.label||'Géneros'):'Géneros';$('clearSearch').hidden=!$('search').value;for(const b of $('genreMenu').querySelectorAll('button[data-genre]'))b.setAttribute('aria-pressed',String(b.dataset.genre===g));
  if(q||g){
   if(!catalogReady){$('catalogState').hidden=false;if($('retry').hidden)$('status').textContent='Cargando catálogo…';return}
   if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,list,filmCard,{visible:()=>!document.body.classList.contains('film-detail')});else for(const m of list)grid.append(filmCard(m));return
@@ -927,7 +937,17 @@ window.addEventListener('pointerup',e=>{if(!heroDrag||e.pointerId!==heroDrag.poi
 window.addEventListener('pointercancel',()=>{heroDrag=null;hero.classList.remove('hero-mouse-dragging');armHero()});
 window.addEventListener('blur',()=>{heroDrag=null;hero.classList.remove('hero-mouse-dragging');heroTouch=null;heroPress=false;heroFocused=false;armHero()});
 document.addEventListener('visibilitychange',()=>{heroDrag=null;hero.classList.remove('hero-mouse-dragging');heroTouch=null;heroPress=false;armHero()});
-function genres(){const all=genreGroups(movies);$('genreMenu').replaceChildren();for(const item of [{key:'',label:'Todas las películas'},...all]){const b=el('button',item.label,'genre-choice');b.dataset.genre=item.key;b.type='button';b.setAttribute('aria-pressed',String(item.key===selectedGenre));b.onclick=()=>{showGenre(item.key);$('genreToggle').focus({preventScroll:true})};$('genreMenu').append(b)}}
+function genres(){
+ const all=genreGroups(movies),menu=$('genreMenu');menu.replaceChildren();
+ function add(item){const b=el('button',item.label,'genre-choice');b.dataset.genre=item.key;b.type='button';b.setAttribute('aria-pressed',String(item.key===selectedGenre));b.onclick=()=>{showGenre(item.key);$('genreToggle').focus({preventScroll:true})};menu.append(b)}
+ function group(label,items){if(!items.length)return;const heading=el('div',label,'genre-section-label');heading.style.cssText='padding:10px 14px 4px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.045em;border-top:1px solid #414956';menu.append(heading);for(const item of items)add(item)}
+ add({key:'',label:'Todas las películas'});
+ group('Géneros',all.filter(item=>!collectionGenre(item.key)&&!formatGenre(item.key)&&item.key!=='__sin_genero'));
+ group('Anime y formatos',all.filter(item=>formatGenre(item.key)));
+ group('Colecciones de cine',all.filter(item=>collectionGenre(item.key)&&!decadeGenre(item.key)));
+ group('Por décadas',all.filter(item=>decadeGenre(item.key)));
+ for(const item of all.filter(item=>item.key==='__sin_genero'))add(item);
+}
 function closeGenreMenu(){ $('genreMenu').hidden=true;$('genreToggle').setAttribute('aria-expanded','false') }
 function setSearchOpen(open,focus=true){
  const wasOpen=!$('searchPanel').hidden;
