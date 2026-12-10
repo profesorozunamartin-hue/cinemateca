@@ -67,7 +67,7 @@ const FILMS=[
   "genre": "Crimen, Suspenso",
   "duration": 101,
   "synopsis": "Víctor, un adolescente de Asunción, acepta transportar siete cajas por el mercado. El encargo lo involucra en una trama criminal.",
-  "poster": "https://i.ytimg.com/vi/uhUnr9kI22M/hqdefault.jpg",
+  "poster": "https://www.ecartelera.com/carteles/6100/6195/001.jpg",
   "url": "https://www.youtube.com/watch?v=uhUnr9kI22M",
   "rightsSource": "https://www.youtube.com/watch?v=uhUnr9kI22M",
   "castNames": [
@@ -92,7 +92,7 @@ const FILMS=[
   "genre": "Drama, Suspenso",
   "duration": 91,
   "synopsis": "Un abogado representa a una mujer que busca ingresar al sacerdocio. La demanda por discriminación enfrenta a ambos con poderosos adversarios.",
-  "poster": "https://i.ytimg.com/vi/uXaGyA3tBoo/hqdefault.jpg",
+  "poster": "https://m.media-amazon.com/images/M/MV5BOTRmMzUyMTMtNzY3Ny00NzUxLTlmMWQtZGU5ZTkwMTM1MGFjXkEyXkFqcGc%40._V1_.jpg",
   "url": "https://www.youtube.com/watch?v=uXaGyA3tBoo",
   "rightsSource": "https://www.youtube.com/watch?v=uXaGyA3tBoo",
   "castNames": [
@@ -143,7 +143,7 @@ const FILMS=[
   "genre": "Suspenso, Terror",
   "duration": 84,
   "synopsis": "Durante un viaje nocturno, dos compañeros de trabajo se detienen en una gasolinera aislada. Allí comienza una pesadilla que los obliga a luchar por sobrevivir.",
-  "poster": "https://i.ytimg.com/vi/uhOyrD9YPcU/hqdefault.jpg",
+  "poster": "https://www.cinemaclock.com/images/posters/1000x1500/50/la-noche-del-raton-2015-orig-poster.jpg",
   "url": "https://www.youtube.com/watch?v=uhOyrD9YPcU",
   "rightsSource": "https://www.youtube.com/watch?v=uhOyrD9YPcU",
   "castNames": [
@@ -169,7 +169,7 @@ const FILMS=[
   "genre": "Comedia, Romance",
   "duration": 88,
   "synopsis": "Un empresario adinerado decide vivir de incógnito en Nueva York para descubrir qué es lo verdaderamente importante en su vida.",
-  "poster": "https://i.ytimg.com/vi/H-clK2B-AgY/hqdefault.jpg",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjZlYzI4OTktMTRmOS00MmZkLTlhMWItZTcyZDY2MTcwNTk5XkEyXkFqcGc%40._V1_.jpg",
   "url": "https://www.youtube.com/watch?v=H-clK2B-AgY",
   "rightsSource": "https://www.youtube.com/watch?v=H-clK2B-AgY",
   "castNames": [
@@ -219,7 +219,7 @@ const FILMS=[
   "genre": "Suspenso",
   "duration": 92,
   "synopsis": "Una joven descubre que sus sueños anticipan acontecimientos futuros y debe enfrentarse a las consecuencias de esas premoniciones.",
-  "poster": "https://i.ytimg.com/vi/pUHrW1mdw4g/hqdefault.jpg",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNjYzYzFlODUtY2ExNy00ZWE3LTg0ZTQtNGE4ZjA3NGIwOTY5XkEyXkFqcGc%40._V1_.jpg",
   "url": "https://www.youtube.com/watch?v=pUHrW1mdw4g",
   "rightsSource": "https://www.youtube.com/watch?v=pUHrW1mdw4g",
   "castNames": [
@@ -302,7 +302,7 @@ const FILMS=[
   "genre": "Western",
   "duration": 87,
   "synopsis": "Un pistolero se une a una banda por una parte del oro robado. Traicionado por sus socios, decide recuperar su parte.",
-  "poster": "https://i.ytimg.com/vi/vUwcASabUVI/hqdefault.jpg",
+  "poster": "https://www.benitomovieposter.com/catalog/images/movieposter/121416.jpg",
   "posterFallbacks": [
     "https://i.ytimg.com/vi/vUwcASabUVI/hqdefault.jpg"
   ],
@@ -389,7 +389,7 @@ const FILMS=[
   "genre": "Western",
   "duration": 120,
   "synopsis": "Durante la Revolución mexicana, un traficante de armas y un campesino se ven envueltos en una misión para rescatar a un dirigente revolucionario.",
-  "poster": "https://i.ytimg.com/vi/0PZID3ITFRQ/hqdefault.jpg",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNjBlNzI4NTYtZWE1Yy00M2M2LThmNzAtNzIxNjQ2Y2U0ZDRkXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
   "posterFallbacks": [
     "https://i.ytimg.com/vi/0PZID3ITFRQ/hqdefault.jpg"
   ],
@@ -446,7 +446,7 @@ const FILMS=[
   "genre": "Comedia, Romance",
   "duration": 96,
   "synopsis": "El heredero de una cadena de comida rápida conoce a una chef que lo enfrenta a una manera distinta de entender la cocina y la vida.",
-  "poster": "https://i.ytimg.com/vi/zN16dIlWUSA/hqdefault.jpg",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMzZmMmU2OGUtZWZjYy00YTgyLThhYzYtYzJmYzAyNjViZDMzXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
   "url": "https://www.youtube.com/watch?v=zN16dIlWUSA",
   "rightsSource": "https://www.youtube.com/watch?v=zN16dIlWUSA",
   "castNames": [
@@ -580,7 +580,7 @@ const FILMS=[
   "genre": "Suspenso, Drama",
   "duration": 84,
   "synopsis": "Una mujer recibe llamadas de cobradores que la confunden con una desconocida. Su búsqueda de Lorena la introduce en un entramado de deudas e identidades.",
-  "poster": "https://i.ytimg.com/vi/v0fM1lfwuZc/hqdefault.jpg",
+  "poster": "https://pics.filmaffinity.com/No_soy_Lorena-421298534-large.jpg",
   "url": "https://www.youtube.com/watch?v=v0fM1lfwuZc",
   "rightsSource": "https://www.youtube.com/watch?v=v0fM1lfwuZc",
   "castNames": [
@@ -605,7 +605,7 @@ const FILMS=[
   "genre": "Bélico, Acción, Aventura",
   "duration": 150,
   "synopsis": "Durante la Segunda Guerra Mundial, un mayor del ejército estadounidense recibe la misión de entrenar a doce presidiarios para una peligrosa operación contra altos mandos alemanes. La posibilidad de obtener el perdón de sus condenas une a un grupo de hombres enfrentados a una misión casi imposible.",
-  "poster": "https://i.ytimg.com/vi/kWOT1B9Hd6E/hqdefault.jpg",
+  "poster": "https://image.tmdb.org/t/p/original/rM8EaV8NhevxfwbmYcmCnIZCkYP.jpg",
   "url": "https://www.youtube.com/watch?v=kWOT1B9Hd6E",
   "rightsSource": "https://www.youtube.com/watch?v=kWOT1B9Hd6E",
   "castNames": [
@@ -695,7 +695,7 @@ const FILMS=[
   "genre": "Drama, Histórico, Cine mudo, Cine clásico",
   "duration": 74,
   "synopsis": "En 1905, los marineros del acorazado Potemkin se rebelan contra las condiciones de vida y la disciplina de sus oficiales. Su levantamiento despierta la solidaridad de la población de Odesa y se enfrenta a la represión del régimen zarista.",
-  "poster": "https://i.ytimg.com/vi/a_bkBbrdyyw/hqdefault.jpg",
+  "poster": "https://rusmuseum.ru/upload/iblock/74e/gravura_16_lavinsky_plakat%20k%20filmy%20bronenosets%20potemkin.webp",
   "url": "https://www.youtube.com/watch?v=a_bkBbrdyyw",
   "rightsSource": "https://www.youtube.com/watch?v=a_bkBbrdyyw",
   "castNames": [
@@ -12724,6 +12724,7 @@ export function mergeEditorialFilms(movies){
  for(const film of FILMS){
   if(result.some(m=>m.id===film.id||m.url===film.url||([String(film.year),film.id==='editorial-gallito-ciego-2001'?'2000':String(film.year)].includes(String(m.year))&&[film.title,film.original].filter(Boolean).some(t=>fold(t)===fold(m.title)))))continue;
   const {castNames,...row}=film;
+  Object.assign(row,({"editorial-filmisnow-7-cajas":{"posterFallbacks":["https://i.ytimg.com/vi/uhUnr9kI22M/hqdefault.jpg"],"posterSource":"https://www.ecartelera.com/peliculas/7-cajas/cartel/4682/"},"editorial-filmisnow-creados-iguales":{"posterFallbacks":["https://i.ytimg.com/vi/uXaGyA3tBoo/hqdefault.jpg"],"posterSource":"https://www.imdb.com/title/tt5873100/"},"editorial-filmisnow-la-noche-del-raton":{"posterFallbacks":["https://i.ytimg.com/vi/uhOyrD9YPcU/hqdefault.jpg"],"posterSource":"https://www.cinemaclock.com/films/night-of-the-rat-2015"},"editorial-filmisnow-mi-billonario-secreto":{"posterFallbacks":["https://i.ytimg.com/vi/H-clK2B-AgY/hqdefault.jpg"],"posterSource":"https://www.imdb.com/de/title/tt1001534/mediaviewer/rm3195591937/"},"editorial-filmisnow-tan-solo-otro-sueno":{"posterFallbacks":["https://i.ytimg.com/vi/pUHrW1mdw4g/hqdefault.jpg"],"posterSource":"https://www.imdb.com/title/tt8778296/mediaviewer/rm689229313/"},"editorial-western-un-dolar-entre-los-dientes":{"posterFallbacks":["https://i.ytimg.com/vi/vUwcASabUVI/hqdefault.jpg","https://i.ytimg.com/vi/vUwcASabUVI/hqdefault.jpg"],"posterSource":"https://www.benitomovieposter.com/catalog/dolar-entre-los-dientes-un-p-8539.html"},"editorial-western-vamos-a-matar-companeros":{"posterFallbacks":["https://i.ytimg.com/vi/0PZID3ITFRQ/hqdefault.jpg","https://i.ytimg.com/vi/0PZID3ITFRQ/hqdefault.jpg"],"posterSource":"https://www.imdb.com/title/tt0066612/mediaviewer/rm1792739584/"},"editorial-filmisnow-fuera-del-menu":{"posterFallbacks":["https://i.ytimg.com/vi/zN16dIlWUSA/hqdefault.jpg"],"posterSource":"https://www.imdb.com/title/tt6140580/plotsummary/"},"editorial-filmisnow-no-soy-lorena":{"posterFallbacks":["https://i.ytimg.com/vi/v0fM1lfwuZc/hqdefault.jpg"],"posterSource":"https://www.filmaffinity.com/en/film584436.html"},"editorial-doce-del-patibulo-1967":{"posterFallbacks":["https://i.ytimg.com/vi/kWOT1B9Hd6E/hqdefault.jpg"],"posterSource":"https://www.themoviedb.org/movie/1654-the-dirty-dozen/images/posters"},"editorial-potemkin-1925":{"posterFallbacks":["https://i.ytimg.com/vi/a_bkBbrdyyw/hqdefault.jpg"],"posterSource":"https://rusmuseum.ru/collections/engraving/plakat-k-filmu-s-eyzenshteyna-bronenosets-potemkin/"}})[film.id]||{});
   const cast=castNames.map(n=>actors.get(fold(n))).filter(m=>m?.size===1).map(m=>[...m.values()][0]);
   result.push({...row,cast});
  }
