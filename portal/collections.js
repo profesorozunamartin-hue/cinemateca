@@ -72,12 +72,12 @@ function detail(s){
  }
  box.append(screen);
  const buttons=[],arts=[],known=Array.from({length:s.count},(_,i)=>videoOk(s.episodes?.[i]?.id)?s.episodes[i].id:s.section==='musica'&&i===0&&videoOk(s.image)?s.image:null);
- let played=false,stopProbe=()=>{};
+ let played=false,stopProbe=()=>{},resolvedIds=[];
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  function start(i){
   if(!Number.isInteger(i)||i<0||i>=Math.max(s.count,known.length))return;
   const ep=s.episodes?.[i]||{},iframe=node('iframe'),continuity=window.CineMATEContinuity;
-  let url;const id=known[i]||ep.id||(i===0?s.video:null);const individual=videoOk(id);
+  let url;const id=resolvedIds[i]||ep.id||(i===0?s.video:null);const individual=videoOk(id);
   if(individual)url='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
   else if(playlistOk(s.playlist))url='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(s.playlist)+'&index='+(s.dynamicPlaylist&&!s.playlistZeroBased?i+1:i)+'&autoplay=1';
   else return;
@@ -91,7 +91,7 @@ function detail(s){
    if(i+1<Math.max(s.count,known.length)&&!buttons[i+1]?.disabled)return {title:s.episodes?.[i+1]?.title||s.title+' · Episodio '+(i+2),index:i+1};
    if(s.count===1||['documentales','musica'].includes(s.section)){const item=nextCollection(s);return item?{title:item.title,item}:null}return null;
   },onNext:n=>{if(n.item){const u=new URL(rowUrl(n.item),location.origin);u.searchParams.set('continuar','1');location.assign(u.href)}else start(n.index)}});
-  else if(!individual&&continuity)continuity.resolveList(screen,iframe,s.playlist,i,values=>{if(!iframe.isConnected)return;if(s.count>1)applyIds(values);else known[0]=values[0];if(videoOk(known[i]))start(i)});
+  else if(!individual&&continuity)continuity.resolveList(screen,iframe,s.playlist,i,values=>{if(!iframe.isConnected)return;if(s.count>1)applyIds(values);else known[0]=values[0];resolvedIds=values.slice();if(videoOk(resolvedIds[i]))start(i)});
   if(!continuity?.expanded(screen))screen.scrollIntoView({block:'nearest',behavior:reduced()?'instant':'smooth'});
  }
  play.onclick=()=>start(0);
@@ -100,7 +100,7 @@ function detail(s){
  const section=node('section','collection-episodes'),frame=node('div','shelf-frame'),rail=node('div','shelf-rail collection-episode-rail'),prev=node('button','shelf-arrow shelf-prev','‹'),next=node('button','shelf-arrow shelf-next','›');rail.tabIndex=0;rail.setAttribute('aria-label','Episodios de '+s.title);prev.type=next.type='button';prev.setAttribute('aria-label','Episodios anteriores');next.setAttribute('aria-label','Episodios siguientes');prev.hidden=next.hidden=true;
  let observer=null;const visible=new Set();
  function showThumb(i){if(!videoOk(known[i])||!arts[i]||!visible.has(i))return;const a=arts[i],old=a.querySelector('.collection-episode-thumb');if(old?.dataset.videoId===known[i])return;if(old)old.remove();a.classList.remove('has-thumb');const img=node('img','collection-episode-thumb');img.dataset.videoId=known[i];a.prepend(img);setYoutubeArt(img,known[i],i<5,()=>a.classList.add('has-thumb'),()=>{img.remove();a.classList.remove('has-thumb')})}
- function applyIds(ids){if(!Array.isArray(ids)||!ids.length)return;if(s.dynamicPlaylist){const n=Math.min(ids.length,2000);while(buttons.length<n){known.push(null);addEpisode(buttons.length)}for(let i=0;i<buttons.length;i++){buttons[i].disabled=i>=n;if(i<n&&s.episodes?.[i]?.id!==ids[i])buttons[i].querySelector('strong').textContent='Episodio '+(i+1)}info.textContent=[s.genre,s.publisher,n+' episodios'].filter(Boolean).join(' · ');requestAnimationFrame(update)}ids.slice(0,buttons.length).forEach((id,i)=>{if(videoOk(id)){known[i]=id;showThumb(i)}})}
+ function applyIds(ids){if(!Array.isArray(ids)||!ids.length)return;if(s.dynamicPlaylist){const n=Math.min(ids.length,2000);while(buttons.length<n){known.push(null);addEpisode(buttons.length)}for(let i=0;i<buttons.length;i++){buttons[i].disabled=i>=n;if(i<n&&s.episodes?.[i]?.id!==ids[i])buttons[i].querySelector('strong').textContent='Episodio '+(i+1)}info.textContent=[s.genre,s.publisher,n+' episodios'].filter(Boolean).join(' · ');requestAnimationFrame(update)}ids.slice(0,buttons.length).forEach((id,i)=>{if(videoOk(id)){resolvedIds[i]=id;known[i]=id;showThumb(i)}})}
  if(typeof IntersectionObserver==='function'){observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const i=Number(entry.target.dataset.episode);visible.add(i);showThumb(i);observer.unobserve(entry.target)}}},{root:rail,rootMargin:'0px 500px',threshold:0})}
  function addEpisode(i){const ep=s.episodes?.[i]||{},b=node('button','collection-episode-card'),a=node('span','collection-episode-art'),cover=node('span','collection-episode-cover',s.title),number=node('span','collection-episode-number',String(i+1).padStart(2,'0')),mate=node('img','collection-episode-mate'),glyph=node('span','collection-episode-play','▶');b.type='button';b.dataset.episode=String(i);b.setAttribute('aria-pressed',String(i===0));mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;glyph.setAttribute('aria-hidden','true');a.append(cover,number,mate,glyph);b.append(a,node('strong','',ep.title||'Episodio '+(i+1)));if(Number.isFinite(ep.minutes))b.append(node('span','collection-episode-duration',ep.minutes+' min'));b.onclick=()=>start(i);rail.append(b);buttons.push(b);arts.push(a);if(i<5||!observer){visible.add(i);showThumb(i)}else observer.observe(b)}
  for(let i=0;i<s.count;i++)addEpisode(i);
