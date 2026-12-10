@@ -172,18 +172,95 @@
     }catch(_){stopThumbProbe();}
   }
   if(!direct)preloadThumbnails();
+
+  // Opt-in pilot: do not alter any other series or playlist player.
+  const continuousPilot=direct&&slug==='chisme-corporativo';
+  let transitionTimer=null,transitionPanel=null,transitionAuto=true;
+  if(continuousPilot){try{transitionAuto=localStorage.getItem('cm-next-episode')!=='off';}catch(_){}}
+  function clearTransition(){
+    if(transitionTimer!==null){clearInterval(transitionTimer);transitionTimer=null;}
+    if(transitionPanel){transitionPanel.remove();transitionPanel=null;}
+  }
+  function disposePilotPlayer(){
+    generation++;ready=false;
+    if(player){try{player.destroy();}catch(_){}player=null;}
+  }
+  function showEpisodeTransition(i,token,failed=false){
+    if(!continuousPilot||token!==generation||i!==selected||el('player').hidden)return;
+    clearTransition();
+    const following=i+1<buttons.length?i+1:null;
+    disposePilotPlayer();
+    const screen=el('screen');
+    // Remove the ended iframe rather than overlaying YouTube controls.
+    if(document.fullscreenElement===screen||screen.contains(document.fullscreenElement)){
+      try{document.exitFullscreen()?.catch(()=>{});}catch(_){}
+    }
+    const panel=document.createElement('div');transitionPanel=panel;
+    panel.className='cm-next-episode';
+    panel.style.cssText='box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.2vw,16px);padding:clamp(8px,3vw,40px);background:radial-gradient(ellipse at top,#293746,#0b111b 65%);color:#fff;text-align:center';
+    function node(tag,txt,style=''){const n=document.createElement(tag);n.textContent=txt;n.style.cssText=style;return n;}
+    const mate=document.createElement('img');mate.src='/mate-transparent-icon.webp';mate.alt='CineMATE';mate.style.cssText='width:clamp(24px,6vw,72px);max-height:18%;object-fit:contain;flex-shrink:0';
+    const label=node('div',failed?'Episodio no disponible':following===null?'Fin del programa':'Fin del episodio','font-size:clamp(11px,1.4vw,18px);color:#e6c77d');
+    const heading=node('h3',following===null?(failed?'No se pudo reproducir este episodio':'Llegaste al último episodio'):episodeLabel(following),'margin:0;font-size:clamp(13px,2.2vw,29px);line-height:1.17;max-width:95%;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden');
+    const status=node('div','','font-size:clamp(11px,1.2vw,15px);color:#d4d8e0;min-height:1.1em');status.setAttribute('role','status');
+    const actions=node('div','','display:flex;flex-wrap:wrap;justify-content:center;gap:8px');
+    function action(txt,fn,primary=false){const b=node('button',txt,'font:600 clamp(11px,1.25vw,15px) system-ui;min-height:36px;padding:7px 14px;border-radius:7px;border:1px solid #bca06a;cursor:pointer;background:'+(primary?'#e6c77d;color:#101114':'#1d2937;color:#fff'));b.type='button';b.onclick=fn;actions.append(b);return b;}
+    const stop=()=>{if(transitionTimer!==null){clearInterval(transitionTimer);transitionTimer=null;}};
+    let seconds=10;
+    const cancel=action(failed?'Reintentar':'Volver a reproducir',()=>openEpisode(i));
+    let nextButton=null,cancelAuto=null;
+    if(following!==null){
+      nextButton=action('Siguiente episodio',()=>openEpisode(following),true);
+      cancelAuto=action('Cancelar cuenta regresiva',()=>{stop();status.textContent='Reproducción automática cancelada.';cancelAuto.hidden=true;});
+    }
+    const toggleLabel=node('label','','display:flex;align-items:center;gap:7px;font-size:clamp(10px,1.1vw,13px);color:#d4d8e0;cursor:pointer');
+    const toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=transitionAuto;toggleLabel.append(toggle,document.createTextNode('Reproducción automática'));
+    function countdown(){
+      stop();seconds=10;
+      if(following===null){status.textContent=failed?'Podés reintentar o elegir otro episodio.':'Podés volver a reproducir o elegir otro episodio.';return;}
+      if(failed){status.textContent='Podés reintentar o pasar al siguiente episodio.';cancelAuto.hidden=true;return;}
+      if(!transitionAuto){status.textContent='Elegí cuándo continuar.';cancelAuto.hidden=true;return;}
+      cancelAuto.hidden=false;
+      status.textContent='El siguiente episodio comienza en '+seconds+' s';
+      transitionTimer=setInterval(()=>{
+        if(transitionPanel!==panel||!panel.isConnected||el('player').hidden){stop();return;}
+        if(document.hidden)return;
+        seconds--;
+        if(seconds<=0){stop();openEpisode(following);return;}
+        status.textContent='El siguiente episodio comienza en '+seconds+' s';
+      },1000);
+    }
+    toggle.onchange=()=>{transitionAuto=toggle.checked;try{localStorage.setItem('cm-next-episode',transitionAuto?'on':'off');}catch(_){}countdown();};
+    panel.append(mate,label,heading,status,actions);if(following!==null)panel.append(toggleLabel);
+    screen.replaceChildren(panel);countdown();
+  }
+  function attachPilot(frame,i,token){
+    apiReady.then(ok=>{
+      if(!ok||token!==generation||!frame.isConnected)return;
+      try{
+        player=new YT.Player(frame,{events:{
+          onReady:()=>{if(token===generation)ready=true;},
+          onStateChange:e=>{if(token===generation&&e.data===0)showEpisodeTransition(i,token);},
+          onError:()=>{if(token===generation)showEpisodeTransition(i,token,true);},
+          onAutoplayBlocked:()=>{if(token===generation)el('watchTitle').textContent=series.title+' · '+episodeLabel(i)+' · Presioná reproducir';}
+        }});
+      }catch(_){/* The regular embedded player remains available. */}
+    });
+  }
   function openEpisode(i){
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
     stopThumbProbe();
+    if(continuousPilot){clearTransition();disposePilotPlayer();}
     mark(i);
     el('hero').hidden=true;el('player').hidden=false;
     if(direct){
       const frame=document.createElement('iframe'),id=data.episodes[i].id;
-      frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1';
+      frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1'+(continuousPilot?'&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');
       frame.title=series.title+' · '+episodeLabel(i);
       frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
       frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
       if(window.CineMATEMask)window.CineMATEMask.playback(el('screen'),frame,frame.title,'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');else el('screen').replaceChildren(frame);
+      if(continuousPilot)attachPilot(frame,i,generation);
       el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});return;
     }
     if(ready&&player){
@@ -211,6 +288,7 @@
   }
   el('playSeries').addEventListener('click',()=>openEpisode(selected));
   el('close').addEventListener('click',()=>{
+    if(continuousPilot)clearTransition();
     generation++;ready=false;
     if(player){try{player.destroy();}catch(_){}player=null;}
     el('screen').replaceChildren();el('player').hidden=true;el('hero').hidden=false;
