@@ -18,7 +18,82 @@ function classifyClassicFilms(movies){
   return {...m,genre:[...tags.filter(t=>!isClassic(t)),'Cine clásico'].join(', ')};
  });
 }
-async function publicResponse(stored,state){const data=await stored.json();const response=new Response(JSON.stringify({...data,movies:classifyClassicFilms(applyReferencePhotos(mergeEditorialFilms(data.movies)))}),stored);response.headers.delete('Content-Length');response.headers.set('Cache-Control','private, max-age='+Math.max(0,Math.min(15,FRESH_TTL-ageOf(stored))));response.headers.set('X-CineMATE-Cache',state);return response}
+
+ // YouTube playback eligibility: only remove films when the official API confirms a restriction.
+ // Set YOUTUBE_API_KEY as an encrypted Cloudflare Pages runtime secret, never in client code.
+const YT_AUDIT_FRESH=6*60*60*1000,YT_AUDIT_RETAIN=7*24*60*60;
+const ytId=m=>{
+ if(m?.provider!=='youtube')return '';
+ try{const u=new URL(m.url);const id=u.hostname==='youtu.be'?u.pathname.slice(1):['www.youtube.com','youtube.com'].includes(u.hostname)?(u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.match(/^\/embed\/([A-Za-z0-9_-]{11})\/?$/)?.[1]):null;
+ return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:''}catch{return ''}
+};
+function ytBlocked(item,country){
+ if(!item||item.blocked)return true;
+ const region=item.region;
+ return Boolean(region&&(Array.isArray(region.allowed)&&!region.allowed.includes(country)||Array.isArray(region.blocked)&&region.blocked.includes(country)));
+}
+async function fetchYouTubeAudit(ids,apiKey){
+ const groups=[];for(let i=0;i<ids.length;i+=50)groups.push(ids.slice(i,i+50));
+ const checks={};
+ // Limit concurrency and stop rather than treating API failures as deleted films.
+ for(let i=0;i<groups.length;i+=4){
+  const results=await Promise.all(groups.slice(i,i+4).map(async group=>{
+   const url=new URL('https://www.googleapis.com/youtube/v3/videos');
+   url.search=new URLSearchParams({part:'status,contentDetails',id:group.join(','),fields:'items(id,status(embeddable,privacyStatus,uploadStatus),contentDetails(contentRating(ytRating),regionRestriction))',key:apiKey}).toString();
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3500);
+   try{
+    const response=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}});
+    if(!response.ok)throw new Error('YouTube audit unavailable');
+    const data=await response.json();
+    if(!Array.isArray(data.items))throw new Error('Invalid YouTube audit');
+    const items=new Map(data.items.map(v=>[v.id,v]));
+    return group.map(id=>{
+     const item=items.get(id);
+     if(!item)return [id,{blocked:true}];
+     const status=item.status||{},details=item.contentDetails||{};
+     if(typeof status.embeddable!=='boolean'||!status.privacyStatus)throw new Error('Incomplete YouTube audit');
+     return [id,{blocked:status.embeddable===false||status.privacyStatus==='private'||['deleted','failed','rejected'].includes(status.uploadStatus)||details.contentRating?.ytRating==='ytAgeRestricted',region:details.regionRestriction||null}];
+    });
+   }finally{clearTimeout(timer)}
+  }));
+  for(const result of results)for(const [id,check] of result)checks[id]=check;
+ }
+ return {checkedAt:Date.now(),checks};
+}
+async function filterYouTubeMovies(movies,context){
+ const ids=[...new Set(movies.map(ytId).filter(Boolean))].sort();
+ if(!ids.length)return {movies,status:'not-needed',hidden:0};
+ const apiKey=String(context.env?.YOUTUBE_API_KEY||'').trim();
+ const country=/^[A-Z]{2}$/.test(context.request.cf?.country||'')?context.request.cf.country:'AR';
+ // A complete cached check is keyed by catalog video IDs, not by a visitor's data.
+ let cache,key,saved;
+ try{
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ids.join(',')));
+  const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  key=new Request(new URL('/__cm-youtube-audit/'+hash,context.request.url).href);
+  cache=caches.default;
+  const hit=await cache.match(key);
+  if(hit){const data=await hit.json();if(data&&Number.isFinite(data.checkedAt)&&ids.every(id=>Object.hasOwn(data.checks||{},id)))saved=data}
+ }catch{}
+ const apply=(audit,status)=>{
+  if(!audit)return {movies,status,hidden:0};
+  const filtered=movies.filter(m=>{const id=ytId(m);return !id||!ytBlocked(audit.checks[id],country)});
+  return {movies:filtered,status,hidden:movies.length-filtered.length};
+ };
+ if(saved&&Date.now()-saved.checkedAt<YT_AUDIT_FRESH)return apply(saved,'verified');
+ if(!apiKey)return apply(saved,saved?'stale':'unconfigured');
+ // Keep below the free Workers subrequest budget; oversized catalogs require a dedicated audit job.
+ if(ids.length>2000)return apply(saved,saved?'stale':'capacity-limit');
+ const refresh=async()=>{
+  const audit=await fetchYouTubeAudit(ids,apiKey);
+  if(cache&&key)try{await cache.put(key,new Response(JSON.stringify(audit),{headers:{'Content-Type':'application/json','Cache-Control':'public, max-age='+YT_AUDIT_RETAIN}}))}catch{}
+  return audit;
+ };
+ if(saved){context.waitUntil(refresh().catch(()=>{}));return apply(saved,'stale')}
+ try{return apply(await refresh(),'verified')}catch{return apply(null,'unavailable')}
+}
+
+async function publicResponse(stored,state,context){const data=await stored.json();const merged=classifyClassicFilms(applyReferencePhotos(mergeEditorialFilms(data.movies)));const audit=await filterYouTubeMovies(merged,context);const response=new Response(JSON.stringify({...data,movies:audit.movies}),stored);response.headers.delete('Content-Length');response.headers.set('Cache-Control','private, max-age='+Math.max(0,Math.min(15,FRESH_TTL-ageOf(stored))));response.headers.set('X-CineMATE-Cache',state);response.headers.set('X-CineMATE-YouTube-Audit',audit.status);response.headers.set('X-CineMATE-YouTube-Hidden',String(audit.hidden));return response}
 async function upstream(){
  const started=Date.now();
  try{
@@ -54,12 +129,12 @@ export async function onRequestGet(context){
  try{
   cache=caches.default;const hit=await cache.match(key);
   if(hit&&ageOf(hit)<RETAIN_TTL){
-   if(ageOf(hit)<FRESH_TTL)return publicResponse(hit,'HIT');
+   if(ageOf(hit)<FRESH_TTL)return publicResponse(hit,'HIT',context);
    context.waitUntil(revalidate(cache,key));
-   return publicResponse(hit,'STALE');
+   return publicResponse(hit,'STALE',context);
   }
  }catch{}
  const response=await upstream();if(!response.ok)return response;
  if(cache)context.waitUntil(store(cache,key,response));
- return publicResponse(response,'MISS');
+ return publicResponse(response,'MISS',context);
 }
