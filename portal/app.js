@@ -18,6 +18,17 @@ function player(m){
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function valid(m){return m&&typeof m.title==='string'&&m.title&&m.id&&player(m)}
 const COVER_HOLD_MS=2000,COVER_FADE_MS=800,COVER_READY_TIMEOUT_MS=6000;
+const continuitySeen=new Set();
+try{for(const key of JSON.parse(sessionStorage.getItem('cm-continuity-films')||'[]'))continuitySeen.add(String(key))}catch(_){}
+function continuityWork(m){return searchText(m.title)+'|'+String(m.year||'')}
+function rememberContinuity(m){continuitySeen.add(continuityWork(m));try{sessionStorage.setItem('cm-continuity-films',JSON.stringify([...continuitySeen]))}catch(_){}}
+function nextContinuityFilm(m){
+ const source=pendingCatalog?.movies||movies;
+ const candidates=source.filter(x=>x&&String(x.id)!==String(m.id)&&!continuitySeen.has(continuityWork(x))&&valid(x)&&!x.channel&&(x.provider==='youtube'||player(x)?.type==='video'));
+ const tags=x=>movieGenres(x).map(genreKey).filter(k=>!/^cine de los anos /.test(k)&&!['cine clasico','cine argentino','cine mexicano','cine mudo'].includes(k));
+ const current=new Set(tags(m)),similar=candidates.filter(x=>tags(x).some(t=>current.has(t))),pool=similar.length?similar:candidates;
+ return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
+}
 function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const screen=$('screen'),n=el(p.type);n.title=m.title;
  let readyTimer,holdTimer,removeTimer,started=false;
@@ -46,7 +57,10 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   // The official embed may require a second click; iframe load does not prove playback.
   if(autoplay&&['okru','youtube'].includes(m.provider)){const u=new URL(p.src);u.searchParams.set('autoplay','1');n.src=u.href}else n.src=p.src;
  }else{n.controls=true;n.playsInline=true;n.preload='metadata';n.src=p.src;n.addEventListener('loadedmetadata',()=>{if(offset>0&&Number.isFinite(n.duration))n.currentTime=Math.min(offset,n.duration)},{once:true})}
+ const continuation=window.CineMATEContinuity,trackable=Boolean(continuation?.prepare(n));
  if(cover){screen.prepend(n);readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS)}else screen.replaceChildren(n);
+ rememberContinuity(m);
+ if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
  window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));
 }
@@ -130,11 +144,11 @@ function startHomeHero(){if(catalogReady&&!heroStarted){heroStarted=true;hero.hi
 function setDetailMode(on){document.body.classList.toggle('film-detail',on);if(on){closeGenreMenu();setSearchOpen(false)}}
 function restoreCatalog(path='/'){
  const wasDetail=document.body.classList.contains('film-detail');
- if(wasDetail){detailMovie=null;renderFilmCast(null);$('screen').replaceChildren();$('screen').hidden=false;$('player').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;document.body.classList.remove('film-detail');document.title='CineMATE';if(path&&routeId()!==null)history.pushState(null,'',path);if(catalogReady&&!heroStarted){heroStarted=true;feature()}armHero()}
+ if(wasDetail){window.CineMATEContinuity?.reset($('screen'));detailMovie=null;renderFilmCast(null);$('screen').replaceChildren();$('screen').hidden=false;$('player').hidden=true;$('shareFilm').hidden=true;$('shareStatus').hidden=true;document.body.classList.remove('film-detail');document.title='CineMATE';if(path&&routeId()!==null)history.pushState(null,'',path);if(catalogReady&&!heroStarted){heroStarted=true;feature()}armHero()}
  window.dispatchEvent(new Event('cinemate:detail'));
  return wasDetail;
 }
-function detailError(message){setDetailMode(true);detailMovie=null;renderFilmCast(null);$('screen').replaceChildren();$('screen').hidden=true;$('watchTitle').textContent='Película no disponible';$('watchInfo').textContent=message;$('shareFilm').hidden=true;$('shareStatus').hidden=true;$('player').hidden=false;document.title='Película no disponible | CineMATE';window.dispatchEvent(new Event('cinemate:detail'))}
+function detailError(message){window.CineMATEContinuity?.reset($('screen'));setDetailMode(true);detailMovie=null;renderFilmCast(null);$('screen').replaceChildren();$('screen').hidden=true;$('watchTitle').textContent='Película no disponible';$('watchInfo').textContent=message;$('shareFilm').hidden=true;$('shareStatus').hidden=true;$('player').hidden=false;document.title='Película no disponible | CineMATE';window.dispatchEvent(new Event('cinemate:detail'))}
 function syncRoute(){
  if(actorDialog?.open)actorDialog.close();
  const id=routeId();
@@ -153,13 +167,15 @@ async function shareCurrentFilm(){if(!detailMovie)return;const m=detailMovie,url
  try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(url);status.textContent='Enlace copiado.';status.hidden=false}catch{window.prompt('Copiá el enlace de la película:',url)}
 }
 
-function play(m,offset=0,navigate=true){
+function play(m,offset=0,navigate=true,autoContinue=false){
  const p=player(m);if(!p)return;
+ window.CineMATEContinuity?.reset($('screen'),autoContinue);
  if(navigate&&location.pathname!==filmPath(m))history.pushState(searchRoute()?{cmSearchReturn:true}:null,'',filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=4':'?v=2'));
  detailMovie=m;setDetailMode(true);$('screen').hidden=false;$('shareFilm').hidden=false;$('shareStatus').hidden=true;document.title=m.title+(m.year?' ('+m.year+')':'')+' | CineMATE';
  // The CineMATE opening cover is mandatory for every movie, including legacy entries.
- $('screen').replaceChildren(makePlayerCover(m,p,offset));
- $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis].filter(Boolean).join(' · ');$('player').hidden=false;renderFilmCast(m);window.dispatchEvent(new Event('cinemate:detail'));window.scrollTo({top:0,behavior:'instant'});
+ const cover=makePlayerCover(m,p,offset);$('screen').replaceChildren(cover);
+ $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis].filter(Boolean).join(' · ');$('player').hidden=false;renderFilmCast(m);window.dispatchEvent(new Event('cinemate:detail'));if(!window.CineMATEContinuity?.expanded($('screen')))window.scrollTo({top:0,behavior:'instant'});
+ if(autoContinue)mountPlayer(m,p,0,true,cover);
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function searchText(value){return normalize(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
