@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: cinemate-central-supervisor
+  group: central-plan-publication
   cancel-in-progress: false
 jobs:
   check:
@@ -18,12 +18,14 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node scripts/central-supervisor.mjs
+      - name: Revisar programación tras verificar fuentes
+        run: node scripts/central-plan.mjs
       - name: Publicar cambios de estado
         run: |
-          if git diff --quiet -- portal/central-health.json; then exit 0; fi
+          git add portal/central-health.json config/central-state.json portal/central-plan.json
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name "CineMATE Central supervisor"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add portal/central-health.json
           git commit -m "Central: actualizar estado e incidencias de fuentes"
           git pull --rebase
           git push
