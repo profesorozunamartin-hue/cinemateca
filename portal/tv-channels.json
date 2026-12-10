@@ -229,6 +229,15 @@
       "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pocoyo_2024_logo.svg?width=240"
     },
     {
+      "id": "bluey",
+      "name": "Bluey",
+      "short": "BLUEY",
+      "category": "Infantil",
+      "country": "Australia",
+      "video": "a0I5Ug69HIE",
+      "official": "https://www.youtube.com/live/a0I5Ug69HIE"
+    },
+    {
       "id": "hiox-telefe",
       "name": "Telefe",
       "short": "Telefe",
