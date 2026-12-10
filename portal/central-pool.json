@@ -1,0 +1,508 @@
+{
+  "version": 1,
+  "programs": [
+    {
+      "id": "noir-stranger",
+      "title": "El extraño (1946) · versión original",
+      "genre": "Cine negro",
+      "seconds": 5698,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/The_stranger_%281946%29.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:The_stranger_(1946).webm",
+      "license": "Dominio público según Wikimedia Commons (EE. UU.)"
+    },
+    {
+      "id": "noir-detour",
+      "title": "Desvío (1945) · versión original",
+      "genre": "Cine negro",
+      "seconds": 4079,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Detour_%281945%29_by_Edgar_G._Ulmer.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:Detour_(1945)_by_Edgar_G._Ulmer.webm",
+      "license": "Dominio público según Wikimedia Commons (EE. UU.)"
+    },
+    {
+      "id": "western-angel",
+      "title": "El ángel y el pistolero (1947) · versión original",
+      "genre": "Western",
+      "seconds": 5974,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Angel_and_the_Badman_%281947%29.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:Angel_and_the_Badman_(1947).webm",
+      "license": "Dominio público según Wikimedia Commons"
+    },
+    {
+      "id": "western-train",
+      "title": "Asalto y robo de un tren (1903) · cine mudo",
+      "genre": "Western",
+      "seconds": 808,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/The_Great_Train_Robbery_%281903%29.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903).webm",
+      "license": "Dominio público"
+    },
+    {
+      "id": "kids-zenon",
+      "title": "La Granja de Zenón · maratón de canciones",
+      "genre": "Infantil",
+      "seconds": 3360,
+      "video": "MQzESHwcfv4",
+      "source": "https://www.youtube.com/watch?v=MQzESHwcfv4",
+      "license": "Reproductor oficial de El Reino Infantil; bloque editorial de 56 minutos"
+    },
+    {
+      "id": "kids-cleo",
+      "title": "Cleo y Cuquín · canciones infantiles",
+      "genre": "Infantil",
+      "seconds": 1800,
+      "video": "rtejSq0VCGo",
+      "source": "https://www.youtube.com/watch?v=rtejSq0VCGo",
+      "license": "Reproductor oficial de El Reino Infantil; bloque editorial de 30 minutos"
+    },
+    {
+      "id": "kids-llamigos",
+      "title": "Caminandes: Llamigos · Blender",
+      "genre": "Infantil",
+      "seconds": 150,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+      "license": "CC BY 3.0 — Blender; https://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "id": "doc-eYtkBCrMKUc",
+      "title": "¿IA fuera de control? Los expertos en inteligencia artificial hacen sonar la alarma",
+      "genre": "Documental",
+      "seconds": 5280,
+      "video": "eYtkBCrMKUc",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=eYtkBCrMKUc",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc--T9ZJk271vU",
+      "title": "¿Sin futuro en Alemania? Por qué los profesionales polacos regresan a su país",
+      "genre": "Documental",
+      "seconds": 1620,
+      "video": "-T9ZJk271vU",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=-T9ZJk271vU",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-ioB0UUQkO50",
+      "title": "A Noruega en camión eléctrico",
+      "genre": "Documental",
+      "seconds": 1680,
+      "video": "ioB0UUQkO50",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=ioB0UUQkO50",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-3BA9q6sRPqY",
+      "title": "Aburrimiento",
+      "genre": "Documental",
+      "seconds": 3060,
+      "video": "3BA9q6sRPqY",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=3BA9q6sRPqY",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc--pPLLh1xTmI",
+      "title": "Aviones de una Nación",
+      "genre": "Documental",
+      "seconds": 1560,
+      "video": "-pPLLh1xTmI",
+      "publisher": "Canal Encuentro",
+      "source": "https://www.youtube.com/watch?v=-pPLLh1xTmI",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-_TKoNcHnJ1A",
+      "title": "Aviones privados: así viajan los más ricos",
+      "genre": "Documental",
+      "seconds": 3060,
+      "video": "_TKoNcHnJ1A",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=_TKoNcHnJ1A",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-WhXrIE5H-gM",
+      "title": "Bangladés se hunde: millones obligados a huir",
+      "genre": "Documental",
+      "seconds": 3060,
+      "video": "WhXrIE5H-gM",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=WhXrIE5H-gM",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-v-sMBE3Q2nQ",
+      "title": "Batalla por el espacio ¿Estamos ante una nueva carrera espacial?",
+      "genre": "Documental",
+      "seconds": 1680,
+      "video": "v-sMBE3Q2nQ",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=v-sMBE3Q2nQ",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-S2jYMgBf5Bw",
+      "title": "Centros de detención del ICE en EE.UU.: rechazo a la política migratoria de Trump",
+      "genre": "Documental",
+      "seconds": 1740,
+      "video": "S2jYMgBf5Bw",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=S2jYMgBf5Bw",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-BuZuETgppkc",
+      "title": "Confesiones de un lavador de dinero",
+      "genre": "Documental",
+      "seconds": 2580,
+      "video": "BuZuETgppkc",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=BuZuETgppkc",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-6Df2pTGbC2c",
+      "title": "Corea del Norte",
+      "genre": "Documental",
+      "seconds": 2580,
+      "video": "6Df2pTGbC2c",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=6Df2pTGbC2c",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-psaKHith4GI",
+      "title": "Corea del Norte y su alianza con China y Rusia",
+      "genre": "Documental",
+      "seconds": 2520,
+      "video": "psaKHith4GI",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=psaKHith4GI",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-9Qy3d01tOYc",
+      "title": "De los Países Bajos a Colombia: la lucha de Tanja en las FARC",
+      "genre": "Documental",
+      "seconds": 5100,
+      "video": "9Qy3d01tOYc",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=9Qy3d01tOYc",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-dT2dHb8SDEA",
+      "title": "Del odio a la paz",
+      "genre": "Documental",
+      "seconds": 2580,
+      "video": "dT2dHb8SDEA",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=dT2dHb8SDEA",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-4RC9Vvlbs3U",
+      "title": "El hospital itinerante de Grecia",
+      "genre": "Documental",
+      "seconds": 1620,
+      "video": "4RC9Vvlbs3U",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=4RC9Vvlbs3U",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-YB_rETOO20I",
+      "title": "El lujoso mundo de la belleza",
+      "genre": "Documental",
+      "seconds": 2580,
+      "video": "YB_rETOO20I",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=YB_rETOO20I",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-jhn-qFaPd8g",
+      "title": "El poder de los evangélicos en Brasil",
+      "genre": "Documental",
+      "seconds": 3060,
+      "video": "jhn-qFaPd8g",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=jhn-qFaPd8g",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-Wseb5h5rSac",
+      "title": "El unicornio: tras las huellas de una criatura mágica",
+      "genre": "Documental",
+      "seconds": 3120,
+      "video": "Wseb5h5rSac",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=Wseb5h5rSac",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-MzGu7JauM70",
+      "title": "Entre el Capitolio y Black Broadway",
+      "genre": "Documental",
+      "seconds": 2520,
+      "video": "MzGu7JauM70",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=MzGu7JauM70",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-RQGFp87191g",
+      "title": "Entre el zar y Hitler",
+      "genre": "Documental",
+      "seconds": 2520,
+      "video": "RQGFp87191g",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=RQGFp87191g",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-uumEXCNCZWQ",
+      "title": "Escenarios de guerra",
+      "genre": "Documental",
+      "seconds": 3120,
+      "video": "uumEXCNCZWQ",
+      "publisher": "Canal Encuentro",
+      "source": "https://www.youtube.com/watch?v=uumEXCNCZWQ",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-S-CSzTnc1-Y",
+      "title": "Eva, el camino del pueblo",
+      "genre": "Documental",
+      "seconds": 1560,
+      "video": "S-CSzTnc1-Y",
+      "publisher": "Canal Encuentro",
+      "source": "https://www.youtube.com/watch?v=S-CSzTnc1-Y",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-XJlSIs0ablU",
+      "title": "Familias con hijos con discapacidad grave luchan para obtener apoyo",
+      "genre": "Documental",
+      "seconds": 3120,
+      "video": "XJlSIs0ablU",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=XJlSIs0ablU",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-4BeuCmIcTpM",
+      "title": "Foco Atlántico Norte: las Islas Feroe y la lucha por el control del Ártico",
+      "genre": "Documental",
+      "seconds": 1620,
+      "video": "4BeuCmIcTpM",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=4BeuCmIcTpM",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-SLiRlknBwyE",
+      "title": "Gaza desde adentro",
+      "genre": "Documental",
+      "seconds": 3480,
+      "video": "SLiRlknBwyE",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=SLiRlknBwyE",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-OGJkmLwyD6s",
+      "title": "Inteligencia artificial y psicoterapia",
+      "genre": "Documental",
+      "seconds": 2580,
+      "video": "OGJkmLwyD6s",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=OGJkmLwyD6s",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-1db9Bf5Mp_4",
+      "title": "Jóvenes romaníes: raíces, identidad y futuro",
+      "genre": "Documental",
+      "seconds": 1680,
+      "video": "1db9Bf5Mp_4",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=1db9Bf5Mp_4",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-A5_psknIwCo",
+      "title": "La montaña vendida",
+      "genre": "Documental",
+      "seconds": 2520,
+      "video": "A5_psknIwCo",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=A5_psknIwCo",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-ITizmHvEddw",
+      "title": "La vida con enanismo y la lucha contra los prejuicios",
+      "genre": "Documental",
+      "seconds": 1740,
+      "video": "ITizmHvEddw",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=ITizmHvEddw",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-R5rmEyQ5mDM",
+      "title": "Los recursos de Afganistán",
+      "genre": "Documental",
+      "seconds": 3240,
+      "video": "R5rmEyQ5mDM",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=R5rmEyQ5mDM",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-xnlg0l5daQ8",
+      "title": "Mansiones y fortunas: la vida de los súper ricos",
+      "genre": "Documental",
+      "seconds": 2580,
+      "video": "xnlg0l5daQ8",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=xnlg0l5daQ8",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-b-IU_U_SLFc",
+      "title": "Más fuertes que el régimen",
+      "genre": "Documental",
+      "seconds": 1680,
+      "video": "b-IU_U_SLFc",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=b-IU_U_SLFc",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-b3QZxCMEozo",
+      "title": "Medusas: ¿Las nuevas dueñas de los mares?",
+      "genre": "Documental",
+      "seconds": 2520,
+      "video": "b3QZxCMEozo",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=b3QZxCMEozo",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-4VyCbM089jg",
+      "title": "Mi cuerpo. Mi embarazo. Entre la preocupación y la ilusión",
+      "genre": "Documental",
+      "seconds": 2580,
+      "video": "4VyCbM089jg",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=4VyCbM089jg",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-U8xrLI42OXk",
+      "title": "Minerales de sangre del Congo",
+      "genre": "Documental",
+      "seconds": 3120,
+      "video": "U8xrLI42OXk",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=U8xrLI42OXk",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-KeVKpmNcoGQ",
+      "title": "Naturaleza, riesgo y clics",
+      "genre": "Documental",
+      "seconds": 1740,
+      "video": "KeVKpmNcoGQ",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=KeVKpmNcoGQ",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-WT0vovuvJaw",
+      "title": "Piamonte, tierra de placeres: entre los Alpes, las trufas y la dolce vita",
+      "genre": "Documental",
+      "seconds": 2520,
+      "video": "WT0vovuvJaw",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=WT0vovuvJaw",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-EjFB0AOlXEg",
+      "title": "Racismo en la Iglesia: Personas afrodescendientes luchan por sus derechos",
+      "genre": "Documental",
+      "seconds": 2520,
+      "video": "EjFB0AOlXEg",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=EjFB0AOlXEg",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-zFP6AW6sqGY",
+      "title": "Renaturalizar un río: ¿puede el Lech volver a la vida?",
+      "genre": "Documental",
+      "seconds": 1620,
+      "video": "zFP6AW6sqGY",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=zFP6AW6sqGY",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-n_Yf6hkg7BQ",
+      "title": "Sudán, la guerra olvidada",
+      "genre": "Documental",
+      "seconds": 1680,
+      "video": "n_Yf6hkg7BQ",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=n_Yf6hkg7BQ",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-YLM0U4uMPww",
+      "title": "Veleros de carga",
+      "genre": "Documental",
+      "seconds": 3120,
+      "video": "YLM0U4uMPww",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=YLM0U4uMPww",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-np0HDz96BZU",
+      "title": "Violencia doméstica y terror psicológico",
+      "genre": "Documental",
+      "seconds": 2580,
+      "video": "np0HDz96BZU",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=np0HDz96BZU",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-3sEH9PJ_870",
+      "title": "Vivir con el duelo: el camino tras una pérdida",
+      "genre": "Documental",
+      "seconds": 1680,
+      "video": "3sEH9PJ_870",
+      "publisher": "DW Documental",
+      "source": "https://www.youtube.com/watch?v=3sEH9PJ_870",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    },
+    {
+      "id": "doc-DuBWIfBwNec",
+      "title": "Zhongguo, el país del centro",
+      "genre": "Documental",
+      "seconds": 3120,
+      "video": "DuBWIfBwNec",
+      "publisher": "Canal Encuentro",
+      "source": "https://www.youtube.com/watch?v=DuBWIfBwNec",
+      "license": "Integración del reproductor del editor oficial; verificar condiciones de uso."
+    }
+  ]
+}
