@@ -20,4 +20,5 @@ const first=p.rows.find(r=>r.program?.seriesId);
 assert.deepEqual(seq(make({state:p,now:first.end+1,outcomes:{[first.id]:'missed'}})),[1,1,2,3,4,5,6,7,8,9]);
 assert.deepEqual(seq(make({state:p,from:from+7*DAY,now:from+7*DAY})),[6,7,8,9,10,11,12,13,14,15]);
 assert.throws(()=>make({config:{...config,rules:[...config.rules,{...config.rules[0],id:'overlap'}]}}));
-console.log('13 comprobaciones: secuencia, continuidad, determinismo, sin repetición, publicidad, reemplazos, bloqueo, recuperación, segunda semana y solapamientos.');
+assert.throws(()=>make({inventory:inventory.filter(p=>p.id!=='e1')}));
+console.log('Comprobaciones: secuencia, continuidad, determinismo, sin repetición, publicidad, reemplazos, bloqueo, recuperación, segunda semana y solapamientos.');
