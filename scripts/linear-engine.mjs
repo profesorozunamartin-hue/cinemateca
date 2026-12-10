@@ -52,23 +52,23 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
  // An explicit missed outcome leaves an episode pending; later future slots are rebuilt.
  const archivedThrough=Number(state.archivedThrough||0);
  for(const r of previous){if(r.end<=from&&r.end>archivedThrough)record(memory,r,outcomes[r.id]==='missed'?'missed':'elapsed')}
+ // Explicit late corrections can recover a previously archived episode.
+ for(const [key,t] of Object.entries(memory.episodes))if(outcomes[config.id+':'+t]==='missed')delete memory.episodes[key];
  const baseMemory=JSON.parse(JSON.stringify(memory));
- // Preserve the entire current Argentine day if already published, except explicit future rebuilds.
- // A missed episode cannot be silently replaced by a later one: mark its future sequence pending.
- const missedSeries=new Set(previous.filter(r=>r.program?.seriesId&&outcomes[r.id]==='missed').map(r=>r.program.seriesId));
- for(const r of previous){if(r.start>=from&&r.start<dayStart(now)+DAY&&r.end<=end){rows.push(r);record(memory,r,outcomes[r.id]==='missed'?'missed':'elapsed')}}
- // Preserve existing future publication when there is no relevant failure or requested rebuild.
- if(!config.rebuildFuture&&!missedSeries.size){for(const r of previous){if(r.start>=dayStart(now)+DAY&&r.start>=from&&r.end<=end){rows.push(r);record(memory,r)}}}
- for(let d=from;d<end;d+=DAY){
-  used.clear();const existing=rows.filter(r=>r.start>=d&&r.start<d+DAY).sort((a,b)=>a.start-b.start);
-  if(existing.length){ // Keep only coherent full-day snapshots; if an episode is missed, rebuild from the first unstarted affected slot.
-   const firstGap=existing.reduce((v,r)=>v===r.start?r.end:v,d);
-   if(firstGap===d+DAY)continue;
-   // Retain all contiguous already-started slots; drop future partial rows from memory and rebuild below.
-   throw Error('Grilla parcial requiere reparación explícita antes de publicar: '+new Date(d).toISOString());
-  }
-  for(const r of windows(config,d)){let start=d+r.start*60000,stop=d+r.end*60000;
-   if(r.mode==='series'){const next=nextEpisode(pool,r,memory);if(next&&checks[next.id]?.status!=='blocked'&&next.seconds*1000<=stop-start&&(!r.familyOnly||next.familySafe===true)){
+ // Freeze elapsed/in-progress slots. Repair unpublished or future slots at the first affected boundary.
+ const missed=previous.filter(r=>r.program?.seriesId&&outcomes[r.id]==='missed');
+ const needsRepair=previous.filter(r=>r.start>now&&r.program&&(checks[r.program.id]?.status==='blocked'||missed.some(m=>m.start<r.start&&m.program.seriesId===r.program.seriesId)));
+ let cut=config.rebuildFuture?now:Infinity;
+ if(needsRepair.length)cut=Math.min(cut,needsRepair[0].start);
+ // Past plan remains immutable, and already announced unaffected programming is preserved.
+ let cursor=from;
+ for(const r of previous){if(r.start<from||r.end>end)continue;if(r.start!==cursor||r.start>now&&r.start>=cut)break;
+  rows.push(r);record(memory,r,outcomes[r.id]==='missed'?'missed':'elapsed');cursor=r.end;
+ }
+ for(let d=dayStart(cursor);d<end;d+=DAY){
+  used.clear();
+  for(const r of windows(config,d)){const originalStart=d+r.start*60000,stop=d+r.end*60000;let start=Math.max(cursor,originalStart);if(start>=stop)continue;
+   if(r.mode==='series'){const next=start===originalStart?nextEpisode(pool,r,memory):null;if(next&&checks[next.id]?.status!=='blocked'&&next.seconds*1000<=stop-start&&(!r.familyOnly||next.familySafe===true)){
     const finish=start+next.seconds*1000;const rr=row(config,r,start,finish,next);rows.push(rr);record(memory,rr);start=finish;
    }else if(next){incidents.push({at:start,ruleId:r.id,id:next.id,detail:checks[next.id]?.status==='blocked'?'Episodio pendiente: fuente bloqueada':'Episodio pendiente: duración o clasificación incompatible'})}
     fillWindow(rows,eligible,r,start,stop,used,config);continue;
