@@ -88,6 +88,7 @@
   const thumbSlug='el-puntero';
   function applyThumbnailIds(values){
     if(!Array.isArray(values))return;
+    if(values.length&&values.every(id=>/^[\w-]{11}$/.test(id||'')))ids=values.slice(0,buttons.length);
     values.slice(0,buttons.length).forEach((id,i)=>{
       if(/^[A-Za-z0-9_-]{11}$/.test(id||''))addThumb(buttons[i].querySelector('.episode-art'),id);
     });
@@ -140,35 +141,23 @@
   preloadThumbnails();
   function openEpisode(i){
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
-    stopThumbProbe();
-    mark(i);
-    el('hero').hidden=true;el('player').hidden=false;
-    if(ready&&player){
-      try{player.playVideoAt(i);el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});return;}catch(_){}
-    }
-    const token=++generation;
-    if(player){try{player.destroy();}catch(_){}player=null;ready=false;}
-    const frame=document.createElement('iframe');
-    const url=new URL('https://www.youtube.com/embed/videoseries');
-    url.searchParams.set('list',series.playlistId);
-    url.searchParams.set('index',String(i+1));
-    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');
-    url.searchParams.set('enablejsapi','1');url.searchParams.set('origin',location.origin);
-    frame.id='ytSeriesPlayer';frame.src=url.href;frame.title=series.title+' — Episodio '+(i+1);
-    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-    frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-    if(window.CineMATEMask)window.CineMATEMask.playback(el('screen'),frame,series.title+' · Episodio '+(i+1),seriesPoster);else el('screen').replaceChildren(frame);el('player').scrollIntoView({block:'start',behavior:'smooth'});
-    apiReady.then(ok=>{
-      if(!ok||token!==generation||!frame.isConnected)return;
-      try{player=new YT.Player(frame,{events:{
-        onReady:event=>{if(token!==generation)return;ready=true;sync();try{event.target.playVideoAt(selected);}catch(_){}},
-        onStateChange:()=>{if(token===generation)sync();}
-      }});}catch(_){}
-    });
+    stopThumbProbe();mark(i);el('hero').hidden=true;el('player').hidden=false;
+    const screen=el('screen'),continuity=window.CineMATEContinuity,id=ids[i]||verifiedThumbs[i],individual=/^[\w-]{11}$/.test(id||'');
+    continuity?.reset(screen,individual&&continuity.expanded(screen));
+    generation++;ready=false;if(player){try{player.destroy()}catch(_){}player=null}
+    const frame=document.createElement('iframe'),url=new URL(individual?'https://www.youtube.com/embed/'+id:'https://www.youtube.com/embed/videoseries');
+    if(!individual){url.searchParams.set('list',series.playlistId);url.searchParams.set('index',String(i))}
+    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');frame.src=url.href;frame.title=series.title+' · Episodio '+(i+1);
+    frame.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+    const trackable=individual&&Boolean(continuity?.prepare(frame));if(!individual&&continuity)continuity.prepareList(frame);
+    if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,seriesPoster);else screen.replaceChildren(frame);
+    if(trackable)continuity.attach(screen,frame,{controls:el('close').parentElement,next:()=>i+1<buttons.length?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)});
+    else if(!individual&&continuity)continuity.resolveList(screen,frame,series.playlistId,i,values=>{if(!frame.isConnected)return;ids=values;applyThumbnailIds(values);openEpisode(i)});
+    if(!continuity?.expanded(screen))el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
   }
   el('playSeries').addEventListener('click',()=>openEpisode(selected));
   el('close').addEventListener('click',()=>{
-    generation++;ready=false;
+    window.CineMATEContinuity?.reset(el('screen'));generation++;ready=false;
     if(player){try{player.destroy();}catch(_){}player=null;}
     el('screen').replaceChildren();el('player').hidden=true;el('hero').hidden=false;
     el('hero').scrollIntoView({block:'start'});
