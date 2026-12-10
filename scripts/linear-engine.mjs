@@ -23,6 +23,7 @@ export function normalizeInventory(items,checks={}){
   if(sources.has(media(p)))throw Error('Fuente duplicada: '+p.id);
   ids.add(p.id);sources.add(media(p));out.push(p);
  }
+ for(const seriesId of new Set(out.filter(p=>p.seriesId).map(p=>p.seriesId))){const e=out.filter(p=>p.seriesId===seriesId).sort((a,b)=>a.season-b.season||a.episode-b.episode);for(let i=0;i<e.length;i++){const p=e[i],q=e[i-1];if(!q?(p.season!==1||p.episode!==1):p.season===q.season?p.episode!==q.episode+1:p.season!==q.season+1||p.episode!==1)throw Error('Faltan episodios en '+seriesId+' antes de T'+p.season+' E'+p.episode)}}
  return out.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)
 }
 function validate(config){
@@ -53,11 +54,11 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
  const archivedThrough=Number(state.archivedThrough||0);
  for(const r of previous){if(r.end<=from&&r.end>archivedThrough)record(memory,r,outcomes[r.id]==='missed'?'missed':'elapsed')}
  // Explicit late corrections can recover a previously archived episode.
- for(const [key,t] of Object.entries(memory.episodes))if(outcomes[config.id+':'+t]==='missed')delete memory.episodes[key];
+ const lateMissedSeries=new Set();for(const [key,t] of Object.entries(memory.episodes))if(outcomes[config.id+':'+t]==='missed'){const p=pool.find(p=>p.seriesId&&unique(p)===key);if(p)lateMissedSeries.add(p.seriesId);delete memory.episodes[key]}
  const baseMemory=JSON.parse(JSON.stringify(memory));
  // Freeze elapsed/in-progress slots. Repair unpublished or future slots at the first affected boundary.
  const missed=previous.filter(r=>r.program?.seriesId&&outcomes[r.id]==='missed');
- const needsRepair=previous.filter(r=>r.start>now&&r.program&&(checks[r.program.id]?.status==='blocked'||missed.some(m=>m.start<r.start&&m.program.seriesId===r.program.seriesId)));
+ const needsRepair=previous.filter(r=>r.start>now&&r.program&&(checks[r.program.id]?.status==='blocked'||lateMissedSeries.has(r.program.seriesId)||missed.some(m=>m.start<r.start&&m.program.seriesId===r.program.seriesId)));
  let cut=config.rebuildFuture?now:Infinity;
  if(needsRepair.length)cut=Math.min(cut,needsRepair[0].start);
  // Past plan remains immutable, and already announced unaffected programming is preserved.
