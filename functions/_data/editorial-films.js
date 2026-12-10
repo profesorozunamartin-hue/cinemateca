@@ -16878,6 +16878,33 @@ const FILMS=[
   "playerCover": true,
   "published": true,
   "sourceChannel": "Will Proof CAm"
+},
+{
+  "id": "editorial-retro-liJTw3dWy10",
+  "title": "Las cintas de Norliss",
+  "year": "1973",
+  "original": "The Norliss Tapes",
+  "director": "Dan Curtis",
+  "genre": "Terror, Suspenso",
+  "duration": 72,
+  "synopsis": "Un editor escucha las grabaciones de un investigador desaparecido, cuyo último caso lo condujo a un misterio sobrenatural.",
+  "poster": "https://i.ytimg.com/vi/liJTw3dWy10/hqdefault.jpg",
+  "url": "https://www.youtube.com/watch?v=liJTw3dWy10",
+  "rightsSource": "https://www.youtube.com/watch?v=liJTw3dWy10",
+  "castNames": [
+    "Roy Thinnes",
+    "Angie Dickinson",
+    "Don Porter",
+    "Claude Akins"
+  ],
+  "provider": "youtube",
+  "license": "",
+  "featured": false,
+  "channel": false,
+  "order": 0,
+  "playerCover": true,
+  "published": true,
+  "sourceChannel": "hugo reynoso"
 }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
