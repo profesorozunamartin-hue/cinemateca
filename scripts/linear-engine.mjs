@@ -34,7 +34,7 @@ function validate(config){
 const cycleWeek=(config,t)=>((Math.floor((dayStart(t)-Date.parse((config.cycleAnchor||'2026-12-07')+'T00:00:00-03:00'))/(7*DAY))%2)+2)%2+1;
 const activeRule=(r,config,t)=>r.days.includes(dayOf(t))&&(!r.weeks?.length||r.weeks.includes(cycleWeek(config,t)));
 function windows(config,t){const d=dayOf(t),out=[];let last=0;for(const r of arr(config.rules).filter(r=>activeRule(r,config,t)).sort((a,b)=>clock(a.start)-clock(b.start))){const a=clock(r.start),b=clock(r.end);if(a>last)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:a});out.push({...r,start:a,end:b});last=b}if(last<1440)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:1440});return out}
-const fillerKinds=new Set(['promo','ident','ad','short','reserve']);
+const fillerKinds=new Set(['promo','ident','ad','reserve']);
 const seenAt=(memory,key)=>Number(memory.recent[key]||-Infinity);
 function snapshot(p){const {id,title,kind,seconds,genre,tags,seriesId,season,episode,video,url,source,license,publisher,workId,familySafe,year}=p;return {id,title,kind,seconds,genre:genre||tags.join(', '),tags,seriesId,season,episode,video,url,source,license,publisher,workId,familySafe,year}}
 function row(config,rule,start,end,p,reserves=[]){return {id:config.id+':'+start,start,end,label:rule.label||rule.id,ruleId:rule.id,mode:rule.mode,familyOnly:rule.familyOnly===true,program:p?snapshot(p):null,reserves:reserves.map(snapshot)}}
@@ -44,9 +44,9 @@ function record(memory,r,status='elapsed'){
  if(!fillerKinds.has(p.kind))memory.recent[unique(p)]=r.start;
 }
 function nextEpisode(pool,r,memory){for(const id of r.seriesIds){const episodes=pool.filter(p=>p.seriesId===id).sort((a,b)=>a.season-b.season||a.episode-b.episode);if(!episodes.length)continue;const next=episodes.find(p=>!Object.hasOwn(memory.episodes,unique(p)));if(next)return next}return null}
-function filler(pool,r,room,used,seed,config){return sort(pool.filter(p=>fillerKinds.has(p.kind)&&p.seconds<=room&&!used.has(p.id)&&(!r.familyOnly||p.familySafe===true)&&(p.kind!=='ad'||config.allowAds===true&&p.commercialApproved===true&&!p.video)),seed).sort((a,b)=>b.seconds-a.seconds)[0]}
+function filler(pool,r,room,used,seed,config){const candidates=pool.filter(p=>p.seconds<=room&&!used.has(p.id)&&(!r.familyOnly||p.familySafe===true)&&(p.kind!=='ad'||config.allowAds===true&&p.commercialApproved===true&&!p.video));const preferred=candidates.filter(p=>fillerKinds.has(p.kind));const fallback=candidates.filter(p=>!p.seriesId&&(r.familyOnly?p.familySafe===true:p.kind==='documentary'||p.kind==='music')&&p.seconds>=120);return sort(preferred.length?preferred:fallback,seed).sort((a,b)=>b.seconds-a.seconds)[0]}
 function reservations(pool,p,r,room,memory,now,config){return sort(pool.filter(x=>x.id!==p?.id&&unique(x)!==unique(p||{})&&x.seconds<=room&&!x.seriesId&&matches(x,r)&&!fillerKinds.has(x.kind)&&seenAt(memory,unique(x))<now-(config.noRepeatDays??14)*DAY),now).slice(0,4)}
-function fillWindow(rows,pool,r,start,end,used,config){while(start<end){const p=filler(pool,r,Math.floor((end-start)/1000),used,start,config);if(!p){rows.push(row(config,r,start,end,null));break}const stop=start+p.seconds*1000;rows.push(row(config,r,start,stop,p));used.add(p.id);start=stop}}
+function fillWindow(rows,pool,r,start,end,used,config){while(start<end){const p=filler(pool,r,Math.floor((end-start)/1000),used,start,config);if(!p){rows.push(row(config,r,start,end,null));break}const stop=start+p.seconds*1000;rows.push(row(config,{...r,label:'Continuidad'},start,stop,p));used.add(p.id);start=stop}}
 export function plan({config,inventory,checks={},state={},from,now=from,outcomes={}}){
  validate(config);if(!Number.isFinite(from)||!Number.isFinite(now)||from!==dayStart(from))throw Error('Inicio debe ser medianoche argentina');
  const pool=normalizeInventory(inventory,checks),eligible=pool.filter(p=>checks[p.id]?.status!=='blocked'), memory={episodes:{...(state.memory?.episodes||{})},recent:{...(state.memory?.recent||{})}},previous=arr(state.rows).sort((a,b)=>a.start-b.start),rows=[],used=new Set();
