@@ -1,0 +1,39 @@
+name: CineMATE Central - Motor de programacion
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    paths:
+      - 'scripts/linear-engine.mjs'
+      - 'scripts/linear-engine.test.mjs'
+      - 'scripts/central-plan.mjs'
+      - 'config/central-channel.json'
+      - 'config/central-inventory.json'
+      - 'config/central-outcomes.json'
+      - '.github/workflows/central-plan.yml'
+permissions:
+  contents: write
+concurrency:
+  group: central-plan-publication
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/linear-engine.test.mjs
+      - run: node scripts/central-plan.mjs
+      - name: Publicar grilla si fue activada
+        run: |
+          git add config/central-state.json portal/central-plan.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "CineMATE scheduler"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Central: renovar grilla programada"
+          git pull --rebase
+          git push
