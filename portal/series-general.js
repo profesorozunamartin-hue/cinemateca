@@ -175,75 +175,107 @@
 
   // Opt-in pilot: do not alter any other series or playlist player.
   const continuousPilot=direct&&slug==='chisme-corporativo';
-  let transitionTimer=null,transitionPanel=null,transitionAuto=true,pilotPoll=null,pilotWait=null,pilotStatus=null,pilotControls=null;
+  let transitionPanel=null,transitionAuto=true,pilotPoll=null,pilotWait=null,pilotStatus=null,pilotControls=null;
+  let pilotDismissed=false,pilotEnded=false,transitionStatus=null;
   if(continuousPilot){try{transitionAuto=localStorage.getItem('cm-next-episode')!=='off';}catch(_){}}
   function clearTransition(){
-    if(transitionTimer!==null){clearInterval(transitionTimer);transitionTimer=null;}
-    if(transitionPanel){transitionPanel.remove();transitionPanel=null;}
+    if(transitionPanel){transitionPanel.remove();transitionPanel=null;transitionStatus=null;}
   }
   function disposePilotPlayer(){
     clearInterval(pilotPoll);pilotPoll=null;clearTimeout(pilotWait);pilotWait=null;
     generation++;ready=false;
     if(player){try{player.destroy();}catch(_){}player=null;}
   }
-  function showEpisodeTransition(i,token,failed=false){
-    if(!continuousPilot||token!==generation||i!==selected||el('player').hidden)return;
-    clearTransition();
+  function pilotMessage(message){if(pilotStatus){pilotStatus.textContent=message;pilotStatus.hidden=!message;}}
+  function renderNextCard(i,mode,seconds=0){
     const following=i+1<buttons.length?i+1:null;
-    disposePilotPlayer();
-    const screen=el('screen');
-    pilotMessage(failed?'Episodio no disponible':'Episodio finalizado');
-    // Remove the ended iframe rather than overlaying YouTube controls.
-    if(document.fullscreenElement===screen||screen.contains(document.fullscreenElement)){
-      try{document.exitFullscreen()?.catch(()=>{});}catch(_){}
+    if(mode==='preview'&&(following===null||pilotDismissed||!transitionAuto)){clearTransition();return;}
+    const label=mode==='error'?'Episodio no disponible':following===null?'Fin del programa':'A continuación';
+    const heading=following===null?(mode==='error'?'No se pudo reproducir':'Llegaste al último episodio'):episodeLabel(following);
+    const message=mode==='preview'?'En '+Math.max(1,seconds)+' s':mode==='error'?'Elegí cómo continuar.':following===null?'':'Listo para reproducir';
+    if(transitionPanel&&transitionPanel.dataset.mode===mode){
+      if(transitionStatus&&transitionStatus.textContent!==message)transitionStatus.textContent=message;
+      return;
     }
-    const panel=document.createElement('div');transitionPanel=panel;
-    panel.className='cm-next-episode';
-    panel.style.cssText='box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.2vw,16px);padding:clamp(8px,3vw,40px);background:radial-gradient(ellipse at top,#293746,#0b111b 65%);color:#fff;text-align:center';
-    function node(tag,txt,style=''){const n=document.createElement(tag);n.textContent=txt;n.style.cssText=style;return n;}
-    const mate=document.createElement('img');mate.src='/mate-transparent-icon.webp';mate.alt='CineMATE';mate.style.cssText='width:clamp(24px,6vw,72px);max-height:18%;object-fit:contain;flex-shrink:0';
-    const label=node('div',failed?'Episodio no disponible':following===null?'Fin del programa':'Fin del episodio','font-size:clamp(11px,1.4vw,18px);color:#e6c77d');
-    const heading=node('h3',following===null?(failed?'No se pudo reproducir este episodio':'Llegaste al último episodio'):episodeLabel(following),'margin:0;font-size:clamp(13px,2.2vw,29px);line-height:1.17;max-width:95%;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden');
-    const status=node('div','','font-size:clamp(11px,1.2vw,15px);color:#d4d8e0;min-height:1.1em');status.setAttribute('role','status');
-    const actions=node('div','','display:flex;flex-wrap:wrap;justify-content:center;gap:8px');
-    function action(txt,fn,primary=false){const b=node('button',txt,'font:600 clamp(11px,1.25vw,15px) system-ui;min-height:36px;padding:7px 14px;border-radius:7px;border:1px solid #bca06a;cursor:pointer;background:'+(primary?'#e6c77d;color:#101114':'#1d2937;color:#fff'));b.type='button';b.onclick=fn;actions.append(b);return b;}
-    const stop=()=>{if(transitionTimer!==null){clearInterval(transitionTimer);transitionTimer=null;}};
-    let seconds=10;
-    const cancel=action(failed?'Reintentar':'Volver a reproducir',()=>openEpisode(i));
-    let nextButton=null,cancelAuto=null;
-    if(following!==null){
-      nextButton=action('Siguiente episodio',()=>openEpisode(following),true);
-      cancelAuto=action('Cancelar cuenta regresiva',()=>{stop();status.textContent='Reproducción automática cancelada.';cancelAuto.hidden=true;});
-    }
-    const toggleLabel=node('label','','display:flex;align-items:center;gap:7px;font-size:clamp(10px,1.1vw,13px);color:#d4d8e0;cursor:pointer');
-    const toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=transitionAuto;toggleLabel.append(toggle,document.createTextNode('Reproducción automática'));
-    function countdown(){
-      stop();seconds=10;
-      if(following===null){status.textContent=failed?'Podés reintentar o elegir otro episodio.':'Podés volver a reproducir o elegir otro episodio.';return;}
-      if(failed){status.textContent='Podés reintentar o pasar al siguiente episodio.';cancelAuto.hidden=true;return;}
-      if(!transitionAuto){status.textContent='Elegí cuándo continuar.';cancelAuto.hidden=true;return;}
-      cancelAuto.hidden=false;
-      status.textContent='El siguiente episodio comienza en '+seconds+' s';
-      transitionTimer=setInterval(()=>{
-        if(transitionPanel!==panel||!panel.isConnected||el('player').hidden){stop();return;}
-        if(document.hidden)return;
-        seconds--;
-        if(seconds<=0){stop();openEpisode(following);return;}
-        status.textContent='El siguiente episodio comienza en '+seconds+' s';
-      },1000);
-    }
-    toggle.onchange=()=>{transitionAuto=toggle.checked;try{localStorage.setItem('cm-next-episode',transitionAuto?'on':'off');}catch(_){}countdown();};
-    panel.append(mate,label,heading,status,actions);if(following!==null)panel.append(toggleLabel);
-    screen.replaceChildren(panel);countdown();
+    clearTransition();
+    const panel=document.createElement('section');transitionPanel=panel;
+    panel.className='cm-next-episode';panel.dataset.mode=mode;panel.setAttribute('aria-label',label);
+    const node=(tag,cls,txt)=>{const n=document.createElement(tag);n.className=cls;if(txt)n.textContent=txt;return n;};
+    const mate=node('img','cm-next-mate');mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;
+    const info=node('div','cm-next-info');const eyebrow=node('div','cm-next-label',label);
+    transitionStatus=node('span','cm-next-time',message);
+    const top=node('div','cm-next-top');top.append(eyebrow,transitionStatus);
+    const title=node('div','cm-next-title',heading);title.title=heading;info.append(top,title);
+    const actions=node('div','cm-next-actions');
+    function button(txt,cls,fn){const b=node('button',cls,txt);b.type='button';b.onclick=fn;actions.append(b);return b;}
+    if(following!==null)button('Reproducir ›','cm-next-play',()=>openEpisode(following));
+    if(mode==='error'||following===null)button('Reintentar','cm-next-secondary',()=>openEpisode(i));
+    const dismiss=button('×','cm-next-dismiss',()=>{pilotDismissed=true;clearTransition();});
+    dismiss.setAttribute('aria-label','Cerrar y cancelar el siguiente episodio');dismiss.title='Cancelar';
+    panel.append(mate,info,actions);
+    el('screen').after(panel);
   }
-  function pilotMessage(message){if(pilotStatus)pilotStatus.textContent=message;}
+  function inspectPilot(target,i,token){
+    if(!continuousPilot||token!==generation||i!==selected||pilotEnded||el('player').hidden)return;
+    try{
+      const state=target.getPlayerState();
+      if(state===0){showEpisodeTransition(i,token);return;}
+      const duration=Number(target.getDuration()),position=Number(target.getCurrentTime());
+      const remaining=duration-position;
+      if(duration>0&&Number.isFinite(remaining)&&remaining>0&&remaining<=20&&(state===1||state===2||state===3)){
+        renderNextCard(i,'preview',Math.ceil(remaining));
+      }else if(state===1||state===2||state===3){clearTransition();}
+    }catch(_){}
+  }
+  function showEpisodeTransition(i,token,failed=false){
+    if(!continuousPilot||token!==generation||i!==selected||pilotEnded||el('player').hidden)return;
+    pilotEnded=true;
+    clearInterval(pilotPoll);pilotPoll=null;clearTimeout(pilotWait);pilotWait=null;
+    if(failed){pilotMessage('Episodio no disponible');renderNextCard(i,'error');return;}
+    pilotMessage('');
+    const following=i+1<buttons.length?i+1:null;
+    // Only a confirmed ENDED state can advance automatically; seeking or pausing cannot.
+    if(following!==null&&transitionAuto&&!pilotDismissed&&!document.hidden){
+      openEpisode(following);return;
+    }
+    clearTransition();
+    if(!pilotDismissed)renderNextCard(i,'ended');
+  }
   if(continuousPilot){
-    pilotControls=document.createElement('div');
-    pilotControls.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;color:var(--muted);font-size:13px';
-    pilotStatus=document.createElement('span');pilotStatus.setAttribute('role','status');
-    const advance=document.createElement('button');advance.type='button';advance.textContent='Siguiente episodio ›';advance.style.cssText='padding:8px 14px;border-radius:6px;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer';
+    const style=document.createElement('style');
+    style.textContent=`
+      .cinema .cm-next-episode{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:min(100%,610px);margin:10px 0 4px auto;padding:12px 14px;border:1px solid #ffffff24;border-radius:12px;background:linear-gradient(120deg,#1b2430,#10151e);box-shadow:0 8px 24px #0004;color:#f1f3f6;animation:cm-next-in .22s ease-out}
+      .cinema .cm-next-mate{width:38px;height:42px;object-fit:contain;flex:none}
+      .cinema .cm-next-info{flex:1;min-width:0}
+      .cinema .cm-next-top{display:flex;align-items:center;gap:9px;margin-bottom:4px;flex-wrap:wrap}
+      .cinema .cm-next-label{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#dfc58c}
+      .cinema .cm-next-time{font-size:11px;font-variant-numeric:tabular-nums;color:#aeb8c6}
+      .cinema .cm-next-title{font-size:14px;line-height:1.35;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+      .cinema .cm-next-actions{display:flex;gap:5px;align-items:center;flex:none}
+      .cinema .cm-next-actions button{min-height:38px;box-sizing:border-box;border:0;border-radius:6px;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer;padding:8px 12px}
+      .cinema .cm-next-actions .cm-next-play{background:#e7e9ed;color:#10151e}
+      .cinema .cm-next-actions .cm-next-secondary{background:#ffffff12;color:#e7e9ed}
+      .cinema .cm-next-actions .cm-next-dismiss{background:transparent;color:#b9c1cd;font-size:23px;padding:4px 10px}
+      .cinema .cm-next-actions button:focus-visible,.cinema .cm-pilot-tools button:focus-visible{outline:2px solid #e6c77d;outline-offset:2px}
+      .cinema .cm-pilot-tools{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;padding:7px 0 0;color:#aab3c0;font-size:12px}
+      .cinema .cm-pilot-tools button{background:transparent;color:#aab3c0;padding:7px 3px;border:0;cursor:pointer;font-size:12px}
+      .cinema .cm-pilot-tools button:disabled{opacity:.4;cursor:default}
+      .cinema .cm-pilot-tools span{margin-right:auto}
+      .cinema .cm-pilot-tools span[hidden]{display:none!important}
+      @keyframes cm-next-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+      @media(max-width:600px){.cinema .cm-next-episode{padding:10px;gap:8px;flex-wrap:wrap}.cinema .cm-next-mate{width:29px;height:34px}.cinema .cm-next-info{flex:1 1 calc(100% - 42px)}.cinema .cm-next-actions{margin-left:auto}.cinema .cm-next-title{font-size:13px}.cinema .cm-next-actions button{min-height:40px}}
+      @media(prefers-reduced-motion:reduce){.cinema .cm-next-episode{animation:none}}
+    `;
+    document.head.append(style);
+    pilotControls=document.createElement('div');pilotControls.className='cm-pilot-tools';
+    pilotStatus=document.createElement('span');pilotStatus.setAttribute('role','status');pilotStatus.hidden=true;
+    const auto=document.createElement('button');auto.type='button';
+    function syncAuto(){auto.textContent='Auto: '+(transitionAuto?'sí':'no');auto.setAttribute('aria-pressed',String(transitionAuto));}
+    auto.title='Reproducción automática del siguiente episodio';syncAuto();
+    auto.onclick=()=>{transitionAuto=!transitionAuto;try{localStorage.setItem('cm-next-episode',transitionAuto?'on':'off');}catch(_){}syncAuto();if(!transitionAuto&&!pilotEnded)clearTransition();else if(transitionAuto&&!pilotEnded&&player)inspectPilot(player,selected,generation);};
+    const advance=document.createElement('button');advance.type='button';advance.textContent='Siguiente ›';
     advance.onclick=()=>{if(selected+1<buttons.length)openEpisode(selected+1);};
-    pilotControls.append(pilotStatus,advance);el('screen').after(pilotControls);
+    pilotControls.append(pilotStatus,auto,advance);el('screen').after(pilotControls);
   }
   function attachPilot(frame,i,token){
     // Wait for the API itself, not for a promise that may already have timed out.
@@ -262,18 +294,16 @@
           onReady:e=>{
             if(token!==generation)return;
             clearTimeout(pilotWait);pilotWait=null;ready=true;
-            pilotMessage('Continuidad automática disponible');
-            // Independent confirmation of ENDED in case the event is missed.
-            pilotPoll=setInterval(()=>{
-              if(token!==generation)return;
-              try{if(e.target.getPlayerState()===0)showEpisodeTransition(i,token);}catch(_){}
-            },500);
+            pilotMessage('');
+            // Use actual playback position, including seeks and pauses.
+            pilotPoll=setInterval(()=>inspectPilot(e.target,i,token),500);
             try{e.target.playVideo();}catch(_){}
           },
           onStateChange:e=>{
             if(token!==generation)return;
             if(e.data===0){showEpisodeTransition(i,token);return;}
-            if(e.data===1)pilotMessage('Continuidad automática disponible');
+            if(e.data===1)pilotMessage('');
+            inspectPilot(e.target,i,token);
           },
           onError:()=>{if(token===generation)showEpisodeTransition(i,token,true);},
           onAutoplayBlocked:()=>{if(token===generation)pilotMessage('Presioná reproducir en el video para comenzar.');}
@@ -287,7 +317,7 @@
   function openEpisode(i){
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
     stopThumbProbe();
-    if(continuousPilot){clearTransition();disposePilotPlayer();pilotControls.lastElementChild.disabled=i+1>=buttons.length;}
+    if(continuousPilot){clearTransition();disposePilotPlayer();pilotDismissed=false;pilotEnded=false;pilotControls.lastElementChild.disabled=i+1>=buttons.length;}
     mark(i);
     el('hero').hidden=true;el('player').hidden=false;
     if(direct){
