@@ -156,7 +156,7 @@ async function load(){
   const data=await catalogJSON('/cartoons-data.json');
   return (data.items||[]).filter(s=>referenceOk(s)&&s.section==='infantil'&&s.network==='Nickelodeon'&&/^lacartoons-\d+$/.test(s.slug));
  }
- const playable=playableItems(await catalogJSON('/collections-data.json'));
+ const playable=playableItems(await catalogJSON(home?'/collections-data.json?v=20261210-curation1':'/collections-data.json'));
  if(!home&&kind!=='infantil')return playable;
  try{const data=await catalogJSON('/cartoons-data.json');return [...playable,...marvelItems(data),...nickelodeonItems(data),...otrosItems(data),...warnerItems(data)]}catch(_){return playable}
 }
