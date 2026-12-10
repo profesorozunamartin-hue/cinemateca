@@ -32,8 +32,7 @@
       "preferYears": [
         1980,
         1999
-      ],
-      "fallbackGenres": []
+      ]
     },
     {
       "id": "musica",
@@ -54,7 +53,11 @@
         "music"
       ],
       "genres": [],
-      "allowRepeatWhenExhausted": true
+      "allowRepeatWhenExhausted": true,
+      "preferYears": [
+        1980,
+        1999
+      ]
     },
     {
       "id": "infantil",
@@ -96,18 +99,13 @@
         5,
         6
       ],
-      "mode": "random",
+      "mode": "series",
       "kinds": [
-        "film",
-        "short"
-      ],
-      "genres": [
-        "animación",
-        "infantil",
-        "familiar"
+        "episode"
       ],
       "familyOnly": true,
-      "allowRepeatWhenExhausted": true
+      "allowRepeatWhenExhausted": true,
+      "seriesIds": []
     },
     {
       "id": "familia",
@@ -191,22 +189,16 @@
         4,
         5
       ],
-      "mode": "random",
+      "mode": "series",
       "kinds": [
-        "film"
-      ],
-      "genres": [
-        "comedia",
-        "aventuras",
-        "acción"
+        "episode"
       ],
       "allowRepeatWhenExhausted": true,
-      "maxPrograms": 1,
       "preferYears": [
         1980,
         1999
       ],
-      "fallbackGenres": []
+      "seriesIds": []
     },
     {
       "id": "sabado-comedia",
@@ -228,8 +220,7 @@
       "preferYears": [
         1980,
         1999
-      ],
-      "fallbackGenres": []
+      ]
     },
     {
       "id": "domingo-familiar",
@@ -272,7 +263,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -298,7 +288,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -324,7 +313,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -350,7 +338,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -376,7 +363,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -402,7 +388,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -428,7 +413,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -454,7 +438,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -480,7 +463,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -506,7 +488,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -532,7 +513,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -558,7 +538,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -584,7 +563,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -610,7 +588,6 @@
         1980,
         1999
       ],
-      "fallbackGenres": [],
       "maxPrograms": 1,
       "allowRepeatWhenExhausted": false
     },
@@ -629,7 +606,6 @@
       "genres": [
         "cine clásico"
       ],
-      "fallbackGenres": [],
       "allowRepeatWhenExhausted": true,
       "maxPrograms": 1
     },
@@ -647,11 +623,6 @@
       ],
       "genres": [
         "cine negro"
-      ],
-      "fallbackGenres": [
-        "cine negro",
-        "crimen",
-        "suspenso"
       ],
       "allowRepeatWhenExhausted": true,
       "maxPrograms": 1
@@ -671,7 +642,6 @@
       "genres": [
         "cine de culto"
       ],
-      "fallbackGenres": [],
       "allowRepeatWhenExhausted": true,
       "maxPrograms": 1,
       "preferYears": [
@@ -694,7 +664,6 @@
       "genres": [
         "ciencia ficción"
       ],
-      "fallbackGenres": [],
       "allowRepeatWhenExhausted": true,
       "maxPrograms": 1,
       "preferYears": [
@@ -715,9 +684,9 @@
         "film"
       ],
       "genres": [
-        "acción"
+        "acción",
+        "suspenso"
       ],
-      "fallbackGenres": [],
       "allowRepeatWhenExhausted": true,
       "maxPrograms": 1,
       "preferYears": [
@@ -739,10 +708,6 @@
       ],
       "genres": [
         "terror"
-      ],
-      "fallbackGenres": [
-        "terror",
-        "suspenso"
       ],
       "allowRepeatWhenExhausted": true,
       "maxPrograms": 1,
@@ -766,7 +731,6 @@
       "genres": [
         "drama"
       ],
-      "fallbackGenres": [],
       "allowRepeatWhenExhausted": true,
       "maxPrograms": 1,
       "preferYears": [
@@ -775,5 +739,5 @@
       ]
     }
   ],
-  "reservePrimeEra": true
+  "scheduleRevision": 1
 }

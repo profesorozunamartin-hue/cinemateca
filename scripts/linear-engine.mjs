@@ -18,7 +18,8 @@ export function normalizeInventory(items,checks={}){
   const actual=checks[raw.id]?.seconds,seconds=Number.isInteger(actual)&&actual>0?actual:Number(raw.seconds??Number(raw.duration)*60);
   if(!Number.isInteger(seconds)||seconds<=0||seconds>86400)throw Error('Duración inválida: '+raw.id);
   const kind=raw.kind||'film';if(!['film','episode','documentary','music','short','promo','ident','ad','reserve'].includes(kind))throw Error('Tipo inválido: '+raw.id);
-  const p={...raw,kind,seconds,tags:[...new Set([...arr(raw.tags),...String(raw.genre||'').split(/[,;|·/]/)].map(norm).filter(Boolean))]};
+  const year=raw.year||(kind==='music' ? raw.title.match(/\((\d{4})\)\s*$/)?.[1] : undefined);
+  const p={...raw,year,kind,seconds,tags:[...new Set([...arr(raw.tags),...String(raw.genre||'').split(/[,;|·/]/)].map(norm).filter(Boolean))]};
   if(kind==='episode'){if(!p.seriesId||!Number.isInteger(p.season)||p.season<1||!Number.isInteger(p.episode)||p.episode<1)throw Error('Episodio sin orden explícito: '+p.id);const key=unique(p);if(episodes.has(key))throw Error('Episodio duplicado: '+key);episodes.add(key)}else if(p.seriesId)throw Error('seriesId reservado a episodios: '+p.id);
   if(sources.has(media(p)))throw Error('Fuente duplicada: '+p.id);
   ids.add(p.id);sources.add(media(p));out.push(p);
@@ -28,7 +29,7 @@ export function normalizeInventory(items,checks={}){
 }
 function validate(config){
  if(!config||typeof config.id!=='string'||!config.id||!Number.isInteger(config.horizonDays)||config.horizonDays<1||config.horizonDays>31)throw Error('Configuración de canal inválida');
- const ids=new Set();for(const r of arr(config.rules)){if(!r.id||ids.has(r.id))throw Error('Regla duplicada');ids.add(r.id);if(!['random','series','filler'].includes(r.mode)||clock(r.start)>=clock(r.end)||!arr(r.days).length||r.days.some(d=>!Number.isInteger(d)||d<0||d>6))throw Error('Regla inválida: '+r.id);if(r.mode==='series'&&!arr(r.seriesIds).length)throw Error('Falta seleccionar series: '+r.id)}
+ const ids=new Set();for(const r of arr(config.rules)){if(!r.id||ids.has(r.id))throw Error('Regla duplicada');ids.add(r.id);if(!['random','series','filler'].includes(r.mode)||clock(r.start)>=clock(r.end)||!arr(r.days).length||r.days.some(d=>!Number.isInteger(d)||d<0||d>6))throw Error('Regla inválida: '+r.id);if(r.mode==='series'&&!Array.isArray(r.seriesIds))throw Error('Falta seleccionar series: '+r.id)}
  for(let w=1;w<=2;w++)for(let d=0;d<7;d++){let end=0;for(const r of arr(config.rules).filter(r=>r.days.includes(d)&&(!r.weeks?.length||r.weeks.includes(w))).sort((a,b)=>clock(a.start)-clock(b.start))){if(clock(r.start)<end)throw Error('Horarios superpuestos: '+r.id);end=clock(r.end)}}
 }
 const cycleWeek=(config,t)=>((Math.floor((dayStart(t)-Date.parse((config.cycleAnchor||'2026-12-07')+'T00:00:00-03:00'))/(7*DAY))%2)+2)%2+1;
@@ -44,7 +45,7 @@ function record(memory,r,status='elapsed'){
  if(!fillerKinds.has(p.kind))memory.recent[unique(p)]=r.start;
 }
 function nextEpisode(pool,r,memory){for(const id of r.seriesIds){const episodes=pool.filter(p=>p.seriesId===id).sort((a,b)=>a.season-b.season||a.episode-b.episode);if(!episodes.length)continue;const next=episodes.find(p=>!Object.hasOwn(memory.episodes,unique(p)));if(next)return next}return null}
-function filler(pool,r,room,used,seed,config){const candidates=pool.filter(p=>p.seconds<=room&&!used.has(p.id)&&(!r.familyOnly||p.familySafe===true)&&(p.kind!=='ad'||config.allowAds===true&&p.commercialApproved===true&&!p.video));const preferred=candidates.filter(p=>fillerKinds.has(p.kind));const fallback=candidates.filter(p=>!p.seriesId&&(r.familyOnly?p.familySafe===true:p.kind==='documentary'||p.kind==='music')&&p.seconds>=120);return sort(preferred.length?preferred:fallback,seed).sort((a,b)=>b.seconds-a.seconds)[0]}
+function filler(pool,r,room,used,seed,config){const candidates=pool.filter(p=>p.seconds<=room&&!used.has(p.id)&&(!r.familyOnly||p.familySafe===true)&&(p.kind!=='ad'||config.allowAds===true&&p.commercialApproved===true&&!p.video));const preferred=candidates.filter(p=>fillerKinds.has(p.kind));return sort(preferred,seed).sort((a,b)=>b.seconds-a.seconds)[0]}
 function reservations(pool,p,r,room,memory,now,config){return sort(pool.filter(x=>x.id!==p?.id&&unique(x)!==unique(p||{})&&x.seconds<=room&&!x.seriesId&&matches(x,r)&&!fillerKinds.has(x.kind)&&seenAt(memory,unique(x))<now-(config.noRepeatDays??14)*DAY),now).slice(0,4)}
 function fillWindow(rows,pool,r,start,end,used,config){while(start<end){const p=filler(pool,r,Math.floor((end-start)/1000),used,start,config);if(!p){rows.push(row(config,r,start,end,null));break}const stop=start+p.seconds*1000;rows.push(row(config,{...r,label:'Continuidad'},start,stop,p));used.add(p.id);start=stop}}
 export function plan({config,inventory,checks={},state={},from,now=from,outcomes={}}){
@@ -61,11 +62,12 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
  // Freeze elapsed/in-progress slots. Repair unpublished or future slots at the first affected boundary.
  const missed=previous.filter(r=>r.program?.seriesId&&outcomes[r.id]==='missed');
  const needsRepair=previous.filter(r=>r.start>now&&r.program&&(checks[r.program.id]?.status==='blocked'||lateMissedSeries.has(r.program.seriesId)||missed.some(m=>m.start<r.start&&m.program.seriesId===r.program.seriesId)));
- let cut=config.rebuildFuture?now:Infinity;
+ let cut=config.rebuildFuture||config.scheduleRevision!==state.scheduleRevision?now:Infinity;
  if(needsRepair.length)cut=Math.min(cut,needsRepair[0].start);
  // Past plan remains immutable, and already announced unaffected programming is preserved.
  let cursor=from;
- for(const r of previous){if(r.start<from||r.end>end)continue;if(r.start!==cursor||r.start>now&&r.start>=cut)break;
+ for(const r of previous){if(r.start<from||r.end>end)continue;const activeRevisionChange=config.scheduleRevision!==state.scheduleRevision&&r.end>now;
+  if(r.start!==cursor||activeRevisionChange||r.start>now&&r.start>=cut)break;
   rows.push(r);record(memory,r,outcomes[r.id]==='missed'?'missed':'elapsed');cursor=r.end;
  }
  for(let d=dayStart(cursor);d<end;d+=DAY){
@@ -89,7 +91,7 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
   }
  }
  rows.sort((a,b)=>a.start-b.start);if(!rows.length||rows[0].start!==from||rows.at(-1).end!==end||rows.some((r,i)=>r.end<=r.start||i&&r.start!==rows[i-1].end||r.program&&r.program.seconds*1000!==r.end-r.start))throw Error('Grilla no continua; se conserva la publicación anterior');
- return {version:2,channel:config.id,from,to:end,rows,memory:baseMemory,archivedThrough:from,incidents};
+ return {version:2,scheduleRevision:config.scheduleRevision,channel:config.id,from,to:end,rows,memory:baseMemory,archivedThrough:from,incidents};
 }
 export function at(plan,t){return arr(plan?.rows).find(r=>r.start<=t&&t<r.end)||null}
 export function replacement(slot,checks={},offset=0,excluded=[]){if(!slot||slot.program?.seriesId)return null;const bad=new Set(excluded);return arr(slot.reserves).find(p=>checks[p.id]?.status!=='blocked'&&!bad.has(p.id)&&p.seconds>offset+1&&p.seconds*1000<=slot.end-slot.start)||null}
