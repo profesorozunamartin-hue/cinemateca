@@ -13,7 +13,7 @@ function schedule(pool,t){const day=dayStart(t),used=new Set(),rows=[];
  if(!p){rows.push({start,end,label,program:null});break}
  const stop=start+p.seconds*1000;rows.push({start,end:stop,label,program:p});used.add(p.id);start=stop;
  }}return rows}
-function alternatives(pool,slot,offset,blocked){return order(pool.filter(p=>p.id!==slot.program?.id&&!blocked.has(p.id)&&p.seconds*1000<=slot.end-slot.start&&p.seconds>offset+5),slot.start).sort((a,b)=>Number(b.genre===slot.program?.genre)-Number(a.genre===slot.program?.genre))}
+function alternatives(pool,slot,offset,blocked){const re=blocks.find(b=>b[2]===slot.label)?.[3];return order(pool.filter(p=>re?.test(p.genre)&&p.id!==slot.program?.id&&!blocked.has(p.id)&&p.seconds*1000<=slot.end-slot.start&&p.seconds>offset+5),slot.start).sort((a,b)=>Number(b.genre===slot.program?.genre)-Number(a.genre===slot.program?.genre))}
 function at(pool,t){return schedule(pool,t).find(s=>t>=s.start&&t<s.end)}
 // Expose pure scheduler for deterministic validation; no player is created in the test path.
 if(typeof document==='undefined'){globalThis.CentralSchedule={schedule,at,alternatives,dayStart};return}
