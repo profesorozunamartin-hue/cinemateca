@@ -256,7 +256,18 @@ function renderActorMatches(source,q,all=false){
 function genreKey(value){return normalize(value).trim().replace(/\s+/g,' ')}
 function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,' ');return label?label[0].toLocaleUpperCase('es')+label.slice(1):'Sin género'}
 const MOVIE_GENRE_ALIASES=Object.freeze({"accion":"Acción","action":"Acción","aventura":"Aventuras","aventuras":"Aventuras","adventure":"Aventuras","animacion":"Animación","animation":"Animación","comedia":"Comedia","comedy":"Comedia","crimen":"Crimen","crime":"Crimen","policial":"Crimen","policiales":"Crimen","policiaco":"Crimen","policiaca":"Crimen","criminal":"Crimen","drama":"Drama","documental":"Documentales","documentales":"Documentales","documentary":"Documentales","familia":"Familiar","familiar":"Familiar","family":"Familiar","fantasia":"Fantasía","fantasy":"Fantasía","historia":"Historia","historico":"Historia","history":"Historia","terror":"Terror","horror":"Terror","musica":"Música","music":"Música","misterio":"Misterio","mystery":"Misterio","romance":"Romance","romantica":"Romance","romantico":"Romance","ciencia ficcion":"Ciencia ficción","science fiction":"Ciencia ficción","sci-fi":"Ciencia ficción","suspenso":"Suspenso","suspense":"Suspenso","thriller":"Suspenso","belico":"Bélico","belica":"Bélico","guerra":"Bélico","war":"Bélico","western":"Western","oeste":"Western","cine del oeste":"Western","cine negro":"Cine negro","film noir":"Cine negro","noir":"Cine negro","pelicula de tv":"Película de TV","tv movie":"Película de TV"});
-function movieGenres(m){const seen=new Set();return String(m.genre||'').split(/[,;|·/]+/).map(s=>s.trim()).map(s=>MOVIE_GENRE_ALIASES[genreKey(s)]||s).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true})}
+const EXTRA_GENRE_ALIASES=Object.freeze({'cine policiaco':'Crimen','cine policial':'Crimen','police':'Crimen','policial criminal':'Crimen','thriller policiaco':'Crimen','thriller psicologico':'Suspenso','suspenso psicologico':'Suspenso','cine de terror':'Terror','ciencia-ficcion':'Ciencia ficción','sci fi':'Ciencia ficción','clasico':'Cine clásico','clasicos':'Cine clásico','classic':'Cine clásico','musicales':'Musical','musical':'Musical','cine musical':'Musical','concierto':'Música','conciertos':'Música','recital':'Música','recitales':'Música','conciertos y recitales':'Música','argentine cinema':'Cine argentino','cine nacional argentino':'Cine argentino','historica':'Historia','biografia':'Biográfico'});
+function movieGenres(m){
+ const seen=new Set(),values=[m.genre,m.genres].flat(2).filter(Boolean).flatMap(s=>String(typeof s==='object'?s.name||'':s).split(/[,;|·/]+/)).map(s=>s.trim()).filter(Boolean);
+ const year=String(m.year??'').trim();
+ if(/^\d{4}$/.test(year)&&Number(year)>=1888&&Number(year)<=1999)values.push('Cine clásico');
+ const countries=[m.country,m.countries,m.productionCountry,m.production_countries].flat(2).filter(Boolean).map(x=>typeof x==='object'?[x.name,x.iso_3166_1].filter(Boolean).join(' '):String(x));
+ if(countries.some(x=>/(^|[^a-z])(argentina|argentine|argentin[oa]|ar)([^a-z]|$)/.test(normalize(x))))values.push('Cine argentino');
+ return values.map(s=>MOVIE_GENRE_ALIASES[genreKey(s)]||EXTRA_GENRE_ALIASES[genreKey(s)]||s).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true});
+}
+const HOME_SHELF_MIN=10;
+function distinctShelf(list){const ids=new Set(),works=new Set();return list.filter(m=>{const id=String(m.id??m.slug??'');const year=String(m.year??'').trim();const title=genreKey(m.title);const work=year&&title?title+'|'+year+'|'+genreKey(m.director):'';if((id&&ids.has(id))||(work&&works.has(work)))return false;if(id)ids.add(id);if(work)works.add(work);return true})}
+function eligibleHomeGroups(groups){return groups.map(g=>({...g,movies:distinctShelf(g.movies)})).filter(g=>g.movies.length>=HOME_SHELF_MIN)}
 function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
 function filmCard(m){
  const card=el('article',null,'film'),poster=el('div',null,'poster'),details=el('div',null,'details');
@@ -271,7 +282,7 @@ const homeGenreOrder=[],homeMovieOrder=new Map(),revealedShelves=new Set();
 let rowObserver=null,shelfObserver=null,shelfPreloadObserver=null;
 const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap();
 function homeGroups(list){
- const groups=genreGroups(list),byKey=new Map(groups.map(group=>[group.key,group]));
+ const all=genreGroups(list),groups=moviesOnly?all:eligibleHomeGroups(all),byKey=new Map(groups.map(group=>[group.key,group]));
  const rest=groups.filter(group=>group.key!=='__sin_genero');
  const known=new Set(homeGenreOrder);
  for(const group of randomSample(rest.filter(group=>!known.has(group.key)),rest.length))homeGenreOrder.push(group.key);
@@ -309,7 +320,8 @@ function setupShelfObserver(){
 let moviesOnly=location.hash==='#cartelera';
 function showGenre(key){restoreCatalog();leaveSearch();moviesOnly=true;selectedGenre=key;closeGenreMenu();startHomeHero();render();$('cartelera').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
 function addShelf(container,title,list,key=null,before=null,repeat=false,options={}){
- if(!list.length)return;
+ if(!moviesOnly)list=distinctShelf(list);
+ if(!list.length||(!moviesOnly&&list.length<HOME_SHELF_MIN))return;
  const section=el('section',null,'catalog-shelf'),head=el('div',null,'shelf-head'),heading=el('h3',title,'shelf-title'),actions=el('div',null,'shelf-actions'),rail=el('div',null,'films shelf-rail');
  section.dataset.shelfKey=key===null?'recent':key;rail.setAttribute('aria-label',title);rail.tabIndex=0;
  const frame=el('div',null,'shelf-frame'),prev=el('button','‹','shelf-arrow shelf-prev'),next=el('button','›','shelf-arrow shelf-next');
@@ -406,14 +418,14 @@ function homeSeriesGroups(){
  return out.filter(g=>g.movies.length);
 }
 function allDiscoveryGroups(groups){
- return [...groups.map(g=>({...g,type:'peliculas'})),...homeSeriesGroups(),...collectionHomeGroups()].filter(g=>g.movies.length);
+ return eligibleHomeGroups([...groups.map(g=>({...g,type:'peliculas'})),...homeSeriesGroups(),...collectionHomeGroups()]);
 }
 function insertHomeSeries(){
  const grid=$('grid');
  if(!catalogReady||moviesOnly||selectedGenre||!$('searchPanel').hidden||document.body.classList.contains('film-detail')||!grid.classList.contains('catalog-shelves'))return;
  const recent=grid.querySelector('[data-shelf-key="recent"]');
  if(!recent)return;
- const extras=[...homeSeriesGroups(),...collectionHomeGroups()];
+ const extras=eligibleHomeGroups([...homeSeriesGroups(),...collectionHomeGroups()]);
  const initialKeys=homeExtraOrder;
  const anchors=[recent,...Array.from(grid.children).filter(s=>s.classList.contains('catalog-shelf')&&!s.dataset.shelfKey?.startsWith('__')&&s!==recent&&!discovery?.rows.includes(s))];
  for(let i=0;i<initialKeys.length;i++){
@@ -644,6 +656,21 @@ function heroWaitForMotion(incoming,move){
  });
 }
 const posterCache=new Map(),readyHeroImages=new Set();
+const HERO_MIN_WIDTH=1280,HERO_MIN_HEIGHT=720;
+let approvedHeroArt=new Map(),heroSelectionVersion=0;
+const heroQualityCache=new Map();
+function qualityHeroImage(raw){
+ let url;try{url=new URL(raw,location.origin);if(url.protocol!=='https:'||url.username||url.password)return Promise.resolve(null)}catch{return Promise.resolve(null)}
+ const key=url.href;if(heroQualityCache.has(key))return heroQualityCache.get(key);
+ const task=new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;resolve(ok?{url:key,width:image.naturalWidth,height:image.naturalHeight}:null)};const timer=setTimeout(()=>finish(false),4500);image.onload=()=>{const w=image.naturalWidth,h=image.naturalHeight;finish(w>=HERO_MIN_WIDTH&&h>=HERO_MIN_HEIGHT&&w/h>=1.4&&w/h<=2.5)};image.onerror=()=>finish(false);image.decoding='async';image.src=key;if(image.complete&&image.naturalWidth)image.onload()});
+ heroQualityCache.set(key,task);return task;
+}
+async function qualifyHero(m){
+ const local=localOpeningArt(m);
+ const candidates=[local?.wide?local.url:'',customWideArt(m),storedWideArt(m),m.collectionPath?m.poster:''].filter(Boolean);
+ for(const url of new Set(candidates)){const approved=await qualityHeroImage(url);if(approved)return {movie:m,art:approved}}
+ return null;
+}
 const openingBank=Array.isArray(window.CM_OPENING)?window.CM_OPENING.filter(m=>m&&m.id&&m.title&&/^\/opening\/[a-f0-9]{24}\.webp$/.test(m.art||'')).slice(0,20):[];
 let openingPick=null,openingShownAt=0;
 function localOpeningArt(m){
@@ -722,7 +749,7 @@ function refreshHeroBackdrop(){
  if(heroMoving||heroDrag||heroTouch||heroPress)return;
  const m=heroMovies[heroIndex],slide=$('heroSlide');if(!m||!slide)return;
  const img=slide.querySelector('[id="heroImage"]'),wide=wideArt(m);
- if(wide&&img&&img.dataset.cmHeroKey===heroArtKey(m)&&img.hidden&&(!img.getAttribute('src')||(img.complete&&!img.naturalWidth)))setHeroArt(img,m,wide);
+ // Never replace an approved panorama with an unverified fallback.
 }
 function requestHeroBackdrop(m){
  if(m.collectionPath||customWideArt(m))return;
@@ -745,7 +772,7 @@ function requestHeroBackdrop(m){
 function preloadNext(){
  if(heroMovies.length<2)return;
  const upcoming=[heroMovies[(heroIndex+1)%heroMovies.length],heroMovies[(heroIndex+2)%heroMovies.length],heroMovies[(heroIndex+heroMovies.length-1)%heroMovies.length]];
- upcoming.forEach((m,i)=>{preparePoster(chosenHeroArt(m),i===0?'high':'low');if(!localOpeningArt(m)&&!wideArt(m))requestHeroBackdrop(m)});
+ upcoming.forEach((m,i)=>{const art=approvedHeroArt.get(String(m.id));if(art)preparePoster(art.url,i===0?'high':'low')});
 }
 
 function fillHero(slide,m,keepOpening=false){
@@ -755,17 +782,9 @@ function fillHero(slide,m,keepOpening=false){
  at('heroMeta').textContent=[m.year,m.genre,m.duration?m.duration+' min':'',m.director].filter(Boolean).join(' · ');
  at('heroSynopsis').textContent=m.synopsis||'Disponible en la cartelera de CineMATE.';
  const button=at('heroPlay');button.hidden=false;button.textContent=m.collectionPath?'▶ Ver documental':'▶ Ver película';button.onclick=()=>{if(m.collectionPath){location.href=m.collectionPath;return}play(m)};
- const img=at('heroImage');img.decoding='async';img.fetchPriority='high';const local=localOpeningArt(m);
- if(local){
-  if(!keepOpening||img.getAttribute('src')!==local.url){
-   img.onload=()=>{img.hidden=false};img.onerror=()=>{setHeroArt(img,m,wideArt(m));requestHeroBackdrop(m)};
-   img.src=local.url;img.hidden=!(img.complete&&img.naturalWidth);
-  }else if(img.complete&&img.naturalWidth)img.hidden=false;
-  // Once verified, fall back to authoritative artwork if a static image fails.
-  img.onerror=()=>{setHeroArt(img,m,wideArt(m));requestHeroBackdrop(m)};
-  img.onload=()=>{img.hidden=false;if(keepOpening&&!openingShownAt){openingShownAt=Date.now();armHero()}};
-  img.dataset.cmHeroKey=heroArtKey(m);if(local.wide)img.dataset.cmWide='1';else delete img.dataset.cmWide;markTMDB();
- }else{setHeroArt(img,m,wideArt(m));requestHeroBackdrop(m)}
+ const img=at('heroImage'),art=approvedHeroArt.get(String(m.id));
+ img.decoding='async';img.fetchPriority='high';img.onload=null;img.onerror=null;img.hidden=true;img.removeAttribute('src');
+ if(art){img.dataset.cmWide='1';img.dataset.cmHeroKey=heroArtKey(m);img.onload=()=>{img.hidden=false};img.onerror=()=>{img.hidden=true};img.src=art.url;if(img.complete&&img.naturalWidth>=HERO_MIN_WIDTH&&img.naturalHeight>=HERO_MIN_HEIGHT)img.hidden=false;if(https(art.url)?.hostname==='image.tmdb.org')markTMDB()}
  return img;
 }
 function showHero(keepOpening=false){const m=heroMovies[heroIndex];if(!m)return null;const img=fillHero($('heroSlide'),m,keepOpening);syncDots();return img}
@@ -801,15 +820,20 @@ function randomSample(list,limit){
 }
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
 async function feature(){
- stopHero();const first=openingPick&&movies.find(m=>String(m.id)===String(openingPick.id)&&localOpeningArt(m));
- const pool=[...movies,PINNED_HERO,PIGLIA_HERO];
- heroMovies=first?[first,...randomSample(pool.filter(m=>String(m.id)!==String(first.id)),HERO_LIMIT-1)]:randomSample(pool,HERO_LIMIT);heroIndex=0;dots.replaceChildren();controls.hidden=true;
- if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
+ const version=++heroSelectionVersion;stopHero();controls.hidden=true;hero.dataset.state='loading';
+ const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||m.collectionPath),movies.length+2);
+ const picked=[];
+ for(let i=0;i<pool.length&&picked.length<HERO_LIMIT;i+=8){
+  const batch=await Promise.all(pool.slice(i,i+8).map(qualifyHero));
+  if(version!==heroSelectionVersion)return;
+  picked.push(...batch.filter(Boolean).slice(0,HERO_LIMIT-picked.length));
+ }
+ if(version!==heroSelectionVersion)return;
+ approvedHeroArt=new Map(picked.map(x=>[String(x.movie.id),x.art]));heroMovies=picked.map(x=>x.movie);heroIndex=0;dots.replaceChildren();openingPick=null;
  if(!heroMovies.length){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return}
- showHero(!!first);
- // Preserve the opening artwork and its elapsed display time as the live catalog takes over.
- hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=heroMovies.length<2;updatePause();armHero(first&&openingShownAt?Math.max(0,HERO_INTERVAL-(Date.now()-openingShownAt)):HERO_INTERVAL);openingPick=null;
- preloadNext();
+ hero.hidden=false;
+ if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
+ showHero();hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=heroMovies.length<2;updatePause();armHero();preloadNext();
 }
 $('heroPause').onclick=()=>{heroPaused=!heroPaused;updatePause();armHero()};
 for(const region of [hero,controls]){
@@ -879,7 +903,7 @@ document.addEventListener('keydown',e=>{
  else if(!$('searchPanel').hidden){browseHome();$('searchToggle').focus()}
 });
 // Cache only the public catalog, never credentials or private administrative data.
-const LOCAL_CATALOG_KEY='cinemate-public-catalog-v1',LOCAL_CATALOG_MAX_AGE=6*60*60*1000;
+const LOCAL_CATALOG_KEY='cinemate-public-catalog-v2',LOCAL_CATALOG_MAX_AGE=6*60*60*1000;
 let pendingCatalog=null,splashTimer=0;
 function validatePublicCatalog(data){
  if(!data||!Array.isArray(data.movies))throw Error(data?.error||'Respuesta inválida');
@@ -946,7 +970,8 @@ async function init(retry=false){
  try{
   const embedded=$('filmCatalog');
   if(embedded&&!retry){const data=validatePublicCatalog(JSON.parse(embedded.textContent));embedded.remove();saveLocalCatalog(data);installCatalog(data);return}
-  const hasOpening=!deep&&!searching&&!retry&&showOpening();
+  // Only dimension-verified catalog art may enter the main carousel; keep the normal startup splash.
+  const hasOpening=false;
   const cached=!deep&&!retry?readLocalCatalog():null;
   if(cached){installCatalog(cached);refreshLocalCatalog(cached);return}
   if(!deep&&!searching&&!hasOpening)showStartup();
