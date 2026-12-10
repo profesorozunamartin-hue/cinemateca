@@ -1,11 +1,743 @@
 {
-  "enabled": false,
+  "enabled": true,
   "id": "cinemate-central",
   "name": "CineMATE Central",
   "horizonDays": 14,
   "noRepeatDays": 14,
   "allowAds": false,
   "rebuildFuture": false,
-  "activationDate": null,
-  "rules": []
+  "activationDate": "2026-12-10",
+  "cycleAnchor": "2026-12-07",
+  "rules": [
+    {
+      "id": "trasnoche",
+      "label": "Trasnoche Central",
+      "start": "00:00",
+      "end": "06:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [],
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "musica",
+      "label": "Despertar musical",
+      "start": "06:00",
+      "end": "08:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "music"
+      ],
+      "genres": [],
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "infantil",
+      "label": "Mañanas infantiles",
+      "start": "08:00",
+      "end": "10:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "film",
+        "short"
+      ],
+      "genres": [
+        "infantil",
+        "familiar"
+      ],
+      "familyOnly": true,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "animadas",
+      "label": "Series animadas y aventuras",
+      "start": "10:00",
+      "end": "12:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "film",
+        "short"
+      ],
+      "genres": [
+        "animación",
+        "infantil",
+        "familiar"
+      ],
+      "familyOnly": true,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "familia",
+      "label": "Cine en familia",
+      "start": "12:00",
+      "end": "14:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "familiar"
+      ],
+      "familyOnly": true,
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "western",
+      "label": "Tardes de western",
+      "start": "14:00",
+      "end": "16:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "western"
+      ],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "mate",
+      "label": "La hora del mate",
+      "start": "16:00",
+      "end": "18:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "documentary"
+      ],
+      "genres": [],
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "series-pendientes",
+      "label": "Series inolvidables",
+      "start": "18:00",
+      "end": "20:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "comedia",
+        "aventuras",
+        "acción"
+      ],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "sabado-comedia",
+      "label": "Sábados de comedia",
+      "start": "18:00",
+      "end": "20:00",
+      "days": [
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "comedia"
+      ],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "domingo-familiar",
+      "label": "Domingo de cine",
+      "start": "18:00",
+      "end": "20:00",
+      "days": [
+        0
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "familiar"
+      ],
+      "familyOnly": true,
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "central-0-0",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        0
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "cine clásico"
+      ],
+      "weeks": [
+        1
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-0-1",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        1
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "drama"
+      ],
+      "weeks": [
+        1
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-0-2",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        2
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "comedia"
+      ],
+      "weeks": [
+        1
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-0-3",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        3
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "suspenso"
+      ],
+      "weeks": [
+        1
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-0-4",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        4
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "aventuras"
+      ],
+      "weeks": [
+        1
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-0-5",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        5
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "acción"
+      ],
+      "weeks": [
+        1
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-0-6",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "drama"
+      ],
+      "weeks": [
+        1
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-1-0",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        0
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "drama"
+      ],
+      "weeks": [
+        2
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-1-1",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        1
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "comedia"
+      ],
+      "weeks": [
+        2
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-1-2",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        2
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "romance"
+      ],
+      "weeks": [
+        2
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-1-3",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        3
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "crimen"
+      ],
+      "weeks": [
+        2
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-1-4",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        4
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "ciencia ficción"
+      ],
+      "weeks": [
+        2
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-1-5",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        5
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "comedia"
+      ],
+      "weeks": [
+        2
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "central-1-6",
+      "label": "Gran Cine Central",
+      "start": "20:00",
+      "end": "22:00",
+      "days": [
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "cine de culto"
+      ],
+      "weeks": [
+        2
+      ],
+      "preferYears": [
+        1980,
+        1999
+      ],
+      "fallbackGenres": [],
+      "maxPrograms": 1,
+      "allowRepeatWhenExhausted": true
+    },
+    {
+      "id": "noche-0",
+      "label": "Grandes clásicos",
+      "start": "22:00",
+      "end": "24:00",
+      "days": [
+        0
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "cine clásico"
+      ],
+      "fallbackGenres": [],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "noche-1",
+      "label": "Cine negro",
+      "start": "22:00",
+      "end": "24:00",
+      "days": [
+        1
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "cine negro"
+      ],
+      "fallbackGenres": [
+        "cine negro",
+        "crimen",
+        "suspenso"
+      ],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "noche-2",
+      "label": "Cine de culto",
+      "start": "22:00",
+      "end": "24:00",
+      "days": [
+        2
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "cine de culto"
+      ],
+      "fallbackGenres": [],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "noche-3",
+      "label": "Ciencia ficción",
+      "start": "22:00",
+      "end": "24:00",
+      "days": [
+        3
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "ciencia ficción"
+      ],
+      "fallbackGenres": [],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "noche-4",
+      "label": "Acción y suspenso",
+      "start": "22:00",
+      "end": "24:00",
+      "days": [
+        4
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "acción"
+      ],
+      "fallbackGenres": [],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "noche-5",
+      "label": "Noche de terror",
+      "start": "22:00",
+      "end": "24:00",
+      "days": [
+        5
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "terror"
+      ],
+      "fallbackGenres": [
+        "terror",
+        "suspenso"
+      ],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    },
+    {
+      "id": "noche-6",
+      "label": "Cine para adultos",
+      "start": "22:00",
+      "end": "24:00",
+      "days": [
+        6
+      ],
+      "mode": "random",
+      "kinds": [
+        "film"
+      ],
+      "genres": [
+        "drama"
+      ],
+      "fallbackGenres": [],
+      "allowRepeatWhenExhausted": true,
+      "maxPrograms": 1
+    }
+  ]
 }
