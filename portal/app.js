@@ -267,6 +267,58 @@ function movieGenres(m){
 }
 const HOME_SHELF_MIN=10;
 function distinctShelf(list){const ids=new Set(),works=new Set();return list.filter(m=>{const id=String(m.id??m.slug??'');const year=String(m.year??'').trim();const title=genreKey(m.title);const work=year&&title?title+'|'+year+'|'+genreKey(m.director):'';if((id&&ids.has(id))||(work&&works.has(work)))return false;if(id)ids.add(id);if(work)works.add(work);return true})}
+// Homepage art ranking is separate from catalog eligibility and player data.
+// Prefer genuine source resolution, never upscale or discard a title.
+const shelfArtMeasurements=new Map();
+const shelfArtPending=new Map();
+let shelfArtActive=0;const shelfArtQueue=[];
+function shelfArtURL(m){
+ const raw=(m.section&&homeCollectionData.artSource?homeCollectionData.artSource(m):m.poster)||'';
+ try{const u=new URL(raw,location.origin);return raw&&u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}
+}
+function shelfArtHint(raw){
+ if(!raw)return 0;
+ const u=new URL(raw),p=u.pathname.toLowerCase();
+ if(u.hostname==='image.tmdb.org'){
+  const size=p.match(/\/t\/p\/(original|w(\d+))\//);
+  if(size)return size[1]==='original'?4.4:Number(size[2])>=780?3.8:Number(size[2])>=500?2.8:Number(size[2])>=342?1.8:0.8;
+ }
+ if(/(^|\.)ytimg\.com$/.test(u.hostname)){
+  if(/maxresdefault/.test(p))return 3.4;
+  if(/sddefault/.test(p))return 1.7;
+  if(/hqdefault/.test(p))return 1.1;
+  return 0.7;
+ }
+ if(/encrypted-tbn|gstatic\.com/.test(u.hostname))return 0.7;
+ if(u.origin===location.origin&&/\/featured\//.test(p))return 3.2;
+ return 2.1;
+}
+function shelfPixelScore(w,h){
+ if(w<150||h<150)return 0;
+ const short=Math.min(w,h),long=Math.max(w,h);
+ return short>=1080&&long>=1600?5:short>=720&&long>=1000?4:short>=480&&long>=650?3:short>=300&&long>=400?2:1;
+}
+function shelfArtScore(m){
+ const url=shelfArtURL(m);if(!url)return 0;
+ return shelfArtMeasurements.has(url)?shelfArtMeasurements.get(url):shelfArtHint(url);
+}
+function orderShelfArt(list){return list.slice().sort((a,b)=>shelfArtScore(b)-shelfArtScore(a))}
+function pumpShelfArt(){
+ while(shelfArtActive<4&&shelfArtQueue.length){
+  const {url,resolve}=shelfArtQueue.shift();shelfArtActive++;
+  const image=new Image();let done=false;
+  const finish=score=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;if(score!==null)shelfArtMeasurements.set(url,score);shelfArtPending.delete(url);shelfArtActive--;resolve();pumpShelfArt()};
+  const timer=setTimeout(()=>finish(null),2200);
+  image.onload=()=>finish(shelfPixelScore(image.naturalWidth,image.naturalHeight));image.onerror=()=>finish(0);image.decoding='async';image.fetchPriority='low';image.src=url;
+  if(image.complete&&image.naturalWidth)image.onload();
+ }
+}
+function measureShelfArt(m){
+ const url=shelfArtURL(m);if(!url||shelfArtMeasurements.has(url))return Promise.resolve();
+ if(shelfArtPending.has(url))return shelfArtPending.get(url);
+ if(shelfArtQueue.length>=36)return Promise.resolve();
+ let resolve;const task=new Promise(r=>{resolve=r});shelfArtPending.set(url,task);shelfArtQueue.push({url,resolve});pumpShelfArt();return task;
+}
 function eligibleHomeGroups(groups){return groups.map(g=>({...g,movies:distinctShelf(g.movies)})).filter(g=>g.movies.length>=HOME_SHELF_MIN)}
 function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
 function filmCard(m){
@@ -294,7 +346,7 @@ function randomHomeMovies(group){
  const seen=new Set(previous);
  const order=[...previous,...randomSample([...byId.keys()].filter(k=>!seen.has(k)),byId.size)];
  homeMovieOrder.set(group.key,order);
- return order.map(k=>byId.get(k));
+ return orderShelfArt(order.map(k=>byId.get(k)));
 }
 function setupShelfObserver(){
  if(shelfObserver)shelfObserver.disconnect();
@@ -322,6 +374,7 @@ function showGenre(key){restoreCatalog();leaveSearch();moviesOnly=true;selectedG
 function addShelf(container,title,list,key=null,before=null,repeat=false,options={}){
  if(!moviesOnly)list=distinctShelf(list);
  if(!list.length||(!moviesOnly&&list.length<HOME_SHELF_MIN))return;
+ if(!moviesOnly)list=orderShelfArt(list);
  const section=el('section',null,'catalog-shelf'),head=el('div',null,'shelf-head'),heading=el('h3',title,'shelf-title'),actions=el('div',null,'shelf-actions'),rail=el('div',null,'films shelf-rail');
  section.dataset.shelfKey=key===null?'recent':key;rail.setAttribute('aria-label',title);rail.tabIndex=0;
  const frame=el('div',null,'shelf-frame'),prev=el('button','‹','shelf-arrow shelf-prev'),next=el('button','›','shelf-arrow shelf-next');
@@ -335,12 +388,24 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  // row's height and create actual cards as the visitor approaches.
  const defer=key!==null&&!!shelfPreloadObserver;
  let prepared=false;
+ const prioritize=!moviesOnly;
  function prepare(){
   if(prepared)return;prepared=true;
   if(shelfPreloadObserver)shelfPreloadObserver.unobserve(section);
+  if(prioritize)list=orderShelfArt(list);
   const fragment=document.createDocumentFragment();
   for(const m of list)fragment.append((options.card||filmCard)(m));
   rail.replaceChildren(fragment);
+  // Check only the leading cards as the shelf approaches, not the entire catalog.
+  // Preserve the scroll position and never move cards after interaction or visibility.
+  if(prioritize){const entries=[...rail.children].map((card,i)=>({card,m:list[i]}));
+   Promise.all(list.slice(0,16).map(measureShelfArt)).then(()=>{
+    if(!section.isConnected||rail.scrollLeft>2||section.contains(document.activeElement))return;
+    const rect=section.getBoundingClientRect();if(rect.top<window.innerHeight&&rect.bottom>0)return;
+    const sorted=entries.slice().sort((a,b)=>shelfArtScore(b.m)-shelfArtScore(a.m));
+    if(sorted.some((x,i)=>x!==entries[i])){const reordered=document.createDocumentFragment();for(const item of sorted)reordered.append(item.card);rail.append(reordered);update()}
+   });
+  }
  }
  if(defer){
   const placeholder=el('div',null,'shelf-reserve');placeholder.setAttribute('aria-hidden','true');
@@ -377,7 +442,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
 }
 
 // All home content uses the same lazy-loading shelf and bounded discovery engine.
-let homeCollectionData={items:[],card:null};
+let homeCollectionData={items:[],card:null,artSource:null};
 let homeCollectionState='loading';
 const homeExtraSamples=new Map(),homeExtraOrder=randomSample(['__series_ar','__infantil','__series_int','__documentales','__musica'],5);
 function extraGroup(key,label,type,items,card){
@@ -432,7 +497,7 @@ function insertHomeSeries(){
   const g=extras.find(x=>x.key===initialKeys[i]);
   if(!g||Array.from(grid.children).some(s=>s.dataset.shelfKey===g.key))continue;
   let sample=homeExtraSamples.get(g.key);
-  if(!sample){sample=randomSample(g.movies,20);homeExtraSamples.set(g.key,sample)}
+  if(!sample){sample=orderShelfArt(randomSample(g.movies,g.movies.length)).slice(0,20);homeExtraSamples.set(g.key,sample)}
   const anchor=anchors[Math.min(i,anchors.length-1)];
   addShelf(grid,g.label,sample,g.key,anchor.nextElementSibling,false,{card:g.card});
  }
@@ -444,7 +509,7 @@ function insertHomeSeries(){
 }
 window.addEventListener('cinemate:home-collections',e=>{
  const d=e.detail;if(!Array.isArray(d?.items)||typeof d.card!=='function')return;
- homeCollectionData={items:d.items,card:d.card};homeCollectionState='ready';if(!$('searchPanel').hidden)render();else insertHomeSeries();
+ homeCollectionData={items:d.items,card:d.card,artSource:typeof d.artSource==='function'?d.artSource:null};homeCollectionState='ready';if(!$('searchPanel').hidden)render();else insertHomeSeries();
 });
 
 window.addEventListener('cinemate:home-collections-error',()=>{homeCollectionState='error';if(!$('searchPanel').hidden)render()});
@@ -476,7 +541,7 @@ function discoveryMovies(state,group){
  const picked=[],seen=new Set(),limit=Math.min(DISCOVERY_FILMS,byId.size);
  while(picked.length<limit){
   if(!queue.length){
-   const fresh=randomSample([...byId.keys()],byId.size);
+   const fresh=orderShelfArt(randomSample([...byId.values()],byId.size)).map(keyOf);
    queue=[...fresh.filter(k=>!previous.includes(k)),...fresh.filter(k=>previous.includes(k))];
   }
   const key=queue.shift();if(seen.has(key))continue;
