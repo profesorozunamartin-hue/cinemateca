@@ -49,8 +49,6 @@
 .cm-tv .tv-channel-icon.central-logo.has-logo {
   flex-basis: 72px;
   height: 56px;
-  border: 1px solid #a98a54;
-  background: radial-gradient(ellipse at center, #f4e4be, #c3a575);
 }
 .cm-tv .central-logo.has-logo img.tv-logo-image {
   padding: 0;
