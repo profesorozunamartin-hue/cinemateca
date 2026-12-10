@@ -67,3 +67,22 @@
 }
 .cm-tv .central-live[hidden] { display: none; }
 .cm-tv .central-live i { width: 7px; height: 7px; background: #ff464e; border-radius: 50%; }
+
+.cm-tv.central-selected .tv-remote-wrap {
+  left: 50%; bottom: max(10px,2%); transform: translateX(-50%); max-width: 96%;
+}
+.cm-tv.central-selected .tv-remote {
+  gap: clamp(3px,.7vw,8px); padding: 5px 7px;
+  background: #131820df; border: 1px solid #ffffff30; box-shadow: 0 2px 14px #0006;
+}
+.cm-tv.central-selected .tv-remote button {
+  width: clamp(31px,3.4vw,41px); height: clamp(31px,3.4vw,41px); flex: none;
+}
+.cm-tv.central-selected .tv-remote #tvFullscreen span,
+.cm-tv.central-selected .tv-player-bar { display: none; }
+.cm-tv.central-selected .tv-remote-name { height: auto; border: 0; background: transparent; padding: 0 4px; white-space: nowrap; }
+.cm-tv.central-selected .central-live { margin: 0 3px; }
+@media(max-width:380px) {
+ .cm-tv.central-selected .tv-remote { gap: 2px; padding: 3px; }
+ .cm-tv.central-selected .tv-remote button { width: 29px; height: 29px; }
+}
