@@ -122,6 +122,7 @@
   const thumbSlug=slug;
   function applyThumbnailIds(values){
     if(!Array.isArray(values))return;
+    if(values.length&&values.every(id=>/^[\w-]{11}$/.test(id||'')))ids=values.slice(0,buttons.length);
     values.slice(0,buttons.length).forEach((id,i)=>{
       if(/^[A-Za-z0-9_-]{11}$/.test(id||''))addThumb(buttons[i].querySelector('.episode-art'),id);
     });
@@ -174,7 +175,7 @@
   if(!direct)preloadThumbnails();
 
   // Opt-in pilot: do not alter any other series or playlist player.
-  const continuousPilot=direct&&slug==='chisme-corporativo';
+  const continuousPilot=Boolean(direct||series.playlistId);
   let transitionPanel=null,transitionAuto=true,pilotPoll=null,pilotWait=null,pilotStatus=null,pilotControls=null;
   let pilotDismissed=false,pilotEnded=false,transitionStatus=null;
   let pilotFullscreenButton=null,pilotExitButton=null;
@@ -327,7 +328,7 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('screen').classList.contains('cm-pilot-theater'))pilotTheater(false);});
     syncPilotFullscreen();
   }
-  function attachPilot(frame,i,token){
+  function attachPilot(frame,i,token,videoId){
     // Wait for the API itself, not for a promise that may already have timed out.
     const started=Date.now();
     function connect(){
@@ -358,27 +359,29 @@
           onError:()=>{if(token===generation)showEpisodeTransition(i,token,true);},
           onAutoplayBlocked:()=>{if(token===generation)pilotMessage('Presioná reproducir en el video para comenzar.');}
         }});
-        pilotWait=setTimeout(()=>{if(token===generation&&!ready){failed();try{player?.destroy();}catch(_){}player=null;const fallback=document.createElement('iframe');fallback.src='https://www.youtube.com/embed/'+data.episodes[i].id+'?autoplay=1&playsinline=1&fs=0';fallback.title=series.title+' · '+episodeLabel(i);fallback.allow=frame.allow;fallback.allowFullscreen=false;fallback.referrerPolicy='strict-origin-when-cross-origin';generation++;el('screen').replaceChildren(fallback);syncPilotFullscreen();}},12000);
+        pilotWait=setTimeout(()=>{if(token===generation&&!ready){failed();try{player?.destroy();}catch(_){}player=null;const fallback=document.createElement('iframe');fallback.src='https://www.youtube.com/embed/'+videoId+'?autoplay=1&playsinline=1&fs=0';fallback.title=series.title+' · '+episodeLabel(i);fallback.allow=frame.allow;fallback.allowFullscreen=false;fallback.referrerPolicy='strict-origin-when-cross-origin';generation++;el('screen').replaceChildren(fallback);syncPilotFullscreen();}},12000);
       }catch(_){failed();frame.src=frame.src.replace('autoplay=0','autoplay=1');}
     }
     pilotMessage('Conectando reproducción continua…');
     connect();
   }
+  function resolvedEpisode(i){const id=direct?data.episodes[i]?.id:ids[i]||data.episodes?.[i]?.id;return /^[\w-]{11}$/.test(id||'')?id:null;}
   function openEpisode(i){
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
     stopThumbProbe();
     if(continuousPilot){clearTransition();disposePilotPlayer();pilotDismissed=false;pilotEnded=false;pilotControls.lastElementChild.disabled=i+1>=buttons.length;}
     mark(i);
     el('hero').hidden=true;el('player').hidden=false;
-    if(direct){
-      const frame=document.createElement('iframe'),id=data.episodes[i].id;
+    const individual=resolvedEpisode(i);
+    if(individual){
+      const frame=document.createElement('iframe'),id=individual;
       if(continuousPilot)frame.id='cm-pilot-player-'+generation;
       frame.src='https://www.youtube.com/embed/'+id+'?autoplay='+(continuousPilot?'0':'1')+'&playsinline=1'+(continuousPilot?'&fs=0&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');
       frame.title=series.title+' · '+episodeLabel(i);
       frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
       frame.allowFullscreen=!continuousPilot;if(continuousPilot)frame.allow=frame.allow.replace(/; fullscreen$/,"; fullscreen 'none'");frame.referrerPolicy='strict-origin-when-cross-origin';
       if(window.CineMATEMask)window.CineMATEMask.playback(el('screen'),frame,frame.title,'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');else el('screen').replaceChildren(frame);
-      if(continuousPilot){syncPilotFullscreen();attachPilot(frame,i,generation);}
+      if(continuousPilot){syncPilotFullscreen();attachPilot(frame,i,generation,id);}
       if(!continuousPilot||!pilotIsFullscreen())el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});return;
     }
     if(ready&&player){
@@ -389,19 +392,41 @@
     const frame=document.createElement('iframe');
     const url=new URL('https://www.youtube.com/embed/videoseries');
     url.searchParams.set('list',series.playlistId);
-    url.searchParams.set('index',String(i+1));
-    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');
+    url.searchParams.set('index',String(i));
+    url.searchParams.set('autoplay','0');url.searchParams.set('playsinline','1');url.searchParams.set('fs','0');
     url.searchParams.set('enablejsapi','1');url.searchParams.set('origin',location.origin);
     frame.id='ytSeriesPlayer';frame.src=url.href;frame.title=series.title+' — Episodio '+(i+1);
     frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-    frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-    if(window.CineMATEMask)window.CineMATEMask.playback(el('screen'),frame,series.title+' · Episodio '+(i+1),data.poster);else el('screen').replaceChildren(frame);el('player').scrollIntoView({block:'start',behavior:'smooth'});
+    frame.allowFullscreen=false;frame.allow=frame.allow.replace(/; fullscreen$/,"; fullscreen 'none'");frame.referrerPolicy='strict-origin-when-cross-origin';
+    if(window.CineMATEMask)window.CineMATEMask.playback(el('screen'),frame,series.title+' · Episodio '+(i+1),data.poster);else el('screen').replaceChildren(frame);
+    syncPilotFullscreen();if(!pilotIsFullscreen())el('player').scrollIntoView({block:'start',behavior:'smooth'});
+    // A playlist can advance by itself; resolve its real video IDs before enabling our countdown.
+    // If unavailable, preserve the original playlist player rather than guessing a video or its duration.
+    let resolved=false,fallback=false;
+    function resolvePlaylist(target){
+      if(token!==generation||resolved||fallback||!frame.isConnected)return;
+      try{
+        const values=target.getPlaylist();
+        if(!Array.isArray(values)||!values.length)return;
+        applyThumbnailIds(values);
+        if(resolvedEpisode(i)){resolved=true;openEpisode(i);}
+      }catch(_){}
+    }
+    function fallbackPlayback(target){
+      if(token!==generation||resolved||fallback)return;
+      fallback=true;clearInterval(pilotPoll);pilotPoll=null;clearTimeout(pilotWait);pilotWait=null;
+      pilotMessage('Continuidad de esta lista no disponible; podés elegir el siguiente episodio.');
+      try{if(target){target.playVideoAt(i);return;}}catch(_){}
+      const u=new URL(frame.src);u.searchParams.set('autoplay','1');frame.src=u.href;
+    }
     apiReady.then(ok=>{
-      if(!ok||token!==generation||!frame.isConnected)return;
-      try{player=new YT.Player(frame,{events:{
-        onReady:event=>{if(token!==generation)return;ready=true;sync();try{event.target.playVideoAt(selected);}catch(_){}},
-        onStateChange:()=>{if(token===generation)sync();}
-      }});}catch(_){}
+      if(token!==generation||!frame.isConnected)return;
+      if(!ok&&!window.YT?.Player){fallbackPlayback(null);return;}
+      try{player=new YT.Player(frame.id,{events:{
+        onReady:event=>{if(token!==generation)return;ready=true;resolvePlaylist(event.target);if(resolved)return;try{event.target.cuePlaylist({listType:'playlist',list:series.playlistId,index:i});}catch(_){}pilotPoll=setInterval(()=>resolvePlaylist(event.target),300);},
+        onStateChange:event=>{if(token!==generation)return;if(fallback){sync();return;}resolvePlaylist(event.target);},
+        onError:()=>{if(token===generation)fallbackPlayback(null);}
+      }});pilotWait=setTimeout(()=>fallbackPlayback(ready?player:null),7000);}catch(_){fallbackPlayback(null);}
     });
   }
   el('playSeries').addEventListener('click',()=>openEpisode(selected));
