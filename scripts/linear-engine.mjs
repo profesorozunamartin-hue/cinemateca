@@ -77,9 +77,9 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
     fillWindow(rows,eligible,r,start,stop,used,config);continue;
    }
    if(r.mode==='random'){let count=0;while(start<stop&&count<(r.maxPrograms||Infinity)){
-    const room=Math.floor((stop-start)/1000),base=eligible.filter(p=>!used.has(p.id)&&!fillerKinds.has(p.kind)&&p.seconds<=room),fresh=p=>seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY;
+    const room=Math.floor((stop-start)/1000),reserved=p=>config.reservePrimeEra===true&&!r.id.startsWith('central-')&&p.kind==='film'&&+p.year>=1980&&+p.year<=1999&&p.seconds<=7200,base=eligible.filter(p=>!reserved(p)&&!used.has(p.id)&&!fillerKinds.has(p.kind)&&p.seconds<=room),fresh=p=>seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY;
     const fallback=r.fallbackGenres?{...r,genres:r.fallbackGenres}:r;
-    const pick=(list)=>sort(list,config.id+'|'+start).sort((a,b)=>{if(!r.preferYears)return 0;const inEra=p=>+p.year>=r.preferYears[0]&&+p.year<=r.preferYears[1];return Number(inEra(b))-Number(inEra(a))})[0];
+    const pick=(list)=>sort(list,config.id+'|'+start).sort((a,b)=>{if(!r.preferYears)return 0;const inEra=p=>+p.year>=r.preferYears[0]&&+p.year<=r.preferYears[1];const modern=p=>+p.year>=1970&&+p.year<=2010;return Number(inEra(b))-Number(inEra(a))||Number(modern(b))-Number(modern(a))})[0];
     const era=p=>r.preferYears&&+p.year>=r.preferYears[0]&&+p.year<=r.preferYears[1];
     let p=(r.preferYears&&(pick(base.filter(p=>matches(p,r)&&fresh(p)&&era(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)&&era(p)))))||pick(base.filter(p=>matches(p,r)&&fresh(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)));
     if(!p&&r.allowRepeatWhenExhausted){p=pick(base.filter(p=>matches(p,r)&&seenAt(memory,unique(p))<start-DAY))||pick(base.filter(p=>matches(p,fallback)&&seenAt(memory,unique(p))<start-DAY))}
