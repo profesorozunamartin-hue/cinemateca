@@ -1,5 +1,7 @@
 import fs from 'node:fs/promises';
 const inventory=JSON.parse(await fs.readFile('portal/central-pool.json','utf8')).programs;
+const cfg=JSON.parse(await fs.readFile('config/central-channel.json','utf8'));
+if(cfg.enabled){const additional=JSON.parse(await fs.readFile('config/central-inventory.json','utf8')).programs.filter(p=>p.approved===true);const map=new Map(inventory.map(p=>[p.id,p]));for(const p of additional)map.set(p.id,{...p,seconds:p.seconds??Number(p.duration)*60});inventory.splice(0,inventory.length,...map.values())}
 const file='portal/central-health.json',old=JSON.parse(await fs.readFile(file,'utf8')),checks={},events=[...(old.incidents||[])],key=process.env.YOUTUBE_API_KEY||'';
 const stamp=new Date().toISOString();
 const fetchWithTimeout=(url,opts={})=>fetch(url,{...opts,signal:AbortSignal.timeout(12000)});
