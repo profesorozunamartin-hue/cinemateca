@@ -80,7 +80,8 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
     const room=Math.floor((stop-start)/1000),base=eligible.filter(p=>!used.has(p.id)&&!fillerKinds.has(p.kind)&&p.seconds<=room),fresh=p=>seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY;
     const fallback=r.fallbackGenres?{...r,genres:r.fallbackGenres}:r;
     const pick=(list)=>sort(list,config.id+'|'+start).sort((a,b)=>{if(!r.preferYears)return 0;const inEra=p=>+p.year>=r.preferYears[0]&&+p.year<=r.preferYears[1];return Number(inEra(b))-Number(inEra(a))})[0];
-    let p=pick(base.filter(p=>matches(p,r)&&fresh(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)));
+    const era=p=>r.preferYears&&+p.year>=r.preferYears[0]&&+p.year<=r.preferYears[1];
+    let p=(r.preferYears&&(pick(base.filter(p=>matches(p,r)&&fresh(p)&&era(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)&&era(p)))))||pick(base.filter(p=>matches(p,r)&&fresh(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)));
     if(!p&&r.allowRepeatWhenExhausted){p=pick(base.filter(p=>matches(p,r)&&seenAt(memory,unique(p))<start-DAY))||pick(base.filter(p=>matches(p,fallback)&&seenAt(memory,unique(p))<start-DAY))}
     if(!p)break;const finish=start+p.seconds*1000;const rr=row(config,r,start,finish,p,reservations(eligible,p,fallback,p.seconds,memory,start,config));rows.push(rr);record(memory,rr);used.add(p.id);start=finish;count++;
    }}
