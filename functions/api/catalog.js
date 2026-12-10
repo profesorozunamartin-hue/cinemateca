@@ -4,7 +4,21 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivh
 const FRESH_TTL=60,RETAIN_TTL=900;
 function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
 function ageOf(response){const stamp=Number(response.headers.get('X-CineMATE-Cached-At'));return stamp>0?Math.max(0,Math.floor((Date.now()-stamp)/1000)):RETAIN_TTL}
-async function publicResponse(stored,state){const data=await stored.json();const response=new Response(JSON.stringify({...data,movies:applyReferencePhotos(mergeEditorialFilms(data.movies))}),stored);response.headers.delete('Content-Length');response.headers.set('Cache-Control','private, max-age='+Math.max(0,Math.min(15,FRESH_TTL-ageOf(stored))));response.headers.set('X-CineMATE-Cache',state);return response}
+// Editorial collection: films released through 1999; explicit classic tags are kept at any date.
+// Classification is additive and covers both administrative and repository-managed films.
+function classifyClassicFilms(movies){
+ return movies.map(m=>{
+  const year=String(m.year??'').trim();
+  const tags=String(m.genre||'').split(/[,;|·/]+/).map(t=>t.trim()).filter(Boolean);
+  const isClassic=t=>/^(cine )?clasic[oa]s?$/.test(t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim());
+  const hasClassic=tags.some(isClassic);
+  const historical=/^\d{4}$/.test(year)&&Number(year)>=1888&&Number(year)<=1999;
+  if(!historical&&!hasClassic)return m;
+  if(hasClassic&&tags.filter(isClassic).length===1&&tags.includes('Cine clásico'))return m;
+  return {...m,genre:[...tags.filter(t=>!isClassic(t)),'Cine clásico'].join(', ')};
+ });
+}
+async function publicResponse(stored,state){const data=await stored.json();const response=new Response(JSON.stringify({...data,movies:classifyClassicFilms(applyReferencePhotos(mergeEditorialFilms(data.movies)))}),stored);response.headers.delete('Content-Length');response.headers.set('Cache-Control','private, max-age='+Math.max(0,Math.min(15,FRESH_TTL-ageOf(stored))));response.headers.set('X-CineMATE-Cache',state);return response}
 async function upstream(){
  const started=Date.now();
  try{
