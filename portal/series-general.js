@@ -208,12 +208,12 @@
     const title=node('div','cm-next-title',heading);title.title=heading;info.append(top,title);
     const actions=node('div','cm-next-actions');
     function button(txt,cls,fn){const b=node('button',cls,txt);b.type='button';b.onclick=fn;actions.append(b);return b;}
-    if(following!==null)button('Reproducir ›','cm-next-play',()=>openEpisode(following));
+    if(following!==null)button('▶ Reproducir','cm-next-play',()=>openEpisode(following));
     if(mode==='error'||following===null)button('Reintentar','cm-next-secondary',()=>openEpisode(i));
     const dismiss=button('×','cm-next-dismiss',()=>{pilotDismissed=true;clearTransition();});
     dismiss.setAttribute('aria-label','Cerrar y cancelar el siguiente episodio');dismiss.title='Cancelar';
     panel.append(mate,info,actions);
-    el('screen').after(panel);
+    el('screen').append(panel);
   }
   function inspectPilot(target,i,token){
     if(!continuousPilot||token!==generation||i!==selected||pilotEnded||el('player').hidden)return;
@@ -244,29 +244,29 @@
   if(continuousPilot){
     const style=document.createElement('style');
     style.textContent=`
-      .cinema .cm-next-episode{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:min(100%,610px);margin:10px 0 4px auto;padding:12px 14px;border:1px solid #ffffff24;border-radius:12px;background:linear-gradient(120deg,#1b2430,#10151e);box-shadow:0 8px 24px #0004;color:#f1f3f6;animation:cm-next-in .22s ease-out}
-      .cinema .cm-next-mate{width:38px;height:42px;object-fit:contain;flex:none}
+      .cinema #screen.cm-pilot-screen{position:relative;isolation:isolate}
+      .cinema .cm-next-episode{position:absolute;z-index:4;right:clamp(10px,2.2%,28px);bottom:clamp(52px,13%,96px);box-sizing:border-box;display:flex;align-items:center;gap:10px;width:min(440px,calc(100% - 24px));margin:0;padding:12px 14px;background:rgba(8,12,17,.38);border:0;border-radius:9px;color:#fff;text-shadow:0 1px 3px #000,0 0 9px #000;animation:cm-next-in .25s ease-out;pointer-events:none}
+      .cinema .cm-next-mate{width:38px;height:42px;object-fit:contain;flex:none;opacity:1;filter:drop-shadow(0 2px 4px #0008)}
       .cinema .cm-next-info{flex:1;min-width:0}
       .cinema .cm-next-top{display:flex;align-items:center;gap:9px;margin-bottom:4px;flex-wrap:wrap}
-      .cinema .cm-next-label{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#dfc58c}
-      .cinema .cm-next-time{font-size:11px;font-variant-numeric:tabular-nums;color:#aeb8c6}
-      .cinema .cm-next-title{font-size:14px;line-height:1.35;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+      .cinema .cm-next-label{font-size:11px;font-weight:600;letter-spacing:.065em;text-transform:uppercase;color:#fff}
+      .cinema .cm-next-time{font-size:11px;font-variant-numeric:tabular-nums;color:#fff}
+      .cinema .cm-next-title{font-size:14px;line-height:1.35;font-weight:600;color:#fff;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
       .cinema .cm-next-actions{display:flex;gap:5px;align-items:center;flex:none}
-      .cinema .cm-next-actions button{min-height:38px;box-sizing:border-box;border:0;border-radius:6px;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer;padding:8px 12px}
-      .cinema .cm-next-actions .cm-next-play{background:#e7e9ed;color:#10151e}
-      .cinema .cm-next-actions .cm-next-secondary{background:#ffffff12;color:#e7e9ed}
-      .cinema .cm-next-actions .cm-next-dismiss{background:transparent;color:#b9c1cd;font-size:23px;padding:4px 10px}
+      .cinema .cm-next-actions button{pointer-events:auto;min-height:36px;box-sizing:border-box;border:0;border-radius:4px;background:transparent;color:#fff;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;padding:7px 5px;text-shadow:0 1px 3px #000,0 0 8px #000}
+      .cinema .cm-next-actions button:hover{color:#e6c77d}
+      .cinema .cm-next-actions .cm-next-dismiss{font-size:23px;font-weight:400;padding:4px 6px}
       .cinema .cm-next-actions button:focus-visible,.cinema .cm-pilot-tools button:focus-visible{outline:2px solid #e6c77d;outline-offset:2px}
-      .cinema .cm-pilot-tools{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;padding:7px 0 0;color:#aab3c0;font-size:12px}
+      .cinema .cm-pilot-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:0;color:#aab3c0;font-size:12px}
       .cinema .cm-pilot-tools button{background:transparent;color:#aab3c0;padding:7px 3px;border:0;cursor:pointer;font-size:12px}
       .cinema .cm-pilot-tools button:disabled{opacity:.4;cursor:default}
-      .cinema .cm-pilot-tools span{margin-right:auto}
       .cinema .cm-pilot-tools span[hidden]{display:none!important}
-      @keyframes cm-next-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-      @media(max-width:600px){.cinema .cm-next-episode{padding:10px;gap:8px;flex-wrap:wrap}.cinema .cm-next-mate{width:29px;height:34px}.cinema .cm-next-info{flex:1 1 calc(100% - 42px)}.cinema .cm-next-actions{margin-left:auto}.cinema .cm-next-title{font-size:13px}.cinema .cm-next-actions button{min-height:40px}}
+      @keyframes cm-next-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+      @media(max-width:600px){.cinema .cm-next-episode{width:min(340px,calc(100% - 20px));right:10px;bottom:48px;padding:7px 9px;gap:6px;flex-wrap:wrap}.cinema .cm-next-mate{width:26px;height:30px}.cinema .cm-next-info{flex:1 1 calc(100% - 36px)}.cinema .cm-next-title{font-size:12px}.cinema .cm-next-actions{margin-left:auto}.cinema .cm-next-actions button{min-height:32px;padding:3px 6px}.cinema .cm-next-label,.cinema .cm-next-time{font-size:10px}}
       @media(prefers-reduced-motion:reduce){.cinema .cm-next-episode{animation:none}}
     `;
     document.head.append(style);
+    el('screen').classList.add('cm-pilot-screen');
     pilotControls=document.createElement('div');pilotControls.className='cm-pilot-tools';
     pilotStatus=document.createElement('span');pilotStatus.setAttribute('role','status');pilotStatus.hidden=true;
     const auto=document.createElement('button');auto.type='button';
@@ -275,7 +275,7 @@
     auto.onclick=()=>{transitionAuto=!transitionAuto;try{localStorage.setItem('cm-next-episode',transitionAuto?'on':'off');}catch(_){}syncAuto();if(!transitionAuto&&!pilotEnded)clearTransition();else if(transitionAuto&&!pilotEnded&&player)inspectPilot(player,selected,generation);};
     const advance=document.createElement('button');advance.type='button';advance.textContent='Siguiente ›';
     advance.onclick=()=>{if(selected+1<buttons.length)openEpisode(selected+1);};
-    pilotControls.append(pilotStatus,auto,advance);el('screen').after(pilotControls);
+    pilotControls.append(pilotStatus,auto,advance);el('close').before(pilotControls);
   }
   function attachPilot(frame,i,token){
     // Wait for the API itself, not for a promise that may already have timed out.
