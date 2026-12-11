@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T21:26:08.885293+00:00",
+  "checkedAt": "2026-12-11T11:11:16.279178+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -82,8 +82,8 @@
     {
       "id": "nmas",
       "name": "N+ FORO",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "ntn24",
@@ -142,8 +142,8 @@
     {
       "id": "hiox-telefe",
       "name": "Telefe",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCHc3el42hXKKhjs_1vzWk9A: The channel is not currently live"
     },
     {
       "id": "hiox-eltrece",
@@ -196,8 +196,8 @@
     {
       "id": "hiox-senado",
       "name": "Senado TV",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-infobae",
@@ -226,8 +226,8 @@
     {
       "id": "hiox-neura",
       "name": "Neura",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-carajo",
@@ -238,8 +238,8 @@
     {
       "id": "hiox-olga",
       "name": "Olga",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UC7mJ2EDXFomeDIRFu5FtEbA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-blender",
@@ -251,7 +251,7 @@
       "id": "hiox-gelatina",
       "name": "Gelatina",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCWSfXECGo1qK_H7SXRaUSMg: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-vorterix",
@@ -280,8 +280,8 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UC2zO2jZCDplwm8SVsXUcxCQ: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-convos",
@@ -298,8 +298,8 @@
     {
       "id": "hiox-radio-nacional",
       "name": "Radio Nacional AM 870",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-deportv",
@@ -346,8 +346,8 @@
     {
       "id": "hiox-telediario",
       "name": "Telediario (México)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-imagen-noticias",
@@ -370,8 +370,8 @@
     {
       "id": "hiox-teleamazonas",
       "name": "Teleamazonas (Ecuador)",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-vpitv",
