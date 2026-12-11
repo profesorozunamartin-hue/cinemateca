@@ -1087,7 +1087,7 @@ async function init(retry=false){
   const hasOpening=false;
   const cached=!deep&&!retry?readLocalCatalog():null;
   if(cached){installCatalog(cached);refreshLocalCatalog(cached);return}
-  if(!deep&&!searching&&!hasOpening&&!movieCatalogPage){showStartup();setTimeout(hideStartup,1200);}
+  if(movieCatalogPage){showStartup();}else if(!deep&&!searching&&!hasOpening){showStartup();setTimeout(hideStartup,1200);}
   const data=await fetchPublicCatalog(retry);installCatalog(data);
  }catch(e){
   if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');
