@@ -228,7 +228,7 @@
  function show(){
   if(!screen?.isConnected||!media?.isConnected||!banner?.isConnected||screen.closest('[hidden]')||document.hidden)return;
   if(screen.querySelector(':scope > .player-cover:not(.player-cover-fading),:scope > .cm-episode-mask:not(.cm-episode-mask-leaving)'))return;
-  banner.classList.add('is-visible');clearTimeout(timer);timer=setTimeout(hide,4000);
+  banner.classList.add('is-visible');clearTimeout(timer);timer=setTimeout(hide,5000);
  }
  function detach(){hide();media?.removeEventListener('pointerenter',show);screen?.removeEventListener('pointerenter',show);banner?.remove();screen=media=banner=null}
  function provider(m){try{return m.tagName==='IFRAME'&&['www.youtube.com','www.youtube-nocookie.com','youtube.com'].includes(new URL(m.src).hostname)?'youtube':'other'}catch(_){return 'other'}}
