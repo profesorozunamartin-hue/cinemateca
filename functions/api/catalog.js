@@ -39,7 +39,7 @@ async function fetchYouTubeAudit(ids,apiKey){
  for(let i=0;i<groups.length;i+=4){
   const results=await Promise.all(groups.slice(i,i+4).map(async group=>{
    const url=new URL('https://www.googleapis.com/youtube/v3/videos');
-   url.search=new URLSearchParams({part:'status,contentDetails',id:group.join(','),fields:'items(id,status(embeddable,privacyStatus,uploadStatus),contentDetails(contentRating(ytRating),regionRestriction))',key:apiKey}).toString();
+   url.search=new URLSearchParams({part:'status,contentDetails,snippet',id:group.join(','),fields:'items(id,status(embeddable,privacyStatus,uploadStatus),contentDetails(contentRating(ytRating),regionRestriction),snippet(defaultAudioLanguage))',key:apiKey}).toString();
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3500);
    try{
     const response=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}});
@@ -52,7 +52,7 @@ async function fetchYouTubeAudit(ids,apiKey){
      if(!item)return [id,{blocked:true}];
      const status=item.status||{},details=item.contentDetails||{};
      if(typeof status.embeddable!=='boolean'||!status.privacyStatus)throw new Error('Incomplete YouTube audit');
-     return [id,{blocked:status.embeddable===false||status.privacyStatus==='private'||['deleted','failed','rejected'].includes(status.uploadStatus)||details.contentRating?.ytRating==='ytAgeRestricted',region:details.regionRestriction||null}];
+     return [id,{blocked:status.embeddable===false||status.privacyStatus==='private'||['deleted','failed','rejected'].includes(status.uploadStatus)||details.contentRating?.ytRating==='ytAgeRestricted',region:details.regionRestriction||null,defaultAudioLanguage:item.snippet?.defaultAudioLanguage||null}];
     });
    }finally{clearTimeout(timer)}
   }));
@@ -70,7 +70,7 @@ async function filterYouTubeMovies(movies,context){
  try{
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ids.join(',')));
   const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-  key=new Request(new URL('/__cm-youtube-audit/'+hash,context.request.url).href);
+  key=new Request(new URL('/__cm-youtube-audit-v2/'+hash,context.request.url).href);
   cache=caches.default;
   const hit=await cache.match(key);
   if(hit){const data=await hit.json();if(data&&Number.isFinite(data.checkedAt)&&ids.every(id=>Object.hasOwn(data.checks||{},id)))saved=data}
@@ -78,7 +78,7 @@ async function filterYouTubeMovies(movies,context){
  const apply=(audit,status)=>{
   if(!audit)return {movies,status,hidden:0};
   const filtered=movies.filter(m=>{const id=ytId(m);return !id||!ytBlocked(audit.checks[id],country)});
-  return {movies:filtered,status,hidden:movies.length-filtered.length};
+  return {movies:filtered.map(m=>{const language=audit.checks[ytId(m)]?.defaultAudioLanguage;return language?{...m,defaultAudioLanguage:language}:m}),status,hidden:movies.length-filtered.length};
  };
  if(saved&&Date.now()-saved.checkedAt<YT_AUDIT_FRESH)return apply(saved,'verified');
  if(!apiKey)return apply(saved,saved?'stale':'unconfigured');
