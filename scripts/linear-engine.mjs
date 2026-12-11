@@ -37,6 +37,16 @@ const activeRule=(r,config,t)=>r.days.includes(dayOf(t))&&(!r.weeks?.length||r.w
 function windows(config,t){const d=dayOf(t),out=[];let last=0;for(const r of arr(config.rules).filter(r=>activeRule(r,config,t)).sort((a,b)=>clock(a.start)-clock(b.start))){const a=clock(r.start),b=clock(r.end);if(a>last)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:a});out.push({...r,start:a,end:b});last=b}if(last<1440)out.push({id:'gap',label:'Continuidad',mode:'filler',start:last,end:1440});return out}
 const fillerKinds=new Set(['promo','ident','ad','reserve']);
 const seenAt=(memory,key)=>Number(memory.recent[key]||-Infinity);
+// Editorial tiers are not numerical ratings. Unknown titles remain unreviewed (tier 1).
+const editorialTier=(p,config)=>p.kind==='film'?(config.editorialQuality?.[p.id]?.tier??1):1;
+const editorialEligible=(p,r,config)=>editorialTier(p,config)>=0&&(!r.id.startsWith('central-')||editorialTier(p,config)>=1);
+const editorialSort=(list,seed,r,config)=>sort(list,seed).sort((a,b)=>{
+ const quality=editorialTier(b,config)-editorialTier(a,config);if(quality)return quality;
+ if(!r.preferYears)return 0;
+ const inEra=p=>+p.year>=r.preferYears[0]&&+p.year<=r.preferYears[1];
+ const modern=p=>+p.year>=1970&&+p.year<=2010;
+ return Number(inEra(b))-Number(inEra(a))||Number(modern(b))-Number(modern(a))
+});
 function snapshot(p){const {id,title,kind,seconds,genre,tags,seriesId,season,episode,video,url,source,license,publisher,workId,familySafe,year}=p;return {id,title,kind,seconds,genre:genre||tags.join(', '),tags,seriesId,season,episode,video,url,source,license,publisher,workId,familySafe,year}}
 function row(config,rule,start,end,p,reserves=[]){return {id:config.id+':'+start,start,end,label:rule.label||rule.id,ruleId:rule.id,mode:rule.mode,familyOnly:rule.familyOnly===true,program:p?snapshot(p):null,reserves:reserves.map(snapshot)}}
 function record(memory,r,status='elapsed'){
@@ -46,7 +56,7 @@ function record(memory,r,status='elapsed'){
 }
 function nextEpisode(pool,r,memory){for(const id of r.seriesIds){const episodes=pool.filter(p=>p.seriesId===id).sort((a,b)=>a.season-b.season||a.episode-b.episode);if(!episodes.length)continue;const next=episodes.find(p=>!Object.hasOwn(memory.episodes,unique(p)));if(next)return next}return null}
 function filler(pool,r,room,used,seed,config){const candidates=pool.filter(p=>p.seconds<=room&&!used.has(p.id)&&(!r.familyOnly||p.familySafe===true)&&(p.kind!=='ad'||config.allowAds===true&&p.commercialApproved===true&&!p.video));const preferred=candidates.filter(p=>fillerKinds.has(p.kind));return sort(preferred,seed).sort((a,b)=>b.seconds-a.seconds)[0]}
-function reservations(pool,p,r,room,memory,now,config){return sort(pool.filter(x=>x.id!==p?.id&&unique(x)!==unique(p||{})&&x.seconds<=room&&!x.seriesId&&matches(x,r)&&!fillerKinds.has(x.kind)&&seenAt(memory,unique(x))<now-(config.noRepeatDays??14)*DAY),now).slice(0,4)}
+function reservations(pool,p,r,room,memory,now,config){return editorialSort(pool.filter(x=>x.id!==p?.id&&unique(x)!==unique(p||{})&&x.seconds<=room&&!x.seriesId&&matches(x,r)&&editorialEligible(x,r,config)&&!fillerKinds.has(x.kind)&&seenAt(memory,unique(x))<now-(config.noRepeatDays??14)*DAY),now,r,config).slice(0,4)}
 function fillWindow(rows,pool,r,start,end,used,config){while(start<end){const p=filler(pool,r,Math.floor((end-start)/1000),used,start,config);if(!p){rows.push(row(config,r,start,end,null));break}const stop=start+p.seconds*1000;rows.push(row(config,{...r,label:'Continuidad'},start,stop,p));used.add(p.id);start=stop}}
 export function plan({config,inventory,checks={},state={},from,now=from,outcomes={}}){
  validate(config);if(!Number.isFinite(from)||!Number.isFinite(now)||from!==dayStart(from))throw Error('Inicio debe ser medianoche argentina');
@@ -66,7 +76,7 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
  if(needsRepair.length)cut=Math.min(cut,needsRepair[0].start);
  // Past plan remains immutable, and already announced unaffected programming is preserved.
  let cursor=from;
- for(const r of previous){if(r.start<from||r.end>end)continue;const activeRevisionChange=config.scheduleRevision!==state.scheduleRevision&&r.end>now;
+ for(const r of previous){if(r.start<from||r.end>end)continue;const activeRevisionChange=config.scheduleRevision!==state.scheduleRevision&&r.start>now;
   if(r.start!==cursor||activeRevisionChange||r.start>now&&r.start>=cut)break;
   rows.push(r);record(memory,r,outcomes[r.id]==='missed'?'missed':'elapsed');cursor=r.end;
  }
@@ -79,11 +89,10 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
     fillWindow(rows,eligible,r,start,stop,used,config);continue;
    }
    if(r.mode==='random'){let count=0;while(start<stop&&count<(r.maxPrograms||Infinity)){
-    const room=Math.floor((stop-start)/1000),reserved=p=>config.reservePrimeEra===true&&!r.id.startsWith('central-')&&p.kind==='film'&&+p.year>=1980&&+p.year<=1999&&p.seconds<=7200,base=eligible.filter(p=>!reserved(p)&&!used.has(p.id)&&!fillerKinds.has(p.kind)&&p.seconds<=room),fresh=p=>seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY;
+    const room=Math.floor((stop-start)/1000),reserved=p=>config.reservePrimeEra===true&&!r.id.startsWith('central-')&&p.kind==='film'&&+p.year>=1980&&+p.year<=1999&&p.seconds<=7200,base=eligible.filter(p=>!reserved(p)&&!used.has(p.id)&&!fillerKinds.has(p.kind)&&p.seconds<=room&&editorialEligible(p,r,config)),fresh=p=>seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY;
     const fallback=r.fallbackGenres?{...r,genres:r.fallbackGenres}:r;
-    const pick=(list)=>sort(list,config.id+'|'+start).sort((a,b)=>{if(!r.preferYears)return 0;const inEra=p=>+p.year>=r.preferYears[0]&&+p.year<=r.preferYears[1];const modern=p=>+p.year>=1970&&+p.year<=2010;return Number(inEra(b))-Number(inEra(a))||Number(modern(b))-Number(modern(a))})[0];
-    const era=p=>r.preferYears&&+p.year>=r.preferYears[0]&&+p.year<=r.preferYears[1];
-    let p=(r.preferYears&&(pick(base.filter(p=>matches(p,r)&&fresh(p)&&era(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)&&era(p)))))||pick(base.filter(p=>matches(p,r)&&fresh(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)));
+    const pick=list=>editorialSort(list,config.id+'|'+start,r,config)[0];
+    let p=pick(base.filter(p=>matches(p,r)&&fresh(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)));
     if(!p&&r.allowRepeatWhenExhausted){p=pick(base.filter(p=>matches(p,r)&&seenAt(memory,unique(p))<start-DAY))||pick(base.filter(p=>matches(p,fallback)&&seenAt(memory,unique(p))<start-DAY))}
     if(!p)break;const finish=start+p.seconds*1000;const rr=row(config,r,start,finish,p,reservations(eligible,p,fallback,p.seconds,memory,start,config));rows.push(rr);record(memory,rr);used.add(p.id);start=finish;count++;
    }}

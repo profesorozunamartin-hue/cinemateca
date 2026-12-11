@@ -22,3 +22,12 @@ assert.deepEqual(seq(make({state:p,from:from+7*DAY,now:from+7*DAY})),[6,7,8,9,10
 assert.throws(()=>make({config:{...config,rules:[...config.rules,{...config.rules[0],id:'overlap'}]}}));
 assert.throws(()=>make({inventory:inventory.filter(p=>p.id!=='e1')}));
 console.log('Comprobaciones: secuencia, continuidad, determinismo, sin repetición, publicidad, reemplazos, bloqueo, recuperación, segunda semana y solapamientos.');
+
+// Editorial priority beats decade preference, preserves eligibility and applies to reserves.
+const editorialFilms=[{id:'excellent',title:'Obra reconocida',kind:'film',year:1950,genre:'Western',seconds:3600,video:'Q0000000001',approved:true},{id:'unknown',title:'Sin revisar',kind:'film',year:1990,genre:'Western',seconds:3600,video:'Q0000000002',approved:true},{id:'excluded',title:'Excluida',kind:'film',year:1990,genre:'Western',seconds:3600,video:'Q0000000003',approved:true}];
+const editorialConfig={id:'editorial',horizonDays:1,scheduleRevision:2,rules:[{id:'central-test',mode:'random',days:[0,1,2,3,4,5,6],start:'20:00',end:'22:00',kinds:['film'],genres:['Western'],preferYears:[1980,1999]}],editorialQuality:{excellent:{tier:3},excluded:{tier:-1}}};
+const editorialPlan=plan({config:editorialConfig,inventory:editorialFilms,from});
+const editorialRows=editorialPlan.rows.filter(r=>r.program);
+assert.deepEqual(editorialRows.map(r=>r.program.id),['excellent','unknown']);
+assert.deepEqual(editorialRows[0].reserves.map(p=>p.id),['unknown']);
+assert(!editorialRows.some(r=>r.reserves.some(p=>p.id==='excluded')));

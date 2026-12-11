@@ -739,5 +739,92 @@
       ]
     }
   ],
-  "scheduleRevision": 1
+  "scheduleRevision": 2,
+  "editorialQuality": {
+    "editorial-fff-comedia-uHNV9Oo8SgE": {
+      "tier": 3,
+      "source": "https://www.rottentomatoes.com/m/his_girl_friday",
+      "evidence": "99% de 107 críticas"
+    },
+    "noir-detour": {
+      "tier": 3,
+      "source": "https://www.rottentomatoes.com/m/detour",
+      "evidence": "98% de 42 críticas"
+    },
+    "noir-stranger": {
+      "tier": 3,
+      "source": "https://www.rottentomatoes.com/m/1020287-stranger",
+      "evidence": "97% de 30 críticas"
+    },
+    "editorial-filmisnow-7-cajas": {
+      "tier": 3,
+      "source": "https://www.justwatch.com/es/pelicula/7-cajas",
+      "evidence": "97% de crítica RT; cine latinoamericano reconocido"
+    },
+    "editorial-fff-familiar-BrlwR34i7jU": {
+      "tier": 3,
+      "source": "https://www.rottentomatoes.com/m/life_with_father",
+      "evidence": "92% de 13 críticas"
+    },
+    "editorial-fff-comedia-BgYUUrbQLwU": {
+      "tier": 3,
+      "source": "https://www.labiennale.org/en/cinema/2018/lineup/venice-classics/nothing-sacred",
+      "evidence": "Venice Classics 2018"
+    },
+    "editorial-fff-crimen-_Dq8tOBiT0Y": {
+      "tier": 3,
+      "source": "https://www.imdb.com/title/tt0043142/ratings",
+      "evidence": "7.2/10 IMDb; Woman on the Run"
+    },
+    "editorial-fff-crimen-TlTkKP0BInc": {
+      "tier": 2,
+      "source": "https://www.imdb.com/title/tt0040444/ratings/",
+      "evidence": "6.7/10 IMDb; 3.6 mil votos"
+    },
+    "editorial-fff-terror-ezWKgaQ4hnM": {
+      "tier": 2,
+      "source": "https://www.imdb.com/title/tt0039757/",
+      "evidence": "6.7/10 IMDb; 5.8 mil votos"
+    },
+    "editorial-fff-comedia-ZtlBkhBKG8s": {
+      "tier": 2,
+      "source": "https://www.rottentomatoes.com/m/topper_returns",
+      "evidence": "88% de 8 críticas; Topper Returns"
+    },
+    "western-angel": {
+      "tier": 2,
+      "source": "https://www.rottentomatoes.com/m/angel_and_the_badman",
+      "evidence": "71% de 7 críticas; John Wayne"
+    },
+    "editorial-retro-9Z1mD4rsyL8": {
+      "tier": 2,
+      "source": "https://www.imdb.com/title/tt0096913",
+      "evidence": "6.4/10; 17 mil votos, acción nostálgica"
+    },
+    "editorial-retro-XFxG6iNWPbA": {
+      "tier": 0,
+      "source": "https://www.imdb.com/title/tt0089695/ratings",
+      "evidence": "5.6/10 IMDb; reserva secundaria, no horario central"
+    },
+    "editorial-retro-HKwKCbuZpWI": {
+      "tier": 0,
+      "source": "https://www.imdb.com/title/tt0102217",
+      "evidence": "5.9/10 IMDb; reserva secundaria"
+    },
+    "editorial-retro-Kfq4q65rAkU": {
+      "tier": -1,
+      "source": "https://www.imdb.com/title/tt0081259/",
+      "evidence": "5.1/10; 7.2 mil votos"
+    },
+    "editorial-fff-terror-NxxZGFZoc0Q": {
+      "tier": -1,
+      "source": "https://www.imdb.com/title/tt0076809/ratings/",
+      "evidence": "3.8/10; 5.1 mil votos"
+    },
+    "western-train": {
+      "tier": -1,
+      "source": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903).webm",
+      "evidence": "Cortometraje histórico de 808 s; no es largometraje para Central"
+    }
+  }
 }
