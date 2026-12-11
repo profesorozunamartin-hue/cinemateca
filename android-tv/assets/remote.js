@@ -1,11 +1,11 @@
 (()=>{
 if(window.cmAndroidTVKey)return;
-const viewport=document.querySelector('meta[name=viewport]');if(viewport)viewport.content='width=1280, initial-scale=1';
+const viewport=document.querySelector('meta[name=viewport]');if(viewport)viewport.content='width=1280';
 const style=document.createElement('style');style.textContent=':focus-visible,.cm-tv-remote-focus{outline:3px solid #e2c18a!important;outline-offset:2px!important}';document.head.append(style);
 const $=id=>document.getElementById(id);
 function shown(x){if(!x||x.disabled||x.closest('[hidden],[aria-hidden=true]'))return false;const s=getComputedStyle(x),r=x.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&r.width>0&&r.height>0;}
 function mark(x){if(!x)return;document.querySelectorAll('.cm-tv-remote-focus').forEach(y=>y.classList.remove('cm-tv-remote-focus'));x.classList.add('cm-tv-remote-focus');x.focus({preventScroll:true});x.scrollIntoView({block:'nearest',inline:'nearest'});}
-function reveal(){const t=$('tvTheater');if(t?.classList.contains('tv-controls-hidden'))$('tvReveal')?.click();else if(t)t.dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',bubbles:true}));}
+function reveal(){const t=$('tvTheater');if(t?.classList.contains('tv-controls-hidden'))$('tvReveal')?.click();else if(t)t.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'mouse',bubbles:true}));}
 function candidates(){const guide=$('centralGuide'),side=document.querySelector('.tv-sidebar.is-open');const panel=shown(guide)?guide:shown(side)?side:document;return [...panel.querySelectorAll('button,a[href],input,select,[tabindex="0"]')].filter(x=>x.id!=='tvReveal'&&shown(x)&&(!x.closest('.tv-remote')||!$('tvTheater')?.classList.contains('tv-controls-hidden')));}
 window.cmAndroidTVKey=function(key){
  const t=$('tvTheater');if(key==='channelUp'||key==='channelDown'){reveal();$(key==='channelUp'?'tvNext':'tvPrevious')?.click();return true;}
