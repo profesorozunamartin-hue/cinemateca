@@ -13,10 +13,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: android-actions/setup-android@v3
       - name: Install Android build tools
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
