@@ -58,6 +58,8 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   if(autoplay&&['okru','youtube'].includes(m.provider)){const u=new URL(p.src);u.searchParams.set('autoplay','1');n.src=u.href}else n.src=p.src;
  }else{n.controls=true;n.playsInline=true;n.preload='metadata';n.src=p.src;n.addEventListener('loadedmetadata',()=>{if(offset>0&&Number.isFinite(n.duration))n.currentTime=Math.min(offset,n.duration)},{once:true})}
  const continuation=window.CineMATEContinuity,trackable=Boolean(continuation?.prepare(n));
+ // Keep provider-native fullscreen available when the fixed movie header hides auxiliary controls.
+ if(trackable&&p.type==='iframe'){const u=new URL(n.src);u.searchParams.set('fs','1');n.src=u.href;n.allowFullscreen=true;n.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';}
  if(cover){screen.prepend(n);readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS)}else screen.replaceChildren(n);
  rememberContinuity(m);
  if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
@@ -174,7 +176,7 @@ function play(m,offset=0,navigate=true,autoContinue=false){
  detailMovie=m;setDetailMode(true);$('screen').hidden=false;$('shareFilm').hidden=false;$('shareStatus').hidden=true;document.title=m.title+(m.year?' ('+m.year+')':'')+' | CineMATE';
  // The CineMATE opening cover is mandatory for every movie, including legacy entries.
  const cover=makePlayerCover(m,p,offset);$('screen').replaceChildren(cover);
- $('watchTitle').textContent=m.title;$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis].filter(Boolean).join(' · ');$('player').hidden=false;renderFilmCast(m);window.dispatchEvent(new Event('cinemate:detail'));if(!window.CineMATEContinuity?.expanded($('screen')))window.scrollTo({top:0,behavior:'instant'});
+ $('watchTitle').textContent=m.title;const similarKey=movieGenres(m).map(genreKey).find(Boolean)||'';$('fixedMovieTitle').textContent=m.title+(m.year?' ('+m.year+')':'');$('fixedMovieTitle').title=$('fixedMovieTitle').textContent;$('fixedMovieSimilar').href=similarKey?'/?genero='+encodeURIComponent(similarKey)+'#cartelera':'/#cartelera';$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis].filter(Boolean).join(' · ');$('player').hidden=false;renderFilmCast(m);window.dispatchEvent(new Event('cinemate:detail'));if(!window.CineMATEContinuity?.expanded($('screen')))window.scrollTo({top:0,behavior:'instant'});
  if(autoContinue)mountPlayer(m,p,0,true,cover);
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
@@ -1041,7 +1043,7 @@ function installCatalog(data){
  movies=data.movies;creditCatalogArt(movies);catalogReady=true;genres();
  if(routeId()!==null){render();syncRoute()}
  else if(searchRoute()){restoreCatalog(null);syncSearchRoute()}
- else{restoreCatalog(null);heroStarted=true;hero.hidden=false;feature();render()}
+ else{restoreCatalog(null);const requestedGenre=genreKey(new URLSearchParams(location.search).get('genero'));if(requestedGenre&&movies.some(m=>movieGenres(m).some(g=>genreKey(g)===requestedGenre))){selectedGenre=requestedGenre;moviesOnly=true;history.replaceState(history.state,'','/#cartelera')}heroStarted=true;hero.hidden=false;feature();render();if(requestedGenre&&selectedGenre===requestedGenre)requestAnimationFrame(()=>$('cartelera').scrollIntoView({block:'start',behavior:'instant'}))}
  window.dispatchEvent(new Event('cinemate:catalog'));
 }
 function applyPendingCatalog(){
