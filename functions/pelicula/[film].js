@@ -16,6 +16,10 @@ function makePage(template, data, m, fresh=false){
  if(isIsidro)html=html.replace(/(<meta property="og:image:secure_url"[^>]*>)/, '$1\n<meta property="og:image:type" content="image/webp">\n<meta property="og:image:width" content="1600">\n<meta property="og:image:height" content="900">');
  if(!m)html=html.replace('</head>','<meta name="robots" content="noindex"></head>');
  html=html.replace('<body class="cinema">','<body class="cinema film-detail">');
+ // Render the existing branded loader on the first paint of every direct movie URL.
+ html=html.replace('<div id="startupSplash" class="startup-splash" role="status" aria-live="polite" hidden>','<div id="startupSplash" class="startup-splash" role="status" aria-live="polite" aria-label="Cargando película">');
+ html=html.replace('<p>Preparando la cartelera…</p></div>','<p>Cargando…</p></div><noscript><style>#startupSplash{display:none!important}</style><p>Activá JavaScript para ver la película. <a href="/peliculas">Volver al catálogo</a></p></noscript><script>setTimeout(function(){var s=document.getElementById("startupSplash");if(s&&!s.hidden){var p=s.querySelector("p");if(p){p.textContent="La carga está demorando. ";var a=document.createElement("a");a.href="/peliculas";a.textContent="Volver al catálogo";a.style.color="inherit";p.append(a)}}},30000)</script>');
+
  if(data){const json=JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');html=html.replace('</body>',()=>'<script type="application/json" id="filmCatalog">'+json+'</script></body>')}
  return html;
 }

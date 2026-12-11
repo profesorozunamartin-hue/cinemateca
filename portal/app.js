@@ -1077,7 +1077,7 @@ async function refreshLocalCatalog(previous){
 }
 async function init(retry=false){
  const legacyParams=new URLSearchParams(location.search);if(!movieCatalogPage&&location.pathname==='/'&&!legacyParams.has('buscar')&&(location.hash==='#cartelera'||legacyParams.has('genero'))){location.replace(movieCatalogUrl(legacyParams.get('genero')||''));return;}
- const deep=routeId()!==null,searching=searchRoute();if(deep)setDetailMode(true);if(searching)syncSearchRoute();
+ const deep=routeId()!==null,searching=searchRoute();if(deep){showStartup();setDetailMode(true)}if(searching)syncSearchRoute();
  hero.hidden=false;hero.dataset.state='loading';hero.setAttribute('aria-busy','true');$('heroLoading').hidden=false;controls.hidden=true;
  $('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';
  try{
@@ -1087,7 +1087,7 @@ async function init(retry=false){
   const hasOpening=false;
   const cached=!deep&&!retry?readLocalCatalog():null;
   if(cached){installCatalog(cached);refreshLocalCatalog(cached);return}
-  if(movieCatalogPage){showStartup();}else if(!deep&&!searching&&!hasOpening){showStartup();setTimeout(hideStartup,1200);}
+  if(deep||movieCatalogPage){showStartup();}else if(!searching&&!hasOpening){showStartup();setTimeout(hideStartup,1200);}
   const data=await fetchPublicCatalog(retry);installCatalog(data);
  }catch(e){
   if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');
