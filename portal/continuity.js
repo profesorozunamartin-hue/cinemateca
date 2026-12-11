@@ -10,7 +10,7 @@
  function expanded(screen){return nativeFull()===screen||screen.classList.contains('cm-pilot-theater')}
  function fullSync(screen){
   const f=full.get(screen);if(!f)return;
-  const on=expanded(screen);screen.classList.toggle('cm-pilot-expanded',on);
+  const on=expanded(screen),changed=screen.classList.contains('cm-pilot-expanded')!==on;screen.classList.toggle('cm-pilot-expanded',on);if(changed)screen.dispatchEvent(new CustomEvent('cinemate:viewportchange',{bubbles:true}));
   f.button.textContent=on?'Salir de pantalla completa':'⛶ Pantalla completa';f.button.setAttribute('aria-pressed',String(on));
   if(on&&!screen.contains(f.exit))screen.append(f.exit);if(!on)f.exit.remove();
  }
@@ -252,7 +252,7 @@
 })();
 
 
-/* CineMATE VOD: independent, non-interactive, four-second brand panel.
+/* CineMATE VOD: independent, non-interactive, five-second brand panel.
    Provider frames retain their native controls; TV is never targeted. */
 (function(){
  'use strict';
@@ -260,7 +260,7 @@
  window.CineMATEVodBrand=true;
  const style=document.createElement('style');
  style.textContent=String.raw`
- .cinema .cm-vod-brand{position:absolute;right:2%;bottom:6px;z-index:3;box-sizing:border-box;max-width:76%;height:clamp(32px,4vw,48px);display:flex;align-items:center;gap:clamp(6px,1vw,16px);padding:3px clamp(8px,1.1vw,18px);border:1px solid #d8ad52;border-radius:9px;background:linear-gradient(115deg,#10171e,#0a2535 58%,#10171e);color:#f7f3eb;box-shadow:inset 0 1px 8px #82a5b426;white-space:nowrap;overflow:hidden;pointer-events:none!important;user-select:none;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .18s,transform .18s,visibility 0s linear .18s}
+ .cinema .cm-vod-brand{position:absolute;right:2%;bottom:6px;z-index:3;box-sizing:border-box;max-width:76%;height:clamp(32px,4vw,48px);display:flex;align-items:center;gap:clamp(6px,1vw,16px);padding:3px clamp(8px,1.1vw,18px);border:1px solid #d8ad52;border-radius:9px;background:linear-gradient(115deg,#10171e,#0a2535 58%,#10171e);color:#f7f3eb;box-shadow:inset 0 1px 8px #82a5b426;white-space:nowrap;overflow:hidden;pointer-events:none!important;user-select:none;opacity:0;visibility:hidden;transform:none;transition:none}
  .cinema .cm-vod-brand.is-visible{opacity:1;visibility:visible;transform:none;transition-delay:0s}
  .cinema .cm-vod-brand img{height:100%;width:auto;max-width:36px;object-fit:contain;flex:none}
  .cinema .cm-vod-brand-name{font:700 clamp(16px,2.1vw,30px)/1 Georgia,serif;flex:none}
@@ -306,6 +306,10 @@
  document.addEventListener('pointerdown',()=>{if(screen)show()},{passive:true});
  window.addEventListener('blur',()=>setTimeout(()=>{if(media?.tagName==='IFRAME'&&document.activeElement===media&&!document.hidden)show()},0));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
- document.addEventListener('fullscreenchange',hide);
+ document.addEventListener('cinemate:viewportchange',e=>{if(e.target===screen)show()});
+ function viewportChange(){if(screen)show()}
+ document.addEventListener('fullscreenchange',viewportChange);
+ document.addEventListener('webkitfullscreenchange',viewportChange);
+ window.addEventListener('resize',viewportChange,{passive:true});
  schedule();
 })();
