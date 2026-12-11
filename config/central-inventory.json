@@ -10,8 +10,14 @@
       "license": "Dominio público según Wikimedia Commons (EE. UU.)",
       "kind": "film",
       "familySafe": false,
-      "tags": [],
-      "approved": true
+      "tags": [
+        "Cine clásico",
+        "Crimen",
+        "Suspenso",
+        "Drama"
+      ],
+      "approved": true,
+      "year": "1946"
     },
     {
       "id": "noir-detour",
@@ -23,8 +29,14 @@
       "license": "Dominio público según Wikimedia Commons (EE. UU.)",
       "kind": "film",
       "familySafe": false,
-      "tags": [],
-      "approved": true
+      "tags": [
+        "Cine clásico",
+        "Crimen",
+        "Suspenso",
+        "Drama"
+      ],
+      "approved": true,
+      "year": "1945"
     },
     {
       "id": "western-angel",
@@ -36,8 +48,11 @@
       "license": "Dominio público según Wikimedia Commons",
       "kind": "film",
       "familySafe": false,
-      "tags": [],
-      "approved": true
+      "tags": [
+        "Cine clásico"
+      ],
+      "approved": true,
+      "year": "1947"
     },
     {
       "id": "western-train",
@@ -49,8 +64,11 @@
       "license": "Dominio público",
       "kind": "film",
       "familySafe": true,
-      "tags": [],
-      "approved": true
+      "tags": [
+        "Cine clásico"
+      ],
+      "approved": true,
+      "year": "1903"
     },
     {
       "id": "kids-zenon",
@@ -728,7 +746,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "7 boxes-2012",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Acción"
+      ]
     },
     {
       "id": "editorial-filmisnow-creados-iguales",
@@ -910,7 +931,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "letter of introduction-1938",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-un-cuento-de-amor-1943",
@@ -924,7 +948,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "stage door canteen-1943",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-deseo-prohibido-1987",
@@ -938,7 +965,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "tales from the hollywood hills: natica jackson-1987",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-algun-dia-volveras-a-serme-fiel-1939",
@@ -952,7 +982,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "algún día volverás a serme fiel-1939",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-mas-alla-de-la-vida-1940",
@@ -966,7 +999,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "beyond tomorrow-1940",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-el-mandamiento-supremo-1941",
@@ -980,7 +1016,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "meet john doe-1941",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-el-pecado-de-la-carne-1932",
@@ -994,7 +1033,10 @@
       "license": "Distribución declarada por FFF Colección: Shoreline Entertainment, publicada bajo licencia.",
       "familySafe": false,
       "workId": "rain-1932",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-salome-1945",
@@ -1008,7 +1050,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "salome, where she danced-1945",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-el-circo-de-las-pasiones-1954",
@@ -1022,7 +1067,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "el circo de las pasiones-1954",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-los-riesgos-de-enamorarse-1951",
@@ -1036,7 +1084,10 @@
       "license": "Distribución declarada por FFF Colección: Shoreline Entertainment, publicada bajo licencia.",
       "familySafe": false,
       "workId": "the lady says no-1951",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-amor-imposible-en-paris-1954",
@@ -1050,7 +1101,10 @@
       "license": "Distribución declarada por FFF Colección: Shoreline Entertainment, publicada bajo licencia.",
       "familySafe": false,
       "workId": "the last time i saw paris-1954",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-cadenas-de-oro-1951",
@@ -1064,7 +1118,10 @@
       "license": "Distribución declarada por FFF Colección: Shoreline Entertainment, publicada bajo licencia.",
       "familySafe": false,
       "workId": "mr. imperium-1951",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-TlTkKP0BInc",
@@ -1078,7 +1135,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "hollow triumph-1948",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-uPdW5KyMMcw",
@@ -1092,7 +1152,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "the female bunch-1971",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-_oXF780APSA",
@@ -1106,7 +1169,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "terror by night-1946",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-_Dq8tOBiT0Y",
@@ -1120,7 +1186,11 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "woman on the run-1950",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico",
+        "Drama"
+      ]
     },
     {
       "id": "editorial-fff-crimen-j3YZ8G-gJj4",
@@ -1134,7 +1204,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "dick tracy contra siniestro-1947",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-tmt78LUkius",
@@ -1148,7 +1221,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "dressed to kill-1946",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-Z-KHVDaZmfY",
@@ -1162,7 +1238,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "sentencia de muerte-1969",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-vi8rTRiHgmg",
@@ -1176,7 +1255,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "la policía llama a la puerta-1955",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-NYged4-R3-g",
@@ -1190,7 +1272,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "despecho y muerte-1941",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-BPCvqVYsZYM",
@@ -1204,7 +1289,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "matando en la sombra-1933",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-9p5ZYyY9eDA",
@@ -1218,7 +1306,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "port of new york-1949",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-YDCsZq4RuYA",
@@ -1232,7 +1323,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "el sacrificio del jefe-1929",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-x6Gsd_F9ZXM",
@@ -1260,7 +1354,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "dick tracy-1945",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-ZHrrUSuHhoA",
@@ -1288,7 +1385,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "el contrato: una misión mortal-1999",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-OLncX7lhPV8",
@@ -1302,7 +1402,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "mr. wong: el detective de chinatown-1940",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-lFZgymP620U",
@@ -1316,7 +1419,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "puño de hierro-1936",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-xZmqbLsiUB0",
@@ -1330,7 +1436,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "las vegas gángsters-1982",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-6pRB3ZaNGp8",
@@ -1358,7 +1467,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "the man on the eiffel tower-1950",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-crimen-nbLeTEIVZl0",
@@ -1386,7 +1498,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "murder on flight 502-1975",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-familiar-UcSqc5CvhpE",
@@ -1400,7 +1515,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": true,
       "workId": "the green promise-1949",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-familiar-BrlwR34i7jU",
@@ -1414,7 +1532,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": true,
       "workId": "life with father-1947",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-familiar-WROp1g_MSzQ",
@@ -1442,7 +1563,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": true,
       "workId": "the pied piper of hamelin-1957",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-vhV5LsfzjCc",
@@ -1456,7 +1580,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "lady of burlesque-1943",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-d1DSgMeZwOg",
@@ -1470,7 +1597,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "la señal del amor-1941",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-ZtlBkhBKG8s",
@@ -1484,7 +1614,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "topper returns-1941",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-oeuDWRt7APo",
@@ -1498,7 +1631,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "ghosts on the loose-1943",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-BgYUUrbQLwU",
@@ -1512,7 +1648,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "nothing sacred-1937",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-QTXL4LBvi8E",
@@ -1526,7 +1665,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "prisionero por amor-1969",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-Tp3KC58fdR8",
@@ -1540,7 +1682,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "speak easily-1932",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-ad_cc-WT194",
@@ -1554,7 +1699,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "no muy honorable-1939",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-eu8edmzzd7U",
@@ -1568,7 +1716,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "africa screams-1949",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-uHNV9Oo8SgE",
@@ -1582,7 +1733,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "his girl friday-1940",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-comedia-xylamzh82lQ",
@@ -1596,7 +1750,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "the concrete cowboys-1979",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-terror-1IoNrTye3yY",
@@ -1694,7 +1851,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "tentacles-1977",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-terror-urfmIA_s0aQ",
@@ -1708,7 +1868,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "2000 millas de viaje subterráneo-1951",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-terror-ezWKgaQ4hnM",
@@ -1722,7 +1885,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "the red house-1947",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-terror-fsBtUHpQqJ8",
@@ -1750,7 +1916,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "los últimos supervivientes-1960",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-terror-iCNNMwU9cJA",
@@ -1764,7 +1933,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "terror a la 13.ª hora-1963",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-terror-DMrrA4wtM4o",
@@ -1778,7 +1950,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "el abominable monstruo de colorado-1977",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-terror-9qvdXxWl7J4",
@@ -1792,7 +1967,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "el monstruo fatal-1939",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-terror-pjBCd3OVrkw",
@@ -1876,7 +2054,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "to the last man-1933",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-tRQjQhsmJ9E",
@@ -1890,7 +2071,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "rage at dawn-1955",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-dNpJr7i2oBI",
@@ -1904,7 +2088,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "donde corren los caballos-1948",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-htTI2E6CwYE",
@@ -1918,7 +2105,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "the lucky texan-1934",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-mYcKfoUcBRE",
@@ -1932,7 +2122,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "el jinete mudo-1934",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-vA2WJe17oTE",
@@ -1946,7 +2139,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "the painted desert-1931",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-nldQFK_23W8",
@@ -1960,7 +2156,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "man of the forest-1933",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-THtBfzyad-w",
@@ -1974,7 +2173,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "riders of destiny-1933",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-xm6NjYAfVZs",
@@ -2002,7 +2204,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "the woman of the town-1943",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-t359Mqw0HhU",
@@ -2016,7 +2221,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "la ley de la frontera-1938",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-acs8Z-IVRoc",
@@ -2044,7 +2252,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "paradise canyon-1935",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-OqsAsVY02PM",
@@ -2100,7 +2311,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "el coraje del ranchero-1948",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-zU7TOWeZCkU",
@@ -2128,7 +2342,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "one-eyed jacks-1961",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-ztFX4t2PhtM",
@@ -2142,7 +2359,10 @@
       "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
       "familySafe": false,
       "workId": "kentucky rifle-1955",
-      "approved": true
+      "approved": true,
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-fff-western-_eZPelqGvHA",
@@ -3087,7 +3307,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "la máquina de ganar-1989"
+      "workId": "la máquina de ganar-1989",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-JsczGapJUDg",
@@ -3102,7 +3325,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "retroceder nunca, rendirse jamás 2-1987"
+      "workId": "retroceder nunca, rendirse jamás 2-1987",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-6dUsqUF4G6k",
@@ -3117,7 +3343,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "las garras del dragón-1994"
+      "workId": "las garras del dragón-1994",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-jkVRu_prEcE",
@@ -3132,7 +3361,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "round final-1994"
+      "workId": "round final-1994",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro--LX0LoexReU",
@@ -3147,7 +3379,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "cia ii: objetivo alexa-1993"
+      "workId": "cia ii: objetivo alexa-1993",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-yxwQNdE8DuA",
@@ -3162,7 +3397,11 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "ninja en la guarida del dragón-1982"
+      "workId": "ninja en la guarida del dragón-1982",
+      "tags": [
+        "Cine clásico",
+        "Comedia"
+      ]
     },
     {
       "id": "editorial-retro-9Z1mD4rsyL8",
@@ -3177,7 +3416,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "lo mejor de lo mejor-1989"
+      "workId": "lo mejor de lo mejor-1989",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-XFxG6iNWPbA",
@@ -3192,7 +3434,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "retroceder nunca, rendirse jamás-1986"
+      "workId": "retroceder nunca, rendirse jamás-1986",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-mFOgBEnSs_c",
@@ -3207,7 +3452,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "respirando fuego-1991"
+      "workId": "respirando fuego-1991",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-d9LJkcsLsvo",
@@ -3222,7 +3470,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "dragones de papel-1987"
+      "workId": "dragones de papel-1987",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-Kfq4q65rAkU",
@@ -3237,7 +3488,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "octagón-1980"
+      "workId": "octagón-1980",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-HKwKCbuZpWI",
@@ -3252,7 +3506,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "el rey de los kickboxers-1990"
+      "workId": "el rey de los kickboxers-1990",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-CsBoC3VPvAE",
@@ -3267,7 +3524,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "mensajero de satanás-1981"
+      "workId": "mensajero de satanás-1981",
+      "tags": [
+        "Cine clásico"
+      ]
     },
     {
       "id": "editorial-retro-wyd4B6H7seI",
@@ -3282,7 +3542,10 @@
       "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
       "familySafe": false,
       "approved": true,
-      "workId": "la nave del terror-1980"
+      "workId": "la nave del terror-1980",
+      "tags": [
+        "Cine clásico"
+      ]
     }
   ]
 }

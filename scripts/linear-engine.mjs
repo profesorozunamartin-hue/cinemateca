@@ -80,6 +80,24 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
   if(r.start!==cursor||activeRevisionChange||r.start>now&&r.start>=cut)break;
   rows.push(r);record(memory,r,outcomes[r.id]==='missed'?'missed':'elapsed');cursor=r.end;
  }
+ // Preallocate the 20:00 flagship windows before ordinary daytime/overnight films.
+ // Preserve genre, duration, source eligibility and the existing no-repeat interval.
+ const primePicks=new Map(),primeReserved=new Set();
+ if(config.editorialPrimeReservation===true){
+  const windowsToReserve=[];
+  for(let d=dayStart(cursor);d<end;d+=DAY)for(const r of windows(config,d)){
+   const start=d+r.start*60000,stop=d+r.end*60000;
+   if(!r.id.startsWith('central-')||r.mode!=='random'||start<cursor||start<now)continue;
+   const candidates=eligible.filter(p=>p.kind==='film'&&p.seconds*1000<=stop-start&&editorialEligible(p,r,config)&&matches(p,r)&&seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY);
+   windowsToReserve.push({start,r,candidates});
+  }
+  // Deal with scarce genres first so broad slots do not take their only reviewed candidate.
+  windowsToReserve.sort((a,b)=>a.candidates.filter(p=>editorialTier(p,config)>=2).length-b.candidates.filter(p=>editorialTier(p,config)>=2).length||a.candidates.length-b.candidates.length||a.start-b.start);
+  for(const w of windowsToReserve){
+   const p=editorialSort(w.candidates.filter(p=>!primeReserved.has(unique(p))),config.id+'|'+w.start,w.r,config)[0];
+   if(p){primePicks.set(w.start,p);primeReserved.add(unique(p))}
+  }
+ }
  for(let d=dayStart(cursor);d<end;d+=DAY){
   used.clear();
   for(const r of windows(config,d)){const originalStart=d+r.start*60000,stop=d+r.end*60000;let start=Math.max(cursor,originalStart);if(start>=stop)continue;
@@ -89,12 +107,12 @@ export function plan({config,inventory,checks={},state={},from,now=from,outcomes
     fillWindow(rows,eligible,r,start,stop,used,config);continue;
    }
    if(r.mode==='random'){let count=0;while(start<stop&&count<(r.maxPrograms||Infinity)){
-    const room=Math.floor((stop-start)/1000),reserved=p=>config.reservePrimeEra===true&&!r.id.startsWith('central-')&&p.kind==='film'&&+p.year>=1980&&+p.year<=1999&&p.seconds<=7200,base=eligible.filter(p=>!reserved(p)&&!used.has(p.id)&&!fillerKinds.has(p.kind)&&p.seconds<=room&&editorialEligible(p,r,config)),fresh=p=>seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY;
+    const room=Math.floor((stop-start)/1000),reserved=p=>config.reservePrimeEra===true&&!r.id.startsWith('central-')&&p.kind==='film'&&+p.year>=1980&&+p.year<=1999&&p.seconds<=7200,base=eligible.filter(p=>!reserved(p)&&(!primeReserved.has(unique(p))||primePicks.get(start)?.id===p.id)&&!used.has(p.id)&&!fillerKinds.has(p.kind)&&p.seconds<=room&&editorialEligible(p,r,config)),fresh=p=>seenAt(memory,unique(p))<start-(config.noRepeatDays??14)*DAY;
     const fallback=r.fallbackGenres?{...r,genres:r.fallbackGenres}:r;
     const pick=list=>editorialSort(list,config.id+'|'+start,r,config)[0];
-    let p=pick(base.filter(p=>matches(p,r)&&fresh(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)));
+    let p=base.find(p=>primePicks.get(start)?.id===p.id&&matches(p,r)&&fresh(p))||pick(base.filter(p=>matches(p,r)&&fresh(p)))||pick(base.filter(p=>matches(p,fallback)&&fresh(p)));
     if(!p&&r.allowRepeatWhenExhausted){p=pick(base.filter(p=>matches(p,r)&&seenAt(memory,unique(p))<start-DAY))||pick(base.filter(p=>matches(p,fallback)&&seenAt(memory,unique(p))<start-DAY))}
-    if(!p)break;const finish=start+p.seconds*1000;const rr=row(config,r,start,finish,p,reservations(eligible,p,fallback,p.seconds,memory,start,config));rows.push(rr);record(memory,rr);used.add(p.id);start=finish;count++;
+    if(!p)break;const finish=start+p.seconds*1000;const rr=row(config,r,start,finish,p,reservations(eligible.filter(x=>!primeReserved.has(unique(x))),p,fallback,p.seconds,memory,start,config));rows.push(rr);record(memory,rr);used.add(p.id);start=finish;count++;
    }}
    fillWindow(rows,eligible,r,start,stop,used,config)
   }

@@ -31,3 +31,10 @@ const editorialRows=editorialPlan.rows.filter(r=>r.program);
 assert.deepEqual(editorialRows.map(r=>r.program.id),['excellent','unknown']);
 assert.deepEqual(editorialRows[0].reserves.map(p=>p.id),['unknown']);
 assert(!editorialRows.some(r=>r.reserves.some(p=>p.id==='excluded')));
+
+// The best eligible movie is reserved for its flagship slot, not spent earlier.
+const primeConfig={...editorialConfig,editorialPrimeReservation:true,rules:[{id:'morning',mode:'random',days:[0,1,2,3,4,5,6],start:'10:00',end:'11:00',kinds:['film'],genres:['Western']},{...editorialConfig.rules[0],maxPrograms:1}]};
+const primePlan=plan({config:primeConfig,inventory:editorialFilms,from});
+assert.equal(primePlan.rows.find(r=>r.ruleId==='morning'&&r.program)?.program.id,'unknown');
+assert.equal(primePlan.rows.find(r=>r.ruleId==='central-test'&&r.program)?.program.id,'excellent');
+assert(!primePlan.rows.some(r=>r.ruleId==='morning'&&r.reserves.some(p=>p.id==='excellent')));

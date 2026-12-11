@@ -739,7 +739,7 @@
       ]
     }
   ],
-  "scheduleRevision": 2,
+  "scheduleRevision": 3,
   "editorialQuality": {
     "editorial-fff-comedia-uHNV9Oo8SgE": {
       "tier": 3,
@@ -758,8 +758,9 @@
     },
     "editorial-filmisnow-7-cajas": {
       "tier": 3,
-      "source": "https://www.justwatch.com/es/pelicula/7-cajas",
-      "evidence": "97% de crítica RT; cine latinoamericano reconocido"
+      "source": "https://editorial.rottentomatoes.com/guide/essential-spanish-language-movies-the-best-spanish-movies/",
+      "evidence": "Incluida en selección esencial de cine en español; RT 97% crítica",
+      "checkedAt": "2026-12-10"
     },
     "editorial-fff-familiar-BrlwR34i7jU": {
       "tier": 3,
@@ -768,13 +769,15 @@
     },
     "editorial-fff-comedia-BgYUUrbQLwU": {
       "tier": 3,
-      "source": "https://www.labiennale.org/en/cinema/2018/lineup/venice-classics/nothing-sacred",
-      "evidence": "Venice Classics 2018"
+      "source": "https://www.rottentomatoes.com/m/nothing_sacred",
+      "evidence": "100% de 11 críticas; 68% público",
+      "checkedAt": "2026-12-10"
     },
     "editorial-fff-crimen-_Dq8tOBiT0Y": {
       "tier": 3,
-      "source": "https://www.imdb.com/title/tt0043142/ratings",
-      "evidence": "7.2/10 IMDb; Woman on the Run"
+      "source": "https://www.rottentomatoes.com/m/woman_on_the_run",
+      "evidence": "100% de 6 críticas; 78% público; muestra crítica pequeña",
+      "checkedAt": "2026-12-10"
     },
     "editorial-fff-crimen-TlTkKP0BInc": {
       "tier": 2,
@@ -825,6 +828,43 @@
       "tier": -1,
       "source": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903).webm",
       "evidence": "Cortometraje histórico de 808 s; no es largometraje para Central"
+    },
+    "editorial-fff-el-mandamiento-supremo-1941": {
+      "tier": 3,
+      "source": "https://www.rottentomatoes.com/m/meet_john_doe",
+      "evidence": "92% de 24 críticas; 83% público; comprobar duración original de 123 min",
+      "checkedAt": "2026-12-10"
+    },
+    "editorial-retro-yxwQNdE8DuA": {
+      "tier": 2,
+      "source": "https://mdblist.com/movie/qgo-ninja-in-the-dragon-s-den",
+      "evidence": "IMDb 7.2/10, 2.3 mil votos, agregados por MDBList; acción de culto",
+      "checkedAt": "2026-12-10"
+    },
+    "editorial-fff-crimen-_oXF780APSA": {
+      "tier": 2,
+      "source": "https://amo.watch/es/movie/sherlock-holmes-terror-en-la-noche-20408/",
+      "evidence": "IMDb 6.7/10, 7.8 mil votos según Amo; clásico de Sherlock Holmes",
+      "checkedAt": "2026-12-10"
+    },
+    "editorial-fff-amor-imposible-en-paris-1954": {
+      "tier": 0,
+      "source": "https://www.rottentomatoes.com/m/last_time_i_saw_paris",
+      "evidence": "57% de 7 críticas; 48% público",
+      "checkedAt": "2026-12-10"
+    },
+    "editorial-filmisnow-no-soy-lorena": {
+      "tier": 1,
+      "source": "https://www.imdb.com/title/tt3800250/ratings",
+      "evidence": "5.4/10 IMDb; estreno mundial TIFF 2014 según productora, evidencia mixta",
+      "checkedAt": "2026-12-10"
+    },
+    "editorial-fff-un-cuento-de-amor-1943": {
+      "tier": 1,
+      "source": "https://www.primevideo.com/-/es/detail/0LNBYWHE6Q9J44OQMULNZ5KQRQ",
+      "evidence": "IMDb 6.2/10 según Prime Video; duración del montaje requiere revisión",
+      "checkedAt": "2026-12-10"
     }
-  }
+  },
+  "editorialPrimeReservation": true
 }
