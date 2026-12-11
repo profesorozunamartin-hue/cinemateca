@@ -88,7 +88,7 @@ function detail(s){
   if(window.CineMATEMask)window.CineMATEMask.playback(screen,iframe,s.title+(s.count>1?' · Episodio '+(i+1):''),editorialPoster(s,true)||(videoOk(s.image)?'https://i.ytimg.com/vi/'+s.image+'/hqdefault.jpg':''));else screen.replaceChildren(iframe);
   screen.hidden=false;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));rememberCollection(s);
   const queued=Math.max(s.count,known.length)>1;
-  const options={title:s.title,orderedQueue:queued,playOnReady:true,onClose:()=>{continuity?.reset(screen);screen.replaceChildren();screen.hidden=true;intro.scrollIntoView({block:'start',behavior:'instant'})},onRetry:()=>start(i),next:()=>{
+  const options={orderedQueue:queued,playOnReady:true,onRetry:()=>start(i),next:()=>{
    if(i+1<Math.max(s.count,known.length)&&!buttons[i+1]?.disabled)return {title:s.episodes?.[i+1]?.title||s.title+' · Episodio '+(i+2),index:i+1};
    if(!queued){const item=nextCollection(s);return item?{title:item.title,item}:null}return null;
   },onNext:n=>{if(n.item){const u=new URL(rowUrl(n.item),location.origin);u.searchParams.set('continuar','1');location.assign(u.href)}else start(n.index)}};
