@@ -1,0 +1,84 @@
+name: Build CineMATE Android TV beta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android-tv/**'
+      - '.github/workflows/android-tv.yml'
+permissions:
+  contents: write
+concurrency:
+  group: cinemate-android-tv
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Android build tools
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          python3 -m pip install --user --break-system-packages Pillow
+      - name: Prepare branded Android TV assets
+        run: |
+          mkdir -p build-tv/res/drawable-nodpi build-tv/classes build-tv/dex
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          logo=Image.open('portal/mate-transparent-hd.webp').convert('RGBA')
+          logo.thumbnail((144,144),Image.Resampling.LANCZOS)
+          icon=Image.new('RGBA',(192,192),'#13161b')
+          icon.alpha_composite(logo,((192-logo.width)//2,(192-logo.height)//2))
+          icon.save('build-tv/res/drawable-nodpi/icon.png')
+          banner=Image.new('RGBA',(320,180),'#13161b')
+          logo.thumbnail((104,104),Image.Resampling.LANCZOS)
+          banner.alpha_composite(logo,(14,(180-logo.height)//2))
+          d=ImageDraw.Draw(banner)
+          f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',27)
+          d.text((120,57),'CineMATE',font=f,fill='#e2c18a')
+          d.text((120,93),'TV',font=f,fill='#ffffff')
+          banner.save('build-tv/res/drawable-nodpi/banner.png')
+          PY
+      - name: Build and sign APK
+        env:
+          TV_KEYSTORE_B64: ${{ secrets.TV_KEYSTORE_B64 }}
+          TV_KEYSTORE_PASSWORD: ${{ secrets.TV_KEYSTORE_PASSWORD }}
+          TV_KEY_PASSWORD: ${{ secrets.TV_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          SDK="$ANDROID_HOME"
+          BT="$SDK/build-tools/35.0.0"
+          PLATFORM="$SDK/platforms/android-35/android.jar"
+          "$BT/aapt2" compile --dir build-tv/res -o build-tv/res.zip
+          "$BT/aapt2" link -I "$PLATFORM" --manifest android-tv/AndroidManifest.xml -A android-tv/assets -o build-tv/unsigned.apk build-tv/res.zip
+          javac -source 8 -target 8 -encoding UTF-8 -classpath "$PLATFORM" -d build-tv/classes $(find android-tv/src -name '*.java')
+          jar cf build-tv/classes.jar -C build-tv/classes .
+          "$BT/d8" --release --min-api 23 --lib "$PLATFORM" --output build-tv/dex build-tv/classes.jar
+          zip -j build-tv/unsigned.apk build-tv/dex/classes.dex
+          "$BT/zipalign" -p -f 4 build-tv/unsigned.apk build-tv/aligned.apk
+          if [ -n "$TV_KEYSTORE_B64" ]; then
+            printf '%s' "$TV_KEYSTORE_B64" | base64 -d > build-tv/signing.jks
+          else
+            keytool -genkeypair -keystore build-tv/signing.jks -storepass android -keypass android -alias cinemate-tv -dname "CN=CineMATE TV Beta" -keyalg RSA -keysize 2048 -validity 10000
+            export TV_KEYSTORE_PASSWORD=android TV_KEY_PASSWORD=android
+          fi
+          "$BT/apksigner" sign --ks build-tv/signing.jks --ks-key-alias cinemate-tv --ks-pass env:TV_KEYSTORE_PASSWORD --key-pass env:TV_KEY_PASSWORD --out build-tv/CineMATE-TV-beta.apk build-tv/aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs build-tv/CineMATE-TV-beta.apk
+          rm -f build-tv/signing.jks
+          sha256sum build-tv/CineMATE-TV-beta.apk > build-tv/CineMATE-TV-beta.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CineMATE-TV-beta
+          path: |
+            build-tv/CineMATE-TV-beta.apk
+            build-tv/CineMATE-TV-beta.apk.sha256
+      - name: Publish first installation beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view tv-v0.1.0-beta >/dev/null 2>&1; then
+            echo "Existing beta preserved; do not replace with a differently signed APK."
+          else
+            gh release create tv-v0.1.0-beta build-tv/CineMATE-TV-beta.apk build-tv/CineMATE-TV-beta.apk.sha256 --prerelease --title "CineMATE TV 0.1.0 beta" --notes "First Android TV test build. Online catalog and channel updates do not require reinstalling. Native-player compatibility has not yet been validated on a physical TV. Test signature if production signing secrets are not configured." --target "$GITHUB_SHA"
+          fi
