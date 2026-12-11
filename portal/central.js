@@ -11,15 +11,22 @@ function fillMusic(start,end,allDay=false,used=new Set()){
  while(cursor<end&&order.length){
  const remaining=(end-cursor)/1000;
  const candidates=order.filter(p=>!used.has(p.id)&&(allDay||p.seconds<=remaining));
- if(!candidates.length){if(used.size&&order.some(p=>allDay||p.seconds<=remaining)){used.clear();continue}break}
- const p=candidates[0],stop=Math.min(end,cursor+p.seconds*1000);used.add(p.id);
+ if(!candidates.length){if(used.size&&order.some(p=>allDay||p.seconds<=remaining)){used.clear();continue}if(!allDay&&remaining>=30){const p=order.filter(x=>!used.has(x.id)).sort((a,b)=>a.seconds-b.seconds)[0]||order[0];rows.push({id:'music:'+cursor,start:cursor,end,label,mode:'music',program:p,reserves:[]});cursor=end}break}
+ let p=candidates[0];
+ if(!allDay&&remaining<=2400){
+  const choices=order.filter(x=>!used.has(x.id)&&x.seconds<=remaining),limit=Math.floor(remaining),reachable=new Map([[0,null]]);
+  for(const x of choices){for(const n of [...reachable.keys()].sort((a,b)=>b-a)){const sum=n+x.seconds;if(sum<=limit&&!reachable.has(sum))reachable.set(sum,{previous:n,program:x});}if(reachable.has(limit))break}
+  const best=Math.max(...reachable.keys());if(best>0){let k=best;while(reachable.get(k)){const hit=reachable.get(k);p=hit.program;k=hit.previous}}
+ }
+ const stop=Math.min(end,cursor+p.seconds*1000);used.add(p.id);
  rows.push({id:'music:'+cursor,start:cursor,end:stop,label,mode:'music',program:p,reserves:order.filter(x=>x.id!==p.id&&x.seconds>=Math.min(p.seconds,remaining)&&x.seconds<=remaining).slice(0,5)});cursor=stop;
  }
  if(cursor<end)rows.push({id:'continuity:'+cursor,start:cursor,end,label:'Continuidad',program:null,reserves:[]});
  return rows
 }
 function schedule(pool,t){const day=dayStart(t);if(musicScheduleCache.has(day))return musicScheduleCache.get(day);const used=new Set();let rows=musicMode?fillMusic(day,day+DAY,true,used):(publishedPlan?.rows.filter(r=>r.start>=day&&r.start<day+DAY)||[]).flatMap(r=>!r.program&&!r.familyOnly&&r.mode!=='series'&&musicPool.length?fillMusic(r.start,r.end,false,used):[r]);if(rows.length)musicScheduleCache.set(day,rows);return rows}
-async function loadMusic(){try{const r=await fetch('/central-music.json',{cache:'no-cache',signal:AbortSignal.timeout(7000)});if(!r.ok)return;const d=await r.json();const p=(d.programs||[]).filter(x=>x.id&&x.title&&/^[\w-]{11}$/.test(x.video)&&Number.isFinite(x.seconds)&&x.seconds>10);if(p.length&&JSON.stringify(p)!==JSON.stringify(musicPool)){musicPool=p;musicScheduleCache.clear()}}catch(_){}}
+let musicCheckedAt=0,musicRequest=null;
+async function loadMusic(){if(musicPool.length&&Date.now()-musicCheckedAt<DAY)return;if(musicRequest)return musicRequest;musicRequest=(async()=>{try{let r;try{r=await fetch('/api/central-music',{cache:'no-cache',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error()}catch{r=await fetch('/central-music.json',{cache:'no-cache',signal:AbortSignal.timeout(7000)})}if(!r.ok)return;const d=await r.json(),p=(d.programs||[]).filter(x=>x.id&&x.title&&/^[\w-]{11}$/.test(x.video)&&Number.isFinite(x.seconds)&&x.seconds>10);if(p.length){musicCheckedAt=Date.now();if(JSON.stringify(p)!==JSON.stringify(musicPool)){musicPool=p;musicScheduleCache.clear()}}}catch{}})();try{await musicRequest}finally{musicRequest=null}}
 
 function alternatives(pool,slot,offset,blocked){if(slot.program?.seriesId)return [];return (slot.reserves||[]).filter(p=>!blocked.has(p.id)&&p.seconds>offset+5&&p.seconds*1000<=slot.end-slot.start)}
 function at(pool,t){return schedule(pool,t).find(s=>t>=s.start&&t<s.end)}
