@@ -149,6 +149,59 @@
  const style=document.createElement('style');
  style.textContent=`
  html.cm-view-lock,html.cm-view-lock body{overflow:hidden!important;overscroll-behavior:none!important}
+ /* Fixed title detail, not the browsing catalog. Episode navigation remains horizontal. */
+ html:has(body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))){height:100%;overflow:hidden!important;overscroll-behavior:none}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)){box-sizing:border-box;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100dvh;display:flex!important;flex-direction:column;overflow:hidden!important;overscroll-behavior:none}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>.masthead{flex:0 0 auto}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>footer{display:none!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>main{flex:1 1 0;min-height:0!important;display:flex;flex-direction:column;overflow:hidden;margin-top:0!important;margin-bottom:0!important;padding-bottom:0!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>.mobile-nav{flex:0 0 auto;position:relative!important;inset:auto!important}
+ body.cm-title-series>main>#hero:not([hidden]){flex:1 1 0;min-height:0!important;height:auto!important;max-height:none!important;margin-top:clamp(5px,1.3vh,18px);display:flex!important;align-items:center}
+ body.cm-title-series>main>#hero[hidden]{display:none!important}
+ body.cm-title-series .series-content{flex:0 0 auto;min-height:0!important;width:100%;box-sizing:border-box;padding-block:0 clamp(5px,1vh,12px)!important;margin:0 auto!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-episodes,.collection-episodes){margin:clamp(5px,1.3vh,14px) 0 0!important;min-height:0}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-episodes,.collection-episodes) h2{font-size:clamp(17px,3vh,27px);margin:0 0 3px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-episodes,.collection-episodes) .hero-meta{margin:0 0 5px!important;font-size:clamp(11px,1.8vh,14px)}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.episode-grid,.collection-episode-rail).shelf-rail{grid-auto-columns:min(clamp(108px,17vw,255px),max(85px,28dvh))!important;grid-auto-rows:auto;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.episode-grid,.collection-episode-rail).shelf-rail::-webkit-scrollbar{display:none}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.episode-card,.collection-episode-card) strong{font-size:clamp(11px,1.8vh,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.episode-duration,.collection-episode-duration){font-size:clamp(10px,1.6vh,13px)}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.season-selector,.collection-episodes>.shelf-actions,#collectionDetail>.shelf-actions){margin:4px 0!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.season-selector h2,.collection-episodes>.shelf-actions h2){font-size:clamp(14px,2.4vh,22px);margin:0 0 3px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.season-links,#collectionDetail>.shelf-actions,.collection-episodes>.shelf-actions){display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.season-choice,.shelf-actions>a,.shelf-actions>button){flex-shrink:0;min-height:30px;padding:4px 12px;font-size:clamp(11px,1.8vh,15px)}
+ body[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)>main{padding-top:clamp(5px,1.3vh,18px)!important}
+ body[data-collection] #collectionDetail:not([hidden]):has(>.collection-intro){display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden}
+ body[data-collection] #collectionDetail>.collection-intro{flex:1 1 0;min-height:0!important;margin:0!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero .hero-content,.collection-intro-copy){box-sizing:border-box;padding-block:clamp(8px,3vh,38px)!important;min-height:0}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero h1,.collection-intro-copy .collection-detail-title){font-size:clamp(24px,5.7vh,58px)!important;line-height:1.06;margin:0 0 clamp(4px,1vh,12px)!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero,.collection-intro) .hero-meta{font-size:clamp(11px,2vh,16px);margin:0 0 5px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero,.collection-intro) .hero-synopsis{font-size:clamp(12px,2vh,16px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 8px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .hero-actions{margin-top:7px!important}
+ @media(max-height:810px){
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .masthead .nav{min-height:0!important;padding-block:5px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .masthead .brand-mark{width:clamp(40px,8vh,70px)!important;height:clamp(44px,8.5vh,76px)!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .masthead .logo span{font-size:clamp(27px,5.5vh,49px)!important}
+ }
+ @media(max-width:600px){
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .masthead .nav{min-height:0!important;padding-block:5px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .masthead .brand-mark{width:54px!important;height:59px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .masthead .logo span{font-size:33px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .mobile-nav{padding-block:6px calc(6px + env(safe-area-inset-bottom))!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.episode-grid,.collection-episode-rail).shelf-rail{grid-auto-columns:clamp(115px,48vw,205px)!important}
+ }
+ @media(max-height:470px){
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .masthead .brand-mark{width:32px!important;height:35px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .masthead .logo span{font-size:26px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero .hero-content,.collection-intro-copy){padding-block:4px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero,.collection-intro) .hero-synopsis{-webkit-line-clamp:1;font-size:11px;margin-bottom:3px!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero h1,.collection-intro-copy .collection-detail-title){font-size:clamp(18px,5vh,27px)!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero,.collection-intro) .primary{padding:4px 12px;min-height:28px;font-size:12px}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.episode-grid,.collection-episode-rail).shelf-rail{grid-auto-columns:min(140px,23dvh)!important}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-episodes,.collection-episodes) h2{font-size:15px}
+ body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .mobile-nav{display:none!important}
+ }
+
  .cinema #player.cm-view-panel{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;padding:0!important;display:flex!important;flex-direction:column;overflow:hidden;background:#000!important}
  .cinema #player.cm-view-panel[hidden]{display:none!important}
  .cinema #player.cm-view-panel>.head{flex:0 0 auto;margin:0!important;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#191c22;gap:8px;min-width:0}
@@ -187,7 +240,7 @@
  function sync(){
   queued=false;
   const candidates=[...document.querySelectorAll('body.cinema #player:not([hidden]) #screen,body.cinema .collection-screen:not([hidden])')];
-  const screen=candidates.find(s=>!s.hidden&&s.querySelector(':scope > iframe,:scope > video')&&!s.closest('[hidden]'));
+  const screen=candidates.find(s=>!s.hidden&&!s.closest('[hidden]')&&(s.querySelector(':scope > iframe,:scope > video')||(document.body.classList.contains('film-detail')&&s.id==='screen'&&s.querySelector(':scope > .player-cover'))));
   if(!screen){if(active)clean();return}
   if(active!==screen){clean();active=screen;panel=screen.closest('#player');root.classList.add('cm-view-lock');if(panel)panel.classList.add('cm-view-panel');else screen.classList.add('cm-view-collection')}
   if(!panel)collectionTools(screen);
