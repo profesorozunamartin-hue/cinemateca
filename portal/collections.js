@@ -87,11 +87,16 @@ function detail(s){
   if(!individual&&continuity)continuity.prepareList(iframe);
   if(window.CineMATEMask)window.CineMATEMask.playback(screen,iframe,s.title+(s.count>1?' · Episodio '+(i+1):''),editorialPoster(s,true)||(videoOk(s.image)?'https://i.ytimg.com/vi/'+s.image+'/hqdefault.jpg':''));else screen.replaceChildren(iframe);
   screen.hidden=false;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));rememberCollection(s);
-  if(trackable)continuity.attach(screen,iframe,{next:()=>{
+  const queued=Math.max(s.count,known.length)>1;
+  const options={orderedQueue:queued,playOnReady:true,onRetry:()=>start(i),next:()=>{
    if(i+1<Math.max(s.count,known.length)&&!buttons[i+1]?.disabled)return {title:s.episodes?.[i+1]?.title||s.title+' · Episodio '+(i+2),index:i+1};
-   if(s.count===1||['documentales','musica'].includes(s.section)){const item=nextCollection(s);return item?{title:item.title,item}:null}return null;
-  },onNext:n=>{if(n.item){const u=new URL(rowUrl(n.item),location.origin);u.searchParams.set('continuar','1');location.assign(u.href)}else start(n.index)}});
-  else if(!individual&&continuity)continuity.resolveList(screen,iframe,s.playlist,i,values=>{if(!iframe.isConnected)return;if(s.count>1)applyIds(values);else known[0]=values[0];resolvedIds=values.slice();if(videoOk(resolvedIds[i]))start(i)});
+   if(!queued){const item=nextCollection(s);return item?{title:item.title,item}:null}return null;
+  },onNext:n=>{if(n.item){const u=new URL(rowUrl(n.item),location.origin);u.searchParams.set('continuar','1');location.assign(u.href)}else start(n.index)}};
+  if(trackable)continuity.attach(screen,iframe,options);
+  else if(!individual&&continuity){
+   const message=continuity.attachUntracked(screen,options);message('Identificando episodios…');
+   continuity.resolveList(screen,iframe,s.playlist,i,values=>{if(!iframe.isConnected)return;if(s.count>1)applyIds(values);else known[0]=values[0];resolvedIds=values.slice();buttons.forEach((b,j)=>{b.disabled=j>=values.length});if(videoOk(resolvedIds[i]))start(i)},()=>message('No se pudo identificar la lista. Usá Siguiente para continuar.'));
+  }
   if(!continuity?.expanded(screen))screen.scrollIntoView({block:'nearest',behavior:reduced()?'instant':'smooth'});
  }
  play.onclick=()=>start(0);
