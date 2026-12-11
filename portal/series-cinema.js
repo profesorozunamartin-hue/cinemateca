@@ -151,7 +151,7 @@
     frame.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const trackable=individual&&Boolean(continuity?.prepare(frame));if(!individual&&continuity)continuity.prepareList(frame);
     if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,seriesPoster);else screen.replaceChildren(frame);
-    if(trackable)continuity.attach(screen,frame,{controls:el('close').parentElement,next:()=>i+1<buttons.length?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)});
+    if(trackable)continuity.attach(screen,frame,{controls:el('close').parentElement,orderedQueue:true,playOnReady:true,onRetry:()=>openEpisode(i),next:()=>i+1<buttons.length&&!buttons[i+1].disabled?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)});
     else if(!individual&&continuity)continuity.resolveList(screen,frame,series.playlistId,i,values=>{if(!frame.isConnected)return;ids=values;applyThumbnailIds(values);openEpisode(i)});
     if(!continuity?.expanded(screen))el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
   }
