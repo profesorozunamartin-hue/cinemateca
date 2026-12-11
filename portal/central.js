@@ -14,14 +14,14 @@ function themeSchedule(programs,day,theme){
  if(!unique.length)return [];
  const editorialRank=new Map(unique.map((p,i)=>[p.id,i]));const ordered=unique.sort((a,b)=>theme==='series'?(hash(a.seriesKey||a.id)-hash(b.seriesKey||b.id)||(a.seriesKey||a.id).localeCompare(b.seriesKey||b.id)||(a.episode||0)-(b.episode||0)):hash(a.id)-hash(b.id)||a.id.localeCompare(b.id));
  // Whole programmes only. Pick a near-exact daily fit without repeating unless the library has less than a day's material.
- const capacity=1440,minutes=p=>Math.ceil(p.seconds/60),sum=ordered.reduce((n,p)=>n+minutes(p),0),items=[...ordered];
- if(sum<capacity){for(let n=sum;n<capacity+sum;n+=sum)items.push(...ordered)}
+ const minutes=p=>Math.ceil(p.seconds/60),forced=theme==='series'?[]:unique.slice(0,Math.min(10,unique.length)).sort((a,b)=>hash(a.id)-hash(b.id)||a.id.localeCompare(b.id)).slice(0,2),forcedIds=new Set(forced.map(p=>p.id)),capacity=1440-forced.reduce((n,p)=>n+minutes(p),0),sum=ordered.reduce((n,p)=>n+minutes(p),0),items=ordered.filter(p=>!forcedIds.has(p.id));
+ if(sum<1440){for(let n=sum;n<1440+sum;n+=sum)items.push(...ordered)}
  const reach=new Array(capacity+1).fill(null);reach[0]=[];
  for(let i=0;i<items.length;i++){const w=minutes(items[i]);if(w<1||w>capacity)continue;for(let n=capacity-w;n>=0;n--){if(reach[n]!==null&&reach[n+w]===null)reach[n+w]=[...reach[n],i]}if(reach[capacity]!==null)break}
  let best=capacity;while(best>0&&reach[best]===null)best--;
- let cursor=day;const end=day+DAY,rows=[],picked=(reach[best]||[]).map(i=>items[i]);
+ let cursor=day;const end=day+DAY,rows=[],picked=[...forced,...(reach[best]||[]).map(i=>items[i])];
  // Preserve the full daily fit, but move the strongest films into evening prime time.
- if(theme!=='series'&&picked.length>2){const ranked=[...picked].sort((a,b)=>editorialRank.get(a.id)-editorialRank.get(b.id));const headliners=new Set(ranked.slice(0,Math.min(3,ranked.length)).map(p=>p.id));const rest=picked.filter(p=>!headliners.has(p.id)),head=picked.filter(p=>headliners.has(p.id));let elapsed=0,idx=0;while(idx<rest.length&&elapsed+rest[idx].seconds<=19.5*3600){elapsed+=rest[idx++].seconds}picked.splice(0,picked.length,...rest.slice(0,idx),...head,...rest.slice(idx))}
+ if(theme!=='series'&&picked.length>2){const ranked=[...picked].sort((a,b)=>editorialRank.get(a.id)-editorialRank.get(b.id));const headliners=new Set([...forced.map(p=>p.id),...ranked.filter(p=>!forcedIds.has(p.id)).slice(0,Math.max(0,3-forced.length)).map(p=>p.id)]);const rest=picked.filter(p=>!headliners.has(p.id)),head=picked.filter(p=>headliners.has(p.id));let elapsed=0,idx=0;while(idx<rest.length&&elapsed+rest[idx].seconds<=19.5*3600){elapsed+=rest[idx++].seconds}picked.splice(0,picked.length,...rest.slice(0,idx),...head,...rest.slice(idx))}
 
  for(const p of picked){const stop=cursor+p.seconds*1000;if(stop>end)break;
  const reserves=unique.filter(x=>x.id!==p.id&&x.seconds<=p.seconds&&x.seconds>=p.seconds-600).sort((a,b)=>b.seconds-a.seconds||hash(a.id)-hash(b.id)).slice(0,5);
