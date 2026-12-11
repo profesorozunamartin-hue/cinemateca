@@ -8336,15 +8336,17 @@ const FILMS=[
     "year": "2003",
     "original": "Master and Commander: The Far Side of the World",
     "director": "Peter Weir",
-    "genre": "Aventuras, Drama",
+    "genre": "Aventuras, Drama, Bélico",
     "duration": 138,
-    "synopsis": "",
+    "synopsis": "Durante las guerras napoleónicas, el capitán Jack Aubrey conduce al HMS Surprise en la persecución de un buque francés superior en armamento. La peligrosa travesía pone a prueba su liderazgo y su amistad con el médico de a bordo, Stephen Maturin.",
     "poster": "https://i.ytimg.com/vi/xvStuU2wK6U/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=xvStuU2wK6U",
-    "rightsSource": "https://www.youtube.com/watch?v=xvStuU2wK6U",
+    "url": "https://www.youtube.com/watch?v=yBooF6DceeA",
+    "rightsSource": "",
     "castNames": [
       "Russell Crowe",
-      "Paul Bettany"
+      "Paul Bettany",
+      "James D'Arcy",
+      "Billy Boyd"
     ],
     "provider": "youtube",
     "license": "",
@@ -8352,7 +8354,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/yBooF6DceeA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-culto-E4uFhSDbvOk",
