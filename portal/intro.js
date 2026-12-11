@@ -1,13 +1,13 @@
 'use strict';
 (()=>{
- const src='/cinemate-intro.mp4', key='cm-intro-seen-v1';
+ const src='/cinemate-intro.mp4?v=2', key='cm-intro-seen-v2';
  const home=()=>['/','/index.html'].includes(location.pathname)&&!location.search&&!document.body.classList.contains('film-detail')&&(!location.hash||location.hash==='#hero');
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  let active=false,seen=false,available=null;
  const css=document.createElement('style');
  css.textContent=`
  .cm-intro-overlay{position:fixed;inset:0;z-index:2147483600;background:#101114;display:grid;place-items:center;overflow:hidden;opacity:1;transition:opacity .32s ease;isolation:isolate}
- .cm-intro-overlay video{display:block;width:100%;height:100%;object-fit:contain;background:#101114;transition:transform .34s cubic-bezier(.55,.02,.8,.3),opacity .34s ease}
+ .cm-intro-overlay video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#101114;transition:transform .34s cubic-bezier(.55,.02,.8,.3),opacity .34s ease}
  .cm-intro-line{position:absolute;left:0;right:0;top:50%;height:3px;transform:scaleX(0);opacity:0;background:linear-gradient(90deg,transparent,#2b8f88,#e8c67c,#fff3cc,#e8c67c,#2b8f88,transparent);box-shadow:0 0 18px #d5b16d,0 0 30px #1e9183;pointer-events:none}
  .cm-intro-overlay.cm-collapse video{transform:scaleY(.004);opacity:0}
  .cm-intro-overlay.cm-collapse .cm-intro-line{animation:cm-intro-flash .58s ease-in-out both}
