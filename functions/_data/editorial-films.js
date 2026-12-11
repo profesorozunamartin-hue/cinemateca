@@ -1,6 +1,38 @@
 // Repository-managed editorial additions. These are not written to Apps Script.
 const FILMS=[
   {
+    "id": "editorial-apenas-un-delincuente-1949",
+    "title": "Apenas un delincuente",
+    "year": "1949",
+    "original": "Apenas un delincuente",
+    "director": "Hugo Fregonese",
+    "genre": "Cine argentino, Cine negro, Crimen, Drama, Cine clásico",
+    "duration": 88,
+    "synopsis": "Un empleado endeudado planea una estafa con la esperanza de recuperar el dinero tras cumplir su condena. Una vez en prisión, las presiones familiares y la codicia de otros reclusos ponen en peligro su proyecto.",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Apenas_un_delincuente_afiche.jpg",
+    "posterSource": "https://commons.wikimedia.org/wiki/File:Apenas_un_delincuente_afiche.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/-PS9JHsKHlA/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=-PS9JHsKHlA",
+    "rightsSource": "",
+    "castNames": [
+      "Jorge Salcedo",
+      "Sebastián Chiola",
+      "Tito Alonso",
+      "Linda Lorena",
+      "Homero Cárpena",
+      "Nathán Pinzón"
+    ],
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
     "id": "editorial-posse-1975",
     "title": "Los justicieros del Oeste",
     "year": "1975",
