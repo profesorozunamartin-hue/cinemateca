@@ -60,7 +60,8 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const continuation=window.CineMATEContinuity,trackable=Boolean(continuation?.prepare(n));
  if(cover){screen.prepend(n);readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS)}else screen.replaceChildren(n);
  rememberContinuity(m);
- if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
+ if(trackable)continuation.attach(screen,n,{title:m.title,controls:$('close').parentElement,onClose:()=>$('close').click(),next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
+ else continuation?.attachUntracked(screen,{title:m.title,onClose:()=>$('close').click()});
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
  window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));
 }
