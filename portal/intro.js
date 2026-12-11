@@ -13,6 +13,8 @@
  .cm-intro-overlay.cm-collapse .cm-intro-line{animation:cm-intro-flash .58s ease-in-out both}
  .cm-intro-overlay.cm-out{opacity:0;pointer-events:none}
  .cm-intro-overlay .cm-intro-skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));background:#101114b0;color:#fff;border:1px solid #ffffff50;border-radius:999px;padding:9px 15px;font:500 14px system-ui;cursor:pointer}
+ .cm-intro-overlay .cm-intro-sound{right:auto;left:max(16px,env(safe-area-inset-left));}
+ .cm-intro-overlay .cm-intro-sound[hidden]{display:none!important}
  .cm-intro-overlay.cm-collapse .cm-intro-skip{opacity:0;pointer-events:none}
  body.cm-intro-active{overflow:hidden!important}
  body.cm-intro-shown #startupSplash{display:none!important}
@@ -24,10 +26,11 @@
   if(active||!home())return;
   active=true;
   const overlay=document.createElement('div');overlay.className='cm-intro-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Presentación de CineMATE');
-  const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.defaultMuted=!manual;v.muted=!manual;if(!manual){v.autoplay=true;v.setAttribute('muted','');v.setAttribute('autoplay','')}v.setAttribute('playsinline','');v.setAttribute('disablepictureinpicture','');v.tabIndex=-1;
+  const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.defaultMuted=false;v.muted=false;v.setAttribute('playsinline','');v.setAttribute('disablepictureinpicture','');v.tabIndex=-1;
   const line=document.createElement('div');line.className='cm-intro-line';line.setAttribute('aria-hidden','true');
   const skip=document.createElement('button');skip.type='button';skip.className='cm-intro-skip';skip.textContent='Omitir';
-  overlay.append(v,line,skip);document.body.append(overlay);
+  const sound=document.createElement('button');sound.type='button';sound.className='cm-intro-skip cm-intro-sound';sound.textContent='Activar sonido';sound.hidden=true;
+  overlay.append(v,line,skip,sound);document.body.append(overlay);
   document.body.classList.add('cm-intro-active','cm-intro-shown');
   let ended=false,started=false,hardTimer;
   const focus=document.activeElement;
@@ -39,7 +42,8 @@
   const startTimer=setTimeout(()=>{if(!started)end(false)},7500);
   v.addEventListener('playing',()=>{if(ended)return;started=true;clearTimeout(startTimer);hardTimer=setTimeout(()=>end(true),Math.max(8500,Number.isFinite(v.duration)?v.duration*1000+2000:8500))},{once:true});
   v.addEventListener('ended',()=>end(true),{once:true});v.addEventListener('error',()=>end(false),{once:true});
-  v.src=src;v.play().catch(()=>{if(!v.muted){v.muted=true;v.play().catch(()=>end(false))}else end(false)});
+  sound.onclick=()=>{if(ended)return;v.muted=false;v.volume=1;v.play().then(()=>{sound.hidden=true}).catch(()=>{if(ended)return;v.muted=true;v.play().catch(()=>end(false))})};
+  v.src=src;v.volume=1;v.play().catch(()=>{if(ended)return;v.muted=true;v.play().then(()=>{if(!ended&&v.muted)sound.hidden=false}).catch(()=>end(false))});
  }
  const logo=document.querySelector('.masthead .logo');if(logo){logo.title='Reproducir presentación de CineMATE';logo.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!home())return;e.preventDefault();if(active)return;window.scrollTo({top:0,behavior:'instant'});play(true)})}
  // Start directly, without a preliminary HEAD request or a stored session flag.
