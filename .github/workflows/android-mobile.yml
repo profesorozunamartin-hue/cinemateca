@@ -1,0 +1,86 @@
+name: Build CineMATE Android mobile beta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android-mobile/**'
+      - '.github/workflows/android-mobile.yml'
+permissions:
+  contents: write
+concurrency:
+  group: cinemate-android-mobile
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Android build tools
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+          python3 -m pip install --user --break-system-packages Pillow
+      - name: Prepare branded Android assets
+        run: |
+          mkdir -p build-mobile/res/drawable-nodpi build-mobile/classes build-mobile/dex
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          logo=Image.open('portal/mate-transparent-hd.webp').convert('RGBA')
+          logo.thumbnail((144,144),Image.Resampling.LANCZOS)
+          icon=Image.new('RGBA',(192,192),'#13161b')
+          icon.alpha_composite(logo,((192-logo.width)//2,(192-logo.height)//2))
+          icon.save('build-mobile/res/drawable-nodpi/icon.png')
+          banner=Image.new('RGBA',(320,180),'#13161b')
+          logo.thumbnail((104,104),Image.Resampling.LANCZOS)
+          banner.alpha_composite(logo,(14,(180-logo.height)//2))
+          d=ImageDraw.Draw(banner)
+          f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',27)
+          d.text((120,57),'CineMATE',font=f,fill='#e2c18a')
+          d.text((120,93),'TV',font=f,fill='#ffffff')
+          banner.save('build-mobile/res/drawable-nodpi/banner.png')
+          PY
+      - name: Build and sign APK
+        env:
+          MOBILE_KEYSTORE_B64: ${{ secrets.MOBILE_KEYSTORE_B64 }}
+          MOBILE_KEYSTORE_PASSWORD: ${{ secrets.MOBILE_KEYSTORE_PASSWORD }}
+          MOBILE_KEY_PASSWORD: ${{ secrets.MOBILE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          SDK="$ANDROID_HOME"
+          BT="$SDK/build-tools/35.0.0"
+          PLATFORM="$SDK/platforms/android-35/android.jar"
+          "$BT/aapt2" compile --dir build-mobile/res -o build-mobile/res.zip
+          "$BT/aapt2" link -I "$PLATFORM" --manifest android-mobile/AndroidManifest.xml -o build-mobile/unsigned.apk build-mobile/res.zip
+          javac -source 8 -target 8 -encoding UTF-8 -classpath "$PLATFORM" -d build-mobile/classes $(find android-mobile/src -name '*.java')
+          jar cf build-mobile/classes.jar -C build-mobile/classes .
+          "$BT/d8" --release --min-api 23 --lib "$PLATFORM" --output build-mobile/dex build-mobile/classes.jar
+          zip -j build-mobile/unsigned.apk build-mobile/dex/classes.dex
+          "$BT/zipalign" -p -f 4 build-mobile/unsigned.apk build-mobile/aligned.apk
+          if [ -n "$MOBILE_KEYSTORE_B64" ]; then
+            printf '%s' "$MOBILE_KEYSTORE_B64" | base64 -d > build-mobile/signing.jks
+          else
+            keytool -genkeypair -keystore build-mobile/signing.jks -storepass android -keypass android -alias cinemate-mobile -dname "CN=CineMATE Mobile Beta" -keyalg RSA -keysize 2048 -validity 10000
+            export MOBILE_KEYSTORE_PASSWORD=android MOBILE_KEY_PASSWORD=android
+          fi
+          "$BT/apksigner" sign --ks build-mobile/signing.jks --ks-key-alias cinemate-mobile --ks-pass env:MOBILE_KEYSTORE_PASSWORD --key-pass env:MOBILE_KEY_PASSWORD --out build-mobile/CineMATE-mobile-beta.apk build-mobile/aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs build-mobile/CineMATE-mobile-beta.apk
+          rm -f build-mobile/signing.jks
+          sha256sum build-mobile/CineMATE-mobile-beta.apk > build-mobile/CineMATE-mobile-beta.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CineMATE-mobile-beta
+          path: |
+            build-mobile/CineMATE-mobile-beta.apk
+            build-mobile/CineMATE-mobile-beta.apk.sha256
+      - name: Publish first installation beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view mobile-v0.1.0-beta >/dev/null 2>&1; then
+            echo "Existing beta preserved; do not replace with a differently signed APK."
+          else
+            gh release create mobile-v0.1.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.1.0 beta" --notes "First Android mobile test build. Online catalog and channel updates do not require reinstalling. Playback compatibility has not yet been validated on a physical phone. Test signature if production signing secrets are not configured." --target "$GITHUB_SHA"
+          fi
