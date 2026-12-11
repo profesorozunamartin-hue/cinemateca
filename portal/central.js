@@ -12,7 +12,7 @@ function themeSchedule(programs,day,theme){
  const hash=id=>{let h=2166136261;for(const c of theme+'|'+day+'|'+id){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
  const unique=[...new Map(programs.filter(p=>p.id&&Number.isFinite(p.seconds)&&p.seconds>0&&p.seconds<=DAY/1000&&(p.video||p.url)).map(p=>[p.id,p])).values()];
  if(!unique.length)return [];
- const ordered=unique.sort((a,b)=>theme==='series'?(hash(a.seriesKey||a.id)-hash(b.seriesKey||b.id)||(a.seriesKey||a.id).localeCompare(b.seriesKey||b.id)||(a.episode||0)-(b.episode||0)):hash(a.id)-hash(b.id)||a.id.localeCompare(b.id));
+ const editorialRank=new Map(unique.map((p,i)=>[p.id,i]));const ordered=unique.sort((a,b)=>theme==='series'?(hash(a.seriesKey||a.id)-hash(b.seriesKey||b.id)||(a.seriesKey||a.id).localeCompare(b.seriesKey||b.id)||(a.episode||0)-(b.episode||0)):hash(a.id)-hash(b.id)||a.id.localeCompare(b.id));
  // Whole programmes only. Pick a near-exact daily fit without repeating unless the library has less than a day's material.
  const capacity=1440,minutes=p=>Math.ceil(p.seconds/60),sum=ordered.reduce((n,p)=>n+minutes(p),0),items=[...ordered];
  if(sum<capacity){for(let n=sum;n<capacity+sum;n+=sum)items.push(...ordered)}
@@ -20,6 +20,9 @@ function themeSchedule(programs,day,theme){
  for(let i=0;i<items.length;i++){const w=minutes(items[i]);if(w<1||w>capacity)continue;for(let n=capacity-w;n>=0;n--){if(reach[n]!==null&&reach[n+w]===null)reach[n+w]=[...reach[n],i]}if(reach[capacity]!==null)break}
  let best=capacity;while(best>0&&reach[best]===null)best--;
  let cursor=day;const end=day+DAY,rows=[],picked=(reach[best]||[]).map(i=>items[i]);
+ // Preserve the full daily fit, but move the strongest films into evening prime time.
+ if(theme!=='series'&&picked.length>2){const ranked=[...picked].sort((a,b)=>editorialRank.get(a.id)-editorialRank.get(b.id));const headliners=new Set(ranked.slice(0,Math.min(3,ranked.length)).map(p=>p.id));const rest=picked.filter(p=>!headliners.has(p.id)),head=picked.filter(p=>headliners.has(p.id));let elapsed=0,idx=0;while(idx<rest.length&&elapsed+rest[idx].seconds<=19.5*3600){elapsed+=rest[idx++].seconds}picked.splice(0,picked.length,...rest.slice(0,idx),...head,...rest.slice(idx))}
+
  for(const p of picked){const stop=cursor+p.seconds*1000;if(stop>end)break;
  const reserves=unique.filter(x=>x.id!==p.id&&x.seconds<=p.seconds&&x.seconds>=p.seconds-600).sort((a,b)=>b.seconds-a.seconds||hash(a.id)-hash(b.id)).slice(0,5);
  rows.push({id:'theme:'+theme+':'+cursor,start:cursor,end:stop,label:themeNames[theme],mode:'theme',program:p,reserves});cursor=stop}
@@ -50,6 +53,19 @@ function kidsSchedule(pool,day){
  }
  }
  return rows;
+}
+async function addCuratedCatalogFilms(wishlist){
+ if(!wishlist.length)return;
+ const fold=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ try{const r=await fetch('/api/catalog',{cache:'default',signal:AbortSignal.timeout(7000)});if(!r.ok)return;const data=await r.json();if(!Array.isArray(data.movies))return;
+ const seen=new Set(pool.map(p=>p.video).filter(Boolean)),extra=[];
+ for(const [original,year,...aliases] of wishlist){const names=new Set([original,...aliases].map(fold));const match=data.movies.find(m=>m.published===true&&Number(m.year)===year&&[m.title,m.original,...(Array.isArray(m.aliases)?m.aliases:[])].some(n=>names.has(fold(n)))&&!/mexican[oa]/.test(fold([m.genre,m.country].join(' ')))&&m.provider==='youtube');if(!match)continue;
+ const seconds=Math.round(Number(match.duration)*60);if(!Number.isFinite(seconds)||seconds<2700||seconds>14400)continue;
+ let v;try{const u=new URL(match.url);if(u.protocol!=='https:')continue;v=u.hostname==='youtu.be'?u.pathname.slice(1):['youtube.com','www.youtube.com'].includes(u.hostname)?u.searchParams.get('v')||u.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1]:''}catch{continue}
+ if(!/^[\w-]{11}$/.test(v||'')||seen.has(v)||pool.some(p=>names.has(fold(p.title.replace(/ \(\d{4}\)$/,'')))&&p.title.endsWith('('+year+')')))continue;
+ seen.add(v);extra.push({id:'curated-'+v,title:match.title+' ('+year+')',genre:match.genre||themeNames[themeMode],seconds,video:v,source:match.url});
+ }if(extra.length)pool=[...extra,...pool];
+ }catch{/* Curated static library remains available; never substitute a wrong genre. */}
 }
 async function loadKids(){if(kidsChecked&&Date.now()-kidsChecked<DAY)return;if(kidsRequest)return kidsRequest;kidsRequest=(async()=>{try{const r=await fetch('/api/central-kids',{cache:'no-cache',signal:AbortSignal.timeout(35000)});if(!r.ok)return;const d=await r.json();const p=(d.programs||[]).filter(x=>x.familySafe===true&&x.id&&x.title&&/^[\\w-]{11}$/.test(x.video)&&Number.isFinite(x.seconds)&&x.seconds>0);if(p.length){kidsPool=p;musicScheduleCache.clear();kidsChecked=Date.now()}else kidsChecked=Date.now()-DAY+300000}catch{}})();try{await kidsRequest}finally{kidsRequest=null}}
 
@@ -129,5 +145,5 @@ function syncFullscreen(){const on=Boolean(document.fullscreenElement===$('stage
 $('fullscreen').onclick=async()=>{const stage=$('stage');if(document.fullscreenElement===stage){await document.exitFullscreen();return}if(expanded){expanded=false;stage.classList.remove('expanded');syncFullscreen();return}try{if(stage.requestFullscreen){await stage.requestFullscreen();if(document.fullscreenElement===stage){syncFullscreen();return}}}catch(_){}expanded=true;stage.classList.add('expanded');syncFullscreen()};
 document.addEventListener('fullscreenchange',syncFullscreen);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded){expanded=false;$('stage').classList.remove('expanded');syncFullscreen()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&slot&&now()>=slot.end)void tick();else if(!document.hidden&&current){lastProgress=Date.now();try{const t=(now()-slot.start)/1000;if(video&&Math.abs(video.currentTime-t)>10&&t<video.duration)video.currentTime=t;else if(yt&&yt.getPlayerState()===1&&Math.abs(yt.getCurrentTime()-t)>15&&t<current.seconds)yt.seekTo(t,true)}catch(_){}}});
-(async()=>{try{const before=Date.now(),r=await fetch(themeMode?'/theme-pool.json':'/central-pool.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Catálogo no disponible');const stamp=Date.parse(r.headers.get('Date')||'');if(Number.isFinite(stamp)&&Math.abs(stamp-before)<600000)clockDelta=stamp-(before+Date.now())/2;const d=await r.json(),themeIds=new Set(themeMode?(d.channels?.[themeMode]||[]):[]);pool=(d.programs||[]).filter(p=>(!themeMode||themeIds.has(p.id))&&p.id&&p.title&&p.genre&&Number.isFinite(p.seconds)&&p.seconds>0&&(p.video||p.url));if(!pool.length)throw Error('Sin contenidos habilitados');if(kidsMode){void loadKids().then(()=>{if(kidsPool.length){populateDays();void tick(true)}})}else if(!themeMode)await loadMusic();await refreshPlan();populateDays();await refreshHealth();await tick();setInterval(refreshHealth,60000);setInterval(()=>{if(slot&&now()>=slot.end)void tick()},5000)}catch(e){showSlate('No pudimos cargar la programación. Actualizá la página.');note(e.message)}})();
+(async()=>{try{const before=Date.now(),r=await fetch(themeMode?'/theme-pool.json':'/central-pool.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Catálogo no disponible');const stamp=Date.parse(r.headers.get('Date')||'');if(Number.isFinite(stamp)&&Math.abs(stamp-before)<600000)clockDelta=stamp-(before+Date.now())/2;const d=await r.json(),themeIds=new Set(themeMode?(d.channels?.[themeMode]||[]):[]);pool=(d.programs||[]).filter(p=>(!themeMode||themeIds.has(p.id))&&p.id&&p.title&&p.genre&&Number.isFinite(p.seconds)&&p.seconds>0&&(p.video||p.url));if(themeMode){const order=new Map((d.channels?.[themeMode]||[]).map((id,i)=>[id,i]));pool.sort((a,b)=>order.get(a.id)-order.get(b.id));await addCuratedCatalogFilms(d.catalogWishlist?.[themeMode]||[]);}if(!pool.length)throw Error('Sin contenidos habilitados');if(kidsMode){void loadKids().then(()=>{if(kidsPool.length){populateDays();void tick(true)}})}else if(!themeMode)await loadMusic();await refreshPlan();populateDays();await refreshHealth();await tick();setInterval(refreshHealth,60000);setInterval(()=>{if(slot&&now()>=slot.end)void tick()},5000)}catch(e){showSlate('No pudimos cargar la programación. Actualizá la página.');note(e.message)}})();
 })();
