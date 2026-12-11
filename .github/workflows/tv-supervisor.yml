@@ -38,10 +38,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Every run stores a report; scheduled commits are capped to protect Pages builds.
+          # Publish immediately on availability or source changes; otherwise heartbeat every 6h.
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            if git show HEAD:portal/tv-supervisor.json | node -e 'let s="";process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>{try{const d=JSON.parse(s);process.exit(Date.now()-Date.parse(d.checkedAt)<6*3600000?0:1)}catch{process.exit(1)}})'; then
-              echo "Report retained as artifact; public snapshot update deferred."
+            if git show HEAD:portal/tv-supervisor.json | node -e 'let s="";process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>{try{const old=JSON.parse(s),next=JSON.parse(require("fs").readFileSync("portal/tv-supervisor.json","utf8"));const signature=d=>JSON.stringify(Object.entries(d.channels||{}).map(([id,r])=>[id,r.visibility?.hidden??null,r.video||null]));process.exit(signature(old)===signature(next)&&Date.now()-Date.parse(old.checkedAt)<6*3600000?0:1)}catch{process.exit(1)}})'; then
+              echo "No visibility or source changes; report retained as artifact."
               exit 0
             fi
           fi
