@@ -19,14 +19,14 @@ export function classify(c,data,now=Date.now()){
  const v=data?.videoDetails,m=data?.microformat?.playerMicroformatRenderer,l=m?.liveBroadcastDetails,p=data?.playabilityStatus;
  if(!VIDEO.test(v?.videoId||'')||(CHANNEL.test(c.channel||'')?v.channelId!==c.channel:v.videoId!==c.video))return base;
  const blocked=p?.playableInEmbed===false||m?.isEmbeddable===false;
- if(blocked)return {...base,status:'embedding_disabled'};
+ if(blocked)return {...base,status:'embedding_disabled',video:v.videoId};
  const start=Date.parse(l?.startTimestamp||'');
  if(!l?.endTimestamp&&v.isLiveNow!==true&&l?.isLiveNow!==true&&Number.isFinite(start)&&start>now&&(v.isUpcoming===true||p?.status==='LIVE_STREAM_OFFLINE'||v.isLiveContent===true||l?.isLiveNow===false)){
   return {...base,status:'upcoming',nextAt:new Date(start).toISOString()};
  }
  if(l?.endTimestamp)return {...base,status:'ended'};
  if(p?.status==='OK'&&(v.isLiveNow===true||l?.isLiveNow===true)){
-  return {...base,status:'live_metadata',video:v.videoId,channelId:v.channelId};
+  return {...base,status:'live_metadata',video:v.videoId,channelId:v.channelId,...(p.playableInEmbed===true||m?.isEmbeddable===true?{embeddable:true}:{})};
  }
  if(p?.status==='LIVE_STREAM_OFFLINE')return {...base,status:'offline'};
  return base;
@@ -42,4 +42,12 @@ export async function inspectChannel(c,fetcher=fetch){
   if(!r.ok||new URL(r.url||url).hostname!=='www.youtube.com')return unknown();
   return classify(c,playerData(await r.text()));
  }catch{return unknown()}
+}
+
+// Keep a confirmed outage through inconclusive checks; recover only with a confirmed embeddable live signal.
+export function visibilityFor(row,previous){
+ const bad=['embedding_disabled','ended','offline','upcoming'];
+ if(bad.includes(row.status))return {hidden:true,reason:row.status,confirmedAt:row.checkedAt};
+ if(row.status==='live_metadata'&&row.embeddable===true)return {hidden:false,reason:'live',confirmedAt:row.checkedAt};
+ return previous?.hidden===true?{hidden:true,reason:previous.reason,confirmedAt:previous.confirmedAt}:{hidden:false,reason:previous?.reason||'unconfirmed',confirmedAt:previous?.confirmedAt||null};
 }
