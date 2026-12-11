@@ -918,18 +918,23 @@ async function feature(){
  if(movieCatalogPage){hero.hidden=true;controls.hidden=true;hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return;}
  const version=++heroSelectionVersion;stopHero();controls.hidden=true;hero.dataset.state='loading';
  const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||m.collectionPath),movies.length+2);
- const picked=[];
- for(let i=0;i<pool.length&&picked.length<HERO_LIMIT;i+=8){
-  const batch=await Promise.all(pool.slice(i,i+8).map(qualifyHero));
-  if(version!==heroSelectionVersion)return;
-  picked.push(...batch.filter(Boolean).slice(0,HERO_LIMIT-picked.length));
+ // Prioritize local wide artwork, but never skip the resolution verification.
+ const candidates=[...pool.filter(m=>localOpeningArt(m)?.wide),...pool.filter(m=>!localOpeningArt(m)?.wide)].slice(0,48);
+ let cursor=0,accepted=0;
+ function accept(picked){
+  if(!picked||version!==heroSelectionVersion||accepted>=HERO_LIMIT)return;
+  const first=accepted===0,m=picked.movie;
+  if(first){approvedHeroArt=new Map();heroMovies=[];heroIndex=0;dots.replaceChildren();openingPick=null;}
+  approvedHeroArt.set(String(m.id),picked.art);heroMovies.push(m);const i=accepted++;
+  const button=el('button',null,'hero-dot');button.type='button';button.setAttribute('aria-label','Ver portada de '+m.title);button.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(button);
+  if(first){hero.hidden=false;showHero();hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;updatePause();armHero();}
+  controls.hidden=heroMovies.length<2;syncDots();
  }
+ async function worker(){while(version===heroSelectionVersion&&accepted<HERO_LIMIT&&cursor<candidates.length){const m=candidates[cursor++];try{accept(await qualifyHero(m));}catch{}}}
+ await Promise.all(Array.from({length:6},worker));
  if(version!==heroSelectionVersion)return;
- approvedHeroArt=new Map(picked.map(x=>[String(x.movie.id),x.art]));heroMovies=picked.map(x=>x.movie);heroIndex=0;dots.replaceChildren();openingPick=null;
- if(!heroMovies.length){hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return}
- hero.hidden=false;
- if(heroMovies.length>1)heroMovies.forEach((m,i)=>{const b=el('button',null,'hero-dot');b.type='button';b.setAttribute('aria-label','Ver portada de '+m.title);b.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(b)});
- showHero();hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=heroMovies.length<2;updatePause();armHero();preloadNext();
+ if(!accepted){heroMovies=[];hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;return;}
+ preloadNext();
 }
 $('heroPause').onclick=()=>{heroPaused=!heroPaused;updatePause();armHero()};
 for(const region of [hero,controls]){
@@ -1082,7 +1087,7 @@ async function init(retry=false){
   const hasOpening=false;
   const cached=!deep&&!retry?readLocalCatalog():null;
   if(cached){installCatalog(cached);refreshLocalCatalog(cached);return}
-  if(!deep&&!searching&&!hasOpening)showStartup();
+  if(!deep&&!searching&&!hasOpening&&!movieCatalogPage){showStartup();setTimeout(hideStartup,1200);}
   const data=await fetchPublicCatalog(retry);installCatalog(data);
  }catch(e){
   if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');
