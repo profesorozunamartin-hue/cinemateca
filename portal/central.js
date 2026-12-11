@@ -54,18 +54,24 @@ function kidsSchedule(pool,day){
  }
  return rows;
 }
+function curatedSource(m){
+ try{const u=new URL(m.url);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+ if(m.provider==='youtube'&&['youtu.be','youtube.com','www.youtube.com'].includes(u.hostname)){const v=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/embed\/([\w-]{11})\/?$/)?.[1];return /^[\w-]{11}$/.test(v||'')?{video:v,key:'yt:'+v}:null}
+ if(m.provider==='okru'&&['ok.ru','www.ok.ru'].includes(u.hostname)){const v=u.pathname.match(/^\/(?:video|videoembed)\/(\d+)\/?$/)?.[1];return v?{okVideo:v,url:'https://ok.ru/videoembed/'+v,key:'ok:'+v}:null}
+ }catch{}return null;
+}
 async function addCuratedCatalogFilms(wishlist){
  if(!wishlist.length)return;
  const fold=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
- try{const r=await fetch('/api/catalog',{cache:'default',signal:AbortSignal.timeout(7000)});if(!r.ok)return;const data=await r.json();if(!Array.isArray(data.movies))return;
- const seen=new Set(pool.map(p=>p.video).filter(Boolean)),extra=[];
- for(const [original,year,...aliases] of wishlist){const names=new Set([original,...aliases].map(fold));const match=data.movies.find(m=>m.published===true&&Number(m.year)===year&&[m.title,m.original,...(Array.isArray(m.aliases)?m.aliases:[])].some(n=>names.has(fold(n)))&&!/mexican[oa]/.test(fold([m.genre,m.country].join(' ')))&&m.provider==='youtube');if(!match)continue;
+ try{const r=await fetch('/api/catalog',{cache:'default',signal:AbortSignal.timeout(12000)});if(!r.ok)return;const data=await r.json();if(!Array.isArray(data.movies))return;
+ const seen=new Set(pool.map(p=>p.video?'yt:'+p.video:p.okVideo?'ok:'+p.okVideo:'').filter(Boolean)),extra=[];
+ for(const [original,year,...aliases] of wishlist){const names=new Set([original,...aliases].map(fold));const matches=data.movies.filter(m=>m.published!==false&&Number(m.year)===year&&[m.title,m.original,...(Array.isArray(m.aliases)?m.aliases:[])].some(n=>names.has(fold(n)))&&!/mexican[oa]/.test(fold([m.genre,m.country].join(' '))));
+ for(const match of matches){const source=curatedSource(match);if(!source||seen.has(source.key))continue;
  const seconds=Math.round(Number(match.duration)*60);if(!Number.isFinite(seconds)||seconds<2700||seconds>14400)continue;
- let v;try{const u=new URL(match.url);if(u.protocol!=='https:')continue;v=u.hostname==='youtu.be'?u.pathname.slice(1):['youtube.com','www.youtube.com'].includes(u.hostname)?u.searchParams.get('v')||u.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1]:''}catch{continue}
- if(!/^[\w-]{11}$/.test(v||'')||seen.has(v)||pool.some(p=>names.has(fold(p.title.replace(/ \(\d{4}\)$/,'')))&&p.title.endsWith('('+year+')')))continue;
- seen.add(v);extra.push({id:'curated-'+v,title:match.title+' ('+year+')',genre:match.genre||themeNames[themeMode],seconds,video:v,source:match.url});
+ const duplicate=pool.some(p=>names.has(fold(p.title.replace(/ \(\d{4}\)$/,'')))&&p.title.endsWith('('+year+')'));if(duplicate)break;
+ const {key,...media}=source;seen.add(key);extra.push({id:'curated-'+key.replace(':','-'),title:match.title+' ('+year+')',genre:match.genre||themeNames[themeMode],seconds,...media,source:match.url,headline:true});break}
  }if(extra.length)pool=[...extra,...pool];
- }catch{/* Curated static library remains available; never substitute a wrong genre. */}
+ }catch{/* Existing curated library is retained. */}
 }
 async function loadKids(){if(kidsChecked&&Date.now()-kidsChecked<DAY)return;if(kidsRequest)return kidsRequest;kidsRequest=(async()=>{try{const r=await fetch('/api/central-kids',{cache:'no-cache',signal:AbortSignal.timeout(35000)});if(!r.ok)return;const d=await r.json();const p=(d.programs||[]).filter(x=>x.familySafe===true&&x.id&&x.title&&/^[\\w-]{11}$/.test(x.video)&&Number.isFinite(x.seconds)&&x.seconds>0);if(p.length){kidsPool=p;musicScheduleCache.clear();kidsChecked=Date.now()}else kidsChecked=Date.now()-DAY+300000}catch{}})();try{await kidsRequest}finally{kidsRequest=null}}
 
@@ -96,7 +102,7 @@ function alternatives(pool,slot,offset,blocked){if(slot.program?.seriesId)return
 function at(pool,t){return schedule(pool,t).find(s=>t>=s.start&&t<s.end)}
 // Expose pure scheduler for deterministic validation; no player is created in the test path.
 if(typeof document==='undefined'){globalThis.CentralSchedule={schedule,at,alternatives,dayStart,themeSchedule};return}
-let pool=[],health={checks:{},incidents:[]},slot=null,current=null,token=0,video=null,yt=null,ytPromise=null,timer=null,watch=null,muted=true,gesture=false,lastProgress=0,lastPosition=-1,attempts=new Map(),localBlocked=new Set(),notes=[],days=[],expanded=false,clockDelta=0,lastRetry=0;
+let pool=[],health={checks:{},incidents:[]},slot=null,current=null,token=0,video=null,okFrame=null,okMuted=null,okLoadTimer=null,yt=null,ytPromise=null,timer=null,watch=null,muted=true,gesture=false,lastProgress=0,lastPosition=-1,attempts=new Map(),localBlocked=new Set(),notes=[],days=[],expanded=false,clockDelta=0,lastRetry=0;
 const now=()=>Date.now()+clockDelta;
 function note(msg){notes.unshift(clock(now())+' · '+msg);notes=notes.slice(0,40);console.info('[Central]',msg);report()}
 function report(){/* Central health and incidents remain in GitHub supervisor records. */}
@@ -105,7 +111,7 @@ async function refreshPlan(){if(kidsMode||themeMode)return;try{const r=await fet
 function populateDays(){days=[];$('day').replaceChildren();const first=dayStart(now()),count=publishedPlan?Math.min(14,Math.max(1,Math.ceil((publishedPlan.to-first)/DAY))):7;for(let i=0;i<count;i++){const t=first+i*DAY;days.push(t);const o=document.createElement('option');o.value=String(t);o.textContent=fmt(t,{weekday:'long',day:'numeric',month:'long'});$('day').append(o)}}
 async function refreshHealth(){void refreshPlan();if(kidsMode)void loadKids();else if(!themeMode)void loadMusic();try{const r=await fetch('/central-health.json',{cache:'no-store',signal:AbortSignal.timeout(7000)});if(r.ok){const d=await r.json();if(d&&typeof d.checks==='object'){health=d;report();if(current&&blocked().has(current.id)){note('El supervisor central excluyó '+current.title);void choose(true)}}}}catch(_){/* retain last known snapshot */}}
 function loadYT(){if(window.YT?.Player)return Promise.resolve(window.YT);if(!ytPromise)ytPromise=new Promise((resolve,reject)=>{const s=document.createElement('script'),t=setTimeout(()=>{s.remove();ytPromise=null;reject(Error('API YouTube sin respuesta'))},12000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(t);resolve(window.YT)};s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(t);s.remove();ytPromise=null;reject(Error('API YouTube no disponible'))};document.head.append(s)});return ytPromise}
-function clearPlayer(){token++;clearInterval(watch);clearTimeout(timer);try{yt?.destroy()}catch(_){}yt=null;if(video){video.pause();video.removeAttribute('src');video.load()}video=null;$('media').replaceChildren();$('stage').classList.remove('youtube-source');$('bug').hidden=true}
+function clearPlayer(){token++;clearInterval(watch);clearTimeout(timer);clearTimeout(okLoadTimer);okFrame=null;okMuted=null;try{yt?.destroy()}catch(_){}yt=null;if(video){video.pause();video.removeAttribute('src');video.load()}video=null;$('media').replaceChildren();$('stage').classList.remove('youtube-source');$('bug').hidden=true}
 function showSlate(msg){clearPlayer();$('slate').hidden=false;$('slateText').textContent=msg;$('state').textContent='AL AIRE';current=null;notifyHost({ready:false,title:channelName})}
 function updateTitle(){if(!slot)return;const future=at(pool,slot.end+10);$('now').textContent=current?.title||slot.program?.title||channelName;$('watchTitle').textContent=$('now').textContent;notifyHost({title:$('now').textContent,nextTitle:future?.program?.title||'Continuidad',nextTime:clock(slot.end)});$('next').textContent='Ahora · '+clock(slot.start)+' – '+clock(slot.end)+' | A continuación: '+(future?.program?.title||'Continuidad institucional')+' · '+clock(slot.end);const p=current||slot.program;$('credit').textContent=p?.url&&/CC BY/i.test(p.license||'')?p.license:'';renderGuide()}
 function boundary(){clearTimeout(timer);timer=setTimeout(()=>void tick(),Math.max(100,slot.end-now()+100))}
@@ -114,9 +120,18 @@ function fail(id,reason){if(!current||id!==token||!slot)return;const p=current,n
 function progress(t){if(Number.isFinite(t)&&Math.abs(t-lastPosition)>.2){lastPosition=t;lastProgress=Date.now()}}
 function playing(id){if(id!==token)return;$('slate').hidden=true;$('bug').hidden=false;$('state').textContent='AL AIRE';lastProgress=Date.now();notifyHost({ready:true,title:current?.title||channelName})}
 function endEarly(id){if(id!==token)return;note((current?.title||'Contenido')+' terminó antes del próximo horario.');if(now()>=slot.end){void tick(true);return}slate('Continuamos a las '+clock(slot.end)+'.')}
-function guardedPlay(id){if(id!==token)return;if(video){video.muted=muted;video.play().catch(e=>{if(id!==token)return;if(e.name==='NotAllowedError'){if(!video.muted){muted=true;notifyHost({muted:true});guardedPlay(id)}}else fail(id,'Error de reproducción')})}else if(yt){try{muted?yt.mute():yt.unMute();yt.playVideo()}catch(_){}}}
+function guardedPlay(id){if(id!==token)return;if(okFrame){if(okMuted!==muted){okMuted=muted;okFrame.src=okEmbedUrl(current,Math.max(0,(now()-slot.start)/1000))}return}if(video){video.muted=muted;video.play().catch(e=>{if(id!==token)return;if(e.name==='NotAllowedError'){if(!video.muted){muted=true;notifyHost({muted:true});guardedPlay(id)}}else fail(id,'Error de reproducción')})}else if(yt){try{muted?yt.mute():yt.unMute();yt.playVideo()}catch(_){}}}
+function okEmbedUrl(p,offset){const u=new URL('https://ok.ru/videoembed/'+p.okVideo);u.searchParams.set('autoplay','1');u.searchParams.set('muted',muted?'1':'0');u.searchParams.set('fromTime',String(Math.floor(offset)));return u.href}
 async function play(p){clearPlayer();current=p;const id=token,offset=Math.max(0,(now()-slot.start)/1000);if(offset>=p.seconds-1){slate('Próximo programa a las '+clock(slot.end));return}
  notifyHost({ready:false});$('state').textContent='SINTONIZANDO';$('slate').hidden=false;$('slateText').textContent='Cargando '+p.title+'…';updateTitle();boundary();lastProgress=Date.now();lastPosition=-1;let retriedMuted=false;
+ if(themeMode&&/^\d+$/.test(p.okVideo||'')){
+ const frame=document.createElement('iframe');okFrame=frame;okMuted=muted;frame.title=p.title;frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';frame.addEventListener('pointerenter',signalViewerActivity);frame.addEventListener('focus',signalViewerActivity);
+ frame.addEventListener('load',()=>{if(id!==token||okFrame!==frame)return;clearTimeout(okLoadTimer);$('slate').hidden=true;$('bug').hidden=false;$('state').textContent='AL AIRE';notifyHost({ready:true,title:p.title})},{once:true});
+ frame.addEventListener('error',()=>{if(id===token)fail(id,'OK.ru no disponible')});okLoadTimer=setTimeout(()=>{if(id===token)fail(id,'OK.ru no respondió')},25000);
+ frame.src=okEmbedUrl(p,offset);$('media').append(frame);
+ // Cross-origin iframe: no verified playback or seek events. Keep clock boundaries, not a false progress watchdog.
+ return;
+ }
  if(p.video){$('stage').classList.add('youtube-source');try{const YT=await loadYT();if(id!==token)return;const frame=document.createElement('iframe'),u=new URL('https://www.youtube.com/embed/'+p.video);for(const [k,v] of Object.entries({enablejsapi:'1',origin:location.origin,autoplay:'1',mute:muted?'1':'0',controls:'0',playsinline:'1',fs:'0',start:String(Math.floor(Math.max(0,(now()-slot.start)/1000)))}))u.searchParams.set(k,v);frame.src=u.href;frame.title=p.title;frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';$('media').append(frame);
  frame.addEventListener('pointerenter',signalViewerActivity);
  frame.addEventListener('focus',signalViewerActivity);
