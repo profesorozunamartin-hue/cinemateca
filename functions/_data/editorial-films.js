@@ -8339,7 +8339,7 @@ const FILMS=[
     "genre": "Aventuras, Drama, Bélico",
     "duration": 138,
     "synopsis": "Durante las guerras napoleónicas, el capitán Jack Aubrey conduce al HMS Surprise en la persecución de un buque francés superior en armamento. La peligrosa travesía pone a prueba su liderazgo y su amistad con el médico de a bordo, Stephen Maturin.",
-    "poster": "https://i.ytimg.com/vi/xvStuU2wK6U/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/original/bK8LwAMNCBcdGsz6GlhO4fMzpT7.jpg",
     "url": "https://www.youtube.com/watch?v=yBooF6DceeA",
     "rightsSource": "",
     "castNames": [
@@ -8356,8 +8356,9 @@ const FILMS=[
     "playerCover": true,
     "published": true,
     "posterFallbacks": [
-      "https://i.ytimg.com/vi/yBooF6DceeA/hqdefault.jpg"
-    ]
+      "https://www.impawards.com/2003/posters/master_and_commander_the_far_side_of_the_world_xlg.jpg"
+    ],
+    "posterSource": "https://www.themoviedb.org/movie/8619-master-and-commander-the-far-side-of-the-world/images/posters"
   },
   {
     "id": "editorial-culto-E4uFhSDbvOk",
