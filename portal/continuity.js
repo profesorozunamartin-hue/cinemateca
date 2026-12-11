@@ -29,7 +29,7 @@ html.cm-vod-open,html.cm-vod-open body{overflow:hidden!important;overscroll-beha
  function fullSync(screen){
   const f=full.get(screen);if(!f)return;
   const on=fullscreen(screen);screen.classList.toggle('cm-pilot-expanded',on);
-  f.button.textContent=on?'⛶':'⛶';f.button.title=on?'Salir de pantalla completa':'Pantalla completa';f.button.setAttribute('aria-label',f.button.title);f.button.setAttribute('aria-pressed',String(on));f.exit.remove();
+  f.button.textContent=on?'⊡':'⛶';f.button.title=on?'Salir de pantalla completa':'Pantalla completa';f.button.setAttribute('aria-label',f.button.title);f.button.setAttribute('aria-pressed',String(on));f.exit.remove();
  }
  function theater(screen,on){screen.classList.toggle('cm-pilot-theater',on);document.documentElement.classList.toggle('cm-continuity-theater-open',on);fullSync(screen)}
  async function toggleFull(screen){
@@ -69,7 +69,7 @@ html.cm-vod-open,html.cm-vod-open body{overflow:hidden!important;overscroll-beha
   const reveal=create('button','cm-vod-reveal','⋯');reveal.type='button';reveal.title='Mostrar controles CineMATE';reveal.setAttribute('aria-label',reveal.title);
   screen.append(tools,reveal);
   let timer=null;
-  function show(){screen.classList.remove('cm-vod-controls-hidden');reveal.hidden=true;clearTimeout(timer);timer=setTimeout(()=>{if(tools.querySelector(':focus-visible')){show();return}screen.classList.add('cm-vod-controls-hidden');reveal.hidden=false},4000)}
+  function show(){screen.classList.remove('cm-vod-controls-hidden');reveal.hidden=true;clearTimeout(timer);timer=setTimeout(()=>{screen.classList.add('cm-vod-controls-hidden');reveal.hidden=false},4000)}
   reveal.onclick=show;screen.addEventListener('pointermove',show,{passive:true});screen.addEventListener('pointerdown',show,{passive:true});screen.addEventListener('focusin',show);media?.addEventListener('pointerenter',show);
   const key=e=>{if(!screen.isConnected)return;if(e.key==='Escape'&&!fullscreen(screen)){e.preventDefault();close.click()}else if(e.key!=='Escape')show()};document.addEventListener('keydown',key);
   show();
