@@ -1,6 +1,37 @@
 // Repository-managed editorial additions. These are not written to Apps Script.
 const FILMS=[
   {
+    "id": "editorial-los-vengadores-2012",
+    "title": "Los Vengadores",
+    "year": "2012",
+    "original": "The Avengers",
+    "director": "Joss Whedon",
+    "genre": "Acción, Aventuras, Ciencia ficción",
+    "duration": 143,
+    "synopsis": "Nick Fury reúne a Iron Man, Capitán América, Thor, Hulk, Viuda Negra y Ojo de Halcón para detener a Loki y una amenaza extraterrestre que pone en peligro la Tierra.",
+    "poster": "https://filmartgallery.com/cdn/shop/files/The-Avengers-Vintage-Movie-Poster-Original_1024x1024.jpg?v=1771950121",
+    "posterSource": "https://filmartgallery.com/products/the-avengers-1",
+    "url": "https://ok.ru/video/8983265741377",
+    "rightsSource": "",
+    "castNames": [
+      "Robert Downey Jr.",
+      "Chris Evans",
+      "Mark Ruffalo",
+      "Chris Hemsworth",
+      "Scarlett Johansson",
+      "Jeremy Renner",
+      "Tom Hiddleston",
+      "Samuel L. Jackson"
+    ],
+    "provider": "okru",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
     "id": "editorial-apenas-un-delincuente-1949",
     "title": "Apenas un delincuente",
     "year": "1949",
