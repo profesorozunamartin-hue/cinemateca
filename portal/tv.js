@@ -149,7 +149,10 @@ async function driveLoopPlay(c,token){
     if(token!==generation)return;
     const ep=angelQueue[angelIndex];
     centralTitle='Angel · T'+ep.season+' E'+String(ep.episode).padStart(2,'0')+(ep.language==='Subtitulado'?' · Subtitulado':'');
-    const frame=el('iframe');frame.title=centralTitle;frame.src='https://drive.google.com/file/d/'+encodeURIComponent(ep.id)+'/preview?autoplay=1';
+    const frame=el('iframe');frame.title=centralTitle;
+    // Keep Drive playback inside CineMATE: no pop-ups, new tabs or top-level navigation.
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+    frame.src='https://drive.google.com/file/d/'+encodeURIComponent(ep.id)+'/preview?autoplay=1';
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const advance=()=>{if(token!==generation||!power||selected!==c)return;angelIndex=(angelIndex+1)%angelQueue.length;write('cm-angel-index',angelIndex);start()};
     frame.addEventListener('load',()=>{if(token!==generation||!media.contains(frame))return;success(token,true);linearTimer=setTimeout(advance,45*60*1000)},{once:true});
