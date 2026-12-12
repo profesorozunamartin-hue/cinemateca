@@ -455,6 +455,15 @@
       "logo": "https://cinemateca.pages.dev/el-increible-hulk-1977-24-7-logo.svg"
     },
     {
+      "id": "el-hombre-nuclear-1974-24-7",
+      "name": "El hombre nuclear 24/7",
+      "short": "HOMBRE NUCLEAR",
+      "category": "Series y ficciones",
+      "country": "Estados Unidos",
+      "driveLoop": true,
+      "logo": "https://cinemateca.pages.dev/el-hombre-nuclear-1974-24-7-logo.svg"
+    },
+    {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "short": "Radio Mitr",
