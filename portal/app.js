@@ -376,6 +376,21 @@ function filmCard(m){
 const homeGenreOrder=[],homeMovieOrder=new Map();
 let rowObserver=null,shelfObserver=null,shelfPreloadObserver=null;
 const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap(),shelfReset=new WeakMap();
+const trackedShelves=new Set();let shelfRevealFrame=0;
+function updateShelfReveals(){
+ shelfRevealFrame=0;if(document.hidden||document.body.classList.contains('film-detail'))return;
+ const height=window.innerHeight;const revealAt=height*.83;
+ for(const section of trackedShelves){
+  if(!section.isConnected){trackedShelves.delete(section);continue}
+  if(section.closest('[hidden]'))continue;
+  const rect=section.getBoundingClientRect();if(!rect.height)continue;
+  if(rect.top>=height+24){shelfReset.get(section)?.();continue}
+  if(rect.top<=revealAt&&rect.bottom>0)shelfActivation.get(section)?.();
+  else if(rect.bottom<=0)shelfActivation.get(section)?.(false);
+ }
+}
+function scheduleShelfReveals(){if(!shelfRevealFrame)shelfRevealFrame=requestAnimationFrame(updateShelfReveals)}
+window.addEventListener('scroll',scheduleShelfReveals,{passive:true});window.addEventListener('resize',scheduleShelfReveals,{passive:true});document.addEventListener('visibilitychange',scheduleShelfReveals);
 function homeGroups(list){
  const all=genreGroups(list).filter(group=>!decadeGenre(group.key)),groups=moviesOnly?all:eligibleHomeGroups(all),byKey=new Map(groups.map(group=>[group.key,group]));
  const rest=groups.filter(group=>group.key!=='__sin_genero'&&!homePriority.includes(group.key));
@@ -394,6 +409,7 @@ function randomHomeMovies(group){
 function setupShelfObserver(){
  if(shelfObserver)shelfObserver.disconnect();
  if(shelfPreloadObserver)shelfPreloadObserver.disconnect();
+ trackedShelves.clear();
  shelfPreloadObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{
   for(const entry of entries){
    if(!entry.isIntersecting)continue;
@@ -402,13 +418,7 @@ function setupShelfObserver(){
    if(prepare)prepare();
   }
  },{rootMargin:'500px 0px',threshold:0}):null;
- shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{
-  for(const entry of entries){
-   if(!entry.isIntersecting){if(entry.boundingClientRect.top>=window.innerHeight)shelfReset.get(entry.target)?.();continue}
-   if(entry.intersectionRatio<0.12)continue;
-   shelfActivation.get(entry.target)?.();
-  }
- },{threshold:[0,0.12]}):null;
+ shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(scheduleShelfReveals,{threshold:[0,.15,.35,.65,1]}):null;
 }
 
 let moviesOnly=movieCatalogPage||location.hash==='#cartelera';
@@ -459,26 +469,25 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
 
  prev.hidden=next.hidden=true;
  let activated=false,visible=false;
- const activate=()=>{
+ const activate=(allowAnimation=true)=>{
   if(!section.isConnected||visible)return;visible=true;
   prepare();
-  const animate=section.classList.contains('shelf-pending')&&!reducedMotion.matches&&!section.contains(document.activeElement);
+  const animate=allowAnimation!==false&&section.classList.contains('shelf-pending')&&!section.contains(document.activeElement);
   section.classList.remove('shelf-pending');
   if(animate)section.classList.add('shelf-enter');
   if(!activated){activated=true;update();requestAnimationFrame(()=>{if(section.isConnected)update()});if(rowObserver)rowObserver.observe(rail);}
  };
  const reset=()=>{
-  if(!visible||reducedMotion.matches||section.contains(document.activeElement))return;
+  if(!visible||section.contains(document.activeElement))return;
   visible=false;section.classList.remove('shelf-enter');section.classList.add('shelf-pending');
  };
- if(shelfObserver){
-  if(key!==null)section.classList.add('shelf-progressive');
-  // Prepare ahead, but reveal only as each individual row enters the viewport.
-  if(!reducedMotion.matches&&section.getBoundingClientRect().top>=window.innerHeight)section.classList.add('shelf-pending');
-  shelfActivation.set(section,activate);shelfReset.set(section,reset);
-  shelfObserver.observe(section);
-  section.addEventListener('focusin',activate);
- }else activate();
+ if(key!==null)section.classList.add('shelf-progressive');
+ // Every offscreen row is armed before scrolling; visible initial content stays immediate.
+ if(section.getBoundingClientRect().top>window.innerHeight*.83)section.classList.add('shelf-pending');
+ shelfActivation.set(section,activate);shelfReset.set(section,reset);trackedShelves.add(section);
+ shelfObserver?.observe(section);
+ section.addEventListener('focusin',()=>activate(false));
+ scheduleShelfReveals();
  return section;
 }
 
