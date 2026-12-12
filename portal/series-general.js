@@ -154,7 +154,7 @@
     url.searchParams.set('playsinline','1');
     url.searchParams.set('enablejsapi','1');
     url.searchParams.set('origin',location.origin);
-    frame.src=url.href;frame.title='Metadatos de episodios';
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');frame.src=url.href;frame.title='Metadatos de episodios';
     frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
     frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.style.cssText='position:absolute;width:200px;height:200px;left:-10000px;top:0;pointer-events:none;border:0;';
