@@ -190,6 +190,7 @@
     const id=resolvedEpisode(i),frame=document.createElement('iframe');
     if(drive){
       const fileId=data.episodes[i].id;
+      if(slug.startsWith('batman-1966-temporada-'))frame.setAttribute('sandbox','allow-scripts allow-same-origin');
       frame.src='https://drive.google.com/file/d/'+encodeURIComponent(fileId)+'/preview';
       frame.title=series.title+' · '+episodeLabel(i);
       frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
