@@ -6,13 +6,45 @@
  const videoId=id=>/^[\w-]{11}$/.test(id||'');
  const create=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n};
  function css(){if(styleAdded)return;styleAdded=true;const style=create('style');style.textContent="      .cinema .cm-continuity-screen{position:relative;isolation:isolate;container-type:inline-size}\n      .cinema .cm-continuity-screen.cm-pilot-expanded{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:#000;box-sizing:border-box;padding-bottom:42px}\n      .cinema .cm-continuity-screen.cm-pilot-theater{position:fixed!important;inset:0!important;z-index:2147483646!important;width:100vw!important;height:100vh!important;height:100dvh!important}\n      html.cm-continuity-theater-open{overflow:hidden!important}\n      .cinema .cm-continuity-screen.cm-pilot-expanded .cm-pilot-exit{position:absolute;right:16px;bottom:2px;z-index:12;min-height:38px;padding:5px 12px;border:0;border-radius:5px;background:transparent;color:#fff;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}\n      .cinema .cm-continuity-screen.cm-pilot-expanded iframe{height:100%!important;width:100%!important}\n      .cinema .cm-continuity-screen.cm-pilot-expanded .cm-next-episode{bottom:clamp(100px,16%,170px)}\n      .cinema .cm-next-episode{position:absolute;z-index:4;right:clamp(12px,3%,42px);bottom:clamp(60px,18%,130px);box-sizing:border-box;display:flex;align-items:center;gap:17px;width:min(720px,calc(100% - 32px));margin:0;padding:20px 22px;background:rgba(8,12,17,.38);border:0;border-radius:9px;color:#fff;text-shadow:0 1px 3px #000,0 0 9px #000;animation:cm-next-in .25s ease-out;pointer-events:none}\n      .cinema .cm-next-mate{width:64px;height:72px;object-fit:contain;flex:none;opacity:1;filter:drop-shadow(0 2px 4px #0008)}\n      .cinema .cm-next-info{flex:1;min-width:0}\n      .cinema .cm-next-top{display:flex;align-items:center;gap:12px;margin-bottom:7px;flex-wrap:wrap}\n      .cinema .cm-next-label{font-size:clamp(14px,2.1cqw,19px);font-weight:600;letter-spacing:.065em;text-transform:uppercase;color:#fff}\n      .cinema .cm-next-time{font-size:clamp(14px,2.1cqw,19px);font-variant-numeric:tabular-nums;color:#fff}\n      .cinema .cm-next-title{font-size:clamp(19px,3.1cqw,27px);line-height:1.27;font-weight:600;color:#fff;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}\n      .cinema .cm-next-actions{display:flex;gap:5px;align-items:center;flex:none}\n      .cinema .cm-next-actions button{pointer-events:auto;min-height:46px;box-sizing:border-box;border:0;border-radius:4px;background:transparent;color:#fff;font:600 clamp(15px,2.4cqw,21px)/1.2 system-ui,sans-serif;cursor:pointer;padding:8px 7px;text-shadow:0 1px 3px #000,0 0 8px #000}\n      .cinema .cm-next-actions button:hover{color:#e6c77d}\n      .cinema .cm-next-actions .cm-next-dismiss{font-size:32px;font-weight:400;padding:5px 9px}\n      .cinema .cm-next-actions button:focus-visible,.cinema .cm-pilot-tools button:focus-visible{outline:2px solid #e6c77d;outline-offset:2px}\n      .cinema .cm-pilot-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:0;color:#aab3c0;font-size:12px}\n      .cinema .cm-pilot-tools button{background:transparent;color:#aab3c0;padding:7px 3px;border:0;cursor:pointer;font-size:12px}\n      .cinema .cm-pilot-tools button:disabled{opacity:.4;cursor:default}\n      .cinema .cm-pilot-tools span[hidden]{display:none!important}\n      @keyframes cm-next-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}\n      @container (max-width:650px){.cinema .cm-next-episode{width:calc(100% - 24px);right:12px;bottom:clamp(48px,16%,90px);padding:11px 12px;gap:9px;flex-wrap:wrap}.cinema .cm-next-mate{width:42px;height:48px}.cinema .cm-next-info{flex:1 1 calc(100% - 54px)}.cinema .cm-next-title{font-size:clamp(16px,3.7cqw,21px)}.cinema .cm-next-actions{margin-left:auto}.cinema .cm-next-actions button{min-height:36px;padding:4px 7px;font-size:15px}.cinema .cm-next-actions .cm-next-dismiss{font-size:27px}.cinema .cm-next-label,.cinema .cm-next-time{font-size:12px}}\n      @container (max-width:380px){.cinema .cm-next-episode{padding:8px 9px;gap:6px;bottom:42px}.cinema .cm-next-mate{width:34px;height:39px}.cinema .cm-next-info{flex-basis:calc(100% - 44px)}.cinema .cm-next-title{font-size:15px}.cinema .cm-next-top{gap:7px;margin-bottom:3px}}\n      .cinema .cm-continuity-screen.cm-pilot-expanded .cm-next-episode{bottom:clamp(94px,16%,170px)}\n      @media(prefers-reduced-motion:reduce){.cinema .cm-next-episode{animation:none}}\n";document.head.append(style);}
+ // Mobile browser only: exclude the native Android WebView, installed PWAs and TV.
+ function isPhoneBrowser(ua,standalone){return !standalone&&!/(?:;\s*wv\b|\bWebView\b|Version\/4\.0|Android TV|GoogleTV|SmartTV|CineMATE)/i.test(ua)&&(/Android/i.test(ua)&&/Mobile/i.test(ua)||/iPhone|iPod/i.test(ua)&&/Safari|CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua))}
+ const phoneBrowser=isPhoneBrowser(navigator.userAgent||'',navigator.standalone===true||matchMedia('(display-mode: standalone)').matches);
+ let mobileScreen=null,mobileHint=null,orientationOwner=null,orientationPending=null;
+ function unlockOrientation(screen){if(orientationOwner!==screen&&orientationPending!==screen)return;orientationOwner=null;orientationPending=null;try{window.screen.orientation?.unlock?.()}catch(_){}}
+ function requestLandscape(screen){
+  if(!phoneBrowser||mobileScreen!==screen||nativeFull()!==screen||orientationOwner===screen||orientationPending===screen)return;
+  const orientation=window.screen.orientation;if(typeof orientation?.lock!=='function')return;
+  orientationPending=screen;
+  Promise.resolve().then(()=>{if(mobileScreen===screen&&nativeFull()===screen)return orientation.lock('landscape');throw Error('inactive')}).then(()=>{if(mobileScreen===screen&&nativeFull()===screen){orientationOwner=screen}else if(!orientationOwner&&!orientationPending){try{orientation.unlock?.()}catch(_){}}}).catch(()=>{}).finally(()=>{if(orientationPending===screen)orientationPending=null});
+ }
+ function mobileFullChanged(screen,on){if(!phoneBrowser||screen!==mobileScreen)return;if(on){if(nativeFull()===screen)requestLandscape(screen)}else{unlockOrientation(screen);mobileHint?.remove();mobileHint=null}}
+ function mobileLeave(screen){if(!phoneBrowser||mobileScreen!==screen)return;unlockOrientation(screen);mobileHint?.remove();mobileHint=null;screen.classList.remove('cm-phone-browser-view');mobileScreen=null}
+ function mobileEnter(screen){
+  if(!phoneBrowser||!screen?.isConnected||screen.closest('[hidden]'))return;
+  if(mobileScreen!==screen){if(mobileScreen)mobileLeave(mobileScreen);mobileScreen=screen;screen.classList.add('cm-phone-browser-view')}
+  const toolbar=screen.closest('#player')?.querySelector('.head')||screen.nextElementSibling;
+  ensureFull(screen,toolbar);
+  if(!mobileHint||!mobileHint.isConnected){
+   const hint=create('div','cm-mobile-rotate');hint.setAttribute('role','status');
+   const text=create('span','','Girá el celular para disfrutar en horizontal.');
+   const button=create('button','','Pantalla completa');button.type='button';button.onclick=()=>{if(!expanded(screen))toggleFull(screen);else requestLandscape(screen)};
+   hint.append(text,button);screen.append(hint);mobileHint=hint;
+  }
+  if(expanded(screen)){requestLandscape(screen);return}
+  if(navigator.userActivation?.isActive===true)toggleFull(screen);
+ }
+ if(phoneBrowser){
+  const style=create('style');style.textContent=
+   '.cm-phone-browser-view>.cm-mobile-rotate{position:absolute;z-index:14;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 12px;padding:9px 12px;border:1px solid #b89a61;border-radius:10px;background:#141a21eb;color:#fff;font:600 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none}.cm-phone-browser-view>.cm-mobile-rotate button{pointer-events:auto;color:#fff;background:transparent;border:1px solid #b89a61;border-radius:999px;padding:6px 10px;font:600 12px system-ui}.cm-phone-browser-view.cm-pilot-expanded>.cm-mobile-rotate button{display:none}@media(orientation:landscape){.cm-phone-browser-view>.cm-mobile-rotate{display:none}}';
+  document.head.append(style);window.addEventListener('pagehide',()=>{if(mobileScreen)unlockOrientation(mobileScreen)});
+ }
  function nativeFull(){return document.fullscreenElement||document.webkitFullscreenElement||null}
  function expanded(screen){return nativeFull()===screen||screen.classList.contains('cm-pilot-theater')}
  function fullSync(screen){
   const f=full.get(screen);if(!f)return;
   const on=expanded(screen),changed=screen.classList.contains('cm-pilot-expanded')!==on;screen.classList.toggle('cm-pilot-expanded',on);if(changed)screen.dispatchEvent(new CustomEvent('cinemate:viewportchange',{bubbles:true}));
   f.button.textContent=on?'Salir de pantalla completa':'⛶ Pantalla completa';f.button.setAttribute('aria-pressed',String(on));
-  if(on&&!screen.contains(f.exit))screen.append(f.exit);if(!on)f.exit.remove();
+  if(on&&!screen.contains(f.exit))screen.append(f.exit);if(!on)f.exit.remove();if(changed)mobileFullChanged(screen,on);else if(on&&nativeFull()===screen)requestLandscape(screen);
  }
  function theater(screen,on){screen.classList.toggle('cm-pilot-theater',on);document.documentElement.classList.toggle('cm-continuity-theater-open',on);fullSync(screen)}
  async function toggleFull(screen){
@@ -40,7 +72,7 @@
   const fixedHead=screen.closest('#player')?.querySelector('.cm-fixed-movie-head');const target=fixedHead||tools;if(target&&f.button.parentNode!==target)target.append(f.button);fullSync(screen);
  }
  function closeFull(screen){
-  const f=full.get(screen);if(!f)return;
+  mobileLeave(screen);const f=full.get(screen);if(!f)return;
   if(screen.classList.contains('cm-pilot-theater'))theater(screen,false);
   if(nativeFull()===screen){try{Promise.resolve((document.exitFullscreen||document.webkitExitFullscreen)?.call(document)).catch(()=>{})}catch(_){}}
   document.removeEventListener('fullscreenchange',f.sync);document.removeEventListener('webkitfullscreenchange',f.sync);document.removeEventListener('keydown',f.escape);
@@ -162,7 +194,7 @@
   states.set(screen,{stop:()=>tools.remove()});
   return message=>{status.textContent=message;status.hidden=!message};
  }
- window.CineMATEContinuity={prepare,attach,reset,expanded,resolveList,prepareList,attachUntracked,ensureFull,ownFullscreen};
+ window.CineMATEContinuity={prepare,attach,reset,expanded,resolveList,prepareList,attachUntracked,ensureFull,ownFullscreen,mobileEnter,phoneBrowser};
 })();
 
 
@@ -268,8 +300,10 @@
   const candidates=[...document.querySelectorAll('body.cinema #player:not([hidden]) #screen,body.cinema .collection-screen:not([hidden])')];
   const screen=candidates.find(s=>!s.hidden&&!s.closest('[hidden]')&&(s.querySelector(':scope > iframe,:scope > video')||(document.body.classList.contains('film-detail')&&s.id==='screen'&&s.querySelector(':scope > .player-cover'))));
   if(!screen){if(active)clean();return}
-  if(active!==screen){clean();active=screen;panel=screen.closest('#player');root.classList.add('cm-view-lock');if(panel)panel.classList.add('cm-view-panel');else screen.classList.add('cm-view-collection')}
+  const changed=active!==screen;
+  if(changed){clean();active=screen;panel=screen.closest('#player');root.classList.add('cm-view-lock');if(panel)panel.classList.add('cm-view-panel');else screen.classList.add('cm-view-collection')}
   if(!panel)collectionTools(screen);
+  if(changed)window.CineMATEContinuity?.mobileEnter(screen);
  }
  function schedule(){if(!queued){queued=true;queueMicrotask(sync)}}
  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
