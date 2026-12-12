@@ -120,10 +120,10 @@ def main():
     candidates=[m for m in films if m['id'] not in verified and m['id'] not in outcomes and (m['id'] in seeds or YT.fullmatch(m.get('poster') or '') or LOW_TM.fullmatch(m.get('poster') or '') or not m.get('poster') or 'encrypted-tbn' in (m.get('poster') or ''))]
     candidates.sort(key=lambda m:m['id'] not in seeds)
     # Limit each run to a bounded batch; scheduled runs continue from saved report.
-    candidates=candidates[:240]
-    with cf.ThreadPoolExecutor(max_workers=8 if TOKEN else 12) as pool:
-        for i in range(0,len(candidates),24):
-            batch=candidates[i:i+24]
+    candidates=candidates[:1000]
+    with cf.ThreadPoolExecutor(max_workers=12 if TOKEN else 24) as pool:
+        for i in range(0,len(candidates),48):
+            batch=candidates[i:i+48]
             results=pool.map(lambda m:check(m,seeds.get(m['id'])),batch)
             for m,(result,reason) in zip(batch,results):
                 if len(verified)>=TARGET:break
@@ -139,7 +139,7 @@ def main():
                     m['posterFallbacks']=list(dict.fromkeys(filter(None,[*(m.get('posterFallbacks') or []),old])))
                 verified[mid]={**result,'title':m['title'],'year':m.get('year'),'previous':previous,'method':reason}
             if len(verified)>=TARGET: break
-    report.update({'target':TARGET,'verified_count':len(verified),'poster_count':sum(x['type']=='poster' for x in verified.values()),'thumbnail_count':sum(x['type']=='thumbnail' for x in verified.values()),'verified':verified,'outcomes':outcomes,'last_check':dt.datetime.now(dt.timezone.utc).isoformat(),'status':'milestone_reached' if len(verified)>=TARGET else 'scanning' if any(m['id'] not in verified and m['id'] not in outcomes for m in candidates) or len(candidates)==240 else 'sources_exhausted','tmdb_configured':bool(TOKEN)})
+    report.update({'target':TARGET,'verified_count':len(verified),'poster_count':sum(x['type']=='poster' for x in verified.values()),'thumbnail_count':sum(x['type']=='thumbnail' for x in verified.values()),'verified':verified,'outcomes':outcomes,'last_check':dt.datetime.now(dt.timezone.utc).isoformat(),'status':'milestone_reached' if len(verified)>=TARGET else 'scanning' if any(m['id'] not in verified and m['id'] not in outcomes for m in candidates) or len(candidates)==1000 else 'sources_exhausted','tmdb_configured':bool(TOKEN)})
     CAT.write_text(raw[:found.start(1)]+json.dumps(films,ensure_ascii=False,indent=2)+raw[found.end(1):],encoding='utf-8')
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:report[k] for k in ['status','verified_count','poster_count','thumbnail_count','tmdb_configured']},ensure_ascii=False))
