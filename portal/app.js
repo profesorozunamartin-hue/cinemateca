@@ -33,19 +33,20 @@ function nextContinuityFilm(m){
 }
 function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const screen=$('screen'),n=el(p.type);n.title=m.title;
- let readyTimer,holdTimer,removeTimer,started=false;
+ let readyTimer,holdTimer,removeTimer,started=false,watcher=null;
+ const cancel=()=>{clearTimeout(readyTimer);clearTimeout(holdTimer);clearTimeout(removeTimer);watcher?.disconnect();watcher=null};
  const clickedAt=Date.now();
  const active=()=>cover&&cover.parentNode===screen&&n.parentNode===screen;
  function reveal(){
   if(started)return;started=true;clearTimeout(readyTimer);
-  if(!active())return;
+  if(!active()){cancel();return;}
   holdTimer=setTimeout(()=>{
    if(!active())return;
    cover.classList.add('player-cover-fading');
    cover.setAttribute('aria-hidden','true');cover.inert=true;
    const fade=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:COVER_FADE_MS;
-   removeTimer=setTimeout(()=>{if(active())cover.remove()},fade);
-  },Math.max(COVER_HOLD_MS,3000-(Date.now()-clickedAt)));
+   removeTimer=setTimeout(()=>{if(active())cover.remove();cancel()},fade);
+  },Math.max(0,COVER_HOLD_MS-(Date.now()-clickedAt)));
  }
  if(cover){
   cover.classList.add('player-cover-transition');
@@ -54,6 +55,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   const loading=cover.querySelector('.player-cover-loading');
   if(loading)loading.hidden=false;
   n.addEventListener(p.type==='iframe'?'load':'playing',reveal,{once:true});
+  n.addEventListener('error',reveal,{once:true});
  }
  if(p.type==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy=m.provider==='youtube'?'strict-origin-when-cross-origin':'no-referrer';
   // The official embed may require a second click; iframe load does not prove playback.
@@ -62,9 +64,9 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const continuation=window.CineMATEContinuity,trackable=Boolean(continuation?.prepare(n));
  // Fullscreen belongs to CineMATE so its overlays remain in the same document.
  if(p.type==='iframe')continuation?.ownFullscreen(n);
- if(cover){screen.prepend(n);readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS)}else screen.replaceChildren(n);
+ if(cover){screen.prepend(n);if(!started)readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS);watcher=new MutationObserver(()=>{if(!active())cancel()});watcher.observe(screen,{childList:true})}else screen.replaceChildren(n);
  rememberContinuity(m);
- if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
+ if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,onRetry:()=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,offset,false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
  if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
  window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));

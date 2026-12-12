@@ -71,7 +71,7 @@
   function go(){const n=candidate();if(alive&&n){ended=true;hide();options.onNext(n)}}
   function updateManual(){manual.disabled=!candidate()}
   function show(mode,seconds){
-   const n=candidate();if(dismissed||(!n&&(mode==='preview'||!options.orderedQueue))){hide();return;}
+   const n=candidate();if(dismissed||(!n&&(mode==='preview'||(mode!=='error'&&!options.orderedQueue)))){hide();return;}
    const msg=mode==='preview'?'En '+Math.max(1,seconds)+' s':mode==='error'?'Elegí cómo continuar.':n?'Listo para reproducir':'';
    if(panel?.dataset.mode===mode){if(status&&status.textContent!==msg)status.textContent=msg;return}
    hide();panel=create('section','cm-next-episode');panel.dataset.mode=mode;panel.setAttribute('aria-label','A continuación');
@@ -109,9 +109,9 @@
   }else{
    loadYT();const started=Date.now();
    function connect(){
-    if(!alive||!media.isConnected)return;
+    if(!alive||ended||!media.isConnected)return;
     if(!window.YT?.Player){if(Date.now()-started<15000)wait=setTimeout(connect,250);return}
-    try{yt=new window.YT.Player(media.id,{events:{onReady:e=>{if(!alive)return;poll=setInterval(()=>tick(e.target),500);if(options.playOnReady){try{e.target.playVideo()}catch(_){}}},onStateChange:e=>{if(!alive)return;if(e.data===0)finish();else tick(e.target)},onError:()=>finish(true)}})}catch(_){}
+    try{yt=new window.YT.Player(media.id,{events:{onReady:e=>{if(!alive||ended||!media.isConnected)return;clearInterval(poll);poll=setInterval(()=>tick(e.target),500);if(options.playOnReady){try{e.target.playVideo()}catch(_){}}},onStateChange:e=>{if(!alive||ended||!media.isConnected)return;if(e.data===0)finish();else tick(e.target)},onError:()=>{if(media.isConnected)finish(true)}}})}catch(_){}
    }connect();
   }
   fullSync(screen);
@@ -119,13 +119,13 @@
  function resolveList(screen,frame,playlist,index,onResolved,onUnavailable){
   loadYT();let live=true,player=null,timer=null,wait=null,observer=null;
   const start=Date.now(),stop=()=>{live=false;clearInterval(timer);clearTimeout(wait);observer?.disconnect()};
-  function fallback(){if(!live)return;stop();onUnavailable?.();try{if(player){player.playVideoAt(index);return}}catch(_){}if(frame.isConnected){const u=new URL(frame.src);u.searchParams.set('autoplay','1');frame.src=u.href}}
+  function fallback(){if(!live)return;stop();if(!frame.isConnected)return;onUnavailable?.();try{if(player){player.playVideoAt(index);return}}catch(_){}if(frame.isConnected){const u=new URL(frame.src);u.searchParams.set('autoplay','1');frame.src=u.href}}
   function check(target){if(!live||!frame.isConnected)return;try{const values=target.getPlaylist();if(Array.isArray(values)&&values.length&&videoId(values[index])){stop();onResolved(values)}}catch(_){}}
   observer=new MutationObserver(()=>{if(!frame.isConnected)stop()});observer.observe(screen,{childList:true});
   function connect(){
    if(!live||!frame.isConnected)return;
    if(!window.YT?.Player){if(Date.now()-start<10000)wait=setTimeout(connect,250);else fallback();return}
-   try{player=new window.YT.Player(frame.id,{events:{onReady:e=>{if(!live)return;check(e.target);if(!live)return;try{e.target.cuePlaylist({listType:'playlist',list:playlist,index})}catch(_){}timer=setInterval(()=>check(e.target),300)},onStateChange:e=>check(e.target),onError:()=>fallback()}});wait=setTimeout(fallback,7000)}catch(_){fallback()}
+   try{player=new window.YT.Player(frame.id,{events:{onReady:e=>{if(!live||!frame.isConnected)return;check(e.target);if(!live)return;try{e.target.cuePlaylist({listType:'playlist',list:playlist,index})}catch(_){}clearInterval(timer);timer=setInterval(()=>check(e.target),300)},onStateChange:e=>check(e.target),onError:()=>fallback()}});wait=setTimeout(fallback,7000)}catch(_){fallback()}
   }connect();return stop;
  }
  function prepareList(frame){const u=new URL(frame.src);u.searchParams.set('enablejsapi','1');u.searchParams.set('origin',location.origin);u.searchParams.set('autoplay','0');frame.src=u.href;frame.id='cm-continuity-list-'+(++serial)}
@@ -285,14 +285,15 @@
  `;
  document.head.append(style);
  const selector='#player:not([hidden]) #screen,.collection-screen:not([hidden])';
- let screen=null,media=null,banner=null,timer=0,queued=false,initialShown=false;
+ let screen=null,media=null,banner=null,timer=0,queued=false,initialShown=false,visibleUntil=0;
  function covered(){return !!screen?.querySelector(':scope > .player-cover:not(.player-cover-fading):not(.cm-episode-mask),:scope > .cm-episode-mask:not(.cm-episode-mask-leaving)')}
  function initial(){if(!initialShown&&screen&&banner&&!covered()){initialShown=true;show()}}
- function hide(){clearTimeout(timer);timer=0;banner?.classList.remove('is-visible')}
+ function hide(){clearTimeout(timer);timer=0;visibleUntil=0;banner?.classList.remove('is-visible')}
+ function expire(){timer=0;const remaining=visibleUntil-Date.now();if(remaining>0){timer=setTimeout(expire,remaining);return}hide()}
  function show(){
   if(!screen?.isConnected||!media?.isConnected||!banner?.isConnected||screen.closest('[hidden]')||document.hidden)return;
   if(covered())return;
-  banner.classList.add('is-visible');clearTimeout(timer);timer=setTimeout(hide,5000);
+  banner.classList.add('is-visible');visibleUntil=Date.now()+5000;if(!timer)timer=setTimeout(expire,5000);
  }
  function detach(){hide();media?.removeEventListener('pointerenter',show);screen?.removeEventListener('pointerenter',show);banner?.remove();screen=media=banner=null;initialShown=false}
  function provider(m){try{return m.tagName==='IFRAME'&&['www.youtube.com','www.youtube-nocookie.com','youtube.com'].includes(new URL(m.src).hostname)?'youtube':'other'}catch(_){return 'other'}}

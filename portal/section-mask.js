@@ -23,12 +23,12 @@
   loading.append(dots);loading.setAttribute('role','status');
   const info=node('div','player-cover-details');info.append(node('h3','',title));
   cover.append(mate,brand,loading,info);
-  let done=false,timeout;
-  const release=()=>{if(done)return;done=true;clearTimeout(timeout);frame.removeEventListener('load',release);frame.removeEventListener('error',release);if(active.get(screen)===release)active.delete(screen);cover.classList.add('cm-episode-mask-leaving');if(reduced())cover.remove();else setTimeout(()=>cover.remove(),280)};
+  let done=false,timeout,watcher=null;
+  const release=()=>{if(done)return;done=true;clearTimeout(timeout);watcher?.disconnect();frame.removeEventListener('load',release);frame.removeEventListener('error',release);if(active.get(screen)===release)active.delete(screen);cover.classList.add('cm-episode-mask-leaving');if(reduced())cover.remove();else setTimeout(()=>cover.remove(),280)};
   active.set(screen,release);
   frame.addEventListener('load',release,{once:true});frame.addEventListener('error',release,{once:true});
   screen.classList.add('cm-masked-screen');screen.replaceChildren(frame,cover);
-  timeout=setTimeout(release,6000);
+  watcher=new MutationObserver(()=>{if(!frame.isConnected)release()});watcher.observe(screen,{childList:true});if(!done)timeout=setTimeout(release,6000);
   return release;
  }
  window.CineMATEMask={hide,playback};
