@@ -3,6 +3,7 @@
  const src='/cinemate-intro.mp4?v=2';
  const home=()=>['/','/index.html'].includes(location.pathname)&&!location.search&&!document.body.classList.contains('film-detail')&&(!location.hash||location.hash==='#hero');
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const desktop=()=>matchMedia('(any-pointer: fine)').matches;
  let active=false;
  const css=document.createElement('style');
  css.textContent=`
@@ -19,13 +20,20 @@
  body.cm-intro-active{overflow:hidden!important}
  body.cm-intro-shown #startupSplash{display:none!important}
  @keyframes cm-intro-flash{0%{transform:scaleX(1);opacity:0}30%{transform:scaleX(.85);opacity:1}100%{transform:scaleX(0);opacity:0}}
- @media(prefers-reduced-motion:reduce){.cm-intro-overlay,.cm-intro-overlay video{transition:none}.cm-intro-overlay.cm-collapse .cm-intro-line{animation:none}}
+ @media(prefers-reduced-motion:reduce){.cm-intro-overlay:not(.cm-intro-desktop),.cm-intro-overlay:not(.cm-intro-desktop) video{transition:none}.cm-intro-overlay:not(.cm-intro-desktop).cm-collapse .cm-intro-line{animation:none}}
+ /* The requested cinematic shutdown remains visible on desktop, independently of the video layer. */
+ .cm-intro-desktop.cm-collapse{background:#101114}
+ .cm-intro-desktop video{transform-origin:center;will-change:transform,opacity}
+ .cm-intro-desktop .cm-intro-line{z-index:3;height:3px;transform-origin:center;will-change:transform,opacity}
+ .cm-intro-desktop.cm-collapse .cm-intro-line{animation:cm-intro-desktop-flash .72s ease-in-out both}
+ @keyframes cm-intro-desktop-flash{0%{transform:scaleX(1);opacity:0}20%{transform:scaleX(1);opacity:1}48%{transform:scaleX(.85);opacity:1}100%{transform:scaleX(0);opacity:0}}
  `;
  document.head.append(css);
  function play(manual=false){
   if(active||!home())return;
   active=true;
-  const overlay=document.createElement('div');overlay.className='cm-intro-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Presentación de CineMATE');
+  const isDesktop=desktop();
+  const overlay=document.createElement('div');overlay.className='cm-intro-overlay'+(isDesktop?' cm-intro-desktop':'');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Presentación de CineMATE');
   const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.defaultMuted=false;v.muted=false;v.setAttribute('playsinline','');v.setAttribute('disablepictureinpicture','');v.tabIndex=-1;
   const line=document.createElement('div');line.className='cm-intro-line';line.setAttribute('aria-hidden','true');
   const skip=document.createElement('button');skip.type='button';skip.className='cm-intro-skip';skip.textContent='Omitir';
@@ -34,7 +42,7 @@
   document.body.classList.add('cm-intro-active','cm-intro-shown');
   let ended=false,started=false,hardTimer;
   const focus=document.activeElement;
-  const end=animate=>{if(ended)return;ended=true;clearTimeout(startTimer);clearTimeout(hardTimer);v.pause();document.removeEventListener('keydown',escape,true);if(animate&&!reduced()){overlay.classList.add('cm-collapse');setTimeout(()=>overlay.classList.add('cm-out'),450);setTimeout(remove,800)}else remove()};
+  const end=animate=>{if(ended)return;ended=true;clearTimeout(startTimer);clearTimeout(hardTimer);v.pause();document.removeEventListener('keydown',escape,true);if(animate&&(isDesktop||!reduced())){overlay.classList.add('cm-collapse');const fadeAt=isDesktop?740:450;setTimeout(()=>overlay.classList.add('cm-out'),fadeAt);setTimeout(remove,isDesktop?1080:800)}else remove()};
   function remove(){overlay.remove();v.removeAttribute('src');v.load();document.body.classList.remove('cm-intro-active');active=false;if(manual&&focus?.isConnected)focus.focus({preventScroll:true})}
   const escape=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();end(false)}};
   document.addEventListener('keydown',escape,true);
