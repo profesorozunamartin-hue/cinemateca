@@ -152,7 +152,7 @@ async function driveLoopPlay(c,token){
     const frame=el('iframe');frame.title=centralTitle;frame.src='https://drive.google.com/file/d/'+encodeURIComponent(ep.id)+'/preview?autoplay=1';
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const advance=()=>{if(token!==generation||!power||selected!==c)return;angelIndex=(angelIndex+1)%angelQueue.length;write('cm-angel-index',angelIndex);start()};
-    frame.addEventListener('load',()=>{if(token!==generation||!media.contains(frame))return;clearTimeout(playerTimer);loading.hidden=true;cover.hidden=true;error.hidden=true;updateBar();showRemote();linearTimer=setTimeout(advance,45*60*1000)},{once:true});
+    frame.addEventListener('load',()=>{if(token!==generation||!media.contains(frame))return;success(token,true);linearTimer=setTimeout(advance,45*60*1000)},{once:true});
     frame.addEventListener('error',()=>{if(token===generation){clearTimeout(playerTimer);linearTimer=setTimeout(advance,3000)}},{once:true});
     media.append(frame);updateBar();
     timeLimit(token,c,advance);
