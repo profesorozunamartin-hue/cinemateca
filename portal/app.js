@@ -114,14 +114,17 @@ function seriesSearchCard(s){
  details.append(el('h3',s.title),el('p',[s.year,s.country,s.genre,s.seasonCount?s.seasonCount+' temporadas':s.count+' episodios'].filter(Boolean).join(' · ')));
  card.append(poster,details);return card;
 }
+const seriesTextCache=new WeakMap(),collectionTextCache=new WeakMap();
+function cachedSearchText(cache,item,values){let entry=cache.get(item);if(!entry){entry={title:searchText(item.title),text:searchText(values().filter(Boolean).join(' '))};cache.set(item,entry)}return entry}
 function renderSeriesSearch(q){
  const section=$('seriesMatches'),grid=$('seriesSearchGrid'),note=$('seriesSearchNotice');
  const enabled=searchType==='todo'||searchType==='series';
  grid.replaceChildren();note.replaceChildren();section.hidden=!enabled;if(!enabled)return 0;
  loadSearchSeries();
- const terms=searchText(q).split(/\s+/).filter(Boolean);
- const rank=s=>{const title=searchText(s.title),query=searchText(q);return title===query?0:title.startsWith(query)?1:title.includes(query)?2:3};
- let list=searchableSeries.filter(s=>terms.every(t=>searchText([s.title,s.seasonSearch,s.year,s.genre,s.country,s.publisher].filter(Boolean).join(' ')).includes(t)));
+ const query=searchText(q),terms=query.split(/\s+/).filter(Boolean);
+ const indexed=s=>cachedSearchText(seriesTextCache,s,()=>[s.title,s.seasonSearch,s.year,s.genre,s.country,s.publisher]);
+ const rank=s=>{const title=indexed(s).title;return title===query?0:title.startsWith(query)?1:title.includes(query)?2:3};
+ let list=searchableSeries.filter(s=>terms.every(t=>indexed(s).text.includes(t)));
  list.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title,'es'));
  if(!q&&searchType==='todo')list=list.slice(0,12);
  if(seriesSearchState==='loading')note.textContent='Cargando series…';
@@ -444,7 +447,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+title);next.setAttribute('aria-label','Siguiente: '+title);
  function update(){const max=rail.scrollWidth-rail.clientWidth;prev.hidden=rail.scrollLeft<=2;next.hidden=max<=2||rail.scrollLeft>=max-2}
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
- prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});
+ prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);let arrowFrame=0;rail.addEventListener('scroll',()=>{if(!arrowFrame)arrowFrame=requestAnimationFrame(()=>{arrowFrame=0;if(rail.isConnected)update()})},{passive:true});
  
  head.append(heading,actions);
  // Only the first shelf builds its cards immediately. The others reserve one
@@ -682,8 +685,9 @@ function renderCollectionSearch(q){
   grid.replaceChildren();note.replaceChildren();
   const enabled=searchType==='todo'||searchType===type;
   section.hidden=!enabled;if(!enabled)continue;
-  const rank=s=>{const title=searchText(s.title);return title===query?0:title.startsWith(query)?1:title.includes(query)?2:3};
-  let list=homeCollectionData.items.filter(s=>s.section===type&&terms.every(t=>searchText([s.title,s.year,s.genre,s.originalGenre,s.network,s.publisher,s.synopsis,s.director,...(s.episodes||[]).map(e=>e?.title)].filter(Boolean).join(' ')).includes(t)));
+  const indexed=s=>cachedSearchText(collectionTextCache,s,()=>[s.title,s.year,s.genre,s.originalGenre,s.network,s.publisher,s.synopsis,s.director,...(s.episodes||[]).map(e=>e?.title)]);
+  const rank=s=>{const title=indexed(s).title;return title===query?0:title.startsWith(query)?1:title.includes(query)?2:3};
+  let list=homeCollectionData.items.filter(s=>s.section===type&&terms.every(t=>indexed(s).text.includes(t)));
   list.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title,'es'));
   if(!q&&searchType==='todo')list=list.slice(0,12);
   if(homeCollectionState==='loading')note.textContent='Cargando '+label.toLowerCase()+'…';
@@ -722,7 +726,7 @@ function renderSearch(){
   $('retry').hidden=true;$('catalogState').hidden=total>0||seriesLoading||collectionsPending||(includeSeries&&seriesSearchState==='error');
   $('status').textContent=total?'':q?'No encontramos coincidencias. Probá con otro nombre o título.':searchType==='actores'?'Todavía no hay repartos disponibles.':searchType==='series'?'No hay series disponibles.':includeCollections?'No hay títulos disponibles.':'No hay películas disponibles.';
  }
- for(const m of list)grid.append(filmCard(m));
+ if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,list,filmCard,{visible:()=>!$('searchPanel').hidden});else{const fragment=document.createDocumentFragment();for(const m of list)fragment.append(filmCard(m));grid.append(fragment)}
 }
 function render(){
  window.CineMATECatalogScroll?.stop($('grid'));
@@ -1013,6 +1017,7 @@ function genres(){
 }
 function closeGenreMenu(){ $('genreMenu').hidden=true;$('genreToggle').setAttribute('aria-expanded','false') }
 function setSearchOpen(open,focus=true){
+ if(!open)clearTimeout(searchInputTimer);
  const wasOpen=!$('searchPanel').hidden;
  $('searchPanel').hidden=!open;
  document.body.classList.toggle('cm-search-view',open);
@@ -1033,10 +1038,13 @@ $('searchToggle').onclick=()=>{
  restoreCatalog(null);history.pushState(null,'',searchUrl());syncSearchRoute(true);window.scrollTo({top:0,behavior:'instant'});
 };
 function runSearch(){
+ clearTimeout(searchInputTimer);
  if($('searchPanel').hidden)return;
  selectedGenre='';history.replaceState(null,'',searchUrl($('search').value,searchType));render();
 }
-$('search').addEventListener('input',runSearch);
+let searchInputTimer=0;
+$('search').addEventListener('input',e=>{clearTimeout(searchInputTimer);if(!e.isComposing)searchInputTimer=setTimeout(runSearch,120)});
+$('search').addEventListener('compositionend',()=>{clearTimeout(searchInputTimer);searchInputTimer=setTimeout(runSearch,120)});
 $('search').addEventListener('search',runSearch);
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch()}});
 $('searchTypes').addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(!b||!searchTypes.includes(b.dataset.type))return;searchType=b.dataset.type;runSearch()});
