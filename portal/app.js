@@ -950,7 +950,13 @@ async function feature(){
  const version=++heroSelectionVersion;stopHero();controls.hidden=true;hero.dataset.state='loading';
  const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||m.collectionPath),movies.length+2);
  // Prioritize local wide artwork, but never skip the resolution verification.
- const candidates=[...pool.filter(m=>localOpeningArt(m)?.wide),...pool.filter(m=>!localOpeningArt(m)?.wide)].slice(0,48);
+ const groups=new Map();
+ const patterns=randomSample([/accion|aventura/,/comedia/,/drama|romance/,/terror|suspenso|thriller/,/ciencia ficcion/,/cine argentino/,/cine negro|noir/,/western|oeste/,/familiar|animacion|infantil/,/documental/,/musical/,/fantasia/,/belic/],13);
+ for(const m of pool){const genres=movieGenres(m).map(genreKey).join(' ');const matches=patterns.map((p,i)=>p.test(genres)?i:-1).filter(i=>i>=0);const key=matches.length?matches.reduce((a,b)=>(groups.get(a)?.length||0)<=(groups.get(b)?.length||0)?a:b):patterns.length; if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m)}
+ for(const list of groups.values())list.sort((a,b)=>Number(!!localOpeningArt(b)?.wide)-Number(!!localOpeningArt(a)?.wide));
+ const queues=randomSample([...groups.values()],groups.size),candidates=[];
+ while(candidates.length<48&&queues.some(q=>q.length)){for(const q of queues){if(q.length&&candidates.length<48)candidates.push(q.shift())}}
+
  let cursor=0,accepted=0;
  function accept(picked){
   if(!picked||version!==heroSelectionVersion||accepted>=HERO_LIMIT)return;
