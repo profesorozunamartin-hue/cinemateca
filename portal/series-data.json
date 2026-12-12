@@ -57197,6 +57197,732 @@
           "title": "Episodio 12"
         }
       ]
+    },
+    {
+      "slug": "el-zorro-1957-temporada-1",
+      "title": "El Zorro (1957) — Temporada 1",
+      "year": 1957,
+      "genre": "Aventura · Acción · Western",
+      "publisher": "ABC / Walt Disney Productions",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/20/50956.jpg",
+      "synopsis": "Don Diego de la Vega adopta la identidad secreta del Zorro para defender a los habitantes de la California española de los abusos de las autoridades. Junto a su fiel Bernardo y su caballo Tornado, combate las injusticias sin revelar su verdadero nombre.",
+      "season": 1,
+      "count": 24,
+      "totalEpisodes": 39,
+      "episodes": [
+        {
+          "id": "1VxQxHSrhpCaD1ekjxZfBeFwdZiaYMJQD",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Presenting Senor Zorro"
+        },
+        {
+          "id": "1zHxRK62knB_We6uBZsNOm2F_OjEtmFT3",
+          "sourceSeason": 1,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Zorro's Secret Passage"
+        },
+        {
+          "id": "1cGzwak3n_mOJZ_ymVXh7RMDRR3zhaTbf",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3 · Zorro Rides to the Mission"
+        },
+        {
+          "id": "1WOP5kyNBHCVgsl26zyPYbvh3uYX7_OzU",
+          "sourceSeason": 1,
+          "sourceNumber": 5,
+          "number": 5,
+          "title": "Episodio 5 · Zorro's Romance"
+        },
+        {
+          "id": "1KwAirKejkTz7X67FH6B3uAmIOaOfCQ69",
+          "sourceSeason": 1,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6 · Zorro Saves a Friend"
+        },
+        {
+          "id": "1ezsf6OUYuNM8bFnLYO-Pad1x4pRUzDxk",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · Zorro's Ride into Terror"
+        },
+        {
+          "id": "1vMqg5HfjQLwYUceaT28NuovkBsccg9-D",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · A Fair Trial"
+        },
+        {
+          "id": "12J3q_ctOh_g7HYP8yqu4cne7PXGOpc48",
+          "sourceSeason": 1,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · Double Trouble for Zorro"
+        },
+        {
+          "id": "17rfHMV4PGSdmt70CGXASUFvx0t3FE6yc",
+          "sourceSeason": 1,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14 · Shadow of Doubt"
+        },
+        {
+          "id": "1XRfndV420sORgFUHQYS562REHn9rUhwx",
+          "sourceSeason": 1,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15 · Garcia Stands Accused"
+        },
+        {
+          "id": "1dyk_kXchS5UceLJVZKUkxX_l4gmzjtFt",
+          "sourceSeason": 1,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · Slaves of the Eagle"
+        },
+        {
+          "id": "1cE9zfZliJ4uqYvfGTxa7MIaoSNYVzJWx",
+          "sourceSeason": 1,
+          "sourceNumber": 17,
+          "number": 17,
+          "title": "Episodio 17 · Sweet Face of Danger"
+        },
+        {
+          "id": "1-jnZc7pDOhnrAvg3anhD0H6pZFcls3Wj",
+          "sourceSeason": 1,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18 · Zorro Fights His Father"
+        },
+        {
+          "id": "1VZ4QYsp59PfVAioPlyXXJxJegGX2P8i7",
+          "sourceSeason": 1,
+          "sourceNumber": 19,
+          "number": 19,
+          "title": "Episodio 19 · Death Stacks the Deck"
+        },
+        {
+          "id": "1pqVm02kYc8nhRdwsKt3IL9IFbq0re5Zy",
+          "sourceSeason": 1,
+          "sourceNumber": 20,
+          "number": 20,
+          "title": "Episodio 20 · Agent Of The Eagle"
+        },
+        {
+          "id": "1Bo7fCMQ2XQF-mvxzzEuTG0sDLmMmzJwM",
+          "sourceSeason": 1,
+          "sourceNumber": 21,
+          "number": 21,
+          "title": "Episodio 21 · Zorro Springs a Trap"
+        },
+        {
+          "id": "1BiYggWYkPCZUVdQa0ylNoh0zB_8LWjZa",
+          "sourceSeason": 1,
+          "sourceNumber": 26,
+          "number": 26,
+          "title": "Episodio 26 · Adios, Senor Magistrado"
+        },
+        {
+          "id": "1kh2D5g8qNxIW-DxG6hvj2926g3VPg-rR",
+          "sourceSeason": 1,
+          "sourceNumber": 30,
+          "number": 30,
+          "title": "Episodio 30 · Zorro Lights a Fuse"
+        },
+        {
+          "id": "1U9aWSf9NNuyljUR8TpG6D3Ag_he60rLr",
+          "sourceSeason": 1,
+          "sourceNumber": 31,
+          "number": 31,
+          "title": "Episodio 31 · The Man with the Whip"
+        },
+        {
+          "id": "1dSdipQhRa-SbtjYfeNgJoZKSaatfYAO0",
+          "sourceSeason": 1,
+          "sourceNumber": 32,
+          "number": 32,
+          "title": "Episodio 32 · The Cross of the Andes"
+        },
+        {
+          "id": "1oWdg5uZCfbu61u7FmrGQfqjph0noFSGQ",
+          "sourceSeason": 1,
+          "sourceNumber": 34,
+          "number": 34,
+          "title": "Episodio 34 · The Well of Death"
+        },
+        {
+          "id": "1hU37eEbLkSlu87519v3oubVMiq2FUkq8",
+          "sourceSeason": 1,
+          "sourceNumber": 35,
+          "number": 35,
+          "title": "Episodio 35 · The Tightening Noose"
+        },
+        {
+          "id": "1ZtWdBQh7hiGvuWqWjjT-G454NI0SDutC",
+          "sourceSeason": 1,
+          "sourceNumber": 36,
+          "number": 36,
+          "title": "Episodio 36 · The Sergeant Regrets"
+        },
+        {
+          "id": "1GATI_LzfoDh0TVM2v0ZUoeGVYo0i0C7w",
+          "sourceSeason": 1,
+          "sourceNumber": 39,
+          "number": 39,
+          "title": "Episodio 39 · The Eagle's Flight"
+        }
+      ]
+    },
+    {
+      "slug": "el-zorro-1957-temporada-2",
+      "title": "El Zorro (1957) — Temporada 2",
+      "year": 1957,
+      "genre": "Aventura · Acción · Western",
+      "publisher": "ABC / Walt Disney Productions",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/20/50956.jpg",
+      "synopsis": "Don Diego de la Vega adopta la identidad secreta del Zorro para defender a los habitantes de la California española de los abusos de las autoridades. Junto a su fiel Bernardo y su caballo Tornado, combate las injusticias sin revelar su verdadero nombre.",
+      "season": 2,
+      "count": 18,
+      "totalEpisodes": 39,
+      "episodes": [
+        {
+          "id": "1ZNu9byPEG699pyettvu4YnPN82Npz9dv",
+          "sourceSeason": 2,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Welcome to Monterey"
+        },
+        {
+          "id": "1fXWtKxnjd9x_lO8-Xt-vegmjQDOosdGS",
+          "sourceSeason": 2,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Zorro Rides Alone"
+        },
+        {
+          "id": "1TQjRL9Lb8t0Pe-xPtCcnQrpRRKSAP4NB",
+          "sourceSeason": 2,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7 · An Eye for an Eye"
+        },
+        {
+          "id": "1tsCPIrZ99tz4_zFYL62N7nm_iWi_FNQa",
+          "sourceSeason": 2,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · Zorro and the Flag of Truce"
+        },
+        {
+          "id": "1QJ7rFiCscFOceHPxgD3K7ykEpgLbhzkE",
+          "sourceSeason": 2,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14 · The Runaways"
+        },
+        {
+          "id": "1rBP_pdstcfbWF9a3WS3isKNc6qZyKL1a",
+          "sourceSeason": 2,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · The Gay Caballero"
+        },
+        {
+          "id": "1JjnE-SuocRvuwfuSV3HRSz8YmJn7Mikh",
+          "sourceSeason": 2,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18 · Zorro Versus Cupid"
+        },
+        {
+          "id": "1s4qJqrBXg0bLFK6TI_IlNV-StPtaWeIZ",
+          "sourceSeason": 2,
+          "sourceNumber": 22,
+          "number": 22,
+          "title": "Episodio 22 · Please Believe Me"
+        },
+        {
+          "id": "1f4moMxBJnUrFzn259xLJIMn4hmcg3rq2",
+          "sourceSeason": 2,
+          "sourceNumber": 23,
+          "number": 23,
+          "title": "Episodio 23 · The Brooch"
+        },
+        {
+          "id": "18VSXnntJCgfbnHflPQOUgIpQTv63e6wm",
+          "sourceSeason": 2,
+          "sourceNumber": 24,
+          "number": 24,
+          "title": "Episodio 24 · Zorro and the Mountain Man"
+        },
+        {
+          "id": "1K7jJ0T3reL_NoMHQ6AzHiPtJxcI60RfS",
+          "sourceSeason": 2,
+          "sourceNumber": 26,
+          "number": 26,
+          "title": "Episodio 26 · Manhunt"
+        },
+        {
+          "id": "1dqItiH9UsEyN8Dt6AWad74MgHVhAjh1Z",
+          "sourceSeason": 2,
+          "sourceNumber": 27,
+          "number": 27,
+          "title": "Episodio 27 · The Man from Spain"
+        },
+        {
+          "id": "1-FbOvcca2wO6_4w7X7uWpNtxysh0LHCL",
+          "sourceSeason": 2,
+          "sourceNumber": 31,
+          "number": 31,
+          "title": "Episodio 31 · An Affair of Honor"
+        },
+        {
+          "id": "13RzSG8p5PDfmDAOu1Wo_wGYNNR3LztUy",
+          "sourceSeason": 2,
+          "sourceNumber": 33,
+          "number": 33,
+          "title": "Episodio 33 · Invitation to Death"
+        },
+        {
+          "id": "1O8PBlxCNa4NWNCIl74AXtDLHUyXmqwMV",
+          "sourceSeason": 2,
+          "sourceNumber": 34,
+          "number": 34,
+          "title": "Episodio 34 · The Captain Regrets"
+        },
+        {
+          "id": "1X8p1FZinNRnDqucxfsS9r01SlCqZJucS",
+          "sourceSeason": 2,
+          "sourceNumber": 36,
+          "number": 36,
+          "title": "Episodio 36 · Long Live the Governor"
+        },
+        {
+          "id": "1OTT4noq-Qf7cBFOH7y-iq-UuHijg7EJg",
+          "sourceSeason": 2,
+          "sourceNumber": 38,
+          "number": 38,
+          "title": "Episodio 38 · Senor China Boy"
+        },
+        {
+          "id": "1EYdAuBYsTijRoXf-fWUeqa0IAlHOQj5d",
+          "sourceSeason": 2,
+          "sourceNumber": 39,
+          "number": 39,
+          "title": "Episodio 39 · Finders Keepers"
+        }
+      ]
+    },
+    {
+      "slug": "el-zorro-1957-24-7-inventory",
+      "title": "El Zorro (1957)",
+      "year": 1957,
+      "genre": "Aventura · Acción · Western",
+      "publisher": "ABC / Walt Disney Productions",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/20/50956.jpg",
+      "synopsis": "Don Diego de la Vega adopta la identidad secreta del Zorro para defender a los habitantes de la California española de los abusos de las autoridades. Junto a su fiel Bernardo y su caballo Tornado, combate las injusticias sin revelar su verdadero nombre.",
+      "count": 42,
+      "hidden": true,
+      "channel": "el-zorro-1957-24-7",
+      "episodes": [
+        {
+          "id": "1VxQxHSrhpCaD1ekjxZfBeFwdZiaYMJQD",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Presenting Senor Zorro",
+          "season": 1,
+          "episode": 1
+        },
+        {
+          "id": "1zHxRK62knB_We6uBZsNOm2F_OjEtmFT3",
+          "sourceSeason": 1,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Zorro's Secret Passage",
+          "season": 1,
+          "episode": 2
+        },
+        {
+          "id": "1cGzwak3n_mOJZ_ymVXh7RMDRR3zhaTbf",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3 · Zorro Rides to the Mission",
+          "season": 1,
+          "episode": 3
+        },
+        {
+          "id": "1WOP5kyNBHCVgsl26zyPYbvh3uYX7_OzU",
+          "sourceSeason": 1,
+          "sourceNumber": 5,
+          "number": 5,
+          "title": "Episodio 5 · Zorro's Romance",
+          "season": 1,
+          "episode": 5
+        },
+        {
+          "id": "1KwAirKejkTz7X67FH6B3uAmIOaOfCQ69",
+          "sourceSeason": 1,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6 · Zorro Saves a Friend",
+          "season": 1,
+          "episode": 6
+        },
+        {
+          "id": "1ezsf6OUYuNM8bFnLYO-Pad1x4pRUzDxk",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · Zorro's Ride into Terror",
+          "season": 1,
+          "episode": 8
+        },
+        {
+          "id": "1vMqg5HfjQLwYUceaT28NuovkBsccg9-D",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · A Fair Trial",
+          "season": 1,
+          "episode": 9
+        },
+        {
+          "id": "12J3q_ctOh_g7HYP8yqu4cne7PXGOpc48",
+          "sourceSeason": 1,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · Double Trouble for Zorro",
+          "season": 1,
+          "episode": 11
+        },
+        {
+          "id": "17rfHMV4PGSdmt70CGXASUFvx0t3FE6yc",
+          "sourceSeason": 1,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14 · Shadow of Doubt",
+          "season": 1,
+          "episode": 14
+        },
+        {
+          "id": "1XRfndV420sORgFUHQYS562REHn9rUhwx",
+          "sourceSeason": 1,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15 · Garcia Stands Accused",
+          "season": 1,
+          "episode": 15
+        },
+        {
+          "id": "1dyk_kXchS5UceLJVZKUkxX_l4gmzjtFt",
+          "sourceSeason": 1,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · Slaves of the Eagle",
+          "season": 1,
+          "episode": 16
+        },
+        {
+          "id": "1cE9zfZliJ4uqYvfGTxa7MIaoSNYVzJWx",
+          "sourceSeason": 1,
+          "sourceNumber": 17,
+          "number": 17,
+          "title": "Episodio 17 · Sweet Face of Danger",
+          "season": 1,
+          "episode": 17
+        },
+        {
+          "id": "1-jnZc7pDOhnrAvg3anhD0H6pZFcls3Wj",
+          "sourceSeason": 1,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18 · Zorro Fights His Father",
+          "season": 1,
+          "episode": 18
+        },
+        {
+          "id": "1VZ4QYsp59PfVAioPlyXXJxJegGX2P8i7",
+          "sourceSeason": 1,
+          "sourceNumber": 19,
+          "number": 19,
+          "title": "Episodio 19 · Death Stacks the Deck",
+          "season": 1,
+          "episode": 19
+        },
+        {
+          "id": "1pqVm02kYc8nhRdwsKt3IL9IFbq0re5Zy",
+          "sourceSeason": 1,
+          "sourceNumber": 20,
+          "number": 20,
+          "title": "Episodio 20 · Agent Of The Eagle",
+          "season": 1,
+          "episode": 20
+        },
+        {
+          "id": "1Bo7fCMQ2XQF-mvxzzEuTG0sDLmMmzJwM",
+          "sourceSeason": 1,
+          "sourceNumber": 21,
+          "number": 21,
+          "title": "Episodio 21 · Zorro Springs a Trap",
+          "season": 1,
+          "episode": 21
+        },
+        {
+          "id": "1BiYggWYkPCZUVdQa0ylNoh0zB_8LWjZa",
+          "sourceSeason": 1,
+          "sourceNumber": 26,
+          "number": 26,
+          "title": "Episodio 26 · Adios, Senor Magistrado",
+          "season": 1,
+          "episode": 26
+        },
+        {
+          "id": "1kh2D5g8qNxIW-DxG6hvj2926g3VPg-rR",
+          "sourceSeason": 1,
+          "sourceNumber": 30,
+          "number": 30,
+          "title": "Episodio 30 · Zorro Lights a Fuse",
+          "season": 1,
+          "episode": 30
+        },
+        {
+          "id": "1U9aWSf9NNuyljUR8TpG6D3Ag_he60rLr",
+          "sourceSeason": 1,
+          "sourceNumber": 31,
+          "number": 31,
+          "title": "Episodio 31 · The Man with the Whip",
+          "season": 1,
+          "episode": 31
+        },
+        {
+          "id": "1dSdipQhRa-SbtjYfeNgJoZKSaatfYAO0",
+          "sourceSeason": 1,
+          "sourceNumber": 32,
+          "number": 32,
+          "title": "Episodio 32 · The Cross of the Andes",
+          "season": 1,
+          "episode": 32
+        },
+        {
+          "id": "1oWdg5uZCfbu61u7FmrGQfqjph0noFSGQ",
+          "sourceSeason": 1,
+          "sourceNumber": 34,
+          "number": 34,
+          "title": "Episodio 34 · The Well of Death",
+          "season": 1,
+          "episode": 34
+        },
+        {
+          "id": "1hU37eEbLkSlu87519v3oubVMiq2FUkq8",
+          "sourceSeason": 1,
+          "sourceNumber": 35,
+          "number": 35,
+          "title": "Episodio 35 · The Tightening Noose",
+          "season": 1,
+          "episode": 35
+        },
+        {
+          "id": "1ZtWdBQh7hiGvuWqWjjT-G454NI0SDutC",
+          "sourceSeason": 1,
+          "sourceNumber": 36,
+          "number": 36,
+          "title": "Episodio 36 · The Sergeant Regrets",
+          "season": 1,
+          "episode": 36
+        },
+        {
+          "id": "1GATI_LzfoDh0TVM2v0ZUoeGVYo0i0C7w",
+          "sourceSeason": 1,
+          "sourceNumber": 39,
+          "number": 39,
+          "title": "Episodio 39 · The Eagle's Flight",
+          "season": 1,
+          "episode": 39
+        },
+        {
+          "id": "1ZNu9byPEG699pyettvu4YnPN82Npz9dv",
+          "sourceSeason": 2,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Welcome to Monterey",
+          "season": 2,
+          "episode": 1
+        },
+        {
+          "id": "1fXWtKxnjd9x_lO8-Xt-vegmjQDOosdGS",
+          "sourceSeason": 2,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Zorro Rides Alone",
+          "season": 2,
+          "episode": 2
+        },
+        {
+          "id": "1TQjRL9Lb8t0Pe-xPtCcnQrpRRKSAP4NB",
+          "sourceSeason": 2,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7 · An Eye for an Eye",
+          "season": 2,
+          "episode": 7
+        },
+        {
+          "id": "1tsCPIrZ99tz4_zFYL62N7nm_iWi_FNQa",
+          "sourceSeason": 2,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · Zorro and the Flag of Truce",
+          "season": 2,
+          "episode": 8
+        },
+        {
+          "id": "1QJ7rFiCscFOceHPxgD3K7ykEpgLbhzkE",
+          "sourceSeason": 2,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14 · The Runaways",
+          "season": 2,
+          "episode": 14
+        },
+        {
+          "id": "1rBP_pdstcfbWF9a3WS3isKNc6qZyKL1a",
+          "sourceSeason": 2,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · The Gay Caballero",
+          "season": 2,
+          "episode": 16
+        },
+        {
+          "id": "1JjnE-SuocRvuwfuSV3HRSz8YmJn7Mikh",
+          "sourceSeason": 2,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18 · Zorro Versus Cupid",
+          "season": 2,
+          "episode": 18
+        },
+        {
+          "id": "1s4qJqrBXg0bLFK6TI_IlNV-StPtaWeIZ",
+          "sourceSeason": 2,
+          "sourceNumber": 22,
+          "number": 22,
+          "title": "Episodio 22 · Please Believe Me",
+          "season": 2,
+          "episode": 22
+        },
+        {
+          "id": "1f4moMxBJnUrFzn259xLJIMn4hmcg3rq2",
+          "sourceSeason": 2,
+          "sourceNumber": 23,
+          "number": 23,
+          "title": "Episodio 23 · The Brooch",
+          "season": 2,
+          "episode": 23
+        },
+        {
+          "id": "18VSXnntJCgfbnHflPQOUgIpQTv63e6wm",
+          "sourceSeason": 2,
+          "sourceNumber": 24,
+          "number": 24,
+          "title": "Episodio 24 · Zorro and the Mountain Man",
+          "season": 2,
+          "episode": 24
+        },
+        {
+          "id": "1K7jJ0T3reL_NoMHQ6AzHiPtJxcI60RfS",
+          "sourceSeason": 2,
+          "sourceNumber": 26,
+          "number": 26,
+          "title": "Episodio 26 · Manhunt",
+          "season": 2,
+          "episode": 26
+        },
+        {
+          "id": "1dqItiH9UsEyN8Dt6AWad74MgHVhAjh1Z",
+          "sourceSeason": 2,
+          "sourceNumber": 27,
+          "number": 27,
+          "title": "Episodio 27 · The Man from Spain",
+          "season": 2,
+          "episode": 27
+        },
+        {
+          "id": "1-FbOvcca2wO6_4w7X7uWpNtxysh0LHCL",
+          "sourceSeason": 2,
+          "sourceNumber": 31,
+          "number": 31,
+          "title": "Episodio 31 · An Affair of Honor",
+          "season": 2,
+          "episode": 31
+        },
+        {
+          "id": "13RzSG8p5PDfmDAOu1Wo_wGYNNR3LztUy",
+          "sourceSeason": 2,
+          "sourceNumber": 33,
+          "number": 33,
+          "title": "Episodio 33 · Invitation to Death",
+          "season": 2,
+          "episode": 33
+        },
+        {
+          "id": "1O8PBlxCNa4NWNCIl74AXtDLHUyXmqwMV",
+          "sourceSeason": 2,
+          "sourceNumber": 34,
+          "number": 34,
+          "title": "Episodio 34 · The Captain Regrets",
+          "season": 2,
+          "episode": 34
+        },
+        {
+          "id": "1X8p1FZinNRnDqucxfsS9r01SlCqZJucS",
+          "sourceSeason": 2,
+          "sourceNumber": 36,
+          "number": 36,
+          "title": "Episodio 36 · Long Live the Governor",
+          "season": 2,
+          "episode": 36
+        },
+        {
+          "id": "1OTT4noq-Qf7cBFOH7y-iq-UuHijg7EJg",
+          "sourceSeason": 2,
+          "sourceNumber": 38,
+          "number": 38,
+          "title": "Episodio 38 · Senor China Boy",
+          "season": 2,
+          "episode": 38
+        },
+        {
+          "id": "1EYdAuBYsTijRoXf-fWUeqa0IAlHOQj5d",
+          "sourceSeason": 2,
+          "sourceNumber": 39,
+          "number": 39,
+          "title": "Episodio 39 · Finders Keepers",
+          "season": 2,
+          "episode": 39
+        }
+      ]
     }
   ]
 }

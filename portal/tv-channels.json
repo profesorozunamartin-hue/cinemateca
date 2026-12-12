@@ -437,6 +437,15 @@
       "logo": "https://cinemateca.pages.dev/escalofrios-24-7-logo.svg"
     },
     {
+      "id": "el-zorro-1957-24-7",
+      "name": "El Zorro 24/7",
+      "short": "EL ZORRO",
+      "category": "Series y ficciones",
+      "country": "Estados Unidos",
+      "driveLoop": true,
+      "logo": "https://cinemateca.pages.dev/el-zorro-1957-24-7-logo.svg"
+    },
+    {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "short": "Radio Mitr",
