@@ -16,12 +16,16 @@
  }
  function theater(screen,on){screen.classList.toggle('cm-pilot-theater',on);document.documentElement.classList.toggle('cm-continuity-theater-open',on);fullSync(screen)}
  async function toggleFull(screen){
+  const entry=full.get(screen);if(!entry||entry.pending||!screen.isConnected)return;
+  entry.pending=true;
+  try{
   if(expanded(screen)){
    if(screen.classList.contains('cm-pilot-theater')){theater(screen,false);return}
    try{await (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)}catch(_){}
    fullSync(screen);return;
   }
-  try{const fn=screen.requestFullscreen||screen.webkitRequestFullscreen;if(!fn)throw Error();await fn.call(screen);fullSync(screen)}catch(_){theater(screen,true)}
+  try{const fn=screen.requestFullscreen||screen.webkitRequestFullscreen;if(!fn)throw Error();await fn.call(screen);if(full.get(screen)===entry&&screen.isConnected)fullSync(screen);else if(nativeFull()===screen)await (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)}catch(_){if(full.get(screen)===entry&&screen.isConnected)theater(screen,true)}
+  }finally{entry.pending=false}
  }
  function ensureFull(screen,tools){
   css();screen.classList.add('cm-continuity-screen');
@@ -29,7 +33,7 @@
   if(!f){
    const button=create('button','cm-pilot-fullscreen','⛶ Pantalla completa'),exit=create('button','cm-pilot-exit','⛶ Salir de pantalla completa');
    button.type=exit.type='button';button.onclick=exit.onclick=()=>toggleFull(screen);
-   const sync=()=>fullSync(screen),escape=e=>{if(e.key==='Escape'&&screen.classList.contains('cm-pilot-theater'))theater(screen,false)};
+   const sync=()=>fullSync(screen),escape=e=>{if(e.key==='Escape'&&screen.classList.contains('cm-pilot-theater')){e.preventDefault();theater(screen,false)}};
    document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);document.addEventListener('keydown',escape);
    f={button,exit,sync,escape};full.set(screen,f);
   }
@@ -68,7 +72,8 @@
   if(options.controls)options.controls.append(tools);else screen.after(tools);
   function candidate(){if(!chosen)chosen=options.next?.()||null;return chosen}
   function hide(){panel?.remove();panel=null;status=null}
-  function go(){const n=candidate();if(alive&&n){ended=true;hide();options.onNext(n)}}
+  let advancing=false;
+  function go(){const n=candidate();if(alive&&!advancing&&n){advancing=true;ended=true;clearInterval(poll);clearTimeout(wait);hide();options.onNext(n)}}
   function updateManual(){manual.disabled=!candidate()}
   function show(mode,seconds){
    const n=candidate();if(dismissed||(!n&&(mode==='preview'||(mode!=='error'&&!options.orderedQueue)))){hide();return;}
@@ -89,7 +94,7 @@
    if(!dismissed)show(failed?'error':'ended',0);
   }
   let lastActivitySample=null;
-  function activity(){if(alive&&media.isConnected)screen.dispatchEvent(new CustomEvent('cinemate:playeractivity',{bubbles:true,detail:{media}}))}
+  function activity(){if(alive&&!ended&&media.isConnected)screen.dispatchEvent(new CustomEvent('cinemate:playeractivity',{bubbles:true,detail:{media}}))}
   function sampleActivity(target,state,time){
    if(media.tagName!=='IFRAME'||!Number.isFinite(time))return;
    const read=name=>{try{return typeof target[name]==='function'?target[name]():undefined}catch(_){return undefined}};
@@ -115,7 +120,7 @@
   autoButton.onclick=()=>{auto=!auto;try{localStorage.setItem('cm-next-episode',auto?'on':'off')}catch(_){}syncAuto();if(!auto&&!ended)hide();else if(!ended)tick(yt||media)};
   manual.onclick=go;updateManual();
   const time=()=>tick(media),end=()=>finish(),error=()=>finish(true);
-  function stop(){alive=false;clearInterval(poll);clearTimeout(wait);observer?.disconnect();hide();tools.remove();media.removeEventListener('timeupdate',time);media.removeEventListener('ended',end);media.removeEventListener('error',error)}
+  function stop(){alive=false;clearInterval(poll);clearTimeout(wait);observer?.disconnect();hide();tools.remove();if(yt&&!media.isConnected){try{yt.destroy()}catch(_){}}yt=null;media.removeEventListener('timeupdate',time);media.removeEventListener('ended',end);media.removeEventListener('error',error)}
   states.set(screen,{stop});
   observer=new MutationObserver(()=>{if(!media.isConnected&&states.get(screen)?.stop===stop)reset(screen)});observer.observe(screen,{childList:true});
   if(media.tagName==='VIDEO'){
@@ -132,14 +137,14 @@
  }
  function resolveList(screen,frame,playlist,index,onResolved,onUnavailable){
   loadYT();let live=true,player=null,timer=null,wait=null,observer=null;
-  const start=Date.now(),stop=()=>{live=false;clearInterval(timer);clearTimeout(wait);observer?.disconnect()};
+  const start=Date.now(),stop=()=>{live=false;clearInterval(timer);clearTimeout(wait);observer?.disconnect();if(player&&!frame.isConnected){try{player.destroy()}catch(_){}}};
   function fallback(){if(!live)return;stop();if(!frame.isConnected)return;onUnavailable?.();try{if(player){player.playVideoAt(index);return}}catch(_){}if(frame.isConnected){const u=new URL(frame.src);u.searchParams.set('autoplay','1');frame.src=u.href}}
   function check(target){if(!live||!frame.isConnected)return;try{const values=target.getPlaylist();if(Array.isArray(values)&&values.length&&videoId(values[index])){stop();onResolved(values)}}catch(_){}}
   observer=new MutationObserver(()=>{if(!frame.isConnected)stop()});observer.observe(screen,{childList:true});
   function connect(){
    if(!live||!frame.isConnected)return;
    if(!window.YT?.Player){if(Date.now()-start<10000)wait=setTimeout(connect,250);else fallback();return}
-   try{player=new window.YT.Player(frame.id,{events:{onReady:e=>{if(!live||!frame.isConnected)return;check(e.target);if(!live)return;try{e.target.cuePlaylist({listType:'playlist',list:playlist,index})}catch(_){}clearInterval(timer);timer=setInterval(()=>check(e.target),300)},onStateChange:e=>check(e.target),onError:()=>fallback()}});wait=setTimeout(fallback,7000)}catch(_){fallback()}
+   try{player=new window.YT.Player(frame.id,{events:{onReady:e=>{if(!live||!frame.isConnected)return;check(e.target);if(!live)return;try{e.target.cuePlaylist({listType:'playlist',list:playlist,index})}catch(_){}clearInterval(timer);timer=setInterval(()=>check(e.target),300)},onStateChange:e=>check(e.target),onError:()=>fallback()}});if(live)wait=setTimeout(fallback,7000)}catch(_){fallback()}
   }connect();return stop;
  }
  function prepareList(frame){const u=new URL(frame.src);u.searchParams.set('enablejsapi','1');u.searchParams.set('origin',location.origin);u.searchParams.set('autoplay','0');frame.src=u.href;frame.id='cm-continuity-list-'+(++serial)}
@@ -236,13 +241,13 @@
   resize?.disconnect();resize=null;back?.remove();back=null;
   if(tools){tools.classList.remove('cm-view-collection-tools');if(ownTools)tools.remove()}
   tools=null;
-  if(active&&!panel&&ownTools)window.CineMATEContinuity?.reset(active);ownTools=false;active?.classList.remove('cm-view-collection');panel?.classList.remove('cm-view-panel');
+  if(active)window.CineMATEContinuity?.reset(active);ownTools=false;active?.classList.remove('cm-view-collection');panel?.classList.remove('cm-view-panel');
   active=null;panel=null;root.classList.remove('cm-view-lock');root.style.removeProperty('--cm-view-top');
  }
  function collectionTools(screen){
   let t=screen.nextElementSibling;
   if(!t?.classList.contains('cm-pilot-tools'))t=null;
-  if(t===tools&&tools?.isConnected)return;
+  if(t===tools&&tools?.isConnected){if(!t.querySelector('.cm-pilot-fullscreen'))window.CineMATEContinuity?.ensureFull(screen,t);return;}
   if(tools){resize?.disconnect();back?.remove();tools.classList.remove('cm-view-collection-tools');if(ownTools)tools.remove()}
   ownTools=!t;
   if(!t){t=document.createElement('div');t.className='cm-pilot-tools';screen.after(t)}
@@ -263,7 +268,7 @@
  }
  function schedule(){if(!queued){queued=true;queueMicrotask(sync)}}
  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active&&!document.fullscreenElement&&!active.classList.contains('cm-pilot-theater')&&!e.defaultPrevented){if(panel)panel.querySelector('#close')?.click();else back?.click()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active&&!document.fullscreenElement&&!document.webkitFullscreenElement&&!active.classList.contains('cm-pilot-theater')&&!e.defaultPrevented){if(panel)panel.querySelector('#close')?.click();else back?.click()}});
  schedule();
 })();
 

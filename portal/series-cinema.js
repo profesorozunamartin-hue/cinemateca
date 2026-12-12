@@ -143,7 +143,7 @@
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
     stopThumbProbe();mark(i);el('hero').hidden=true;el('player').hidden=false;
     const screen=el('screen'),continuity=window.CineMATEContinuity,id=ids[i]||verifiedThumbs[i],individual=/^[\w-]{11}$/.test(id||'');
-    continuity?.reset(screen,individual&&continuity.expanded(screen));
+    continuity?.reset(screen,Boolean(continuity?.expanded(screen)));
     generation++;ready=false;if(player){try{player.destroy()}catch(_){}player=null}
     const frame=document.createElement('iframe'),url=new URL(individual?'https://www.youtube.com/embed/'+id:'https://www.youtube.com/embed/videoseries');
     if(!individual){url.searchParams.set('list',series.playlistId);url.searchParams.set('index',String(i))}
