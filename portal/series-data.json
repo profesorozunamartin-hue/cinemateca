@@ -52152,6 +52152,275 @@
           "title": "Capítulo 26"
         }
       ]
+    },
+    {
+      "slug": "lobo-del-aire-1984",
+      "title": "Lobo del aire",
+      "year": 1984,
+      "genre": "Acción · Aventura · Ciencia ficción",
+      "publisher": "CBS / USA Network",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 36,
+      "poster": "https://image.tmdb.org/t/p/original/4PAN7zPqmR9b73een97WkxqCTQN.jpg",
+      "synopsis": "El piloto Stringfellow Hawke y su compañero Dominic Santini realizan misiones secretas a bordo de Airwolf, un helicóptero de tecnología avanzada.",
+      "episodes": [
+        {
+          "id": "1MQBQXnXPV11SBkfp0L5-2JBqSByy9nXk",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "sourceEndNumber": 2,
+          "number": 1,
+          "title": "Capítulo 1"
+        },
+        {
+          "id": "1m3sU8QM0f4DDS8YZe8nQzoTWWVONI6u4",
+          "sourceSeason": 1,
+          "sourceNumber": 4,
+          "number": 2,
+          "title": "Capítulo 2"
+        },
+        {
+          "id": "1T437xD640my1h4XcTt4JDw8_LytUldFX",
+          "sourceSeason": 1,
+          "sourceNumber": 6,
+          "number": 3,
+          "title": "Capítulo 3"
+        },
+        {
+          "id": "1kBk7HEirM0AIJEQ_aR_d9FalyroQRkZ8",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 4,
+          "title": "Capítulo 4"
+        },
+        {
+          "id": "1X6vrJxAH6KlTlppmDp2ZCkuoAc0vaYlT",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 5,
+          "title": "Capítulo 5"
+        },
+        {
+          "id": "1MFPCUMHYyl1oIX3OYXHp4JEchOaZLZAX",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "number": 6,
+          "title": "Capítulo 6"
+        },
+        {
+          "id": "1_-m0TBIbhN2CGD3XXhCbtVsYAL5dWumM",
+          "sourceSeason": 1,
+          "sourceNumber": 10,
+          "number": 7,
+          "title": "Capítulo 7"
+        },
+        {
+          "id": "1eCr4FA32-Jr20CvPRGB8Xs2b8m5D7roe",
+          "sourceSeason": 1,
+          "sourceNumber": 11,
+          "number": 8,
+          "title": "Capítulo 8"
+        },
+        {
+          "id": "11V8a02FvIJ_tDvKFdBhiCLc7k9QBzVFQ",
+          "sourceSeason": 1,
+          "sourceNumber": 12,
+          "number": 9,
+          "title": "Capítulo 9"
+        },
+        {
+          "id": "19W-h6mQ651-JlFm0AgHaK828m7pnta6Q",
+          "sourceSeason": 2,
+          "sourceNumber": 2,
+          "number": 10,
+          "title": "Capítulo 10"
+        },
+        {
+          "id": "1AlD8YhFdACMgjQ1oXWmG6Ido-OvIv8lF",
+          "sourceSeason": 2,
+          "sourceNumber": 4,
+          "number": 11,
+          "title": "Capítulo 11"
+        },
+        {
+          "id": "1_Ku3D7ghqUrIGigwPIxVrsj_ps4IcAhY",
+          "sourceSeason": 2,
+          "sourceNumber": 5,
+          "number": 12,
+          "title": "Capítulo 12"
+        },
+        {
+          "id": "11KxPLtKC8U1zJziCxQG1d7LUlEbnLBQL",
+          "sourceSeason": 2,
+          "sourceNumber": 8,
+          "number": 13,
+          "title": "Capítulo 13"
+        },
+        {
+          "id": "1Y4nxkQvABC51_alBrE60CcLTP12L_Kac",
+          "sourceSeason": 2,
+          "sourceNumber": 9,
+          "number": 14,
+          "title": "Capítulo 14"
+        },
+        {
+          "id": "1e5Um6_6gLW0WLk8YGx3bMybsbIE0QUlp",
+          "sourceSeason": 2,
+          "sourceNumber": 10,
+          "number": 15,
+          "title": "Capítulo 15"
+        },
+        {
+          "id": "1iC4HWx6js9u8OcYTq003VLAQ5mUNsChb",
+          "sourceSeason": 2,
+          "sourceNumber": 11,
+          "number": 16,
+          "title": "Capítulo 16"
+        },
+        {
+          "id": "1Cayj8FhZ5NuL9gyjQBubZZW7FuwtHs45",
+          "sourceSeason": 2,
+          "sourceNumber": 12,
+          "number": 17,
+          "title": "Capítulo 17"
+        },
+        {
+          "id": "1TrZQvnWQ1C2_WmU771pkKQECX0rucZxI",
+          "sourceSeason": 2,
+          "sourceNumber": 14,
+          "number": 18,
+          "title": "Capítulo 18"
+        },
+        {
+          "id": "1oNM6Gm6RsBBih9gxV-drW-W2aYsIimpv",
+          "sourceSeason": 2,
+          "sourceNumber": 15,
+          "number": 19,
+          "title": "Capítulo 19"
+        },
+        {
+          "id": "1MXSSasItqp0lR7skm9zXI9Mt06IDJ1tv",
+          "sourceSeason": 3,
+          "sourceNumber": 1,
+          "number": 20,
+          "title": "Capítulo 20"
+        },
+        {
+          "id": "1TE3FXIkaUlffDJLpO_Xz-cEoUwOFsE89",
+          "sourceSeason": 3,
+          "sourceNumber": 2,
+          "number": 21,
+          "title": "Capítulo 21"
+        },
+        {
+          "id": "1UuYBCCWDVk_ZUTfZ4N9RmnrSXKomMsAn",
+          "sourceSeason": 3,
+          "sourceNumber": 7,
+          "number": 22,
+          "title": "Capítulo 22"
+        },
+        {
+          "id": "1pqHH9x3IKOHNJdv5GXkW8jW_c8kyYHxc",
+          "sourceSeason": 3,
+          "sourceNumber": 12,
+          "number": 23,
+          "title": "Capítulo 23"
+        },
+        {
+          "id": "1hegF5jZ5ySb4iihznFqNlVV7eCVbpNkH",
+          "sourceSeason": 3,
+          "sourceNumber": 14,
+          "number": 24,
+          "title": "Capítulo 24"
+        },
+        {
+          "id": "1Wrsg4r9jRd8GxibFIKJWV97qv41AasCx",
+          "sourceSeason": 3,
+          "sourceNumber": 19,
+          "number": 25,
+          "title": "Capítulo 25"
+        },
+        {
+          "id": "1Srn8SVbDfD-f7h8-XY_tO6i1VcU7el8a",
+          "sourceSeason": 3,
+          "sourceNumber": 20,
+          "number": 26,
+          "title": "Capítulo 26"
+        },
+        {
+          "id": "166ylS8bLAxYYHthpaYrmhyQxP8dbiaUf",
+          "sourceSeason": 3,
+          "sourceNumber": 22,
+          "number": 27,
+          "title": "Capítulo 27"
+        },
+        {
+          "id": "1GG9a7_7UISomgOisdrUkIEYFH5CPgBok",
+          "sourceSeason": 4,
+          "sourceNumber": 6,
+          "number": 28,
+          "title": "Capítulo 28"
+        },
+        {
+          "id": "1fNeUjsfTwDTW7NLuBfeURm_qXhPoeALW",
+          "sourceSeason": 4,
+          "sourceNumber": 7,
+          "number": 29,
+          "title": "Capítulo 29"
+        },
+        {
+          "id": "1dkaM3i25vM8hQBozDzJdvClxMOLunZk2",
+          "sourceSeason": 4,
+          "sourceNumber": 11,
+          "number": 30,
+          "title": "Capítulo 30"
+        },
+        {
+          "id": "1-4ytz3Psx7dZ8yjlo7UCyDCjk4o6XJho",
+          "sourceSeason": 4,
+          "sourceNumber": 15,
+          "number": 31,
+          "title": "Capítulo 31"
+        },
+        {
+          "id": "1QfGAIMNWSUKMpwVSGP7S2Ai9bELUOgSb",
+          "sourceSeason": 4,
+          "sourceNumber": 18,
+          "number": 32,
+          "title": "Capítulo 32"
+        },
+        {
+          "id": "1rR691ySHWUkwZl1VO84lcLNQxUn8gL2B",
+          "sourceSeason": 4,
+          "sourceNumber": 19,
+          "number": 33,
+          "title": "Capítulo 33"
+        },
+        {
+          "id": "1f4cmG-FvqK53v6G8Q2Uvht5dy_y3Wewn",
+          "sourceSeason": 4,
+          "sourceNumber": 21,
+          "number": 34,
+          "title": "Capítulo 34"
+        },
+        {
+          "id": "1wLP5TRGdUVV-VbFiy27idrVX4raqCJqf",
+          "sourceSeason": 4,
+          "sourceNumber": 22,
+          "number": 35,
+          "title": "Capítulo 35"
+        },
+        {
+          "id": "1hTeXMiTfb9xafXRrCkcXnk9MEnbLCY-J",
+          "sourceSeason": 4,
+          "sourceNumber": 23,
+          "number": 36,
+          "title": "Capítulo 36"
+        }
+      ]
     }
   ]
 }
