@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T22:18:39.627957+00:00",
+  "checkedAt": "2026-12-12T22:20:37.729898+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -256,6 +256,12 @@
     {
       "id": "el-increible-hulk-1977-24-7",
       "name": "Hulk 24/7",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "el-hombre-nuclear-1974-24-7",
+      "name": "El hombre nuclear 24/7",
       "status": "unknown",
       "detail": "No YouTube identifier"
     },
