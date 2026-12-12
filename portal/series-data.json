@@ -50503,6 +50503,406 @@
           "title": "Yellow"
         }
       ]
+    },
+    {
+      "slug": "er-sala-de-emergencias",
+      "title": "ER: Sala de emergencias",
+      "year": 1994,
+      "genre": "Drama médico",
+      "publisher": "NBC",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 48,
+      "hidden": true,
+      "channel": "er-24-7",
+      "episodes": [
+        {
+          "season": 1,
+          "episode": 1,
+          "number": 1,
+          "id": "1VUtwRpzUJ_Amf4w_FX0ZcucQygdeg6PG",
+          "title": "Temporada 1 · Episodio 1",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 2,
+          "number": 2,
+          "id": "1sjYmI7tvMEydsOXdQyTmfm-sbS6aX2e5",
+          "title": "Temporada 1 · Episodio 2",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 3,
+          "number": 3,
+          "id": "1lEa1Jh7tf0mlzSh3nWDlhOoxy1zqph_A",
+          "title": "Temporada 1 · Episodio 3",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 4,
+          "number": 4,
+          "id": "1UykklrHfzjIqde5LrFwzNi-aBLW_5Y8a",
+          "title": "Temporada 1 · Episodio 4",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 5,
+          "number": 5,
+          "id": "11oKMogfpFxlRJMBbokaZGK66pD4Tld0D",
+          "title": "Temporada 1 · Episodio 5",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 7,
+          "number": 7,
+          "id": "1mMPomzU2TdgD-ogGXkKcCq2WDib2OIUd",
+          "title": "Temporada 1 · Episodio 7",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 8,
+          "number": 8,
+          "id": "1DUtzw54jKNafvk3dShKPB3GxpXQ-5dyQ",
+          "title": "Temporada 1 · Episodio 8",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 10,
+          "number": 10,
+          "id": "1rT8XEgG7mJDlddB9-N6FqS38EPt1bK38",
+          "title": "Temporada 1 · Episodio 10",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 12,
+          "number": 12,
+          "id": "13ukEaAzXqJnwc2iUhrs88g0EXoSyFIWm",
+          "title": "Temporada 1 · Episodio 12",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 14,
+          "number": 14,
+          "id": "1UNz-nN3naAFFKCjGTBEXYJ-3IrLxL-j_",
+          "title": "Temporada 1 · Episodio 14",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 15,
+          "number": 15,
+          "id": "1TUQYLJGXW1f4NpQJNGNch_DBFbguCjtd",
+          "title": "Temporada 1 · Episodio 15",
+          "language": "Dual"
+        },
+        {
+          "season": 1,
+          "episode": 23,
+          "number": 23,
+          "id": "1n9YVnwIuv45YtfXNd9tfvrbgLIM3MuEz",
+          "title": "Temporada 1 · Episodio 23",
+          "language": "Dual"
+        },
+        {
+          "season": 2,
+          "episode": 4,
+          "number": 4,
+          "id": "1K-FpEE5HstgOE0dy932mp2nLfUlc70qh",
+          "title": "Temporada 2 · Episodio 4",
+          "language": "Dual"
+        },
+        {
+          "season": 2,
+          "episode": 7,
+          "number": 7,
+          "id": "1A5-DYN8Obp4QaVn-Ml0hy6N01aOVnoxn",
+          "title": "Temporada 2 · Episodio 7",
+          "language": "Dual"
+        },
+        {
+          "season": 2,
+          "episode": 9,
+          "number": 9,
+          "id": "1GpEwPHnoKzk6iAT5kbpvWit3ZJPOx2Sl",
+          "title": "Temporada 2 · Episodio 9",
+          "language": "Dual"
+        },
+        {
+          "season": 2,
+          "episode": 15,
+          "number": 15,
+          "id": "1tTt-taPcZkvsavw3ZWrc1xXDYOHa6Dsp",
+          "title": "Temporada 2 · Episodio 15",
+          "language": "Dual"
+        },
+        {
+          "season": 2,
+          "episode": 18,
+          "number": 18,
+          "id": "1Bg1Pu_LcYsPAaXqX7KZvOLNFzUfoVxuB",
+          "title": "Temporada 2 · Episodio 18",
+          "language": "Dual"
+        },
+        {
+          "season": 2,
+          "episode": 21,
+          "number": 21,
+          "id": "1i9cmJ_QM3chCdsOIm-7Ok9UWDqg74R0h",
+          "title": "Temporada 2 · Episodio 21",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 2,
+          "number": 2,
+          "id": "1bl98ZzslPjrqURLg94pzGird671P0v4U",
+          "title": "Temporada 3 · Episodio 2",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 3,
+          "number": 3,
+          "id": "1CxGG3NjhBnMZP-nr7V6Qbkk6LOq_VFHq",
+          "title": "Temporada 3 · Episodio 3",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 5,
+          "number": 5,
+          "id": "10kE8ISVp-GrB_781HmKUakBivP38ZPvq",
+          "title": "Temporada 3 · Episodio 5",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 6,
+          "number": 6,
+          "id": "1eScK2VIvfz5zCy5-2i5-bvQe2C5ufopz",
+          "title": "Temporada 3 · Episodio 6",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 7,
+          "number": 7,
+          "id": "1Mov0zEHHPZY_jZHQGcSfEF1YHCoUekIg",
+          "title": "Temporada 3 · Episodio 7",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 9,
+          "number": 9,
+          "id": "1Aj2RFTZ6oyAJ2_Vuxp4t7EfMNY-uoNp6",
+          "title": "Temporada 3 · Episodio 9",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 14,
+          "number": 14,
+          "id": "1CHZZqATUoeNndwj0Lx1-Mo1m0x_8zs8C",
+          "title": "Temporada 3 · Episodio 14",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 15,
+          "number": 15,
+          "id": "1r7kDco5OlAbyElfu2GRTRxArVxy0zqYv",
+          "title": "Temporada 3 · Episodio 15",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 17,
+          "number": 17,
+          "id": "1TYDK-VsS95R7WBxEwXC-d9SLBuRpApGa",
+          "title": "Temporada 3 · Episodio 17",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 18,
+          "number": 18,
+          "id": "17A4cxlqlDh8WKDAuH6zNEE-YWiy6n7dI",
+          "title": "Temporada 3 · Episodio 18",
+          "language": "Dual"
+        },
+        {
+          "season": 3,
+          "episode": 19,
+          "number": 19,
+          "id": "1FkRFBrhT0NVrhtBFVAc5UZ-GKZqIdbNg",
+          "title": "Temporada 3 · Episodio 19",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 1,
+          "number": 1,
+          "id": "1K1kdszCaGx8wS7BlobpI8Is15qU-eN4k",
+          "title": "Temporada 4 · Episodio 1",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 2,
+          "number": 2,
+          "id": "1CFmbw1NaAoT09vfJeeodGzDPeCiIZaAV",
+          "title": "Temporada 4 · Episodio 2",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 3,
+          "number": 3,
+          "id": "1DA7zJQ18LYs217Q8zU5CFYCeReGvPYQn",
+          "title": "Temporada 4 · Episodio 3",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 4,
+          "number": 4,
+          "id": "10tLXAAvhbEWaFv8cR-e--QsgYCuR186X",
+          "title": "Temporada 4 · Episodio 4",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 7,
+          "number": 7,
+          "id": "1xT3ufBOQVlrw4a__32qeZSyIE1yCgbMK",
+          "title": "Temporada 4 · Episodio 7",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 11,
+          "number": 11,
+          "id": "1zX1eVL6UbWIo1qoWLILY9h2UDBktVEbx",
+          "title": "Temporada 4 · Episodio 11",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 12,
+          "number": 12,
+          "id": "1O0vSn-R9QBnj3-ZLwhCIXkslACR8x5aq",
+          "title": "Temporada 4 · Episodio 12",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 16,
+          "number": 16,
+          "id": "1dOuWWW9EVX0c4WxHIiBQ0_TRJNC7EeNP",
+          "title": "Temporada 4 · Episodio 16",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 17,
+          "number": 17,
+          "id": "1lNsNazRb9XKzp9-uCtWFMuZpNyKnNu0a",
+          "title": "Temporada 4 · Episodio 17",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 20,
+          "number": 20,
+          "id": "1pyEXW9wwTNKGXI-Wtpc4F7jpNq-Ci40v",
+          "title": "Temporada 4 · Episodio 20",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 21,
+          "number": 21,
+          "id": "1stPM1Bc2opEssiMR5a80twjlISkF_JKI",
+          "title": "Temporada 4 · Episodio 21",
+          "language": "Dual"
+        },
+        {
+          "season": 5,
+          "episode": 1,
+          "number": 1,
+          "id": "1vShVQnH9jiwyqGZ8RjANVscJWxXnbLAE",
+          "title": "Temporada 5 · Episodio 1",
+          "language": "Dual"
+        },
+        {
+          "season": 5,
+          "episode": 4,
+          "number": 4,
+          "id": "1nlLPM8yUH--hLyWZNIGCL3yLuEJTYECw",
+          "title": "Temporada 5 · Episodio 4",
+          "language": "Dual"
+        },
+        {
+          "season": 5,
+          "episode": 10,
+          "number": 10,
+          "id": "1VbaalNlCi13FSfijlgBv9P1ZiRyO4PJi",
+          "title": "Temporada 5 · Episodio 10",
+          "language": "Dual"
+        },
+        {
+          "season": 5,
+          "episode": 11,
+          "number": 11,
+          "id": "1fNpjw07dgAVQQKqeHQnutLsbcHG8qzyV",
+          "title": "Temporada 5 · Episodio 11",
+          "language": "Dual"
+        },
+        {
+          "season": 5,
+          "episode": 15,
+          "number": 15,
+          "id": "1DB52JvDqNCm-Vgx5rsszHodqKDzLtz1p",
+          "title": "Temporada 5 · Episodio 15",
+          "language": "Dual"
+        },
+        {
+          "season": 5,
+          "episode": 19,
+          "number": 19,
+          "id": "14RODEC3PZ9-RwRcEqJ8kbDE18HBS2ep9",
+          "title": "Temporada 5 · Episodio 19",
+          "language": "Dual"
+        },
+        {
+          "season": 5,
+          "episode": 21,
+          "number": 21,
+          "id": "1ZZjlGZkoXBxoqobsYjnJ6KFtYUYAdzjT",
+          "title": "Temporada 5 · Episodio 21",
+          "language": "Dual"
+        },
+        {
+          "season": 15,
+          "episode": 23,
+          "number": 23,
+          "id": "1Bjwgf1twbLSchNxD9qLmgnjH8yn2Hiq2",
+          "title": "Temporada 15 · Episodio 23",
+          "language": "Dual"
+        }
+      ]
     }
   ]
 }

@@ -401,6 +401,15 @@
       "logo": "https://cinemateca.pages.dev/el-fugitivo-24-7-logo.svg"
     },
     {
+      "id": "er-24-7",
+      "name": "ER 24/7",
+      "short": "ER",
+      "category": "Series y ficciones",
+      "country": "Estados Unidos",
+      "driveLoop": true,
+      "logo": "https://cinemateca.pages.dev/er-24-7-logo.svg"
+    },
+    {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "short": "Radio Mitr",
