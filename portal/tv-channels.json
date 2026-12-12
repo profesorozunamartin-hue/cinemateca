@@ -392,6 +392,15 @@
       "logo": "https://cinemateca.pages.dev/angel-24-7-logo.svg"
     },
     {
+      "id": "el-fugitivo-24-7",
+      "name": "El Fugitivo 24/7",
+      "short": "EL FUGITIVO",
+      "category": "Series y ficciones",
+      "country": "Estados Unidos",
+      "driveLoop": true,
+      "logo": "https://cinemateca.pages.dev/el-fugitivo-24-7-logo.svg"
+    },
+    {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "short": "Radio Mitr",

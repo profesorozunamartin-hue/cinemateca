@@ -135,35 +135,37 @@ async function linearPlay(c,token){
  }
 }
 // Drive previews are opaque cross-origin players. Rotate scheduled blocks locally.
-let angelQueue=null,angelIndex=0,angelSlotMinutes=45;
+const driveLoops=new Map();
 async function driveLoopPlay(c,token){
   try{
-    if(!angelQueue){
+    if(!/^[a-z0-9-]{1,100}$/.test(c.id))throw Error('Canal inválido');
+    let state=driveLoops.get(c.id);
+    if(!state){
       const [configResponse,seriesResponse]=await Promise.all([
-        fetch('/angel-24-7.json?v=series-source1',{cache:'no-cache',signal:AbortSignal.timeout(10000)}),
+        fetch('/'+c.id+'.json?v=shared-loop1',{cache:'no-cache',signal:AbortSignal.timeout(10000)}),
         fetch('/series-data.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)})
       ]);
       if(!configResponse.ok||!seriesResponse.ok)throw Error('No hay programación');
       const config=await configResponse.json(),catalog=await seriesResponse.json();
       const data=catalog.series?.find(s=>s.slug===config.seriesSlug&&s.hidden===true&&s.channel===c.id&&s.provider==='drive');
       if(!data||!Array.isArray(data.episodes)||!data.episodes.length||!data.episodes.every(e=>/^[\w-]{20,100}$/.test(e.id||'')&&Number.isInteger(e.season)&&Number.isInteger(e.episode)))throw Error('Programación inválida');
-      angelQueue=[...data.episodes].sort((a,b)=>a.season-b.season||a.episode-b.episode);
-      angelSlotMinutes=Number.isFinite(config.slotMinutes)&&config.slotMinutes>=1&&config.slotMinutes<=180?config.slotMinutes:45;
-      angelIndex=Math.max(0,Math.floor(Number(read('cm-angel-index',0))||0))%angelQueue.length;
+      const queue=[...data.episodes].sort((a,b)=>a.season-b.season||a.episode-b.episode),key=c.id==='angel-24-7'?'cm-angel-index':'cm-drive-loop-'+c.id;
+      const index=Math.max(0,Math.floor(Number(read(key,0))||0))%queue.length;
+      state={queue,index,key,title:data.title,slotMinutes:Number.isFinite(config.slotMinutes)&&config.slotMinutes>=1&&config.slotMinutes<=180?config.slotMinutes:45};
+      if(token!==generation)return;
+      driveLoops.set(c.id,state);
     }
     if(token!==generation)return;
-    const ep=angelQueue[angelIndex];
-    centralTitle='Angel · T'+ep.season+' E'+String(ep.episode).padStart(2,'0')+(ep.language==='Subtitulado'?' · Subtitulado':'');
+    const ep=state.queue[state.index];
+    centralTitle=state.title+' · T'+ep.season+' E'+String(ep.episode).padStart(2,'0')+(ep.language==='Subtitulado'?' · Subtitulado':'');
     const frame=el('iframe');frame.title=centralTitle;
-    // Keep Drive playback inside CineMATE: no pop-ups, new tabs or top-level navigation.
     frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     frame.src='https://drive.google.com/file/d/'+encodeURIComponent(ep.id)+'/preview?autoplay=1';
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-    const advance=()=>{if(token!==generation||!power||selected!==c)return;angelIndex=(angelIndex+1)%angelQueue.length;write('cm-angel-index',angelIndex);start()};
-    frame.addEventListener('load',()=>{if(token!==generation||!media.contains(frame))return;success(token,true);linearTimer=setTimeout(advance,angelSlotMinutes*60*1000)},{once:true});
+    const advance=()=>{if(token!==generation||!power||selected!==c)return;state.index=(state.index+1)%state.queue.length;write(state.key,state.index);start()};
+    frame.addEventListener('load',()=>{if(token!==generation||!media.contains(frame))return;success(token,true);linearTimer=setTimeout(advance,state.slotMinutes*60*1000)},{once:true});
     frame.addEventListener('error',()=>{if(token===generation){clearTimeout(playerTimer);linearTimer=setTimeout(advance,3000)}},{once:true});
-    media.append(frame);updateBar();
-    timeLimit(token,c,advance);
+    media.append(frame);updateBar();timeLimit(token,c,advance);
   }catch(_){if(token===generation)fail(token,c)}
 }
 function centralCommand(action,extra={}){try{centralFrame?.contentWindow?.postMessage({type:'central-command',action,...extra},location.origin)}catch(_){}}

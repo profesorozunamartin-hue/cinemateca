@@ -49177,6 +49177,343 @@
           "title": "Temporada 5 · Episodio 22"
         }
       ]
+    },
+    {
+      "slug": "el-fugitivo",
+      "title": "El fugitivo",
+      "year": 1963,
+      "genre": "Drama · Policial · Suspenso",
+      "publisher": "ABC",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 45,
+      "hidden": true,
+      "channel": "el-fugitivo-24-7",
+      "episodes": [
+        {
+          "season": 1,
+          "episode": 1,
+          "number": 1,
+          "id": "1002n5L2lhk8s_IdKd-dBRIvoiDP1f2VB",
+          "title": "Temporada 1 · Episodio 1"
+        },
+        {
+          "season": 1,
+          "episode": 2,
+          "number": 2,
+          "id": "1riLPHHUxpUBrYRChznlVb7njTDpohR5m",
+          "title": "Temporada 1 · Episodio 2"
+        },
+        {
+          "season": 1,
+          "episode": 3,
+          "number": 3,
+          "id": "1dFk1Ns7mlV32RfsQa_9ID7b3kK-D-kXT",
+          "title": "Temporada 1 · Episodio 3"
+        },
+        {
+          "season": 1,
+          "episode": 4,
+          "number": 4,
+          "id": "1NWvOdlH1u_8I-LYmDvBLeuyou5y1_f6d",
+          "title": "Temporada 1 · Episodio 4"
+        },
+        {
+          "season": 1,
+          "episode": 6,
+          "number": 6,
+          "id": "1aAfB9AKm4S8vEPgJ78A2C0kHujQvJMKj",
+          "title": "Temporada 1 · Episodio 6"
+        },
+        {
+          "season": 1,
+          "episode": 8,
+          "number": 8,
+          "id": "1qZqZS5IUWUp7TGFQ2Lhh_JlYbg7Se3gY",
+          "title": "Temporada 1 · Episodio 8"
+        },
+        {
+          "season": 1,
+          "episode": 9,
+          "number": 9,
+          "id": "1sZHZZoyyAuMjvlbvh-Mdf8HPFDTtmQts",
+          "title": "Temporada 1 · Episodio 9"
+        },
+        {
+          "season": 1,
+          "episode": 13,
+          "number": 13,
+          "id": "13_BoffmkuzoMPnoudyKXpfxjDvAOvReV",
+          "title": "Temporada 1 · Episodio 13"
+        },
+        {
+          "season": 1,
+          "episode": 14,
+          "number": 14,
+          "id": "1heO_sqLSGCvizuMiBHkl8YLOINWVp9Cz",
+          "title": "Temporada 1 · Episodio 14"
+        },
+        {
+          "season": 1,
+          "episode": 16,
+          "number": 16,
+          "id": "1XG8zxVHun6o2v-Z392lOBFFdT28nAygM",
+          "title": "Temporada 1 · Episodio 16"
+        },
+        {
+          "season": 1,
+          "episode": 18,
+          "number": 18,
+          "id": "1MMc0EWs1mWwiiwB46B7Q6EBJt8EbD6Nd",
+          "title": "Temporada 1 · Episodio 18"
+        },
+        {
+          "season": 1,
+          "episode": 21,
+          "number": 21,
+          "id": "1GDoAKKUEpJNWmoIE_i__xpAWq-e8JZO-",
+          "title": "Temporada 1 · Episodio 21"
+        },
+        {
+          "season": 1,
+          "episode": 22,
+          "number": 22,
+          "id": "1Wye35ARy_JTdmixhbi1JJqqmO78Gc0CW",
+          "title": "Temporada 1 · Episodio 22"
+        },
+        {
+          "season": 1,
+          "episode": 24,
+          "number": 24,
+          "id": "1Hqs_nvCopP34G5T9ZLQW4rhJqAAZFHQr",
+          "title": "Temporada 1 · Episodio 24"
+        },
+        {
+          "season": 1,
+          "episode": 26,
+          "number": 26,
+          "id": "17qZAl0k0DXczWmmG5y3LCUKsZhYkOZOS",
+          "title": "Temporada 1 · Episodio 26"
+        },
+        {
+          "season": 1,
+          "episode": 28,
+          "number": 28,
+          "id": "1-NJKeahCkILbPVIX6XLkOQPbnMrpg-hN",
+          "title": "Temporada 1 · Episodio 28"
+        },
+        {
+          "season": 1,
+          "episode": 29,
+          "number": 29,
+          "id": "1YUyVi-jimqSxxKkJ0tbVo61gmer_b_xv",
+          "title": "Temporada 1 · Episodio 29"
+        },
+        {
+          "season": 1,
+          "episode": 30,
+          "number": 30,
+          "id": "1Aoiw0hYfsIkPNM9R2tNorFD_TWZU2p91",
+          "title": "Temporada 1 · Episodio 30"
+        },
+        {
+          "season": 2,
+          "episode": 1,
+          "number": 1,
+          "id": "1xXZTa41uly7NyequT4eR0l0LAXt_Rjz4",
+          "title": "Temporada 2 · Episodio 1"
+        },
+        {
+          "season": 2,
+          "episode": 2,
+          "number": 2,
+          "id": "1KBWcV4CZeRU66PCo59mBHSizmsdUgnIJ",
+          "title": "Temporada 2 · Episodio 2"
+        },
+        {
+          "season": 2,
+          "episode": 3,
+          "number": 3,
+          "id": "1jcO5gpAgqD6yzU-rMHTkHqiTWCsiEKsA",
+          "title": "Temporada 2 · Episodio 3",
+          "language": "Español latino"
+        },
+        {
+          "season": 2,
+          "episode": 4,
+          "number": 4,
+          "id": "1trOy8j335PvVtd_JuYe3mYeJDDb41cCd",
+          "title": "Temporada 2 · Episodio 4"
+        },
+        {
+          "season": 2,
+          "episode": 5,
+          "number": 5,
+          "id": "15aiM_5AujufFkxuZ7UD4T1zQmllXBngV",
+          "title": "Temporada 2 · Episodio 5"
+        },
+        {
+          "season": 2,
+          "episode": 6,
+          "number": 6,
+          "id": "1zee_X78lFj_Vt5jEsZP-zsqGnShgJhOb",
+          "title": "Temporada 2 · Episodio 6"
+        },
+        {
+          "season": 2,
+          "episode": 7,
+          "number": 7,
+          "id": "11yGqbsgwhAIF9ZOXVx7K-GwNXXVgkbBM",
+          "title": "Temporada 2 · Episodio 7"
+        },
+        {
+          "season": 2,
+          "episode": 10,
+          "number": 10,
+          "id": "1ALDYbo0qmxYx_fF1UswHb4HMLBZmpraC",
+          "title": "Temporada 2 · Episodio 10"
+        },
+        {
+          "season": 2,
+          "episode": 13,
+          "number": 13,
+          "id": "1yflKAGUiklgNknWvZGP3ntfa0JJn6fgp",
+          "title": "Temporada 2 · Episodio 13"
+        },
+        {
+          "season": 2,
+          "episode": 15,
+          "number": 15,
+          "id": "1aBAIUkQSrbryUkUR514E7BMvwSXB1Zi5",
+          "title": "Temporada 2 · Episodio 15"
+        },
+        {
+          "season": 2,
+          "episode": 17,
+          "number": 17,
+          "id": "15TF26M5DRe1YhzDnbAdNxCWpxQmAvfdV",
+          "title": "Temporada 2 · Episodio 17"
+        },
+        {
+          "season": 2,
+          "episode": 22,
+          "number": 22,
+          "id": "1FdmS41JbLiouLdXOSrzUDzP43g2RIS_x",
+          "title": "Temporada 2 · Episodio 22"
+        },
+        {
+          "season": 2,
+          "episode": 23,
+          "number": 23,
+          "id": "1U-L8dV9YS6ZcygTjErwfgPALfHsOSOl3",
+          "title": "Temporada 2 · Episodio 23"
+        },
+        {
+          "season": 2,
+          "episode": 28,
+          "number": 28,
+          "id": "1xkfNLTB7ZMewOV4lvz2G1q7MithTD1sw",
+          "title": "Temporada 2 · Episodio 28"
+        },
+        {
+          "season": 4,
+          "episode": 1,
+          "number": 1,
+          "id": "1b1VpQuWoGnEt4WlTKqh5LQI0mM_JlRcp",
+          "title": "Temporada 4 · Episodio 1",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 4,
+          "number": 4,
+          "id": "1wl9qOqcCslvYP0m60zc02U97kC8BNGMZ",
+          "title": "Temporada 4 · Episodio 4",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 5,
+          "number": 5,
+          "id": "1B3t9quqZxV9Qlmc1jJusNJuE2_fK-bz4",
+          "title": "Temporada 4 · Episodio 5",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 6,
+          "number": 6,
+          "id": "16c8E32N0YCUf2id4SDDDk32z58aVHmUT",
+          "title": "Temporada 4 · Episodio 6",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 10,
+          "number": 10,
+          "id": "1owuMlNsTh36Bbaj-aUiAmle_9KLbVLFl",
+          "title": "Temporada 4 · Episodio 10",
+          "language": "Dual"
+        },
+        {
+          "season": 4,
+          "episode": 11,
+          "number": 11,
+          "id": "17gg2-JPkAcNepA4HvCX3FjXIvq9xGX_e",
+          "title": "Temporada 4 · Episodio 11"
+        },
+        {
+          "season": 4,
+          "episode": 12,
+          "number": 12,
+          "id": "1YGyRETioagSYqh07DyRtpZOShUGPYeE4",
+          "title": "Temporada 4 · Episodio 12"
+        },
+        {
+          "season": 4,
+          "episode": 14,
+          "number": 14,
+          "id": "1ExVUFErmUHe6X2ajgHju-A84M_3pZd2S",
+          "title": "Temporada 4 · Episodio 14"
+        },
+        {
+          "season": 4,
+          "episode": 17,
+          "number": 17,
+          "id": "1gQCr5ExVmfrJUbeKFuEiGXZne_ZlaJVf",
+          "title": "Temporada 4 · Episodio 17"
+        },
+        {
+          "season": 4,
+          "episode": 18,
+          "number": 18,
+          "id": "12gIME6Qrf_ZvVHCoUn8Af0fQiQ6raWBH",
+          "title": "Temporada 4 · Episodio 18"
+        },
+        {
+          "season": 4,
+          "episode": 24,
+          "number": 24,
+          "id": "1xK68vGDuspsTG0pA8b_4iL9IUAvcKNe2",
+          "title": "Temporada 4 · Episodio 24"
+        },
+        {
+          "season": 4,
+          "episode": 27,
+          "number": 27,
+          "id": "1nCvtslAUXLUGItL2gtf-y2I4rcOrYGSl",
+          "title": "Temporada 4 · Episodio 27"
+        },
+        {
+          "season": 4,
+          "episode": 29,
+          "number": 29,
+          "id": "1jQm9k7ISZh_YXGl69MPTMfcqj8TXtSlt",
+          "title": "Temporada 4 · Episodio 29"
+        }
+      ]
     }
   ]
 }
