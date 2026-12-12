@@ -148,7 +148,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  back.addEventListener('click',()=>openGroup(''));
  window.addEventListener('popstate',()=>{activeGroup=new URLSearchParams(location.search).get('grupo')||'';search.value='';if(loaded)render()});
  async function refresh(){
-  try{const response=await fetch('/series-data.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(!accept(data.series))throw Error();loaded=true;activeGroup=new URLSearchParams(location.search).get('grupo')||'';render();}
+  try{let response;try{response=await fetch('/api/series-index',{signal:AbortSignal.timeout(5000)})}catch{}if(!response?.ok)response=await fetch('/series-data.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(!accept(data.series))throw Error();loaded=true;activeGroup=new URLSearchParams(location.search).get('grupo')||'';render();}
   catch{if(!loaded){status.hidden=false;status.replaceChildren(document.createTextNode('No se pudo cargar el catálogo completo. '));const retry=node('button','shelf-all','Reintentar');retry.type='button';retry.onclick=()=>{status.textContent='Cargando series…';refresh();};status.append(retry);}}finally{window.CineMATEMask?.hide()}
  }
  refresh();
