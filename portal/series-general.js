@@ -27,7 +27,7 @@
   }
   loadSynopsis();
   document.getElementById('seriesMeta').textContent=[data.genre,data.year,data.language,data.publisher,countLabel].filter(Boolean).join(' · ');
-  document.getElementById('episodeCount').textContent=countLabel;
+  document.getElementById('episodeCount').textContent=countLabel+(slug==='angel-temporada-1'&&(!Number.isInteger(data.totalEpisodes)||data.count<data.totalEpisodes)?' · La serie puede no estar completa':'');
   if(family){
     const nav=document.getElementById('seasonSelector'),links=document.getElementById('seasonLinks'),current=family.entries.find(e=>e.item.slug===slug);
     for(const entry of family.entries){
