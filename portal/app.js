@@ -194,19 +194,26 @@ function movieCast(m){
   return {id:String(a.id),name:a.name.trim(),photo:manual||automatic||reference,manualPhoto:manual,automatic:automatic||reference};
  });
 }
+const filmSearchIndex=new WeakMap();let lastSearchQuery=null,lastSearchTerms=[];
 function matchesSearch(m,query){
- const terms=searchText(query).split(/\s+/).filter(Boolean);
- const base=searchText([m.title,m.director,m.year,m.genre,...movieGenres(m)].filter(Boolean).join(' '));
- return terms.every(term=>base.includes(term))||movieCast(m).some(a=>{const name=searchText(a.name);return terms.every(term=>base.includes(term)||name.includes(term))});
+ if(!query)return true;
+ if(query!==lastSearchQuery){lastSearchQuery=query;lastSearchTerms=searchText(query).split(/\s+/).filter(Boolean)}
+ const terms=lastSearchTerms;if(!terms.length)return true;
+ let index=filmSearchIndex.get(m);if(!index){index={base:searchText([m.title,m.director,m.year,m.genre,...movieGenres(m)].filter(Boolean).join(' ')),names:null};filmSearchIndex.set(m,index)}
+ if(terms.every(term=>index.base.includes(term)))return true;
+ if(!index.names)index.names=movieCast(m).map(a=>searchText(a.name));
+ return index.names.some(name=>terms.every(term=>index.base.includes(term)||name.includes(term)));
 }
+const actorIndexCache=new WeakMap();
 function actorIndex(source){
+ const cached=actorIndexCache.get(source);if(cached)return cached;
  const people=new Map();
  for(const m of source)for(const a of movieCast(m)){
   let p=people.get(a.id);if(!p){p={...a,films:new Map()};people.set(a.id,p)}
   if(a.manualPhoto&&!p.manualPhoto){p.manualPhoto=a.manualPhoto;p.photo=a.manualPhoto}if(!p.automatic&&a.automatic)p.automatic=a.automatic;if(!p.photo&&a.photo)p.photo=a.photo;
   p.films.set(String(m.id),m);
  }
- return people;
+ actorIndexCache.set(source,people);return people;
 }
 function findActors(source,query,all=false){
  const q=searchText(query),terms=q.split(/\s+/).filter(Boolean);
@@ -345,7 +352,7 @@ function shelfArtScore(m){
  const url=shelfArtURL(m);if(!url)return 0;
  return shelfArtMeasurements.has(url)?shelfArtMeasurements.get(url):shelfArtHint(url);
 }
-function orderShelfArt(list){return list.slice().sort((a,b)=>shelfArtScore(b)-shelfArtScore(a))}
+function orderShelfArt(list){return list.map(m=>({m,score:shelfArtScore(m)})).sort((a,b)=>b.score-a.score).map(x=>x.m)}
 function pumpShelfArt(){
  while(shelfArtActive<4&&shelfArtQueue.length){
   const {url,resolve}=shelfArtQueue.shift();shelfArtActive++;
