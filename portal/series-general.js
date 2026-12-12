@@ -193,7 +193,7 @@
     frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const trackable=id&&Boolean(continuity?.prepare(frame));
     if(!id&&continuity)continuity.prepareList(frame);
-    if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':data.poster);
+    continuity?.ownFullscreen(frame);if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':data.poster);
     else screen.replaceChildren(frame);
     const options={controls,orderedQueue:true,playOnReady:true,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:()=>openEpisode(i)};
     if(trackable)continuity.attach(screen,frame,options);

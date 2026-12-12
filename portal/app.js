@@ -60,11 +60,12 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   if(autoplay&&['okru','youtube'].includes(m.provider)){const u=new URL(p.src);u.searchParams.set('autoplay','1');n.src=u.href}else n.src=p.src;
  }else{n.controls=true;n.playsInline=true;n.preload='metadata';n.src=p.src;n.addEventListener('loadedmetadata',()=>{if(offset>0&&Number.isFinite(n.duration))n.currentTime=Math.min(offset,n.duration)},{once:true})}
  const continuation=window.CineMATEContinuity,trackable=Boolean(continuation?.prepare(n));
- // Keep provider-native fullscreen available when the fixed movie header hides auxiliary controls.
- if(trackable&&p.type==='iframe'){const u=new URL(n.src);u.searchParams.set('fs','1');n.src=u.href;n.allowFullscreen=true;n.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';}
+ // Fullscreen belongs to CineMATE so its overlays remain in the same document.
+ if(p.type==='iframe')continuation?.ownFullscreen(n);
  if(cover){screen.prepend(n);readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS)}else screen.replaceChildren(n);
  rememberContinuity(m);
  if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
+ if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
  window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));
 }
