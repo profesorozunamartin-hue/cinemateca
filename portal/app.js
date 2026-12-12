@@ -752,7 +752,7 @@ function render(){
  startDiscovery(grid,groups,groups.at(-1)?.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=5000,HERO_TRANSITION=1200,HERO_LIMIT=8;
+const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=5000,HERO_TRANSITION=1200,HERO_LIMIT=15;
 const PINNED_HERO=Object.freeze({"id":"featured-filosofia-aqui-y-ahora","title":"Filosofía aquí y ahora","genre":"Documental · Filosofía","director":"José Pablo Feinmann","synopsis":"José Pablo Feinmann recorre la historia de la filosofía y examina las ideas de grandes pensadores en relación con la política, la sociedad, la cultura y la historia argentina y latinoamericana.","poster":"/featured/feinmann.webp","posterFallbacks":["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg/1280px-Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg/3840px-Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/maxresdefault.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/sddefault.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/hqdefault.jpg"],"collectionPath":"/documentales.html?id=filosofia-aqui-y-ahora&v=2"});
 const PIGLIA_HERO=Object.freeze({"id":"featured-borges-por-piglia","title":"Borges por Piglia","year":2013,"genre":"Documental · Literatura","director":"Ricardo Piglia","synopsis":"En cuatro clases abiertas de 2013, Ricardo Piglia propone una lectura de Jorge Luis Borges a partir de su poética, la memoria, la violencia, la biblioteca, la historia y la política. Una coproducción de la Biblioteca Nacional Mariano Moreno y la TV Pública.","poster":"https://www.cadena3.com/admin/playerswf/fotos/ARCHI_896471.jpg","posterFallbacks":["https://i.ytimg.com/vi/yelG-mQKnMc/hqdefault.jpg"],"collectionPath":"/documentales.html?id=borges-por-piglia&v=2"});
 let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
@@ -793,7 +793,7 @@ function qualityHeroImage(raw){
 }
 async function qualifyHero(m){
  const local=localOpeningArt(m);
- const candidates=[local?.wide?local.url:'',customWideArt(m),storedWideArt(m),m.collectionPath?m.poster:''].filter(Boolean);
+ const candidates=[local?.wide?local.url:'',customWideArt(m),storedWideArt(m),m.collectionPath?m.poster:'',/maxresdefault|\/w1280\//i.test(m.poster||'')?m.poster:''].filter(Boolean);
  for(const url of new Set(candidates)){const approved=await qualityHeroImage(url);if(approved)return {movie:m,art:approved}}
  return null;
 }
@@ -948,10 +948,13 @@ function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta
 async function feature(){
  if(movieCatalogPage){hero.hidden=true;controls.hidden=true;hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return;}
  const version=++heroSelectionVersion;stopHero();controls.hidden=true;hero.dataset.state='loading';
- const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||m.collectionPath),movies.length+2);
- // Prioritize local wide artwork, but never skip the resolution verification.
- const candidates=[...pool.filter(m=>localOpeningArt(m)?.wide),...pool.filter(m=>!localOpeningArt(m)?.wide)].slice(0,48);
- let cursor=0,accepted=0;
+ const rules=[[/accion|aventura/,2],[/comedia/,2],[/drama|romance/,2],[/terror|suspenso|thriller/,2],[/ciencia ficcion|science fiction/,2],[/cine argentino/,1],[/cine negro|noir/,1],[/western|oeste/,1],[/familiar|animacion|infantil/,1],[/.*/,1]];
+ let previous=[];try{previous=JSON.parse(localStorage.getItem('cmHeroPrevious')||'[]');if(!Array.isArray(previous))previous=[]}catch{}
+ const seen=new Set(previous),pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||m.collectionPath||/maxresdefault|\/w1280\//i.test(m.poster||'')),movies.length+2);
+ pool.sort((a,b)=>Number(seen.has(String(a.id)))-Number(seen.has(String(b.id))));
+ const used=new Set(),slots=[],decades=new Map();
+ for(const round of [0,1])for(const [pattern,count] of randomSample(rules,rules.length)){if(round>=count)continue;const options=pool.filter(m=>!used.has(String(m.id))&&pattern.test(movieGenres(m).map(genreKey).join(' ')));options.sort((a,b)=>Number(seen.has(String(a.id)))-Number(seen.has(String(b.id)))||(decades.get(Math.floor(Number(a.year)/10))||0)-(decades.get(Math.floor(Number(b.year)/10))||0));const group=options.slice(0,4);group.forEach(m=>used.add(String(m.id)));if(group.length){slots.push(group);const d=Math.floor(Number(group[0].year)/10);decades.set(d,(decades.get(d)||0)+1)}}
+ let accepted=0;
  function accept(picked){
   if(!picked||version!==heroSelectionVersion||accepted>=HERO_LIMIT)return;
   const first=accepted===0,m=picked.movie;
@@ -961,8 +964,11 @@ async function feature(){
   if(first){hero.hidden=false;showHero();hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;updatePause();armHero();}
   controls.hidden=heroMovies.length<2;syncDots();
  }
- async function worker(){while(version===heroSelectionVersion&&accepted<HERO_LIMIT&&cursor<candidates.length){const m=candidates[cursor++];try{accept(await qualifyHero(m));}catch{}}}
- await Promise.all(Array.from({length:6},worker));
+ async function pickSlot(group){for(const m of group){if(version!==heroSelectionVersion)return null;try{const p=await qualifyHero(m);if(p)return p}catch{}}return null}
+ for(let i=0;i<slots.length&&version===heroSelectionVersion;i+=4){const picks=await Promise.all(slots.slice(i,i+4).map(pickSlot));picks.forEach(accept)}
+ const remaining=pool.filter(m=>!heroMovies.some(h=>String(h.id)===String(m.id))).slice(0,48);
+ for(let i=0;i<remaining.length&&accepted<HERO_LIMIT&&version===heroSelectionVersion;i+=6){const picks=await Promise.all(remaining.slice(i,i+6).map(m=>pickSlot([m])));picks.forEach(accept)}
+ if(version===heroSelectionVersion&&accepted)try{localStorage.setItem('cmHeroPrevious',JSON.stringify(heroMovies.map(m=>String(m.id))))}catch{}
  if(version!==heroSelectionVersion)return;
  if(!accepted){heroMovies=[];hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;return;}
  preloadNext();
