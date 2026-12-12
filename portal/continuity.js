@@ -62,8 +62,8 @@
  .cinema .cm-phone-browser-view>.cm-vod-brand{height:28px!important;gap:5px!important;padding:2px 7px!important;max-width:calc(100% - 16px)!important;right:max(8px,env(safe-area-inset-right))!important}
  .cinema .cm-phone-browser-view>.cm-vod-brand .cm-vod-brand-name{font-size:14px!important}
  .cinema .cm-phone-browser-view>.cm-vod-brand .cm-vod-brand-message{font-size:10px!important}
- .cinema .cm-phone-browser-view.cm-pilot-expanded>.cm-vod-brand[data-provider="youtube"]{bottom:calc(var(--cm-mobile-edge) + clamp(68px,25dvh,110px))!important}
- .cinema .cm-phone-browser-view.cm-pilot-expanded>.cm-vod-brand:not([data-provider="youtube"]){bottom:calc(var(--cm-mobile-edge) + clamp(44px,17dvh,82px))!important}
+ .cinema .cm-phone-browser-view>.cm-vod-brand,.cinema .cm-phone-browser-view.cm-pilot-expanded>.cm-vod-brand{bottom:max(4px,env(safe-area-inset-bottom))!important}
+ .cinema .cm-phone-browser-view>.cm-vod-brand.is-visible{z-index:14}
  .cinema .cm-vod-brand>.cm-mobile-nav-actions{display:none}
  .cinema .cm-phone-browser-view.cm-pilot-expanded>.cm-vod-brand{height:38px!important}
  .cinema .cm-phone-browser-view.cm-pilot-expanded>.cm-vod-brand>.cm-mobile-nav-actions{display:flex;align-items:center;gap:4px;flex:none;margin-left:3px;border-left:1px solid #d8ad52;padding-left:5px}
