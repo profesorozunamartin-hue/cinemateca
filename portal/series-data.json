@@ -51420,6 +51420,514 @@
           "title": "Capítulo 40"
         }
       ]
+    },
+    {
+      "slug": "la-pantera-rosa-clasica",
+      "title": "La pantera rosa",
+      "year": 1964,
+      "genre": "Animación · Infantil · Comedia · Familiar",
+      "publisher": "DePatie-Freleng",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 82,
+      "poster": "https://pics.filmaffinity.com/the_pink_panther-805664537-large.jpg",
+      "synopsis": "La elegante Pantera Rosa protagoniza cortos animados de humor visual, situaciones absurdas y aventuras independientes.",
+      "episodes": [
+        {
+          "id": "1MWrOHJPwvU2_G3Zl75jOeFNHoichZgAt",
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Capítulo 1"
+        },
+        {
+          "id": "1r-KZPc6cX40UIYIrO-RK09aZ_ArmmvBl",
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Capítulo 2"
+        },
+        {
+          "id": "1gg-S_XYZo-lKKvJRwIEMgdNKAbpvLs_q",
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Capítulo 3"
+        },
+        {
+          "id": "1jEt7mxfIEik-ViuqrT-OldXlDRJ3zIPF",
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Capítulo 4"
+        },
+        {
+          "id": "1tGhG_0kLu5yqQ49k12KzuoxHStUtZWrw",
+          "sourceNumber": 5,
+          "number": 5,
+          "title": "Capítulo 5"
+        },
+        {
+          "id": "11JHRhftuAf6y8y_aNfsdL-ori7xgnBbg",
+          "sourceNumber": 8,
+          "number": 6,
+          "title": "Capítulo 6"
+        },
+        {
+          "id": "1y_REGZxeNzzBEtR7-alRLf3VFvPsucV-",
+          "sourceNumber": 13,
+          "number": 7,
+          "title": "Capítulo 7"
+        },
+        {
+          "id": "11yx_jjcRrdCtFXn9hMh3XLTFxa8UpdNd",
+          "sourceNumber": 14,
+          "number": 8,
+          "title": "Capítulo 8"
+        },
+        {
+          "id": "1230oCPc09oAIhx60kK8-qW8_55PxZiMS",
+          "sourceNumber": 15,
+          "number": 9,
+          "title": "Capítulo 9"
+        },
+        {
+          "id": "1czaIPi0DXR6Pid7vWPFPAVTKwYDScFcc",
+          "sourceNumber": 16,
+          "number": 10,
+          "title": "Capítulo 10"
+        },
+        {
+          "id": "14HhTdzyjHB0v6dM7eAj3RnTZ6K76mmRU",
+          "sourceNumber": 18,
+          "number": 11,
+          "title": "Capítulo 11"
+        },
+        {
+          "id": "1awFZEY2Z5NvLZnCp85C_dYl_Cn2I6yWM",
+          "sourceNumber": 20,
+          "number": 12,
+          "title": "Capítulo 12"
+        },
+        {
+          "id": "1D-i-UO3FnYa_mF5qMFyY_EbxEfTzCI4w",
+          "sourceNumber": 21,
+          "number": 13,
+          "title": "Capítulo 13"
+        },
+        {
+          "id": "1C9FX6jMES0Cpdl4uEZqPnC07aZ9jGvVt",
+          "sourceNumber": 24,
+          "number": 14,
+          "title": "Capítulo 14"
+        },
+        {
+          "id": "1Cpc9xo57uX0VxHPKAkDHDrUuf913utNT",
+          "sourceNumber": 25,
+          "number": 15,
+          "title": "Capítulo 15"
+        },
+        {
+          "id": "1RoNly5b0GXaKRylImUCT1TQ_jRqPvO7B",
+          "sourceNumber": 30,
+          "number": 16,
+          "title": "Capítulo 16"
+        },
+        {
+          "id": "1EgqTHQJywwpCgNkrBjhBEmdjiSahufRm",
+          "sourceNumber": 31,
+          "number": 17,
+          "title": "Capítulo 17"
+        },
+        {
+          "id": "1WZEn5qd_h2vPJvg5roaLjJ82lZMKIDd2",
+          "sourceNumber": 32,
+          "number": 18,
+          "title": "Capítulo 18"
+        },
+        {
+          "id": "1VHu-S1mBv8BaZvOmLgGjgpqxzb8hjPAj",
+          "sourceNumber": 33,
+          "number": 19,
+          "title": "Capítulo 19"
+        },
+        {
+          "id": "1E21L6J_J4DWZNdjZsYgRTGNGORJpodzS",
+          "sourceNumber": 34,
+          "number": 20,
+          "title": "Capítulo 20"
+        },
+        {
+          "id": "16MzfDYq4p_l8-L2rKWVjdthgX6p23BI2",
+          "sourceNumber": 36,
+          "number": 21,
+          "title": "Capítulo 21"
+        },
+        {
+          "id": "1Pq7mJUB6iCBfUBmDBTTPHbMYXVFE0f8Q",
+          "sourceNumber": 37,
+          "number": 22,
+          "title": "Capítulo 22"
+        },
+        {
+          "id": "1FZlaLoGigXxzWzLhA2I9GHKu2CVS7-_n",
+          "sourceNumber": 38,
+          "number": 23,
+          "title": "Capítulo 23"
+        },
+        {
+          "id": "1h32t9fwPf7EFVh1GfNOFQL9P1YBOY_d2",
+          "sourceNumber": 39,
+          "number": 24,
+          "title": "Capítulo 24"
+        },
+        {
+          "id": "1Ap3ZKIg1hLQQHfT0N638V8vyEV9E4Og-",
+          "sourceNumber": 40,
+          "number": 25,
+          "title": "Capítulo 25"
+        },
+        {
+          "id": "1UjcaMjbYHD0bBygp-_4Lf5JPXzu5YLi-",
+          "sourceNumber": 41,
+          "number": 26,
+          "title": "Capítulo 26"
+        },
+        {
+          "id": "1sqcy7OI34cFZBQ3R9N6M14A0Hx4tglE6",
+          "sourceNumber": 42,
+          "number": 27,
+          "title": "Capítulo 27"
+        },
+        {
+          "id": "1IBL1C7_NSvaEXfujERRy3NI_1eddbhFR",
+          "sourceNumber": 43,
+          "number": 28,
+          "title": "Capítulo 28"
+        },
+        {
+          "id": "1THlUZ_qflPMI9jL1_7OAojtr2BYltW7R",
+          "sourceNumber": 44,
+          "number": 29,
+          "title": "Capítulo 29"
+        },
+        {
+          "id": "1ypXdUvwTfxAwIASQ3agw_NmPpVL178Z7",
+          "sourceNumber": 46,
+          "number": 30,
+          "title": "Capítulo 30"
+        },
+        {
+          "id": "1-J8VcKtmfErjk4AWWuHHElvQ8qd9zWVm",
+          "sourceNumber": 47,
+          "number": 31,
+          "title": "Capítulo 31"
+        },
+        {
+          "id": "1rKp4K0H-tga8FLRaQdk2D0C6ZzWDfSq_",
+          "sourceNumber": 49,
+          "number": 32,
+          "title": "Capítulo 32"
+        },
+        {
+          "id": "18aGMumGmV0tCuG6Nz692Z4kpINvsxCOs",
+          "sourceNumber": 51,
+          "number": 33,
+          "title": "Capítulo 33"
+        },
+        {
+          "id": "1rDqvzqSjADSloLnZPYp8rJTUPrKc5_lF",
+          "sourceNumber": 52,
+          "number": 34,
+          "title": "Capítulo 34"
+        },
+        {
+          "id": "1tkENxvKZVvgvUTNBOSfb4hQs-WGjZgOj",
+          "sourceNumber": 53,
+          "number": 35,
+          "title": "Capítulo 35"
+        },
+        {
+          "id": "1tqha6k28fmBJCnaSxDsb32agb10n6G4z",
+          "sourceNumber": 54,
+          "number": 36,
+          "title": "Capítulo 36"
+        },
+        {
+          "id": "1NuaHeroWzoAFW7P_AG1OA1qqaRUvK4SD",
+          "sourceNumber": 55,
+          "number": 37,
+          "title": "Capítulo 37"
+        },
+        {
+          "id": "16gQxIYmTT8NgRLTQOJewa7R0Z-yXOy8e",
+          "sourceNumber": 56,
+          "number": 38,
+          "title": "Capítulo 38"
+        },
+        {
+          "id": "1Z_PNEsPSX94OJtJJMx_Z6EzOzMxMjI82",
+          "sourceNumber": 57,
+          "number": 39,
+          "title": "Capítulo 39"
+        },
+        {
+          "id": "1cpLyn4oDMinA2NWXrTPAXEXQCdlmZKDv",
+          "sourceNumber": 58,
+          "number": 40,
+          "title": "Capítulo 40"
+        },
+        {
+          "id": "1kx2a0F0vHGUnJB07Ph02hEZRgyIYO0A7",
+          "sourceNumber": 59,
+          "number": 41,
+          "title": "Capítulo 41"
+        },
+        {
+          "id": "1Aw506kRQGNcOO5-_fShdicG5vIl8F820",
+          "sourceNumber": 61,
+          "number": 42,
+          "title": "Capítulo 42"
+        },
+        {
+          "id": "1mylenGjQcgYleEP94rvIxFunSxSNxFxB",
+          "sourceNumber": 62,
+          "number": 43,
+          "title": "Capítulo 43"
+        },
+        {
+          "id": "1xw86BT3M4rdKpIUOiHlXyCvcx6ajli9i",
+          "sourceNumber": 64,
+          "number": 44,
+          "title": "Capítulo 44"
+        },
+        {
+          "id": "1tnioPQwfWQcRgFVLcXRIjLNPnhNzrif5",
+          "sourceNumber": 67,
+          "number": 45,
+          "title": "Capítulo 45"
+        },
+        {
+          "id": "13Xb5L8WV7lEVSNVFVJi_gTXsMNvDFDoN",
+          "sourceNumber": 68,
+          "number": 46,
+          "title": "Capítulo 46"
+        },
+        {
+          "id": "1HEvJHkKY2yjyB82n8UH_YcigC9eeQIv-",
+          "sourceNumber": 69,
+          "number": 47,
+          "title": "Capítulo 47"
+        },
+        {
+          "id": "1JSPyUw8g8wtxCDSdprToQxxS56bCDnep",
+          "sourceNumber": 71,
+          "number": 48,
+          "title": "Capítulo 48"
+        },
+        {
+          "id": "1w0qKJpSuXO7J_UjAd6KYeNkfYlElowpA",
+          "sourceNumber": 74,
+          "number": 49,
+          "title": "Capítulo 49"
+        },
+        {
+          "id": "1gotLFOmhCADY0Dj0PAYh8A_HMjC8LlyI",
+          "sourceNumber": 75,
+          "number": 50,
+          "title": "Capítulo 50"
+        },
+        {
+          "id": "1F6bHT_a3K2KUgM_B_Xwd1kFZCK-jMXxA",
+          "sourceNumber": 76,
+          "number": 51,
+          "title": "Capítulo 51"
+        },
+        {
+          "id": "1TNKjwcgjrpplMZyAO8G2C-cXxLVtd6o0",
+          "sourceNumber": 77,
+          "number": 52,
+          "title": "Capítulo 52"
+        },
+        {
+          "id": "1gNBfvjbgQjdKH7A05ecMiSLsTtXeBv9w",
+          "sourceNumber": 78,
+          "number": 53,
+          "title": "Capítulo 53"
+        },
+        {
+          "id": "1HNJadz5TxkvBTL4kKAK8A8kTBzaTON46",
+          "sourceNumber": 79,
+          "number": 54,
+          "title": "Capítulo 54"
+        },
+        {
+          "id": "1dGMfnhqFhuHMxCiB9ReirtitempZGfhk",
+          "sourceNumber": 80,
+          "number": 55,
+          "title": "Capítulo 55"
+        },
+        {
+          "id": "1P2SyD4ZJVNC_lfIvWiZs3_jnNzMD921m",
+          "sourceNumber": 81,
+          "number": 56,
+          "title": "Capítulo 56"
+        },
+        {
+          "id": "1cmY-9EsZDA_VFVyhZm4_dUVKl1BlgRNp",
+          "sourceNumber": 82,
+          "number": 57,
+          "title": "Capítulo 57"
+        },
+        {
+          "id": "1wsdZ10b-CkbEFxH4PXi4NGvg14-lTi5M",
+          "sourceNumber": 85,
+          "number": 58,
+          "title": "Capítulo 58"
+        },
+        {
+          "id": "1RpUcBHX8k0ijetChZfeV2u9PZ6JjAyPX",
+          "sourceNumber": 86,
+          "number": 59,
+          "title": "Capítulo 59"
+        },
+        {
+          "id": "1Yn6Xt0nWn82mQpIsNdSTBaIgpWAlQeiu",
+          "sourceNumber": 87,
+          "number": 60,
+          "title": "Capítulo 60"
+        },
+        {
+          "id": "1ICn54XzaNrD9IYosqp5WO998t8qm9ZcH",
+          "sourceNumber": 89,
+          "number": 61,
+          "title": "Capítulo 61"
+        },
+        {
+          "id": "1iCnkgEQZed2ipuHI0VIlIACQL_eKWepf",
+          "sourceNumber": 95,
+          "number": 62,
+          "title": "Capítulo 62"
+        },
+        {
+          "id": "1ya-SSHQFcI8KZlhdK2Pt4rPOYoDhn3Ac",
+          "sourceNumber": 96,
+          "number": 63,
+          "title": "Capítulo 63"
+        },
+        {
+          "id": "17FffmGtaw0TtTNtzgjb7QA--WJQZc5U8",
+          "sourceNumber": 97,
+          "number": 64,
+          "title": "Capítulo 64"
+        },
+        {
+          "id": "1BmhUuVbYzUV6A9mihpB-tX4iWXAdYRad",
+          "sourceNumber": 98,
+          "number": 65,
+          "title": "Capítulo 65"
+        },
+        {
+          "id": "1p0TMkDuM-owR8YL2_p0O_cAE4WyPEXgO",
+          "sourceNumber": 100,
+          "number": 66,
+          "title": "Capítulo 66"
+        },
+        {
+          "id": "14lE2DY5YUAwIJPGicsTkLGt8c8o_QTYy",
+          "sourceNumber": 102,
+          "number": 67,
+          "title": "Capítulo 67"
+        },
+        {
+          "id": "1Glj19IhOIIrMVyfZVQLRIood5DeDvdbS",
+          "sourceNumber": 103,
+          "number": 68,
+          "title": "Capítulo 68"
+        },
+        {
+          "id": "1poIiMbGlkUL41FQUrFjYpv4GjsPBA_Ri",
+          "sourceNumber": 104,
+          "number": 69,
+          "title": "Capítulo 69"
+        },
+        {
+          "id": "11FZ2wEwh6YE0IAYKqydjzs-Bd5PFzRX_",
+          "sourceNumber": 105,
+          "number": 70,
+          "title": "Capítulo 70"
+        },
+        {
+          "id": "1WqLh6H_CHpEU5CfXFvMa4N8al1StNqnV",
+          "sourceNumber": 106,
+          "number": 71,
+          "title": "Capítulo 71"
+        },
+        {
+          "id": "1OTIxWZn2HWEgYERyRySui_8XpB7Vrrkc",
+          "sourceNumber": 107,
+          "number": 72,
+          "title": "Capítulo 72"
+        },
+        {
+          "id": "1SKFI2Kb0fOTLpYVoPTlYL5ygfD3DsAf8",
+          "sourceNumber": 110,
+          "number": 73,
+          "title": "Capítulo 73"
+        },
+        {
+          "id": "12k05IjltmZ6UU5Kkfz7qKXd6zR8cTHWc",
+          "sourceNumber": 111,
+          "number": 74,
+          "title": "Capítulo 74"
+        },
+        {
+          "id": "1NzElWCYDmhAB0_tFttd16Nb7Lkq3fDX9",
+          "sourceNumber": 112,
+          "number": 75,
+          "title": "Capítulo 75"
+        },
+        {
+          "id": "1xamSxmfzDtn1U93OpJCJ9pLZPNMO6GbW",
+          "sourceNumber": 115,
+          "number": 76,
+          "title": "Capítulo 76"
+        },
+        {
+          "id": "1QBHjVrdsHB76q1Yai56YpBgfpLSM7Nsj",
+          "sourceNumber": 117,
+          "number": 77,
+          "title": "Capítulo 77"
+        },
+        {
+          "id": "1Vbtqyrli-mOchmupFadgT_a0omhSfIM_",
+          "sourceNumber": 118,
+          "number": 78,
+          "title": "Capítulo 78"
+        },
+        {
+          "id": "1d-uCMxutGZuwAUU6s5iPCu3B5v7VxFoW",
+          "sourceNumber": 119,
+          "number": 79,
+          "title": "Capítulo 79"
+        },
+        {
+          "id": "1z64Olx7zAtgFJu0v-hrGpdhnUlIEbE3J",
+          "sourceNumber": 120,
+          "number": 80,
+          "title": "Capítulo 80"
+        },
+        {
+          "id": "1E9u2NnOw5ikmjHm7eew3zq41EzIhw6Qd",
+          "sourceNumber": 121,
+          "number": 81,
+          "title": "Capítulo 81"
+        },
+        {
+          "id": "15acydUzh-3DvRIA63ZE6Jw4z4LrtmiBk",
+          "sourceNumber": 123,
+          "number": 82,
+          "title": "Capítulo 82"
+        }
+      ]
     }
   ]
 }
