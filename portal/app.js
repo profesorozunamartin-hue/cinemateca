@@ -280,7 +280,9 @@ function genreKey(value){return normalize(value).trim().replace(/\s+/g,' ')}
 function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,' ');return label?label[0].toLocaleUpperCase('es')+label.slice(1):'Sin género'}
 const MOVIE_GENRE_ALIASES=Object.freeze({"accion":"Acción","action":"Acción","aventura":"Aventuras","aventuras":"Aventuras","adventure":"Aventuras","animacion":"Animación","animation":"Animación","comedia":"Comedia","comedy":"Comedia","crimen":"Crimen","crime":"Crimen","policial":"Crimen","policiales":"Crimen","policiaco":"Crimen","policiaca":"Crimen","criminal":"Crimen","drama":"Drama","documental":"Documentales","documentales":"Documentales","documentary":"Documentales","familia":"Familiar","familiar":"Familiar","family":"Familiar","fantasia":"Fantasía","fantasy":"Fantasía","historia":"Historia","historico":"Historia","history":"Historia","terror":"Terror","horror":"Terror","musica":"Música","music":"Música","misterio":"Misterio","mystery":"Misterio","romance":"Romance","romantica":"Romance","romantico":"Romance","ciencia ficcion":"Ciencia ficción","science fiction":"Ciencia ficción","sci-fi":"Ciencia ficción","suspenso":"Suspenso","suspense":"Suspenso","thriller":"Suspenso","belico":"Bélico","belica":"Bélico","guerra":"Bélico","war":"Bélico","western":"Western","oeste":"Western","cine del oeste":"Western","cine negro":"Cine negro","film noir":"Cine negro","noir":"Cine negro","pelicula de tv":"Película de TV","tv movie":"Película de TV"});
 const EXTRA_GENRE_ALIASES=Object.freeze({'anime':'Anime','japanese animation':'Anime','animacion japonesa':'Anime','cine mexicano':'Cine mexicano','mexican cinema':'Cine mexicano','peliculas familiares':'Familiar','infantil y familiar':'Familiar','biografico':'Biográfico','artes marciales':'Artes marciales','martial arts':'Artes marciales','docudrama':'Docudrama','cine policiaco':'Crimen','cine policial':'Crimen','police':'Crimen','policial criminal':'Crimen','thriller policiaco':'Crimen','thriller psicologico':'Suspenso','suspenso psicologico':'Suspenso','cine de terror':'Terror','ciencia-ficcion':'Ciencia ficción','sci fi':'Ciencia ficción','clasico':'Cine clásico','clasicos':'Cine clásico','classic':'Cine clásico','musicales':'Musical','musical':'Musical','cine musical':'Musical','concierto':'Música','conciertos':'Música','recital':'Música','recitales':'Música','conciertos y recitales':'Música','argentine cinema':'Cine argentino','cine nacional argentino':'Cine argentino','historica':'Historia','biografia':'Biográfico'});
+const movieGenresCache=new WeakMap();
 function movieGenres(m){
+ const cached=movieGenresCache.get(m);if(cached)return cached;
  const seen=new Set(),values=[m.genre,m.genres].flat(2).filter(Boolean).flatMap(s=>String(typeof s==='object'?s.name||'':s).split(/[,;|·/]+/)).map(s=>s.trim()).filter(Boolean);
  const year=String(m.year??'').trim();
  if(/^\d{4}$/.test(year)&&Number(year)>=1888&&Number(year)<=1999)values.push('Cine clásico');
@@ -291,7 +293,8 @@ function movieGenres(m){
  if(animation&&countries.some(x=>/(^|[^a-z])(japon|japan|jp)([^a-z]|$)/.test(normalize(x))))values.push('Anime');
  if(values.some(x=>['anime','animacion japonesa','japanese animation'].includes(genreKey(x))))values.push('Animación');
  if(/^\d{4}$/.test(year)&&Number(year)>=1930&&Number(year)<=1999)values.push('Cine de los años '+String(Math.floor(Number(year)/10)*10).slice(-2));
- return values.map(s=>MOVIE_GENRE_ALIASES[genreKey(s)]||EXTRA_GENRE_ALIASES[genreKey(s)]||s).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true});
+ const result=values.map(s=>MOVIE_GENRE_ALIASES[genreKey(s)]||EXTRA_GENRE_ALIASES[genreKey(s)]||s).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true});
+ movieGenresCache.set(m,result);return result;
 }
 const HOME_SHELF_MIN=10;
 // Decade collections are available through the movie menu; keep the home shelves concise.
@@ -303,6 +306,13 @@ function distinctShelf(list){const ids=new Set(),works=new Set();return list.fil
 // Homepage art ranking is separate from catalog eligibility and player data.
 // Prefer genuine source resolution, never upscale or discard a title.
 const shelfArtMeasurements=new Map();
+// Reuse verified positive image dimensions across pages in the same tab.
+const SHELF_ART_CACHE_KEY='cm-shelf-art-v1',SHELF_ART_CACHE_TTL=6*60*60*1000;
+let shelfArtDirty=false,shelfArtSaveTimer=0;
+try{const saved=JSON.parse(sessionStorage.getItem(SHELF_ART_CACHE_KEY)||'null');if(saved&&Number.isFinite(saved.at)&&Date.now()>=saved.at&&Date.now()-saved.at<SHELF_ART_CACHE_TTL&&Array.isArray(saved.entries)){for(const entry of saved.entries.slice(-600)){if(Array.isArray(entry)&&typeof entry[0]==='string'&&entry[0].length<2048&&Number.isInteger(entry[1])&&entry[1]>=1&&entry[1]<=5)shelfArtMeasurements.set(entry[0],entry[1])}}}catch{}
+function saveShelfArt(){clearTimeout(shelfArtSaveTimer);shelfArtSaveTimer=0;if(!shelfArtDirty)return;shelfArtDirty=false;try{sessionStorage.setItem(SHELF_ART_CACHE_KEY,JSON.stringify({at:Date.now(),entries:[...shelfArtMeasurements].filter(([url,score])=>score>0&&url.length<2048).slice(-600)}))}catch{}}
+function rememberShelfArt(url,score){shelfArtMeasurements.set(url,score);if(score>0){shelfArtDirty=true;if(!shelfArtSaveTimer)shelfArtSaveTimer=setTimeout(saveShelfArt,1500)}}
+window.addEventListener('pagehide',saveShelfArt);
 const shelfArtPending=new Map();
 let shelfArtActive=0;const shelfArtQueue=[];
 function shelfArtURL(m){
@@ -340,7 +350,7 @@ function pumpShelfArt(){
  while(shelfArtActive<4&&shelfArtQueue.length){
   const {url,resolve}=shelfArtQueue.shift();shelfArtActive++;
   const image=new Image();let done=false;
-  const finish=score=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;if(score!==null)shelfArtMeasurements.set(url,score);shelfArtPending.delete(url);shelfArtActive--;resolve();pumpShelfArt()};
+  const finish=score=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;if(score!==null)rememberShelfArt(url,score);shelfArtPending.delete(url);shelfArtActive--;resolve();pumpShelfArt()};
   const timer=setTimeout(()=>finish(null),2200);
   image.onload=()=>finish(shelfPixelScore(image.naturalWidth,image.naturalHeight));image.onerror=()=>finish(0);image.decoding='async';image.fetchPriority='low';image.src=url;
   if(image.complete&&image.naturalWidth)image.onload();
