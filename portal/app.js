@@ -373,9 +373,9 @@ function filmCard(m){
  card.append(poster,details);return card;
 }
 // Keep the navigation alphabetical; editorial order applies only to home shelves.
-const homeGenreOrder=[],homeMovieOrder=new Map(),revealedShelves=new Set();
+const homeGenreOrder=[],homeMovieOrder=new Map();
 let rowObserver=null,shelfObserver=null,shelfPreloadObserver=null;
-const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap();
+const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap(),shelfReset=new WeakMap();
 function homeGroups(list){
  const all=genreGroups(list).filter(group=>!decadeGenre(group.key)),groups=moviesOnly?all:eligibleHomeGroups(all),byKey=new Map(groups.map(group=>[group.key,group]));
  const rest=groups.filter(group=>group.key!=='__sin_genero'&&!homePriority.includes(group.key));
@@ -404,12 +404,11 @@ function setupShelfObserver(){
  },{rootMargin:'500px 0px',threshold:0}):null;
  shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{
   for(const entry of entries){
-   if(!entry.isIntersecting||entry.intersectionRatio<0.2)continue;
-   observer.unobserve(entry.target);
-   const activate=shelfActivation.get(entry.target);
-   if(activate)activate();
+   if(!entry.isIntersecting){if(entry.boundingClientRect.top>=window.innerHeight)shelfReset.get(entry.target)?.();continue}
+   if(entry.intersectionRatio<0.12)continue;
+   shelfActivation.get(entry.target)?.();
   }
- },{threshold:0.2}):null;
+ },{threshold:[0,0.12]}):null;
 }
 
 let moviesOnly=movieCatalogPage||location.hash==='#cartelera';
@@ -459,28 +458,27 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  if(defer){shelfPreparation.set(section,prepare);shelfPreloadObserver.observe(section)}
 
  prev.hidden=next.hidden=true;
- let activated=false;
+ let activated=false,visible=false;
  const activate=()=>{
-  if(activated||!section.isConnected)return;activated=true;
+  if(!section.isConnected||visible)return;visible=true;
   prepare();
+  const animate=section.classList.contains('shelf-pending')&&!reducedMotion.matches&&!section.contains(document.activeElement);
   section.classList.remove('shelf-pending');
-  if(key!==null&&(repeat||!revealedShelves.has(key))){
-   if(!repeat)revealedShelves.add(key);
-   if(!reducedMotion.matches)section.classList.add('shelf-enter');
-  }
-  update();requestAnimationFrame(()=>{if(section.isConnected)update()});if(rowObserver)rowObserver.observe(rail);
+  if(animate)section.classList.add('shelf-enter');
+  if(!activated){activated=true;update();requestAnimationFrame(()=>{if(section.isConnected)update()});if(rowObserver)rowObserver.observe(rail);}
  };
- if(key!==null&&shelfObserver){
-  section.classList.add('shelf-progressive');
-  if((repeat||!revealedShelves.has(key))&&!reducedMotion.matches)section.classList.add('shelf-pending');
-  shelfActivation.set(section,activate);
+ const reset=()=>{
+  if(!visible||reducedMotion.matches||section.contains(document.activeElement))return;
+  visible=false;section.classList.remove('shelf-enter');section.classList.add('shelf-pending');
+ };
+ if(shelfObserver){
+  if(key!==null)section.classList.add('shelf-progressive');
+  // Prepare ahead, but reveal only as each individual row enters the viewport.
+  if(!reducedMotion.matches&&section.getBoundingClientRect().top>=window.innerHeight)section.classList.add('shelf-pending');
+  shelfActivation.set(section,activate);shelfReset.set(section,reset);
   shelfObserver.observe(section);
-  section.addEventListener('focusin',()=>{if(shelfObserver)shelfObserver.unobserve(section);activate()},{once:true});
- }else{
-  // First shelf and browsers without IntersectionObserver stay immediately available.
-  if(key!==null&&!repeat)revealedShelves.add(key);
-  activate();
- }
+  section.addEventListener('focusin',activate);
+ }else activate();
  return section;
 }
 
