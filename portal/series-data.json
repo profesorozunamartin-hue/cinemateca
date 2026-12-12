@@ -52557,6 +52557,155 @@
           "title": "Capítulo 9"
         }
       ]
+    },
+    {
+      "slug": "starsky-y-hutch-1975",
+      "title": "Starsky y Hutch",
+      "year": 1975,
+      "genre": "Acción · Policial · Drama",
+      "publisher": "ABC",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 19,
+      "poster": "https://image.tmdb.org/t/p/original/7N7kgIqtscFVjPlpuo5RvXnwNQB.jpg",
+      "synopsis": "Los detectives Dave Starsky y Ken Hutchinson combaten el delito en Bay City, California, a bordo de su inconfundible Ford Gran Torino rojo.",
+      "episodes": [
+        {
+          "id": "1zry2ICEGEX3BU56gvheGRk_9JESwPtvH",
+          "sourceSeason": 1,
+          "sourceNumber": 0,
+          "number": 1,
+          "title": "Capítulo 1 · La amenaza"
+        },
+        {
+          "id": "1qSVDM3r8biCjK6enzINbcBiEEg_wWu9i",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 2,
+          "title": "Capítulo 2 · Domingo salvaje"
+        },
+        {
+          "id": "132xGPnZPusfOWfIhbJdOKiQ15OkRDUaj",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 3,
+          "title": "Capítulo 3 · Paria"
+        },
+        {
+          "id": "1RtICwmwaz2PMxMuvBMe8rShMlMqKg-jk",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 4,
+          "title": "Capítulo 4 · Maten a Huggy Bear"
+        },
+        {
+          "id": "1AojdtLlEPB7Uq62KbAkn2XExuXcLIlwk",
+          "sourceSeason": 1,
+          "sourceNumber": 10,
+          "number": 5,
+          "title": "Capítulo 5 · La dama azul"
+        },
+        {
+          "id": "1Heas-e3ceR0Lriy9xk8Prqmy2Q4Ji5VY",
+          "sourceSeason": 1,
+          "sourceNumber": 11,
+          "number": 6,
+          "title": "Capítulo 6 · Capitán Dobey, está usted muerto"
+        },
+        {
+          "id": "1IvyTx6XkM-n1DX088rg0xDHmUrFHO7No",
+          "sourceSeason": 1,
+          "sourceNumber": 17,
+          "number": 7,
+          "title": "Capítulo 7 · Silencio"
+        },
+        {
+          "id": "1gaOTWYVcF4_OzlasxdxpA21AQ-mK-e3g",
+          "sourceSeason": 1,
+          "sourceNumber": 18,
+          "number": 8,
+          "title": "Capítulo 8 · El tigre de Omaha"
+        },
+        {
+          "id": "10mkCMQlDzhq2gMUKlqmitdVzLUwCKUDu",
+          "sourceSeason": 1,
+          "sourceNumber": 21,
+          "number": 9,
+          "title": "Capítulo 9 · Un ataúd para Starsky"
+        },
+        {
+          "id": "15jpoPV818yaOrpi7453A1Iha3c3OWLKo",
+          "sourceSeason": 2,
+          "sourceNumber": 6,
+          "number": 10,
+          "title": "Capítulo 10 · Luz nocturna"
+        },
+        {
+          "id": "1gdlIcspQfprpfhhLRp1NlyJGsl2--IPP",
+          "sourceSeason": 2,
+          "sourceNumber": 8,
+          "number": 11,
+          "title": "Capítulo 11 · El especialista"
+        },
+        {
+          "id": "1GF6NOwtN0TcDH5BcDqgiXwiq-KdnQmsk",
+          "sourceSeason": 2,
+          "sourceNumber": 9,
+          "number": 12,
+          "title": "Capítulo 12 · Tap Dancing, el camino a tu corazón"
+        },
+        {
+          "id": "1OVxDtVWfZZ3vrubBApQC_UsWoOLV_opD",
+          "sourceSeason": 2,
+          "sourceNumber": 20,
+          "number": 13,
+          "title": "Capítulo 13 · Huggy Bear y el turco"
+        },
+        {
+          "id": "12RzPn5JmBHCSrYD8btGN-gnTtNVlfPpj",
+          "sourceSeason": 3,
+          "sourceNumber": 4,
+          "number": 14,
+          "title": "Capítulo 14 · Te odio, Rosey Malone"
+        },
+        {
+          "id": "1DaVKLD0JbDQKhQ80DtSh8Z_KoUdIvJya",
+          "sourceSeason": 3,
+          "sourceNumber": 7,
+          "number": 15,
+          "title": "Capítulo 15 · El niño que grita"
+        },
+        {
+          "id": "1l00gIv2miXiI5HdYZ_oJgYWgMlacXggo",
+          "sourceSeason": 3,
+          "sourceNumber": 12,
+          "number": 16,
+          "title": "Capítulo 16 · El hombre de los niños en las calles"
+        },
+        {
+          "id": "19CXPyxa6GoLDpg77a2IsQzKgoSKSIXwv",
+          "sourceSeason": 3,
+          "sourceNumber": 13,
+          "number": 17,
+          "title": "Capítulo 17 · La acción"
+        },
+        {
+          "id": "1dgrQRiQorEjZokLWXVRVOWthr14Hz973",
+          "sourceSeason": 3,
+          "sourceNumber": 21,
+          "number": 18,
+          "title": "Capítulo 18 · Compañeros"
+        },
+        {
+          "id": "1iva2Bx0w0YBBhPZ1ZFpm2TZOGZwImeIQ",
+          "sourceSeason": 3,
+          "sourceNumber": 23,
+          "number": 19,
+          "title": "Capítulo 19 · Deckwatch"
+        }
+      ]
     }
   ]
 }
