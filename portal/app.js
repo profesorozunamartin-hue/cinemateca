@@ -59,14 +59,14 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  }
  if(p.type==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy=m.provider==='youtube'?'strict-origin-when-cross-origin':'no-referrer';
   // The official embed may require a second click; iframe load does not prove playback.
-  if(autoplay&&['okru','youtube'].includes(m.provider)){const u=new URL(p.src);u.searchParams.set('autoplay','1');n.src=u.href}else n.src=p.src;
+  if(autoplay&&['okru','youtube'].includes(m.provider)){const u=new URL(p.src);u.searchParams.set('autoplay','1');if(m.provider==='youtube'&&offset>0)u.searchParams.set('start',String(Math.floor(offset)));n.src=u.href}else n.src=p.src;
  }else{n.controls=true;n.playsInline=true;n.preload='metadata';n.src=p.src;n.addEventListener('loadedmetadata',()=>{if(offset>0&&Number.isFinite(n.duration))n.currentTime=Math.min(offset,n.duration)},{once:true})}
  const continuation=window.CineMATEContinuity,trackable=Boolean(continuation?.prepare(n));
  // Fullscreen belongs to CineMATE so its overlays remain in the same document.
  if(p.type==='iframe')continuation?.ownFullscreen(n);
  if(cover){screen.prepend(n);if(!started)readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS);watcher=new MutationObserver(()=>{if(!active())cancel()});watcher.observe(screen,{childList:true})}else screen.replaceChildren(n);
  rememberContinuity(m);
- if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,onRetry:()=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,offset,false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
+ if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,onRetry:position=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,Math.max(0,Number(position)||0),false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
  if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
  window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));
@@ -182,7 +182,7 @@ function play(m,offset=0,navigate=true,autoContinue=false){
  // The CineMATE opening cover is mandatory for every movie, including legacy entries.
  const cover=makePlayerCover(m,p,offset);$('screen').replaceChildren(cover);
  $('watchTitle').textContent=m.title;const similarKey=movieGenres(m).map(genreKey).find(Boolean)||'';$('fixedMovieTitle').textContent=m.title+(m.year?' ('+m.year+')':'');$('fixedMovieTitle').title=$('fixedMovieTitle').textContent;$('fixedMovieSimilar').href=movieCatalogUrl(similarKey);$('watchInfo').textContent=[m.year,m.director,m.genre,m.duration?m.duration+' min':'',m.synopsis].filter(Boolean).join(' · ');$('player').hidden=false;renderFilmCast(m);window.dispatchEvent(new Event('cinemate:detail'));if(!window.CineMATEContinuity?.expanded($('screen')))window.scrollTo({top:0,behavior:'instant'});
- if(autoContinue)mountPlayer(m,p,0,true,cover);
+ if(autoContinue)mountPlayer(m,p,offset,true,cover);
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function searchText(value){return normalize(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim()}

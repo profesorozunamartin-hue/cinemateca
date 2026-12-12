@@ -179,7 +179,7 @@
   let stopList=()=>{};
   function resolvedEpisode(i){const id=direct?data.episodes[i]?.id:ids[i]||data.episodes?.[i]?.id;return /^[\w-]{11}$/.test(id||'')?id:null;}
   function nextEpisode(i){const next=i+1;return next<buttons.length&&!buttons[next].disabled?{title:episodeLabel(next),index:next}:null;}
-  function openEpisode(i){
+  function openEpisode(i,offset=0){
     if(!Number.isInteger(i)||i<0||i>=buttons.length||buttons[i].disabled)return;
     stopThumbProbe();stopList();stopList=()=>{};
     continuity?.reset(screen,true);generation++;const token=generation;
@@ -187,7 +187,7 @@
     const id=resolvedEpisode(i),frame=document.createElement('iframe');
     const url=new URL(id?'https://www.youtube.com/embed/'+id:'https://www.youtube.com/embed/videoseries');
     if(!id){url.searchParams.set('list',series.playlistId);url.searchParams.set('index',String(i))}
-    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');
+    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');if(id&&offset>0)url.searchParams.set('start',String(Math.floor(offset)));
     frame.src=url.href;frame.title=series.title+' · '+episodeLabel(i);
     frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
     frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
@@ -195,7 +195,7 @@
     if(!id&&continuity)continuity.prepareList(frame);
     continuity?.ownFullscreen(frame);if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':data.poster);
     else screen.replaceChildren(frame);
-    const options={controls,orderedQueue:true,playOnReady:true,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:()=>openEpisode(i)};
+    const options={controls,orderedQueue:true,playOnReady:true,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:position=>openEpisode(i,position)};
     if(trackable)continuity.attach(screen,frame,options);
     else if(!id&&continuity){
       const message=continuity.attachUntracked(screen,options);

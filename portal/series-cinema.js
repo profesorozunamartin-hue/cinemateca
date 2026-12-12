@@ -139,7 +139,7 @@
     }catch(_){stopThumbProbe();}
   }
   preloadThumbnails();
-  function openEpisode(i){
+  function openEpisode(i,offset=0){
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
     stopThumbProbe();mark(i);el('hero').hidden=true;el('player').hidden=false;
     const screen=el('screen'),continuity=window.CineMATEContinuity,id=ids[i]||verifiedThumbs[i],individual=/^[\w-]{11}$/.test(id||'');
@@ -147,11 +147,11 @@
     generation++;ready=false;if(player){try{player.destroy()}catch(_){}player=null}
     const frame=document.createElement('iframe'),url=new URL(individual?'https://www.youtube.com/embed/'+id:'https://www.youtube.com/embed/videoseries');
     if(!individual){url.searchParams.set('list',series.playlistId);url.searchParams.set('index',String(i))}
-    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');frame.src=url.href;frame.title=series.title+' · Episodio '+(i+1);
+    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');if(individual&&offset>0)url.searchParams.set('start',String(Math.floor(offset)));frame.src=url.href;frame.title=series.title+' · Episodio '+(i+1);
     frame.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const trackable=individual&&Boolean(continuity?.prepare(frame));if(!individual&&continuity)continuity.prepareList(frame);
     continuity?.ownFullscreen(frame);if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,seriesPoster);else screen.replaceChildren(frame);
-    if(trackable)continuity.attach(screen,frame,{controls:el('close').parentElement,orderedQueue:true,playOnReady:true,onRetry:()=>openEpisode(i),next:()=>i+1<buttons.length&&!buttons[i+1].disabled?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)});
+    if(trackable)continuity.attach(screen,frame,{controls:el('close').parentElement,orderedQueue:true,playOnReady:true,onRetry:position=>openEpisode(i,position),next:()=>i+1<buttons.length&&!buttons[i+1].disabled?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)});
     else if(!individual&&continuity){const options={controls:el('close').parentElement,orderedQueue:true,onRetry:()=>openEpisode(i),next:()=>i+1<buttons.length&&!buttons[i+1].disabled?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)};const message=continuity.attachUntracked(screen,options);message('Identificando episodios…');continuity.resolveList(screen,frame,series.playlistId,i,values=>{if(!frame.isConnected)return;ids=values;applyThumbnailIds(values);openEpisode(i)},()=>message('No se pudo identificar la lista. Usá Siguiente para continuar.'))}
     if(!continuity?.expanded(screen))el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
   }

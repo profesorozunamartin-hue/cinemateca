@@ -74,11 +74,11 @@ function detail(s){
  const buttons=[],arts=[],known=Array.from({length:s.count},(_,i)=>videoOk(s.episodes?.[i]?.id)?s.episodes[i].id:s.section==='musica'&&i===0&&videoOk(s.image)?s.image:null);
  let played=false,stopProbe=()=>{},resolvedIds=[];
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
- function start(i){
+ function start(i,offset=0){
   if(!Number.isInteger(i)||i<0||i>=Math.max(s.count,known.length))return;
   const ep=s.episodes?.[i]||{},iframe=node('iframe'),continuity=window.CineMATEContinuity;
   let url;const id=resolvedIds[i]||ep.id||(i===0?s.video:null);const individual=videoOk(id);
-  if(individual)url='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
+  if(individual)url='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1'+(offset>0?'&start='+Math.floor(offset):'');
   else if(playlistOk(s.playlist))url='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(s.playlist)+'&index='+(s.dynamicPlaylist&&!s.playlistZeroBased?i+1:i)+'&autoplay=1';
   else return;
   played=true;stopProbe();continuity?.reset(screen,Boolean(continuity?.expanded(screen)));
@@ -88,7 +88,7 @@ function detail(s){
   if(window.CineMATEMask)window.CineMATEMask.playback(screen,iframe,s.title+(s.count>1?' · Episodio '+(i+1):''),editorialPoster(s,true)||(videoOk(s.image)?'https://i.ytimg.com/vi/'+s.image+'/hqdefault.jpg':''));else screen.replaceChildren(iframe);
   screen.hidden=false;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));rememberCollection(s);
   const queued=Math.max(s.count,known.length)>1;
-  const options={orderedQueue:queued,playOnReady:true,onRetry:()=>start(i),next:()=>{
+  const options={orderedQueue:queued,playOnReady:true,onRetry:position=>start(i,position),next:()=>{
    if(i+1<Math.max(s.count,known.length)&&!buttons[i+1]?.disabled)return {title:s.episodes?.[i+1]?.title||s.title+' · Episodio '+(i+2),index:i+1};
    if(!queued){const item=nextCollection(s);return item?{title:item.title,item}:null}return null;
   },onNext:n=>{if(n.item){const u=new URL(rowUrl(n.item),location.origin);u.searchParams.set('continuar','1');location.assign(u.href)}else start(n.index)}};
