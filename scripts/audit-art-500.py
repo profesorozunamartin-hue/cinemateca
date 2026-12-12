@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One milestone: 500 distinct verified image upgrades, then stop."""
+"""Continue verified image upgrades through the entire editorial catalog."""
 import concurrent.futures as cf
 import datetime as dt
 import io
@@ -15,7 +15,7 @@ from PIL import Image
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 CAT=ROOT/'functions/_data/editorial-films.js'
 REPORT=ROOT/'portal/art-audit-500.json'
-TARGET=500
+TARGET=None
 PAT=re.compile(r'const FILMS=(\[[\s\S]*?\n\]);')
 YT=re.compile(r'https://(?:i\d?\.ytimg\.com|img\.youtube\.com)/vi/([\w-]{11})/(?:hqdefault|mqdefault|sddefault|default)\.jpg(?:\?.*)?')
 TM=re.compile(r'https://image\.tmdb\.org/t/p/(?:w780|original)/[\w-]+\.(?:jpg|png|webp|jpeg)',re.I)
@@ -116,7 +116,7 @@ def main():
     # Recheck whether earlier verified URLs still match the catalog.
     current={m['id']:m for m in films}
     verified={k:v for k,v in verified.items() if k in current and current[k].get('poster')==v['poster']}
-    if len(verified)>=TARGET: print('500 verified; stopped');return
+    target=len(films)
     candidates=[m for m in films if m['id'] not in verified and m['id'] not in outcomes and (m['id'] in seeds or YT.fullmatch(m.get('poster') or '') or LOW_TM.fullmatch(m.get('poster') or '') or not m.get('poster') or 'encrypted-tbn' in (m.get('poster') or ''))]
     candidates.sort(key=lambda m:m['id'] not in seeds)
     # Limit each run to a bounded batch; scheduled runs continue from saved report.
@@ -126,7 +126,7 @@ def main():
             batch=candidates[i:i+48]
             results=pool.map(lambda m:check(m,seeds.get(m['id'])),batch)
             for m,(result,reason) in zip(batch,results):
-                if len(verified)>=TARGET:break
+                if len(verified)>=target:break
                 mid=m['id']
                 if not result:
                     outcomes[mid]=reason
@@ -138,8 +138,8 @@ def main():
                     m['poster']=result['poster']
                     m['posterFallbacks']=list(dict.fromkeys(filter(None,[*(m.get('posterFallbacks') or []),old])))
                 verified[mid]={**result,'title':m['title'],'year':m.get('year'),'previous':previous,'method':reason}
-            if len(verified)>=TARGET: break
-    report.update({'target':TARGET,'verified_count':len(verified),'poster_count':sum(x['type']=='poster' for x in verified.values()),'thumbnail_count':sum(x['type']=='thumbnail' for x in verified.values()),'verified':verified,'outcomes':outcomes,'last_check':dt.datetime.now(dt.timezone.utc).isoformat(),'status':'milestone_reached' if len(verified)>=TARGET else 'scanning' if any(m['id'] not in verified and m['id'] not in outcomes for m in candidates) or len(candidates)==1000 else 'sources_exhausted','tmdb_configured':bool(TOKEN)})
+            if len(verified)>=target: break
+    report.update({'target':target,'verified_count':len(verified),'poster_count':sum(x['type']=='poster' for x in verified.values()),'thumbnail_count':sum(x['type']=='thumbnail' for x in verified.values()),'verified':verified,'outcomes':outcomes,'last_check':dt.datetime.now(dt.timezone.utc).isoformat(),'status':'catalog_complete' if len(verified)>=target else 'scanning' if any(m['id'] not in verified and m['id'] not in outcomes for m in candidates) or len(candidates)==1000 else 'sources_exhausted','tmdb_configured':bool(TOKEN)})
     CAT.write_text(raw[:found.start(1)]+json.dumps(films,ensure_ascii=False,indent=2)+raw[found.end(1):],encoding='utf-8')
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:report[k] for k in ['status','verified_count','poster_count','thumbnail_count','tmdb_configured']},ensure_ascii=False))
