@@ -83,7 +83,7 @@ function detail(s){
   else if(playlistOk(s.playlist))url='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(s.playlist)+'&index='+(s.dynamicPlaylist&&!s.playlistZeroBased?i+1:i)+'&autoplay=1';
   else return;
   played=true;stopProbe();continuity?.reset(screen,Boolean(continuity?.expanded(screen)));
-  iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation');iframe.src=url;iframe.title=s.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+  iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');iframe.src=url;iframe.title=s.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
   const trackable=individual&&Boolean(continuity?.prepare(iframe));
   if(!individual&&continuity)continuity.prepareList(iframe);continuity?.ownFullscreen(iframe);
   if(window.CineMATEMask)window.CineMATEMask.playback(screen,iframe,s.title+(s.count>1?' · Episodio '+(i+1):''),editorialPoster(s,true)||(videoOk(s.image)?'https://i.ytimg.com/vi/'+s.image+'/hqdefault.jpg':''));else screen.replaceChildren(iframe);
