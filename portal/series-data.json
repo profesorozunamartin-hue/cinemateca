@@ -52827,6 +52827,64 @@
           "title": "Capítulo 15 · Secret Agent"
         }
       ]
+    },
+    {
+      "slug": "tarzan-1966",
+      "title": "Tarzán",
+      "year": 1966,
+      "genre": "Aventura · Acción · Drama",
+      "publisher": "NBC",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 6,
+      "poster": "https://image.pmgstatic.com/cache/resized/w936/files/images/film/posters/160/544/160544037_c5edbe.jpg",
+      "synopsis": "Tarzán regresa a la selva, donde protege a sus habitantes y animales de cazadores, criminales y otras amenazas. La clásica serie de aventuras está protagonizada por Ron Ely.",
+      "episodes": [
+        {
+          "id": "1z89LrA26VHIqdWbFuN8tEajvSRMynimu",
+          "sourceSeason": 1,
+          "sourceNumber": 2,
+          "number": 1,
+          "title": "Capítulo 1 · The Ultimate Weapon"
+        },
+        {
+          "id": "165PiOb8oUclqRD4o_yNmF3L67DxrAzy7",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 2,
+          "title": "Capítulo 2 · Leopard on the Loose"
+        },
+        {
+          "id": "1PMUvu7ztAH4e7iUekG28HTmaQQ4WYqdr",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 3,
+          "title": "Capítulo 3 · The Prodigal Puma"
+        },
+        {
+          "id": "1H9Bq9Bgj92b-YNycbtq8HRIHeup8xqr3",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 4,
+          "title": "Capítulo 4 · The Deadly Silence (parte 1)"
+        },
+        {
+          "id": "1LwCvbiDqXvU_168Jmw__BZjhNLFNQ63k",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "number": 5,
+          "title": "Capítulo 5 · The Deadly Silence (parte 2)"
+        },
+        {
+          "id": "1kMctJHNnrwy4quubezl0erNOnpbOMQmC",
+          "sourceSeason": 1,
+          "sourceNumber": 11,
+          "number": 6,
+          "title": "Capítulo 6 · Village of Fire"
+        }
+      ]
     }
   ]
 }
