@@ -19981,7 +19981,7 @@ const FILMS=[
     "genre": "Terror, Suspenso",
     "duration": 101,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/zKomYjgVnHM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/zKomYjgVnHM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=zKomYjgVnHM",
     "rightsSource": "https://www.youtube.com/watch?v=zKomYjgVnHM",
     "castNames": [],
@@ -19991,7 +19991,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/zKomYjgVnHM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-3yMGm6tdbr4",
@@ -20002,7 +20005,7 @@ const FILMS=[
     "genre": "Terror, Suspenso",
     "duration": 106,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/3yMGm6tdbr4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/3yMGm6tdbr4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=3yMGm6tdbr4",
     "rightsSource": "https://www.youtube.com/watch?v=3yMGm6tdbr4",
     "castNames": [],
@@ -20012,7 +20015,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/3yMGm6tdbr4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-IYnNHrBya0M",
@@ -20023,7 +20029,7 @@ const FILMS=[
     "genre": "Terror, Ciencia ficción",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/IYnNHrBya0M/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/IYnNHrBya0M/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=IYnNHrBya0M",
     "rightsSource": "https://www.youtube.com/watch?v=IYnNHrBya0M",
     "castNames": [],
@@ -20033,7 +20039,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/IYnNHrBya0M/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-j5379fKLy84",
@@ -20086,7 +20095,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/0PUGXhoiV9Q/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/0PUGXhoiV9Q/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=0PUGXhoiV9Q",
     "rightsSource": "https://www.youtube.com/watch?v=0PUGXhoiV9Q",
     "castNames": [],
@@ -20096,7 +20105,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/0PUGXhoiV9Q/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-kt-HRFZWmH4",
@@ -20365,7 +20377,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/AIi9J2jBTL8/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/AIi9J2jBTL8/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=AIi9J2jBTL8",
     "rightsSource": "https://www.youtube.com/watch?v=AIi9J2jBTL8",
     "castNames": [],
@@ -20375,7 +20387,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/AIi9J2jBTL8/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-MoKvdWCmHYI",
@@ -20449,7 +20464,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/xD-z9Fbf_U0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/xD-z9Fbf_U0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=xD-z9Fbf_U0",
     "rightsSource": "https://www.youtube.com/watch?v=xD-z9Fbf_U0",
     "castNames": [],
@@ -20459,7 +20474,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/xD-z9Fbf_U0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-u3N4UedGh2E",
@@ -20578,7 +20596,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 92,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/uFifBwbgiiU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/uFifBwbgiiU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=uFifBwbgiiU",
     "rightsSource": "https://www.youtube.com/watch?v=uFifBwbgiiU",
     "castNames": [],
@@ -20588,7 +20606,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/uFifBwbgiiU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-WidAVxefguY",
@@ -20725,7 +20746,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/7xZGk1wIu-I/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/7xZGk1wIu-I/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=7xZGk1wIu-I",
     "rightsSource": "https://www.youtube.com/watch?v=7xZGk1wIu-I",
     "castNames": [],
@@ -20735,7 +20756,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/7xZGk1wIu-I/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-9ApW3jlBq0E",
@@ -20851,7 +20875,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/3RmZOyy61Vw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/3RmZOyy61Vw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=3RmZOyy61Vw",
     "rightsSource": "https://www.youtube.com/watch?v=3RmZOyy61Vw",
     "castNames": [],
@@ -20861,7 +20885,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/3RmZOyy61Vw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-KG1T2PwCGq0",
@@ -20935,7 +20962,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/l0U6-dcgn8M/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/l0U6-dcgn8M/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=l0U6-dcgn8M",
     "rightsSource": "https://www.youtube.com/watch?v=l0U6-dcgn8M",
     "castNames": [],
@@ -20945,7 +20972,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/l0U6-dcgn8M/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-V6gwMZImqgo",
@@ -20956,7 +20986,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 88,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/V6gwMZImqgo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/V6gwMZImqgo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=V6gwMZImqgo",
     "rightsSource": "https://www.youtube.com/watch?v=V6gwMZImqgo",
     "castNames": [],
@@ -20966,7 +20996,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/V6gwMZImqgo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-9WY7-yE4TMQ",
@@ -20977,7 +21010,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 114,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/9WY7-yE4TMQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/9WY7-yE4TMQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=9WY7-yE4TMQ",
     "rightsSource": "https://www.youtube.com/watch?v=9WY7-yE4TMQ",
     "castNames": [],
@@ -20987,7 +21020,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/9WY7-yE4TMQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-FpmDk1GU_S4",
@@ -21103,7 +21139,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Z9uKk3Ni1-o/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Z9uKk3Ni1-o/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Z9uKk3Ni1-o",
     "rightsSource": "https://www.youtube.com/watch?v=Z9uKk3Ni1-o",
     "castNames": [],
@@ -21113,7 +21149,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Z9uKk3Ni1-o/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-2EZ4kvyMzrA",
@@ -21208,7 +21247,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 84,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/XE3d6mNNRZA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/XE3d6mNNRZA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=XE3d6mNNRZA",
     "rightsSource": "https://www.youtube.com/watch?v=XE3d6mNNRZA",
     "castNames": [],
@@ -21218,7 +21257,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/XE3d6mNNRZA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-plb1bXGmcvw",
@@ -21313,7 +21355,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 90,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/eceChWs8HtM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/eceChWs8HtM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=eceChWs8HtM",
     "rightsSource": "https://www.youtube.com/watch?v=eceChWs8HtM",
     "castNames": [],
@@ -21323,7 +21365,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/eceChWs8HtM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-LO1ImVZGRAE",
@@ -21355,7 +21400,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 87,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Vvrks9jGEWM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Vvrks9jGEWM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Vvrks9jGEWM",
     "rightsSource": "https://www.youtube.com/watch?v=Vvrks9jGEWM",
     "castNames": [],
@@ -21365,7 +21410,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Vvrks9jGEWM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-01XUCskRCic",
@@ -21376,7 +21424,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 86,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/01XUCskRCic/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/01XUCskRCic/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=01XUCskRCic",
     "rightsSource": "https://www.youtube.com/watch?v=01XUCskRCic",
     "castNames": [],
@@ -21386,7 +21434,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/01XUCskRCic/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-KrXZ9gcJ6hM",
@@ -21418,7 +21469,7 @@ const FILMS=[
     "genre": "Aventuras, Familiar, Cine mexicano",
     "duration": 84,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/JZ5EQ36qrGM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/JZ5EQ36qrGM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=JZ5EQ36qrGM",
     "rightsSource": "https://www.youtube.com/watch?v=JZ5EQ36qrGM",
     "castNames": [],
@@ -21428,7 +21479,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/JZ5EQ36qrGM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-FMpqNNm8g1U",
@@ -21439,7 +21493,7 @@ const FILMS=[
     "genre": "Comedia, Terror, Familiar, Cine mexicano",
     "duration": 88,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/FMpqNNm8g1U/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/FMpqNNm8g1U/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=FMpqNNm8g1U",
     "rightsSource": "https://www.youtube.com/watch?v=FMpqNNm8g1U",
     "castNames": [],
@@ -21449,7 +21503,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/FMpqNNm8g1U/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-uvURLa8spF8",
@@ -21481,7 +21538,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 76,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/UaRmPqKfje4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/UaRmPqKfje4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=UaRmPqKfje4",
     "rightsSource": "https://www.youtube.com/watch?v=UaRmPqKfje4",
     "castNames": [],
@@ -21491,7 +21548,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/UaRmPqKfje4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Tbxqm6eBseU",
@@ -21502,7 +21562,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 83,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Tbxqm6eBseU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Tbxqm6eBseU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Tbxqm6eBseU",
     "rightsSource": "https://www.youtube.com/watch?v=Tbxqm6eBseU",
     "castNames": [],
@@ -21512,7 +21572,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Tbxqm6eBseU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-jlEHn7hP7i4",
@@ -21523,7 +21586,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 77,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/jlEHn7hP7i4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/jlEHn7hP7i4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=jlEHn7hP7i4",
     "rightsSource": "https://www.youtube.com/watch?v=jlEHn7hP7i4",
     "castNames": [],
@@ -21533,7 +21596,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/jlEHn7hP7i4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-_xWMJdoCxF4",
@@ -21544,7 +21610,7 @@ const FILMS=[
     "genre": "Terror, Western, Cine mexicano",
     "duration": 76,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/_xWMJdoCxF4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/_xWMJdoCxF4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=_xWMJdoCxF4",
     "rightsSource": "https://www.youtube.com/watch?v=_xWMJdoCxF4",
     "castNames": [],
@@ -21554,7 +21620,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/_xWMJdoCxF4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-eJG2KW78ABA",
@@ -21565,7 +21634,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 79,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/eJG2KW78ABA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/eJG2KW78ABA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=eJG2KW78ABA",
     "rightsSource": "https://www.youtube.com/watch?v=eJG2KW78ABA",
     "castNames": [],
@@ -21575,7 +21644,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/eJG2KW78ABA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-7axij5RmZc0",
@@ -21586,7 +21658,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/7axij5RmZc0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/7axij5RmZc0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=7axij5RmZc0",
     "rightsSource": "https://www.youtube.com/watch?v=7axij5RmZc0",
     "castNames": [],
@@ -21596,7 +21668,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/7axij5RmZc0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-nejOBC12cig",
@@ -21607,7 +21682,7 @@ const FILMS=[
     "genre": "Comedia, Terror, Cine mexicano",
     "duration": 92,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/nejOBC12cig/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/nejOBC12cig/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=nejOBC12cig",
     "rightsSource": "https://www.youtube.com/watch?v=nejOBC12cig",
     "castNames": [],
@@ -21617,7 +21692,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/nejOBC12cig/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-acwa9q70y-o",
@@ -21628,7 +21706,7 @@ const FILMS=[
     "genre": "Comedia, Terror, Cine mexicano",
     "duration": 88,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/acwa9q70y-o/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/acwa9q70y-o/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=acwa9q70y-o",
     "rightsSource": "https://www.youtube.com/watch?v=acwa9q70y-o",
     "castNames": [],
@@ -21638,7 +21716,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/acwa9q70y-o/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-qG5xtH1XODE",
@@ -21649,7 +21730,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 87,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/qG5xtH1XODE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/qG5xtH1XODE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=qG5xtH1XODE",
     "rightsSource": "https://www.youtube.com/watch?v=qG5xtH1XODE",
     "castNames": [],
@@ -21659,7 +21740,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/qG5xtH1XODE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-cjaQB4wD3Cs",
@@ -21670,7 +21754,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 81,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/cjaQB4wD3Cs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/cjaQB4wD3Cs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=cjaQB4wD3Cs",
     "rightsSource": "https://www.youtube.com/watch?v=cjaQB4wD3Cs",
     "castNames": [],
@@ -21680,7 +21764,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/cjaQB4wD3Cs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-4voEl9DUU9k",
@@ -21712,7 +21799,7 @@ const FILMS=[
     "genre": "Acción, Cine mexicano",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/tg319Jmqf0Y/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/tg319Jmqf0Y/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=tg319Jmqf0Y",
     "rightsSource": "https://www.youtube.com/watch?v=tg319Jmqf0Y",
     "castNames": [],
@@ -21722,7 +21809,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/tg319Jmqf0Y/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-gdVJnJzQKzU",
@@ -21733,7 +21823,7 @@ const FILMS=[
     "genre": "Acción, Cine mexicano",
     "duration": 76,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/gdVJnJzQKzU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/gdVJnJzQKzU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=gdVJnJzQKzU",
     "rightsSource": "https://www.youtube.com/watch?v=gdVJnJzQKzU",
     "castNames": [],
@@ -21743,7 +21833,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/gdVJnJzQKzU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-0QhHkxFvTZM",
@@ -21754,7 +21847,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 93,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/0QhHkxFvTZM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/0QhHkxFvTZM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=0QhHkxFvTZM",
     "rightsSource": "https://www.youtube.com/watch?v=0QhHkxFvTZM",
     "castNames": [],
@@ -21764,7 +21857,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/0QhHkxFvTZM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-lWtMuIeknv4",
@@ -21775,7 +21871,7 @@ const FILMS=[
     "genre": "Espionaje, Acción, Cine mexicano",
     "duration": 83,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/lWtMuIeknv4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/lWtMuIeknv4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=lWtMuIeknv4",
     "rightsSource": "https://www.youtube.com/watch?v=lWtMuIeknv4",
     "castNames": [],
@@ -21785,7 +21881,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/lWtMuIeknv4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Io4WSvRdSio",
@@ -21796,7 +21895,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 92,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Io4WSvRdSio/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Io4WSvRdSio/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Io4WSvRdSio",
     "rightsSource": "https://www.youtube.com/watch?v=Io4WSvRdSio",
     "castNames": [],
@@ -21806,7 +21905,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Io4WSvRdSio/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-bTIkAETRjiE",
@@ -21817,7 +21919,7 @@ const FILMS=[
     "genre": "Comedia, Fantasía, Cine mexicano",
     "duration": 86,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/bTIkAETRjiE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/bTIkAETRjiE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=bTIkAETRjiE",
     "rightsSource": "https://www.youtube.com/watch?v=bTIkAETRjiE",
     "castNames": [],
@@ -21827,7 +21929,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/bTIkAETRjiE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-TferHOhfgCU",
@@ -21838,7 +21943,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 108,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/TferHOhfgCU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/TferHOhfgCU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=TferHOhfgCU",
     "rightsSource": "https://www.youtube.com/watch?v=TferHOhfgCU",
     "castNames": [],
@@ -21848,7 +21953,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/TferHOhfgCU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-t2eqdRBIJc8",
@@ -21859,7 +21967,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 88,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/t2eqdRBIJc8/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/t2eqdRBIJc8/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=t2eqdRBIJc8",
     "rightsSource": "https://www.youtube.com/watch?v=t2eqdRBIJc8",
     "castNames": [],
@@ -21869,7 +21977,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/t2eqdRBIJc8/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-nWYGEKuvxtA",
@@ -21880,7 +21991,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 97,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/nWYGEKuvxtA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/nWYGEKuvxtA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=nWYGEKuvxtA",
     "rightsSource": "https://www.youtube.com/watch?v=nWYGEKuvxtA",
     "castNames": [],
@@ -21890,7 +22001,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/nWYGEKuvxtA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-2jJitJj-V4o",
@@ -21901,7 +22015,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/2jJitJj-V4o/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/2jJitJj-V4o/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=2jJitJj-V4o",
     "rightsSource": "https://www.youtube.com/watch?v=2jJitJj-V4o",
     "castNames": [],
@@ -21911,7 +22025,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/2jJitJj-V4o/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-KVE4DHCDlxs",
@@ -21922,7 +22039,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 86,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/KVE4DHCDlxs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/KVE4DHCDlxs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=KVE4DHCDlxs",
     "rightsSource": "https://www.youtube.com/watch?v=KVE4DHCDlxs",
     "castNames": [],
@@ -21932,7 +22049,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/KVE4DHCDlxs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-LQvrwAW-h-4",
@@ -21943,7 +22063,7 @@ const FILMS=[
     "genre": "Cine mexicano",
     "duration": 65,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/LQvrwAW-h-4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/LQvrwAW-h-4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=LQvrwAW-h-4",
     "rightsSource": "https://www.youtube.com/watch?v=LQvrwAW-h-4",
     "castNames": [],
@@ -21953,7 +22073,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/LQvrwAW-h-4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-V2uhC2YFMls",
@@ -21985,7 +22108,7 @@ const FILMS=[
     "genre": "Acción, Cine mexicano",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Ie2IC-7X0rs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Ie2IC-7X0rs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Ie2IC-7X0rs",
     "rightsSource": "https://www.youtube.com/watch?v=Ie2IC-7X0rs",
     "castNames": [],
@@ -21995,7 +22118,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Ie2IC-7X0rs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-jaKRn8TuOG4",
@@ -22027,7 +22153,7 @@ const FILMS=[
     "genre": "Western, Romance, Cine mexicano",
     "duration": 66,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/6en84RUe63E/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/6en84RUe63E/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=6en84RUe63E",
     "rightsSource": "https://www.youtube.com/watch?v=6en84RUe63E",
     "castNames": [],
@@ -22037,7 +22163,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/6en84RUe63E/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-aENNlxMkf3U",
@@ -22048,7 +22177,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/aENNlxMkf3U/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/aENNlxMkf3U/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=aENNlxMkf3U",
     "rightsSource": "https://www.youtube.com/watch?v=aENNlxMkf3U",
     "castNames": [],
@@ -22058,7 +22187,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/aENNlxMkf3U/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-8HlHbqaA2SU",
@@ -22069,7 +22201,7 @@ const FILMS=[
     "genre": "Cine mexicano",
     "duration": 81,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/8HlHbqaA2SU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/8HlHbqaA2SU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=8HlHbqaA2SU",
     "rightsSource": "https://www.youtube.com/watch?v=8HlHbqaA2SU",
     "castNames": [],
@@ -22079,7 +22211,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/8HlHbqaA2SU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-KCJ4O0CRc50",
@@ -22111,7 +22246,7 @@ const FILMS=[
     "genre": "Cine mexicano",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/80QRc-TF4ZQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/80QRc-TF4ZQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=80QRc-TF4ZQ",
     "rightsSource": "https://www.youtube.com/watch?v=80QRc-TF4ZQ",
     "castNames": [],
@@ -22121,7 +22256,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/80QRc-TF4ZQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-bkc5B94mL5g",
@@ -22132,7 +22270,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/bkc5B94mL5g/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/bkc5B94mL5g/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=bkc5B94mL5g",
     "rightsSource": "https://www.youtube.com/watch?v=bkc5B94mL5g",
     "castNames": [],
@@ -22142,7 +22280,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/bkc5B94mL5g/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-kY40QM0LGXA",
@@ -22153,7 +22294,7 @@ const FILMS=[
     "genre": "Western, Romance, Cine mexicano",
     "duration": 96,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/kY40QM0LGXA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/kY40QM0LGXA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=kY40QM0LGXA",
     "rightsSource": "https://www.youtube.com/watch?v=kY40QM0LGXA",
     "castNames": [],
@@ -22163,7 +22304,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/kY40QM0LGXA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-l6x-zW8IC-s",
@@ -22195,7 +22339,7 @@ const FILMS=[
     "genre": "Drama, Cine mexicano",
     "duration": 98,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/C18hw25gVBU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/C18hw25gVBU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=C18hw25gVBU",
     "rightsSource": "https://www.youtube.com/watch?v=C18hw25gVBU",
     "castNames": [],
@@ -22205,7 +22349,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/C18hw25gVBU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-ksc3tMk-dSU",
@@ -22216,7 +22363,7 @@ const FILMS=[
     "genre": "Histórico, Drama, Cine mexicano",
     "duration": 117,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/ksc3tMk-dSU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/ksc3tMk-dSU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=ksc3tMk-dSU",
     "rightsSource": "https://www.youtube.com/watch?v=ksc3tMk-dSU",
     "castNames": [],
@@ -22226,7 +22373,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/ksc3tMk-dSU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-6HwjTHgUtbI",
@@ -22342,7 +22492,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 84,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/cg0ENB45x8U/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/cg0ENB45x8U/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=cg0ENB45x8U",
     "rightsSource": "https://www.youtube.com/watch?v=cg0ENB45x8U",
     "castNames": [],
@@ -22352,7 +22502,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/cg0ENB45x8U/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-hR0gsFFiMhU",
@@ -22363,7 +22516,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 81,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/hR0gsFFiMhU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/hR0gsFFiMhU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=hR0gsFFiMhU",
     "rightsSource": "https://www.youtube.com/watch?v=hR0gsFFiMhU",
     "castNames": [],
@@ -22373,7 +22526,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/hR0gsFFiMhU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-dKjq_4cfwNM",
@@ -22384,7 +22540,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 98,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/dKjq_4cfwNM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/dKjq_4cfwNM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=dKjq_4cfwNM",
     "rightsSource": "https://www.youtube.com/watch?v=dKjq_4cfwNM",
     "castNames": [],
@@ -22394,7 +22550,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/dKjq_4cfwNM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-vGclHccnJrc",
@@ -22405,7 +22564,7 @@ const FILMS=[
     "genre": "Western, Comedia, Cine mexicano",
     "duration": 114,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/vGclHccnJrc/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/vGclHccnJrc/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=vGclHccnJrc",
     "rightsSource": "https://www.youtube.com/watch?v=vGclHccnJrc",
     "castNames": [],
@@ -22415,7 +22574,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/vGclHccnJrc/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-LTZIbu2gSg8",
@@ -22426,7 +22588,7 @@ const FILMS=[
     "genre": "Acción, Cine mexicano",
     "duration": 76,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/LTZIbu2gSg8/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/LTZIbu2gSg8/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=LTZIbu2gSg8",
     "rightsSource": "https://www.youtube.com/watch?v=LTZIbu2gSg8",
     "castNames": [],
@@ -22436,7 +22598,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/LTZIbu2gSg8/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-ZL0H4mcDZAM",
@@ -22468,7 +22633,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 96,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/HCd-MHxWyvQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/HCd-MHxWyvQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=HCd-MHxWyvQ",
     "rightsSource": "https://www.youtube.com/watch?v=HCd-MHxWyvQ",
     "castNames": [],
@@ -22478,7 +22643,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/HCd-MHxWyvQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Kt4ehjyCfrY",
@@ -22489,7 +22657,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Kt4ehjyCfrY/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Kt4ehjyCfrY/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Kt4ehjyCfrY",
     "rightsSource": "https://www.youtube.com/watch?v=Kt4ehjyCfrY",
     "castNames": [],
@@ -22499,7 +22667,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Kt4ehjyCfrY/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-gpwqls1HO50",
@@ -22510,7 +22681,7 @@ const FILMS=[
     "genre": "Cine mexicano",
     "duration": 78,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/gpwqls1HO50/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/gpwqls1HO50/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=gpwqls1HO50",
     "rightsSource": "https://www.youtube.com/watch?v=gpwqls1HO50",
     "castNames": [],
@@ -22520,7 +22691,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/gpwqls1HO50/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-L7cPpHycOcI",
@@ -22531,7 +22705,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/L7cPpHycOcI/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/L7cPpHycOcI/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=L7cPpHycOcI",
     "rightsSource": "https://www.youtube.com/watch?v=L7cPpHycOcI",
     "castNames": [],
@@ -22541,7 +22715,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/L7cPpHycOcI/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-8b7unNyq2Y4",
@@ -22594,7 +22771,7 @@ const FILMS=[
     "genre": "Western, Cine mexicano",
     "duration": 106,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Mio_lwObQLQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Mio_lwObQLQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Mio_lwObQLQ",
     "rightsSource": "https://www.youtube.com/watch?v=Mio_lwObQLQ",
     "castNames": [],
@@ -22604,7 +22781,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Mio_lwObQLQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-3V8KmfuDy2M",
@@ -22615,7 +22795,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 83,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/3V8KmfuDy2M/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/3V8KmfuDy2M/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=3V8KmfuDy2M",
     "rightsSource": "https://www.youtube.com/watch?v=3V8KmfuDy2M",
     "castNames": [],
@@ -22625,7 +22805,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/3V8KmfuDy2M/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-BdBS33ggovM",
@@ -22636,7 +22819,7 @@ const FILMS=[
     "genre": "Terror, Comedia, Cine mexicano",
     "duration": 77,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/BdBS33ggovM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/BdBS33ggovM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=BdBS33ggovM",
     "rightsSource": "https://www.youtube.com/watch?v=BdBS33ggovM",
     "castNames": [],
@@ -22646,7 +22829,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/BdBS33ggovM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-dyhuWpKT0pU",
@@ -22657,7 +22843,7 @@ const FILMS=[
     "genre": "Terror, Cine mexicano",
     "duration": 79,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/dyhuWpKT0pU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/dyhuWpKT0pU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=dyhuWpKT0pU",
     "rightsSource": "https://www.youtube.com/watch?v=dyhuWpKT0pU",
     "castNames": [],
@@ -22667,7 +22853,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/dyhuWpKT0pU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-W7Odn3jSvUI",
@@ -22678,7 +22867,7 @@ const FILMS=[
     "genre": "Cine mexicano",
     "duration": 102,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/W7Odn3jSvUI/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/W7Odn3jSvUI/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=W7Odn3jSvUI",
     "rightsSource": "https://www.youtube.com/watch?v=W7Odn3jSvUI",
     "castNames": [],
@@ -22688,7 +22877,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/W7Odn3jSvUI/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-z8HVFriumFw",
@@ -22723,7 +22915,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 83,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Gy62-ekCbyM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Gy62-ekCbyM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Gy62-ekCbyM",
     "rightsSource": "https://www.youtube.com/watch?v=Gy62-ekCbyM",
     "castNames": [],
@@ -22733,7 +22925,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Gy62-ekCbyM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-wDzBG6Fs_5w",
@@ -22765,7 +22960,7 @@ const FILMS=[
     "genre": "Acción, Comedia, Cine mexicano",
     "duration": 77,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/n4WM0DCH5t4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/n4WM0DCH5t4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=n4WM0DCH5t4",
     "rightsSource": "https://www.youtube.com/watch?v=n4WM0DCH5t4",
     "castNames": [],
@@ -22775,7 +22970,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/n4WM0DCH5t4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-UKQ_ns_BjQ0",
@@ -22786,7 +22984,7 @@ const FILMS=[
     "genre": "Terror, Cine mexicano",
     "duration": 90,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/UKQ_ns_BjQ0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/UKQ_ns_BjQ0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=UKQ_ns_BjQ0",
     "rightsSource": "https://www.youtube.com/watch?v=UKQ_ns_BjQ0",
     "castNames": [],
@@ -22796,7 +22994,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/UKQ_ns_BjQ0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-teAyeaDkyPA",
@@ -22807,7 +23008,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 75,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/teAyeaDkyPA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/teAyeaDkyPA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=teAyeaDkyPA",
     "rightsSource": "https://www.youtube.com/watch?v=teAyeaDkyPA",
     "castNames": [],
@@ -22817,7 +23018,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/teAyeaDkyPA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-JDNngoLWwXg",
@@ -22828,7 +23032,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 94,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/JDNngoLWwXg/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/JDNngoLWwXg/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=JDNngoLWwXg",
     "rightsSource": "https://www.youtube.com/watch?v=JDNngoLWwXg",
     "castNames": [],
@@ -22838,7 +23042,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/JDNngoLWwXg/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-ElCwOX5hTh0",
@@ -22849,7 +23056,7 @@ const FILMS=[
     "genre": "Comedia, Familiar, Cine mexicano",
     "duration": 92,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/ElCwOX5hTh0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/ElCwOX5hTh0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=ElCwOX5hTh0",
     "rightsSource": "https://www.youtube.com/watch?v=ElCwOX5hTh0",
     "castNames": [],
@@ -22859,7 +23066,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/ElCwOX5hTh0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Ffcg5wKiLOc",
@@ -22894,7 +23104,7 @@ const FILMS=[
     "genre": "Drama, Histórico, Cine mexicano",
     "duration": 96,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/9XdW_OMJWHA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/9XdW_OMJWHA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=9XdW_OMJWHA",
     "rightsSource": "https://www.youtube.com/watch?v=9XdW_OMJWHA",
     "castNames": [],
@@ -22904,7 +23114,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/9XdW_OMJWHA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-8FCnqwN78jo",
@@ -22915,7 +23128,7 @@ const FILMS=[
     "genre": "Drama, Cine mexicano",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/8FCnqwN78jo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/8FCnqwN78jo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=8FCnqwN78jo",
     "rightsSource": "https://www.youtube.com/watch?v=8FCnqwN78jo",
     "castNames": [],
@@ -22925,7 +23138,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/8FCnqwN78jo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-EXaqNIsPWC4",
@@ -22936,7 +23152,7 @@ const FILMS=[
     "genre": "Drama, Musical, Cine mexicano",
     "duration": 93,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/EXaqNIsPWC4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/EXaqNIsPWC4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=EXaqNIsPWC4",
     "rightsSource": "https://www.youtube.com/watch?v=EXaqNIsPWC4",
     "castNames": [],
@@ -22946,7 +23162,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/EXaqNIsPWC4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-o2Cq-H5Ffy0",
@@ -22957,7 +23176,7 @@ const FILMS=[
     "genre": "Drama, Cine mexicano",
     "duration": 83,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/o2Cq-H5Ffy0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/o2Cq-H5Ffy0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=o2Cq-H5Ffy0",
     "rightsSource": "https://www.youtube.com/watch?v=o2Cq-H5Ffy0",
     "castNames": [],
@@ -22967,7 +23186,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/o2Cq-H5Ffy0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-kH11SO7UXYE",
@@ -22978,7 +23200,7 @@ const FILMS=[
     "genre": "Drama, Cine mexicano",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/kH11SO7UXYE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/kH11SO7UXYE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=kH11SO7UXYE",
     "rightsSource": "https://www.youtube.com/watch?v=kH11SO7UXYE",
     "castNames": [],
@@ -22988,7 +23210,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/kH11SO7UXYE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-gOURqjhe2h8",
@@ -22999,7 +23224,7 @@ const FILMS=[
     "genre": "Western, Cine mexicano",
     "duration": 92,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/gOURqjhe2h8/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/gOURqjhe2h8/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=gOURqjhe2h8",
     "rightsSource": "https://www.youtube.com/watch?v=gOURqjhe2h8",
     "castNames": [],
@@ -23009,7 +23234,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/gOURqjhe2h8/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-KP2jsjfhVAY",
@@ -23020,7 +23248,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/KP2jsjfhVAY/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/KP2jsjfhVAY/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=KP2jsjfhVAY",
     "rightsSource": "https://www.youtube.com/watch?v=KP2jsjfhVAY",
     "castNames": [],
@@ -23030,7 +23258,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/KP2jsjfhVAY/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-WTT_eyja1Is",
@@ -23041,7 +23272,7 @@ const FILMS=[
     "genre": "Musical, Cine mexicano",
     "duration": 88,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/WTT_eyja1Is/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/WTT_eyja1Is/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=WTT_eyja1Is",
     "rightsSource": "https://www.youtube.com/watch?v=WTT_eyja1Is",
     "castNames": [],
@@ -23051,7 +23282,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/WTT_eyja1Is/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-mMUHloa2R5M",
@@ -23062,7 +23296,7 @@ const FILMS=[
     "genre": "Musical, Romance, Cine mexicano",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/mMUHloa2R5M/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/mMUHloa2R5M/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=mMUHloa2R5M",
     "rightsSource": "https://www.youtube.com/watch?v=mMUHloa2R5M",
     "castNames": [],
@@ -23072,7 +23306,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/mMUHloa2R5M/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-dst3zlaBlzY",
@@ -23083,7 +23320,7 @@ const FILMS=[
     "genre": "Drama, Cine mexicano",
     "duration": 83,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/dst3zlaBlzY/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/dst3zlaBlzY/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=dst3zlaBlzY",
     "rightsSource": "https://www.youtube.com/watch?v=dst3zlaBlzY",
     "castNames": [],
@@ -23093,7 +23330,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/dst3zlaBlzY/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-X7ojFCJSZb8",
@@ -23104,7 +23344,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 96,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/X7ojFCJSZb8/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/X7ojFCJSZb8/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=X7ojFCJSZb8",
     "rightsSource": "https://www.youtube.com/watch?v=X7ojFCJSZb8",
     "castNames": [],
@@ -23114,7 +23354,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/X7ojFCJSZb8/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-MIIkxXXTRKE",
@@ -23125,7 +23368,7 @@ const FILMS=[
     "genre": "Comedia, Western, Cine mexicano",
     "duration": 80,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/MIIkxXXTRKE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/MIIkxXXTRKE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=MIIkxXXTRKE",
     "rightsSource": "https://www.youtube.com/watch?v=MIIkxXXTRKE",
     "castNames": [],
@@ -23135,7 +23378,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/MIIkxXXTRKE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-YzLpVmA4df4",
@@ -23146,7 +23392,7 @@ const FILMS=[
     "genre": "Western, Romance, Cine mexicano",
     "duration": 87,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/YzLpVmA4df4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/YzLpVmA4df4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=YzLpVmA4df4",
     "rightsSource": "https://www.youtube.com/watch?v=YzLpVmA4df4",
     "castNames": [],
@@ -23156,7 +23402,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/YzLpVmA4df4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-O1wleRcK96M",
@@ -23167,7 +23416,7 @@ const FILMS=[
     "genre": "Western, Cine mexicano",
     "duration": 81,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/O1wleRcK96M/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/O1wleRcK96M/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=O1wleRcK96M",
     "rightsSource": "https://www.youtube.com/watch?v=O1wleRcK96M",
     "castNames": [],
@@ -23177,7 +23426,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/O1wleRcK96M/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-mpp-NxP4hxM",
@@ -23188,7 +23440,7 @@ const FILMS=[
     "genre": "Western, Comedia, Cine mexicano",
     "duration": 75,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/mpp-NxP4hxM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/mpp-NxP4hxM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=mpp-NxP4hxM",
     "rightsSource": "https://www.youtube.com/watch?v=mpp-NxP4hxM",
     "castNames": [],
@@ -23198,7 +23450,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/mpp-NxP4hxM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-234s_lR4i98",
@@ -23209,7 +23464,7 @@ const FILMS=[
     "genre": "Documental, Cine mexicano",
     "duration": 72,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/234s_lR4i98/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/234s_lR4i98/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=234s_lR4i98",
     "rightsSource": "https://www.youtube.com/watch?v=234s_lR4i98",
     "castNames": [],
@@ -23219,7 +23474,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/234s_lR4i98/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-TJm6r4ceJgs",
@@ -23230,7 +23488,7 @@ const FILMS=[
     "genre": "Western, Cine mexicano",
     "duration": 79,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/TJm6r4ceJgs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/TJm6r4ceJgs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=TJm6r4ceJgs",
     "rightsSource": "https://www.youtube.com/watch?v=TJm6r4ceJgs",
     "castNames": [],
@@ -23240,7 +23498,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/TJm6r4ceJgs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-s-SrIQhsmXw",
@@ -23272,7 +23533,7 @@ const FILMS=[
     "genre": "Western, Cine mexicano",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/-bfh6OdbqFI/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/-bfh6OdbqFI/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=-bfh6OdbqFI",
     "rightsSource": "https://www.youtube.com/watch?v=-bfh6OdbqFI",
     "castNames": [],
@@ -23282,7 +23543,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/-bfh6OdbqFI/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-OOZxW-fU09I",
@@ -23293,7 +23557,7 @@ const FILMS=[
     "genre": "Western, Cine mexicano",
     "duration": 79,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/OOZxW-fU09I/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/OOZxW-fU09I/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=OOZxW-fU09I",
     "rightsSource": "https://www.youtube.com/watch?v=OOZxW-fU09I",
     "castNames": [],
@@ -23303,7 +23567,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/OOZxW-fU09I/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-VXgen3NU9JA",
@@ -23314,7 +23581,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 87,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/VXgen3NU9JA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/VXgen3NU9JA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=VXgen3NU9JA",
     "rightsSource": "https://www.youtube.com/watch?v=VXgen3NU9JA",
     "castNames": [],
@@ -23324,7 +23591,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/VXgen3NU9JA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-b21MbIkYBsk",
@@ -23335,7 +23605,7 @@ const FILMS=[
     "genre": "Drama, Cine mexicano",
     "duration": 99,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/b21MbIkYBsk/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/b21MbIkYBsk/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=b21MbIkYBsk",
     "rightsSource": "https://www.youtube.com/watch?v=b21MbIkYBsk",
     "castNames": [],
@@ -23345,7 +23615,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/b21MbIkYBsk/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-DSKqQlohn6Q",
@@ -23356,7 +23629,7 @@ const FILMS=[
     "genre": "Western, Cine mexicano",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/DSKqQlohn6Q/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/DSKqQlohn6Q/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=DSKqQlohn6Q",
     "rightsSource": "https://www.youtube.com/watch?v=DSKqQlohn6Q",
     "castNames": [],
@@ -23366,7 +23639,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/DSKqQlohn6Q/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-EUnQMnjTed4",
@@ -23377,7 +23653,7 @@ const FILMS=[
     "genre": "Misterio, Cine mexicano",
     "duration": 100,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/EUnQMnjTed4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/EUnQMnjTed4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=EUnQMnjTed4",
     "rightsSource": "https://www.youtube.com/watch?v=EUnQMnjTed4",
     "castNames": [],
@@ -23387,7 +23663,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/EUnQMnjTed4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-4cuCrAdsJLc",
@@ -23398,7 +23677,7 @@ const FILMS=[
     "genre": "Acción, Cine mexicano",
     "duration": 82,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/4cuCrAdsJLc/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/4cuCrAdsJLc/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=4cuCrAdsJLc",
     "rightsSource": "https://www.youtube.com/watch?v=4cuCrAdsJLc",
     "castNames": [],
@@ -23408,7 +23687,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/4cuCrAdsJLc/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Es_ksVW3JBs",
@@ -23419,7 +23701,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 97,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Es_ksVW3JBs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Es_ksVW3JBs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Es_ksVW3JBs",
     "rightsSource": "https://www.youtube.com/watch?v=Es_ksVW3JBs",
     "castNames": [],
@@ -23429,7 +23711,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Es_ksVW3JBs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-dXCkeIm2-gg",
@@ -23440,7 +23725,7 @@ const FILMS=[
     "genre": "Drama, Romance, Cine mexicano",
     "duration": 115,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/dXCkeIm2-gg/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/dXCkeIm2-gg/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=dXCkeIm2-gg",
     "rightsSource": "https://www.youtube.com/watch?v=dXCkeIm2-gg",
     "castNames": [],
@@ -23450,7 +23735,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/dXCkeIm2-gg/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-ZlKJCkIE8GE",
@@ -23461,7 +23749,7 @@ const FILMS=[
     "genre": "Aventuras, Cine mexicano",
     "duration": 90,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/ZlKJCkIE8GE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/ZlKJCkIE8GE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=ZlKJCkIE8GE",
     "rightsSource": "https://www.youtube.com/watch?v=ZlKJCkIE8GE",
     "castNames": [],
@@ -23471,7 +23759,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/ZlKJCkIE8GE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-MkLJawLBBe8",
@@ -23503,7 +23794,7 @@ const FILMS=[
     "genre": "Western, Comedia, Cine mexicano",
     "duration": 94,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/MsqHDLDg_c0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/MsqHDLDg_c0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=MsqHDLDg_c0",
     "rightsSource": "https://www.youtube.com/watch?v=MsqHDLDg_c0",
     "castNames": [],
@@ -23513,7 +23804,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/MsqHDLDg_c0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-wF6Vg8hSf0U",
@@ -23545,7 +23839,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 67,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/WDQjcvQQBKs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/WDQjcvQQBKs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=WDQjcvQQBKs",
     "rightsSource": "https://www.youtube.com/watch?v=WDQjcvQQBKs",
     "castNames": [],
@@ -23555,7 +23849,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/WDQjcvQQBKs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-PLDIhDHJqTc",
@@ -23566,7 +23863,7 @@ const FILMS=[
     "genre": "Fantasía, Familiar, Cine mexicano",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/PLDIhDHJqTc/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/PLDIhDHJqTc/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=PLDIhDHJqTc",
     "rightsSource": "https://www.youtube.com/watch?v=PLDIhDHJqTc",
     "castNames": [],
@@ -23576,7 +23873,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/PLDIhDHJqTc/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-WWcQdXvfrL0",
@@ -23587,7 +23887,7 @@ const FILMS=[
     "genre": "Acción, Cine mexicano",
     "duration": 74,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/WWcQdXvfrL0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/WWcQdXvfrL0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=WWcQdXvfrL0",
     "rightsSource": "https://www.youtube.com/watch?v=WWcQdXvfrL0",
     "castNames": [],
@@ -23597,7 +23897,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/WWcQdXvfrL0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-3iG-DTj7h4E",
@@ -23608,7 +23911,7 @@ const FILMS=[
     "genre": "Western, Cine mexicano",
     "duration": 96,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/3iG-DTj7h4E/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/3iG-DTj7h4E/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=3iG-DTj7h4E",
     "rightsSource": "https://www.youtube.com/watch?v=3iG-DTj7h4E",
     "castNames": [],
@@ -23618,7 +23921,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/3iG-DTj7h4E/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-uE0w0zPRCA4",
@@ -23629,7 +23935,7 @@ const FILMS=[
     "genre": "Western, Acción, Cine mexicano",
     "duration": 82,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/uE0w0zPRCA4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/uE0w0zPRCA4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=uE0w0zPRCA4",
     "rightsSource": "https://www.youtube.com/watch?v=uE0w0zPRCA4",
     "castNames": [],
@@ -23639,7 +23945,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/uE0w0zPRCA4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-2fvrU_2PAQo",
@@ -23650,7 +23959,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/2fvrU_2PAQo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/2fvrU_2PAQo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=2fvrU_2PAQo",
     "rightsSource": "https://www.youtube.com/watch?v=2fvrU_2PAQo",
     "castNames": [],
@@ -23660,7 +23969,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/2fvrU_2PAQo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-DYqmZaxXhrM",
@@ -23671,7 +23983,7 @@ const FILMS=[
     "genre": "Comedia, Ciencia ficción, Cine mexicano",
     "duration": 93,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/DYqmZaxXhrM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/DYqmZaxXhrM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=DYqmZaxXhrM",
     "rightsSource": "https://www.youtube.com/watch?v=DYqmZaxXhrM",
     "castNames": [],
@@ -23681,7 +23993,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/DYqmZaxXhrM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-1uWLPzZImHo",
@@ -23692,7 +24007,7 @@ const FILMS=[
     "genre": "Acción, Cine mexicano",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/1uWLPzZImHo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/1uWLPzZImHo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=1uWLPzZImHo",
     "rightsSource": "https://www.youtube.com/watch?v=1uWLPzZImHo",
     "castNames": [],
@@ -23702,7 +24017,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/1uWLPzZImHo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-6pxIMFljIVo",
@@ -23713,7 +24031,7 @@ const FILMS=[
     "genre": "Aventuras, Cine mexicano",
     "duration": 81,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/6pxIMFljIVo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/6pxIMFljIVo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=6pxIMFljIVo",
     "rightsSource": "https://www.youtube.com/watch?v=6pxIMFljIVo",
     "castNames": [],
@@ -23723,7 +24041,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/6pxIMFljIVo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-MBniK07np4s",
@@ -23734,7 +24055,7 @@ const FILMS=[
     "genre": "Musical, Cine mexicano",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/MBniK07np4s/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/MBniK07np4s/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=MBniK07np4s",
     "rightsSource": "https://www.youtube.com/watch?v=MBniK07np4s",
     "castNames": [],
@@ -23744,7 +24065,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/MBniK07np4s/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-GbtzZ2sHKxM",
@@ -23755,7 +24079,7 @@ const FILMS=[
     "genre": "Comedia, Crimen, Cine mexicano",
     "duration": 99,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/GbtzZ2sHKxM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/GbtzZ2sHKxM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=GbtzZ2sHKxM",
     "rightsSource": "https://www.youtube.com/watch?v=GbtzZ2sHKxM",
     "castNames": [],
@@ -23765,7 +24089,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/GbtzZ2sHKxM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-AuvdvtLCAlc",
@@ -23776,7 +24103,7 @@ const FILMS=[
     "genre": "Western, Cine mexicano",
     "duration": 75,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/AuvdvtLCAlc/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/AuvdvtLCAlc/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=AuvdvtLCAlc",
     "rightsSource": "https://www.youtube.com/watch?v=AuvdvtLCAlc",
     "castNames": [],
@@ -23786,7 +24113,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/AuvdvtLCAlc/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-XiLKHhbtC_Q",
@@ -23881,7 +24211,7 @@ const FILMS=[
     "genre": "Ciencia ficción",
     "duration": 94,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/fRHlZD773Cg/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/fRHlZD773Cg/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=fRHlZD773Cg",
     "rightsSource": "https://www.youtube.com/watch?v=fRHlZD773Cg",
     "castNames": [],
@@ -23891,7 +24221,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/fRHlZD773Cg/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-_lt8mzE1xxo",
@@ -23902,7 +24235,7 @@ const FILMS=[
     "genre": "Acción, Suspenso",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/_lt8mzE1xxo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/_lt8mzE1xxo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=_lt8mzE1xxo",
     "rightsSource": "https://www.youtube.com/watch?v=_lt8mzE1xxo",
     "castNames": [],
@@ -23912,7 +24245,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/_lt8mzE1xxo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-CbyFotziXkE",
@@ -23923,7 +24259,7 @@ const FILMS=[
     "genre": "Acción, Artes marciales",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/CbyFotziXkE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/CbyFotziXkE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=CbyFotziXkE",
     "rightsSource": "https://www.youtube.com/watch?v=CbyFotziXkE",
     "castNames": [],
@@ -23933,7 +24269,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/CbyFotziXkE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-ysRvDCf_hSI",
@@ -23944,7 +24283,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 62,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/ysRvDCf_hSI/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/ysRvDCf_hSI/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=ysRvDCf_hSI",
     "rightsSource": "https://www.youtube.com/watch?v=ysRvDCf_hSI",
     "castNames": [],
@@ -23954,7 +24293,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/ysRvDCf_hSI/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-FYJFZpMOHY0",
@@ -24007,7 +24349,7 @@ const FILMS=[
     "genre": "Anime, Animación, Familiar",
     "duration": 72,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/0wtEMYwY3bU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/0wtEMYwY3bU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=0wtEMYwY3bU",
     "rightsSource": "https://www.youtube.com/watch?v=0wtEMYwY3bU",
     "castNames": [],
@@ -24017,7 +24359,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/0wtEMYwY3bU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-SzZFwiqdE0Q",
@@ -24028,7 +24373,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 82,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/SzZFwiqdE0Q/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/SzZFwiqdE0Q/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=SzZFwiqdE0Q",
     "rightsSource": "https://www.youtube.com/watch?v=SzZFwiqdE0Q",
     "castNames": [],
@@ -24038,7 +24383,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/SzZFwiqdE0Q/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-EdVDSEjvIj0",
@@ -24049,7 +24397,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 77,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/EdVDSEjvIj0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/EdVDSEjvIj0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=EdVDSEjvIj0",
     "rightsSource": "https://www.youtube.com/watch?v=EdVDSEjvIj0",
     "castNames": [],
@@ -24059,7 +24407,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/EdVDSEjvIj0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-SF43Rgqba8Q",
@@ -24091,7 +24442,7 @@ const FILMS=[
     "genre": "Documental",
     "duration": 118,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/0nVwRIwMzkE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/0nVwRIwMzkE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=0nVwRIwMzkE",
     "rightsSource": "https://www.youtube.com/watch?v=0nVwRIwMzkE",
     "castNames": [],
@@ -24101,7 +24452,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/0nVwRIwMzkE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-AkJijfk-If8",
@@ -24175,7 +24529,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/kafqd15alUo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/kafqd15alUo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=kafqd15alUo",
     "rightsSource": "https://www.youtube.com/watch?v=kafqd15alUo",
     "castNames": [],
@@ -24185,7 +24539,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/kafqd15alUo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-bO5wP83fWvg",
@@ -24301,7 +24658,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 94,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/bK4s066O9eQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/bK4s066O9eQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=bK4s066O9eQ",
     "rightsSource": "https://www.youtube.com/watch?v=bK4s066O9eQ",
     "castNames": [],
@@ -24311,7 +24668,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/bK4s066O9eQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-SoXFnW4OZSA",
@@ -24322,7 +24682,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/SoXFnW4OZSA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/SoXFnW4OZSA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=SoXFnW4OZSA",
     "rightsSource": "https://www.youtube.com/watch?v=SoXFnW4OZSA",
     "castNames": [],
@@ -24332,7 +24692,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/SoXFnW4OZSA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-IArqEx9DNwY",
@@ -24385,7 +24748,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 82,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Sp-CIt22adE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Sp-CIt22adE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Sp-CIt22adE",
     "rightsSource": "https://www.youtube.com/watch?v=Sp-CIt22adE",
     "castNames": [],
@@ -24395,7 +24758,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Sp-CIt22adE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-eIsoEyc7NKo",
@@ -24406,7 +24772,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 98,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/eIsoEyc7NKo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/eIsoEyc7NKo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=eIsoEyc7NKo",
     "rightsSource": "https://www.youtube.com/watch?v=eIsoEyc7NKo",
     "castNames": [],
@@ -24416,7 +24782,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/eIsoEyc7NKo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-J50p6RKvde0",
@@ -24427,7 +24796,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/J50p6RKvde0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/J50p6RKvde0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=J50p6RKvde0",
     "rightsSource": "https://www.youtube.com/watch?v=J50p6RKvde0",
     "castNames": [],
@@ -24437,7 +24806,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/J50p6RKvde0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-l72KDa7Cm5A",
@@ -24448,7 +24820,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/l72KDa7Cm5A/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/l72KDa7Cm5A/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=l72KDa7Cm5A",
     "rightsSource": "https://www.youtube.com/watch?v=l72KDa7Cm5A",
     "castNames": [],
@@ -24458,7 +24830,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/l72KDa7Cm5A/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-pQPCLLa7e1U",
@@ -24490,7 +24865,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 92,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Q8zsxHnNbKk/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Q8zsxHnNbKk/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Q8zsxHnNbKk",
     "rightsSource": "https://www.youtube.com/watch?v=Q8zsxHnNbKk",
     "castNames": [],
@@ -24500,7 +24875,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Q8zsxHnNbKk/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-evM5h3sslcc",
@@ -24532,7 +24910,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 109,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/iFJ0Wl5t648/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/iFJ0Wl5t648/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=iFJ0Wl5t648",
     "rightsSource": "https://www.youtube.com/watch?v=iFJ0Wl5t648",
     "castNames": [],
@@ -24542,7 +24920,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/iFJ0Wl5t648/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-NsmVZMVhzhM",
@@ -24595,7 +24976,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 99,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/-sHQXlqJYIs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/-sHQXlqJYIs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=-sHQXlqJYIs",
     "rightsSource": "https://www.youtube.com/watch?v=-sHQXlqJYIs",
     "castNames": [],
@@ -24605,7 +24986,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/-sHQXlqJYIs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Sj6-V-1GH4A",
@@ -24637,7 +25021,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 90,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/61sNMMkgNkE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/61sNMMkgNkE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=61sNMMkgNkE",
     "rightsSource": "https://www.youtube.com/watch?v=61sNMMkgNkE",
     "castNames": [],
@@ -24647,7 +25031,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/61sNMMkgNkE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-29g0u5d7Wgc",
@@ -24658,7 +25045,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 93,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/29g0u5d7Wgc/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/29g0u5d7Wgc/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=29g0u5d7Wgc",
     "rightsSource": "https://www.youtube.com/watch?v=29g0u5d7Wgc",
     "castNames": [],
@@ -24668,7 +25055,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/29g0u5d7Wgc/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-kQMxFzwdsV4",
@@ -24679,7 +25069,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 93,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/kQMxFzwdsV4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/kQMxFzwdsV4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=kQMxFzwdsV4",
     "rightsSource": "https://www.youtube.com/watch?v=kQMxFzwdsV4",
     "castNames": [],
@@ -24689,7 +25079,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/kQMxFzwdsV4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-hw9RWeAPNbc",
@@ -24700,7 +25093,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/hw9RWeAPNbc/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/hw9RWeAPNbc/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=hw9RWeAPNbc",
     "rightsSource": "https://www.youtube.com/watch?v=hw9RWeAPNbc",
     "castNames": [],
@@ -24710,7 +25103,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/hw9RWeAPNbc/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-WREP7ZAgEJg",
@@ -24742,7 +25138,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 94,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/3nw-9JnYcRM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/3nw-9JnYcRM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=3nw-9JnYcRM",
     "rightsSource": "https://www.youtube.com/watch?v=3nw-9JnYcRM",
     "castNames": [],
@@ -24752,7 +25148,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/3nw-9JnYcRM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-KUFw8l9tKBA",
@@ -24763,7 +25162,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 107,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/KUFw8l9tKBA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/KUFw8l9tKBA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=KUFw8l9tKBA",
     "rightsSource": "https://www.youtube.com/watch?v=KUFw8l9tKBA",
     "castNames": [],
@@ -24773,7 +25172,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/KUFw8l9tKBA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-gFZ3BYKnqmM",
@@ -24784,7 +25186,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/gFZ3BYKnqmM/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/gFZ3BYKnqmM/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=gFZ3BYKnqmM",
     "rightsSource": "https://www.youtube.com/watch?v=gFZ3BYKnqmM",
     "castNames": [],
@@ -24794,7 +25196,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/gFZ3BYKnqmM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-201bmC_gzz4",
@@ -24805,7 +25210,7 @@ const FILMS=[
     "genre": "Anime, Animación, Ciencia ficción",
     "duration": 99,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/201bmC_gzz4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/201bmC_gzz4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=201bmC_gzz4",
     "rightsSource": "https://www.youtube.com/watch?v=201bmC_gzz4",
     "castNames": [],
@@ -24815,7 +25220,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/201bmC_gzz4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Y_t1c3ReJCQ",
@@ -24847,7 +25255,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 70,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/pJLwt0WmAN0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/pJLwt0WmAN0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=pJLwt0WmAN0",
     "rightsSource": "https://www.youtube.com/watch?v=pJLwt0WmAN0",
     "castNames": [],
@@ -24857,7 +25265,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/pJLwt0WmAN0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-MMQw_V7U2GE",
@@ -24889,7 +25300,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 86,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/gY4F1Yru10w/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/gY4F1Yru10w/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=gY4F1Yru10w",
     "rightsSource": "https://www.youtube.com/watch?v=gY4F1Yru10w",
     "castNames": [],
@@ -24899,7 +25310,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/gY4F1Yru10w/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-C3nnQBGgKhE",
@@ -24931,7 +25345,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/pU-k30r9jeE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/pU-k30r9jeE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=pU-k30r9jeE",
     "rightsSource": "https://www.youtube.com/watch?v=pU-k30r9jeE",
     "castNames": [],
@@ -24941,7 +25355,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/pU-k30r9jeE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-dPPgxdMYu9k",
@@ -24952,7 +25369,7 @@ const FILMS=[
     "genre": "Anime, Animación, Terror",
     "duration": 80,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/dPPgxdMYu9k/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/dPPgxdMYu9k/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=dPPgxdMYu9k",
     "rightsSource": "https://www.youtube.com/watch?v=dPPgxdMYu9k",
     "castNames": [],
@@ -24962,7 +25379,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/dPPgxdMYu9k/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-8Si9wpS5Jr0",
@@ -24973,7 +25393,7 @@ const FILMS=[
     "genre": "Anime, Animación, Terror",
     "duration": 99,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/8Si9wpS5Jr0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/8Si9wpS5Jr0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=8Si9wpS5Jr0",
     "rightsSource": "https://www.youtube.com/watch?v=8Si9wpS5Jr0",
     "castNames": [],
@@ -24983,7 +25403,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/8Si9wpS5Jr0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Ms8KYub-W3E",
@@ -24994,7 +25417,7 @@ const FILMS=[
     "genre": "Anime, Animación, Suspenso",
     "duration": 82,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Ms8KYub-W3E/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Ms8KYub-W3E/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Ms8KYub-W3E",
     "rightsSource": "https://www.youtube.com/watch?v=Ms8KYub-W3E",
     "castNames": [],
@@ -25004,7 +25427,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Ms8KYub-W3E/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-i_FUMuqy1WQ",
@@ -25015,7 +25441,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 48,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/i_FUMuqy1WQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/i_FUMuqy1WQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=i_FUMuqy1WQ",
     "rightsSource": "https://www.youtube.com/watch?v=i_FUMuqy1WQ",
     "castNames": [],
@@ -25025,7 +25451,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/i_FUMuqy1WQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-9tCGPq6n_eA",
@@ -25036,7 +25465,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/9tCGPq6n_eA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/9tCGPq6n_eA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=9tCGPq6n_eA",
     "rightsSource": "https://www.youtube.com/watch?v=9tCGPq6n_eA",
     "castNames": [],
@@ -25046,7 +25475,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/9tCGPq6n_eA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-MWN8PzMizrk",
@@ -25057,7 +25489,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 94,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/MWN8PzMizrk/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/MWN8PzMizrk/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=MWN8PzMizrk",
     "rightsSource": "https://www.youtube.com/watch?v=MWN8PzMizrk",
     "castNames": [],
@@ -25067,7 +25499,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/MWN8PzMizrk/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-fakfg4LrFSU",
@@ -25120,7 +25555,7 @@ const FILMS=[
     "genre": "Anime, Animación, Terror",
     "duration": 58,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/K_dxKQ0hlNo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/K_dxKQ0hlNo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=K_dxKQ0hlNo",
     "rightsSource": "https://www.youtube.com/watch?v=K_dxKQ0hlNo",
     "castNames": [],
@@ -25130,7 +25565,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/K_dxKQ0hlNo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-hlM2GJgFeu8",
@@ -25141,7 +25579,7 @@ const FILMS=[
     "genre": "Anime, Animación, Acción",
     "duration": 93,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/hlM2GJgFeu8/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/hlM2GJgFeu8/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=hlM2GJgFeu8",
     "rightsSource": "https://www.youtube.com/watch?v=hlM2GJgFeu8",
     "castNames": [],
@@ -25151,7 +25589,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/hlM2GJgFeu8/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-HfQuwrye_-M",
@@ -25162,7 +25603,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 47,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/HfQuwrye_-M/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/HfQuwrye_-M/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=HfQuwrye_-M",
     "rightsSource": "https://www.youtube.com/watch?v=HfQuwrye_-M",
     "castNames": [],
@@ -25172,7 +25613,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/HfQuwrye_-M/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-VfPRUL7AR88",
@@ -25204,7 +25648,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 58,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/yLsYt0U7XNQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/yLsYt0U7XNQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=yLsYt0U7XNQ",
     "rightsSource": "https://www.youtube.com/watch?v=yLsYt0U7XNQ",
     "castNames": [],
@@ -25214,7 +25658,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/yLsYt0U7XNQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-JpFA4OPHZ1Q",
@@ -25267,7 +25714,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 49,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/D-9B8U5rS-k/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/D-9B8U5rS-k/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=D-9B8U5rS-k",
     "rightsSource": "https://www.youtube.com/watch?v=D-9B8U5rS-k",
     "castNames": [],
@@ -25277,7 +25724,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/D-9B8U5rS-k/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-m2vjFtlEuTs",
@@ -25309,7 +25759,7 @@ const FILMS=[
     "genre": "Anime, Animación, Terror",
     "duration": 44,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/NwJbA0pJHX0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/NwJbA0pJHX0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=NwJbA0pJHX0",
     "rightsSource": "https://www.youtube.com/watch?v=NwJbA0pJHX0",
     "castNames": [],
@@ -25319,7 +25769,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/NwJbA0pJHX0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-uoOH6ytS9fg",
@@ -25330,7 +25783,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 41,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/uoOH6ytS9fg/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/uoOH6ytS9fg/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=uoOH6ytS9fg",
     "rightsSource": "https://www.youtube.com/watch?v=uoOH6ytS9fg",
     "castNames": [],
@@ -25340,7 +25793,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/uoOH6ytS9fg/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-fzUsEmotXMs",
@@ -25351,7 +25807,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 74,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/fzUsEmotXMs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/fzUsEmotXMs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=fzUsEmotXMs",
     "rightsSource": "https://www.youtube.com/watch?v=fzUsEmotXMs",
     "castNames": [],
@@ -25361,7 +25817,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/fzUsEmotXMs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-NMUNLirjGws",
@@ -25372,7 +25831,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 43,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/NMUNLirjGws/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/NMUNLirjGws/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=NMUNLirjGws",
     "rightsSource": "https://www.youtube.com/watch?v=NMUNLirjGws",
     "castNames": [],
@@ -25382,7 +25841,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/NMUNLirjGws/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Lp89HvetElo",
@@ -25393,7 +25855,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 84,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Lp89HvetElo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Lp89HvetElo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Lp89HvetElo",
     "rightsSource": "https://www.youtube.com/watch?v=Lp89HvetElo",
     "castNames": [],
@@ -25403,7 +25865,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Lp89HvetElo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-fKucfO0DctU",
@@ -25414,7 +25879,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 49,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/fKucfO0DctU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/fKucfO0DctU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=fKucfO0DctU",
     "rightsSource": "https://www.youtube.com/watch?v=fKucfO0DctU",
     "castNames": [],
@@ -25424,7 +25889,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/fKucfO0DctU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-dXccedgZ5SU",
@@ -25435,7 +25903,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 57,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/dXccedgZ5SU/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/dXccedgZ5SU/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=dXccedgZ5SU",
     "rightsSource": "https://www.youtube.com/watch?v=dXccedgZ5SU",
     "castNames": [],
@@ -25445,7 +25913,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/dXccedgZ5SU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-eggd4XhNmUk",
@@ -25477,7 +25948,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 46,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/0jsYGhEISQY/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/0jsYGhEISQY/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=0jsYGhEISQY",
     "rightsSource": "https://www.youtube.com/watch?v=0jsYGhEISQY",
     "castNames": [],
@@ -25487,7 +25958,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/0jsYGhEISQY/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-BEpdJSwwC8M",
@@ -25519,7 +25993,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 56,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/RBU7eWhQTqs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/RBU7eWhQTqs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=RBU7eWhQTqs",
     "rightsSource": "https://www.youtube.com/watch?v=RBU7eWhQTqs",
     "castNames": [],
@@ -25529,7 +26003,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/RBU7eWhQTqs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-ZU2pGCkdFXs",
@@ -25540,7 +26017,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 74,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/ZU2pGCkdFXs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/ZU2pGCkdFXs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=ZU2pGCkdFXs",
     "rightsSource": "https://www.youtube.com/watch?v=ZU2pGCkdFXs",
     "castNames": [],
@@ -25550,7 +26027,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/ZU2pGCkdFXs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-jK5JUxoBeA4",
@@ -25561,7 +26041,7 @@ const FILMS=[
     "genre": "Anime, Animación, Ciencia ficción",
     "duration": 125,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/jK5JUxoBeA4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/jK5JUxoBeA4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=jK5JUxoBeA4",
     "rightsSource": "https://www.youtube.com/watch?v=jK5JUxoBeA4",
     "castNames": [],
@@ -25571,7 +26051,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/jK5JUxoBeA4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-dEoZvq1FF8s",
@@ -25582,7 +26065,7 @@ const FILMS=[
     "genre": "Anime, Animación, Ciencia ficción, Terror",
     "duration": 65,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/dEoZvq1FF8s/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/dEoZvq1FF8s/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=dEoZvq1FF8s",
     "rightsSource": "https://www.youtube.com/watch?v=dEoZvq1FF8s",
     "castNames": [],
@@ -25592,7 +26075,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/dEoZvq1FF8s/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-PUi6RPZv7hw",
@@ -25603,7 +26089,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 41,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/PUi6RPZv7hw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/PUi6RPZv7hw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=PUi6RPZv7hw",
     "rightsSource": "https://www.youtube.com/watch?v=PUi6RPZv7hw",
     "castNames": [],
@@ -25613,7 +26099,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/PUi6RPZv7hw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Fn-TeyRJpJw",
@@ -25624,7 +26113,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 46,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Fn-TeyRJpJw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Fn-TeyRJpJw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Fn-TeyRJpJw",
     "rightsSource": "https://www.youtube.com/watch?v=Fn-TeyRJpJw",
     "castNames": [],
@@ -25634,7 +26123,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Fn-TeyRJpJw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-3NbOaVhBWWs",
@@ -25645,7 +26137,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 53,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/3NbOaVhBWWs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/3NbOaVhBWWs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=3NbOaVhBWWs",
     "rightsSource": "https://www.youtube.com/watch?v=3NbOaVhBWWs",
     "castNames": [],
@@ -25655,7 +26147,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/3NbOaVhBWWs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-1T2OZl5vGL4",
@@ -25729,7 +26224,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 48,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/ML-CuBqEHrw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/ML-CuBqEHrw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=ML-CuBqEHrw",
     "rightsSource": "https://www.youtube.com/watch?v=ML-CuBqEHrw",
     "castNames": [],
@@ -25739,7 +26234,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/ML-CuBqEHrw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-wmAmvw_8aig",
@@ -25771,7 +26269,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 60,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/0pfiLx9FAug/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/0pfiLx9FAug/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=0pfiLx9FAug",
     "rightsSource": "https://www.youtube.com/watch?v=0pfiLx9FAug",
     "castNames": [],
@@ -25781,7 +26279,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/0pfiLx9FAug/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Cq37o3GNlV4",
@@ -25813,7 +26314,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 74,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/jSVu_xSDI-c/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/jSVu_xSDI-c/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=jSVu_xSDI-c",
     "rightsSource": "https://www.youtube.com/watch?v=jSVu_xSDI-c",
     "castNames": [],
@@ -25823,7 +26324,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/jSVu_xSDI-c/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-rvi6JvKpRgk",
@@ -25834,7 +26338,7 @@ const FILMS=[
     "genre": "Animación",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/rvi6JvKpRgk/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/rvi6JvKpRgk/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=rvi6JvKpRgk",
     "rightsSource": "https://www.youtube.com/watch?v=rvi6JvKpRgk",
     "castNames": [],
@@ -25844,7 +26348,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/rvi6JvKpRgk/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-w7Ma1d_gCWc",
@@ -25876,7 +26383,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 119,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/vcURSGHN4lE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/vcURSGHN4lE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=vcURSGHN4lE",
     "rightsSource": "https://www.youtube.com/watch?v=vcURSGHN4lE",
     "castNames": [],
@@ -25886,7 +26393,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/vcURSGHN4lE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Wy_hSt9BABs",
@@ -25918,7 +26428,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 44,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/sDLG8WxwpHY/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/sDLG8WxwpHY/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=sDLG8WxwpHY",
     "rightsSource": "https://www.youtube.com/watch?v=sDLG8WxwpHY",
     "castNames": [],
@@ -25928,7 +26438,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/sDLG8WxwpHY/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-CwzkIN2VqWk",
@@ -25939,7 +26452,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 115,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/CwzkIN2VqWk/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/CwzkIN2VqWk/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=CwzkIN2VqWk",
     "rightsSource": "https://www.youtube.com/watch?v=CwzkIN2VqWk",
     "castNames": [],
@@ -25949,7 +26462,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/CwzkIN2VqWk/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-a3O1I3ekVDQ",
@@ -25960,7 +26476,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 70,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/a3O1I3ekVDQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/a3O1I3ekVDQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=a3O1I3ekVDQ",
     "rightsSource": "https://www.youtube.com/watch?v=a3O1I3ekVDQ",
     "castNames": [],
@@ -25970,7 +26486,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/a3O1I3ekVDQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-wxLwfYbRddQ",
@@ -25981,7 +26500,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 132,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/wxLwfYbRddQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/wxLwfYbRddQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=wxLwfYbRddQ",
     "rightsSource": "https://www.youtube.com/watch?v=wxLwfYbRddQ",
     "castNames": [],
@@ -25991,7 +26510,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/wxLwfYbRddQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro--vPctUrGeFY",
@@ -26002,7 +26524,7 @@ const FILMS=[
     "genre": "Anime, Animación, Drama",
     "duration": 86,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/-vPctUrGeFY/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/-vPctUrGeFY/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=-vPctUrGeFY",
     "rightsSource": "https://www.youtube.com/watch?v=-vPctUrGeFY",
     "castNames": [],
@@ -26012,7 +26534,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/-vPctUrGeFY/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-E-RXPKjmpXw",
@@ -26023,7 +26548,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 92,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/E-RXPKjmpXw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/E-RXPKjmpXw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=E-RXPKjmpXw",
     "rightsSource": "https://www.youtube.com/watch?v=E-RXPKjmpXw",
     "castNames": [],
@@ -26033,7 +26558,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/E-RXPKjmpXw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-DYvfMuPi8U4",
@@ -26044,7 +26572,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 131,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/DYvfMuPi8U4/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/DYvfMuPi8U4/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=DYvfMuPi8U4",
     "rightsSource": "https://www.youtube.com/watch?v=DYvfMuPi8U4",
     "castNames": [],
@@ -26054,7 +26582,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/DYvfMuPi8U4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-jQDnL-6G8rw",
@@ -26065,7 +26596,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 99,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/jQDnL-6G8rw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/jQDnL-6G8rw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=jQDnL-6G8rw",
     "rightsSource": "https://www.youtube.com/watch?v=jQDnL-6G8rw",
     "castNames": [],
@@ -26075,7 +26606,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/jQDnL-6G8rw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-KJFiQwzg4NM",
@@ -26191,7 +26725,7 @@ const FILMS=[
     "genre": "Anime, Animación",
     "duration": 62,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/M6N8inob-hw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/M6N8inob-hw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=M6N8inob-hw",
     "rightsSource": "https://www.youtube.com/watch?v=M6N8inob-hw",
     "castNames": [],
@@ -26201,7 +26735,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/M6N8inob-hw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-0cQQfH61dBw",
@@ -26212,7 +26749,7 @@ const FILMS=[
     "genre": "Animación, Familiar",
     "duration": 81,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/0cQQfH61dBw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/0cQQfH61dBw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=0cQQfH61dBw",
     "rightsSource": "https://www.youtube.com/watch?v=0cQQfH61dBw",
     "castNames": [],
@@ -26222,7 +26759,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/0cQQfH61dBw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-kUF0jXZ5Dqw",
@@ -26296,7 +26836,7 @@ const FILMS=[
     "genre": "Animación",
     "duration": 84,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/VTajoRH5ypQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/VTajoRH5ypQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=VTajoRH5ypQ",
     "rightsSource": "https://www.youtube.com/watch?v=VTajoRH5ypQ",
     "castNames": [],
@@ -26306,7 +26846,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/VTajoRH5ypQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-r7w0UH4TRj0",
@@ -26338,7 +26881,7 @@ const FILMS=[
     "genre": "Animación, Acción, Cine argentino",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/RhJcATLY7fw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/RhJcATLY7fw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=RhJcATLY7fw",
     "rightsSource": "https://www.youtube.com/watch?v=RhJcATLY7fw",
     "castNames": [],
@@ -26348,7 +26891,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/RhJcATLY7fw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-om_wrWchxoI",
@@ -26401,7 +26947,7 @@ const FILMS=[
     "genre": "Animación, Familiar, Cine argentino",
     "duration": 81,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/FY2ghFeT26w/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/FY2ghFeT26w/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=FY2ghFeT26w",
     "rightsSource": "https://www.youtube.com/watch?v=FY2ghFeT26w",
     "castNames": [],
@@ -26411,7 +26957,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/FY2ghFeT26w/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-fhqV2aB5Njg",
@@ -26443,7 +26992,7 @@ const FILMS=[
     "genre": "Animación, Drama",
     "duration": 95,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/b3bB66fuy_E/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/b3bB66fuy_E/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=b3bB66fuy_E",
     "rightsSource": "https://www.youtube.com/watch?v=b3bB66fuy_E",
     "castNames": [],
@@ -26453,7 +27002,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/b3bB66fuy_E/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-oXt81ma15SY",
@@ -26485,7 +27037,7 @@ const FILMS=[
     "genre": "Animación, Acción, Fantasía",
     "duration": 81,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/FXyhWgdnYOo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/FXyhWgdnYOo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=FXyhWgdnYOo",
     "rightsSource": "https://www.youtube.com/watch?v=FXyhWgdnYOo",
     "castNames": [],
@@ -26495,7 +27047,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/FXyhWgdnYOo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-g7NUzFcBKSI",
@@ -26506,7 +27061,7 @@ const FILMS=[
     "genre": "Animación, Fantasía",
     "duration": 76,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/g7NUzFcBKSI/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/g7NUzFcBKSI/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=g7NUzFcBKSI",
     "rightsSource": "https://www.youtube.com/watch?v=g7NUzFcBKSI",
     "castNames": [],
@@ -26516,7 +27071,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/g7NUzFcBKSI/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-kKS7mkUota0",
@@ -26527,7 +27085,7 @@ const FILMS=[
     "genre": "Animación",
     "duration": 85,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/kKS7mkUota0/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/kKS7mkUota0/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=kKS7mkUota0",
     "rightsSource": "https://www.youtube.com/watch?v=kKS7mkUota0",
     "castNames": [],
@@ -26537,7 +27095,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/kKS7mkUota0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Rhg6lXcUSTQ",
@@ -26548,7 +27109,7 @@ const FILMS=[
     "genre": "Animación",
     "duration": 69,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Rhg6lXcUSTQ/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/Rhg6lXcUSTQ/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=Rhg6lXcUSTQ",
     "rightsSource": "https://www.youtube.com/watch?v=Rhg6lXcUSTQ",
     "castNames": [],
@@ -26558,7 +27119,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Rhg6lXcUSTQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-EV21xnqOPFA",
@@ -26569,7 +27133,7 @@ const FILMS=[
     "genre": "Animación",
     "duration": 88,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/EV21xnqOPFA/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/EV21xnqOPFA/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=EV21xnqOPFA",
     "rightsSource": "https://www.youtube.com/watch?v=EV21xnqOPFA",
     "castNames": [],
@@ -26579,7 +27143,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/EV21xnqOPFA/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-_zs6eLWTZic",
@@ -26590,7 +27157,7 @@ const FILMS=[
     "genre": "Animación",
     "duration": 89,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/_zs6eLWTZic/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/_zs6eLWTZic/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=_zs6eLWTZic",
     "rightsSource": "https://www.youtube.com/watch?v=_zs6eLWTZic",
     "castNames": [],
@@ -26600,7 +27167,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/_zs6eLWTZic/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-hu8YSOlMUKw",
@@ -26611,7 +27181,7 @@ const FILMS=[
     "genre": "Animación, Fantasía, Acción",
     "duration": 77,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/hu8YSOlMUKw/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/hu8YSOlMUKw/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=hu8YSOlMUKw",
     "rightsSource": "https://www.youtube.com/watch?v=hu8YSOlMUKw",
     "castNames": [],
@@ -26621,7 +27191,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/hu8YSOlMUKw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-6Jc3DC7V5T8",
@@ -26632,7 +27205,7 @@ const FILMS=[
     "genre": "Animación, Terror, Fantasía",
     "duration": 75,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/6Jc3DC7V5T8/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/6Jc3DC7V5T8/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=6Jc3DC7V5T8",
     "rightsSource": "https://www.youtube.com/watch?v=6Jc3DC7V5T8",
     "castNames": [],
@@ -26642,7 +27215,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/6Jc3DC7V5T8/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-bXX5Q_HXQWs",
@@ -26653,7 +27229,7 @@ const FILMS=[
     "genre": "Animación, Familiar",
     "duration": 93,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/bXX5Q_HXQWs/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/bXX5Q_HXQWs/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=bXX5Q_HXQWs",
     "rightsSource": "https://www.youtube.com/watch?v=bXX5Q_HXQWs",
     "castNames": [],
@@ -26663,7 +27239,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/bXX5Q_HXQWs/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-hYXDcT7UB5w",
@@ -26674,7 +27253,7 @@ const FILMS=[
     "genre": "Animación, Acción, Aventuras",
     "duration": 93,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/hYXDcT7UB5w/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/hYXDcT7UB5w/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=hYXDcT7UB5w",
     "rightsSource": "https://www.youtube.com/watch?v=hYXDcT7UB5w",
     "castNames": [],
@@ -26684,7 +27263,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/hYXDcT7UB5w/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-pfXKL3kJg0U",
@@ -26695,7 +27277,7 @@ const FILMS=[
     "genre": "Animación, Fantasía, Familiar",
     "duration": 93,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/pfXKL3kJg0U/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/pfXKL3kJg0U/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=pfXKL3kJg0U",
     "rightsSource": "https://www.youtube.com/watch?v=pfXKL3kJg0U",
     "castNames": [],
@@ -26705,7 +27287,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/pfXKL3kJg0U/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Ut5glnOIuBI",
@@ -26737,7 +27322,7 @@ const FILMS=[
     "genre": "Animación, Comedia",
     "duration": 78,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/23gTGYXBlfE/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/23gTGYXBlfE/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=23gTGYXBlfE",
     "rightsSource": "https://www.youtube.com/watch?v=23gTGYXBlfE",
     "castNames": [],
@@ -26747,7 +27332,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/23gTGYXBlfE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-tcDzaQF3Qq0",
@@ -26800,7 +27388,7 @@ const FILMS=[
     "genre": "Animación, Fantasía",
     "duration": 75,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/TQT2EYV0BLI/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/TQT2EYV0BLI/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=TQT2EYV0BLI",
     "rightsSource": "https://www.youtube.com/watch?v=TQT2EYV0BLI",
     "castNames": [],
@@ -26810,7 +27398,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/TQT2EYV0BLI/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-FeuHkSOYSMY",
@@ -26821,7 +27412,7 @@ const FILMS=[
     "genre": "Animación, Comedia, Familiar",
     "duration": 101,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/FeuHkSOYSMY/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/FeuHkSOYSMY/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=FeuHkSOYSMY",
     "rightsSource": "https://www.youtube.com/watch?v=FeuHkSOYSMY",
     "castNames": [],
@@ -26831,7 +27422,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/FeuHkSOYSMY/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-mv8JVHTmui8",
@@ -26842,7 +27436,7 @@ const FILMS=[
     "genre": "Animación, Ciencia ficción",
     "duration": 79,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/mv8JVHTmui8/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/mv8JVHTmui8/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=mv8JVHTmui8",
     "rightsSource": "https://www.youtube.com/watch?v=mv8JVHTmui8",
     "castNames": [],
@@ -26852,7 +27446,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/mv8JVHTmui8/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-weM9fM_VwXo",
@@ -26863,7 +27460,7 @@ const FILMS=[
     "genre": "Animación, Familiar",
     "duration": 69,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/weM9fM_VwXo/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/weM9fM_VwXo/maxresdefault.jpg",
     "url": "https://www.youtube.com/watch?v=weM9fM_VwXo",
     "rightsSource": "https://www.youtube.com/watch?v=weM9fM_VwXo",
     "castNames": [],
@@ -26873,7 +27470,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/weM9fM_VwXo/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-EF6jX--odlY",
