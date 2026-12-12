@@ -19,7 +19,7 @@ function player(m){
 }
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function valid(m){return m&&typeof m.title==='string'&&m.title&&m.id&&player(m)}
-const COVER_HOLD_MS=2000,COVER_FADE_MS=800,COVER_READY_TIMEOUT_MS=6000;
+const COVER_HOLD_MS=4000,COVER_FADE_MS=800,COVER_READY_TIMEOUT_MS=8000;
 const continuitySeen=new Set();
 try{for(const key of JSON.parse(sessionStorage.getItem('cm-continuity-films')||'[]'))continuitySeen.add(String(key))}catch(_){}
 function continuityWork(m){return searchText(m.title)+'|'+String(m.year||'')}
