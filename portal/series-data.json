@@ -53013,6 +53013,427 @@
           "title": "Extra · Piloto no emitido (2002)"
         }
       ]
+    },
+    {
+      "slug": "xena-1995-temporada-1",
+      "title": "Xena, la princesa guerrera — Temporada 1",
+      "year": 1995,
+      "genre": "Acción · Aventura · Fantasía · Drama",
+      "publisher": "Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 1,
+      "count": 14,
+      "poster": "https://m.media-amazon.com/images/M/MV5BMWY1NmY0ZjktYjdiNC00OWVjLWJkN2UtODUwOWY1NmQ1OGY3XkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": "Xena, una antigua guerrera que busca redimirse de su pasado, recorre un mundo de mitos y leyendas junto a Gabrielle, defendiendo a los inocentes y enfrentándose a dioses y enemigos poderosos.",
+      "episodes": [
+        {
+          "id": "1FEGLmgCUNmP_sIm7xg7hWosYz39Eugbi",
+          "number": 1,
+          "sourceNumber": 1,
+          "sourceSeason": 1,
+          "title": "Episodio 1 · Pecados del pasado"
+        },
+        {
+          "id": "1CoaVd09egfUEM1pEqZbXriatOaMn9i4i",
+          "number": 2,
+          "sourceNumber": 2,
+          "sourceSeason": 1,
+          "title": "Episodio 2 · Carros de guerra"
+        },
+        {
+          "id": "1vs89Wx0zxdpsVzuedLSdo3dAx_kGxqVP",
+          "number": 3,
+          "sourceNumber": 3,
+          "sourceSeason": 1,
+          "title": "Episodio 3 · El pasadizo de los sueños"
+        },
+        {
+          "id": "1UAXLEqJVgg-_YM-5Y_ptWveZukHOqrr5",
+          "number": 8,
+          "sourceNumber": 8,
+          "sourceSeason": 1,
+          "title": "Episodio 8 · Prometeo"
+        },
+        {
+          "id": "1qtjI59jfudJ4KCt9T9aKbh4Wr4q64a0_",
+          "number": 10,
+          "sourceNumber": 10,
+          "sourceSeason": 1,
+          "title": "Episodio 10 · Centauros y amazonas"
+        },
+        {
+          "id": "1JVt-6ojzSxmPYq4xMZFLkW-Yholw2rfG",
+          "number": 13,
+          "sourceNumber": 13,
+          "sourceSeason": 1,
+          "title": "Episodio 13 · La academia para bardos de Atenas"
+        },
+        {
+          "id": "1tSsNMpZKTxGNTs-cIGmDWIaN_p-dJ8fP",
+          "number": 16,
+          "sourceNumber": 16,
+          "sourceSeason": 1,
+          "title": "Episodio 16 · Amor mortal"
+        },
+        {
+          "id": "1q2RsfFr07ij9Wu7HQSo8gPiq3u7Rh0s1",
+          "number": 18,
+          "sourceNumber": 18,
+          "sourceSeason": 1,
+          "title": "Episodio 18 · La hija pródiga"
+        },
+        {
+          "id": "1ZWOex1ALgqipqesVFEsbtPdoygQLvc5o",
+          "number": 19,
+          "sourceNumber": 19,
+          "sourceSeason": 1,
+          "title": "Episodio 19 · Estados alterados de conciencia"
+        },
+        {
+          "id": "1XWLBMHyzw12DRLbJk3_kyU9N4yE9ZdQB",
+          "number": 20,
+          "sourceNumber": 20,
+          "sourceSeason": 1,
+          "title": "Episodio 20 · Lazos que atan"
+        },
+        {
+          "id": "1__PeFeMKZ35-xK0QiXVwcRSz-heb215f",
+          "number": 21,
+          "sourceNumber": 21,
+          "sourceSeason": 1,
+          "title": "Episodio 21 · El bien supremo"
+        },
+        {
+          "id": "115JnhGNfA-MwxGB-d4XscwWDf8AofyXF",
+          "number": 22,
+          "sourceNumber": 22,
+          "sourceSeason": 1,
+          "title": "Episodio 22 · Callisto"
+        },
+        {
+          "id": "1Zw8ldTRhAtoGfLrbSgW14nF5T48Y42I5",
+          "number": 23,
+          "sourceNumber": 23,
+          "sourceSeason": 1,
+          "title": "Episodio 23 · Máscara de muerte"
+        },
+        {
+          "id": "13xhAkJ_SNadh_Y28nKk7lBdvm6E42TUT",
+          "number": 24,
+          "sourceNumber": 24,
+          "sourceSeason": 1,
+          "title": "Episodio 24 · ¿Hay algún médico en la casa?"
+        }
+      ]
+    },
+    {
+      "slug": "xena-1995-temporada-2",
+      "title": "Xena, la princesa guerrera — Temporada 2",
+      "year": 1995,
+      "genre": "Acción · Aventura · Fantasía · Drama",
+      "publisher": "Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 2,
+      "count": 9,
+      "poster": "https://m.media-amazon.com/images/M/MV5BMWY1NmY0ZjktYjdiNC00OWVjLWJkN2UtODUwOWY1NmQ1OGY3XkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": "Xena, una antigua guerrera que busca redimirse de su pasado, recorre un mundo de mitos y leyendas junto a Gabrielle, defendiendo a los inocentes y enfrentándose a dioses y enemigos poderosos.",
+      "episodes": [
+        {
+          "id": "1hsrL3mzxVsW0dHjq2VNAAHYUseA9-QwC",
+          "number": 1,
+          "sourceNumber": 1,
+          "sourceSeason": 2,
+          "title": "Episodio 1 · Huérfano de guerra"
+        },
+        {
+          "id": "1YuL39ngiSH_O4Cd-C8ZL54BfMuhZxZ-l",
+          "number": 2,
+          "sourceNumber": 2,
+          "sourceSeason": 2,
+          "title": "Episodio 2 · No recuerdes nada"
+        },
+        {
+          "id": "1VMtkw_sPAuxEBNlIBfWIc8rz9TzUZDFe",
+          "number": 9,
+          "sourceNumber": 9,
+          "sourceSeason": 2,
+          "title": "Episodio 9 · Un villancico de solsticio"
+        },
+        {
+          "id": "1kFQZWiS0GM3NxOjxZ2XfwsAZ7twN4lt4",
+          "number": 10,
+          "sourceNumber": 10,
+          "sourceSeason": 2,
+          "title": "Episodio 10 · Los pergaminos de Xena"
+        },
+        {
+          "id": "1s51UF78TYkb2F7M4Vv7lKgxwm91M6wbx",
+          "number": 11,
+          "sourceNumber": 11,
+          "sourceSeason": 2,
+          "title": "Episodio 11 · Aquí llega... Miss Amphipolis"
+        },
+        {
+          "id": "15YtWh3ff348e2J6IhU-nOIkA1RQhjjwq",
+          "number": 12,
+          "sourceNumber": 12,
+          "sourceSeason": 2,
+          "title": "Episodio 12 · Destino"
+        },
+        {
+          "id": "1nQ6irCXCcC6JFC_xUs7E9iBHvD-SJeum",
+          "number": 14,
+          "sourceNumber": 14,
+          "sourceSeason": 2,
+          "title": "Episodio 14 · Un mal necesario"
+        },
+        {
+          "id": "1G2yADSuomvevsnZzqwVZYJUiMW-iGKb8",
+          "number": 21,
+          "sourceNumber": 21,
+          "sourceSeason": 2,
+          "title": "Episodio 21 · El marinero perdido"
+        },
+        {
+          "id": "1HmBsjvbFxu0K2xlTCPs67u1ITGcAOE3g",
+          "number": 22,
+          "sourceNumber": 22,
+          "sourceSeason": 2,
+          "title": "Episodio 22 · Una comedia de Eros"
+        }
+      ]
+    },
+    {
+      "slug": "xena-1995-temporada-3",
+      "title": "Xena, la princesa guerrera — Temporada 3",
+      "year": 1995,
+      "genre": "Acción · Aventura · Fantasía · Drama",
+      "publisher": "Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 3,
+      "count": 11,
+      "poster": "https://m.media-amazon.com/images/M/MV5BMWY1NmY0ZjktYjdiNC00OWVjLWJkN2UtODUwOWY1NmQ1OGY3XkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": "Xena, una antigua guerrera que busca redimirse de su pasado, recorre un mundo de mitos y leyendas junto a Gabrielle, defendiendo a los inocentes y enfrentándose a dioses y enemigos poderosos.",
+      "episodes": [
+        {
+          "id": "13rYtKrMNJOcLgvEbToz3ALygzaLR66Ni",
+          "number": 1,
+          "sourceNumber": 1,
+          "sourceSeason": 3,
+          "title": "Episodio 1 · Las Furias"
+        },
+        {
+          "id": "1mbvAxNd0mJSD2S-TImH1f5IfIirOwfxg",
+          "number": 4,
+          "sourceNumber": 4,
+          "sourceSeason": 3,
+          "title": "Episodio 4 · El profeta"
+        },
+        {
+          "id": "1GkgOeCEqOMLdqLK042SnpJ5GPWcJ7eq2",
+          "number": 5,
+          "sourceNumber": 5,
+          "sourceSeason": 3,
+          "title": "Episodio 5 · La esperanza de Gabrielle"
+        },
+        {
+          "id": "18sC0SImGG6D3i5OsHc7aRVPKJv7qDb-N",
+          "number": 6,
+          "sourceNumber": 6,
+          "sourceSeason": 3,
+          "title": "Episodio 6 · La deuda"
+        },
+        {
+          "id": "1e8da8zBj60iy-jyt97olSmyTYjz3VZIs",
+          "number": 7,
+          "sourceNumber": 7,
+          "sourceSeason": 3,
+          "title": "Episodio 7 · La deuda (Parte 2)"
+        },
+        {
+          "id": "16fIulYgTbnaULwxnrfA1K26HH9AuB5hI",
+          "number": 8,
+          "sourceNumber": 8,
+          "sourceSeason": 3,
+          "title": "Episodio 8 · El rey de los asesinos"
+        },
+        {
+          "id": "1ZhizsOXVqFDpvuSmj1N0f3p93EcU3e3w",
+          "number": 13,
+          "sourceNumber": 13,
+          "sourceSeason": 3,
+          "title": "Episodio 13 · Una contra un ejército"
+        },
+        {
+          "id": "1xq3Xs_ogyGeow7wCUzyjXZhZ5TBC2AVB",
+          "number": 14,
+          "sourceNumber": 14,
+          "sourceSeason": 3,
+          "title": "Episodio 14 · Perdonada"
+        },
+        {
+          "id": "1zETdAEtvot0_Njuu8WDNLNV9nuhAuYXP",
+          "number": 15,
+          "sourceNumber": 15,
+          "sourceSeason": 3,
+          "title": "Episodio 15 · El rey del timo"
+        },
+        {
+          "id": "1cP_s40vUwyAvU4fr-kfInE_gIT_LigoF",
+          "number": 19,
+          "sourceNumber": 19,
+          "sourceSeason": 3,
+          "title": "Episodio 19 · Maremoto"
+        },
+        {
+          "id": "1w2MFG5_kaXXejR97hCnwRLVZgWk2-dri",
+          "number": 22,
+          "sourceNumber": 22,
+          "sourceSeason": 3,
+          "title": "Episodio 22 · Sacrificio (Parte 2)"
+        }
+      ]
+    },
+    {
+      "slug": "xena-1995-temporada-4",
+      "title": "Xena, la princesa guerrera — Temporada 4",
+      "year": 1995,
+      "genre": "Acción · Aventura · Fantasía · Drama",
+      "publisher": "Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 4,
+      "count": 5,
+      "poster": "https://m.media-amazon.com/images/M/MV5BMWY1NmY0ZjktYjdiNC00OWVjLWJkN2UtODUwOWY1NmQ1OGY3XkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": "Xena, una antigua guerrera que busca redimirse de su pasado, recorre un mundo de mitos y leyendas junto a Gabrielle, defendiendo a los inocentes y enfrentándose a dioses y enemigos poderosos.",
+      "episodes": [
+        {
+          "id": "1QxU5VTd5NHQlvvbeniekeTI6Tev_BMX3",
+          "number": 7,
+          "sourceNumber": 7,
+          "sourceSeason": 4,
+          "title": "Episodio 7 · Encadenada y atada"
+        },
+        {
+          "id": "1bDjDgrA0FszNF6sSebh6yO8McSZ38BLG",
+          "number": 8,
+          "sourceNumber": 8,
+          "sourceSeason": 4,
+          "title": "Episodio 8 · La cruzada"
+        },
+        {
+          "id": "1eY_EBJjipouLcvyrvQkbIMvOm4YdkXRJ",
+          "number": 13,
+          "sourceNumber": 13,
+          "sourceSeason": 4,
+          "title": "Episodio 13 · El paraíso encontrado"
+        },
+        {
+          "id": "1NEvvI6B0mHEsdmQOXdDFPcXnzqJFClom",
+          "number": 19,
+          "sourceNumber": 19,
+          "sourceSeason": 4,
+          "title": "Episodio 19 · Hace falta uno para reconocer a otro"
+        },
+        {
+          "id": "1zkW__bbNJ_Nd9kxQ6CekJdL4eAudzp_b",
+          "number": 20,
+          "sourceNumber": 20,
+          "sourceSeason": 4,
+          "title": "Episodio 20 · Juego final"
+        }
+      ]
+    },
+    {
+      "slug": "xena-1995-temporada-6",
+      "title": "Xena, la princesa guerrera — Temporada 6",
+      "year": 1995,
+      "genre": "Acción · Aventura · Fantasía · Drama",
+      "publisher": "Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 6,
+      "count": 9,
+      "poster": "https://m.media-amazon.com/images/M/MV5BMWY1NmY0ZjktYjdiNC00OWVjLWJkN2UtODUwOWY1NmQ1OGY3XkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": "Xena, una antigua guerrera que busca redimirse de su pasado, recorre un mundo de mitos y leyendas junto a Gabrielle, defendiendo a los inocentes y enfrentándose a dioses y enemigos poderosos.",
+      "episodes": [
+        {
+          "id": "19sKXnizhdeA_-z-NCIhCIk2H3yL1jDji",
+          "number": 3,
+          "sourceNumber": 3,
+          "sourceSeason": 6,
+          "title": "Episodio 3 · En el corazón de la oscuridad"
+        },
+        {
+          "id": "1hjocHcyE7f5tj8c5DOWxnP7sBzFoHRzA",
+          "number": 4,
+          "sourceNumber": 4,
+          "sourceSeason": 6,
+          "title": "Episodio 4 · ¿Quién es Gurkhan?"
+        },
+        {
+          "id": "1WiAZhnYkaqeakp6iK-SxUyJ5Fnv5O2Mi",
+          "number": 5,
+          "sourceNumber": 5,
+          "sourceSeason": 6,
+          "title": "Episodio 5 · Legado"
+        },
+        {
+          "id": "1VdR32djxNIhLJuMyH0RRIJvbaG2vPxK4",
+          "number": 9,
+          "sourceNumber": 9,
+          "sourceSeason": 6,
+          "title": "Episodio 9 · El regreso de la valkiria"
+        },
+        {
+          "id": "1OLTfRMq-G9PLZh3vS5mFRs--M4qwR8d8",
+          "number": 12,
+          "sourceNumber": 12,
+          "sourceSeason": 6,
+          "title": "Episodio 12 · El dios que conoces"
+        },
+        {
+          "id": "1877rKd4TO24MmycRMJatp--Rbgrpbalx",
+          "number": 13,
+          "sourceNumber": 13,
+          "sourceSeason": 6,
+          "title": "Episodio 13 · Estás allí"
+        },
+        {
+          "id": "1Kcs-PBxqxtY_I3nBXhrsQAA8c9ytpeHO",
+          "number": 15,
+          "sourceNumber": 15,
+          "sourceSeason": 6,
+          "title": "Episodio 15 · Viaje de ida y vuelta a Helicón"
+        },
+        {
+          "id": "1QSFoX7MWrx0y-3qRDmMlfSOREbcD2C1R",
+          "number": 17,
+          "sourceNumber": 17,
+          "sourceSeason": 6,
+          "title": "Episodio 17 · El último centauro"
+        },
+        {
+          "id": "1cra4ultm1Cd8Z2KyRQPT9o4yH6tX-OR3",
+          "number": 21,
+          "sourceNumber": 21,
+          "sourceSeason": 6,
+          "title": "Episodio 21 · Una amiga en apuros (1ª parte)"
+        }
+      ]
     }
   ]
 }
