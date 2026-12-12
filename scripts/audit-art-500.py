@@ -105,7 +105,14 @@ def commons(m):
             for info in page.get('imageinfo',[]):
                 meta=info.get('extmetadata',{})
                 license=meta.get('LicenseShortName',{}).get('value','')
-                if not re.match(r'^(Public domain|CC0|CC BY(?:-SA)? [234]\\.0)
+                if license.casefold() not in ('public domain','cc0','cc0 1.0'):continue
+                url=info.get('thumburl') or info.get('url')
+                if not url or urllib.parse.urlsplit(url).hostname!='upload.wikimedia.org':continue
+                result=film_art(url,'poster')
+                if result:return {**result,'source_page':info.get('descriptionurl'),'license':license}
+    return None
+
+def check(m,seed):
     url=m.get('poster') or ''
     if seed:
         try: return film_art(url,'poster'), 'prior upgrade'
