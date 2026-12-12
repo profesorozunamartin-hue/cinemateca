@@ -2,1228 +2,9 @@
   "version": 2,
   "scheduleRevision": 3,
   "channel": "cinemate-central",
-  "from": 1796958000000,
-  "to": 1798167600000,
+  "from": 1797044400000,
+  "to": 1798254000000,
   "rows": [
-    {
-      "id": "cinemate-central:1796958000000",
-      "start": 1796958000000,
-      "end": 1796965380000,
-      "label": "Trasnoche Central",
-      "ruleId": "trasnoche",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-fff-el-mandamiento-supremo-1941",
-        "title": "El mandamiento supremo",
-        "kind": "film",
-        "seconds": 7380,
-        "genre": "Drama, Comedia, Romance",
-        "tags": [
-          "cine clasico",
-          "drama",
-          "comedia",
-          "romance"
-        ],
-        "video": "PB_WMvPUeWg",
-        "source": "https://www.youtube.com/watch?v=PB_WMvPUeWg",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "meet john doe-1941",
-        "familySafe": false,
-        "year": "1941"
-      },
-      "reserves": [
-        {
-          "id": "editorial-fff-terror-ezWKgaQ4hnM",
-          "title": "La casa roja",
-          "kind": "film",
-          "seconds": 6000,
-          "genre": "Suspenso, Misterio, Cine negro",
-          "tags": [
-            "cine clasico",
-            "suspenso",
-            "misterio",
-            "cine negro"
-          ],
-          "video": "ezWKgaQ4hnM",
-          "source": "https://www.youtube.com/watch?v=ezWKgaQ4hnM",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "the red house-1947",
-          "familySafe": false,
-          "year": "1947"
-        },
-        {
-          "id": "western-angel",
-          "title": "El ángel y el pistolero (1947) · versión original",
-          "kind": "film",
-          "seconds": 5974,
-          "genre": "Western",
-          "tags": [
-            "cine clasico",
-            "western"
-          ],
-          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Angel_and_the_Badman_%281947%29.webm",
-          "source": "https://commons.wikimedia.org/wiki/File:Angel_and_the_Badman_(1947).webm",
-          "license": "Dominio público según Wikimedia Commons",
-          "familySafe": false,
-          "year": "1947"
-        },
-        {
-          "id": "editorial-fff-deseo-prohibido-1987",
-          "title": "Deseo prohibido",
-          "kind": "film",
-          "seconds": 5220,
-          "genre": "Drama, Romance",
-          "tags": [
-            "cine clasico",
-            "drama",
-            "romance"
-          ],
-          "video": "AZH9RwpX2Ts",
-          "source": "https://www.youtube.com/watch?v=AZH9RwpX2Ts",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "tales from the hollywood hills: natica jackson-1987",
-          "familySafe": false,
-          "year": "1987"
-        },
-        {
-          "id": "editorial-retro-JsczGapJUDg",
-          "title": "Retroceder nunca, rendirse jamás 2",
-          "kind": "film",
-          "seconds": 6600,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "JsczGapJUDg",
-          "source": "https://www.youtube.com/watch?v=JsczGapJUDg",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "retroceder nunca, rendirse jamás 2-1987",
-          "familySafe": false,
-          "year": "1987"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1796965380000",
-      "start": 1796965380000,
-      "end": 1796971354000,
-      "label": "Trasnoche Central",
-      "ruleId": "trasnoche",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "western-angel",
-        "title": "El ángel y el pistolero (1947) · versión original",
-        "kind": "film",
-        "seconds": 5974,
-        "genre": "Western",
-        "tags": [
-          "cine clasico",
-          "western"
-        ],
-        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Angel_and_the_Badman_%281947%29.webm",
-        "source": "https://commons.wikimedia.org/wiki/File:Angel_and_the_Badman_(1947).webm",
-        "license": "Dominio público según Wikimedia Commons",
-        "familySafe": false,
-        "year": "1947"
-      },
-      "reserves": [
-        {
-          "id": "editorial-retro-oKrZRsxs2dM",
-          "title": "La máquina de ganar",
-          "kind": "film",
-          "seconds": 5760,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "oKrZRsxs2dM",
-          "source": "https://www.youtube.com/watch?v=oKrZRsxs2dM",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "la máquina de ganar-1989",
-          "familySafe": false,
-          "year": "1989"
-        },
-        {
-          "id": "editorial-retro-6dUsqUF4G6k",
-          "title": "Las garras del dragón",
-          "kind": "film",
-          "seconds": 5220,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "6dUsqUF4G6k",
-          "source": "https://www.youtube.com/watch?v=6dUsqUF4G6k",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "las garras del dragón-1994",
-          "familySafe": false,
-          "year": "1994"
-        },
-        {
-          "id": "editorial-retro-mFOgBEnSs_c",
-          "title": "Respirando fuego",
-          "kind": "film",
-          "seconds": 4920,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "mFOgBEnSs_c",
-          "source": "https://www.youtube.com/watch?v=mFOgBEnSs_c",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "respirando fuego-1991",
-          "familySafe": false,
-          "year": "1991"
-        },
-        {
-          "id": "editorial-retro-wyd4B6H7seI",
-          "title": "La nave del terror",
-          "kind": "film",
-          "seconds": 5100,
-          "genre": "Terror",
-          "tags": [
-            "cine clasico",
-            "terror"
-          ],
-          "video": "wyd4B6H7seI",
-          "source": "https://www.youtube.com/watch?v=wyd4B6H7seI",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "la nave del terror-1980",
-          "familySafe": false,
-          "year": "1980"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1796971354000",
-      "start": 1796971354000,
-      "end": 1796977354000,
-      "label": "Trasnoche Central",
-      "ruleId": "trasnoche",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-fff-terror-ezWKgaQ4hnM",
-        "title": "La casa roja",
-        "kind": "film",
-        "seconds": 6000,
-        "genre": "Suspenso, Misterio, Cine negro",
-        "tags": [
-          "cine clasico",
-          "suspenso",
-          "misterio",
-          "cine negro"
-        ],
-        "video": "ezWKgaQ4hnM",
-        "source": "https://www.youtube.com/watch?v=ezWKgaQ4hnM",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "the red house-1947",
-        "familySafe": false,
-        "year": "1947"
-      },
-      "reserves": [
-        {
-          "id": "editorial-retro-wyd4B6H7seI",
-          "title": "La nave del terror",
-          "kind": "film",
-          "seconds": 5100,
-          "genre": "Terror",
-          "tags": [
-            "cine clasico",
-            "terror"
-          ],
-          "video": "wyd4B6H7seI",
-          "source": "https://www.youtube.com/watch?v=wyd4B6H7seI",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "la nave del terror-1980",
-          "familySafe": false,
-          "year": "1980"
-        },
-        {
-          "id": "editorial-retro--LX0LoexReU",
-          "title": "CIA II: Objetivo Alexa",
-          "kind": "film",
-          "seconds": 5460,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "-LX0LoexReU",
-          "source": "https://www.youtube.com/watch?v=-LX0LoexReU",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "cia ii: objetivo alexa-1993",
-          "familySafe": false,
-          "year": "1993"
-        },
-        {
-          "id": "editorial-retro-oKrZRsxs2dM",
-          "title": "La máquina de ganar",
-          "kind": "film",
-          "seconds": 5760,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "oKrZRsxs2dM",
-          "source": "https://www.youtube.com/watch?v=oKrZRsxs2dM",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "la máquina de ganar-1989",
-          "familySafe": false,
-          "year": "1989"
-        },
-        {
-          "id": "editorial-retro-mFOgBEnSs_c",
-          "title": "Respirando fuego",
-          "kind": "film",
-          "seconds": 4920,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "mFOgBEnSs_c",
-          "source": "https://www.youtube.com/watch?v=mFOgBEnSs_c",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "respirando fuego-1991",
-          "familySafe": false,
-          "year": "1991"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1796977354000",
-      "start": 1796977354000,
-      "end": 1796979600000,
-      "label": "Trasnoche Central",
-      "ruleId": "trasnoche",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1796979600000",
-      "start": 1796979600000,
-      "end": 1796982480000,
-      "label": "Despertar musical",
-      "ruleId": "musica",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "music-Zu29vv4_Ahk",
-        "title": "Shakira — Viña del Mar (1997)",
-        "kind": "music",
-        "seconds": 2880,
-        "genre": "Música, Conciertos y recitales",
-        "tags": [
-          "musica",
-          "conciertos y recitales"
-        ],
-        "video": "Zu29vv4_Ahk",
-        "source": "https://www.youtube.com/watch?v=Zu29vv4_Ahk",
-        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-        "publisher": "Shakira · Festival de Viña del Mar",
-        "year": "1997"
-      },
-      "reserves": [
-        {
-          "id": "music-5qppyFovoH0",
-          "title": "Paloma San Basilio — Viña del Mar (1983)",
-          "kind": "music",
-          "seconds": 2460,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "5qppyFovoH0",
-          "source": "https://www.youtube.com/watch?v=5qppyFovoH0",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Paloma San Basilio · Festival de Viña del Mar",
-          "year": "1983"
-        },
-        {
-          "id": "music-xdA4Kh505uI",
-          "title": "José Luis Perales — Viña del Mar (1984)",
-          "kind": "music",
-          "seconds": 2880,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "xdA4Kh505uI",
-          "source": "https://www.youtube.com/watch?v=xdA4Kh505uI",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "José Luis Perales · Festival de Viña del Mar",
-          "year": "1984"
-        },
-        {
-          "id": "music-76ho1TtknJY",
-          "title": "Franco Simone — Viña del Mar (1982)",
-          "kind": "music",
-          "seconds": 2160,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "76ho1TtknJY",
-          "source": "https://www.youtube.com/watch?v=76ho1TtknJY",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Franco Simone · Festival de Viña del Mar",
-          "year": "1982"
-        },
-        {
-          "id": "music-qGoP6Kcnm6o",
-          "title": "Gloria Trevi — Viña del Mar (1993)",
-          "kind": "music",
-          "seconds": 2100,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "qGoP6Kcnm6o",
-          "source": "https://www.youtube.com/watch?v=qGoP6Kcnm6o",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Gloria Trevi · Festival de Viña del Mar",
-          "year": "1993"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1796982480000",
-      "start": 1796982480000,
-      "end": 1796984400000,
-      "label": "Despertar musical",
-      "ruleId": "musica",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "music-emqfwU5Zb84",
-        "title": "Dyango — Viña del Mar (1984)",
-        "kind": "music",
-        "seconds": 1920,
-        "genre": "Música, Conciertos y recitales",
-        "tags": [
-          "musica",
-          "conciertos y recitales"
-        ],
-        "video": "emqfwU5Zb84",
-        "source": "https://www.youtube.com/watch?v=emqfwU5Zb84",
-        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-        "publisher": "Dyango · Festival de Viña del Mar",
-        "year": "1984"
-      },
-      "reserves": [
-        {
-          "id": "music-JydrRUsJm4I",
-          "title": "Plácido Domingo — Viña del Mar (1994)",
-          "kind": "music",
-          "seconds": 1200,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "JydrRUsJm4I",
-          "source": "https://www.youtube.com/watch?v=JydrRUsJm4I",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Plácido Domingo · Festival de Viña del Mar",
-          "year": "1994"
-        },
-        {
-          "id": "music-AiXYLaAtZj8",
-          "title": "Soraya — Viña del Mar (2004)",
-          "kind": "music",
-          "seconds": 1620,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "AiXYLaAtZj8",
-          "source": "https://www.youtube.com/watch?v=AiXYLaAtZj8",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Soraya · Festival de Viña del Mar",
-          "year": "2004"
-        },
-        {
-          "id": "music-qNfDg_LzHoE",
-          "title": "Ráfaga — Viña del Mar (2012)",
-          "kind": "music",
-          "seconds": 1920,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "qNfDg_LzHoE",
-          "source": "https://www.youtube.com/watch?v=qNfDg_LzHoE",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Ráfaga · Festival de Viña del Mar",
-          "year": "2012"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1796984400000",
-      "start": 1796984400000,
-      "end": 1796985600000,
-      "label": "Despertar musical",
-      "ruleId": "musica",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "music-JydrRUsJm4I",
-        "title": "Plácido Domingo — Viña del Mar (1994)",
-        "kind": "music",
-        "seconds": 1200,
-        "genre": "Música, Conciertos y recitales",
-        "tags": [
-          "musica",
-          "conciertos y recitales"
-        ],
-        "video": "JydrRUsJm4I",
-        "source": "https://www.youtube.com/watch?v=JydrRUsJm4I",
-        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-        "publisher": "Plácido Domingo · Festival de Viña del Mar",
-        "year": "1994"
-      },
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1796985600000",
-      "start": 1796985600000,
-      "end": 1796986800000,
-      "label": "Despertar musical",
-      "ruleId": "musica",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1796986800000",
-      "start": 1796986800000,
-      "end": 1796990160000,
-      "label": "Mañanas infantiles",
-      "ruleId": "infantil",
-      "mode": "random",
-      "familyOnly": true,
-      "program": {
-        "id": "kids-zenon",
-        "title": "La Granja de Zenón · maratón de canciones",
-        "kind": "short",
-        "seconds": 3360,
-        "genre": "Infantil",
-        "tags": [
-          "infantil",
-          "animacion"
-        ],
-        "video": "MQzESHwcfv4",
-        "source": "https://www.youtube.com/watch?v=MQzESHwcfv4",
-        "license": "Reproductor oficial de El Reino Infantil; bloque editorial de 56 minutos",
-        "familySafe": true
-      },
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1796990160000",
-      "start": 1796990160000,
-      "end": 1796994000000,
-      "label": "Mañanas infantiles",
-      "ruleId": "infantil",
-      "mode": "random",
-      "familyOnly": true,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1796994000000",
-      "start": 1796994000000,
-      "end": 1797001200000,
-      "label": "Series animadas y aventuras",
-      "ruleId": "animadas",
-      "mode": "series",
-      "familyOnly": true,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797001200000",
-      "start": 1797001200000,
-      "end": 1797006840000,
-      "label": "Cine en familia",
-      "ruleId": "familia",
-      "mode": "random",
-      "familyOnly": true,
-      "program": {
-        "id": "editorial-fff-familiar-UcSqc5CvhpE",
-        "title": "Verdes horizontes",
-        "kind": "film",
-        "seconds": 5640,
-        "genre": "Drama, Familiar",
-        "tags": [
-          "cine clasico",
-          "drama",
-          "familiar"
-        ],
-        "video": "UcSqc5CvhpE",
-        "source": "https://www.youtube.com/watch?v=UcSqc5CvhpE",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "the green promise-1949",
-        "familySafe": true,
-        "year": "1949"
-      },
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797006840000",
-      "start": 1797006840000,
-      "end": 1797008400000,
-      "label": "Cine en familia",
-      "ruleId": "familia",
-      "mode": "random",
-      "familyOnly": true,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797008400000",
-      "start": 1797008400000,
-      "end": 1797013440000,
-      "label": "Tardes de western",
-      "ruleId": "western",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-fff-western-ztFX4t2PhtM",
-        "title": "El rifle de Kentucky",
-        "kind": "film",
-        "seconds": 5040,
-        "genre": "Western",
-        "tags": [
-          "cine clasico",
-          "western"
-        ],
-        "video": "ztFX4t2PhtM",
-        "source": "https://www.youtube.com/watch?v=ztFX4t2PhtM",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "kentucky rifle-1955",
-        "familySafe": false,
-        "year": "1955"
-      },
-      "reserves": [
-        {
-          "id": "editorial-fff-western-THtBfzyad-w",
-          "title": "Jinetes del destino",
-          "kind": "film",
-          "seconds": 3180,
-          "genre": "Western",
-          "tags": [
-            "cine clasico",
-            "western"
-          ],
-          "video": "THtBfzyad-w",
-          "source": "https://www.youtube.com/watch?v=THtBfzyad-w",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "riders of destiny-1933",
-          "familySafe": false,
-          "year": "1933"
-        },
-        {
-          "id": "editorial-fff-western-dNpJr7i2oBI",
-          "title": "Donde corren los caballos",
-          "kind": "film",
-          "seconds": 4320,
-          "genre": "Western, Musical",
-          "tags": [
-            "cine clasico",
-            "western",
-            "musical"
-          ],
-          "video": "dNpJr7i2oBI",
-          "source": "https://www.youtube.com/watch?v=dNpJr7i2oBI",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "donde corren los caballos-1948",
-          "familySafe": false,
-          "year": "1948"
-        },
-        {
-          "id": "editorial-fff-western-_eZPelqGvHA",
-          "title": "Los veteranos del Oeste 2",
-          "kind": "film",
-          "seconds": 3720,
-          "genre": "Western",
-          "tags": [
-            "western"
-          ],
-          "video": "_eZPelqGvHA",
-          "source": "https://www.youtube.com/watch?v=_eZPelqGvHA",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "los veteranos del oeste 2-",
-          "familySafe": false
-        },
-        {
-          "id": "editorial-fff-western-loGnYTWz-_E",
-          "title": "El coraje del ranchero",
-          "kind": "film",
-          "seconds": 4380,
-          "genre": "Western",
-          "tags": [
-            "cine clasico",
-            "western"
-          ],
-          "video": "loGnYTWz-_E",
-          "source": "https://www.youtube.com/watch?v=loGnYTWz-_E",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "el coraje del ranchero-1948",
-          "familySafe": false,
-          "year": "1948"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797013440000",
-      "start": 1797013440000,
-      "end": 1797015600000,
-      "label": "Tardes de western",
-      "ruleId": "western",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797015600000",
-      "start": 1797015600000,
-      "end": 1797017280000,
-      "label": "La hora del mate",
-      "ruleId": "mate",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "doc-ioB0UUQkO50",
-        "title": "A Noruega en camión eléctrico",
-        "kind": "documentary",
-        "seconds": 1680,
-        "genre": "Documental",
-        "tags": [
-          "documental"
-        ],
-        "video": "ioB0UUQkO50",
-        "source": "https://www.youtube.com/watch?v=ioB0UUQkO50",
-        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-        "publisher": "DW Documental",
-        "familySafe": false
-      },
-      "reserves": [
-        {
-          "id": "doc-4RC9Vvlbs3U",
-          "title": "El hospital itinerante de Grecia",
-          "kind": "documentary",
-          "seconds": 1620,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "4RC9Vvlbs3U",
-          "source": "https://www.youtube.com/watch?v=4RC9Vvlbs3U",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-n_Yf6hkg7BQ",
-          "title": "Sudán, la guerra olvidada",
-          "kind": "documentary",
-          "seconds": 1680,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "n_Yf6hkg7BQ",
-          "source": "https://www.youtube.com/watch?v=n_Yf6hkg7BQ",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc--T9ZJk271vU",
-          "title": "¿Sin futuro en Alemania? Por qué los profesionales polacos regresan a su país",
-          "kind": "documentary",
-          "seconds": 1620,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "-T9ZJk271vU",
-          "source": "https://www.youtube.com/watch?v=-T9ZJk271vU",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-3sEH9PJ_870",
-          "title": "Vivir con el duelo: el camino tras una pérdida",
-          "kind": "documentary",
-          "seconds": 1680,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "3sEH9PJ_870",
-          "source": "https://www.youtube.com/watch?v=3sEH9PJ_870",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797017280000",
-      "start": 1797017280000,
-      "end": 1797018960000,
-      "label": "La hora del mate",
-      "ruleId": "mate",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "doc-n_Yf6hkg7BQ",
-        "title": "Sudán, la guerra olvidada",
-        "kind": "documentary",
-        "seconds": 1680,
-        "genre": "Documental",
-        "tags": [
-          "documental"
-        ],
-        "video": "n_Yf6hkg7BQ",
-        "source": "https://www.youtube.com/watch?v=n_Yf6hkg7BQ",
-        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-        "publisher": "DW Documental",
-        "familySafe": false
-      },
-      "reserves": [
-        {
-          "id": "doc-zFP6AW6sqGY",
-          "title": "Renaturalizar un río: ¿puede el Lech volver a la vida?",
-          "kind": "documentary",
-          "seconds": 1620,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "zFP6AW6sqGY",
-          "source": "https://www.youtube.com/watch?v=zFP6AW6sqGY",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-3sEH9PJ_870",
-          "title": "Vivir con el duelo: el camino tras una pérdida",
-          "kind": "documentary",
-          "seconds": 1680,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "3sEH9PJ_870",
-          "source": "https://www.youtube.com/watch?v=3sEH9PJ_870",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-4BeuCmIcTpM",
-          "title": "Foco Atlántico Norte: las Islas Feroe y la lucha por el control del Ártico",
-          "kind": "documentary",
-          "seconds": 1620,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "4BeuCmIcTpM",
-          "source": "https://www.youtube.com/watch?v=4BeuCmIcTpM",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-4RC9Vvlbs3U",
-          "title": "El hospital itinerante de Grecia",
-          "kind": "documentary",
-          "seconds": 1620,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "4RC9Vvlbs3U",
-          "source": "https://www.youtube.com/watch?v=4RC9Vvlbs3U",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797018960000",
-      "start": 1797018960000,
-      "end": 1797021480000,
-      "label": "La hora del mate",
-      "ruleId": "mate",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "doc-psaKHith4GI",
-        "title": "Corea del Norte y su alianza con China y Rusia",
-        "kind": "documentary",
-        "seconds": 2520,
-        "genre": "Documental",
-        "tags": [
-          "documental"
-        ],
-        "video": "psaKHith4GI",
-        "source": "https://www.youtube.com/watch?v=psaKHith4GI",
-        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-        "publisher": "DW Documental",
-        "familySafe": false
-      },
-      "reserves": [
-        {
-          "id": "doc--T9ZJk271vU",
-          "title": "¿Sin futuro en Alemania? Por qué los profesionales polacos regresan a su país",
-          "kind": "documentary",
-          "seconds": 1620,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "-T9ZJk271vU",
-          "source": "https://www.youtube.com/watch?v=-T9ZJk271vU",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-4BeuCmIcTpM",
-          "title": "Foco Atlántico Norte: las Islas Feroe y la lucha por el control del Ártico",
-          "kind": "documentary",
-          "seconds": 1620,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "4BeuCmIcTpM",
-          "source": "https://www.youtube.com/watch?v=4BeuCmIcTpM",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-v-sMBE3Q2nQ",
-          "title": "Batalla por el espacio ¿Estamos ante una nueva carrera espacial?",
-          "kind": "documentary",
-          "seconds": 1680,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "v-sMBE3Q2nQ",
-          "source": "https://www.youtube.com/watch?v=v-sMBE3Q2nQ",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-RQGFp87191g",
-          "title": "Entre el zar y Hitler",
-          "kind": "documentary",
-          "seconds": 2520,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "RQGFp87191g",
-          "source": "https://www.youtube.com/watch?v=RQGFp87191g",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797021480000",
-      "start": 1797021480000,
-      "end": 1797022800000,
-      "label": "La hora del mate",
-      "ruleId": "mate",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797022800000",
-      "start": 1797022800000,
-      "end": 1797030000000,
-      "label": "Series inolvidables",
-      "ruleId": "series-pendientes",
-      "mode": "series",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797030000000",
-      "start": 1797030000000,
-      "end": 1797036060000,
-      "label": "Gran Cine Central",
-      "ruleId": "central-0-5",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-filmisnow-7-cajas",
-        "title": "7 cajas",
-        "kind": "film",
-        "seconds": 6060,
-        "genre": "Crimen, Suspenso",
-        "tags": [
-          "accion",
-          "crimen",
-          "suspenso"
-        ],
-        "video": "uhUnr9kI22M",
-        "source": "https://www.youtube.com/watch?v=uhUnr9kI22M",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "7 boxes-2012",
-        "familySafe": false,
-        "year": "2012"
-      },
-      "reserves": [
-        {
-          "id": "editorial-retro--LX0LoexReU",
-          "title": "CIA II: Objetivo Alexa",
-          "kind": "film",
-          "seconds": 5460,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "-LX0LoexReU",
-          "source": "https://www.youtube.com/watch?v=-LX0LoexReU",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "cia ii: objetivo alexa-1993",
-          "familySafe": false,
-          "year": "1993"
-        },
-        {
-          "id": "editorial-retro-oKrZRsxs2dM",
-          "title": "La máquina de ganar",
-          "kind": "film",
-          "seconds": 5760,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "oKrZRsxs2dM",
-          "source": "https://www.youtube.com/watch?v=oKrZRsxs2dM",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "la máquina de ganar-1989",
-          "familySafe": false,
-          "year": "1989"
-        },
-        {
-          "id": "editorial-retro-d9LJkcsLsvo",
-          "title": "Dragones de papel",
-          "kind": "film",
-          "seconds": 4980,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "d9LJkcsLsvo",
-          "source": "https://www.youtube.com/watch?v=d9LJkcsLsvo",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "dragones de papel-1987",
-          "familySafe": false,
-          "year": "1987"
-        },
-        {
-          "id": "editorial-retro-mFOgBEnSs_c",
-          "title": "Respirando fuego",
-          "kind": "film",
-          "seconds": 4920,
-          "genre": "Acción, Artes marciales",
-          "tags": [
-            "cine clasico",
-            "accion",
-            "artes marciales"
-          ],
-          "video": "mFOgBEnSs_c",
-          "source": "https://www.youtube.com/watch?v=mFOgBEnSs_c",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "respirando fuego-1991",
-          "familySafe": false,
-          "year": "1991"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797036060000",
-      "start": 1797036060000,
-      "end": 1797037200000,
-      "label": "Gran Cine Central",
-      "ruleId": "central-0-5",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797037200000",
-      "start": 1797037200000,
-      "end": 1797042540000,
-      "label": "Noche de terror",
-      "ruleId": "noche-5",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-retro-CsBoC3VPvAE",
-        "title": "Mensajero de Satanás",
-        "kind": "film",
-        "seconds": 5340,
-        "genre": "Terror",
-        "tags": [
-          "cine clasico",
-          "terror"
-        ],
-        "video": "CsBoC3VPvAE",
-        "source": "https://www.youtube.com/watch?v=CsBoC3VPvAE",
-        "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-        "publisher": "FILMIX en Español",
-        "workId": "mensajero de satanás-1981",
-        "familySafe": false,
-        "year": "1981"
-      },
-      "reserves": [
-        {
-          "id": "editorial-retro-wyd4B6H7seI",
-          "title": "La nave del terror",
-          "kind": "film",
-          "seconds": 5100,
-          "genre": "Terror",
-          "tags": [
-            "cine clasico",
-            "terror"
-          ],
-          "video": "wyd4B6H7seI",
-          "source": "https://www.youtube.com/watch?v=wyd4B6H7seI",
-          "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
-          "publisher": "FILMIX en Español",
-          "workId": "la nave del terror-1980",
-          "familySafe": false,
-          "year": "1980"
-        },
-        {
-          "id": "editorial-fff-terror-pjBCd3OVrkw",
-          "title": "Darkhunters: la legión de Lucifer",
-          "kind": "film",
-          "seconds": 4980,
-          "genre": "Terror, Fantasía",
-          "tags": [
-            "terror",
-            "fantasia"
-          ],
-          "video": "pjBCd3OVrkw",
-          "source": "https://www.youtube.com/watch?v=pjBCd3OVrkw",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "darkhunters: la legión de lucifer-2004",
-          "familySafe": false,
-          "year": "2004"
-        },
-        {
-          "id": "editorial-fff-terror-DMrrA4wtM4o",
-          "title": "El abominable monstruo de Colorado",
-          "kind": "film",
-          "seconds": 5100,
-          "genre": "Terror",
-          "tags": [
-            "cine clasico",
-            "terror"
-          ],
-          "video": "DMrrA4wtM4o",
-          "source": "https://www.youtube.com/watch?v=DMrrA4wtM4o",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "el abominable monstruo de colorado-1977",
-          "familySafe": false,
-          "year": "1977"
-        },
-        {
-          "id": "editorial-filmisnow-masacre-familia-manson",
-          "title": "La masacre de la familia Manson",
-          "kind": "film",
-          "seconds": 4860,
-          "genre": "Terror, Suspenso",
-          "tags": [
-            "terror",
-            "suspenso"
-          ],
-          "video": "RBRh4rtaB9I",
-          "source": "https://www.youtube.com/watch?v=RBRh4rtaB9I",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "la masacre de la familia manson-",
-          "familySafe": false
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797042540000",
-      "start": 1797042540000,
-      "end": 1797044400000,
-      "label": "Noche de terror",
-      "ruleId": "noche-5",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
     {
       "id": "cinemate-central:1797044400000",
       "start": 1797044400000,
@@ -16027,6 +14808,974 @@
       "familyOnly": false,
       "program": null,
       "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798167600000",
+      "start": 1798167600000,
+      "end": 1798173120000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-fff-terror-4g6l5mc2UpI",
+        "title": "El guardián del infierno",
+        "kind": "film",
+        "seconds": 5520,
+        "genre": "Terror, Fantasía, Aventuras",
+        "tags": [
+          "terror",
+          "fantasia",
+          "aventuras"
+        ],
+        "video": "4g6l5mc2UpI",
+        "source": "https://www.youtube.com/watch?v=4g6l5mc2UpI",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "el guardián del infierno-2005",
+        "familySafe": false,
+        "year": "2005"
+      },
+      "reserves": [
+        {
+          "id": "editorial-fff-terror-Jj8I0yyRQrQ",
+          "title": "La criatura de Hollis County",
+          "kind": "film",
+          "seconds": 4020,
+          "genre": "Terror",
+          "tags": [
+            "terror"
+          ],
+          "video": "Jj8I0yyRQrQ",
+          "source": "https://www.youtube.com/watch?v=Jj8I0yyRQrQ",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "la criatura de hollis county-",
+          "familySafe": false
+        },
+        {
+          "id": "editorial-fff-terror-iCNNMwU9cJA",
+          "title": "Terror a la 13.ª hora",
+          "kind": "film",
+          "seconds": 4500,
+          "genre": "Terror, Suspenso",
+          "tags": [
+            "cine clasico",
+            "terror",
+            "suspenso"
+          ],
+          "video": "iCNNMwU9cJA",
+          "source": "https://www.youtube.com/watch?v=iCNNMwU9cJA",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "terror a la 13.ª hora-1963",
+          "familySafe": false,
+          "year": "1963"
+        },
+        {
+          "id": "editorial-fff-crimen-tmt78LUkius",
+          "title": "Sherlock Holmes: vestida para matar",
+          "kind": "film",
+          "seconds": 4320,
+          "genre": "Misterio, Crimen",
+          "tags": [
+            "cine clasico",
+            "misterio",
+            "crimen"
+          ],
+          "video": "tmt78LUkius",
+          "source": "https://www.youtube.com/watch?v=tmt78LUkius",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "dressed to kill-1946",
+          "familySafe": false,
+          "year": "1946"
+        },
+        {
+          "id": "editorial-fff-crimen-BPCvqVYsZYM",
+          "title": "Matando en la sombra",
+          "kind": "film",
+          "seconds": 4380,
+          "genre": "Misterio, Crimen",
+          "tags": [
+            "cine clasico",
+            "misterio",
+            "crimen"
+          ],
+          "video": "BPCvqVYsZYM",
+          "source": "https://www.youtube.com/watch?v=BPCvqVYsZYM",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "matando en la sombra-1933",
+          "familySafe": false,
+          "year": "1933"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1798173120000",
+      "start": 1798173120000,
+      "end": 1798180500000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-fff-el-mandamiento-supremo-1941",
+        "title": "El mandamiento supremo",
+        "kind": "film",
+        "seconds": 7380,
+        "genre": "Drama, Comedia, Romance",
+        "tags": [
+          "cine clasico",
+          "drama",
+          "comedia",
+          "romance"
+        ],
+        "video": "PB_WMvPUeWg",
+        "source": "https://www.youtube.com/watch?v=PB_WMvPUeWg",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "meet john doe-1941",
+        "familySafe": false,
+        "year": "1941"
+      },
+      "reserves": [
+        {
+          "id": "editorial-fff-terror-iCNNMwU9cJA",
+          "title": "Terror a la 13.ª hora",
+          "kind": "film",
+          "seconds": 4500,
+          "genre": "Terror, Suspenso",
+          "tags": [
+            "cine clasico",
+            "terror",
+            "suspenso"
+          ],
+          "video": "iCNNMwU9cJA",
+          "source": "https://www.youtube.com/watch?v=iCNNMwU9cJA",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "terror a la 13.ª hora-1963",
+          "familySafe": false,
+          "year": "1963"
+        },
+        {
+          "id": "editorial-fff-terror-ObyyDjIDYhg",
+          "title": "El castillo misterioso",
+          "kind": "film",
+          "seconds": 4560,
+          "genre": "Terror, Misterio",
+          "tags": [
+            "terror",
+            "misterio"
+          ],
+          "video": "ObyyDjIDYhg",
+          "source": "https://www.youtube.com/watch?v=ObyyDjIDYhg",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "el castillo misterioso-",
+          "familySafe": false
+        },
+        {
+          "id": "editorial-fff-western-t359Mqw0HhU",
+          "title": "La ley de la frontera",
+          "kind": "film",
+          "seconds": 4440,
+          "genre": "Western",
+          "tags": [
+            "cine clasico",
+            "western"
+          ],
+          "video": "t359Mqw0HhU",
+          "source": "https://www.youtube.com/watch?v=t359Mqw0HhU",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "la ley de la frontera-1938",
+          "familySafe": false,
+          "year": "1938"
+        },
+        {
+          "id": "editorial-filmisnow-poco-mas-de-un-ano",
+          "title": "Poco más de un año",
+          "kind": "film",
+          "seconds": 5520,
+          "genre": "Drama, Romance",
+          "tags": [
+            "drama",
+            "romance"
+          ],
+          "video": "kl60sNBdqBE",
+          "source": "https://www.youtube.com/watch?v=kl60sNBdqBE",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "a year and change-2015",
+          "familySafe": false,
+          "year": "2015"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1798180500000",
+      "start": 1798180500000,
+      "end": 1798185780000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-filmisnow-mi-billonario-secreto",
+        "title": "Mi billonario secreto",
+        "kind": "film",
+        "seconds": 5280,
+        "genre": "Comedia, Romance",
+        "tags": [
+          "comedia",
+          "romance"
+        ],
+        "video": "H-clK2B-AgY",
+        "source": "https://www.youtube.com/watch?v=H-clK2B-AgY",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "my secret billionaire-2011",
+        "familySafe": false,
+        "year": "2011"
+      },
+      "reserves": [
+        {
+          "id": "editorial-fff-terror-ObyyDjIDYhg",
+          "title": "El castillo misterioso",
+          "kind": "film",
+          "seconds": 4560,
+          "genre": "Terror, Misterio",
+          "tags": [
+            "terror",
+            "misterio"
+          ],
+          "video": "ObyyDjIDYhg",
+          "source": "https://www.youtube.com/watch?v=ObyyDjIDYhg",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "el castillo misterioso-",
+          "familySafe": false
+        },
+        {
+          "id": "editorial-fff-crimen-BPCvqVYsZYM",
+          "title": "Matando en la sombra",
+          "kind": "film",
+          "seconds": 4380,
+          "genre": "Misterio, Crimen",
+          "tags": [
+            "cine clasico",
+            "misterio",
+            "crimen"
+          ],
+          "video": "BPCvqVYsZYM",
+          "source": "https://www.youtube.com/watch?v=BPCvqVYsZYM",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "matando en la sombra-1933",
+          "familySafe": false,
+          "year": "1933"
+        },
+        {
+          "id": "editorial-fff-comedia-Tp3KC58fdR8",
+          "title": "El profesor",
+          "kind": "film",
+          "seconds": 4860,
+          "genre": "Comedia",
+          "tags": [
+            "cine clasico",
+            "comedia"
+          ],
+          "video": "Tp3KC58fdR8",
+          "source": "https://www.youtube.com/watch?v=Tp3KC58fdR8",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "speak easily-1932",
+          "familySafe": false,
+          "year": "1932"
+        },
+        {
+          "id": "editorial-fff-crimen-9p5ZYyY9eDA",
+          "title": "Puerto de Nueva York",
+          "kind": "film",
+          "seconds": 4860,
+          "genre": "Cine negro, Crimen",
+          "tags": [
+            "cine clasico",
+            "cine negro",
+            "crimen"
+          ],
+          "video": "9p5ZYyY9eDA",
+          "source": "https://www.youtube.com/watch?v=9p5ZYyY9eDA",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "port of new york-1949",
+          "familySafe": false,
+          "year": "1949"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1798185780000",
+      "start": 1798185780000,
+      "end": 1798188960000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-fff-western-THtBfzyad-w",
+        "title": "Jinetes del destino",
+        "kind": "film",
+        "seconds": 3180,
+        "genre": "Western",
+        "tags": [
+          "cine clasico",
+          "western"
+        ],
+        "video": "THtBfzyad-w",
+        "source": "https://www.youtube.com/watch?v=THtBfzyad-w",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "riders of destiny-1933",
+        "familySafe": false,
+        "year": "1933"
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798188960000",
+      "start": 1798188960000,
+      "end": 1798189200000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798189200000",
+      "start": 1798189200000,
+      "end": 1798192680000,
+      "label": "Despertar musical",
+      "ruleId": "musica",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "music-Ij-Er9ua-Gk",
+        "title": "The Police — Viña del Mar (1982)",
+        "kind": "music",
+        "seconds": 3480,
+        "genre": "Música, Conciertos y recitales",
+        "tags": [
+          "musica",
+          "conciertos y recitales"
+        ],
+        "video": "Ij-Er9ua-Gk",
+        "source": "https://www.youtube.com/watch?v=Ij-Er9ua-Gk",
+        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+        "publisher": "The Police · Festival de Viña del Mar",
+        "year": "1982"
+      },
+      "reserves": [
+        {
+          "id": "music-_3g5dfWHNYY",
+          "title": "Cristian Castro — Viña del Mar (2000)",
+          "kind": "music",
+          "seconds": 2400,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "_3g5dfWHNYY",
+          "source": "https://www.youtube.com/watch?v=_3g5dfWHNYY",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Cristian Castro · Festival de Viña del Mar",
+          "year": "2000"
+        },
+        {
+          "id": "music-tYJHD3Gynh4",
+          "title": "Enrique Iglesias — Viña del Mar (2000)",
+          "kind": "music",
+          "seconds": 2760,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "tYJHD3Gynh4",
+          "source": "https://www.youtube.com/watch?v=tYJHD3Gynh4",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Enrique Iglesias · Festival de Viña del Mar",
+          "year": "2000"
+        },
+        {
+          "id": "music-UWpnWPlOtBI",
+          "title": "Myriam Hernández — Viña del Mar (2001)",
+          "kind": "music",
+          "seconds": 3240,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "UWpnWPlOtBI",
+          "source": "https://www.youtube.com/watch?v=UWpnWPlOtBI",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Myriam Hernández · Festival de Viña del Mar",
+          "year": "2001"
+        },
+        {
+          "id": "music-0RCERENGoJc",
+          "title": "Sandro — Viña del Mar (1975)",
+          "kind": "music",
+          "seconds": 2520,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "0RCERENGoJc",
+          "source": "https://www.youtube.com/watch?v=0RCERENGoJc",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Sandro · Festival de Viña del Mar",
+          "year": "1975"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1798192680000",
+      "start": 1798192680000,
+      "end": 1798194600000,
+      "label": "Despertar musical",
+      "ruleId": "musica",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "music-emqfwU5Zb84",
+        "title": "Dyango — Viña del Mar (1984)",
+        "kind": "music",
+        "seconds": 1920,
+        "genre": "Música, Conciertos y recitales",
+        "tags": [
+          "musica",
+          "conciertos y recitales"
+        ],
+        "video": "emqfwU5Zb84",
+        "source": "https://www.youtube.com/watch?v=emqfwU5Zb84",
+        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+        "publisher": "Dyango · Festival de Viña del Mar",
+        "year": "1984"
+      },
+      "reserves": [
+        {
+          "id": "music-qNfDg_LzHoE",
+          "title": "Ráfaga — Viña del Mar (2012)",
+          "kind": "music",
+          "seconds": 1920,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "qNfDg_LzHoE",
+          "source": "https://www.youtube.com/watch?v=qNfDg_LzHoE",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Ráfaga · Festival de Viña del Mar",
+          "year": "2012"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1798194600000",
+      "start": 1798194600000,
+      "end": 1798195800000,
+      "label": "Despertar musical",
+      "ruleId": "musica",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "music-JydrRUsJm4I",
+        "title": "Plácido Domingo — Viña del Mar (1994)",
+        "kind": "music",
+        "seconds": 1200,
+        "genre": "Música, Conciertos y recitales",
+        "tags": [
+          "musica",
+          "conciertos y recitales"
+        ],
+        "video": "JydrRUsJm4I",
+        "source": "https://www.youtube.com/watch?v=JydrRUsJm4I",
+        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+        "publisher": "Plácido Domingo · Festival de Viña del Mar",
+        "year": "1994"
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798195800000",
+      "start": 1798195800000,
+      "end": 1798196400000,
+      "label": "Despertar musical",
+      "ruleId": "musica",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798196400000",
+      "start": 1798196400000,
+      "end": 1798203180000,
+      "label": "Mañanas infantiles",
+      "ruleId": "infantil",
+      "mode": "random",
+      "familyOnly": true,
+      "program": {
+        "id": "editorial-fff-familiar-BrlwR34i7jU",
+        "title": "Vivir con papá",
+        "kind": "film",
+        "seconds": 6780,
+        "genre": "Comedia, Familiar",
+        "tags": [
+          "cine clasico",
+          "comedia",
+          "familiar"
+        ],
+        "video": "BrlwR34i7jU",
+        "source": "https://www.youtube.com/watch?v=BrlwR34i7jU",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "life with father-1947",
+        "familySafe": true,
+        "year": "1947"
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798203180000",
+      "start": 1798203180000,
+      "end": 1798203330000,
+      "label": "Mañanas infantiles",
+      "ruleId": "infantil",
+      "mode": "random",
+      "familyOnly": true,
+      "program": {
+        "id": "kids-llamigos",
+        "title": "Caminandes: Llamigos · Blender",
+        "kind": "short",
+        "seconds": 150,
+        "genre": "Infantil",
+        "tags": [
+          "infantil",
+          "animacion"
+        ],
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+        "license": "CC BY 3.0 — Blender; https://creativecommons.org/licenses/by/3.0/",
+        "familySafe": true
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798203330000",
+      "start": 1798203330000,
+      "end": 1798203600000,
+      "label": "Mañanas infantiles",
+      "ruleId": "infantil",
+      "mode": "random",
+      "familyOnly": true,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798203600000",
+      "start": 1798203600000,
+      "end": 1798210800000,
+      "label": "Series animadas y aventuras",
+      "ruleId": "animadas",
+      "mode": "series",
+      "familyOnly": true,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798210800000",
+      "start": 1798210800000,
+      "end": 1798214880000,
+      "label": "Cine en familia",
+      "ruleId": "familia",
+      "mode": "random",
+      "familyOnly": true,
+      "program": {
+        "id": "editorial-fff-familiar-WROp1g_MSzQ",
+        "title": "Lassie: corazón de oro",
+        "kind": "film",
+        "seconds": 4080,
+        "genre": "Aventuras, Familiar",
+        "tags": [
+          "aventuras",
+          "familiar"
+        ],
+        "video": "WROp1g_MSzQ",
+        "source": "https://www.youtube.com/watch?v=WROp1g_MSzQ",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "lassie: corazón de oro-",
+        "familySafe": true
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798214880000",
+      "start": 1798214880000,
+      "end": 1798218000000,
+      "label": "Cine en familia",
+      "ruleId": "familia",
+      "mode": "random",
+      "familyOnly": true,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798218000000",
+      "start": 1798218000000,
+      "end": 1798222440000,
+      "label": "Tardes de western",
+      "ruleId": "western",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-fff-western-t359Mqw0HhU",
+        "title": "La ley de la frontera",
+        "kind": "film",
+        "seconds": 4440,
+        "genre": "Western",
+        "tags": [
+          "cine clasico",
+          "western"
+        ],
+        "video": "t359Mqw0HhU",
+        "source": "https://www.youtube.com/watch?v=t359Mqw0HhU",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "la ley de la frontera-1938",
+        "familySafe": false,
+        "year": "1938"
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798222440000",
+      "start": 1798222440000,
+      "end": 1798225200000,
+      "label": "Tardes de western",
+      "ruleId": "western",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798225200000",
+      "start": 1798225200000,
+      "end": 1798226880000,
+      "label": "La hora del mate",
+      "ruleId": "mate",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "doc-1db9Bf5Mp_4",
+        "title": "Jóvenes romaníes: raíces, identidad y futuro",
+        "kind": "documentary",
+        "seconds": 1680,
+        "genre": "Documental",
+        "tags": [
+          "documental"
+        ],
+        "video": "1db9Bf5Mp_4",
+        "source": "https://www.youtube.com/watch?v=1db9Bf5Mp_4",
+        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+        "publisher": "DW Documental",
+        "familySafe": false
+      },
+      "reserves": [
+        {
+          "id": "doc-S-CSzTnc1-Y",
+          "title": "Eva, el camino del pueblo",
+          "kind": "documentary",
+          "seconds": 1560,
+          "genre": "Documental",
+          "tags": [
+            "documental"
+          ],
+          "video": "S-CSzTnc1-Y",
+          "source": "https://www.youtube.com/watch?v=S-CSzTnc1-Y",
+          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+          "publisher": "Canal Encuentro",
+          "familySafe": false
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1798226880000",
+      "start": 1798226880000,
+      "end": 1798229460000,
+      "label": "La hora del mate",
+      "ruleId": "mate",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "doc-OGJkmLwyD6s",
+        "title": "Inteligencia artificial y psicoterapia",
+        "kind": "documentary",
+        "seconds": 2580,
+        "genre": "Documental",
+        "tags": [
+          "documental"
+        ],
+        "video": "OGJkmLwyD6s",
+        "source": "https://www.youtube.com/watch?v=OGJkmLwyD6s",
+        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+        "publisher": "DW Documental",
+        "familySafe": false
+      },
+      "reserves": [
+        {
+          "id": "doc-S-CSzTnc1-Y",
+          "title": "Eva, el camino del pueblo",
+          "kind": "documentary",
+          "seconds": 1560,
+          "genre": "Documental",
+          "tags": [
+            "documental"
+          ],
+          "video": "S-CSzTnc1-Y",
+          "source": "https://www.youtube.com/watch?v=S-CSzTnc1-Y",
+          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+          "publisher": "Canal Encuentro",
+          "familySafe": false
+        },
+        {
+          "id": "doc-EjFB0AOlXEg",
+          "title": "Racismo en la Iglesia: Personas afrodescendientes luchan por sus derechos",
+          "kind": "documentary",
+          "seconds": 2520,
+          "genre": "Documental",
+          "tags": [
+            "documental"
+          ],
+          "video": "EjFB0AOlXEg",
+          "source": "https://www.youtube.com/watch?v=EjFB0AOlXEg",
+          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+          "publisher": "DW Documental",
+          "familySafe": false
+        },
+        {
+          "id": "doc-ioB0UUQkO50",
+          "title": "A Noruega en camión eléctrico",
+          "kind": "documentary",
+          "seconds": 1680,
+          "genre": "Documental",
+          "tags": [
+            "documental"
+          ],
+          "video": "ioB0UUQkO50",
+          "source": "https://www.youtube.com/watch?v=ioB0UUQkO50",
+          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+          "publisher": "DW Documental",
+          "familySafe": false
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1798229460000",
+      "start": 1798229460000,
+      "end": 1798231980000,
+      "label": "La hora del mate",
+      "ruleId": "mate",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "doc-EjFB0AOlXEg",
+        "title": "Racismo en la Iglesia: Personas afrodescendientes luchan por sus derechos",
+        "kind": "documentary",
+        "seconds": 2520,
+        "genre": "Documental",
+        "tags": [
+          "documental"
+        ],
+        "video": "EjFB0AOlXEg",
+        "source": "https://www.youtube.com/watch?v=EjFB0AOlXEg",
+        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+        "publisher": "DW Documental",
+        "familySafe": false
+      },
+      "reserves": [
+        {
+          "id": "doc-psaKHith4GI",
+          "title": "Corea del Norte y su alianza con China y Rusia",
+          "kind": "documentary",
+          "seconds": 2520,
+          "genre": "Documental",
+          "tags": [
+            "documental"
+          ],
+          "video": "psaKHith4GI",
+          "source": "https://www.youtube.com/watch?v=psaKHith4GI",
+          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+          "publisher": "DW Documental",
+          "familySafe": false
+        },
+        {
+          "id": "doc-S-CSzTnc1-Y",
+          "title": "Eva, el camino del pueblo",
+          "kind": "documentary",
+          "seconds": 1560,
+          "genre": "Documental",
+          "tags": [
+            "documental"
+          ],
+          "video": "S-CSzTnc1-Y",
+          "source": "https://www.youtube.com/watch?v=S-CSzTnc1-Y",
+          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+          "publisher": "Canal Encuentro",
+          "familySafe": false
+        },
+        {
+          "id": "doc-n_Yf6hkg7BQ",
+          "title": "Sudán, la guerra olvidada",
+          "kind": "documentary",
+          "seconds": 1680,
+          "genre": "Documental",
+          "tags": [
+            "documental"
+          ],
+          "video": "n_Yf6hkg7BQ",
+          "source": "https://www.youtube.com/watch?v=n_Yf6hkg7BQ",
+          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+          "publisher": "DW Documental",
+          "familySafe": false
+        },
+        {
+          "id": "doc-ioB0UUQkO50",
+          "title": "A Noruega en camión eléctrico",
+          "kind": "documentary",
+          "seconds": 1680,
+          "genre": "Documental",
+          "tags": [
+            "documental"
+          ],
+          "video": "ioB0UUQkO50",
+          "source": "https://www.youtube.com/watch?v=ioB0UUQkO50",
+          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+          "publisher": "DW Documental",
+          "familySafe": false
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1798231980000",
+      "start": 1798231980000,
+      "end": 1798232400000,
+      "label": "La hora del mate",
+      "ruleId": "mate",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798232400000",
+      "start": 1798232400000,
+      "end": 1798239600000,
+      "label": "Series inolvidables",
+      "ruleId": "series-pendientes",
+      "mode": "series",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798239600000",
+      "start": 1798239600000,
+      "end": 1798245240000,
+      "label": "Gran Cine Central",
+      "ruleId": "central-0-5",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-retro-yxwQNdE8DuA",
+        "title": "Ninja en la guarida del dragón",
+        "kind": "film",
+        "seconds": 5640,
+        "genre": "Acción, Artes marciales",
+        "tags": [
+          "cine clasico",
+          "comedia",
+          "accion",
+          "artes marciales"
+        ],
+        "video": "yxwQNdE8DuA",
+        "source": "https://www.youtube.com/watch?v=yxwQNdE8DuA",
+        "license": "Publicación del canal oficial FILMIX; reproducción por inserción de YouTube, sujeta a disponibilidad territorial.",
+        "publisher": "FILMIX en Español",
+        "workId": "ninja en la guarida del dragón-1982",
+        "familySafe": false,
+        "year": "1982"
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798245240000",
+      "start": 1798245240000,
+      "end": 1798246800000,
+      "label": "Gran Cine Central",
+      "ruleId": "central-0-5",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1798246800000",
+      "start": 1798246800000,
+      "end": 1798251300000,
+      "label": "Noche de terror",
+      "ruleId": "noche-5",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-fff-terror-iCNNMwU9cJA",
+        "title": "Terror a la 13.ª hora",
+        "kind": "film",
+        "seconds": 4500,
+        "genre": "Terror, Suspenso",
+        "tags": [
+          "cine clasico",
+          "terror",
+          "suspenso"
+        ],
+        "video": "iCNNMwU9cJA",
+        "source": "https://www.youtube.com/watch?v=iCNNMwU9cJA",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "terror a la 13.ª hora-1963",
+        "familySafe": false,
+        "year": "1963"
+      },
+      "reserves": [
+        {
+          "id": "editorial-fff-terror-Jj8I0yyRQrQ",
+          "title": "La criatura de Hollis County",
+          "kind": "film",
+          "seconds": 4020,
+          "genre": "Terror",
+          "tags": [
+            "terror"
+          ],
+          "video": "Jj8I0yyRQrQ",
+          "source": "https://www.youtube.com/watch?v=Jj8I0yyRQrQ",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "la criatura de hollis county-",
+          "familySafe": false
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1798251300000",
+      "start": 1798251300000,
+      "end": 1798254000000,
+      "label": "Noche de terror",
+      "ruleId": "noche-5",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
     }
   ],
   "memory": {
@@ -16052,10 +15801,24 @@
       "yt:S-CSzTnc1-Y": 1796933940000,
       "work:africa screams-1949": 1796936400000,
       "work:el guardián del infierno-2005": 1796943600000,
-      "work:ninja en la guarida del dragón-1982": 1796950800000
+      "work:ninja en la guarida del dragón-1982": 1796950800000,
+      "work:meet john doe-1941": 1796958000000,
+      "film:el angel y el pistolero (1947) · version original:1947": 1796965380000,
+      "work:the red house-1947": 1796971354000,
+      "yt:Zu29vv4_Ahk": 1796979600000,
+      "yt:emqfwU5Zb84": 1796982480000,
+      "yt:JydrRUsJm4I": 1796984400000,
+      "yt:MQzESHwcfv4": 1796986800000,
+      "work:the green promise-1949": 1797001200000,
+      "work:kentucky rifle-1955": 1797008400000,
+      "yt:ioB0UUQkO50": 1797015600000,
+      "yt:n_Yf6hkg7BQ": 1797017280000,
+      "yt:psaKHith4GI": 1797018960000,
+      "work:7 boxes-2012": 1797030000000,
+      "work:mensajero de satanás-1981": 1797037200000
     }
   },
-  "archivedThrough": 1796958000000,
+  "archivedThrough": 1797044400000,
   "incidents": [],
   "autoMissed": {}
 }
