@@ -385,17 +385,26 @@
  let screen=null,media=null,banner=null,timer=0,queued=false,initialShown=false,visibleUntil=0;
  const contacts=new Set();
  const mobile=Boolean(window.CineMATEContinuity?.phoneBrowser);
+ let activationPoll=0,activationSeen=false,deliveryState=null;
+ function browserActive(){return mobile&&media?.tagName==='IFRAME'&&media.isConnected&&!document.hidden&&navigator.userActivation?.isActive===true}
+ function sampleBrowserActivation(){
+  const active=Boolean(browserActive());
+  if(active&&!activationSeen&&!covered())show();
+  activationSeen=active&&!covered();
+ }
+ function startBrowserActivation(){if(mobile&&media?.tagName==='IFRAME'&&navigator.userActivation){sampleBrowserActivation();activationPoll=setInterval(sampleBrowserActivation,100)}}
+ function stopBrowserActivation(){clearInterval(activationPoll);activationPoll=0;activationSeen=false;deliveryState=null}
  function covered(){return !!screen?.querySelector(':scope > .player-cover:not(.player-cover-fading):not(.cm-episode-mask),:scope > .cm-episode-mask:not(.cm-episode-mask-leaving)')}
  function initial(){if(!initialShown&&screen&&banner&&!covered()){initialShown=true;show()}}
  function hide(){clearTimeout(timer);timer=0;visibleUntil=0;banner?.classList.remove('is-visible')}
- function expire(){timer=0;if(mobile&&contacts.size&&screen?.isConnected&&!document.hidden){timer=setTimeout(expire,250);return}const remaining=visibleUntil-Date.now();if(remaining>0){timer=setTimeout(expire,remaining);return}hide()}
+ function expire(){timer=0;if(mobile&&screen?.isConnected&&!document.hidden&&(contacts.size||browserActive())){timer=setTimeout(expire,100);return}const remaining=visibleUntil-Date.now();if(remaining>0){timer=setTimeout(expire,remaining);return}hide()}
  function show(){
   if(!screen?.isConnected||!media?.isConnected||!banner?.isConnected||screen.closest('[hidden]')||document.hidden)return;
   if(covered())return;
   banner.classList.add('is-visible');visibleUntil=Date.now()+5000;if(!timer)timer=setTimeout(expire,5000);
  }
  const mediaActivityEvents=['pointerenter','focus','play','pause','seeking','seeked','volumechange','ratechange',...(mobile?['pointerdown','pointerup','touchstart','touchend','click']:[])];
- function detach(){contacts.clear();hide();for(const event of mediaActivityEvents)media?.removeEventListener(event,show);screen?.removeEventListener('pointerenter',show);banner?.remove();screen=media=banner=null;initialShown=false}
+ function detach(){stopBrowserActivation();contacts.clear();hide();for(const event of mediaActivityEvents)media?.removeEventListener(event,show);screen?.removeEventListener('pointerenter',show);banner?.remove();screen=media=banner=null;initialShown=false}
  function provider(m){try{return m.tagName==='IFRAME'&&['www.youtube.com','www.youtube-nocookie.com','youtube.com'].includes(new URL(m.src).hostname)?'youtube':'other'}catch(_){return 'other'}}
  function sync(){
   queued=false;
@@ -421,12 +430,42 @@
    banner.append(actions);
   }
   screen.append(banner);
-  screen.addEventListener('pointerenter',show,{passive:true});for(const event of mediaActivityEvents)media.addEventListener(event,show,{passive:true});initial();
+  screen.addEventListener('pointerenter',show,{passive:true});for(const event of mediaActivityEvents)media.addEventListener(event,show,{passive:true});initial();startBrowserActivation();
  }
  function schedule(){if(!queued){queued=true;queueMicrotask(sync)}}
  new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.attributeName!=='class'||r.target.matches('.player-cover,.cm-episode-mask')))schedule()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','src','class']});
  document.addEventListener('pointermove',e=>{if(screen&&(e.pointerType==='mouse'||(mobile&&screen.contains(e.target))))show()},{passive:true});
  if(mobile){
+  // Observe only messages from the currently displayed YouTube player.
+  // No commands, no input interception, and no collection of user data.
+  function observeDelivery(info,now){
+   if(!info||typeof info!=='object')return false;
+   const prev=deliveryState||{},next={...prev};let changed=false;
+   for(const key of ['volume','muted','playbackRate','playbackQuality','playerState']){
+    if(!Object.prototype.hasOwnProperty.call(info,key))continue;
+    const value=info[key];
+    if(!['number','boolean','string'].includes(typeof value))continue;
+    if(Object.prototype.hasOwnProperty.call(prev,key)&&prev[key]!==value){
+     if(key!=='playerState'||([1,2].includes(value)&&[1,2].includes(prev[key])))changed=true;
+    }
+    next[key]=value;
+   }
+   if(typeof info.currentTime==='number'&&Number.isFinite(info.currentTime)){
+    if(Number.isFinite(prev.currentTime)&&Number.isFinite(prev.timeAt)){
+     const elapsed=(now-prev.timeAt)/1000,delta=info.currentTime-prev.currentTime,rate=Number(next.playbackRate)||1;
+     if(elapsed>=0&&elapsed<3&&((next.playerState===2&&prev.playerState===2&&Math.abs(delta)>.35)||(next.playerState===1&&prev.playerState===1&&(delta<-.5||delta>elapsed*Math.max(1,rate)+1))))changed=true;
+    }
+    next.currentTime=info.currentTime;next.timeAt=now;
+   }
+   deliveryState=next;return changed;
+  }
+  window.addEventListener('message',e=>{
+   if(!media?.isConnected||media.tagName!=='IFRAME'||provider(media)!=='youtube'||e.source!==media.contentWindow||!['https://www.youtube.com','https://www.youtube-nocookie.com','https://youtube.com'].includes(e.origin))return;
+   let data=e.data;if(typeof data==='string'){try{data=JSON.parse(data)}catch(_){return}}
+   if(!data||typeof data!=='object')return;
+   if(data.event==='infoDelivery'||data.event==='initialDelivery'){if(observeDelivery(data.info,Date.now()))show()}
+   else if(data.event==='onPlaybackRateChange'||data.event==='onPlaybackQualityChange'||(data.event==='onStateChange'&&[1,2].includes(data.info)))show();
+  });
   const opts={passive:true,capture:true};
   const inside=e=>Boolean(screen?.contains(e.target)||screen?.closest('#player')?.contains(e.target));
   // Native touch events, observed without preventing or intercepting playback controls.
@@ -445,7 +484,7 @@
  document.addEventListener('cinemate:mobileactivity',e=>{if(e.target===screen)show()});
  document.addEventListener('keydown',e=>{if(screen&&[' ','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','k','j','l','m','f'].includes(e.key)&&!e.target?.matches?.('input,textarea,select,[contenteditable]'))show()},{passive:true});
  window.addEventListener('blur',()=>{if(mobile&&contacts.size){contacts.clear();show()}setTimeout(()=>{if(media?.tagName==='IFRAME'&&document.activeElement===media&&!document.hidden)show()},0)});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){contacts.clear();hide()}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){contacts.clear();activationSeen=false;hide()}else if(mobile)sampleBrowserActivation()});
  document.addEventListener('cinemate:viewportchange',e=>{if(e.target===screen)show()});
  function viewportChange(){if(screen)show()}
  document.addEventListener('fullscreenchange',viewportChange);
