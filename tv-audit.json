@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T18:45:07.423815+00:00",
+  "checkedAt": "2026-12-12T18:53:18.449873+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -214,6 +214,12 @@
     {
       "id": "angel-24-7",
       "name": "Angel 24/7",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "el-fugitivo-24-7",
+      "name": "El Fugitivo 24/7",
       "status": "unknown",
       "detail": "No YouTube identifier"
     },
