@@ -88,7 +88,7 @@ async function youtube(c,token,useDirect=true){
  let failed=false;const retry=(reason='')=>{if(token!==generation||failed)return;failed=true;if(video&&!c.video&&c.channel)youtube(c,++generation,false);else fail(token,c,reason)};
  const iframe=el('iframe'),src=new URL(video?'https://www.youtube.com/embed/'+video:'https://www.youtube.com/embed/live_stream');
  if(!video)src.searchParams.set('channel',c.channel);for(const [k,v] of Object.entries({autoplay:'1',playsinline:'1',fs:'0',enablejsapi:'1',origin:location.origin,mute:soundIsOff()?'1':'0'}))src.searchParams.set(k,v);
- iframe.src=src.href;iframe.title=c.name+' en vivo';iframe.allow='autoplay; encrypted-media; picture-in-picture';iframe.allowFullscreen=false;iframe.referrerPolicy='strict-origin-when-cross-origin';media.append(iframe);timeLimit(token,c,retry);
+ iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation');iframe.src=src.href;iframe.title=c.name+' en vivo';iframe.allow='autoplay; encrypted-media; picture-in-picture';iframe.allowFullscreen=false;iframe.referrerPolicy='strict-origin-when-cross-origin';media.append(iframe);timeLimit(token,c,retry);
  try{const YT=await getYT();if(token!==generation)return;yt=new YT.Player(iframe,{events:{
  onReady:e=>{if(token!==generation)return;yt=e.target;applyAudio();loading.hidden=true;try{e.target.playVideo()}catch(_){}},
  onAutoplayBlocked:()=>{if(token!==generation)return;loading.hidden=true;if(!soundIsOff()){audioBlocked=true;applyAudio();try{yt?.playVideo()}catch(_){}return}clearTimeout(playerTimer)},
@@ -126,7 +126,7 @@ async function linearPlay(c,token){
  if(program.video){
   const iframe=el('iframe'),u=new URL('https://www.youtube.com/embed/'+program.video);
   for(const [k,v] of Object.entries({autoplay:'1',playsinline:'1',enablejsapi:'1',origin:location.origin,mute:soundIsOff()?'1':'0',start:String(Math.max(0,Math.floor(slot.offset)))}))u.searchParams.set(k,v);
-  iframe.src=u.href;iframe.title=program.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';media.append(iframe);
+  iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation');iframe.src=u.href;iframe.title=program.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';media.append(iframe);
   try{const YT=await getYT();if(token!==generation)return;yt=new YT.Player(iframe,{events:{onReady:e=>{if(token!==generation)return;yt=e.target;applyAudio();loading.hidden=true;try{e.target.seekTo(Math.max(0,(Date.now()-slot.start)/1000),true);e.target.playVideo()}catch(_){}},onStateChange:e=>{if(token!==generation)return;if(e.data===YT.PlayerState.PLAYING)success(token,true);if(e.data===YT.PlayerState.ENDED){playing=false;updateBar()}},onError:failed}})}catch(_){failed()}
  }else{
   const v=el('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';v.muted=soundIsOff();v.volume=volume/100;v.src=program.url;media.append(v);
