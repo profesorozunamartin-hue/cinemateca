@@ -13,7 +13,7 @@
   const article=node('article','film'),link=node('a','poster'),fallback=node('span','series-fallback',s.title);
   link.href=s.slug==='el-puntero'?'/el-puntero.html':'/serie.html?id='+encodeURIComponent(s.slug)+'&v=2';link.setAttribute('aria-label','Ver '+s.title);
   fallback.setAttribute('aria-hidden','true');link.append(fallback);
-  if(artAllowed(s.poster)){const img=node('img','series-art');img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>img.remove(),{once:true});img.src=s.poster;link.append(img);}
+  if(artAllowed(s.poster)){const img=node('img','series-art');img.alt='';img.loading='lazy';img.decoding='async';link.append(img);window.CineMATEArt.set(img,s.poster);}
   const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country,s.seasonCount?s.seasonCount+' temporadas':s.count+' episodios'].filter(Boolean).join(' · ')));article.append(link,details);return article;
  }
 

@@ -39,7 +39,7 @@
     document.getElementById('seriesMeta').textContent=[data.genre,data.publisher,current.label,data.count+' episodios'].filter(Boolean).join(' · ');
     if(location.hash==='#temporadas')requestAnimationFrame(()=>nav.scrollIntoView({block:'start'}));
   }
-  if(data.poster){const img=document.getElementById('seriesHeroImage');img.src=data.poster;img.hidden=false;img.onerror=()=>{img.hidden=true;};}
+  if(data.poster){const img=document.getElementById('seriesHeroImage');img.hidden=false;window.CineMATEArt.set(img,data.poster,[],()=>{},()=>{img.hidden=true});}
   document.getElementById('playSeries').disabled=false;
   const el = id => document.getElementById(id);
   let player=null, ready=false, selected=0, generation=0, ids=[];
@@ -51,9 +51,9 @@
     if(previous)previous.remove();
     art.classList.remove('has-thumb');
     const img=document.createElement('img');img.className='episode-thumb';img.dataset.videoId=id;img.alt='';img.loading=art.dataset.priority==='1'?'eager':'lazy';img.fetchPriority=art.dataset.priority==='1'?'high':'auto';img.decoding='async';img.draggable=false;
-    const variants=slug==='street-fighter-1995'?['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg']:['hqdefault.jpg','sddefault.jpg','maxresdefault.jpg'];let attempt=0;
+    const variants=['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg'];let attempt=0;
     const loadNext=()=>{if(!img.isConnected)return;if(++attempt>=variants.length){img.remove();art.classList.remove('has-thumb');return;}img.src='https://i.ytimg.com/vi/'+id+'/'+variants[attempt];};
-    img.addEventListener('load',()=>{if(img.naturalWidth<300){loadNext();return;}art.classList.add('has-thumb');});
+    img.addEventListener('load',()=>{if(img.naturalWidth<(attempt===0?1280:attempt===1?640:300)||img.naturalHeight<(attempt===0?720:attempt===1?360:180)){loadNext();return;}art.classList.add('has-thumb');});
     img.addEventListener('error',loadNext);
     art.prepend(img);img.src='https://i.ytimg.com/vi/'+id+'/'+variants[0];
   }

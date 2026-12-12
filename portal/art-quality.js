@@ -1,0 +1,21 @@
+'use strict';
+(()=>{
+ const yt=/^https:\/\/(?:i\d?\.ytimg\.com|img\.youtube\.com)\/vi\/([\w-]{11})\/(?:maxresdefault|sddefault|hqdefault|mqdefault|default)\.jpg(?:\?.*)?$/;
+ const tmdb=/^https:\/\/image\.tmdb\.org\/t\/p\/(w(?:92|154|185|342|500))\/([\w-]+\.(?:jpg|jpeg|png|webp))$/i;
+ const la=/^https:\/\/(?:www\.)?lacartoons\.com\/rails\/active_storage\/representations\/proxy\/([^/]+)\/[^/]+\/([^/?#]+)$/;
+ function safe(raw){try{const u=new URL(raw,location.origin);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+ function variants(raw){const url=safe(raw);if(!url)return [];const y=url.match(yt),t=url.match(tmdb),l=url.match(la);
+  if(y)return [{url:'https://i.ytimg.com/vi/'+y[1]+'/maxresdefault.jpg',minW:1280,minH:720},{url:'https://i.ytimg.com/vi/'+y[1]+'/sddefault.jpg',minW:640,minH:360},{url,minW:150,minH:150},{url:'https://i.ytimg.com/vi/'+y[1]+'/hqdefault.jpg',minW:300,minH:180}];
+  if(t)return [{url:'https://image.tmdb.org/t/p/w780/'+t[2],minW:720,minH:1000},{url,minW:1,minH:1}];
+  if(l)return [{url:'https://www.lacartoons.com/rails/active_storage/blobs/proxy/'+l[1]+'/'+l[2],minW:720,minH:720},{url,minW:1,minH:1}];
+  return [{url,minW:1,minH:1}];
+ }
+ function set(img,raw,backups=[],done=()=>{},failed=()=>img.remove()){
+  const list=[...variants(raw),...backups.flatMap(variants)].filter((x,i,a)=>a.findIndex(v=>v.url===x.url)===i);let i=0;
+  img.removeAttribute('srcset');img.removeAttribute('sizes');
+  function next(){const c=list[i++];if(!c){img.onload=img.onerror=null;failed();return}img.onload=()=>{if(img.naturalWidth<c.minW||img.naturalHeight<c.minH){next();return}img.onload=img.onerror=null;done(img)};img.onerror=next;img.src=c.url}
+  next();
+ }
+ function movieFallback(m){if(m.provider!=='youtube')return '';try{const u=new URL(m.url),id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];return /^[\w-]{11}$/.test(id||'')?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''}catch{return ''}}
+ window.CineMATEArt={set,variants,movieFallback};
+})();
