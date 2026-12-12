@@ -8,9 +8,11 @@
     const response=await fetch('/series-data.json',{cache:'no-cache'});
     if(!response.ok)throw Error('No se pudo cargar la serie.');
     const catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);family=window.CineMATESeasons?.families(catalog.series).get(slug)||null;
-    if(!data||!data.title||(!data.playlist&&!(data.directEpisodes===true&&Array.isArray(data.episodes)&&data.episodes.length===data.count&&data.episodes.every(e=>/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
+    if(!data||!data.title||(!data.playlist&&!(data.directEpisodes===true&&Array.isArray(data.episodes)&&data.episodes.length===data.count&&data.episodes.every(e=>data.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
   }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;window.CineMATEMask?.hide();return;}
   const direct=data.directEpisodes===true&&!data.playlist;
+  const drive=direct&&data.provider==='drive';
+  const countLabel=drive&&Number.isInteger(data.totalEpisodes)?data.count+' de '+data.totalEpisodes+' episodios disponibles':data.count+' episodios';
   const episodeLabel=i=>direct?(data.episodes[i].title||'Episodio '+(i+1)):'Episodio '+(i+1);
   const series=Object.freeze({title:family?.title||data.title,episodeCount:data.count,playlistId:data.playlist});
   summary.textContent=data.synopsis||'';summary.hidden=!summary.textContent;title.textContent=series.title;document.title=series.title+' | CineMATE';
@@ -24,8 +26,8 @@
     if(description.trim()){summary.textContent=description.trim();summary.hidden=false;}
   }
   loadSynopsis();
-  document.getElementById('seriesMeta').textContent=[data.genre,data.publisher,data.count+' episodios'].filter(Boolean).join(' · ');
-  document.getElementById('episodeCount').textContent=data.count+' episodios';
+  document.getElementById('seriesMeta').textContent=[data.genre,data.year,data.language,data.publisher,countLabel].filter(Boolean).join(' · ');
+  document.getElementById('episodeCount').textContent=countLabel;
   if(family){
     const nav=document.getElementById('seasonSelector'),links=document.getElementById('seasonLinks'),current=family.entries.find(e=>e.item.slug===slug);
     for(const entry of family.entries){
@@ -82,7 +84,7 @@
     const cover=document.createElement('span');cover.className='episode-cover-title';cover.textContent=series.title;
     const mate=document.createElement('img');mate.className='episode-mate';mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;
     art.append(cover,number,mate,play);
-    if(data.episodes?.[i]?.id)addThumb(art,data.episodes[i].id);
+    if(!drive&&data.episodes?.[i]?.id)addThumb(art,data.episodes[i].id);
     const title=document.createElement('strong');title.textContent=episodeLabel(i);
     button.append(art,title);
     if(Number.isFinite(data.episodes?.[i]?.minutes)){const meta=document.createElement('span');meta.className='episode-duration';meta.textContent=data.episodes[i].minutes+' min';button.append(meta);}button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
@@ -110,6 +112,7 @@
     } catch (_) {}
   }
   const apiReady=new Promise(resolve=>{
+    if(drive){resolve(false);return;}
     if(window.YT&&window.YT.Player){resolve(true);return;}
     window.onYouTubeIframeAPIReady=()=>resolve(true);
     const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
@@ -185,6 +188,17 @@
     continuity?.reset(screen,true);generation++;const token=generation;
     mark(i);el('hero').hidden=true;el('player').hidden=false;
     const id=resolvedEpisode(i),frame=document.createElement('iframe');
+    if(drive){
+      const fileId=data.episodes[i].id;
+      frame.src='https://drive.google.com/file/d/'+encodeURIComponent(fileId)+'/preview';
+      frame.title=series.title+' · '+episodeLabel(i);
+      frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+      continuity?.ownFullscreen(frame);
+      if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,data.poster);else screen.replaceChildren(frame);
+      continuity?.attachUntracked(screen,{controls,orderedQueue:true,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index)});
+      if(!continuity?.expanded(screen))el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
+      return;
+    }
     const url=new URL(id?'https://www.youtube.com/embed/'+id:'https://www.youtube.com/embed/videoseries');
     if(!id){url.searchParams.set('list',series.playlistId);url.searchParams.set('index',String(i))}
     url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');if(id&&offset>0)url.searchParams.set('start',String(Math.floor(offset)));

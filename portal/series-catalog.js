@@ -6,7 +6,7 @@
  const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap(),revealedShelves=new Set();
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- const artAllowed=url=>url===puntero.poster||url==="https://m.media-amazon.com/images/M/MV5BMzI3MDJmMmUtZmM4MC00MDUwLWJiYjctNzMwYTAxNjNhMzhlXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"||/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/(?:hqdefault|mqdefault)\.jpg$/.test(url||'');
+ const artAllowed=url=>/^https:\/\/image\.tmdb\.org\/t\/p\/(?:original|w780)\/[\w-]+\.(?:jpg|png|webp)$/.test(url||'')||url===puntero.poster||url==="https://m.media-amazon.com/images/M/MV5BMzI3MDJmMmUtZmM4MC00MDUwLWJiYjctNzMwYTAxNjNhMzhlXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"||/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/(?:hqdefault|mqdefault)\.jpg$/.test(url||'');
  function el(tag,text,cls){return node(tag,cls,text);}
  function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
  function card(s){
@@ -20,7 +20,7 @@
  function accept(data){
   if(!Array.isArray(data)||!data.length)return false;
   const map=new Map([[puntero.slug,puntero]]);
-  for(const s of data){if(!s||!/^[-a-z0-9]{1,150}$/i.test(s.slug)||typeof s.title!=='string'||!s.title.trim()||(!s.playlist&&!(s.directEpisodes===true&&Array.isArray(s.episodes)&&s.episodes.length===s.count&&s.episodes.every(e=>/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(s.count)||s.count<1||s.count>2000||map.has(s.slug))continue;map.set(s.slug,s);}
+  for(const s of data){if(!s||!/^[-a-z0-9]{1,150}$/i.test(s.slug)||typeof s.title!=='string'||!s.title.trim()||(!s.playlist&&!(s.directEpisodes===true&&Array.isArray(s.episodes)&&s.episodes.length===s.count&&s.episodes.every(e=>s.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(s.count)||s.count<1||s.count>2000||map.has(s.slug))continue;map.set(s.slug,s);}
   items=(window.CineMATESeasons?.collapse([...map.values()])||[...map.values()]).sort((a,b)=>a.title.localeCompare(b.title,'es'));
   groups=groupSeries(items);
   return true;

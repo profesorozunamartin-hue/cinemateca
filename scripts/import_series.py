@@ -99,7 +99,7 @@ def main():
     if len(index)<100:raise SystemExit(f'Index unexpectedly incomplete: {len(index)}; existing catalog preserved')
     errors={}
     for key,card in index.items():
-        if key=='el-puntero':continue
+        if key=='el-puntero' or saved.get(key,{}).get('provider')=='drive':continue
         try:
             row=parse_detail(get(BASE+'/tv/ver/'+key+'/'),key,card)
             old=saved.get(key,{})
@@ -115,7 +115,7 @@ def main():
         time.sleep(.2)
     rows=sorted(saved.values(),key=lambda x:x['title'].casefold())
     assert len(rows)==len({r['slug'] for r in rows})
-    assert all(re.fullmatch(r'[\w-]{10,100}',r['playlist']) and 0<r['count']<=2000 for r in rows)
+    assert all(0<r['count']<=2000 and (re.fullmatch(r'[\w-]{10,100}',r.get('playlist','')) or (r.get('directEpisodes') is True and len(r.get('episodes',[]))==r['count'] and all(re.fullmatch(r'[\w-]{20,100}' if r.get('provider')=='drive' else r'[\w-]{11}',e.get('id','')) for e in r['episodes']))) for r in rows)
     OUT.write_text(json.dumps({'series':rows},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     REPORT.write_text(json.dumps({'source_fiches':len(index),'imported':len(rows)+1,'failed':errors},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('Catalog stored:',len(rows)+1,'including El puntero; failed:',len(errors),flush=True)
