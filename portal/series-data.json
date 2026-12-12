@@ -52477,6 +52477,86 @@
           "title": "Capítulo 8"
         }
       ]
+    },
+    {
+      "slug": "los-deslizadores-1995",
+      "title": "Los deslizadores",
+      "year": 1995,
+      "genre": "Ciencia ficción · Aventura · Fantasía",
+      "publisher": "Fox / Sci Fi Channel",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 9,
+      "poster": "https://image.tmdb.org/t/p/original/ehROWb9IP3RCWy1WE7CVP5zzZDq.jpg",
+      "synopsis": "Quinn Mallory y sus compañeros viajan entre universos paralelos, donde descubren versiones alternativas de la Tierra mientras buscan el camino de regreso a casa.",
+      "episodes": [
+        {
+          "id": "1Ek2on1AV4u9M-byOOKcSC3y7QQY3lADA",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "sourceEndNumber": 2,
+          "number": 1,
+          "title": "Capítulo 1"
+        },
+        {
+          "id": "1_aUNASAJIjSs5j4W0tapCHDTDmEaf1pW",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 2,
+          "title": "Capítulo 2"
+        },
+        {
+          "id": "1lWPrtvd8TlFRDMhTswzeRRb0TUP3e3Hj",
+          "sourceSeason": 1,
+          "sourceNumber": 4,
+          "number": 3,
+          "title": "Capítulo 3"
+        },
+        {
+          "id": "1GV__6GyDXGAfVlsrM3f4cnRDywIwlrSS",
+          "sourceSeason": 1,
+          "sourceNumber": 5,
+          "number": 4,
+          "title": "Capítulo 4"
+        },
+        {
+          "id": "1RgGBCHd3YHbAgY79IqFZLk1e8-iXpZjs",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 5,
+          "title": "Capítulo 5"
+        },
+        {
+          "id": "1Bfayz0GjDSBe1iVBBmKggEZgZ7y4Wznf",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "number": 6,
+          "title": "Capítulo 6"
+        },
+        {
+          "id": "10DeVWAjRI-dTasZdX_j1OfNVCLSCmVgc",
+          "sourceSeason": 2,
+          "sourceNumber": 5,
+          "number": 7,
+          "title": "Capítulo 7"
+        },
+        {
+          "id": "1ZwsA-PdPPeJ942IqJYaqTXAtlAqRWM1c",
+          "sourceSeason": 2,
+          "sourceNumber": 10,
+          "number": 8,
+          "title": "Capítulo 8"
+        },
+        {
+          "id": "1xNlMx6umt6m9uKJ9vsciMtShKFh1zrCS",
+          "sourceSeason": 2,
+          "sourceNumber": 13,
+          "number": 9,
+          "title": "Capítulo 9"
+        }
+      ]
     }
   ]
 }
