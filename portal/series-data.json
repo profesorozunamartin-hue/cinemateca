@@ -50322,6 +50322,187 @@
           "title": "Episodio 22"
         }
       ]
+    },
+    {
+      "slug": "cuentos-de-la-cripta-temporada-1",
+      "title": "Cuentos de la cripta — Temporada 1",
+      "year": 1989,
+      "genre": "Terror · Suspenso · Fantasía",
+      "publisher": "HBO",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 1,
+      "count": 6,
+      "poster": "https://image.tmdb.org/t/p/original/faZKMT856LWSnzgVh3L4BMazGmz.jpg",
+      "synopsis": "El Guardián de la Cripta presenta relatos independientes de terror, humor negro y finales inesperados, inspirados en los cómics clásicos de EC.",
+      "episodes": [
+        {
+          "number": 1,
+          "id": "1FUIMLpk5q4OLQJE54tHXyqMoUXJ0G0Q1",
+          "title": "The Man Who Was Death"
+        },
+        {
+          "number": 2,
+          "id": "1QQSbHXWgBD77n9pX_hF9ebvPrZDRsSVn",
+          "title": "And All Through the House"
+        },
+        {
+          "number": 3,
+          "id": "1jb7PziEwp2PFNAfh-rKrd87Bs9Q31Sqh",
+          "title": "Dig That Cat… He's Real Gone"
+        },
+        {
+          "number": 4,
+          "id": "1Ye3h2-t3ECGPmxcOgzOoyTw-pWTQ7qyp",
+          "title": "Only Sin Deep"
+        },
+        {
+          "number": 5,
+          "id": "1avUWew6AHBW_48ul_4C4W0QelLA2dChg",
+          "title": "Lover Come Hack to Me"
+        },
+        {
+          "number": 6,
+          "id": "1gkVqartsCYgXWmeA8O2FjbUEHAgEbRS2",
+          "title": "Collection Completed"
+        }
+      ]
+    },
+    {
+      "slug": "cuentos-de-la-cripta-temporada-2",
+      "title": "Cuentos de la cripta — Temporada 2",
+      "year": 1989,
+      "genre": "Terror · Suspenso · Fantasía",
+      "publisher": "HBO",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 2,
+      "count": 11,
+      "poster": "https://image.tmdb.org/t/p/original/faZKMT856LWSnzgVh3L4BMazGmz.jpg",
+      "synopsis": "El Guardián de la Cripta presenta relatos independientes de terror, humor negro y finales inesperados, inspirados en los cómics clásicos de EC.",
+      "episodes": [
+        {
+          "number": 2,
+          "id": "1SEn-oQXVfa-R36hB91T3Poltp1WZEmpp",
+          "title": "The Switch"
+        },
+        {
+          "number": 3,
+          "id": "155SnutgCDsvL4R3KjFTB-fhndBcqZI6L",
+          "title": "Cutting Cards"
+        },
+        {
+          "number": 4,
+          "id": "16NVN8iDPlJ4cZYRrOq-lMwK3X4qMxiIS",
+          "title": "'Til Death"
+        },
+        {
+          "number": 5,
+          "id": "127kjk5Ta72yt3v64GNo9txxgtoy5fodR",
+          "title": "Three's a Crowd"
+        },
+        {
+          "number": 7,
+          "id": "1_CUiOQuRBPnOxIsU3PU1onkCOmtRCoyQ",
+          "title": "The Sacrifice"
+        },
+        {
+          "number": 9,
+          "id": "1fLQ1IRpahzpE6FtOHlvXakNOr7zV7Mu9",
+          "title": "Four-Sided Triangle"
+        },
+        {
+          "number": 10,
+          "id": "1VL6bBOBCKGrCLZoeeArXRQaeDAQi4OQG",
+          "title": "The Ventriloquist's Dummy"
+        },
+        {
+          "number": 12,
+          "id": "1O4e4Iv_G6P2J1vTopH99t_UbGqxJbVbP",
+          "title": "Fitting Punishment"
+        },
+        {
+          "number": 14,
+          "id": "1ZoZYmJfjkzLhJK7raYzvrodxEEU6uAnI",
+          "title": "Lower Berth"
+        },
+        {
+          "number": 17,
+          "id": "1idqpaBYlX50Kcbx1CWJtllszxdO6I51m",
+          "title": "My Brother's Keeper"
+        },
+        {
+          "number": 18,
+          "id": "1QmPCqiyH8SgJcsP47YX2NV-J8ITrdJ4T",
+          "title": "The Secret"
+        }
+      ]
+    },
+    {
+      "slug": "cuentos-de-la-cripta-temporada-3",
+      "title": "Cuentos de la cripta — Temporada 3",
+      "year": 1989,
+      "genre": "Terror · Suspenso · Fantasía",
+      "publisher": "HBO",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 3,
+      "count": 9,
+      "poster": "https://image.tmdb.org/t/p/original/faZKMT856LWSnzgVh3L4BMazGmz.jpg",
+      "synopsis": "El Guardián de la Cripta presenta relatos independientes de terror, humor negro y finales inesperados, inspirados en los cómics clásicos de EC.",
+      "episodes": [
+        {
+          "number": 1,
+          "id": "12NsGUn0tTskR3Gdy_-5jqIuSNngnH3nT",
+          "title": "Loved to Death"
+        },
+        {
+          "number": 2,
+          "id": "1gZn_tE250PS79XT6idApeRDW4KCuamv0",
+          "title": "Carrion Death"
+        },
+        {
+          "number": 3,
+          "id": "1ZcY-aWA78nLcWN8kKIVVjK2mcePLvR19",
+          "title": "The Trap"
+        },
+        {
+          "number": 6,
+          "id": "14NlsvQ8Rrh3a__VAWG0fcYJHD5GsKbdZ",
+          "title": "Dead Wait"
+        },
+        {
+          "number": 9,
+          "id": "1oTq2Tu-iYx_B1ezOc201EqNKxcsA_sRi",
+          "title": "Undertaking Palor"
+        },
+        {
+          "number": 11,
+          "id": "1TzxYtocEznTUnImhqq6Rah_YhU3x-A2f",
+          "title": "Split Second"
+        },
+        {
+          "number": 12,
+          "id": "1zJeGwPX7ZSRVjn3-zMG0uGbH63LNXZY6",
+          "title": "Deadline"
+        },
+        {
+          "number": 13,
+          "id": "1Zp3qSWCh4UGXXtiyZZvzMN09EeBZ3s6V",
+          "title": "Spoiled"
+        },
+        {
+          "number": 14,
+          "id": "1FbKqBLxnu-vVjJdrQSS8KIwQLmTgRv0r",
+          "title": "Yellow"
+        }
+      ]
     }
   ]
 }
