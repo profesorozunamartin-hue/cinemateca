@@ -5,6 +5,7 @@
  let items=[puntero],loaded=false,activeGroup='',groups=[],shelfObserver=null,shelfPreloadObserver=null,rowObserver=null;
  const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap(),revealedShelves=new Set();
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const textIndex=new WeakMap();
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const artAllowed=url=>/^https:\/\/image\.tmdb\.org\/t\/p\/(?:original|w780)\/[\w-]+\.(?:jpg|png|webp)$/.test(url||'')||url==='https://artworks.thetvdb.com/banners/posters/77871-7.jpg'||url==="https://static.tvmaze.com/uploads/images/medium_portrait/483/1207515.jpg"||url==="https://amblinfilm.com/wp-content/uploads/2018/09/amazingstories_1985_poster.jpg"||url==="https://image.tmdb.org/t/p/original/r7r2VKDzwEo666FAxMbt4Gm23Kl.jpg"||url==="https://pics.filmaffinity.com/the_pink_panther-805664537-large.jpg"||url==="https://image.tmdb.org/t/p/w500/2qdoOexi0Slgma5QyrQYf0pkbNB.jpg"||url==="https://artworks.thetvdb.com/banners/series/394976/posters/601380c284cab.jpg"||url===puntero.poster||url==="https://m.media-amazon.com/images/M/MV5BMzI3MDJmMmUtZmM4MC00MDUwLWJiYjctNzMwYTAxNjNhMzhlXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"||/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/(?:hqdefault|mqdefault)\.jpg$/.test(url||'');
  function el(tag,text,cls){return node(tag,cls,text);}
@@ -70,7 +71,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+title);next.setAttribute('aria-label','Siguiente: '+title);
  function update(){const max=rail.scrollWidth-rail.clientWidth;prev.hidden=rail.scrollLeft<=2;next.hidden=max<=2||rail.scrollLeft>=max-2}
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
- prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',update,{passive:true});
+ prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);let arrowFrame=0;rail.addEventListener('scroll',()=>{if(!arrowFrame)arrowFrame=requestAnimationFrame(()=>{arrowFrame=0;if(rail.isConnected)update()})},{passive:true});
  
  head.append(heading,actions);
  // Only the first shelf builds its cards immediately. The others reserve one
@@ -127,6 +128,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   render();heading.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
  }
  function render(){
+  clearTimeout(inputTimer);
   window.CineMATECatalogScroll?.stop(grid);
   setupObservers();
   const q=norm(search.value),group=groups.find(g=>g.key===activeGroup);
@@ -135,7 +137,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   grid.replaceChildren();grid.className=filtered?'films':'catalog-shelves';
   if(filtered){
    const terms=q.split(' ').filter(Boolean);
-   const list=(group?group.items:items).filter(s=>terms.every(t=>norm([s.title,s.seasonSearch,s.genre,s.publisher,s.country].join(' ')).includes(t)));
+   const list=(group?group.items:items).filter(s=>{let text=textIndex.get(s);if(text===undefined){text=norm([s.title,s.seasonSearch,s.genre,s.publisher,s.country].join(' '));textIndex.set(s,text)}return terms.every(t=>text.includes(t))});
    if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,list,card);else{const frag=document.createDocumentFragment();for(const s of list)frag.append(card(s));grid.append(frag)}
    status.hidden=list.length>0;status.textContent=list.length?'':'No se encontraron series.';
   }else{
@@ -144,7 +146,9 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
    window.CineMATECatalogScroll?.shelves(grid,groups.map(g=>({...g,initial:shelfItems(g)})),(g,list,tail)=>addShelf(grid,g.title,list,g.key,tail,true),{remove:row=>{shelfObserver?.unobserve(row);shelfPreloadObserver?.unobserve(row);const rail=row.querySelector('.shelf-rail');if(rail)rowObserver?.unobserve(rail)}});
   }
  }
- search.addEventListener('input',()=>{if(loaded)render()});
+ let inputTimer=0;
+ search.addEventListener('input',e=>{clearTimeout(inputTimer);if(loaded&&!e.isComposing)inputTimer=setTimeout(render,120)});
+ search.addEventListener('compositionend',()=>{clearTimeout(inputTimer);if(loaded)inputTimer=setTimeout(render,120)});
  back.addEventListener('click',()=>openGroup(''));
  window.addEventListener('popstate',()=>{activeGroup=new URLSearchParams(location.search).get('grupo')||'';search.value='';if(loaded)render()});
  async function refresh(){
