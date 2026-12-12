@@ -57,7 +57,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   n.addEventListener(p.type==='iframe'?'load':'playing',reveal,{once:true});
   n.addEventListener('error',reveal,{once:true});
  }
- if(p.type==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy=m.provider==='youtube'?'strict-origin-when-cross-origin':'no-referrer';
+ if(p.type==='iframe'){if(m.provider==='youtube')n.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation');n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy=m.provider==='youtube'?'strict-origin-when-cross-origin':'no-referrer';
   // The official embed may require a second click; iframe load does not prove playback.
   if(autoplay&&['okru','youtube'].includes(m.provider)){const u=new URL(p.src);u.searchParams.set('autoplay','1');if(m.provider==='youtube'&&offset>0)u.searchParams.set('start',String(Math.floor(offset)));n.src=u.href}else n.src=p.src;
  }else{n.controls=true;n.playsInline=true;n.preload='metadata';n.src=p.src;n.addEventListener('loadedmetadata',()=>{if(offset>0&&Number.isFinite(n.duration))n.currentTime=Math.min(offset,n.duration)},{once:true})}
