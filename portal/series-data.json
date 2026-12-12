@@ -51069,6 +51069,141 @@
           "sourceNumber": 52
         }
       ]
+    },
+    {
+      "slug": "historias-asombrosas-1985",
+      "title": "Historias asombrosas",
+      "year": 1985,
+      "genre": "Fantasía · Ciencia ficción · Suspenso · Aventura",
+      "publisher": "NBC",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 17,
+      "poster": "https://amblinfilm.com/wp-content/uploads/2018/09/amazingstories_1985_poster.jpg",
+      "synopsis": "Antología creada por Steven Spielberg en la que cada episodio cuenta una historia independiente de fantasía, misterio, ciencia ficción o humor.",
+      "episodes": [
+        {
+          "id": "1A869LCSX5yangSInhA2KI2fJoeyyHyq7",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Capítulo 1"
+        },
+        {
+          "id": "1HrcrYio0mncbfv8hwtdtgVVwcS7h--VZ",
+          "sourceSeason": 1,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Capítulo 2"
+        },
+        {
+          "id": "1mjYmnHcpu0LWgEMwIfgxmpcl_3zssutZ",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Capítulo 3"
+        },
+        {
+          "id": "1KWaicYsWo15U7Kg6zhegeS6AVD0Khga8",
+          "sourceSeason": 1,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Capítulo 4"
+        },
+        {
+          "id": "19BAEKP9cyvJBwpvxQAwfe79etNCdCLd8",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 5,
+          "title": "Capítulo 5"
+        },
+        {
+          "id": "1_7mH3K_tHcWaB9k4F9EkWj-lKXMMYTlJ",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "number": 6,
+          "title": "Capítulo 6"
+        },
+        {
+          "id": "1kw9LZs4QNfLtbvpE4OZKqOw6svWpmnfq",
+          "sourceSeason": 1,
+          "sourceNumber": 11,
+          "number": 7,
+          "title": "Capítulo 7"
+        },
+        {
+          "id": "16j-T6neEdx5uukDNORPGgk6-AVdQ8q8_",
+          "sourceSeason": 1,
+          "sourceNumber": 16,
+          "number": 8,
+          "title": "Capítulo 8"
+        },
+        {
+          "id": "1wo2Wk9pJ7tb6d8x_mfJ3N4AbSk7m3LF8",
+          "sourceSeason": 1,
+          "sourceNumber": 17,
+          "number": 9,
+          "title": "Capítulo 9"
+        },
+        {
+          "id": "1G0YoTyPMea5yzviMxSFRRTOXGP1zyJR4",
+          "sourceSeason": 2,
+          "sourceNumber": 1,
+          "number": 10,
+          "title": "Capítulo 10"
+        },
+        {
+          "id": "1mg1Fqj4VTebVXvJNyroCAbCQS0J-aQcM",
+          "sourceSeason": 2,
+          "sourceNumber": 3,
+          "number": 11,
+          "title": "Capítulo 11"
+        },
+        {
+          "id": "1nQwKwydZA22hvKtGC7PZVhF5Ye3Llc0B",
+          "sourceSeason": 2,
+          "sourceNumber": 5,
+          "number": 12,
+          "title": "Capítulo 12"
+        },
+        {
+          "id": "1PS9fiHdmbj925dyU-qapquuSoijsknrh",
+          "sourceSeason": 2,
+          "sourceNumber": 7,
+          "number": 13,
+          "title": "Capítulo 13"
+        },
+        {
+          "id": "1dtI8QsD2cE8t1pOl-ri5lWoMbvgliarJ",
+          "sourceSeason": 2,
+          "sourceNumber": 9,
+          "number": 14,
+          "title": "Capítulo 14"
+        },
+        {
+          "id": "1MWCM-qeYsitA3p-J2y9rTbjF-o3GArdA",
+          "sourceSeason": 2,
+          "sourceNumber": 12,
+          "number": 15,
+          "title": "Capítulo 15"
+        },
+        {
+          "id": "1UkbvVnpFn_fhOKJiqfy9Dt1RcB2i4AjZ",
+          "sourceSeason": 2,
+          "sourceNumber": 15,
+          "number": 16,
+          "title": "Capítulo 16"
+        },
+        {
+          "id": "1e5EJW1qjamrJg0B17JJjprfETtdm1aO9",
+          "sourceSeason": 2,
+          "sourceNumber": 18,
+          "number": 17,
+          "title": "Capítulo 17"
+        }
+      ]
     }
   ]
 }
