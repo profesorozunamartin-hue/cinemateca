@@ -52885,6 +52885,134 @@
           "title": "Capítulo 6 · Village of Fire"
         }
       ]
+    },
+    {
+      "slug": "el-tunel-del-tiempo-1966",
+      "title": "El túnel del tiempo",
+      "year": 1966,
+      "genre": "Ciencia ficción · Aventura · Fantasía",
+      "publisher": "ABC / 20th Century Fox Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 16,
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/6/17299.jpg",
+      "synopsis": "Los científicos Tony Newman y Doug Phillips quedan atrapados en un túnel experimental que los transporta a diferentes épocas de la historia y del futuro, mientras sus colegas intentan traerlos de regreso.",
+      "episodes": [
+        {
+          "id": "1UdBMXhvghvCLYCUnFzNZHi3YxZjwlZUi",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Capítulo 1 · Rendezvous with Yesterday"
+        },
+        {
+          "id": "1M8EKf5FWhkievzonoT8eg1Tms1ugOe3I",
+          "sourceSeason": 1,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Capítulo 2 · One Way to the Moon"
+        },
+        {
+          "id": "1qeJkB97rzAkCBENMFbBZ3OTER2gtnOhN",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Capítulo 3 · End of the World"
+        },
+        {
+          "id": "11JbN3REMqu52dngPgyTCcOSLdhMRzjlv",
+          "sourceSeason": 1,
+          "sourceNumber": 6,
+          "number": 4,
+          "title": "Capítulo 4 · Crack of Doom"
+        },
+        {
+          "id": "1TWDip2KOjIRMFO_2PwPpNlXTist5tJVg",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "number": 5,
+          "title": "Capítulo 5 · Devil's Island"
+        },
+        {
+          "id": "1ZCKFBFsmGgMq5dBMbfJklALQCEnDJQe0",
+          "sourceSeason": 1,
+          "sourceNumber": 10,
+          "number": 6,
+          "title": "Capítulo 6 · Reign of Terror"
+        },
+        {
+          "id": "116JoLjIbTURrHTGIcTLgzsS5clac30pK",
+          "sourceSeason": 1,
+          "sourceNumber": 13,
+          "number": 7,
+          "title": "Capítulo 7 · The Alamo"
+        },
+        {
+          "id": "1YWD7aiPwDAzoqH_Wv3mf0Vsy3oiq6jbD",
+          "sourceSeason": 1,
+          "sourceNumber": 15,
+          "number": 8,
+          "title": "Capítulo 8 · Invasion"
+        },
+        {
+          "id": "1LuSCA2vJJK-xiE0yTFlidW7NzloLbjTM",
+          "sourceSeason": 1,
+          "sourceNumber": 16,
+          "number": 9,
+          "title": "Capítulo 9 · The Revenge of Robin Hood"
+        },
+        {
+          "id": "1WWdyqCPiUxZbCur4oFoMqXlmGGTVo_ni",
+          "sourceSeason": 1,
+          "sourceNumber": 20,
+          "number": 10,
+          "title": "Capítulo 10 · The Walls of Jericho"
+        },
+        {
+          "id": "1bOnLHnF7yFR1A-cMxTSntBGWtuO30rBL",
+          "sourceSeason": 1,
+          "sourceNumber": 22,
+          "number": 11,
+          "title": "Capítulo 11 · Billy the Kid"
+        },
+        {
+          "id": "1D62SM0iMnSplN_70zt92u_q-wXL7OEW7",
+          "sourceSeason": 1,
+          "sourceNumber": 24,
+          "number": 12,
+          "title": "Capítulo 12 · Chase Through Time"
+        },
+        {
+          "id": "1F16-AeH3cUfFX2kh1_Mbb6ijLWU9JaIM",
+          "sourceSeason": 1,
+          "sourceNumber": 25,
+          "number": 13,
+          "title": "Capítulo 13 · The Death Merchant"
+        },
+        {
+          "id": "1bUOgkbQp7N9oZYwdUqzslTK2IMxKvx8f",
+          "sourceSeason": 1,
+          "sourceNumber": 28,
+          "number": 14,
+          "title": "Capítulo 14 · The Kidnappers"
+        },
+        {
+          "id": "1fiS0XFeCDfJbZoBfHmsVIwCeYipi54x8",
+          "sourceSeason": 1,
+          "sourceNumber": 30,
+          "number": 15,
+          "title": "Capítulo 15 · Town of Terror"
+        },
+        {
+          "id": "1SNYR2SBLyM_t8_sLWNkOkgRt0LNgWI6V",
+          "sourceSeason": 0,
+          "sourceNumber": 1,
+          "number": 16,
+          "title": "Extra · Piloto no emitido (2002)"
+        }
+      ]
     }
   ]
 }
