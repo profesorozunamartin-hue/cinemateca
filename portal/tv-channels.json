@@ -410,6 +410,15 @@
       "logo": "https://cinemateca.pages.dev/er-24-7-logo.svg"
     },
     {
+      "id": "xena-24-7",
+      "name": "Xena 24/7",
+      "short": "XENA 24/7",
+      "category": "Series y ficciones",
+      "country": "Estados Unidos",
+      "driveLoop": true,
+      "logo": "https://cinemateca.pages.dev/xena-24-7-logo.svg"
+    },
+    {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "short": "Radio Mitr",
