@@ -418,7 +418,7 @@ function randomHomeMovies(group){
  const seen=new Set(previous);
  const order=[...previous,...randomSample([...byId.keys()].filter(k=>!seen.has(k)),byId.size)];
  homeMovieOrder.set(group.key,order);
- return orderShelfArt(order.map(k=>byId.get(k)));
+ return orderShelfArt(order.map(k=>byId.get(k))).slice(0,20);
 }
 function setupShelfObserver(){
  if(shelfObserver)shelfObserver.disconnect();
@@ -465,7 +465,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   // Check only the leading cards as the shelf approaches, not the entire catalog.
   // Preserve the scroll position and never move cards after interaction or visibility.
   if(prioritize){const entries=[...rail.children].map((card,i)=>({card,m:list[i]}));
-   Promise.all(list.slice(0,16).map(measureShelfArt)).then(()=>{
+   Promise.all(list.slice(0,4).map(measureShelfArt)).then(()=>{
     if(!section.isConnected||rail.scrollLeft>2||section.contains(document.activeElement))return;
     const rect=section.getBoundingClientRect();if(rect.top<window.innerHeight&&rect.bottom>0)return;
     const sorted=entries.slice().sort((a,b)=>shelfArtScore(b.m)-shelfArtScore(a.m));
@@ -789,16 +789,16 @@ const posterCache=new Map(),readyHeroImages=new Set();
 const HERO_MIN_WIDTH=1280,HERO_MIN_HEIGHT=720;
 let approvedHeroArt=new Map(),heroSelectionVersion=0;
 const heroQualityCache=new Map();
-function qualityHeroImage(raw){
+function qualityHeroImage(raw,priority='low'){
  let url;try{url=new URL(raw,location.origin);if(url.protocol!=='https:'||url.username||url.password)return Promise.resolve(null)}catch{return Promise.resolve(null)}
  const key=url.href;if(heroQualityCache.has(key))return heroQualityCache.get(key);
- const task=new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;resolve(ok?{url:key,width:image.naturalWidth,height:image.naturalHeight}:null)};const timer=setTimeout(()=>finish(false),4500);image.onload=()=>{const w=image.naturalWidth,h=image.naturalHeight;finish(w>=HERO_MIN_WIDTH&&h>=HERO_MIN_HEIGHT&&w/h>=1.4&&w/h<=2.5)};image.onerror=()=>finish(false);image.decoding='async';image.src=key;if(image.complete&&image.naturalWidth)image.onload()});
+ const task=new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;resolve(ok?{url:key,width:image.naturalWidth,height:image.naturalHeight}:null)};const timer=setTimeout(()=>finish(false),4500);image.onload=()=>{const w=image.naturalWidth,h=image.naturalHeight;finish(w>=HERO_MIN_WIDTH&&h>=HERO_MIN_HEIGHT&&w/h>=1.4&&w/h<=2.5)};image.onerror=()=>finish(false);image.decoding='async';image.fetchPriority=priority;image.src=key;if(image.complete&&image.naturalWidth)image.onload()});
  heroQualityCache.set(key,task);return task;
 }
-async function qualifyHero(m){
+async function qualifyHero(m,priority='low'){
  const local=localOpeningArt(m);
  const candidates=[local?.wide?local.url:'',customWideArt(m),storedWideArt(m),m.collectionPath?m.poster:''].filter(Boolean);
- for(const url of new Set(candidates)){const approved=await qualityHeroImage(url);if(approved)return {movie:m,art:approved}}
+ for(const url of new Set(candidates)){const approved=await qualityHeroImage(url,priority);if(approved)return {movie:m,art:approved}}
  return null;
 }
 const openingBank=Array.isArray(window.CM_OPENING)?window.CM_OPENING.filter(m=>m&&m.id&&m.title&&/^\/opening\/[a-f0-9]{24}\.webp$/.test(m.art||'')).slice(0,20):[];
@@ -901,7 +901,7 @@ function requestHeroBackdrop(m){
 }
 function preloadNext(){
  if(heroMovies.length<2)return;
- const upcoming=[heroMovies[(heroIndex+1)%heroMovies.length],heroMovies[(heroIndex+2)%heroMovies.length],heroMovies[(heroIndex+heroMovies.length-1)%heroMovies.length]];
+ const upcoming=[heroMovies[(heroIndex+1)%heroMovies.length]];
  upcoming.forEach((m,i)=>{const art=approvedHeroArt.get(String(m.id));if(art)preparePoster(art.url,i===0?'high':'low')});
 }
 
@@ -972,7 +972,8 @@ async function feature(){
   controls.hidden=heroMovies.length<2;syncDots();
  }
  async function worker(){while(version===heroSelectionVersion&&accepted<HERO_LIMIT&&cursor<candidates.length){const m=candidates[cursor++];try{accept(await qualifyHero(m));}catch{}}}
- await Promise.all(Array.from({length:6},worker));
+ while(version===heroSelectionVersion&&!accepted&&cursor<candidates.length){try{accept(await qualifyHero(candidates[cursor++],'high'))}catch{}}
+ if(version===heroSelectionVersion&&accepted)await Promise.all(Array.from({length:2},worker));
  if(version!==heroSelectionVersion)return;
  if(!accepted){heroMovies=[];hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;return;}
  preloadNext();

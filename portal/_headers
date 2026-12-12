@@ -1,0 +1,6 @@
+/cinemate-intro.mp4
+  Cache-Control: public, max-age=604800
+/opening/*
+  Cache-Control: public, max-age=604800
+/featured/*
+  Cache-Control: public, max-age=86400

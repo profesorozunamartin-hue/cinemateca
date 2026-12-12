@@ -13,7 +13,8 @@
  function set(img,raw,backups=[],done=()=>{},failed=()=>img.remove()){
   const list=[...variants(raw),...backups.flatMap(variants)].filter((x,i,a)=>a.findIndex(v=>v.url===x.url)===i);let i=0;
   img.removeAttribute('srcset');img.removeAttribute('sizes');
-  function next(){const c=list[i++];if(!c){img.onload=img.onerror=null;failed();return}img.onload=()=>{if(img.naturalWidth<c.minW||img.naturalHeight<c.minH){next();return}img.onload=img.onerror=null;done(img)};img.onerror=next;img.src=c.url}
+  const responsive=img.loading==='lazy';
+  function next(){const c=list[i++];if(!c){img.onload=img.onerror=null;failed();return}img.onload=()=>{if(img.naturalWidth<c.minW||img.naturalHeight<c.minH){next();return}img.onload=img.onerror=null;done(img)};img.onerror=next;img.removeAttribute('srcset');img.removeAttribute('sizes');const match=responsive&&c.url.match(/^https:\/\/image\.tmdb\.org\/t\/p\/(?:original|w780)\/([\w-]+\.(?:jpg|jpeg|png|webp))$/i);if(match){img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.srcset=[342,500,780].map(w=>'https://image.tmdb.org/t/p/w'+w+'/'+match[1]+' '+w+'w').join(', ');img.onload=()=>{if(img.naturalWidth<150||img.naturalHeight<150){next();return}img.onload=img.onerror=null;done(img)}}img.src=c.url}
   next();
  }
  function movieFallback(m){if(m.provider!=='youtube')return '';try{const u=new URL(m.url),id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];return /^[\w-]{11}$/.test(id||'')?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''}catch{return ''}}
