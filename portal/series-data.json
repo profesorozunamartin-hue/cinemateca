@@ -51928,6 +51928,230 @@
           "title": "Capítulo 82"
         }
       ]
+    },
+    {
+      "slug": "le-temes-a-la-oscuridad-1992",
+      "title": "¿Le temes a la oscuridad?",
+      "year": 1992,
+      "genre": "Terror · Misterio · Fantasía · Juvenil",
+      "publisher": "YTV / Nickelodeon",
+      "country": "Canadá",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 26,
+      "poster": "https://image.tmdb.org/t/p/w500/2qdoOexi0Slgma5QyrQYf0pkbNB.jpg",
+      "synopsis": "Los integrantes de la Sociedad de Medianoche se reúnen alrededor de una fogata para narrar historias de fantasmas, criaturas sobrenaturales y sucesos misteriosos.",
+      "episodes": [
+        {
+          "id": "1SXe-q2uh7p1n5_jO4Z4QgxbEr_4drfn3",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "sourceTitle": "La Historia Del Taxi Fantasma",
+          "number": 1,
+          "title": "Capítulo 1"
+        },
+        {
+          "id": "1qSvoz7WtiWnAwEuak5I-8vuwvePlYnBE",
+          "sourceSeason": 1,
+          "sourceNumber": 2,
+          "sourceTitle": "La Historia Del Fantasma Solitario",
+          "number": 2,
+          "title": "Capítulo 2"
+        },
+        {
+          "id": "1EJNJEkxCr5NXd5MpamMi4yzLvFmhLHet",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "sourceTitle": "La Historia De Las Almas Capturadas",
+          "number": 3,
+          "title": "Capítulo 3"
+        },
+        {
+          "id": "1GPHk_ieengkSbjYESNX-qFowz7wzKc5Z",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "sourceTitle": "La Historia De Los Vecinos Nocturnos",
+          "number": 4,
+          "title": "Capítulo 4"
+        },
+        {
+          "id": "1Z3StDrIeZRC8KDLWxgWSsiap3jsxW-df",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "sourceTitle": "La Historia De La Música en La Oscuridad",
+          "number": 5,
+          "title": "Capítulo 5"
+        },
+        {
+          "id": "1KQZIjmhyEnWFZGk_rjhf9NtIU3P_3Zvl",
+          "sourceSeason": 1,
+          "sourceNumber": 13,
+          "sourceTitle": "La Historia Del Campeón De Los Video Juegos",
+          "number": 6,
+          "title": "Capítulo 6"
+        },
+        {
+          "id": "1U8yfe7NxpoAx5eQCQuuX1WAxB6dP47UO",
+          "sourceSeason": 2,
+          "sourceNumber": 2,
+          "sourceTitle": "La Historia De La Locura De La Media Noche",
+          "number": 7,
+          "title": "Capítulo 7"
+        },
+        {
+          "id": "1_MBu9k8MoypVDaeS7IwyhG_PoCy7DbeF",
+          "sourceSeason": 2,
+          "sourceNumber": 3,
+          "sourceTitle": "La Historia Del Casillero 22",
+          "number": 8,
+          "title": "Capítulo 8"
+        },
+        {
+          "id": "1xDMcJzb0N3dlKHaO4acZxympMMPCuMlf",
+          "sourceSeason": 2,
+          "sourceNumber": 4,
+          "sourceTitle": "La Historia Del Decimotercero Piso",
+          "number": 9,
+          "title": "Capítulo 9"
+        },
+        {
+          "id": "1QflkJi0AGFr_Pdw6kruHRLGoTRO_hhm3",
+          "sourceSeason": 2,
+          "sourceNumber": 5,
+          "sourceTitle": "La Historia De La Máquina De Los Sueños",
+          "number": 10,
+          "title": "Capítulo 10"
+        },
+        {
+          "id": "1pyFL7mQMQxw2GAktAu3Sto4P39qjUTzk",
+          "sourceSeason": 2,
+          "sourceNumber": 10,
+          "sourceTitle": "La Historia De La Bicicleta Roja",
+          "number": 11,
+          "title": "Capítulo 11"
+        },
+        {
+          "id": "13OcP0yp707YMoSVY54mVrQhl7RVk7h0x",
+          "sourceSeason": 3,
+          "sourceNumber": 6,
+          "sourceTitle": "El Relato De La Niñera Literaria",
+          "number": 12,
+          "title": "Capítulo 12"
+        },
+        {
+          "id": "1U1CJrgAdawfWscP01HcKnLE2SBSzypyZ",
+          "sourceSeason": 3,
+          "sourceNumber": 8,
+          "sourceTitle": "El Relato De La Maldición De Demonio",
+          "number": 13,
+          "title": "Capítulo 13"
+        },
+        {
+          "id": "1VyzbKcixmPbwwwDPHd4joev9fc0u01Eb",
+          "sourceSeason": 3,
+          "sourceNumber": 11,
+          "sourceTitle": "El Relato Del Fantasma",
+          "number": 14,
+          "title": "Capítulo 14"
+        },
+        {
+          "id": "1Gx3s3IME8TA_QovUmP7XFUcwg9P3ChsO",
+          "sourceSeason": 4,
+          "sourceNumber": 2,
+          "sourceTitle": "El Relato Del Tesoro Del Capitán Cutter - Parte 2",
+          "number": 15,
+          "title": "Capítulo 15"
+        },
+        {
+          "id": "1xXieJmg8UWVIQQEn3IyU4gd-VImZbl0Q",
+          "sourceSeason": 4,
+          "sourceNumber": 4,
+          "sourceTitle": "El Relato De La Bibliotecaria Silenciosa",
+          "number": 16,
+          "title": "Capítulo 16"
+        },
+        {
+          "id": "1-T35RaRUybpyYIDJURo2h_8Orkfpixid",
+          "sourceSeason": 4,
+          "sourceNumber": 5,
+          "sourceTitle": "El Relato De Los Demonios Del Mar",
+          "number": 17,
+          "title": "Capítulo 17"
+        },
+        {
+          "id": "1ze0J3MXsOCknN1uHbkFktcrJmKlDZp_c",
+          "sourceSeason": 4,
+          "sourceNumber": 6,
+          "sourceTitle": "El Relato Del Relicario Del Pasado",
+          "number": 18,
+          "title": "Capítulo 18"
+        },
+        {
+          "id": "17yBX-xiMHENpwdf-8QeMd20dlZbiA-08",
+          "sourceSeason": 4,
+          "sourceNumber": 7,
+          "sourceTitle": "El Relato Del Sirviente Silencioso",
+          "number": 19,
+          "title": "Capítulo 19"
+        },
+        {
+          "id": "1_e6ZoO2N6kxNC3XUbQEWmcWnpA5C8PGb",
+          "sourceSeason": 4,
+          "sourceNumber": 11,
+          "sourceTitle": "El Relato De Las Pinturas Inconclusas",
+          "number": 20,
+          "title": "Capítulo 20"
+        },
+        {
+          "id": "1gVnpsZcF8q7Fn607buUNr7r_HF-obf46",
+          "sourceSeason": 5,
+          "sourceNumber": 5,
+          "sourceTitle": "El Relato Del Viejo Prisionero",
+          "number": 21,
+          "title": "Capítulo 21"
+        },
+        {
+          "id": "1YwDjxWKQRaEV35QWXO68Zsd5rTO1dUDj",
+          "sourceSeason": 5,
+          "sourceNumber": 12,
+          "sourceTitle": "La Historia De La Puerta Sin Llave",
+          "number": 22,
+          "title": "Capítulo 22"
+        },
+        {
+          "id": "1t0zzG1wrIlgJvu2bNfNrrbOGOMomDNa4",
+          "sourceSeason": 5,
+          "sourceNumber": 13,
+          "sourceTitle": "El Relato Del Turno Nocturno",
+          "number": 23,
+          "title": "Capítulo 23"
+        },
+        {
+          "id": "17_xEfIJRmKeM-8NOEf13ensmXP1DnjeH",
+          "sourceSeason": 6,
+          "sourceNumber": 6,
+          "sourceTitle": "El Relato De Los Dos Cocineros",
+          "number": 24,
+          "title": "Capítulo 24"
+        },
+        {
+          "id": "1CnhEbOpeiH922HPWHD4nnMGsU56M_k4H",
+          "sourceSeason": 7,
+          "sourceNumber": 3,
+          "sourceTitle": "El Relato Del Ojo De Plata (Tercera Parte)",
+          "number": 25,
+          "title": "Capítulo 25"
+        },
+        {
+          "id": "1_XIVz7UdhZMgqjXfie5dzg97gEXxDdR5",
+          "sourceSeason": 7,
+          "sourceNumber": 13,
+          "sourceTitle": "El Relato De La Enfermera",
+          "number": 26,
+          "title": "Capítulo 26"
+        }
+      ]
     }
   ]
 }
