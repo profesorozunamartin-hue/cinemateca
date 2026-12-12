@@ -419,6 +419,15 @@
       "logo": "https://cinemateca.pages.dev/xena-24-7-logo.svg"
     },
     {
+      "id": "friends-24-7",
+      "name": "Friends 24/7",
+      "short": "FRIENDS 24/7",
+      "category": "Series y ficciones",
+      "country": "Estados Unidos",
+      "driveLoop": true,
+      "logo": "https://cinemateca.pages.dev/friends-24-7-logo.svg"
+    },
+    {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "short": "Radio Mitr",
