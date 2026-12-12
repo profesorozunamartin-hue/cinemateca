@@ -53786,6 +53786,64 @@
           "number": 48
         }
       ]
+    },
+    {
+      "slug": "galactica-1980",
+      "title": "Galáctica 1980",
+      "year": 1980,
+      "genre": "Ciencia ficción · Aventura · Acción",
+      "publisher": "ABC / Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 6,
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/23/58920.jpg",
+      "synopsis": "La flota de Galáctica encuentra la Tierra y sus tripulantes deben protegerla de los cylons, mientras intentan ayudar a una civilización que todavía no está preparada para enfrentarlos.",
+      "episodes": [
+        {
+          "id": "1Iu-zN8EwJ89VSWi8GlWhjsX0a5MUHjCq",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Galáctica descubre la Tierra (parte 1)"
+        },
+        {
+          "id": "1c6up1izXosdGVe8DojkpMQaJzl0w7ByJ",
+          "sourceSeason": 1,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Galáctica descubre la Tierra (parte 2)"
+        },
+        {
+          "id": "17bPtaWr26JqhXPFKhGLBssza1qHEvuxz",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3 · Galáctica descubre la Tierra (parte 3)"
+        },
+        {
+          "id": "1EPZmlN5w6ZokQ5C5XLaIHQJ9tAqf03U0",
+          "sourceSeason": 1,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6 · Spaceball"
+        },
+        {
+          "id": "1MQT7b7Acw5u_ttrvjqhjufiUGKIwAZJE",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7 · The Night the Cylons Landed (parte 1)"
+        },
+        {
+          "id": "1sQSVm2k_F3HrohyPd-DZCyex8ImGxNMc",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · Space Croppers"
+        }
+      ]
     }
   ]
 }
