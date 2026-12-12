@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T22:09:26.215111+00:00",
+  "checkedAt": "2026-12-12T22:18:39.627957+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -250,6 +250,12 @@
     {
       "id": "el-zorro-1957-24-7",
       "name": "El Zorro 24/7",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "el-increible-hulk-1977-24-7",
+      "name": "Hulk 24/7",
       "status": "unknown",
       "detail": "No YouTube identifier"
     },
