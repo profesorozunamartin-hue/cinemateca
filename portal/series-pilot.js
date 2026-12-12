@@ -29,6 +29,7 @@ byId('playSeries').addEventListener('click', () => {
   url.searchParams.set('list', series.playlistId);
   url.searchParams.set('autoplay', '1');
   url.searchParams.set('playsinline', '1');
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');
   frame.src = url.href;
   frame.title = series.title + ' — lista oficial de episodios';
   frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
