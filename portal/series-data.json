@@ -56449,6 +56449,287 @@
           "title": "Capítulo 29 · La Mascota del Profesor"
         }
       ]
+    },
+    {
+      "slug": "escalofrios-24-7-inventory",
+      "title": "Escalofríos",
+      "year": 1995,
+      "genre": "Terror · Fantasía · Misterio · Juvenil",
+      "publisher": "YTV / Fox Kids",
+      "country": "Canadá",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 29,
+      "hidden": true,
+      "channel": "escalofrios-24-7",
+      "episodes": [
+        {
+          "id": "1HMYxDgw_TO3nFQVsOxEVXZaxuFajUIaJ",
+          "season": 1,
+          "episode": 1,
+          "number": 1,
+          "sourceNumber": 1,
+          "sourceEndNumber": 2,
+          "slotMinutes": 50,
+          "title": "Capítulo 1 · La Máscara encantada",
+          "language": "Español"
+        },
+        {
+          "id": "1UKd1f1oH6bYqfiAqOgu8suVYDEK4dl-S",
+          "season": 1,
+          "episode": 2,
+          "number": 2,
+          "sourceNumber": 3,
+          "title": "Capítulo 2 · El Reloj Cucú",
+          "language": "Español latino"
+        },
+        {
+          "id": "15saMMnDyZCJd_-wcMH5RSk4O4IX-019l",
+          "season": 1,
+          "episode": 3,
+          "number": 3,
+          "sourceNumber": 4,
+          "title": "Capítulo 3 · Terror en la biblioteca",
+          "language": "Español latino"
+        },
+        {
+          "id": "1oFP9DDXH_RKe5wIPcsE9TBq6QvzjbKVh",
+          "season": 1,
+          "episode": 4,
+          "number": 4,
+          "sourceNumber": 5,
+          "title": "Capítulo 4 · Bienvenido al Campamento de las Pesadillas (Primera Parte)",
+          "language": "Español latino"
+        },
+        {
+          "id": "1fexQd4SppmP6tc6DqDLY7rXNlbEUwR3b",
+          "season": 1,
+          "episode": 5,
+          "number": 5,
+          "sourceNumber": 6,
+          "title": "Capítulo 5 · Bienvenido al Campamento de las Pesadillas (Segunda Parte)",
+          "language": "Español latino"
+        },
+        {
+          "id": "1-bQO7bcNadvq7yJryV7S6nxeborY1puq",
+          "season": 1,
+          "episode": 6,
+          "number": 6,
+          "sourceNumber": 7,
+          "title": "Capítulo 6 · El Fantasma del Auditorio",
+          "language": "Español latino"
+        },
+        {
+          "id": "18SPM1--PgAwrEV_59M8X_bcebVSNZRQO",
+          "season": 1,
+          "episode": 7,
+          "number": 7,
+          "sourceNumber": 8,
+          "title": "Capítulo 7 · Las lecciones de piano pueden ser mortales",
+          "language": "Español latino"
+        },
+        {
+          "id": "1nyNjc4OSezvSCweBjy8f9NjiTL1IKsHv",
+          "season": 1,
+          "episode": 8,
+          "number": 8,
+          "sourceNumber": 9,
+          "title": "Capítulo 8 · El regreso de la momia",
+          "language": "Español latino"
+        },
+        {
+          "id": "1OekVEUPxaqSE8piQ-utNXBMuQnRDBiKB",
+          "season": 1,
+          "episode": 9,
+          "number": 9,
+          "sourceNumber": 13,
+          "title": "Capítulo 9 · Una Aventura Espeluznante",
+          "language": "Español latino"
+        },
+        {
+          "id": "1Bq_k5-3xX1sAXF0Hh9rWbwx3buVP6B4S",
+          "season": 1,
+          "episode": 10,
+          "number": 10,
+          "sourceNumber": 15,
+          "title": "Capítulo 10 · Sonríe y Muere",
+          "language": "Español latino"
+        },
+        {
+          "id": "1MSu2b8Ex_d3_wl1jXKm5in1T2QOmTtlX",
+          "season": 1,
+          "episode": 11,
+          "number": 11,
+          "sourceNumber": 18,
+          "sourceEndNumber": 19,
+          "slotMinutes": 50,
+          "title": "Capítulo 11 · El Lobo de Fever Swamp",
+          "language": "Español latino"
+        },
+        {
+          "id": "138LrgW-OvofLCLoINYSv5lKeDYWZ8pXT",
+          "season": 1,
+          "episode": 12,
+          "number": 12,
+          "sourceNumber": 20,
+          "title": "Capítulo 12 · Ten cuidado con lo que deseas",
+          "language": "Español latino"
+        },
+        {
+          "id": "1dugDBbFBqzpG_3TeEWGB6CObqNjN7XA_",
+          "season": 1,
+          "episode": 13,
+          "number": 13,
+          "sourceNumber": 25,
+          "title": "Capítulo 13 · Ven a Comer Lombrices",
+          "language": "Español latino"
+        },
+        {
+          "id": "1_EyIo-AfgIofKPyGt9aknatXs8mgetDI",
+          "season": 1,
+          "episode": 14,
+          "number": 14,
+          "sourceNumber": 26,
+          "title": "Capítulo 14 · A Mi no me Asustas",
+          "language": "Español latino"
+        },
+        {
+          "id": "19E_GYEAQ9q_zCA-PzBJmPCubow0sQBUF",
+          "season": 1,
+          "episode": 15,
+          "number": 15,
+          "sourceNumber": 29,
+          "title": "Capítulo 15 · El Ataque de las Calabazas",
+          "language": "Español latino"
+        },
+        {
+          "id": "1VGwk6S_8_6Xy84fqsFTtRirmZh7JvmJH",
+          "season": 1,
+          "episode": 16,
+          "number": 16,
+          "sourceNumber": 30,
+          "title": "Capítulo 16 · La Máscara Encantada 2 (Primera Parte)",
+          "language": "Español"
+        },
+        {
+          "id": "1S-oywFK3MGYjHHQ0vfLeGM-BkS_kKTTQ",
+          "season": 1,
+          "episode": 17,
+          "number": 17,
+          "sourceNumber": 31,
+          "title": "Capítulo 17 · La Máscara Encantada 2 (Segunda Parte)",
+          "language": "Español"
+        },
+        {
+          "id": "1AwlQ-OwqVIpNzS9CWmfk9u5JgSTIHFb_",
+          "season": 1,
+          "episode": 18,
+          "number": 18,
+          "sourceNumber": 32,
+          "title": "Capítulo 18 · Hagámonos Invisibles",
+          "language": "Español latino"
+        },
+        {
+          "id": "1jLgo6MF2kxSqcMunO7XRDHQbtb6VjsMn",
+          "season": 1,
+          "episode": 19,
+          "number": 19,
+          "sourceNumber": 35,
+          "title": "Capítulo 19 · Más Sangre de Monstruo (subtitulado)",
+          "language": "Inglés subtitulado"
+        },
+        {
+          "id": "1ibqzqkYBACHuePyYISaB86gfEaqSkqXx",
+          "season": 1,
+          "episode": 20,
+          "number": 20,
+          "sourceNumber": 38,
+          "title": "Capítulo 20 · Llamando a todos los Reptiles",
+          "language": "Español latino"
+        },
+        {
+          "id": "1trfuEfbSyr14SMwNzVJzUA6cz8-QIh07",
+          "season": 1,
+          "episode": 21,
+          "number": 21,
+          "sourceNumber": 41,
+          "title": "Capítulo 21 · No Despiertes a la Momia",
+          "language": "Español latino"
+        },
+        {
+          "id": "1IATKRP_IrOBJfff9W3QQVwNHhNxQF0US",
+          "season": 1,
+          "episode": 22,
+          "number": 22,
+          "sourceNumber": 45,
+          "title": "Capítulo 22 · Susto en la Calle del Espanto",
+          "language": "Español latino"
+        },
+        {
+          "id": "1BKy9MzlT_xjA1r2__jfJoulAxODP7iFu",
+          "season": 1,
+          "episode": 23,
+          "number": 23,
+          "sourceNumber": 46,
+          "title": "Capítulo 23 · Mi Mejor Amigo es Invisible",
+          "language": "Español"
+        },
+        {
+          "id": "1A6kxUyK3qNUEEk7g2updXcxoo0dZGkPc",
+          "season": 1,
+          "episode": 24,
+          "number": 24,
+          "sourceNumber": 47,
+          "title": "Capítulo 24 · La casa del nunca retorno",
+          "language": "Español"
+        },
+        {
+          "id": "1u0z0bT4E9RPpQQrIz9XRSX6NwZH4CfB4",
+          "season": 1,
+          "episode": 25,
+          "number": 25,
+          "sourceNumber": 51,
+          "title": "Capítulo 25 · El Aullido del Fantasma",
+          "language": "Español latino"
+        },
+        {
+          "id": "1IHNlrc84nRgPjHCAWYNbmaIm_QTMX1lG",
+          "season": 1,
+          "episode": 26,
+          "number": 26,
+          "sourceNumber": 54,
+          "title": "Capítulo 26 · El Juego de la Casa Encantada",
+          "language": "Español"
+        },
+        {
+          "id": "1YQkuXcK6i0q9RAww--37lznfDkM3JcLD",
+          "season": 1,
+          "episode": 27,
+          "number": 27,
+          "sourceNumber": 60,
+          "title": "Capítulo 27 · La novia del muñeco viviente",
+          "language": "Español"
+        },
+        {
+          "id": "174vSgjzbjhwiPjOSUYQedZEMPSlyndeK",
+          "season": 1,
+          "episode": 28,
+          "number": 28,
+          "sourceNumber": 61,
+          "title": "Capítulo 28 · El bebé",
+          "language": "Español"
+        },
+        {
+          "id": "1l6-x2-5AhRODa5mB_-rILqS2ssDWwHMs",
+          "season": 1,
+          "episode": 29,
+          "number": 29,
+          "sourceNumber": 66,
+          "title": "Capítulo 29 · La Mascota del Profesor",
+          "language": "Español latino"
+        }
+      ]
     }
   ]
 }
