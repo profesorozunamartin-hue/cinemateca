@@ -136,38 +136,61 @@ async function linearPlay(c,token){
 }
 // Drive previews are opaque cross-origin players. Rotate scheduled blocks locally.
 const driveLoops=new Map();
+function driveSlot(state,now){
+ const epoch=Date.UTC(2026,0,1,3),size=state.queue.length,duration=state.slotMinutes*60000,cycle=size*duration;
+ const elapsed=((now-epoch)%cycle+cycle)%cycle,index=Math.floor(elapsed/duration),offsetMs=elapsed-index*duration;
+ return {ep:state.queue[index],index,start:now-offsetMs,end:now-offsetMs+duration,offset:Math.floor(offsetMs/1000)};
+}
+const driveNow=state=>Date.now()+state.clockDelta;
 async function driveLoopPlay(c,token){
   try{
     if(!/^[a-z0-9-]{1,100}$/.test(c.id))throw Error('Canal inválido');
     let state=driveLoops.get(c.id);
     if(!state){
+      const before=Date.now();
       const [configResponse,seriesResponse]=await Promise.all([
-        fetch('/'+c.id+'.json?v=shared-loop1',{cache:'no-cache',signal:AbortSignal.timeout(10000)}),
+        fetch('/'+c.id+'.json?v=shared-clock2',{cache:'no-cache',signal:AbortSignal.timeout(10000)}),
         fetch('/series-data.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)})
       ]);
       if(!configResponse.ok||!seriesResponse.ok)throw Error('No hay programación');
+      const stamp=Date.parse(configResponse.headers.get('Date')||''),midpoint=(before+Date.now())/2;
+      const clockDelta=Number.isFinite(stamp)&&Math.abs(stamp-midpoint)<600000?stamp-midpoint:0;
       const config=await configResponse.json(),catalog=await seriesResponse.json();
       const data=catalog.series?.find(s=>s.slug===config.seriesSlug&&s.hidden===true&&s.channel===c.id&&s.provider==='drive');
       if(!data||!Array.isArray(data.episodes)||!data.episodes.length||!data.episodes.every(e=>/^[\w-]{20,100}$/.test(e.id||'')&&Number.isInteger(e.season)&&Number.isInteger(e.episode)))throw Error('Programación inválida');
-      const queue=[...data.episodes].sort((a,b)=>a.season-b.season||a.episode-b.episode),key=c.id==='angel-24-7'?'cm-angel-index':'cm-drive-loop-'+c.id;
-      const index=Math.max(0,Math.floor(Number(read(key,0))||0))%queue.length;
-      state={queue,index,key,title:data.title,slotMinutes:Number.isFinite(config.slotMinutes)&&config.slotMinutes>=1&&config.slotMinutes<=180?config.slotMinutes:45};
+      const queue=[...data.episodes].sort((a,b)=>a.season-b.season||a.episode-b.episode);
+      state={queue,title:data.title,clockDelta,slotMinutes:Number.isFinite(config.slotMinutes)&&config.slotMinutes>=1&&config.slotMinutes<=180?config.slotMinutes:45,activeEnd:0};
       if(token!==generation)return;
       driveLoops.set(c.id,state);
     }
     if(token!==generation)return;
-    const ep=state.queue[state.index];
+    // Shared wall-clock schedule, independent of visits, browser storage and channel switching.
+    const slot=driveSlot(state,driveNow(state)),ep=slot.ep;
+    state.activeEnd=slot.end;
     centralTitle=state.title+' · T'+ep.season+' E'+String(ep.episode).padStart(2,'0')+(ep.language==='Subtitulado'?' · Subtitulado':'');
     const frame=el('iframe');frame.title=centralTitle;
     frame.setAttribute('sandbox','allow-scripts allow-same-origin');
-    frame.src='https://drive.google.com/file/d/'+encodeURIComponent(ep.id)+'/preview?autoplay=1';
+    const url=new URL('https://drive.google.com/file/d/'+encodeURIComponent(ep.id)+'/preview');
+    url.searchParams.set('autoplay','1');
+    // Drive may ignore timestamps on preview embeds; request the scheduled position without bypassing provider controls.
+    url.searchParams.set('t',String(slot.offset)+'s');
+    frame.src=url.href;
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-    const advance=()=>{if(token!==generation||!power||selected!==c)return;state.index=(state.index+1)%state.queue.length;write(state.key,state.index);start()};
-    frame.addEventListener('load',()=>{if(token!==generation||!media.contains(frame))return;success(token,true);linearTimer=setTimeout(advance,state.slotMinutes*60*1000)},{once:true});
-    frame.addEventListener('error',()=>{if(token===generation){clearTimeout(playerTimer);linearTimer=setTimeout(advance,3000)}},{once:true});
-    media.append(frame);updateBar();timeLimit(token,c,advance);
+    const current=()=>token===generation&&power&&selected===c;
+    const arm=(expected)=>{clearTimeout(linearTimer);linearTimer=setTimeout(()=>{if(expected===generation&&power&&selected===c)start()},Math.max(100,slot.end-driveNow(state)+100))};
+    const unavailable=()=>{if(!current())return;fail(token,c);arm(generation)};
+    frame.addEventListener('load',()=>{if(!current()||!media.contains(frame))return;if(driveNow(state)>=slot.end){start();return}success(token,true)},{once:true});
+    frame.addEventListener('error',unavailable,{once:true});
+    media.append(frame);updateBar();
+    arm(token);timeLimit(token,c,unavailable);
   }catch(_){if(token===generation)fail(token,c)}
 }
+// Rejoin the current scheduled slot after a suspended tab or sleeping device.
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||!power||!selected.driveLoop)return;
+  const state=driveLoops.get(selected.id);
+  if(state&&state.activeEnd&&driveNow(state)>=state.activeEnd)start();
+});
 function centralCommand(action,extra={}){try{centralFrame?.contentWindow?.postMessage({type:'central-command',action,...extra},location.origin)}catch(_){}}
 function okChannelURL(c,off){const u=new URL('https://ok.ru/videoembed/'+c.okVideo);u.searchParams.set('autoplay','1');u.searchParams.set('muted',off);return u.href}
 function okChannelPlay(c,token){if(!/^\d{1,20}$/.test(c.okVideo)){fail(token,c);return}const frame=el('iframe');frame.dataset.okChannel=c.id;frame.dataset.muted=soundIsOff()?'1':'0';frame.title=c.name;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.addEventListener('load',()=>{if(token!==generation||!media.contains(frame))return;success(token,true)},{once:true});frame.addEventListener('error',()=>fail(token,c),{once:true});frame.src=okChannelURL(c,frame.dataset.muted);media.append(frame);timeLimit(token,c)}
