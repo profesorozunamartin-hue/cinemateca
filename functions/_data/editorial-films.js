@@ -1966,7 +1966,7 @@ const FILMS=[
     "genre": "Drama, Comedia, Romance",
     "duration": 123,
     "synopsis": "Una periodista inventa la carta de un ciudadano anónimo que protesta contra las injusticias sociales. Un hombre sin recursos acepta interpretar al personaje y termina al frente de un movimiento popular.",
-    "poster": "https://i.ytimg.com/vi/PB_WMvPUeWg/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/67yBUjmz8tJzrBRTZhUW8sLdXfH.jpg",
     "url": "https://www.youtube.com/watch?v=PB_WMvPUeWg",
     "rightsSource": "https://www.youtube.com/watch?v=PB_WMvPUeWg",
     "castNames": [
@@ -1982,7 +1982,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/PB_WMvPUeWg/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-fff-el-pecado-de-la-carne-1932",
@@ -3004,7 +3007,7 @@ const FILMS=[
     "genre": "Comedia, Romance",
     "duration": 92,
     "synopsis": "Un editor intenta impedir que su mejor reportera y exesposa abandone el periodismo para casarse.",
-    "poster": "https://i.ytimg.com/vi/uHNV9Oo8SgE/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/zHEEV1nyAAwJ9hzsHm6AYWZvV19.jpg",
     "url": "https://www.youtube.com/watch?v=uHNV9Oo8SgE",
     "rightsSource": "https://www.youtube.com/watch?v=uHNV9Oo8SgE",
     "castNames": [
@@ -3018,7 +3021,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/uHNV9Oo8SgE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-fff-comedia-xylamzh82lQ",
@@ -7582,7 +7588,7 @@ const FILMS=[
     "genre": "Terror, Suspenso",
     "duration": 86,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/qV0ANjlVyCM/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/oIWDeijkYl5kqA8hjtsE7yx2DRm.jpg",
     "url": "https://www.youtube.com/watch?v=qV0ANjlVyCM",
     "rightsSource": "https://www.youtube.com/watch?v=qV0ANjlVyCM",
     "castNames": [],
@@ -7592,7 +7598,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/qV0ANjlVyCM/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-culto-Xsmb4tq6LE8",
@@ -8330,7 +8339,7 @@ const FILMS=[
     "genre": "Ciencia ficción",
     "duration": 129,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/DUKGEfhOQHw/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/rK7LafXBhHKjALYOT3jRUTlFdpk.jpg",
     "url": "https://www.youtube.com/watch?v=DUKGEfhOQHw",
     "rightsSource": "https://www.youtube.com/watch?v=DUKGEfhOQHw",
     "castNames": [
@@ -8343,7 +8352,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/DUKGEfhOQHw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-culto-2MltlR6huM8",
@@ -8481,7 +8493,7 @@ const FILMS=[
     "genre": "Ciencia ficción",
     "duration": 177,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/ILcd0rbhg4Y/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/sk4eTjGfp58RLRr67qzFUbX9EPl.jpg",
     "url": "https://www.youtube.com/watch?v=ILcd0rbhg4Y",
     "rightsSource": "https://www.youtube.com/watch?v=ILcd0rbhg4Y",
     "castNames": [
@@ -8493,7 +8505,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/ILcd0rbhg4Y/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-culto-3D8wmicO3CQ",
@@ -10741,7 +10756,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 62,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/7rL8K-5df74/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/eT61UPsmKv8JCStCUHLjCQNJAzQ.jpg",
     "url": "https://www.youtube.com/watch?v=7rL8K-5df74",
     "rightsSource": "https://www.youtube.com/watch?v=7rL8K-5df74",
     "castNames": [],
@@ -10751,7 +10766,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/7rL8K-5df74/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-clasico-Dx5vyashFHs",
@@ -11083,7 +11101,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 100,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/CmLH2Xz2nAQ/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/2NvJwOeAMIpbzuP6SjTy2yZAvds.jpg",
     "url": "https://www.youtube.com/watch?v=CmLH2Xz2nAQ",
     "rightsSource": "https://www.youtube.com/watch?v=CmLH2Xz2nAQ",
     "castNames": [],
@@ -11093,7 +11111,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/CmLH2Xz2nAQ/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-clasico--8EJ9uhsfQQ",
@@ -11125,7 +11146,7 @@ const FILMS=[
     "genre": "Cine negro, Suspenso",
     "duration": 102,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/MNRSxu22NxU/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/mWXBdosAUnBGSTJKkqVGvoIZcHv.jpg",
     "url": "https://www.youtube.com/watch?v=MNRSxu22NxU",
     "rightsSource": "https://www.youtube.com/watch?v=MNRSxu22NxU",
     "castNames": [],
@@ -11135,7 +11156,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/MNRSxu22NxU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-clasico-oSgrXAes_MI",
@@ -11533,7 +11557,7 @@ const FILMS=[
     "genre": "Cine negro, Suspenso",
     "duration": 77,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/aqQZkBn4_1A/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/5ZX0vq7Dbww9OGFYi48wTk4koRM.jpg",
     "url": "https://www.youtube.com/watch?v=aqQZkBn4_1A",
     "rightsSource": "https://www.youtube.com/watch?v=aqQZkBn4_1A",
     "castNames": [],
@@ -11543,7 +11567,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/aqQZkBn4_1A/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-clasico-IuUqiEBXXfs",
@@ -11791,7 +11818,7 @@ const FILMS=[
     "genre": "Aventuras",
     "duration": 127,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/nHhHe6lmC5w/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/fD8N9bFnnoXFP9hUqOdAkOxQkBR.jpg",
     "url": "https://www.youtube.com/watch?v=nHhHe6lmC5w",
     "rightsSource": "https://www.youtube.com/watch?v=nHhHe6lmC5w",
     "castNames": [],
@@ -11801,7 +11828,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/nHhHe6lmC5w/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-clasico-o-gRt1HFZ7g",
@@ -12349,7 +12379,7 @@ const FILMS=[
     "genre": "Drama",
     "duration": 118,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/AUwua06c-z4/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/gUurlaJpyQLAgpkNTBKwJhNFWs.jpg",
     "url": "https://www.youtube.com/watch?v=AUwua06c-z4",
     "rightsSource": "https://www.youtube.com/watch?v=AUwua06c-z4",
     "castNames": [],
@@ -12359,7 +12389,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/AUwua06c-z4/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-clasico-MhEB4eYEsX8",
@@ -13636,7 +13669,7 @@ const FILMS=[
     "genre": "Aventuras",
     "duration": 106,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/m_TanEDOkjY/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/ge6S9QtbiYso7S88i0hglDI8A4w.jpg",
     "url": "https://www.youtube.com/watch?v=m_TanEDOkjY",
     "rightsSource": "https://www.youtube.com/watch?v=m_TanEDOkjY",
     "castNames": [],
@@ -13646,7 +13679,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/m_TanEDOkjY/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-clasico-FB7XWr58irk",
@@ -18526,7 +18562,7 @@ const FILMS=[
     "genre": "Terror, Drama",
     "duration": 87,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/snzK9WNpuVE/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/a43K9rRarCXdTkK2f5smXiA80oT.jpg",
     "url": "https://www.youtube.com/watch?v=snzK9WNpuVE",
     "rightsSource": "https://www.youtube.com/watch?v=snzK9WNpuVE",
     "castNames": [],
@@ -18536,7 +18572,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/snzK9WNpuVE/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-PFrZAtdhGUE",
@@ -18883,7 +18922,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 97,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/y0btjruMtAU/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/5K8GhYPPt7LlKJv4BYBxSyqq9FD.jpg",
     "url": "https://www.youtube.com/watch?v=y0btjruMtAU",
     "rightsSource": "https://www.youtube.com/watch?v=y0btjruMtAU",
     "castNames": [],
@@ -18893,7 +18932,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/y0btjruMtAU/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-XIf2rQrAf-4",
@@ -19009,7 +19051,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 90,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Aur_Z7asCx0/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/wvMniVQp1XKphvgHlm1ISozXY7C.jpg",
     "url": "https://www.youtube.com/watch?v=Aur_Z7asCx0",
     "rightsSource": "https://www.youtube.com/watch?v=Aur_Z7asCx0",
     "castNames": [],
@@ -19019,7 +19061,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Aur_Z7asCx0/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-AIi9J2jBTL8",
@@ -19135,7 +19180,7 @@ const FILMS=[
     "genre": "Terror",
     "duration": 96,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/u3N4UedGh2E/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/r7JBDaxsU0Uw1liRjDpv3e4xpXF.jpg",
     "url": "https://www.youtube.com/watch?v=u3N4UedGh2E",
     "rightsSource": "https://www.youtube.com/watch?v=u3N4UedGh2E",
     "castNames": [],
@@ -19145,7 +19190,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/u3N4UedGh2E/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-EjRV-HAVvkk",
@@ -21361,7 +21409,7 @@ const FILMS=[
     "genre": "Comedia, Cine mexicano",
     "duration": 91,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/z8HVFriumFw/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/vLlJ6SfSv92cpW0eEJxdKWAPSxn.jpg",
     "url": "https://www.youtube.com/watch?v=z8HVFriumFw",
     "rightsSource": "https://www.youtube.com/watch?v=z8HVFriumFw",
     "castNames": [],
@@ -21371,7 +21419,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/z8HVFriumFw/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-Gy62-ekCbyM",
@@ -21529,7 +21580,7 @@ const FILMS=[
     "genre": "Comedia, Western, Cine mexicano",
     "duration": 120,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/Ffcg5wKiLOc/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/ssKgWBjx2CmoFvqE8EwbialwRFo.jpg",
     "url": "https://www.youtube.com/watch?v=Ffcg5wKiLOc",
     "rightsSource": "https://www.youtube.com/watch?v=Ffcg5wKiLOc",
     "castNames": [],
@@ -21539,7 +21590,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Ffcg5wKiLOc/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-retro-9XdW_OMJWHA",
@@ -25666,7 +25720,7 @@ const FILMS=[
     "genre": "Animación, Comedia, Familiar",
     "duration": 64,
     "synopsis": "",
-    "poster": "https://i.ytimg.com/vi/FM3qdNRJEBI/hqdefault.jpg",
+    "poster": "https://image.tmdb.org/t/p/w780/1jsAPGfAbc3xCDhNEctajNYq3jz.jpg",
     "url": "https://www.youtube.com/watch?v=FM3qdNRJEBI",
     "rightsSource": "https://www.youtube.com/watch?v=FM3qdNRJEBI",
     "castNames": [],
@@ -25676,7 +25730,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/FM3qdNRJEBI/hqdefault.jpg"
+    ]
   },
   {
     "id": "editorial-mosfilm-stalker-1979",
