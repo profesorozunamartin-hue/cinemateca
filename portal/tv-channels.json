@@ -428,6 +428,15 @@
       "logo": "https://cinemateca.pages.dev/friends-24-7-logo.svg"
     },
     {
+      "id": "escalofrios-24-7",
+      "name": "Escalofríos 24/7",
+      "short": "ESCALOFRÍOS",
+      "category": "Series y ficciones",
+      "country": "Canadá",
+      "driveLoop": true,
+      "logo": "https://cinemateca.pages.dev/escalofrios-24-7-logo.svg"
+    },
+    {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "short": "Radio Mitr",
