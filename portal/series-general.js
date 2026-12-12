@@ -203,7 +203,7 @@
     const url=new URL(id?'https://www.youtube.com/embed/'+id:'https://www.youtube.com/embed/videoseries');
     if(!id){url.searchParams.set('list',series.playlistId);url.searchParams.set('index',String(i))}
     url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');if(id&&offset>0)url.searchParams.set('start',String(Math.floor(offset)));
-    frame.src=url.href;frame.title=series.title+' · '+episodeLabel(i);
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation');frame.src=url.href;frame.title=series.title+' · '+episodeLabel(i);
     frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
     frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const trackable=id&&Boolean(continuity?.prepare(frame));
