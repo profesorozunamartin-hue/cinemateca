@@ -135,15 +135,20 @@ async function linearPlay(c,token){
  }
 }
 // Drive previews are opaque cross-origin players. Rotate scheduled blocks locally.
-let angelQueue=null,angelIndex=0;
+let angelQueue=null,angelIndex=0,angelSlotMinutes=45;
 async function driveLoopPlay(c,token){
   try{
     if(!angelQueue){
-      const response=await fetch('/angel-24-7.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)});
-      if(!response.ok)throw Error('No hay programación');
-      const data=await response.json();
-      if(!Array.isArray(data.episodes)||!data.episodes.length||!data.episodes.every(e=>/^[\w-]{20,100}$/.test(e.id||'')&&Number.isInteger(e.season)&&Number.isInteger(e.episode)))throw Error('Programación inválida');
-      angelQueue=data.episodes;
+      const [configResponse,seriesResponse]=await Promise.all([
+        fetch('/angel-24-7.json?v=series-source1',{cache:'no-cache',signal:AbortSignal.timeout(10000)}),
+        fetch('/series-data.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)})
+      ]);
+      if(!configResponse.ok||!seriesResponse.ok)throw Error('No hay programación');
+      const config=await configResponse.json(),catalog=await seriesResponse.json();
+      const data=catalog.series?.find(s=>s.slug===config.seriesSlug&&s.hidden===true&&s.channel===c.id&&s.provider==='drive');
+      if(!data||!Array.isArray(data.episodes)||!data.episodes.length||!data.episodes.every(e=>/^[\w-]{20,100}$/.test(e.id||'')&&Number.isInteger(e.season)&&Number.isInteger(e.episode)))throw Error('Programación inválida');
+      angelQueue=[...data.episodes].sort((a,b)=>a.season-b.season||a.episode-b.episode);
+      angelSlotMinutes=Number.isFinite(config.slotMinutes)&&config.slotMinutes>=1&&config.slotMinutes<=180?config.slotMinutes:45;
       angelIndex=Math.max(0,Math.floor(Number(read('cm-angel-index',0))||0))%angelQueue.length;
     }
     if(token!==generation)return;
@@ -155,7 +160,7 @@ async function driveLoopPlay(c,token){
     frame.src='https://drive.google.com/file/d/'+encodeURIComponent(ep.id)+'/preview?autoplay=1';
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const advance=()=>{if(token!==generation||!power||selected!==c)return;angelIndex=(angelIndex+1)%angelQueue.length;write('cm-angel-index',angelIndex);start()};
-    frame.addEventListener('load',()=>{if(token!==generation||!media.contains(frame))return;success(token,true);linearTimer=setTimeout(advance,45*60*1000)},{once:true});
+    frame.addEventListener('load',()=>{if(token!==generation||!media.contains(frame))return;success(token,true);linearTimer=setTimeout(advance,angelSlotMinutes*60*1000)},{once:true});
     frame.addEventListener('error',()=>{if(token===generation){clearTimeout(playerTimer);linearTimer=setTimeout(advance,3000)}},{once:true});
     media.append(frame);updateBar();
     timeLimit(token,c,advance);

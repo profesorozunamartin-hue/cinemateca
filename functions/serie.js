@@ -11,6 +11,7 @@ export async function onRequestGet(context){
   const catalog=await asset(env,'/series-data.json',u.origin);
   if(!catalog.ok)return page;
   const data=await catalog.json(),row=data.series?.find(s=>s.slug===slug);
+  if(row?.hidden===true&&/^[a-z0-9-]{1,100}$/.test(row.channel||''))return Response.redirect(new URL('/canal/'+row.channel,u.origin).href,302);
   if(!row?.title)return page;
   let description=row.synopsis||'';
   if(!description){try{const local=await asset(env,'/series-synopses.json',u.origin);if(local.ok)description=(await local.json())[slug]||''}catch{}}

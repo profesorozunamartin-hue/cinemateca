@@ -1,7 +1,7 @@
 // Read-only browsing index. The canonical series data and every episode remain unchanged.
 export function compactSeries(data){
  if(!Array.isArray(data?.series))throw Error('Invalid series catalog');
- return {series:data.series.map(({episodes,...item})=>item.directEpisodes===true?{...item,episodes}:item)};
+ return {series:data.series.filter(item=>item.hidden!==true).map(({episodes,...item})=>item.directEpisodes===true?{...item,episodes}:item)};
 }
 export async function onRequestGet({request,env}){
  try{

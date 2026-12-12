@@ -99,7 +99,7 @@ def process(row):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    data=json.loads(Path('portal/series-data.json').read_text())['series']
+    data=[row for row in json.loads(Path('portal/series-data.json').read_text())['series'] if not row.get('hidden')]
     data.append({'slug':'el-puntero','count':39,'playlist':'PL-4I35YERBxJyxPiusQ-cyhJiJtCRQY6w','episodes':[{'minutes':x} for x in [57,54,56,52,51,52,50,49,56,53,54,52,51,50,49,51,50,52,48,50,51,51,48,49,47,49,48,47,47,49,47,50,46,50,49,47,51,54,48]]})
     report={}
     # Limit concurrency: public metadata only, no video requests.

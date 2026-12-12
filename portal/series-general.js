@@ -7,7 +7,7 @@
     if(!/^[a-z0-9-]{1,150}$/i.test(slug))throw Error('Serie no encontrada');
     const response=await fetch('/series-data.json',{cache:'no-cache'});
     if(!response.ok)throw Error('No se pudo cargar la serie.');
-    const catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);family=window.CineMATESeasons?.families(catalog.series).get(slug)||null;
+    const catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);if(data?.hidden===true){location.replace('/canal/'+encodeURIComponent(data.channel||'angel-24-7'));return;}family=window.CineMATESeasons?.families(catalog.series.filter(item=>item.hidden!==true)).get(slug)||null;
     if(!data||!data.title||(!data.playlist&&!(data.directEpisodes===true&&Array.isArray(data.episodes)&&data.episodes.length===data.count&&data.episodes.every(e=>data.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
   }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;window.CineMATEMask?.hide();return;}
   const direct=data.directEpisodes===true&&!data.playlist;
