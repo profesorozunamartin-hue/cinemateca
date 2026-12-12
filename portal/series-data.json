@@ -60244,6 +60244,644 @@
           "title": "Episodio 23"
         }
       ]
+    },
+    {
+      "slug": "tres-por-tres-1987-temporada-1",
+      "title": "Tres por tres — Temporada 1",
+      "year": 1987,
+      "genre": "Comedia · Familiar",
+      "publisher": "ABC",
+      "country": "Estados Unidos",
+      "synopsis": "Un padre viudo cría a sus hijas con ayuda de sus familiares y amigos.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 1,
+      "count": 13,
+      "episodes": [
+        {
+          "id": "1HWk3WqOQE6ysbLUqtxgkLVdH2fb2iMBg",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1"
+        },
+        {
+          "id": "1AWn9_j51d-OwnBj4PDhK_q9s6a-dARpP",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3"
+        },
+        {
+          "id": "1i1PbKnsJpVEA5xwRFr7ohkR_w9KBQHDg",
+          "sourceSeason": 1,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4"
+        },
+        {
+          "id": "1_O21AGGT2Y7CyDGCT1-7HcP0SzDRqBtH",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7"
+        },
+        {
+          "id": "16PvV-9K689i9DdyVD4OqhRz3ECQhdi_1",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8"
+        },
+        {
+          "id": "1i4WcK_tuKKPAKx4Dx6Zxb6ytGtNgDUdb",
+          "sourceSeason": 1,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10"
+        },
+        {
+          "id": "1l5dUx3XlHvuxkldX4kl0tXHi21kCT9-r",
+          "sourceSeason": 1,
+          "sourceNumber": 12,
+          "number": 12,
+          "title": "Episodio 12"
+        },
+        {
+          "id": "1aNsYZUZE5fquzFRFWNQx618W-ANuR-RT",
+          "sourceSeason": 1,
+          "sourceNumber": 13,
+          "number": 13,
+          "title": "Episodio 13"
+        },
+        {
+          "id": "1RMkcYIwxiwJZkllano2yKSHKtF-cpOvA",
+          "sourceSeason": 1,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14"
+        },
+        {
+          "id": "1PcJMO_k0fVhs1eJtYRKc0TSZ5Qwpq-Jb",
+          "sourceSeason": 1,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15"
+        },
+        {
+          "id": "1pJTgFJNUCVatjx8AbCVQQ3CLbFXxH6_O",
+          "sourceSeason": 1,
+          "sourceNumber": 17,
+          "number": 17,
+          "title": "Episodio 17"
+        },
+        {
+          "id": "1d5FTH8lGvpSi6R43qiitDOVmCNbgvTHb",
+          "sourceSeason": 1,
+          "sourceNumber": 19,
+          "number": 19,
+          "title": "Episodio 19"
+        },
+        {
+          "id": "1idxSyYWFteHZhxGhfQW-9iy7Ax6ZVHmN",
+          "sourceSeason": 1,
+          "sourceNumber": 22,
+          "number": 22,
+          "title": "Episodio 22"
+        }
+      ]
+    },
+    {
+      "slug": "tres-por-tres-1987-temporada-2",
+      "title": "Tres por tres — Temporada 2",
+      "year": 1987,
+      "genre": "Comedia · Familiar",
+      "publisher": "ABC",
+      "country": "Estados Unidos",
+      "synopsis": "Un padre viudo cría a sus hijas con ayuda de sus familiares y amigos.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 2,
+      "count": 7,
+      "episodes": [
+        {
+          "id": "1pPB49KwURLt4Sc3evBDR7JhW9QtDIjVw",
+          "sourceSeason": 2,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3"
+        },
+        {
+          "id": "1pxUngeO545yKGABZ4ydSzOjCG_5wnWC3",
+          "sourceSeason": 2,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4"
+        },
+        {
+          "id": "1oOjyIUVJhzUpZ4LbGNBQM0Fqznl6NWcI",
+          "sourceSeason": 2,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8"
+        },
+        {
+          "id": "1XfPLVr1tTAhs4oHMuYi0hCQdt_bB44Sl",
+          "sourceSeason": 2,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11"
+        },
+        {
+          "id": "1W31RQ1u7dXp9LmXUdtOa92RWMQWE_YaT",
+          "sourceSeason": 2,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16"
+        },
+        {
+          "id": "1XjR3LhKEIzalbZXyUe_-Tv_KEf35N9qk",
+          "sourceSeason": 2,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18"
+        },
+        {
+          "id": "1wZbXiX4zPYAOZTqsnJjKN88UcQZRheMS",
+          "sourceSeason": 2,
+          "sourceNumber": 20,
+          "number": 20,
+          "title": "Episodio 20"
+        }
+      ]
+    },
+    {
+      "slug": "tres-por-tres-1987-temporada-3",
+      "title": "Tres por tres — Temporada 3",
+      "year": 1987,
+      "genre": "Comedia · Familiar",
+      "publisher": "ABC",
+      "country": "Estados Unidos",
+      "synopsis": "Un padre viudo cría a sus hijas con ayuda de sus familiares y amigos.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 3,
+      "count": 11,
+      "episodes": [
+        {
+          "id": "1ePkx0sNIpROKyl_PgwXcTFGPpk23Fdfz",
+          "sourceSeason": 3,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3"
+        },
+        {
+          "id": "1SeYQant22BZPtROhI5B3srrGTpPITJin",
+          "sourceSeason": 3,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4"
+        },
+        {
+          "id": "19IGE3pBlAcG-fNtreRaJGL6FdWqbva1S",
+          "sourceSeason": 3,
+          "sourceNumber": 5,
+          "number": 5,
+          "title": "Episodio 5"
+        },
+        {
+          "id": "1T5AjSrvgsogTN-RuyZxjhtaZTDR7fHXA",
+          "sourceSeason": 3,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8"
+        },
+        {
+          "id": "1AaTtFnvs4yokGco4Rxs3Iwqetj6Kx_Ll",
+          "sourceSeason": 3,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11"
+        },
+        {
+          "id": "1Dv-8mhJ66Wi2MU6vxq5XhLefntoZKekf",
+          "sourceSeason": 3,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14"
+        },
+        {
+          "id": "1qpDeA8k_BQmMWkGF0pP73eAKeqBS5-h9",
+          "sourceSeason": 3,
+          "sourceNumber": 19,
+          "number": 19,
+          "title": "Episodio 19"
+        },
+        {
+          "id": "1J-7TmTNf05Hi6uqNeGyrmeJ8r1gpAAOJ",
+          "sourceSeason": 3,
+          "sourceNumber": 20,
+          "number": 20,
+          "title": "Episodio 20"
+        },
+        {
+          "id": "1udQiWVRfnlbG73nNbfOQJXblWmvq7Dto",
+          "sourceSeason": 3,
+          "sourceNumber": 22,
+          "number": 22,
+          "title": "Episodio 22"
+        },
+        {
+          "id": "1om0rCt-oVsF5imbalXqP82x--S1-W7uh",
+          "sourceSeason": 3,
+          "sourceNumber": 23,
+          "number": 23,
+          "title": "Episodio 23"
+        },
+        {
+          "id": "1SYviQaAh4bpRGvRkfMfdhH9gZtDkvg7N",
+          "sourceSeason": 3,
+          "sourceNumber": 24,
+          "number": 24,
+          "title": "Episodio 24"
+        }
+      ]
+    },
+    {
+      "slug": "tres-por-tres-1987-temporada-4",
+      "title": "Tres por tres — Temporada 4",
+      "year": 1987,
+      "genre": "Comedia · Familiar",
+      "publisher": "ABC",
+      "country": "Estados Unidos",
+      "synopsis": "Un padre viudo cría a sus hijas con ayuda de sus familiares y amigos.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 4,
+      "count": 11,
+      "episodes": [
+        {
+          "id": "1GJJcV2rAC18UgxVledoWdv37k3a5j3iX",
+          "sourceSeason": 4,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3"
+        },
+        {
+          "id": "1CdYrGrwccbys4Naoo_zY0iMB40x_AWMF",
+          "sourceSeason": 4,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6"
+        },
+        {
+          "id": "13AjYJmuF8tIHrwpeH1KJN6CBW4ucA4qH",
+          "sourceSeason": 4,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7"
+        },
+        {
+          "id": "1k3M08miExPp7gLiUQcAjmvZRtIGY2Jq-",
+          "sourceSeason": 4,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11"
+        },
+        {
+          "id": "1ZyAj7_w4R5IuUdQ9GK0-o_Sgrt4gRR5L",
+          "sourceSeason": 4,
+          "sourceNumber": 13,
+          "number": 13,
+          "title": "Episodio 13"
+        },
+        {
+          "id": "1_HE78Ae-KCTUrsgEBD-qgRsbiLcF0lxv",
+          "sourceSeason": 4,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15"
+        },
+        {
+          "id": "15gaEztmJUlX7DH6SYSHG9rngTDtZzEOj",
+          "sourceSeason": 4,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16"
+        },
+        {
+          "id": "1AQ0RQBo4i7eztSSTn6oV3HSQxNKGl137",
+          "sourceSeason": 4,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18"
+        },
+        {
+          "id": "1xk8ow7Zpyi8kCLYv5btHKd3_0Jx7eoMy",
+          "sourceSeason": 4,
+          "sourceNumber": 20,
+          "number": 20,
+          "title": "Episodio 20"
+        },
+        {
+          "id": "1KCP0C9NzS9DR9YqqSvDgXaXEqb59Gdv5",
+          "sourceSeason": 4,
+          "sourceNumber": 25,
+          "number": 25,
+          "title": "Episodio 25"
+        },
+        {
+          "id": "1RIf9wdecQHKhnho6Dg795eY3to065ZTp",
+          "sourceSeason": 4,
+          "sourceNumber": 26,
+          "number": 26,
+          "title": "Episodio 26"
+        }
+      ]
+    },
+    {
+      "slug": "tres-por-tres-1987-temporada-5",
+      "title": "Tres por tres — Temporada 5",
+      "year": 1987,
+      "genre": "Comedia · Familiar",
+      "publisher": "ABC",
+      "country": "Estados Unidos",
+      "synopsis": "Un padre viudo cría a sus hijas con ayuda de sus familiares y amigos.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 5,
+      "count": 8,
+      "episodes": [
+        {
+          "id": "1FOITsswdrn7bPcS0km2JSleBadgiw_MT",
+          "sourceSeason": 5,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1"
+        },
+        {
+          "id": "1jrqlSSTOORzjFk2sg6PmBhdKXC_w7E1U",
+          "sourceSeason": 5,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6"
+        },
+        {
+          "id": "1HSqSHbOn6Dh2rqM0BQg_itoUtDOiOXE6",
+          "sourceSeason": 5,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8"
+        },
+        {
+          "id": "1aovM8OTTnADi_gxN06TcqfYwef5-SOAq",
+          "sourceSeason": 5,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11"
+        },
+        {
+          "id": "1_AW7OlwVYI_ypTrxae-nBRRw83-A_Xtw",
+          "sourceSeason": 5,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18"
+        },
+        {
+          "id": "1R3xUe_tByx9yXpUvk6wfS19jrC0w4Yj_",
+          "sourceSeason": 5,
+          "sourceNumber": 19,
+          "number": 19,
+          "title": "Episodio 19"
+        },
+        {
+          "id": "1AgyiBYd7hu9_ZIGJCVROYe0lidnP3Xdx",
+          "sourceSeason": 5,
+          "sourceNumber": 21,
+          "number": 21,
+          "title": "Episodio 21"
+        },
+        {
+          "id": "1sBjwJ7-kWN2a0xpyI1BXUxYprXnDbOUM",
+          "sourceSeason": 5,
+          "sourceNumber": 23,
+          "number": 23,
+          "title": "Episodio 23"
+        }
+      ]
+    },
+    {
+      "slug": "tres-por-tres-1987-temporada-6",
+      "title": "Tres por tres — Temporada 6",
+      "year": 1987,
+      "genre": "Comedia · Familiar",
+      "publisher": "ABC",
+      "country": "Estados Unidos",
+      "synopsis": "Un padre viudo cría a sus hijas con ayuda de sus familiares y amigos.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 6,
+      "count": 13,
+      "episodes": [
+        {
+          "id": "1QLGteRM7qoczTeez9ktMdQ45kOFgSMZG",
+          "sourceSeason": 6,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3"
+        },
+        {
+          "id": "1F9pjw6Qew_Hm9B_uvmDhECO457Bbbj99",
+          "sourceSeason": 6,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4"
+        },
+        {
+          "id": "1Tl6jtouvD8lzf6mabBhZ903OcKiWMKAb",
+          "sourceSeason": 6,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6"
+        },
+        {
+          "id": "1YPgjIvP8CXDsaMNYKNYBOTEJCsg0LvY9",
+          "sourceSeason": 6,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7"
+        },
+        {
+          "id": "1XRsZNTSWJHt4azpwTR2LGB1TAAIVlwk4",
+          "sourceSeason": 6,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8"
+        },
+        {
+          "id": "1uhpf2clTJ3u3OU84BeXG-uQsLNVDr4I5",
+          "sourceSeason": 6,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11"
+        },
+        {
+          "id": "15fjX8zh5i-BFRXAFCt3V7zIoNx67VhX-",
+          "sourceSeason": 6,
+          "sourceNumber": 12,
+          "number": 12,
+          "title": "Episodio 12"
+        },
+        {
+          "id": "1IjUnZUiUdv7WLGQzucZhPIQs_7uULkw6",
+          "sourceSeason": 6,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16"
+        },
+        {
+          "id": "1XrNtr_PToDVaZZOLvmdsVf2MknTh2BNb",
+          "sourceSeason": 6,
+          "sourceNumber": 19,
+          "number": 19,
+          "title": "Episodio 19"
+        },
+        {
+          "id": "1m9VwDpp5pA76QI4Sgzm8xHoT6kSyWCDd",
+          "sourceSeason": 6,
+          "sourceNumber": 20,
+          "number": 20,
+          "title": "Episodio 20"
+        },
+        {
+          "id": "1jN628E2Sed6RmtlIHFsA43qnxw_0ZEN5",
+          "sourceSeason": 6,
+          "sourceNumber": 21,
+          "number": 21,
+          "title": "Episodio 21"
+        },
+        {
+          "id": "1lN38jVzSD6jzTEBTblI6_gTDXfrkWk7W",
+          "sourceSeason": 6,
+          "sourceNumber": 23,
+          "number": 23,
+          "title": "Episodio 23"
+        },
+        {
+          "id": "1RNEDQBEU-dh6TCCbEGXJ-yvl_qSuMD86",
+          "sourceSeason": 6,
+          "sourceNumber": 24,
+          "number": 24,
+          "title": "Episodio 24"
+        }
+      ]
+    },
+    {
+      "slug": "tres-por-tres-1987-temporada-8",
+      "title": "Tres por tres — Temporada 8",
+      "year": 1987,
+      "genre": "Comedia · Familiar",
+      "publisher": "ABC",
+      "country": "Estados Unidos",
+      "synopsis": "Un padre viudo cría a sus hijas con ayuda de sus familiares y amigos.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 8,
+      "count": 7,
+      "episodes": [
+        {
+          "id": "1LFFH8QgseWpm8rWDiAo4E35hqJywr0L9",
+          "sourceSeason": 8,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3 · Making Out Is Hard to Do"
+        },
+        {
+          "id": "1aoq0dwZstfD4rQ7wC9yGO_aPupxwwPCL",
+          "sourceSeason": 8,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6 · You Pet It You Bought It"
+        },
+        {
+          "id": "1c1mqYPC4INcqEWuwni4UDSFn9wJaPgkF",
+          "sourceSeason": 8,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · Arrest Ye Merry Gentlemen"
+        },
+        {
+          "id": "1e-xmva7BM47eVrc_J3JDpypBaV6dtxxA",
+          "sourceSeason": 8,
+          "sourceNumber": 12,
+          "number": 12,
+          "title": "Episodio 12 · D.J.s Choice"
+        },
+        {
+          "id": "1oNaQKVc0mEeGCIpEsS3pxwez_clWfS_T",
+          "sourceSeason": 8,
+          "sourceNumber": 19,
+          "number": 19,
+          "title": "Episodio 19 · Taking the Plunge"
+        },
+        {
+          "id": "1GnukJ1xWUwtw89m0UqltIWr6P4PjYCbT",
+          "sourceSeason": 8,
+          "sourceNumber": 22,
+          "number": 22,
+          "title": "Episodio 22 · All Stood Up"
+        },
+        {
+          "id": "17uRgp-F0zVkxQH3X8NxZxLKFo4HMMW0G",
+          "sourceSeason": 8,
+          "sourceNumber": 24,
+          "number": 24,
+          "title": "Episodio 24 · Michelle Rides Again Part 2"
+        }
+      ]
+    },
+    {
+      "slug": "shogun",
+      "title": "Shōgun",
+      "genre": "Drama · Histórico",
+      "publisher": "",
+      "country": "Estados Unidos",
+      "synopsis": "Un navegante extranjero llega a Japón y queda envuelto en conflictos políticos y culturales.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 1,
+      "count": 3,
+      "episodes": [
+        {
+          "id": "1_6TUZnofNJw-gYz2D3hwcLTHmUlERDhG",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1"
+        },
+        {
+          "id": "1LyjNxjghi3PAOPpPhRkjAltpMiHino5o",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3"
+        },
+        {
+          "id": "1aq40C5Ublwm-ihdKn3aQDMs6tt2zCm5I",
+          "sourceSeason": 1,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4"
+        }
+      ]
     }
   ]
 }
