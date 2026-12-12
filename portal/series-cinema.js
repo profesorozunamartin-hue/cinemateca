@@ -117,7 +117,7 @@
     url.searchParams.set('playsinline','1');
     url.searchParams.set('enablejsapi','1');
     url.searchParams.set('origin',location.origin);
-    frame.src=url.href;frame.title='Metadatos de episodios';
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');frame.src=url.href;frame.title='Metadatos de episodios';
     frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
     frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.style.cssText='position:absolute;width:200px;height:200px;left:-10000px;top:0;pointer-events:none;border:0;';
@@ -147,7 +147,7 @@
     generation++;ready=false;if(player){try{player.destroy()}catch(_){}player=null}
     const frame=document.createElement('iframe'),url=new URL(individual?'https://www.youtube.com/embed/'+id:'https://www.youtube.com/embed/videoseries');
     if(!individual){url.searchParams.set('list',series.playlistId);url.searchParams.set('index',String(i))}
-    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');if(individual&&offset>0)url.searchParams.set('start',String(Math.floor(offset)));frame.src=url.href;frame.title=series.title+' · Episodio '+(i+1);
+    url.searchParams.set('autoplay','1');url.searchParams.set('playsinline','1');if(individual&&offset>0)url.searchParams.set('start',String(Math.floor(offset)));frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');frame.src=url.href;frame.title=series.title+' · Episodio '+(i+1);
     frame.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const trackable=individual&&Boolean(continuity?.prepare(frame));if(!individual&&continuity)continuity.prepareList(frame);
     continuity?.ownFullscreen(frame);if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,seriesPoster);else screen.replaceChildren(frame);
