@@ -385,15 +385,16 @@
  let screen=null,media=null,banner=null,timer=0,queued=false,initialShown=false,visibleUntil=0;
  const contacts=new Set();
  const mobile=Boolean(window.CineMATEContinuity?.phoneBrowser);
- let activationPoll=0,activationSeen=false,deliveryState=null;
+ let activationFrame=0,activationSeen=false,deliveryState=null;
  function browserActive(){return mobile&&media?.tagName==='IFRAME'&&media.isConnected&&!document.hidden&&navigator.userActivation?.isActive===true}
  function sampleBrowserActivation(){
   const active=Boolean(browserActive());
   if(active&&!activationSeen&&!covered())show();
   activationSeen=active&&!covered();
  }
- function startBrowserActivation(){if(mobile&&media?.tagName==='IFRAME'&&navigator.userActivation){sampleBrowserActivation();activationPoll=setInterval(sampleBrowserActivation,100)}}
- function stopBrowserActivation(){clearInterval(activationPoll);activationPoll=0;activationSeen=false;deliveryState=null}
+ function activationTick(){activationFrame=0;if(!mobile||media?.tagName!=='IFRAME'||!media.isConnected)return;sampleBrowserActivation();activationFrame=requestAnimationFrame(activationTick)}
+ function startBrowserActivation(){if(mobile&&media?.tagName==='IFRAME'&&navigator.userActivation){sampleBrowserActivation();activationFrame=requestAnimationFrame(activationTick)}}
+ function stopBrowserActivation(){cancelAnimationFrame(activationFrame);activationFrame=0;activationSeen=false;deliveryState=null}
  function covered(){return !!screen?.querySelector(':scope > .player-cover:not(.player-cover-fading):not(.cm-episode-mask),:scope > .cm-episode-mask:not(.cm-episode-mask-leaving)')}
  function initial(){if(!initialShown&&screen&&banner&&!covered()){initialShown=true;show()}}
  function hide(){clearTimeout(timer);timer=0;visibleUntil=0;banner?.classList.remove('is-visible')}
@@ -479,11 +480,11 @@
   for(const event of ['pointerup','focusin','click','input','change'])document.addEventListener(event,e=>{if(inside(e))show()},opts);
   window.addEventListener('pagehide',()=>{contacts.clear();hide()});
  }
- document.addEventListener('pointerdown',()=>{if(screen)show()},{passive:true});
+ document.addEventListener('pointerdown',()=>{if(screen)show()},{passive:true,capture:true});
  document.addEventListener('cinemate:playeractivity',e=>{if(e.target===screen&&e.detail?.media===media)show()});
  document.addEventListener('cinemate:mobileactivity',e=>{if(e.target===screen)show()});
  document.addEventListener('keydown',e=>{if(screen&&[' ','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','k','j','l','m','f'].includes(e.key)&&!e.target?.matches?.('input,textarea,select,[contenteditable]'))show()},{passive:true});
- window.addEventListener('blur',()=>{if(mobile&&contacts.size){contacts.clear();show()}setTimeout(()=>{if(media?.tagName==='IFRAME'&&document.activeElement===media&&!document.hidden)show()},0)});
+ window.addEventListener('blur',()=>{if(mobile&&contacts.size){contacts.clear();show()}const focusedFrame=()=>{if(media?.tagName==='IFRAME'&&document.activeElement===media&&!document.hidden){show();return true}return false};if(!focusedFrame()){queueMicrotask(()=>{if(!focusedFrame())requestAnimationFrame(focusedFrame)})}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){contacts.clear();activationSeen=false;hide()}else if(mobile)sampleBrowserActivation()});
  document.addEventListener('cinemate:viewportchange',e=>{if(e.target===screen)show()});
  function viewportChange(){if(screen)show()}
