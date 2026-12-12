@@ -787,6 +787,16 @@
       "channel": "UCpLn1y1GI2FFEZy-UuwEWpA",
       "official": "https://www.youtube.com/watch?v=6ar36EeFidI",
       "language": "Español"
+    },
+    {
+      "id": "caso-cerrado",
+      "name": "Caso Cerrado",
+      "short": "CASO CERRADO",
+      "category": "Entretenimiento",
+      "country": "Estados Unidos",
+      "video": "CG7UYN5OrQA",
+      "official": "https://www.youtube.com/watch?v=CG7UYN5OrQA",
+      "language": "Español"
     }
   ]
 }
