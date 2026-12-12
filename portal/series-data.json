@@ -59425,6 +59425,256 @@
           "episode": 19
         }
       ]
+    },
+    {
+      "slug": "el-gran-heroe-americano-1981-temporada-1",
+      "title": "El gran héroe americano — Temporada 1",
+      "year": 1981,
+      "genre": "Acción · Aventura · Comedia · Ciencia ficción",
+      "publisher": "ABC / Stephen J. Cannell Productions",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://image.tmdb.org/t/p/original/4rbLo2h6Xwqf1A0V3ElFxZe55Vb.jpg",
+      "synopsis": "Ralph Hinkley, un profesor de secundaria, recibe de unos extraterrestres un traje que le concede poderes extraordinarios. Tras perder el manual de instrucciones, debe aprender a utilizarlos con ayuda del agente del FBI Bill Maxwell y su pareja, Pam Davidson.",
+      "season": 1,
+      "count": 6,
+      "totalEpisodes": 8,
+      "episodes": [
+        {
+          "id": "1kjO5TMSzu0H9dyyXCMvVp_AmoBXU39nz",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Piloto"
+        },
+        {
+          "id": "1E8CbuXTnHyIXkTayNpTfM-tJz2XYMTqI",
+          "sourceSeason": 1,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · El coche trampa"
+        },
+        {
+          "id": "1LlQHI9i6f9_QxaCJrSDU6RfyhhuZITTp",
+          "sourceSeason": 1,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4 · Exceso de vanidad"
+        },
+        {
+          "id": "1_3-xRFi-zbDjBXpSlj3QwzFuUjEzzLnV",
+          "sourceSeason": 1,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6 · Héroes siempre han sido vaqueros"
+        },
+        {
+          "id": "1Q2rgYIHjOPrSA0YEp8OKl9bcWLoblMz_",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7 · El incendiario"
+        },
+        {
+          "id": "1gkNpfQ9Zm6RYAI6CzW3b0q3pLoCDurcG",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · El mejor panorama sobre la mesa"
+        }
+      ]
+    },
+    {
+      "slug": "el-gran-heroe-americano-1981-temporada-2",
+      "title": "El gran héroe americano — Temporada 2",
+      "year": 1981,
+      "genre": "Acción · Aventura · Comedia · Ciencia ficción",
+      "publisher": "ABC / Stephen J. Cannell Productions",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://image.tmdb.org/t/p/original/4rbLo2h6Xwqf1A0V3ElFxZe55Vb.jpg",
+      "synopsis": "Ralph Hinkley, un profesor de secundaria, recibe de unos extraterrestres un traje que le concede poderes extraordinarios. Tras perder el manual de instrucciones, debe aprender a utilizarlos con ayuda del agente del FBI Bill Maxwell y su pareja, Pam Davidson.",
+      "season": 2,
+      "count": 16,
+      "totalEpisodes": 22,
+      "episodes": [
+        {
+          "id": "19glqCNAqvaMK5_PU1Uhwt_lL47Q8nEnP",
+          "sourceSeason": 2,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Una Pelota a 320 Km por hora"
+        },
+        {
+          "id": "1qUj_sINxq104PAQynNnNuQ8htrtP4SCe",
+          "sourceSeason": 2,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Operacion Aguafiestas"
+        },
+        {
+          "id": "1jP_zcNrFJkQB4QDnZCyRIT4SaGtkPkxl",
+          "sourceSeason": 2,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3 · No Juegues con Jim"
+        },
+        {
+          "id": "1r1c48OgJKLNV21fg2hr1kpMPjrbYkYkO",
+          "sourceSeason": 2,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4 · Salvajes en Moto"
+        },
+        {
+          "id": "1q3VpBue9ltDMgmgGfWBRvQC2OoPfBXvr",
+          "sourceSeason": 2,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · Plaga"
+        },
+        {
+          "id": "1fK8qt10UXZRqTmMd8Q47HbZWDm7tkZxl",
+          "sourceSeason": 2,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · Tren Mortal"
+        },
+        {
+          "id": "1e_djVvStJs6KbQq7UEXhLMh1c0o8ub9a",
+          "sourceSeason": 2,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · Ahora ya lo Ves"
+        },
+        {
+          "id": "1zcG2haaK1v_dAbPka_Y1ofTmtz0yMOfE",
+          "sourceSeason": 2,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · Locura Oriental"
+        },
+        {
+          "id": "1odTKQAEqlmu2X5RjbXjk0Yh1ng_7r-oW",
+          "sourceSeason": 2,
+          "sourceNumber": 13,
+          "number": 13,
+          "title": "Episodio 13 · La Sacudida te Matara"
+        },
+        {
+          "id": "1OlDW2JXML_Js8V2Eqfn_K_Z5MOqX90WZ",
+          "sourceSeason": 2,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15 · El Diablo y el Profundo Mar Azul"
+        },
+        {
+          "id": "1xwtwWLr2Ph0Cnahwv0KNiTxG6GzyKvfi",
+          "sourceSeason": 2,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · Desde Aqui Colina Abajo"
+        },
+        {
+          "id": "1Qnb2A2N8ADt-fkYnzxIZI5UV1xoa8zBN",
+          "sourceSeason": 2,
+          "sourceNumber": 17,
+          "number": 17,
+          "title": "Episodio 17 · Sueños"
+        },
+        {
+          "id": "1O72pN_iNEclc-R9hqB6NkQu1nuQKBotB",
+          "sourceSeason": 2,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18 · No Tenemos Facturas"
+        },
+        {
+          "id": "1-xM1oj6C1ha3GY8F1Xsp7z9waOqgzQiE",
+          "sourceSeason": 2,
+          "sourceNumber": 19,
+          "number": 19,
+          "title": "Episodio 19 · El Buen Samaritano"
+        },
+        {
+          "id": "1zwNQV8yHKU_bkzGnER5fRdfmFUtYNBOa",
+          "sourceSeason": 2,
+          "sourceNumber": 21,
+          "number": 21,
+          "title": "Episodio 21 · Quien Liga En America"
+        },
+        {
+          "id": "1807jMWLIAkU_fjQLap5HQBq8LBIFJRYF",
+          "sourceSeason": 2,
+          "sourceNumber": 22,
+          "number": 22,
+          "title": "Episodio 22 · Olor A Lilas Sr Maxwell"
+        }
+      ]
+    },
+    {
+      "slug": "el-gran-heroe-americano-1981-temporada-3",
+      "title": "El gran héroe americano — Temporada 3",
+      "year": 1981,
+      "genre": "Acción · Aventura · Comedia · Ciencia ficción",
+      "publisher": "ABC / Stephen J. Cannell Productions",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://image.tmdb.org/t/p/original/4rbLo2h6Xwqf1A0V3ElFxZe55Vb.jpg",
+      "synopsis": "Ralph Hinkley, un profesor de secundaria, recibe de unos extraterrestres un traje que le concede poderes extraordinarios. Tras perder el manual de instrucciones, debe aprender a utilizarlos con ayuda del agente del FBI Bill Maxwell y su pareja, Pam Davidson.",
+      "season": 3,
+      "count": 6,
+      "totalEpisodes": 13,
+      "episodes": [
+        {
+          "id": "14-bmalXSYZVscCpQ-42pFTLWANLsnKGj",
+          "sourceSeason": 3,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · El Precio Exacto"
+        },
+        {
+          "id": "14Rq_qPuA04eU0LaptLaWIEaX44_bAYpH",
+          "sourceSeason": 3,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · 30 Segundos Sobre Pequeño Tokio"
+        },
+        {
+          "id": "1LU6a7mlw78vzXwaBt2GGu7BwNLnRGTFJ",
+          "sourceSeason": 3,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6 · Dragones Y Mazmorras"
+        },
+        {
+          "id": "1K84gpYkO7APhrZJ7m_iD4P3ba1dhng1Z",
+          "sourceSeason": 3,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · El Juego De Volverse A Casar"
+        },
+        {
+          "id": "1BhQlU7lUv4fxAdeVcwcPSuA7Ijv0X9kN",
+          "sourceSeason": 3,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · Vigilante Espacial"
+        },
+        {
+          "id": "16R3gar4Vzb77NSpm-tOpOfGA2s4HScbS",
+          "sourceSeason": 3,
+          "sourceNumber": 13,
+          "number": 13,
+          "title": "Episodio 13 · Vigilante Espacial"
+        }
+      ]
     }
   ]
 }
