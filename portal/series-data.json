@@ -52421,6 +52421,62 @@
           "title": "Capítulo 36"
         }
       ]
+    },
+    {
+      "slug": "power-rangers-alien-1996",
+      "title": "Power Rangers Alien",
+      "year": 1996,
+      "genre": "Acción · Aventura · Ciencia ficción · Infantil",
+      "publisher": "Fox Kids / Saban Entertainment",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 8,
+      "poster": "https://artworks.thetvdb.com/banners/series/394976/posters/601380c284cab.jpg",
+      "synopsis": "Los Rangers de Aquitar llegan a la Tierra para protegerla de Rita Repulsa y Lord Zedd, mientras los Power Rangers originales, convertidos en niños, buscan recuperar sus poderes.",
+      "episodes": [
+        {
+          "id": "1DXpSFqkcYlIfo8kOBgMhQ4oacw4y1YWx",
+          "number": 1,
+          "title": "Capítulo 1"
+        },
+        {
+          "id": "1GindDa5q6pNTXDBS9KONV_7GLWqYVCM2",
+          "number": 2,
+          "title": "Capítulo 2"
+        },
+        {
+          "id": "13wzNHIRyRGAQRf_p8LP_iF5ngdhrcAGk",
+          "number": 3,
+          "title": "Capítulo 3"
+        },
+        {
+          "id": "11VxlYjGP3lULI-bePFXiZRRviuqBo2lJ",
+          "number": 4,
+          "title": "Capítulo 4"
+        },
+        {
+          "id": "1GOjDRquU7xL3k7059xThjsHzRdQDAtPn",
+          "number": 5,
+          "title": "Capítulo 5"
+        },
+        {
+          "id": "1MevoRrUUKd440uCqGqdwXbt55FACCbPL",
+          "number": 6,
+          "title": "Capítulo 6"
+        },
+        {
+          "id": "1R3ruTV8zSHyEkmdG6XcOtIdi6ZGhQ8mZ",
+          "number": 7,
+          "title": "Capítulo 7"
+        },
+        {
+          "id": "1v3bYAlsSPDBnnyl1i9rCZexagwEDEnxC",
+          "number": 8,
+          "title": "Capítulo 8"
+        }
+      ]
     }
   ]
 }
