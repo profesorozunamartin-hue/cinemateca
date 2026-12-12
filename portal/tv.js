@@ -28,7 +28,7 @@ function placeCentralControls(){
  const target=document.querySelector('.tv-remote');
  if(guide.parentElement!==target)target.append(guide,expandButton);
 }
-function updateFriendsGraphics(){const active=selected.id==='friends-24-7'&&power&&playing&&Boolean(centralTitle);const bug=$('friendsChannelBug'),watch=$('friendsNowPlaying');if(!bug||!watch)return;bug.hidden=!active;watch.hidden=!active;if(active)$('friendsWatchTitle').textContent=centralTitle;}
+function updateFriendsGraphics(){const branded=selected.id==='friends-24-7'||selected.id==='escalofrios-24-7';const active=branded&&power&&playing&&Boolean(centralTitle);const bug=$('friendsChannelBug'),watch=$('friendsNowPlaying');if(!bug||!watch)return;bug.hidden=!active;watch.hidden=!active;if(active){const img=bug.querySelector('img'),logo='/'+selected.id+'-logo.svg';if(img&&img.getAttribute('src')!==logo)img.src=logo;if(img)img.alt=selected.name;$('friendsWatchTitle').textContent=centralTitle;}}
 function updateBar(){placeCentralControls();syncControls();updateFriendsGraphics();$('tvTitle').textContent=selected.name;$('tvMeta').textContent=[selected.country,selected.category,playing?'En reproducción':''].filter(Boolean).join(' · ');$('tvCoverTitle').textContent=selected.name;document.body.classList.toggle('central-selected',Boolean(selected.central));$('centralGuideToggle').hidden=!selected.central;if(!selected.central)$('centralGuide').hidden=true;if((selected.central||selected.driveLoop)&&centralTitle)$('tvMeta').textContent='Estás viendo: '+centralTitle;const bar=$('cmNowNext');if(bar){bar.hidden=!selected.central;$('cmNowTitle').textContent=centralTitle||'Sintonizando…';$('cmNextTitle').textContent=centralNext||'Consultando programación…';$('cmNextTime').textContent=centralNextTime?' · '+centralNextTime:'';if(!selected.central)$('cmDailyButton').setAttribute('aria-expanded','false')}}
 async function loadMetadata(){try{const r=await fetch('/tv-live.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)});if(r.ok){const l=await r.json();if(l?.channels&&typeof l.channels==='object')live=l.channels}}catch(_){}}
 loadMetadata();setInterval(loadMetadata,300000);
@@ -138,9 +138,9 @@ async function linearPlay(c,token){
 // Drive previews are opaque cross-origin players. Rotate scheduled blocks locally.
 const driveLoops=new Map();
 function driveSlot(state,now){
- const epoch=Date.UTC(2026,0,1,3),size=state.queue.length,duration=state.slotMinutes*60000,cycle=size*duration;
- const elapsed=((now-epoch)%cycle+cycle)%cycle,index=Math.floor(elapsed/duration),offsetMs=elapsed-index*duration;
- return {ep:state.queue[index],index,start:now-offsetMs,end:now-offsetMs+duration,offset:Math.floor(offsetMs/1000)};
+ const epoch=Date.UTC(2026,0,1,3),durations=state.queue.map(ep=>(Number.isFinite(ep.slotMinutes)&&ep.slotMinutes>=1&&ep.slotMinutes<=180?ep.slotMinutes:state.slotMinutes)*60000),cycle=durations.reduce((a,b)=>a+b,0);
+ let offsetMs=((now-epoch)%cycle+cycle)%cycle,index=0;while(index<durations.length-1&&offsetMs>=durations[index]){offsetMs-=durations[index];index++;}
+ return {ep:state.queue[index],index,start:now-offsetMs,end:now-offsetMs+durations[index],offset:Math.floor(offsetMs/1000)};
 }
 const driveNow=state=>Date.now()+state.clockDelta;
 async function driveLoopPlay(c,token){
@@ -170,6 +170,7 @@ async function driveLoopPlay(c,token){
     state.activeEnd=slot.end;
     centralTitle=state.title+' · T'+ep.season+' E'+String(ep.episode).padStart(2,'0')+(ep.language==='Subtitulado'?' · Subtitulado':'');
     if(c.id==='friends-24-7'&&ep.title){const name=String(ep.title).replace(/^Episodio\s+\d+\s*·\s*/i,'').trim();if(name)centralTitle+=' · '+name;}
+    if(c.id==='escalofrios-24-7'){centralTitle=state.title+' · '+ep.title;}
     const frame=el('iframe');frame.title=centralTitle;
     frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     const url=new URL('https://drive.google.com/file/d/'+encodeURIComponent(ep.id)+'/preview');
