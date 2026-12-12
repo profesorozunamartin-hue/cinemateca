@@ -177,8 +177,8 @@
    if(!prev)return;
    const elapsed=Math.max(0,(now-prev.now)/1000),delta=time-prev.time;
    const changed=(a,b)=>a!==undefined&&b!==undefined&&a!==b;
-   const sought=Number.isFinite(delta)&&elapsed<3&&((state===2&&prev.state===2&&Math.abs(delta)>.35)||(state===1&&prev.state===1&&(delta<-.5||delta>elapsed*Math.max(1,Number(rate)||1)+1.5)));
-   if(sought||changed(volume,prev.volume)||changed(muted,prev.muted)||changed(rate,prev.rate)||(quality&&prev.quality&&quality!==prev.quality))activity();
+   const sought=Number.isFinite(delta)&&elapsed<3&&((state===2&&prev.state===2&&Math.abs(delta)>.35)||(state===1&&prev.state===1&&(delta<-.5||delta>elapsed*Math.max(1,Number(rate)||1)+(phoneBrowser?0.85:1.5))));
+   if(sought||(phoneBrowser&&state!==prev.state&&[1,2].includes(state)&&[1,2].includes(prev.state))||changed(volume,prev.volume)||changed(muted,prev.muted)||changed(rate,prev.rate)||(quality&&prev.quality&&quality!==prev.quality))activity();
   }
   function tick(target){
    if(!alive||ended||!media.isConnected)return;
@@ -383,18 +383,19 @@
  document.head.append(style);
  const selector='#player:not([hidden]) #screen,.collection-screen:not([hidden])';
  let screen=null,media=null,banner=null,timer=0,queued=false,initialShown=false,visibleUntil=0;
+ const contacts=new Set();
+ const mobile=Boolean(window.CineMATEContinuity?.phoneBrowser);
  function covered(){return !!screen?.querySelector(':scope > .player-cover:not(.player-cover-fading):not(.cm-episode-mask),:scope > .cm-episode-mask:not(.cm-episode-mask-leaving)')}
  function initial(){if(!initialShown&&screen&&banner&&!covered()){initialShown=true;show()}}
  function hide(){clearTimeout(timer);timer=0;visibleUntil=0;banner?.classList.remove('is-visible')}
- function expire(){timer=0;const remaining=visibleUntil-Date.now();if(remaining>0){timer=setTimeout(expire,remaining);return}hide()}
+ function expire(){timer=0;if(mobile&&contacts.size&&screen?.isConnected&&!document.hidden){timer=setTimeout(expire,250);return}const remaining=visibleUntil-Date.now();if(remaining>0){timer=setTimeout(expire,remaining);return}hide()}
  function show(){
   if(!screen?.isConnected||!media?.isConnected||!banner?.isConnected||screen.closest('[hidden]')||document.hidden)return;
   if(covered())return;
   banner.classList.add('is-visible');visibleUntil=Date.now()+5000;if(!timer)timer=setTimeout(expire,5000);
  }
- const mobile=Boolean(window.CineMATEContinuity?.phoneBrowser);
  const mediaActivityEvents=['pointerenter','focus','play','pause','seeking','seeked','volumechange','ratechange',...(mobile?['pointerdown','pointerup','touchstart','touchend','click']:[])];
- function detach(){hide();for(const event of mediaActivityEvents)media?.removeEventListener(event,show);screen?.removeEventListener('pointerenter',show);banner?.remove();screen=media=banner=null;initialShown=false}
+ function detach(){contacts.clear();hide();for(const event of mediaActivityEvents)media?.removeEventListener(event,show);screen?.removeEventListener('pointerenter',show);banner?.remove();screen=media=banner=null;initialShown=false}
  function provider(m){try{return m.tagName==='IFRAME'&&['www.youtube.com','www.youtube-nocookie.com','youtube.com'].includes(new URL(m.src).hostname)?'youtube':'other'}catch(_){return 'other'}}
  function sync(){
   queued=false;
@@ -425,13 +426,26 @@
  function schedule(){if(!queued){queued=true;queueMicrotask(sync)}}
  new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.attributeName!=='class'||r.target.matches('.player-cover,.cm-episode-mask')))schedule()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','src','class']});
  document.addEventListener('pointermove',e=>{if(screen&&(e.pointerType==='mouse'||(mobile&&screen.contains(e.target))))show()},{passive:true});
- if(mobile)for(const event of ['touchstart','touchmove','touchend','pointerup','focusin'])document.addEventListener(event,e=>{if(screen?.contains(e.target))show()},{passive:true,capture:true});
+ if(mobile){
+  const opts={passive:true,capture:true};
+  const inside=e=>Boolean(screen?.contains(e.target)||screen?.closest('#player')?.contains(e.target));
+  // Native touch events, observed without preventing or intercepting playback controls.
+  const start=e=>{if(!inside(e))return;for(const t of e.changedTouches)contacts.add(t.identifier);show()};
+  const move=e=>{if(inside(e)||contacts.size)show()};
+  const end=e=>{let was=false;for(const t of e.changedTouches)if(contacts.delete(t.identifier))was=true;if(was||inside(e))show()};
+  document.addEventListener('touchstart',start,opts);
+  document.addEventListener('touchmove',move,opts);
+  document.addEventListener('touchend',end,opts);
+  document.addEventListener('touchcancel',end,opts);
+  for(const event of ['pointerup','focusin','click','input','change'])document.addEventListener(event,e=>{if(inside(e))show()},opts);
+  window.addEventListener('pagehide',()=>{contacts.clear();hide()});
+ }
  document.addEventListener('pointerdown',()=>{if(screen)show()},{passive:true});
  document.addEventListener('cinemate:playeractivity',e=>{if(e.target===screen&&e.detail?.media===media)show()});
  document.addEventListener('cinemate:mobileactivity',e=>{if(e.target===screen)show()});
  document.addEventListener('keydown',e=>{if(screen&&[' ','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','k','j','l','m','f'].includes(e.key)&&!e.target?.matches?.('input,textarea,select,[contenteditable]'))show()},{passive:true});
- window.addEventListener('blur',()=>setTimeout(()=>{if(media?.tagName==='IFRAME'&&document.activeElement===media&&!document.hidden)show()},0));
- document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
+ window.addEventListener('blur',()=>{if(mobile&&contacts.size){contacts.clear();show()}setTimeout(()=>{if(media?.tagName==='IFRAME'&&document.activeElement===media&&!document.hidden)show()},0)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){contacts.clear();hide()}});
  document.addEventListener('cinemate:viewportchange',e=>{if(e.target===screen)show()});
  function viewportChange(){if(screen)show()}
  document.addEventListener('fullscreenchange',viewportChange);
