@@ -446,6 +446,15 @@
       "logo": "https://cinemateca.pages.dev/el-zorro-1957-24-7-logo.svg"
     },
     {
+      "id": "el-increible-hulk-1977-24-7",
+      "name": "Hulk 24/7",
+      "short": "HULK",
+      "category": "Series y ficciones",
+      "country": "Estados Unidos",
+      "driveLoop": true,
+      "logo": "https://cinemateca.pages.dev/el-increible-hulk-1977-24-7-logo.svg"
+    },
+    {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "short": "Radio Mitr",

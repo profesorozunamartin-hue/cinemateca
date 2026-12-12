@@ -57923,6 +57923,589 @@
           "episode": 39
         }
       ]
+    },
+    {
+      "slug": "el-increible-hulk-1977-temporada-1",
+      "title": "El increíble Hulk (1977) — Temporada 1",
+      "year": 1977,
+      "genre": "Acción · Ciencia ficción · Drama · Aventura",
+      "publisher": "CBS / Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://image.tmdb.org/t/p/original/7EyaAHh6iSt5BZVaTUFvpmXz2Uc.jpg",
+      "synopsis": "El científico David Banner sufre una alteración tras exponerse a radiación gamma. Cuando pierde el control de sus emociones, se transforma en una poderosa criatura verde. Mientras busca una cura, viaja bajo identidades falsas y procura ayudar a quienes encuentra en su camino.",
+      "season": 1,
+      "count": 6,
+      "episodes": [
+        {
+          "id": "19i1QJnRXPTTKr48Q5h4yGABgeRk7kr-X",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Ronda Final"
+        },
+        {
+          "id": "1NjNzkJlYYjTOn6Ldf2-wv6urnM7RbUd3",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3 · De Culpa, Modelos y Asesinato"
+        },
+        {
+          "id": "1N635J8_9gEIQbkWW0Cl1OiZpQayN7PvL",
+          "sourceSeason": 1,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4 · Terror en Times Square"
+        },
+        {
+          "id": "1SS3t_PwIT7A8K-c8R0PJXBuYE3TdqeTE",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7 · Nunca da un Gorro de un Punto de Equilibrio"
+        },
+        {
+          "id": "120kc4ssshMW-RwR7rUjyCo0QyFM3fahF",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · Vida y Muerte"
+        },
+        {
+          "id": "147BX50PheQ9kn_r53CbzyiuaC-AMKOml",
+          "sourceSeason": 1,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · The Waterfront Story"
+        }
+      ]
+    },
+    {
+      "slug": "el-increible-hulk-1977-temporada-2",
+      "title": "El increíble Hulk (1977) — Temporada 2",
+      "year": 1977,
+      "genre": "Acción · Ciencia ficción · Drama · Aventura",
+      "publisher": "CBS / Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://image.tmdb.org/t/p/original/7EyaAHh6iSt5BZVaTUFvpmXz2Uc.jpg",
+      "synopsis": "El científico David Banner sufre una alteración tras exponerse a radiación gamma. Cuando pierde el control de sus emociones, se transforma en una poderosa criatura verde. Mientras busca una cura, viaja bajo identidades falsas y procura ayudar a quienes encuentra en su camino.",
+      "season": 2,
+      "count": 3,
+      "episodes": [
+        {
+          "id": "1WsHYTBiv1eonEZAhPd7OqLLebrQgAynY",
+          "sourceSeason": 2,
+          "sourceNumber": 5,
+          "number": 5,
+          "title": "Episodio 5 · El Fin del Arco Iris"
+        },
+        {
+          "id": "137z4LjyWsJWqR95KpyjpCn__3mXDtI8q",
+          "sourceSeason": 2,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · Pare las Prensas"
+        },
+        {
+          "id": "1umIi1cgybHzm7oYSdjgEYX6QR1cttx_V",
+          "sourceSeason": 2,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · Escape de Los Santo"
+        }
+      ]
+    },
+    {
+      "slug": "el-increible-hulk-1977-temporada-3",
+      "title": "El increíble Hulk (1977) — Temporada 3",
+      "year": 1977,
+      "genre": "Acción · Ciencia ficción · Drama · Aventura",
+      "publisher": "CBS / Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://image.tmdb.org/t/p/original/7EyaAHh6iSt5BZVaTUFvpmXz2Uc.jpg",
+      "synopsis": "El científico David Banner sufre una alteración tras exponerse a radiación gamma. Cuando pierde el control de sus emociones, se transforma en una poderosa criatura verde. Mientras busca una cura, viaja bajo identidades falsas y procura ayudar a quienes encuentra en su camino.",
+      "season": 3,
+      "count": 13,
+      "episodes": [
+        {
+          "id": "1o5Yvu_nksch_p4pB87gU7BGVAh_NwyZX",
+          "sourceSeason": 3,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Metamorphosis"
+        },
+        {
+          "id": "1GROnJ6OMhQh6_neJ55vyVmPfbBCqDoxl",
+          "sourceSeason": 3,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Rabia Ciega"
+        },
+        {
+          "id": "14se5xPPMKYrIj-Q-rx22uq6qTLYsoRTN",
+          "sourceSeason": 3,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7 · Detrás de la Rueda"
+        },
+        {
+          "id": "1Cmtc5a0bprleWCkswUfkF8C3fjMrme3U",
+          "sourceSeason": 3,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · Regreso a Casa"
+        },
+        {
+          "id": "1ydFjwubAvn1aV2FRnMpOYWiQqGrrIvMa",
+          "sourceSeason": 3,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · La Trampa"
+        },
+        {
+          "id": "1LckKMkrdptV5fAvhZZ5XotftR9AbiDOt",
+          "sourceSeason": 3,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · Babalao"
+        },
+        {
+          "id": "1qVpXmOjAWdmoSyolTe_zZy10WiuMuSRt",
+          "sourceSeason": 3,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · Noche de Cautividad"
+        },
+        {
+          "id": "16S5UZhyyBBFG_dqLvyeKJhjtCU4xF2_Q",
+          "sourceSeason": 3,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14 · Atracción Secundaria"
+        },
+        {
+          "id": "1nr8DPEkLQvvtXJOq64LePy460B036r-S",
+          "sourceSeason": 3,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15 · Long Run Home"
+        },
+        {
+          "id": "1TapS-ZLaBx1eNVOC0QoA2Ay-r_XHiryI",
+          "sourceSeason": 3,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · Falling Angels"
+        },
+        {
+          "id": "1JFqA2LcmgVCWoAeTzAmHrhq7DGjuUehC",
+          "sourceSeason": 3,
+          "sourceNumber": 17,
+          "number": 17,
+          "title": "Episodio 17 · La Lotería"
+        },
+        {
+          "id": "1v_V5G5Tec6Vt3bUZuhzgU9PeIc3eJ-36",
+          "sourceSeason": 3,
+          "sourceNumber": 21,
+          "number": 21,
+          "title": "Episodio 21 · Equinoccio"
+        },
+        {
+          "id": "19ihXQatCFdp-sB3gJluew5_HYZkp-wd9",
+          "sourceSeason": 3,
+          "sourceNumber": 22,
+          "number": 22,
+          "title": "Episodio 22 · Nueve Horas"
+        }
+      ]
+    },
+    {
+      "slug": "el-increible-hulk-1977-temporada-4",
+      "title": "El increíble Hulk (1977) — Temporada 4",
+      "year": 1977,
+      "genre": "Acción · Ciencia ficción · Drama · Aventura",
+      "publisher": "CBS / Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://image.tmdb.org/t/p/original/7EyaAHh6iSt5BZVaTUFvpmXz2Uc.jpg",
+      "synopsis": "El científico David Banner sufre una alteración tras exponerse a radiación gamma. Cuando pierde el control de sus emociones, se transforma en una poderosa criatura verde. Mientras busca una cura, viaja bajo identidades falsas y procura ayudar a quienes encuentra en su camino.",
+      "season": 4,
+      "count": 7,
+      "episodes": [
+        {
+          "id": "1P9A-Ju4Ca4xZtI9WeBqm01HmphtQuv_z",
+          "sourceSeason": 4,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Prometheus Parte 2"
+        },
+        {
+          "id": "1Uj4yqoTu1kLQ2YNT3Ue2Sle-l7VWXdon",
+          "sourceSeason": 4,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · Rey de la Playa"
+        },
+        {
+          "id": "1G7BYIbL1bwZwQGd-Ng_ecx7-4DHJFl47",
+          "sourceSeason": 4,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · Museo de Cera"
+        },
+        {
+          "id": "13GzP197ebgDKdqlaaq_AjC_M893nzVW2",
+          "sourceSeason": 4,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14 · La Dura Será la Caída"
+        },
+        {
+          "id": "1lTECob7aTcMMx2rNEalLAP7aYKr_IYSj",
+          "sourceSeason": 4,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15 · Entrevista con el Hulk"
+        },
+        {
+          "id": "1d96jX0MAN78fC6_CHSuQvQ2AJsp_gLky",
+          "sourceSeason": 4,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · Half Nelson"
+        },
+        {
+          "id": "187jo5lPQ1uKYtzDMh1kXmazkNz6WQbOt",
+          "sourceSeason": 4,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18 · Patrones"
+        }
+      ]
+    },
+    {
+      "slug": "el-increible-hulk-1977-temporada-5",
+      "title": "El increíble Hulk (1977) — Temporada 5",
+      "year": 1977,
+      "genre": "Acción · Ciencia ficción · Drama · Aventura",
+      "publisher": "CBS / Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://image.tmdb.org/t/p/original/7EyaAHh6iSt5BZVaTUFvpmXz2Uc.jpg",
+      "synopsis": "El científico David Banner sufre una alteración tras exponerse a radiación gamma. Cuando pierde el control de sus emociones, se transforma en una poderosa criatura verde. Mientras busca una cura, viaja bajo identidades falsas y procura ayudar a quienes encuentra en su camino.",
+      "season": 5,
+      "count": 1,
+      "episodes": [
+        {
+          "id": "1xOL70bilmyqdc5oDXz7DaGfVSBp7vI7L",
+          "sourceSeason": 5,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Dos Madrinas"
+        }
+      ]
+    },
+    {
+      "slug": "el-increible-hulk-1977-24-7-inventory",
+      "title": "El increíble Hulk (1977)",
+      "year": 1977,
+      "genre": "Acción · Ciencia ficción · Drama · Aventura",
+      "publisher": "CBS / Universal Television",
+      "country": "Estados Unidos",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "poster": "https://image.tmdb.org/t/p/original/7EyaAHh6iSt5BZVaTUFvpmXz2Uc.jpg",
+      "synopsis": "El científico David Banner sufre una alteración tras exponerse a radiación gamma. Cuando pierde el control de sus emociones, se transforma en una poderosa criatura verde. Mientras busca una cura, viaja bajo identidades falsas y procura ayudar a quienes encuentra en su camino.",
+      "count": 30,
+      "hidden": true,
+      "channel": "el-increible-hulk-1977-24-7",
+      "episodes": [
+        {
+          "id": "19i1QJnRXPTTKr48Q5h4yGABgeRk7kr-X",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Ronda Final",
+          "season": 1,
+          "episode": 1
+        },
+        {
+          "id": "1NjNzkJlYYjTOn6Ldf2-wv6urnM7RbUd3",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3 · De Culpa, Modelos y Asesinato",
+          "season": 1,
+          "episode": 3
+        },
+        {
+          "id": "1N635J8_9gEIQbkWW0Cl1OiZpQayN7PvL",
+          "sourceSeason": 1,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4 · Terror en Times Square",
+          "season": 1,
+          "episode": 4
+        },
+        {
+          "id": "1SS3t_PwIT7A8K-c8R0PJXBuYE3TdqeTE",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7 · Nunca da un Gorro de un Punto de Equilibrio",
+          "season": 1,
+          "episode": 7
+        },
+        {
+          "id": "120kc4ssshMW-RwR7rUjyCo0QyFM3fahF",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · Vida y Muerte",
+          "season": 1,
+          "episode": 8
+        },
+        {
+          "id": "147BX50PheQ9kn_r53CbzyiuaC-AMKOml",
+          "sourceSeason": 1,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · The Waterfront Story",
+          "season": 1,
+          "episode": 10
+        },
+        {
+          "id": "1WsHYTBiv1eonEZAhPd7OqLLebrQgAynY",
+          "sourceSeason": 2,
+          "sourceNumber": 5,
+          "number": 5,
+          "title": "Episodio 5 · El Fin del Arco Iris",
+          "season": 2,
+          "episode": 5
+        },
+        {
+          "id": "137z4LjyWsJWqR95KpyjpCn__3mXDtI8q",
+          "sourceSeason": 2,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · Pare las Prensas",
+          "season": 2,
+          "episode": 10
+        },
+        {
+          "id": "1umIi1cgybHzm7oYSdjgEYX6QR1cttx_V",
+          "sourceSeason": 2,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · Escape de Los Santo",
+          "season": 2,
+          "episode": 11
+        },
+        {
+          "id": "1o5Yvu_nksch_p4pB87gU7BGVAh_NwyZX",
+          "sourceSeason": 3,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · Metamorphosis",
+          "season": 3,
+          "episode": 1
+        },
+        {
+          "id": "1GROnJ6OMhQh6_neJ55vyVmPfbBCqDoxl",
+          "sourceSeason": 3,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Rabia Ciega",
+          "season": 3,
+          "episode": 2
+        },
+        {
+          "id": "14se5xPPMKYrIj-Q-rx22uq6qTLYsoRTN",
+          "sourceSeason": 3,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7 · Detrás de la Rueda",
+          "season": 3,
+          "episode": 7
+        },
+        {
+          "id": "1Cmtc5a0bprleWCkswUfkF8C3fjMrme3U",
+          "sourceSeason": 3,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · Regreso a Casa",
+          "season": 3,
+          "episode": 8
+        },
+        {
+          "id": "1ydFjwubAvn1aV2FRnMpOYWiQqGrrIvMa",
+          "sourceSeason": 3,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · La Trampa",
+          "season": 3,
+          "episode": 9
+        },
+        {
+          "id": "1LckKMkrdptV5fAvhZZ5XotftR9AbiDOt",
+          "sourceSeason": 3,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · Babalao",
+          "season": 3,
+          "episode": 10
+        },
+        {
+          "id": "1qVpXmOjAWdmoSyolTe_zZy10WiuMuSRt",
+          "sourceSeason": 3,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · Noche de Cautividad",
+          "season": 3,
+          "episode": 11
+        },
+        {
+          "id": "16S5UZhyyBBFG_dqLvyeKJhjtCU4xF2_Q",
+          "sourceSeason": 3,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14 · Atracción Secundaria",
+          "season": 3,
+          "episode": 14
+        },
+        {
+          "id": "1nr8DPEkLQvvtXJOq64LePy460B036r-S",
+          "sourceSeason": 3,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15 · Long Run Home",
+          "season": 3,
+          "episode": 15
+        },
+        {
+          "id": "1TapS-ZLaBx1eNVOC0QoA2Ay-r_XHiryI",
+          "sourceSeason": 3,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · Falling Angels",
+          "season": 3,
+          "episode": 16
+        },
+        {
+          "id": "1JFqA2LcmgVCWoAeTzAmHrhq7DGjuUehC",
+          "sourceSeason": 3,
+          "sourceNumber": 17,
+          "number": 17,
+          "title": "Episodio 17 · La Lotería",
+          "season": 3,
+          "episode": 17
+        },
+        {
+          "id": "1v_V5G5Tec6Vt3bUZuhzgU9PeIc3eJ-36",
+          "sourceSeason": 3,
+          "sourceNumber": 21,
+          "number": 21,
+          "title": "Episodio 21 · Equinoccio",
+          "season": 3,
+          "episode": 21
+        },
+        {
+          "id": "19ihXQatCFdp-sB3gJluew5_HYZkp-wd9",
+          "sourceSeason": 3,
+          "sourceNumber": 22,
+          "number": 22,
+          "title": "Episodio 22 · Nueve Horas",
+          "season": 3,
+          "episode": 22
+        },
+        {
+          "id": "1P9A-Ju4Ca4xZtI9WeBqm01HmphtQuv_z",
+          "sourceSeason": 4,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Prometheus Parte 2",
+          "season": 4,
+          "episode": 2
+        },
+        {
+          "id": "1Uj4yqoTu1kLQ2YNT3Ue2Sle-l7VWXdon",
+          "sourceSeason": 4,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · Rey de la Playa",
+          "season": 4,
+          "episode": 9
+        },
+        {
+          "id": "1G7BYIbL1bwZwQGd-Ng_ecx7-4DHJFl47",
+          "sourceSeason": 4,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · Museo de Cera",
+          "season": 4,
+          "episode": 10
+        },
+        {
+          "id": "13GzP197ebgDKdqlaaq_AjC_M893nzVW2",
+          "sourceSeason": 4,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14 · La Dura Será la Caída",
+          "season": 4,
+          "episode": 14
+        },
+        {
+          "id": "1lTECob7aTcMMx2rNEalLAP7aYKr_IYSj",
+          "sourceSeason": 4,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15 · Entrevista con el Hulk",
+          "season": 4,
+          "episode": 15
+        },
+        {
+          "id": "1d96jX0MAN78fC6_CHSuQvQ2AJsp_gLky",
+          "sourceSeason": 4,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · Half Nelson",
+          "season": 4,
+          "episode": 16
+        },
+        {
+          "id": "187jo5lPQ1uKYtzDMh1kXmazkNz6WQbOt",
+          "sourceSeason": 4,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18 · Patrones",
+          "season": 4,
+          "episode": 18
+        },
+        {
+          "id": "1xOL70bilmyqdc5oDXz7DaGfVSBp7vI7L",
+          "sourceSeason": 5,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Dos Madrinas",
+          "season": 5,
+          "episode": 2
+        }
+      ]
     }
   ]
 }
