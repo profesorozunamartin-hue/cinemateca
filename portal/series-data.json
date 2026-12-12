@@ -56228,6 +56228,227 @@
           "number": 157
         }
       ]
+    },
+    {
+      "slug": "escalofrios-1995",
+      "title": "Escalofríos",
+      "year": 1995,
+      "genre": "Terror · Fantasía · Misterio · Juvenil",
+      "publisher": "YTV / Fox Kids",
+      "country": "Canadá",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "count": 29,
+      "poster": "https://image.tmdb.org/t/p/original/7lWdcYcoVigsbmFt8XTSg99fl9T.jpg",
+      "synopsis": "Adaptación de los relatos de R. L. Stine. Cada historia presenta a jóvenes que se enfrentan a sucesos sobrenaturales, criaturas misteriosas y objetos malditos.",
+      "episodes": [
+        {
+          "id": "1HMYxDgw_TO3nFQVsOxEVXZaxuFajUIaJ",
+          "sourceNumber": 1,
+          "sourceEndNumber": 2,
+          "language": "Español",
+          "number": 1,
+          "title": "Capítulo 1 · La Máscara encantada"
+        },
+        {
+          "id": "1UKd1f1oH6bYqfiAqOgu8suVYDEK4dl-S",
+          "sourceNumber": 3,
+          "language": "Español latino",
+          "number": 2,
+          "title": "Capítulo 2 · El Reloj Cucú"
+        },
+        {
+          "id": "15saMMnDyZCJd_-wcMH5RSk4O4IX-019l",
+          "sourceNumber": 4,
+          "language": "Español latino",
+          "number": 3,
+          "title": "Capítulo 3 · Terror en la biblioteca"
+        },
+        {
+          "id": "1oFP9DDXH_RKe5wIPcsE9TBq6QvzjbKVh",
+          "sourceNumber": 5,
+          "language": "Español latino",
+          "number": 4,
+          "title": "Capítulo 4 · Bienvenido al Campamento de las Pesadillas (Primera Parte)"
+        },
+        {
+          "id": "1fexQd4SppmP6tc6DqDLY7rXNlbEUwR3b",
+          "sourceNumber": 6,
+          "language": "Español latino",
+          "number": 5,
+          "title": "Capítulo 5 · Bienvenido al Campamento de las Pesadillas (Segunda Parte)"
+        },
+        {
+          "id": "1-bQO7bcNadvq7yJryV7S6nxeborY1puq",
+          "sourceNumber": 7,
+          "language": "Español latino",
+          "number": 6,
+          "title": "Capítulo 6 · El Fantasma del Auditorio"
+        },
+        {
+          "id": "18SPM1--PgAwrEV_59M8X_bcebVSNZRQO",
+          "sourceNumber": 8,
+          "language": "Español latino",
+          "number": 7,
+          "title": "Capítulo 7 · Las lecciones de piano pueden ser mortales"
+        },
+        {
+          "id": "1nyNjc4OSezvSCweBjy8f9NjiTL1IKsHv",
+          "sourceNumber": 9,
+          "language": "Español latino",
+          "number": 8,
+          "title": "Capítulo 8 · El regreso de la momia"
+        },
+        {
+          "id": "1OekVEUPxaqSE8piQ-utNXBMuQnRDBiKB",
+          "sourceNumber": 13,
+          "language": "Español latino",
+          "number": 9,
+          "title": "Capítulo 9 · Una Aventura Espeluznante"
+        },
+        {
+          "id": "1Bq_k5-3xX1sAXF0Hh9rWbwx3buVP6B4S",
+          "sourceNumber": 15,
+          "language": "Español latino",
+          "number": 10,
+          "title": "Capítulo 10 · Sonríe y Muere"
+        },
+        {
+          "id": "1MSu2b8Ex_d3_wl1jXKm5in1T2QOmTtlX",
+          "sourceNumber": 18,
+          "sourceEndNumber": 19,
+          "language": "Español latino",
+          "number": 11,
+          "title": "Capítulo 11 · El Lobo de Fever Swamp"
+        },
+        {
+          "id": "138LrgW-OvofLCLoINYSv5lKeDYWZ8pXT",
+          "sourceNumber": 20,
+          "language": "Español latino",
+          "number": 12,
+          "title": "Capítulo 12 · Ten cuidado con lo que deseas"
+        },
+        {
+          "id": "1dugDBbFBqzpG_3TeEWGB6CObqNjN7XA_",
+          "sourceNumber": 25,
+          "language": "Español latino",
+          "number": 13,
+          "title": "Capítulo 13 · Ven a Comer Lombrices"
+        },
+        {
+          "id": "1_EyIo-AfgIofKPyGt9aknatXs8mgetDI",
+          "sourceNumber": 26,
+          "language": "Español latino",
+          "number": 14,
+          "title": "Capítulo 14 · A Mi no me Asustas"
+        },
+        {
+          "id": "19E_GYEAQ9q_zCA-PzBJmPCubow0sQBUF",
+          "sourceNumber": 29,
+          "language": "Español latino",
+          "number": 15,
+          "title": "Capítulo 15 · El Ataque de las Calabazas"
+        },
+        {
+          "id": "1VGwk6S_8_6Xy84fqsFTtRirmZh7JvmJH",
+          "sourceNumber": 30,
+          "language": "Español",
+          "number": 16,
+          "title": "Capítulo 16 · La Máscara Encantada 2 (Primera Parte)"
+        },
+        {
+          "id": "1S-oywFK3MGYjHHQ0vfLeGM-BkS_kKTTQ",
+          "sourceNumber": 31,
+          "language": "Español",
+          "number": 17,
+          "title": "Capítulo 17 · La Máscara Encantada 2 (Segunda Parte)"
+        },
+        {
+          "id": "1AwlQ-OwqVIpNzS9CWmfk9u5JgSTIHFb_",
+          "sourceNumber": 32,
+          "language": "Español latino",
+          "number": 18,
+          "title": "Capítulo 18 · Hagámonos Invisibles"
+        },
+        {
+          "id": "1jLgo6MF2kxSqcMunO7XRDHQbtb6VjsMn",
+          "sourceNumber": 35,
+          "language": "Inglés subtitulado",
+          "number": 19,
+          "title": "Capítulo 19 · Más Sangre de Monstruo (subtitulado)"
+        },
+        {
+          "id": "1ibqzqkYBACHuePyYISaB86gfEaqSkqXx",
+          "sourceNumber": 38,
+          "language": "Español latino",
+          "number": 20,
+          "title": "Capítulo 20 · Llamando a todos los Reptiles"
+        },
+        {
+          "id": "1trfuEfbSyr14SMwNzVJzUA6cz8-QIh07",
+          "sourceNumber": 41,
+          "language": "Español latino",
+          "number": 21,
+          "title": "Capítulo 21 · No Despiertes a la Momia"
+        },
+        {
+          "id": "1IATKRP_IrOBJfff9W3QQVwNHhNxQF0US",
+          "sourceNumber": 45,
+          "language": "Español latino",
+          "number": 22,
+          "title": "Capítulo 22 · Susto en la Calle del Espanto"
+        },
+        {
+          "id": "1BKy9MzlT_xjA1r2__jfJoulAxODP7iFu",
+          "sourceNumber": 46,
+          "language": "Español",
+          "number": 23,
+          "title": "Capítulo 23 · Mi Mejor Amigo es Invisible"
+        },
+        {
+          "id": "1A6kxUyK3qNUEEk7g2updXcxoo0dZGkPc",
+          "sourceNumber": 47,
+          "language": "Español",
+          "number": 24,
+          "title": "Capítulo 24 · La casa del nunca retorno"
+        },
+        {
+          "id": "1u0z0bT4E9RPpQQrIz9XRSX6NwZH4CfB4",
+          "sourceNumber": 51,
+          "language": "Español latino",
+          "number": 25,
+          "title": "Capítulo 25 · El Aullido del Fantasma"
+        },
+        {
+          "id": "1IHNlrc84nRgPjHCAWYNbmaIm_QTMX1lG",
+          "sourceNumber": 54,
+          "language": "Español",
+          "number": 26,
+          "title": "Capítulo 26 · El Juego de la Casa Encantada"
+        },
+        {
+          "id": "1YQkuXcK6i0q9RAww--37lznfDkM3JcLD",
+          "sourceNumber": 60,
+          "language": "Español",
+          "number": 27,
+          "title": "Capítulo 27 · La novia del muñeco viviente"
+        },
+        {
+          "id": "174vSgjzbjhwiPjOSUYQedZEMPSlyndeK",
+          "sourceNumber": 61,
+          "language": "Español",
+          "number": 28,
+          "title": "Capítulo 28 · El bebé"
+        },
+        {
+          "id": "1l6-x2-5AhRODa5mB_-rILqS2ssDWwHMs",
+          "sourceNumber": 66,
+          "language": "Español latino",
+          "number": 29,
+          "title": "Capítulo 29 · La Mascota del Profesor"
+        }
+      ]
     }
   ]
 }
