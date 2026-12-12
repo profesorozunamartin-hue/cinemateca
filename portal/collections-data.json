@@ -10223,6 +10223,592 @@
       "synopsis": "Recorrido por instrumentos y tradiciones musicales de Colombia.",
       "dynamicPlaylist": true,
       "playlistZeroBased": true
+    },
+    {
+      "section": "infantil",
+      "slug": "spider-man-1994",
+      "title": "Spider-Man: la serie animada",
+      "network": "Marvel",
+      "year": 1994,
+      "genre": "Animación, Acción, Aventuras",
+      "count": 63,
+      "totalEpisodes": 65,
+      "seasonCount": 5,
+      "provider": "okru",
+      "directOk": true,
+      "source": "https://ok.ru/video/c4492714",
+      "poster": "https://www.lacartoons.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTUzLCJwdXIiOiJibG9iX2lkIn19--c89371ba520683d6206d0f90e02b38ef39042fb8/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fbGltaXQiOlsyMDAsMjAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--b29e961e82f80760954027a9cece82ac846ff518/90sSPIDEY.jpg",
+      "language": "Español latino",
+      "synopsis": "Peter Parker debe conciliar su vida cotidiana con la responsabilidad de proteger Nueva York como Spider-Man, mientras se enfrenta a algunos de los villanos más conocidos del universo Marvel.",
+      "episodes": [
+        {
+          "id": "2372213410474",
+          "number": 1,
+          "season": 1,
+          "episode": 1,
+          "title": "La noche del lagarto",
+          "seconds": 1158,
+          "minutes": 19
+        },
+        {
+          "id": "2372213344938",
+          "number": 2,
+          "season": 1,
+          "episode": 2,
+          "title": "El mata arañas",
+          "seconds": 1205,
+          "minutes": 20
+        },
+        {
+          "id": "2372212886186",
+          "number": 3,
+          "season": 1,
+          "episode": 3,
+          "title": "El regreso del mata arañas",
+          "seconds": 1204,
+          "minutes": 20
+        },
+        {
+          "id": "2372213279402",
+          "number": 4,
+          "season": 1,
+          "episode": 4,
+          "title": "Las travesuras de Misterio",
+          "seconds": 1163,
+          "minutes": 19
+        },
+        {
+          "id": "2372212820650",
+          "number": 5,
+          "season": 1,
+          "episode": 5,
+          "title": "El Doctor Pulpo",
+          "seconds": 1196,
+          "minutes": 20
+        },
+        {
+          "id": "2372213541546",
+          "number": 6,
+          "season": 1,
+          "episode": 6,
+          "title": "El aguijón del Escorpión",
+          "seconds": 1236,
+          "minutes": 21
+        },
+        {
+          "id": "2372212755114",
+          "number": 7,
+          "season": 1,
+          "episode": 7,
+          "title": "El disfraz del alien. Parte I",
+          "seconds": 1224,
+          "minutes": 20
+        },
+        {
+          "id": "2372213017258",
+          "number": 8,
+          "season": 1,
+          "episode": 8,
+          "title": "El disfraz del alien. Parte II",
+          "seconds": 1196,
+          "minutes": 20
+        },
+        {
+          "id": "2372212951722",
+          "number": 9,
+          "season": 1,
+          "episode": 9,
+          "title": "El disfraz del alien. Parte III",
+          "seconds": 1198,
+          "minutes": 20
+        },
+        {
+          "id": "2372213213866",
+          "number": 10,
+          "season": 1,
+          "episode": 10,
+          "title": "Kraven el Cazador",
+          "seconds": 1141,
+          "minutes": 19
+        },
+        {
+          "id": "2372213476010",
+          "number": 11,
+          "season": 1,
+          "episode": 11,
+          "title": "El Duende Verde. Parte I",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2372213148330",
+          "number": 12,
+          "season": 1,
+          "episode": 12,
+          "title": "El Duende Verde. Parte II",
+          "seconds": 1224,
+          "minutes": 20
+        },
+        {
+          "id": "2372213082794",
+          "number": 13,
+          "season": 1,
+          "episode": 13,
+          "title": "El día del Camaleón",
+          "seconds": 1193,
+          "minutes": 20
+        },
+        {
+          "id": "2372232874666",
+          "number": 14,
+          "season": 2,
+          "episode": 1,
+          "title": "Los seis villanos. Parte I",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2372232940202",
+          "number": 15,
+          "season": 2,
+          "episode": 2,
+          "title": "Los seis villanos. Parte II",
+          "seconds": 1191,
+          "minutes": 20
+        },
+        {
+          "id": "2372233005738",
+          "number": 16,
+          "season": 2,
+          "episode": 3,
+          "title": "Hydro-Man",
+          "seconds": 1190,
+          "minutes": 20
+        },
+        {
+          "id": "2372233530026",
+          "number": 17,
+          "season": 2,
+          "episode": 4,
+          "title": "La agenda mutante",
+          "seconds": 1152,
+          "minutes": 19
+        },
+        {
+          "id": "2372233202346",
+          "number": 18,
+          "season": 2,
+          "episode": 5,
+          "title": "La venganza de los mutantes",
+          "seconds": 1218,
+          "minutes": 20
+        },
+        {
+          "id": "2372233136810",
+          "number": 19,
+          "season": 2,
+          "episode": 6,
+          "title": "Morbius",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2372233071274",
+          "number": 20,
+          "season": 2,
+          "episode": 7,
+          "title": "La entrada de Punisher",
+          "seconds": 1220,
+          "minutes": 20
+        },
+        {
+          "id": "2372233333418",
+          "number": 21,
+          "season": 2,
+          "episode": 8,
+          "title": "Duelo de cazadores",
+          "seconds": 1223,
+          "minutes": 20
+        },
+        {
+          "id": "2372232678058",
+          "number": 22,
+          "season": 2,
+          "episode": 9,
+          "title": "Blade, el cazador de vampiros",
+          "seconds": 1199,
+          "minutes": 20
+        },
+        {
+          "id": "2372233464490",
+          "number": 23,
+          "season": 2,
+          "episode": 10,
+          "title": "El vampiro inmortal",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2372232809130",
+          "number": 24,
+          "season": 2,
+          "episode": 11,
+          "title": "La estela del tiempo",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2372233267882",
+          "number": 25,
+          "season": 2,
+          "episode": 12,
+          "title": "Estragos de tiempo",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2372232743594",
+          "number": 26,
+          "season": 2,
+          "episode": 13,
+          "title": "El grito del Buitre",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2372233398954",
+          "number": 27,
+          "season": 2,
+          "episode": 14,
+          "title": "La pesadilla final",
+          "seconds": 1217,
+          "minutes": 20
+        },
+        {
+          "id": "2379581622954",
+          "number": 28,
+          "season": 3,
+          "episode": 1,
+          "title": "El Doctor Strange",
+          "seconds": 1196,
+          "minutes": 20
+        },
+        {
+          "id": "2379581426346",
+          "number": 29,
+          "season": 3,
+          "episode": 2,
+          "title": "Pide un deseo",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2379581557418",
+          "number": 30,
+          "season": 3,
+          "episode": 3,
+          "title": "El ataque de Octobot",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2379581885098",
+          "number": 31,
+          "season": 3,
+          "episode": 4,
+          "title": "El Duende Verde",
+          "seconds": 1220,
+          "minutes": 20
+        },
+        {
+          "id": "2379581950634",
+          "number": 32,
+          "season": 3,
+          "episode": 5,
+          "title": "Ladrones motorizados",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2379581688490",
+          "number": 33,
+          "season": 3,
+          "episode": 6,
+          "title": "Inculpado",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2379581754026",
+          "number": 34,
+          "season": 3,
+          "episode": 7,
+          "title": "Un hombre sin miedo",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2379581819562",
+          "number": 35,
+          "season": 3,
+          "episode": 8,
+          "title": "El gran asesino",
+          "seconds": 1223,
+          "minutes": 20
+        },
+        {
+          "id": "2379582016170",
+          "number": 36,
+          "season": 3,
+          "episode": 9,
+          "title": "Tombstone regresa",
+          "seconds": 1220,
+          "minutes": 20
+        },
+        {
+          "id": "2379582147242",
+          "number": 38,
+          "season": 3,
+          "episode": 11,
+          "title": "Carnage",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2379582212778",
+          "number": 39,
+          "season": 3,
+          "episode": 12,
+          "title": "La Mancha",
+          "seconds": 1183,
+          "minutes": 20
+        },
+        {
+          "id": "2379581491882",
+          "number": 40,
+          "season": 3,
+          "episode": 13,
+          "title": "La guerra del Duende",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2379582081706",
+          "number": 41,
+          "season": 3,
+          "episode": 14,
+          "title": "Cambio de vista",
+          "seconds": 1224,
+          "minutes": 20
+        },
+        {
+          "id": "2381243222698",
+          "number": 42,
+          "season": 4,
+          "episode": 1,
+          "title": "Culpable",
+          "seconds": 1194,
+          "minutes": 20
+        },
+        {
+          "id": "2381243484842",
+          "number": 44,
+          "season": 4,
+          "episode": 3,
+          "title": "La Gata Negra",
+          "seconds": 1220,
+          "minutes": 20
+        },
+        {
+          "id": "2381243353770",
+          "number": 45,
+          "season": 4,
+          "episode": 4,
+          "title": "El regreso de Kraven",
+          "seconds": 1197,
+          "minutes": 20
+        },
+        {
+          "id": "2381243550378",
+          "number": 46,
+          "season": 4,
+          "episode": 5,
+          "title": "Compañeros",
+          "seconds": 1217,
+          "minutes": 20
+        },
+        {
+          "id": "2381243288234",
+          "number": 47,
+          "season": 4,
+          "episode": 6,
+          "title": "El regreso de Morbius",
+          "seconds": 1220,
+          "minutes": 20
+        },
+        {
+          "id": "2381243681450",
+          "number": 48,
+          "season": 4,
+          "episode": 7,
+          "title": "La reina vampiro",
+          "seconds": 1223,
+          "minutes": 20
+        },
+        {
+          "id": "2381243615914",
+          "number": 49,
+          "season": 4,
+          "episode": 8,
+          "title": "El regreso del Duende Verde",
+          "seconds": 1220,
+          "minutes": 20
+        },
+        {
+          "id": "2381243746986",
+          "number": 50,
+          "season": 4,
+          "episode": 9,
+          "title": "La persecución de Mary Jane",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2381243878058",
+          "number": 51,
+          "season": 4,
+          "episode": 10,
+          "title": "El rey de los lagartos",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2381243812522",
+          "number": 52,
+          "season": 4,
+          "episode": 11,
+          "title": "El Merodeador",
+          "seconds": 1192,
+          "minutes": 20
+        },
+        {
+          "id": "2381270682282",
+          "number": 53,
+          "season": 5,
+          "episode": 1,
+          "title": "La boda",
+          "seconds": 1223,
+          "minutes": 20
+        },
+        {
+          "id": "2381271009962",
+          "number": 54,
+          "season": 5,
+          "episode": 2,
+          "title": "Seis guerreros olvidados. Parte 1",
+          "seconds": 1222,
+          "minutes": 20
+        },
+        {
+          "id": "2381270878890",
+          "number": 55,
+          "season": 5,
+          "episode": 3,
+          "title": "Seis guerreros olvidados. Parte 2",
+          "seconds": 1220,
+          "minutes": 20
+        },
+        {
+          "id": "2381271337642",
+          "number": 56,
+          "season": 5,
+          "episode": 4,
+          "title": "Seis guerreros olvidados. Parte 3",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2381271403178",
+          "number": 57,
+          "season": 5,
+          "episode": 5,
+          "title": "Seis guerreros olvidados. Parte 4",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2381271468714",
+          "number": 58,
+          "season": 5,
+          "episode": 6,
+          "title": "El precio del heroísmo",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2381271206570",
+          "number": 59,
+          "season": 5,
+          "episode": 7,
+          "title": "El regreso de Hydro-Man. Parte 1",
+          "seconds": 1224,
+          "minutes": 20
+        },
+        {
+          "id": "2381271272106",
+          "number": 60,
+          "season": 5,
+          "episode": 8,
+          "title": "El regreso de Hydro-Man. Parte 2",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2381271141034",
+          "number": 61,
+          "season": 5,
+          "episode": 9,
+          "title": "La llegada",
+          "seconds": 1193,
+          "minutes": 20
+        },
+        {
+          "id": "2381271075498",
+          "number": 62,
+          "season": 5,
+          "episode": 10,
+          "title": "El guante de Red Skull",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2381270944426",
+          "number": 63,
+          "season": 5,
+          "episode": 11,
+          "title": "Doom",
+          "seconds": 1220,
+          "minutes": 20
+        },
+        {
+          "id": "2381270813354",
+          "number": 64,
+          "season": 5,
+          "episode": 12,
+          "title": "Spider-Man y los clones",
+          "seconds": 1221,
+          "minutes": 20
+        },
+        {
+          "id": "2381270747818",
+          "number": 65,
+          "season": 5,
+          "episode": 13,
+          "title": "Hasta luego, Spider-Man",
+          "seconds": 1220,
+          "minutes": 20
+        }
+      ]
     }
   ]
 }
