@@ -119,7 +119,12 @@ def check(m,seed):
         except Exception: return None,'image unavailable'
     if m.get('posterSource'): return None,'manual artwork preserved'
     low=YT.fullmatch(url); small=LOW_TM.fullmatch(url)
-    if not (low or small or not url or 'encrypted-tbn' in url): return None,'existing artwork preserved'
+    if url and not (low or small or 'encrypted-tbn' in url):
+        try:
+            w,h=size(url)
+            if (w>=720 and h>=1000 and 0.48<=w/h<=0.85) or (w>=1280 and h>=720 and 1.4<=w/h<=2.05):
+                return None,'existing HD verified (not a replacement)'
+        except Exception: pass
     # Prefer genuine matching posters when the repository already has a TMDB token.
     if TOKEN:
         try:
@@ -155,11 +160,15 @@ def main():
     seeds={x['id']:x for x in report['previous_upgrades']}
     verified=report.get('verified',{})
     outcomes={k:v for k,v in report.get('outcomes',{}).items() if v!='no verified HD alternative'}
+    # Reopen previously unsuccessful matches once the TMDB credential becomes available.
+    if TOKEN and not report.get('tmdb_configured',False):
+        outcomes={k:v for k,v in outcomes.items() if not v.startswith('no verified HD alternative')}
     # Recheck whether earlier verified URLs still match the catalog.
     current={m['id']:m for m in films}
     verified={k:v for k,v in verified.items() if k in current and current[k].get('poster')==v['poster']}
     target=len(films)
-    candidates=[m for m in films if m['id'] not in verified and m['id'] not in outcomes and (m['id'] in seeds or YT.fullmatch(m.get('poster') or '') or LOW_TM.fullmatch(m.get('poster') or '') or not m.get('poster') or 'encrypted-tbn' in (m.get('poster') or ''))]
+    outcomes={k:v for k,v in outcomes.items() if k in current and k not in verified}
+    candidates=[m for m in films if m['id'] not in verified and m['id'] not in outcomes]
     candidates.sort(key=lambda m:m['id'] not in seeds)
     # Limit each run to a bounded batch; scheduled runs continue from saved report.
     candidates=candidates[:160]
@@ -181,7 +190,8 @@ def main():
                     m['posterFallbacks']=list(dict.fromkeys(filter(None,[*(m.get('posterFallbacks') or []),old])))
                 verified[mid]={**result,'title':m['title'],'year':m.get('year'),'previous':previous,'method':reason}
             if len(verified)>=target: break
-    report.update({'target':target,'verified_count':len(verified),'poster_count':sum(x['type']=='poster' for x in verified.values()),'thumbnail_count':sum(x['type']=='thumbnail' for x in verified.values()),'verified':verified,'outcomes':outcomes,'last_check':dt.datetime.now(dt.timezone.utc).isoformat(),'status':'catalog_complete' if len(verified)>=target else 'scanning' if any(m['id'] not in verified and m['id'] not in outcomes for m in candidates) or len(candidates)==160 else 'sources_exhausted','tmdb_configured':bool(TOKEN)})
+    pending=sum(m['id'] not in verified and m['id'] not in outcomes for m in films)
+    report.update({'pending_review':pending,'reviewed_without_replacement':len(outcomes),'target':target,'verified_count':len(verified),'poster_count':sum(x['type']=='poster' for x in verified.values()),'thumbnail_count':sum(x['type']=='thumbnail' for x in verified.values()),'verified':verified,'outcomes':outcomes,'last_check':dt.datetime.now(dt.timezone.utc).isoformat(),'status':'catalog_complete' if len(verified)>=target else 'scanning' if pending else 'review_complete_with_unreplaced','tmdb_configured':bool(TOKEN)})
     CAT.write_text(raw[:found.start(1)]+json.dumps(films,ensure_ascii=False,indent=2)+raw[found.end(1):],encoding='utf-8')
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:report[k] for k in ['status','verified_count','poster_count','thumbnail_count','tmdb_configured']},ensure_ascii=False))
