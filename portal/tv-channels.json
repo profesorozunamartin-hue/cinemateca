@@ -776,6 +776,17 @@
       "directorySource": "https://hiox.com.ar/tv/en-vivo/abc-news-australia/",
       "language": "Inglés",
       "logo": "https://yt3.googleusercontent.com/sc9xa2bYk6pIuKX3qgMHSrxEkuPmg57JMl_lRaJqCZxuSIeQt1B6BV23c-16Q3b7Aep0on1b=s900-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "id": "danilo-gloriana-montero",
+      "name": "Danilo y Gloriana Montero",
+      "short": "MONTERO",
+      "category": "Cristiano",
+      "country": "Internacional",
+      "video": "6ar36EeFidI",
+      "channel": "UCpLn1y1GI2FFEZy-UuwEWpA",
+      "official": "https://www.youtube.com/watch?v=6ar36EeFidI",
+      "language": "Español"
     }
   ]
 }
