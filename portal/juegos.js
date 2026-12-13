@@ -272,13 +272,14 @@ padStyle.textContent += `
 }
 `;
 padStyle.textContent += '\n@media(pointer:fine){#gamePlayer.cm-config-open .game-heading,#gamePlayer.cm-config-open .game-tools,#gamePlayer.cm-config-open #gameKeys{visibility:hidden!important;pointer-events:none!important}#gamePlayer.cm-config-open .game-heading button,#gamePlayer.cm-config-open .game-tools button{pointer-events:none!important}}';
+padStyle.textContent += '\n#gamePlayer #cmPadEditDone:not([hidden]){z-index:2147483645;pointer-events:auto!important;touch-action:manipulation;min-height:44px;cursor:pointer}';
 document.head.append(padStyle);
 const menuButton=text('button','☰');menuButton.id='cmPadMenuButton';menuButton.type='button';menuButton.hidden=true;menuButton.setAttribute('aria-label','Opciones de CineMATE');menuButton.setAttribute('aria-expanded','false');player.append(menuButton);
 const padMenu=text('div','');padMenu.id='cmPadMenu';padMenu.hidden=true;player.append(padMenu);
 let menuTimer;
 function closePadMenu(){clearTimeout(menuTimer);padMenu.hidden=true;menuButton.setAttribute('aria-expanded','false')}
 function armMenu(){clearTimeout(menuTimer);menuTimer=setTimeout(closePadMenu,6000)}
-menuButton.onclick=()=>{if(!padMenu.hidden){closePadMenu();return}padMenu.hidden=false;menuButton.setAttribute('aria-expanded','true');armMenu()};
+menuButton.onclick=()=>{if(editingPad){stopEditing();return}if(!padMenu.hidden){closePadMenu();return}padMenu.hidden=false;menuButton.setAttribute('aria-expanded','true');armMenu()};
 padMenu.addEventListener('pointerdown',()=>clearTimeout(menuTimer));padMenu.addEventListener('pointerup',armMenu);padMenu.addEventListener('input',armMenu);
 for(const [label,id] of [['Pantalla completa','gameFull'],['Reiniciar juego','gameRestart'],['Volver al catálogo','gameBack']]){const b=text('button',label);b.type='button';b.onclick=()=>{closePadMenu();$(id).click()};padMenu.append(b)}
 const padSliders=new Map();
@@ -286,14 +287,32 @@ function applyPadPrefs(){for(const [key,value] of Object.entries({'--pad-scale':
 const padLabels={size:'Tamaño de botones',directionSize:'Tamaño del direccional',opacity:'Transparencia (opacidad)',height:'Altura de botones',directionHeight:'Altura del direccional',left:'Margen izquierdo',right:'Margen derecho'};
 for(const [k,min,max] of padRanges){const l=text('label',padLabels[k]),input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.value=padPrefs[k];input.oninput=()=>{padPrefs[k]=Number(input.value);applyPadPrefs()};l.append(input);padMenu.append(l);padSliders.set(k,input)}
 const editDone=text('button','Guardar posición');editDone.id='cmPadEditDone';editDone.type='button';editDone.hidden=true;player.append(editDone);
-function stopEditing(){editingPad=false;touchRoot.classList.remove('cm-editing');editDone.hidden=true;applyPadPrefs()}
-editDone.onclick=stopEditing;
-const editButton=text('button','Mover controles con el dedo');editButton.type='button';editButton.onclick=()=>{if(!padActive)return;releasePad();closePadMenu();editingPad=true;touchRoot.classList.add('cm-editing');editDone.hidden=false};padMenu.prepend(editButton);
+function stopEditing(){
+ editingPad=false;
+ const drag=editDrag;editDrag=null;
+ if(drag)try{if(touchRoot.hasPointerCapture(drag.id))touchRoot.releasePointerCapture(drag.id)}catch(_){}
+ releasePad();
+ touchRoot.classList.remove('cm-editing');editDone.hidden=true;closePadMenu();
+ menuButton.setAttribute('aria-label','Opciones de CineMATE');
+ applyPadPrefs();
+}
+function finishPadEdit(e){
+ if(!editingPad)return;
+ e?.preventDefault();e?.stopImmediatePropagation();stopEditing();
+}
+editDone.textContent='Guardar y jugar';
+editDone.setAttribute('aria-label','Guardar posición y volver al juego');
+editDone.addEventListener('pointerdown',e=>{e.stopPropagation();try{editDone.setPointerCapture(e.pointerId)}catch(_){}});
+editDone.addEventListener('pointerup',finishPadEdit);
+editDone.addEventListener('touchend',finishPadEdit,{passive:false});
+editDone.addEventListener('click',finishPadEdit);
+
+const editButton=text('button','Mover controles con el dedo');editButton.type='button';editButton.onclick=()=>{if(!padActive)return;releasePad();closePadMenu();editingPad=true;editDrag=null;touchRoot.classList.add('cm-editing');menuButton.setAttribute('aria-label','Guardar posición y volver al juego');editDone.hidden=false};padMenu.prepend(editButton);
 const resetButton=text('button','Restablecer diseño');resetButton.type='button';resetButton.onclick=()=>{releasePad();padPrefs={...padDefaults};directionSelect.value=padPrefs.direction;if(selected)buildPad(selected);else applyPadPrefs()};padMenu.append(resetButton);
 let editDrag=null;
-touchRoot.addEventListener('pointerdown',e=>{if(!editingPad)return;const group=e.target.closest('.cm-dpad,.cm-actions');e.preventDefault();e.stopImmediatePropagation();if(!group||editDrag)return;const root=touchRoot.getBoundingClientRect(),b=group.getBoundingClientRect(),direction=group.classList.contains('cm-dpad');editDrag={id:e.pointerId,direction,x:e.clientX,y:e.clientY,left:b.left-root.left,right:root.right-b.right,center:b.top-root.top+b.height/2,w:root.width,h:root.height};touchRoot.setPointerCapture(e.pointerId)},true);
+touchRoot.addEventListener('pointerdown',e=>{if(!editingPad)return;const group=e.target.closest('.cm-dpad,.cm-actions');e.preventDefault();e.stopImmediatePropagation();if(!group||editDrag)return;const root=touchRoot.getBoundingClientRect(),b=group.getBoundingClientRect(),direction=group.classList.contains('cm-dpad');editDrag={id:e.pointerId,direction,x:e.clientX,y:e.clientY,left:b.left-root.left,right:root.right-b.right,center:b.top-root.top+b.height/2,w:root.width,h:root.height};try{touchRoot.setPointerCapture(e.pointerId)}catch(_){}},true);
 touchRoot.addEventListener('pointermove',e=>{if(!editingPad||editDrag?.id!==e.pointerId)return;e.preventDefault();e.stopImmediatePropagation();const d=editDrag,clamp=(n,min,max)=>Math.max(min,Math.min(max,n));const y=100*(d.center+e.clientY-d.y)/d.h-(matchMedia('(orientation:portrait)').matches?(d.direction?20:18):10);padPrefs[d.direction?'directionHeight':'height']=clamp(y,24,76);padPrefs[d.direction?'left':'right']=clamp(100*(d.direction?d.left+e.clientX-d.x:d.right-e.clientX+d.x)/d.w,1,22);applyPadPrefs()},true);
-for(const type of ['pointerup','pointercancel','lostpointercapture'])touchRoot.addEventListener(type,e=>{if(editDrag?.id===e.pointerId){editDrag=null;e.stopImmediatePropagation()}},true);
+for(const type of ['pointerup','pointercancel','lostpointercapture'])touchRoot.addEventListener(type,e=>{if(editDrag?.id===e.pointerId){editDrag=null;try{if(touchRoot.hasPointerCapture(e.pointerId))touchRoot.releasePointerCapture(e.pointerId)}catch(_){}e.stopImmediatePropagation()}},true);
 const directionLabel=text('label','Tipo de direccional'),directionSelect=document.createElement('select');for(const [v,l] of [['cross','Cruceta'],['stick','Joystick circular']]){const option=text('option',l);option.value=v;directionSelect.append(option)}directionSelect.value=padPrefs.direction;directionSelect.onchange=()=>{releasePad();padPrefs.direction=directionSelect.value;if(selected)buildPad(selected);else applyPadPrefs()};directionLabel.append(directionSelect);padMenu.append(directionLabel);
 const nativeToggle=text('button','Usar controles originales');nativeToggle.type='button';padMenu.append(nativeToggle);
 function manager(){try{return screen.querySelector('iframe')?.contentWindow?.EJS_emulator?.gameManager}catch(_){return null}}
