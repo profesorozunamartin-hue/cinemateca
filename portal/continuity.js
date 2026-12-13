@@ -298,6 +298,24 @@
  body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) .mobile-nav{display:none!important}
  }
 
+
+ /* Portrait title detail: bound the preview to the viewport and keep
+    episode scrolling local. Playback still uses the original view lock. */
+ @media(max-width:800px) and (orientation:portrait){
+ html:not(.cm-view-lock):has(body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))){width:100%;max-width:100%;overflow:hidden!important}
+ html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)){width:100%;max-width:100%;min-width:0;overflow:hidden!important}
+ html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>main{align-self:stretch;box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-x:none;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+ html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>.mobile-nav{box-sizing:border-box;width:100%;max-width:100%;min-width:0;flex:0 0 auto}
+ html:not(.cm-view-lock) body.cm-title-series>main>#hero:not([hidden]){flex:1 0 auto;min-height:220px!important;width:calc(100% - 24px);max-width:calc(100% - 24px)}
+ html:not(.cm-view-lock) body.cm-title-series .series-content{min-width:0;max-width:100%;flex:0 0 auto}
+ html:not(.cm-view-lock) body[data-collection] #collectionDetail:not([hidden]):has(>.collection-intro){width:100%;max-width:100%;min-width:0;flex:1 0 auto;overflow:visible}
+ html:not(.cm-view-lock) body[data-collection] #collectionDetail>.collection-intro{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:220px!important;flex:1 0 auto}
+ html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero .hero-content,.collection-intro-copy){width:100%;max-width:100%;min-width:0}
+ html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero h1,.collection-intro-copy .collection-detail-title){font-size:clamp(28px,8.5vw,44px)!important;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero,.collection-intro) :is(.hero-meta,.hero-synopsis){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-episodes,.collection-episodes,.shelf-frame){width:100%;max-width:100%;min-width:0;flex:0 0 auto}
+ html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.episode-grid,.collection-episode-rail).shelf-rail{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+ }
  .cinema #player.cm-view-panel{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;padding:0!important;display:flex!important;flex-direction:column;overflow:hidden;background:#000!important}
  .cinema #player.cm-view-panel[hidden]{display:none!important}
  .cinema #player.cm-view-panel>.head{flex:0 0 auto;margin:0!important;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#191c22;gap:8px;min-width:0}
