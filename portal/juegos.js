@@ -39,12 +39,12 @@ let listingLimit=listPageSize,resizeObserver=null,listObserver=null;
 const reduceGameMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let coverObserver=null,gameRevealObserver=null;
 // Local optimized WebP copies are optional: original verified covers remain the fallback.
-let gameArtManifest=Object.create(null),gameArtHD=Object.create(null),artManifestRequest;
+let gameArtManifest=Object.create(null),gameArtHD=Object.create(null),gameArtFallback=Object.create(null),artManifestRequest;
 function readGameArtManifest(){
  if(artManifestRequest)return artManifestRequest;
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),1500);
  const read=path=>fetch(path,{signal:controller.signal,cache:'default'}).then(r=>r.ok?r.json():null).then(data=>data&&typeof data==='object'&&!Array.isArray(data)?data:Object.create(null)).catch(()=>Object.create(null));
- artManifestRequest=Promise.all([read('/game-art/manifest.json'),read('/game-art/hd-manifest.json')]).then(([standard,hd])=>{gameArtManifest=standard;gameArtHD=hd}).finally(()=>clearTimeout(timer));
+ artManifestRequest=Promise.all([read('/game-art/manifest.json'),read('/game-art/hd-manifest.json'),read('/game-art/fallback-manifest.json')]).then(([standard,hd,fallback])=>{gameArtManifest=standard;gameArtHD=hd;gameArtFallback=fallback}).finally(()=>clearTimeout(timer));
  return artManifestRequest;
 }
 const coverQueue=[];let coverActive=0,coverFrame=0;
@@ -119,7 +119,11 @@ function cardFor(g,priority=false,reveal=false){
  const title=titleOf(g),card=text('article','','film'),poster=text('div','','poster game-poster'),details=text('div','','details');
  poster.setAttribute('role','button');poster.tabIndex=0;poster.setAttribute('aria-label','Jugar: '+title);
  const fallback=text('div','','game-cover-fallback'),mate=document.createElement('img');mate.src='/mate-transparent-icon.webp';mate.alt='';mate.loading='lazy';mate.decoding='async';fallback.append(mate);poster.append(fallback);
- if(typeof g.poster==='string'&&g.poster)mountGameCover(poster,g.poster,priority);
+ const alternative=gameArtFallback[g.id]?.file;
+ const art=typeof g.poster==='string'&&g.poster?g.poster:typeof alternative==='string'&&/^[a-f0-9]{24}-fallback\.webp$/.test(alternative)?'/game-art/'+alternative:'';
+ if(art)mountGameCover(poster,art,priority);
+ if(!art){fallback.classList.add('cm-game-title-fallback');fallback.append(text('strong',title),text('span',g.system||'CineMATE Retro'))}
+
  const go=()=>play(g);poster.onclick=go;poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
  details.append(text('h3',title));card.append(poster,details);if(reveal)observeGameReveal(card);return card;
 }
