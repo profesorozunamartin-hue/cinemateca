@@ -23,7 +23,7 @@ function render(){
   poster.setAttribute('role','button');poster.tabIndex=0;poster.setAttribute('aria-label','Jugar: '+g.title);poster.append(text('span',g.title,'game-name'));
   if(g.id==='lj65'&&art){const img=document.createElement('img');img.src=art;img.alt='';img.style.objectFit='contain';img.style.background='#090b10';poster.append(img)}
   const go=()=>play(g);poster.onclick=go;poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
-  details.append(text('h3',g.title),text('p',[g.system,g.genre].filter(Boolean).join(' · ')));const button=text('button','Jugar');button.type='button';button.onclick=go;details.append(button);card.append(poster,details);grid.append(card)
+  details.append(text('h3',g.title));const button=text('button','Jugar');button.type='button';button.onclick=go;details.append(button);card.append(poster,details);grid.append(card)
  }
  if(!visible.length)grid.append(text('p','No se encontraron juegos.','muted'));
  if(visible.length>renderLimit){const more=text('button','Ver más juegos','shelf-all');more.type='button';more.onclick=()=>{renderLimit+=96;render()};grid.append(more)}
@@ -39,12 +39,12 @@ async function play(g){
    browser=new js.Browser({container:screen,onError:e=>{if(id===loadId)message('Error del emulador: '+(e?.message||String(e)),true)}});
    browser.loadROM(bytes);$('gameTouch').hidden=false;$('gameKeys').hidden=false;message('');screen.tabIndex=0;screen.focus();
   }else{
-   if(!g.file)throw Error('Falta el archivo de Super Nintendo.');
+   if(!g.file)throw Error('Este juego todavía no está disponible.');
    blobUrl=URL.createObjectURL(g.file);
    const f=document.createElement('iframe');f.allow='autoplay; fullscreen; gamepad';f.title=g.title;f.allowFullscreen=true;
    const cfg=JSON.stringify(blobUrl);
    f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#000}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_core="snes";window.EJS_gameUrl='+cfg+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_onGameStart=function(){parent.postMessage({cmGameStart:true},location.origin==="null"?"*":location.origin)};<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js" onerror="document.getElementById(\'game\').textContent=\'No se pudo cargar EmulatorJS\'"><\/script></body></html>';
-   screen.append(f);message('Iniciando Super Nintendo…')
+   screen.append(f);message('Cargando juego…')
   }
  }catch(e){if(id===loadId)message(e.message||String(e),true)}
 }
