@@ -4,3 +4,8 @@
   Cache-Control: public, max-age=604800
 /featured/*
   Cache-Control: public, max-age=86400
+
+/game-art/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+/game-art/manifest.json
+  Cache-Control: public, max-age=120, stale-while-revalidate=600
