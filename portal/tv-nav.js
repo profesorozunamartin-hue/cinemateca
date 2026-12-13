@@ -85,3 +85,98 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
  if(bottom?.querySelector('.cm-mobile-account'))document.body.classList.add('cm-mobile-account-ready');
  if(location.pathname==='/tv.html')for(const link of document.querySelectorAll('.header-menu a[href="/tv.html"],.mobile-nav a[href="/tv.html"]'))link.setAttribute('aria-current','page');
 })();
+
+/* Android/browser Back: consume a local view before traversing the catalogue. */
+;(()=>{
+ if(window.CineMATEBack||!matchMedia('(any-pointer: coarse)').matches)return;
+ const rawPush=history.pushState.bind(history),rawReplace=history.replaceState.bind(history);
+ const doc=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const route=()=>location.pathname+location.search+location.hash;
+ const state=()=>history.state&&typeof history.state==='object'?history.state:{};
+ const q=s=>document.querySelector(s);
+ const visible=e=>!!e&&!e.hidden&&!e.closest('[hidden]')&&e.getClientRects().length>0;
+ const home=()=>['/','/index.html'].includes(location.pathname)&&!location.search&&(!location.hash||location.hash==='#hero'||location.hash==='#cartelera');
+ let serial=0,activated=false,handling=false,queued=false,lastGuard=null,previousInternal=false;
+ let sameDocumentParent=false;
+ try{const ref=new URL(document.referrer);previousInternal=ref.origin===location.origin&&ref.pathname+ref.search!==location.pathname+location.search}catch(_){}
+ // Track real SPA routes without interfering with the app's own popstate listener.
+ history.pushState=function(data,title,url){
+   const before=route();rawPush(data,title,url);
+   if(route()!==before){sameDocumentParent=true;lastGuard=null}
+   else if(state().cmTvTheater)lastGuard=state().cmNavGuard||null;
+ };
+ history.replaceState=function(data,title,url){
+   const old=state();const keep={};
+   if(old.cmNavBase)keep.cmNavBase=old.cmNavBase;
+   if(old.cmNavGuard)keep.cmNavGuard=old.cmNavGuard;
+   rawReplace(Object.assign({},data||{},keep),title,url);
+ };
+ function parent(){
+   const p=location.pathname,params=new URLSearchParams(location.search);
+   if(p.startsWith('/pelicula/'))return '/peliculas.html';
+   if(p==='/serie.html'||p==='/el-puntero.html')return '/series.html';
+   if(p.startsWith('/canal/'))return '/tv.html';
+   if(params.has('id')||params.has('grupo')||params.has('genero'))return p;
+   if(params.has('buscar'))return '/';
+   return '/';
+ }
+ function transient(){
+   const intro=q('.cm-intro-overlay:not(.cm-out) .cm-intro-skip');if(visible(intro))return ()=>intro.click();
+   const fullscreen=document.fullscreenElement||document.webkitFullscreenElement;
+   if(fullscreen)return ()=>{try{Promise.resolve((document.exitFullscreen||document.webkitExitFullscreen)?.call(document)).catch(()=>{})}catch(_){}};
+   const fake=q('.cm-pilot-theater');if(fake)return ()=>window.CineMATEContinuity?.mobileExit(fake);
+   const guide=q('#centralGuide:not([hidden])');if(visible(guide))return ()=>q('#centralGuideToggle:not([hidden]),#cmDailyButton')?.click();
+   const picker=q('.tv-mobile-grid.is-open');if(visible(picker))return ()=>q('#tvMobileClose')?.click();
+   const dialog=q('dialog[open]');if(dialog)return ()=>dialog.close();
+   const menus=[...document.querySelectorAll('.masthead .header-menu button[aria-expanded="true"],.cm-preview-explore[aria-expanded="true"]')];
+   if(menus.length)return ()=>menus.forEach(b=>b.click());
+   if(document.body.classList.contains('cm-game-open'))return ()=>q('#gameBack')?.click();
+   if(document.body.classList.contains('cm-title-series')&&q('#player:not([hidden])'))return ()=>q('#close')?.click();
+   const screen=q('.collection-screen:not([hidden])');if(screen&&screen.querySelector('iframe,video')){
+     return ()=>{const back=screen.nextElementSibling?.querySelector('.cm-view-back');if(back)back.click();else{window.CineMATEContinuity?.reset(screen);screen.replaceChildren();screen.hidden=true}};
+   }
+   return null;
+ }
+ function arm(){
+   if(handling||!activated||state().cmTvTheater)return;
+   if(state().cmNavGuard?.doc===doc){lastGuard=state().cmNavGuard;return}
+   if(home()&&!transient())return;
+   const base=state(),token={doc,id:++serial,href:route(),internal:previousInternal||sameDocumentParent};
+   rawReplace({...base,cmNavBase:token},'',location.href);
+   rawPush({...base,cmNavBase:token,cmNavGuard:token},'',location.href);lastGuard=token;
+ }
+ function schedule(){
+   if(queued)return;queued=true;queueMicrotask(()=>{queued=false;arm()});
+ }
+ // A genuine gesture makes the protective history entry eligible on Android Chrome.
+ function activate(){activated=true;arm();schedule()}
+ document.addEventListener('pointerdown',activate,true);
+ document.addEventListener('click',activate,true);
+ document.addEventListener('keydown',e=>{if(e.isTrusted)activate()},true);
+ document.addEventListener('cinemate:viewportchange',schedule);
+ document.addEventListener('fullscreenchange',schedule);
+ new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-expanded']});
+ window.addEventListener('pageshow',()=>{lastGuard=state().cmNavGuard||null;schedule()});
+ window.addEventListener('popstate',e=>{
+   const incoming=e.state||{},from=lastGuard;
+   lastGuard=incoming.cmNavGuard||null;
+   if(!from||from.doc!==doc||incoming.cmNavGuard||incoming.cmNavBase?.id!==from.id||incoming.cmNavBase?.doc!==doc){schedule();return}
+   e.stopImmediatePropagation();
+   handling=true;
+   const action=transient();
+   if(action){
+     // A TV channel URL or search filter may have been replaced while the guard was active.
+     // Restore the current logical route only when closing an in-page layer.
+     try{action()}finally{
+       handling=false;
+       // Re-arm the same page: the next Back can return to its catalogue.
+       arm();schedule();
+     }
+     return;
+   }
+   handling=false;
+   if(from.internal||home()){history.back();return}
+   location.replace(parent());
+ },true);
+ window.CineMATEBack={arm,schedule};
+})();
