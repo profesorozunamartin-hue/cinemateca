@@ -1,0 +1,347 @@
+{
+  "total": 40,
+  "verified": 35,
+  "hd_dimensions": 35,
+  "films": [
+    {
+      "id": "editorial-transfer-20261213-un-novio-para-laura-1955",
+      "title": "Un novio para Laura",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1258%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/un-novio-para-laura",
+      "width": 1365,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-malambo-1942",
+      "title": "Malambo",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1138%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/malambo",
+      "width": 1455,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-la-mary-1974",
+      "title": "La Mary",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1222%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/la-mary",
+      "width": 1329,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-el-tio-disparate-1978",
+      "title": "El tío Disparate",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1763%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/el-tio-disparate",
+      "width": 1342,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-rosaura-a-las-diez-1958",
+      "title": "Rosaura a las diez",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1711%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/rosaura-a-las-diez",
+      "width": 1396,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-adios-muchachos-1955",
+      "title": "Adiós muchachos",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F44%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/adios-muchachos",
+      "width": 1395,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-los-siete-locos-1973",
+      "title": "Los siete locos",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1854%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/los-siete-locos",
+      "width": 1409,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-gatica-el-mono-1993",
+      "title": "Gatica, el Mono",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F826%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/gatica-el-mono",
+      "width": 1537,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-la-raulito-1975",
+      "title": "La Raulito",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1613%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/la-raulito",
+      "width": 1447,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-los-chicos-de-la-guerra-1984",
+      "title": "Los chicos de la guerra",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F391%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/los-chicos-de-la-guerra",
+      "width": 1352,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-dar-la-cara-1962",
+      "title": "Dar la cara",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F548%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/dar-la-cara",
+      "width": 1346,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-el-amor-nunca-muere-1955",
+      "title": "El amor nunca muere",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F116%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/el-amor-nunca-muere",
+      "width": 1365,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-tiempo-de-revancha-1981",
+      "title": "Tiempo de revancha",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1737%2Fghnlpml9nd1zjimvadfs.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/tiempo-de-revancha",
+      "width": 1400,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-pajaros-volando-2010",
+      "title": "Pájaros volando",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F6765%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/pajaros-volando",
+      "width": 1328,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-los-celos-de-candida-1940",
+      "title": "Los celos de Cándida",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F374%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/los-celos-de-candida",
+      "width": 1421,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-sangre-de-virgenes-1967",
+      "title": "Sangre de vírgenes",
+      "reason": "no verified poster located"
+    },
+    {
+      "id": "editorial-transfer-20261213-facundo-el-tigre-de-los-llanos-1952",
+      "title": "Facundo, el tigre de los llanos",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F731%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/facundo-el-tigre-de-los-llanos",
+      "width": 1409,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-los-chantas-1975",
+      "title": "Los chantas",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F385%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/los-chantas",
+      "width": 1329,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-el-clan-2015",
+      "title": "El clan",
+      "reason": "no verified poster located"
+    },
+    {
+      "id": "editorial-transfer-20261213-los-isleros-1951",
+      "title": "Los isleros",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1027%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/los-isleros",
+      "width": 1435,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-yo-tengo-fe-1974",
+      "title": "Yo tengo fe",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F2066%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/yo-tengo-fe",
+      "width": 1382,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-esta-tierra-es-mia-1961",
+      "title": "Esta tierra es mía",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F674%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/esta-tierra-es-mia",
+      "width": 1326,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-su-mejor-alumno-1944",
+      "title": "Su mejor alumno",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1998%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/su-mejor-alumno",
+      "width": 1355,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-la-mujer-de-las-camelias-1953",
+      "title": "La mujer de las camelias",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1495%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/la-mujer-de-las-camelias",
+      "width": 1377,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-dias-de-odio-1954",
+      "title": "Días de odio",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F701%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/dias-de-odio",
+      "width": 1371,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-esposa-ultimo-modelo-1950",
+      "title": "Esposa último modelo",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F664%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/esposa-ultimo-modelo",
+      "width": 1527,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-la-cienaga-2001",
+      "title": "La ciénaga",
+      "reason": "no verified poster located"
+    },
+    {
+      "id": "editorial-transfer-20261213-los-muchachos-de-mi-barrio-1970",
+      "title": "Los muchachos de mi barrio",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1464%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/los-muchachos-de-mi-barrio",
+      "width": 1387,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-el-viaje-1992",
+      "title": "El viaje",
+      "reason": "no verified poster located"
+    },
+    {
+      "id": "editorial-transfer-20261213-las-puertitas-del-senor-lopez-1988",
+      "title": "Las puertitas del señor López",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1647%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/las-puertitas-del-sr-lopez",
+      "width": 1256,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-un-muchacho-como-yo-1968",
+      "title": "Un muchacho como yo",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1450%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/un-muchacho-como-yo",
+      "width": 1451,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-la-cigarra-no-es-un-bicho-1963",
+      "title": "La cigarra no es un bicho",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F406%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/la-cigarra-no-es-un-bicho",
+      "width": 1348,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-fiebre-1972",
+      "title": "Fiebre",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F766%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/fiebre",
+      "width": 1365,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-carne-1968",
+      "title": "Carne",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F347%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/carne",
+      "width": 1365,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-aquellos-anos-locos-1971",
+      "title": "Aquellos años locos",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F137%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/aquellos-anos-locos",
+      "width": 1355,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-el-romance-del-aniceto-y-la-francisca-1967",
+      "title": "El romance del Aniceto y la Francisca",
+      "reason": "no verified poster located"
+    },
+    {
+      "id": "editorial-transfer-20261213-humo-de-marihuana-1968",
+      "title": "Humo de marihuana",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1042%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/humo-de-marihuana",
+      "width": 1352,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-cuando-acecha-la-maldad-2023",
+      "title": "Cuando acecha la maldad",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F191146%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/cuando-acecha-la-maldad",
+      "width": 1415,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-un-cuento-chino-2011",
+      "title": "Un cuento chino",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F6942%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/un-cuento-chino",
+      "width": 1418,
+      "height": 2048,
+      "kind": "original film poster"
+    },
+    {
+      "id": "editorial-transfer-20261213-el-profesor-hippie-1969",
+      "title": "El profesor hippie",
+      "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1611%2Fposter.jpg",
+      "posterSource": "https://cinenacional.com/pelicula/el-profesor-hippie",
+      "width": 1350,
+      "height": 2048,
+      "kind": "original film poster"
+    }
+  ]
+}

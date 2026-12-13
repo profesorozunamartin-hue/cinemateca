@@ -27733,7 +27733,7 @@ const FILMS=[
       "Francisco Alvarez",
       "Isabel Pradas"
     ],
-    "poster": "https://i.ytimg.com/vi/daG1nUivowQ/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1258%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/daG1nUivowQ/hqdefault.jpg"
     ],
@@ -27745,7 +27745,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/un-novio-para-laura"
   },
   {
     "id": "editorial-transfer-20261213-malambo-1942",
@@ -27761,7 +27762,7 @@ const FILMS=[
       "Oscar Valicelli",
       "Orestes Caviglia"
     ],
-    "poster": "https://i.ytimg.com/vi/scBVvIEHGxg/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1138%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/scBVvIEHGxg/hqdefault.jpg"
     ],
@@ -27773,7 +27774,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/malambo"
   },
   {
     "id": "editorial-transfer-20261213-la-mary-1974",
@@ -27788,7 +27790,7 @@ const FILMS=[
       "Susana Giménez",
       "Carlos Monzón"
     ],
-    "poster": "https://i.ytimg.com/vi/CUlr51c_RV0/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1222%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/CUlr51c_RV0/hqdefault.jpg"
     ],
@@ -27800,7 +27802,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/la-mary"
   },
   {
     "id": "editorial-transfer-20261213-el-tio-disparate-1978",
@@ -27817,7 +27820,7 @@ const FILMS=[
       "Iris Láinez",
       "Las Trillizas de Oro"
     ],
-    "poster": "https://i.ytimg.com/vi/a24L7pNEz5c/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1763%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/a24L7pNEz5c/hqdefault.jpg"
     ],
@@ -27829,7 +27832,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/el-tio-disparate"
   },
   {
     "id": "editorial-transfer-20261213-rosaura-a-las-diez-1958",
@@ -27849,7 +27853,7 @@ const FILMS=[
       "María Luisa Robledo",
       "Alberto Dalbés"
     ],
-    "poster": "https://i.ytimg.com/vi/BraC8Jxet4A/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1711%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/BraC8Jxet4A/hqdefault.jpg"
     ],
@@ -27861,7 +27865,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/rosaura-a-las-diez"
   },
   {
     "id": "editorial-transfer-20261213-adios-muchachos-1955",
@@ -27878,7 +27883,7 @@ const FILMS=[
       "Alfredo Dalton",
       "Marcelo Ruggero"
     ],
-    "poster": "https://i.ytimg.com/vi/pswFJkxzyO4/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F44%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/pswFJkxzyO4/hqdefault.jpg"
     ],
@@ -27890,7 +27895,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/adios-muchachos"
   },
   {
     "id": "editorial-transfer-20261213-los-siete-locos-1973",
@@ -27906,7 +27912,7 @@ const FILMS=[
       "Norma Aleandro",
       "Héctor Alterio"
     ],
-    "poster": "https://i.ytimg.com/vi/mYBfjX1ux8g/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1854%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/mYBfjX1ux8g/hqdefault.jpg"
     ],
@@ -27918,7 +27924,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/los-siete-locos"
   },
   {
     "id": "editorial-transfer-20261213-gatica-el-mono-1993",
@@ -27934,7 +27941,7 @@ const FILMS=[
       "Horacio Taicher",
       "Virginia Innocenti"
     ],
-    "poster": "https://i.ytimg.com/vi/UtRQctmg0vY/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F826%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/UtRQctmg0vY/hqdefault.jpg"
     ],
@@ -27946,7 +27953,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/gatica-el-mono"
   },
   {
     "id": "editorial-transfer-20261213-la-raulito-1975",
@@ -27960,7 +27968,7 @@ const FILMS=[
     "castNames": [
       "Marilina Ross"
     ],
-    "poster": "https://i.ytimg.com/vi/zkHKscOfXVg/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1613%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/zkHKscOfXVg/hqdefault.jpg"
     ],
@@ -27972,7 +27980,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/la-raulito"
   },
   {
     "id": "editorial-transfer-20261213-los-chicos-de-la-guerra-1984",
@@ -27991,7 +28000,7 @@ const FILMS=[
       "Leandro Regúnaga",
       "Gabriel Rovito"
     ],
-    "poster": "https://i.ytimg.com/vi/Mhde_rNT6hw/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F391%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/Mhde_rNT6hw/hqdefault.jpg"
     ],
@@ -28003,7 +28012,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/los-chicos-de-la-guerra"
   },
   {
     "id": "editorial-transfer-20261213-dar-la-cara-1962",
@@ -28019,7 +28029,7 @@ const FILMS=[
       "Luis Medina Castro",
       "Pablo Moret"
     ],
-    "poster": "https://i.ytimg.com/vi/H_LXT-8FUmk/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F548%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/H_LXT-8FUmk/hqdefault.jpg"
     ],
@@ -28031,7 +28041,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/dar-la-cara"
   },
   {
     "id": "editorial-transfer-20261213-el-amor-nunca-muere-1955",
@@ -28048,7 +28059,7 @@ const FILMS=[
       "Tita Merello",
       "Alfredo Alcón"
     ],
-    "poster": "https://i.ytimg.com/vi/rY3aYOnfNHk/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F116%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/rY3aYOnfNHk/hqdefault.jpg"
     ],
@@ -28060,7 +28071,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/el-amor-nunca-muere"
   },
   {
     "id": "editorial-transfer-20261213-tiempo-de-revancha-1981",
@@ -28076,7 +28088,7 @@ const FILMS=[
       "Haydée Padilla",
       "Ulises Dumont"
     ],
-    "poster": "https://i.ytimg.com/vi/RRDFi1r_3Rg/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1737%2Fghnlpml9nd1zjimvadfs.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/RRDFi1r_3Rg/hqdefault.jpg"
     ],
@@ -28088,7 +28100,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/tiempo-de-revancha"
   },
   {
     "id": "editorial-transfer-20261213-pajaros-volando-2010",
@@ -28104,7 +28117,7 @@ const FILMS=[
       "Luis Luque",
       "Verónica Llinás"
     ],
-    "poster": "https://i.ytimg.com/vi/FpKs8wGH-LI/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F6765%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/FpKs8wGH-LI/hqdefault.jpg"
     ],
@@ -28116,7 +28129,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/pajaros-volando"
   },
   {
     "id": "editorial-transfer-20261213-los-celos-de-candida-1940",
@@ -28130,7 +28144,7 @@ const FILMS=[
     "castNames": [
       "Niní Marshall"
     ],
-    "poster": "https://i.ytimg.com/vi/XgLu8WBvqL8/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F374%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/XgLu8WBvqL8/hqdefault.jpg"
     ],
@@ -28142,7 +28156,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/los-celos-de-candida"
   },
   {
     "id": "editorial-transfer-20261213-sangre-de-virgenes-1967",
@@ -28188,7 +28203,7 @@ const FILMS=[
       "Zoe Ducós",
       "Félix Rivero"
     ],
-    "poster": "https://i.ytimg.com/vi/ggWXqNAq2aE/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F731%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/ggWXqNAq2aE/hqdefault.jpg"
     ],
@@ -28200,7 +28215,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/facundo-el-tigre-de-los-llanos"
   },
   {
     "id": "editorial-transfer-20261213-los-chantas-1975",
@@ -28217,7 +28233,7 @@ const FILMS=[
       "Alicia Bruzzo",
       "Cacho Espíndola"
     ],
-    "poster": "https://i.ytimg.com/vi/DluhkUSab3I/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F385%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/DluhkUSab3I/hqdefault.jpg"
     ],
@@ -28229,7 +28245,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/los-chantas"
   },
   {
     "id": "editorial-transfer-20261213-el-clan-2015",
@@ -28272,7 +28289,7 @@ const FILMS=[
       "Arturo García Buhr",
       "Roberto Fugazot"
     ],
-    "poster": "https://i.ytimg.com/vi/Vis4EZELv1o/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1027%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/Vis4EZELv1o/hqdefault.jpg"
     ],
@@ -28284,7 +28301,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/los-isleros"
   },
   {
     "id": "editorial-transfer-20261213-yo-tengo-fe-1974",
@@ -28301,7 +28319,7 @@ const FILMS=[
       "Ricardo Morán",
       "Tono Andreu"
     ],
-    "poster": "https://i.ytimg.com/vi/4fuVuEPkr0I/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F2066%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/4fuVuEPkr0I/hqdefault.jpg"
     ],
@@ -28313,7 +28331,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/yo-tengo-fe"
   },
   {
     "id": "editorial-transfer-20261213-esta-tierra-es-mia-1961",
@@ -28330,7 +28349,7 @@ const FILMS=[
       "Nelly Meden",
       "Ricardo Castro Ríos"
     ],
-    "poster": "https://i.ytimg.com/vi/fqkWkFTp9sM/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F674%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/fqkWkFTp9sM/hqdefault.jpg"
     ],
@@ -28342,7 +28361,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/esta-tierra-es-mia"
   },
   {
     "id": "editorial-transfer-20261213-su-mejor-alumno-1944",
@@ -28357,7 +28377,7 @@ const FILMS=[
       "Enrique Muiño",
       "Ángel Magaña"
     ],
-    "poster": "https://i.ytimg.com/vi/vgtY9a0nSLU/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1998%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/vgtY9a0nSLU/hqdefault.jpg"
     ],
@@ -28369,7 +28389,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/su-mejor-alumno"
   },
   {
     "id": "editorial-transfer-20261213-la-mujer-de-las-camelias-1953",
@@ -28385,7 +28406,7 @@ const FILMS=[
       "Carlos Thompson",
       "Santiago Gómez Cou"
     ],
-    "poster": "https://i.ytimg.com/vi/0lorBz3Oli0/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1495%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/0lorBz3Oli0/hqdefault.jpg"
     ],
@@ -28397,7 +28418,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/la-mujer-de-las-camelias"
   },
   {
     "id": "editorial-transfer-20261213-dias-de-odio-1954",
@@ -28412,7 +28434,7 @@ const FILMS=[
       "Elisa Galvé",
       "Nicolás Fregues"
     ],
-    "poster": "https://i.ytimg.com/vi/76zOSvp5hCk/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F701%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/76zOSvp5hCk/hqdefault.jpg"
     ],
@@ -28424,7 +28446,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/dias-de-odio"
   },
   {
     "id": "editorial-transfer-20261213-esposa-ultimo-modelo-1950",
@@ -28440,7 +28463,7 @@ const FILMS=[
       "Ángel Magaña",
       "Felisa Mary"
     ],
-    "poster": "https://i.ytimg.com/vi/dpGEfRtdPLs/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F664%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/dpGEfRtdPLs/hqdefault.jpg"
     ],
@@ -28452,7 +28475,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/esposa-ultimo-modelo"
   },
   {
     "id": "editorial-transfer-20261213-la-cienaga-2001",
@@ -28498,7 +28522,7 @@ const FILMS=[
       "Rafael Carret",
       "Javier Portales"
     ],
-    "poster": "https://i.ytimg.com/vi/APx1BGhNYCI/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1464%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/APx1BGhNYCI/hqdefault.jpg"
     ],
@@ -28510,7 +28534,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/los-muchachos-de-mi-barrio"
   },
   {
     "id": "editorial-transfer-20261213-el-viaje-1992",
@@ -28553,7 +28578,7 @@ const FILMS=[
       "Katja Alemann",
       "Darío Grandinetti"
     ],
-    "poster": "https://i.ytimg.com/vi/7pVPkeOSPkc/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1647%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/7pVPkeOSPkc/hqdefault.jpg"
     ],
@@ -28568,7 +28593,8 @@ const FILMS=[
     "published": true,
     "aliases": [
       "Las puertitas del Sr. López"
-    ]
+    ],
+    "posterSource": "https://cinenacional.com/pelicula/las-puertitas-del-sr-lopez"
   },
   {
     "id": "editorial-transfer-20261213-un-muchacho-como-yo-1968",
@@ -28583,7 +28609,7 @@ const FILMS=[
       "Palito Ortega",
       "Evangelina Salazar"
     ],
-    "poster": "https://i.ytimg.com/vi/np1j2p9RAoU/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1450%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/np1j2p9RAoU/hqdefault.jpg"
     ],
@@ -28595,7 +28621,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/un-muchacho-como-yo"
   },
   {
     "id": "editorial-transfer-20261213-la-cigarra-no-es-un-bicho-1963",
@@ -28615,7 +28642,7 @@ const FILMS=[
       "Arturo García Buhr",
       "Luis Sandrini"
     ],
-    "poster": "https://i.ytimg.com/vi/vD8wlmbxQgA/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F406%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/vD8wlmbxQgA/hqdefault.jpg"
     ],
@@ -28627,7 +28654,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/la-cigarra-no-es-un-bicho"
   },
   {
     "id": "editorial-transfer-20261213-fiebre-1972",
@@ -28645,7 +28673,7 @@ const FILMS=[
       "Isabel Sarli",
       "Armando Bó"
     ],
-    "poster": "https://i.ytimg.com/vi/576FE4O4vXY/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F766%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/576FE4O4vXY/hqdefault.jpg"
     ],
@@ -28657,7 +28685,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/fiebre"
   },
   {
     "id": "editorial-transfer-20261213-carne-1968",
@@ -28672,7 +28701,7 @@ const FILMS=[
       "Isabel Sarli",
       "Víctor Bó"
     ],
-    "poster": "https://i.ytimg.com/vi/Trt70-nfOlY/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F347%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/Trt70-nfOlY/hqdefault.jpg"
     ],
@@ -28684,7 +28713,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/carne"
   },
   {
     "id": "editorial-transfer-20261213-aquellos-anos-locos-1971",
@@ -28698,7 +28728,7 @@ const FILMS=[
     "castNames": [
       "Palito Ortega"
     ],
-    "poster": "https://i.ytimg.com/vi/-6yAqY4NX5c/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F137%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/-6yAqY4NX5c/hqdefault.jpg"
     ],
@@ -28710,7 +28740,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/aquellos-anos-locos"
   },
   {
     "id": "editorial-transfer-20261213-el-romance-del-aniceto-y-la-francisca-1967",
@@ -28762,7 +28793,7 @@ const FILMS=[
       "Thelma Biral",
       "Sergio Renán"
     ],
-    "poster": "https://i.ytimg.com/vi/kv964v7PTvU/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1042%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/kv964v7PTvU/hqdefault.jpg"
     ],
@@ -28774,7 +28805,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/humo-de-marihuana"
   },
   {
     "id": "editorial-transfer-20261213-cuando-acecha-la-maldad-2023",
@@ -28790,7 +28822,7 @@ const FILMS=[
       "Demián Salomón",
       "Silvina Sabater"
     ],
-    "poster": "https://i.ytimg.com/vi/rWxycK0XxRI/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F191146%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/rWxycK0XxRI/hqdefault.jpg"
     ],
@@ -28802,7 +28834,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/cuando-acecha-la-maldad"
   },
   {
     "id": "editorial-transfer-20261213-un-cuento-chino-2011",
@@ -28818,7 +28851,7 @@ const FILMS=[
       "Ignacio Huang",
       "Muriel Santa Ana"
     ],
-    "poster": "https://i.ytimg.com/vi/lRvH-DCugOw/hqdefault.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F6942%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/lRvH-DCugOw/hqdefault.jpg"
     ],
@@ -28830,7 +28863,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/un-cuento-chino"
   },
   {
     "id": "editorial-transfer-20261213-el-profesor-hippie-1969",
@@ -28847,9 +28881,10 @@ const FILMS=[
       "Roberto Escalada",
       "Soledad Silveyra"
     ],
-    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local:%2F%2F%2Fcinenacional%2Fposters%2F1611%2Fposter.jpg",
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local%3A%2F%2F%2Fcinenacional%2Fposters%2F1611%2Fposter.jpg",
     "posterFallbacks": [
-      "https://i.ytimg.com/vi/NyabEfPmmAk/hqdefault.jpg"
+      "https://i.ytimg.com/vi/NyabEfPmmAk/hqdefault.jpg",
+      "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local:%2F%2F%2Fcinenacional%2Fposters%2F1611%2Fposter.jpg"
     ],
     "url": "https://www.youtube.com/watch?v=NyabEfPmmAk",
     "rightsSource": "",
