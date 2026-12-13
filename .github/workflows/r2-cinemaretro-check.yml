@@ -43,3 +43,14 @@ jobs:
           fi
           aws --endpoint-url "${R2_ENDPOINT%/}" s3api list-objects-v2 --bucket cinemateretro --max-keys 1 --no-paginate --query KeyCount --output text >/dev/null
           echo "Conexión R2 correcta: acceso de lectura al bucket cinemateretro verificado."
+
+          aws --endpoint-url "${R2_ENDPOINT%/}" s3 cp s3://cinemateretro/catalog/games.json /tmp/cinemate-catalog.json --only-show-errors
+          python - <<'PY'
+          import json, collections, re
+          with open('/tmp/cinemate-catalog.json') as f:
+              games=json.load(f).get('games',[])
+          print('Inventario por consola:', dict(collections.Counter(g.get('core') for g in games)))
+          matches=[g for g in games if g.get('core')=='snes' and re.search(r'dragon\s*ball|but[oō]u?den|hyper\s*dimension|super\s*gok[uū]',g.get('title',''),re.I)]
+          print('Coincidencias Dragon Ball en SNES:',len(matches))
+          for g in matches: print(g['title'])
+          PY
