@@ -46,6 +46,7 @@ function cardFor(g){
 }
 function shelfFor(name,list){
  const section=text('section','','catalog-shelf'),header=text('div','','shelf-head'),heading=text('h3',name,'shelf-title');
+ const categoryLink=text('a',name,'game-category-link');categoryLink.href=categoryUrl(name);heading.replaceChildren(categoryLink);
  header.append(heading);section.append(header);
  const frame=text('div','','shelf-frame'),rail=text('div','','films shelf-rail'),prev=text('button','‹','shelf-arrow shelf-prev'),next=text('button','›','shelf-arrow shelf-next');
  rail.tabIndex=0;rail.setAttribute('aria-label',name);prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+name);next.setAttribute('aria-label','Siguiente: '+name);
