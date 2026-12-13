@@ -36,13 +36,45 @@ const categoryUrl=name=>'/juegos.html'+(name?'?grupo='+encodeURIComponent(name):
 const categoryHeading=$('gameCatalogTitle'),back=$('gameCatalogBack');
 const listPageSize=24;
 let listingLimit=listPageSize,resizeObserver=null,listObserver=null;
-function cardFor(g){
+const reduceGameMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let coverObserver=null,gameRevealObserver=null;
+function resetGameObservers(){
+ coverObserver?.disconnect();gameRevealObserver?.disconnect();
+ coverObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{
+  for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);entry.target.cmLoadPoster?.()}
+ },{rootMargin:'440px 160px',threshold:0}):null;
+ gameRevealObserver=typeof IntersectionObserver==='function'&&!reduceGameMotion.matches?new IntersectionObserver((entries,observer)=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   const target=entry.target;observer.unobserve(target);
+   if(target.classList.contains('catalog-shelf')){target.classList.remove('shelf-pending');target.classList.add('shelf-enter')}
+   else{target.classList.remove('cm-game-pending');target.classList.add('cm-game-enter')}
+  }
+ },{threshold:.06}):null;
+}
+function observeGameReveal(node,shelf=false){
+ if(!gameRevealObserver)return;
+ node.classList.add(shelf?'shelf-pending':'cm-game-pending');gameRevealObserver.observe(node);
+}
+function mountGameCover(poster,url,priority){
+ const img=document.createElement('img');img.className='game-cover-art';img.alt='';img.loading='eager';img.decoding='async';img.fetchPriority=priority?'high':'auto';
+ let requested=false;
+ function load(){
+  if(requested)return;requested=true;coverObserver?.unobserve(poster);
+  img.onload=()=>img.classList.add('cm-game-art-ready');
+  img.onerror=()=>img.remove();img.src=url;poster.append(img);
+  if(img.complete&&img.naturalWidth)img.classList.add('cm-game-art-ready');
+ }
+ poster.cmLoadPoster=load;
+ if(priority||!coverObserver)load();else coverObserver.observe(poster);
+}
+
+function cardFor(g,priority=false,reveal=false){
  const title=titleOf(g),card=text('article','','film'),poster=text('div','','poster game-poster'),details=text('div','','details');
  poster.setAttribute('role','button');poster.tabIndex=0;poster.setAttribute('aria-label','Jugar: '+title);
  const fallback=text('div','','game-cover-fallback'),mate=document.createElement('img');mate.src='/mate-transparent-icon.webp';mate.alt='';mate.loading='lazy';mate.decoding='async';fallback.append(mate);poster.append(fallback);
- if(typeof g.poster==='string'&&g.poster){const img=document.createElement('img');img.className='game-cover-art';img.alt='';img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.onerror=()=>img.remove();img.src=g.poster;poster.append(img)}
+ if(typeof g.poster==='string'&&g.poster)mountGameCover(poster,g.poster,priority);
  const go=()=>play(g);poster.onclick=go;poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
- details.append(text('h3',title));card.append(poster,details);return card;
+ details.append(text('h3',title));card.append(poster,details);if(reveal)observeGameReveal(card);return card;
 }
 function shelfFor(name,list){
  const section=text('section','','catalog-shelf'),header=text('div','','shelf-head'),heading=text('h3',name,'shelf-title');
@@ -81,21 +113,22 @@ function shelfFor(name,list){
  rail.addEventListener('keydown',e=>{if(e.target===rail&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}});
  next.addEventListener('pointerenter',prepareAhead,{passive:true});
  appendBatch();
- frame.append(rail,prev,next);section.append(frame);grid.append(section);requestAnimationFrame(arrows);resizeObserver?.observe(rail);
+ frame.append(rail,prev,next);section.append(frame);grid.append(section);observeGameReveal(section,true);requestAnimationFrame(arrows);resizeObserver?.observe(rail);
 }
 function render(){
  const term=normalize($('gameSearch').value.trim());
  const filtered=games.filter(g=>(!pageCategory||g.category===pageCategory)&&(!term||g.searchText.includes(term)));
  listObserver?.disconnect();listObserver=null;resizeObserver?.disconnect();resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
- grid.replaceChildren();categoryHeading.textContent=pageCategory||'Juegos';back.hidden=!pageCategory;
+ resetGameObservers();grid.replaceChildren();categoryHeading.textContent=pageCategory||'Juegos';back.hidden=!pageCategory;
  grid.className=pageCategory||term?'films':'catalog-shelves';
  if(!filtered.length){if(games.length)grid.append(text('p','No se encontraron juegos.','muted'));return}
  if(pageCategory||term){
-  for(const g of filtered.slice(0,listingLimit))grid.append(cardFor(g));
+  const initial=filtered.slice(0,listingLimit);const firstRow=innerWidth<=600?2:innerWidth<=1000?3:6;
+  for(let i=0;i<initial.length;i++)grid.append(cardFor(initial[i],i<firstRow,true));
   if(filtered.length>listingLimit){
    const tail=text('div','','game-discovery-tail');tail.setAttribute('aria-hidden','true');tail.style.cssText='grid-column:1/-1;height:1px;padding:0;pointer-events:none';
    grid.append(tail);
-   const appendMore=()=>{if(!tail.isConnected)return;const end=Math.min(listingLimit+listPageSize,filtered.length),frag=document.createDocumentFragment();for(const g of filtered.slice(listingLimit,end))frag.append(cardFor(g));grid.insertBefore(frag,tail);listingLimit=end;if(end>=filtered.length){listObserver?.disconnect();tail.remove()}};
+   const appendMore=()=>{if(!tail.isConnected)return;const end=Math.min(listingLimit+listPageSize,filtered.length),frag=document.createDocumentFragment();for(const g of filtered.slice(listingLimit,end))frag.append(cardFor(g,false,true));grid.insertBefore(frag,tail);listingLimit=end;if(end>=filtered.length){listObserver?.disconnect();tail.remove()}};
    if('IntersectionObserver' in window){listObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){listObserver.unobserve(tail);appendMore();if(tail.isConnected)listObserver.observe(tail)}},{rootMargin:'600px 0px'});listObserver.observe(tail)}
    else while(tail.isConnected)appendMore();
   }
