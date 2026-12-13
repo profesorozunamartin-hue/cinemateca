@@ -52,8 +52,10 @@ async function play(g){
    browser=new js.Browser({container:screen,onError:e=>{if(id===loadId)message('Error del emulador: '+(e?.message||String(e)),true)}});
    browser.loadROM(bytes);$('gameTouch').hidden=false;$('gameKeys').hidden=false;message('');screen.tabIndex=0;screen.focus({preventScroll:true});requestAnimationFrame(()=>browser?.fitInParent());showControls();
   }else{
-   if(!g.file)throw Error('Este juego todavía no está disponible.');
-   blobUrl=URL.createObjectURL(g.file);
+   let file=g.file;if(!file&&g.urls?.length){const response=await fetch(g.urls[0],{credentials:'same-origin'});if(!response.ok)throw Error('No se pudo cargar el juego privado.');file=await response.blob()}
+   if(id!==loadId)return;
+   if(!file)throw Error('Este juego todavía no está disponible.');
+   blobUrl=URL.createObjectURL(file);
    const f=document.createElement('iframe');f.allow='autoplay; fullscreen; gamepad';f.title=g.title;f.allowFullscreen=true;
    const cfg=JSON.stringify(blobUrl);
    f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#000}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_core="snes";window.EJS_gameUrl='+cfg+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_onGameStart=function(){parent.postMessage({cmGameStart:true},location.origin==="null"?"*":location.origin)};<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js" onerror="document.getElementById(\'game\').textContent=\'No se pudo cargar EmulatorJS\'"><\/script></body></html>';
@@ -83,4 +85,5 @@ $('gameFiles').addEventListener('change',()=>{
  $('gameFiles').value='';renderLimit=96;$('gameSearch').value='';render()
 });
 render();
+(async()=>{try{const res=await fetch('/api/retro',{credentials:'same-origin',cache:'no-store'});if(!res.ok)return;const data=await res.json();const seen=new Set(games.map(g=>g.id));for(const g of data.games||[]){if(!g.id||seen.has(g.id)||!['nes','snes'].includes(g.core)||typeof g.url!=='string'||!g.url.startsWith('/api/retro?rom='))continue;seen.add(g.id);games.push({...g,urls:[g.url]})}render()}catch(e){console.warn('Colección privada no disponible')}})();
 })();
