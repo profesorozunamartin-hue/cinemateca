@@ -12,3 +12,6 @@
 
 /game-art/hd-manifest.json
   Cache-Control: public, max-age=120, stale-while-revalidate=600
+
+/game-art/fallback-manifest.json
+  Cache-Control: public, max-age=120, stale-while-revalidate=600
