@@ -26,3 +26,62 @@ function placeDropdown(left,right,width,viewport,margin=12){const preferred=(lef
  if(document.fonts?.ready)document.fonts.ready.then(reposition);
  reposition();
 })();
+
+/* Unified portrait catalogue navigation. Keep the native film/search controls intact. */
+;(()=>{
+ const nav=document.querySelector('.masthead .header-menu');if(!nav)return;
+ const MOVIE_GENRE_ALIASES=Object.freeze({"accion":"Acción","action":"Acción","aventura":"Aventuras","aventuras":"Aventuras","adventure":"Aventuras","animacion":"Animación","animation":"Animación","comedia":"Comedia","comedy":"Comedia","crimen":"Crimen","crime":"Crimen","policial":"Crimen","policiales":"Crimen","policiaco":"Crimen","policiaca":"Crimen","criminal":"Crimen","drama":"Drama","documental":"Documentales","documentales":"Documentales","documentary":"Documentales","familia":"Familiar","familiar":"Familiar","family":"Familiar","fantasia":"Fantasía","fantasy":"Fantasía","historia":"Historia","historico":"Historia","history":"Historia","terror":"Terror","horror":"Terror","musica":"Música","music":"Música","misterio":"Misterio","mystery":"Misterio","romance":"Romance","romantica":"Romance","romantico":"Romance","ciencia ficcion":"Ciencia ficción","science fiction":"Ciencia ficción","sci-fi":"Ciencia ficción","suspenso":"Suspenso","suspense":"Suspenso","thriller":"Suspenso","belico":"Bélico","belica":"Bélico","guerra":"Bélico","war":"Bélico","western":"Western","oeste":"Western","cine del oeste":"Western","cine negro":"Cine negro","film noir":"Cine negro","noir":"Cine negro","pelicula de tv":"Película de TV","tv movie":"Película de TV"});
+const EXTRA_GENRE_ALIASES=Object.freeze({'anime':'Anime','japanese animation':'Anime','animacion japonesa':'Anime','cine mexicano':'Cine mexicano','mexican cinema':'Cine mexicano','peliculas familiares':'Familiar','infantil y familiar':'Familiar','biografico':'Biográfico','artes marciales':'Artes marciales','martial arts':'Artes marciales','docudrama':'Docudrama','cine policiaco':'Crimen','cine policial':'Crimen','police':'Crimen','policial criminal':'Crimen','thriller policiaco':'Crimen','thriller psicologico':'Suspenso','suspenso psicologico':'Suspenso','cine de terror':'Terror','ciencia-ficcion':'Ciencia ficción','sci fi':'Ciencia ficción','clasico':'Cine clásico','clasicos':'Cine clásico','classic':'Cine clásico','musicales':'Musical','musical':'Musical','cine musical':'Musical','concierto':'Música','conciertos':'Música','recital':'Música','recitales':'Música','conciertos y recitales':'Música','argentine cinema':'Cine argentino','cine nacional argentino':'Cine argentino','historica':'Historia','biografia':'Biográfico'});
+const movieGenresCache=new WeakMap();
+function movieGenres(m){
+ const cached=movieGenresCache.get(m);if(cached)return cached;
+ const seen=new Set(),values=[m.genre,m.genres].flat(2).filter(Boolean).flatMap(s=>String(typeof s==='object'?s.name||'':s).split(/[,;|·/]+/)).map(s=>s.trim()).filter(Boolean);
+ const year=String(m.year??'').trim();
+ if(/^\d{4}$/.test(year)&&Number(year)>=1888&&Number(year)<=1999)values.push('Cine clásico');
+ const countries=[m.country,m.countries,m.productionCountry,m.production_countries].flat(2).filter(Boolean).map(x=>typeof x==='object'?[x.name,x.iso_3166_1].filter(Boolean).join(' '):String(x));
+ if(countries.some(x=>/(^|[^a-z])(argentina|argentine|argentin[oa]|ar)([^a-z]|$)/.test(normalize(x))))values.push('Cine argentino');
+ if(countries.some(x=>/(^|[^a-z])(mexico|mexican[oa]?|mx)([^a-z]|$)/.test(normalize(x))))values.push('Cine mexicano');
+ const animation=values.some(x=>['animacion','animation','anime','animacion japonesa','japanese animation'].includes(genreKey(x)));
+ if(animation&&countries.some(x=>/(^|[^a-z])(japon|japan|jp)([^a-z]|$)/.test(normalize(x))))values.push('Anime');
+ if(values.some(x=>['anime','animacion japonesa','japanese animation'].includes(genreKey(x))))values.push('Animación');
+ if(/^\d{4}$/.test(year)&&Number(year)>=1930&&Number(year)<=1999)values.push('Cine de los años '+String(Math.floor(Number(year)/10)*10).slice(-2));
+ const result=values.map(s=>MOVIE_GENRE_ALIASES[genreKey(s)]||EXTRA_GENRE_ALIASES[genreKey(s)]||s).filter(s=>{const key=genreKey(s);if(!key||seen.has(key))return false;seen.add(key);return true});
+ movieGenresCache.set(m,result);return result;
+}
+function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function genreKey(value){return normalize(value).trim().replace(/\s+/g,' ')}
+function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,' ');return label?label[0].toLocaleUpperCase('es')+label.slice(1):'Sin género'}
+ const mobile=matchMedia('(max-width:600px) and (orientation:portrait)');
+ const movie=nav.querySelector('a[href="/peliculas.html"]');
+ if(movie&&!movie.closest('.genre-menu')){
+   const wrap=document.createElement('div');wrap.className='genre-menu cm-movie-menu cm-mobile-movie-menu';
+   const toggle=document.createElement('button');toggle.type='button';toggle.id='genreToggle';toggle.className='header-link';toggle.setAttribute('aria-label','Elegir género de películas');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','genreMenu');
+   toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+   const panel=document.createElement('div');panel.id='genreMenu';panel.className='genre-menu-panel';panel.hidden=true;panel.setAttribute('aria-label','Elegir género');
+   movie.before(wrap);wrap.append(movie,toggle,panel);
+   const link=(label,key='')=>{const a=document.createElement('a');a.className='genre-choice';a.textContent=label;a.href='/peliculas.html'+(key?'?genero='+encodeURIComponent(key):'');panel.append(a)};
+   link('Todas las películas');let loaded=false,loading=false;
+   async function load(){
+    if(loaded||loading)return;loading=true;
+    const status=document.createElement('span');status.className='collection-menu-status';status.textContent='Cargando géneros…';panel.append(status);
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    try{const r=await fetch('/api/catalog',{signal:controller.signal});if(!r.ok)throw Error('Catálogo');const data=await r.json();if(!Array.isArray(data.movies))throw Error('Catálogo');const groups=new Map();for(const m of data.movies){if(!m||!m.title||!m.id)continue;const values=movieGenres(m);for(const label of values.length?values:[''])groups.set(genreKey(label)||'__sin_genero',genreLabel(label))}for(const [key,label] of [...groups].sort((a,b)=>a[1].localeCompare(b[1],'es')))link(label,key);loaded=true;status.remove()}
+    catch(_){status.textContent='No se pudieron cargar los géneros.';const retry=document.createElement('button');retry.type='button';retry.className='genre-choice';retry.textContent='Reintentar';retry.onclick=()=>{status.remove();retry.remove();load()};panel.append(retry)}
+    finally{clearTimeout(timer);loading=false}
+   }
+   function close(){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}
+   toggle.onclick=()=>{if(!panel.hidden){close();return}panel.hidden=false;toggle.setAttribute('aria-expanded','true');load()};
+   document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))close()});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();close();toggle.focus({preventScroll:true})}});
+   mobile.addEventListener('change',()=>{if(!mobile.matches)close()});
+ }
+ if(!nav.querySelector('.header-search')){
+   const search=document.createElement('a');search.href='/?buscar=';search.className='header-search cm-mobile-only-search';search.setAttribute('aria-label','Buscar en todo CineMATE');search.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';nav.append(search)
+ }
+ const bottom=document.querySelector('.mobile-nav');
+ if(bottom&&!bottom.querySelector('.cm-mobile-account')){
+  const account=document.createElement('a');account.href='/#ingresar';account.className='cm-mobile-account cm-nav-account-fallback';account.setAttribute('aria-label','Ingresar');account.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Ingresar</span>';bottom.append(account)
+ }
+ if(bottom?.querySelector('.cm-mobile-account'))document.body.classList.add('cm-mobile-account-ready');
+ if(location.pathname==='/tv.html')for(const link of document.querySelectorAll('.header-menu a[href="/tv.html"],.mobile-nav a[href="/tv.html"]'))link.setAttribute('aria-current','page');
+})();
