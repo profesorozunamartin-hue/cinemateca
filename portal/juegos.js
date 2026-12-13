@@ -370,7 +370,9 @@ function installDesktopControlExit(f){
 window.addEventListener('keydown',e=>desktopControlEscape?.(e),true);
 
 function clean(){desktopControlCleanup?.();resetPad();loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
+let catalogScrollPosition=0;
 async function play(g){
+ if(!selected)catalogScrollPosition=window.scrollY;
  clean();const id=loadId;selected=g;document.documentElement.classList.add('cm-game-open');document.body.classList.add('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gameTitle').textContent=g.title;$('gameCatalog').hidden=true;$('gamePlayer').hidden=false;window.scrollTo(0,0);message('Cargando juego…');prepareMobilePad(g);
  try{
   if(!Object.hasOwn(cores,g.core))throw Error('Consola no compatible.');
@@ -392,7 +394,7 @@ async function play(g){
  }catch(e){if(id===loadId)message(e.message||String(e),true)}
 }
 window.addEventListener('message',e=>{const f=screen.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;switch(e.data?.cmGame){case 'ready':message('');installDesktopControlExit(f);break;case 'start':clearTimeout(loadTimer);message('');installDesktopControlExit(f);activateMobilePad();break;case 'activity':if(!mobilePad.matches)showControls();break;case 'error':clearTimeout(loadTimer);message('No se pudo cargar el emulador. Volvé a intentar.',true);break}});
-$('gameBack').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});clearTimeout(hideTimer);clean();selected=null;document.documentElement.classList.remove('cm-game-open');document.body.classList.remove('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gamePlayer').hidden=true;$('gameCatalog').hidden=false;message('');window.scrollTo(0,0)};
+$('gameBack').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});clearTimeout(hideTimer);clean();selected=null;document.documentElement.classList.remove('cm-game-open');document.body.classList.remove('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gamePlayer').hidden=true;$('gameCatalog').hidden=false;message('');requestAnimationFrame(()=>window.scrollTo({top:catalogScrollPosition,behavior:'instant'}))};
 $('gameRestart').onclick=()=>{if(selected)play(selected)};
 $('gameFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('gamePlayer').requestFullscreen()}catch(e){message('El dispositivo no permite pantalla completa desde este navegador.',true)}};
 let hideTimer;
