@@ -389,7 +389,7 @@ async function play(g){
   const config={core:cores[g.core],shader:'disabled',url:blobUrl,name:g.title,filename,gameId:Array.from(String(g.id)).reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,17)||1};
   if(g.core==='neogeo'&&g.biosUrl)config.bios=new URL(g.biosUrl,location.href).href;
   const cfg=JSON.stringify(config).replace(/</g,'\\u003c');
-  f.srcdoc='<!doctype html><html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style></head><body><div id="game"></div><script>const cfg='+cfg+';window.EJS_player="#game";window.EJS_core=cfg.core;window.EJS_gameName=cfg.name;window.EJS_gameID=cfg.gameId;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_color="#27575d";window.EJS_language="es-ES";window.EJS_startOnLoaded=true;window.EJS_defaultOptions={shader:cfg.shader};window.EJS_defaultControls={"0":{"0":{"value":"j","value2":"BUTTON_2"},"1":{"value":"i","value2":"BUTTON_4"},"2":{"value":"shift","value2":"SELECT"},"3":{"value":"enter","value2":"START"},"4":{"value":"w","value2":"DPAD_UP"},"5":{"value":"s","value2":"DPAD_DOWN"},"6":{"value":"a","value2":"DPAD_LEFT"},"7":{"value":"d","value2":"DPAD_RIGHT"},"8":{"value":"k","value2":"BUTTON_1"},"9":{"value":"l","value2":"BUTTON_3"},"10":{"value":"u","value2":"LEFT_TOP_SHOULDER"},"11":{"value":"o","value2":"RIGHT_TOP_SHOULDER"},"12":{"value":"","value2":"LEFT_BOTTOM_SHOULDER"},"13":{"value":"","value2":"RIGHT_BOTTOM_SHOULDER"},"14":{"value":"","value2":"LEFT_STICK"},"15":{"value":"","value2":"RIGHT_STICK"},"16":{"value":"","value2":"LEFT_STICK_X:+1"},"17":{"value":"","value2":"LEFT_STICK_X:-1"},"18":{"value":"","value2":"LEFT_STICK_Y:+1"},"19":{"value":"","value2":"LEFT_STICK_Y:-1"},"20":{"value":"","value2":"RIGHT_STICK_X:+1"},"21":{"value":"","value2":"RIGHT_STICK_X:-1"},"22":{"value":"","value2":"RIGHT_STICK_Y:+1"},"23":{"value":"","value2":"RIGHT_STICK_Y:-1"},"24":{"value":"1"},"25":{"value":"2"},"26":{"value":"3"},"27":{"value":"add"},"28":{"value":"space"},"29":{"value":"subtract"}},"1":{},"2":{},"3":{}};if(cfg.bios)window.EJS_biosUrl=cfg.bios;const notify=(kind)=>parent.postMessage({cmGame:kind},location.origin==="null"?"*":location.origin);window.EJS_ready=()=>notify("ready");window.EJS_onGameStart=()=>{window.focus();notify("start");try{const emu=window.EJS_emulator;if(emu?.frontend?.changeSettingOption)emu.frontend.changeSettingOption("shader",cfg.shader);else if(emu?.enableShader)emu.enableShader(cfg.shader)}catch(e){console.warn("CineMATE Retro: filtro HQ no disponible",e)}};let lastActivity=0;for(const event of ["pointermove","pointerdown","keydown","focusin"])document.addEventListener(event,()=>{if(Date.now()-lastActivity>150){lastActivity=Date.now();notify("activity")}}, {passive:true});(async()=>{try{const r=await fetch(cfg.url);if(!r.ok)throw Error("ROM");window.EJS_gameUrl=new File([await r.blob()],cfg.filename);const loader=document.createElement("script");loader.src=window.EJS_pathtodata+"loader.js";loader.onerror=()=>notify("error");document.body.append(loader)}catch(e){notify("error")}})();<\/script></body></html>';
+  f.srcdoc='<!doctype html><html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style></head><body><div id="game"></div><script>const cfg='+cfg+';window.EJS_player="#game";window.EJS_core=cfg.core;window.EJS_gameName=cfg.name;window.EJS_gameID=cfg.gameId;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_color="#27575d";window.EJS_language="es-ES";window.EJS_startOnLoaded=true;window.EJS_defaultOptions={shader:cfg.shader};window.EJS_defaultControls={"0":{"0":{"value":"j","value2":"BUTTON_2"},"1":{"value":"i","value2":"BUTTON_4"},"2":{"value":"shift","value2":"SELECT"},"3":{"value":"enter","value2":"START"},"4":{"value":"w","value2":"DPAD_UP"},"5":{"value":"s","value2":"DPAD_DOWN"},"6":{"value":"a","value2":"DPAD_LEFT"},"7":{"value":"d","value2":"DPAD_RIGHT"},"8":{"value":"k","value2":"BUTTON_1"},"9":{"value":"l","value2":"BUTTON_3"},"10":{"value":"u","value2":"LEFT_TOP_SHOULDER"},"11":{"value":"o","value2":"RIGHT_TOP_SHOULDER"},"12":{"value":"","value2":"LEFT_BOTTOM_SHOULDER"},"13":{"value":"","value2":"RIGHT_BOTTOM_SHOULDER"},"14":{"value":"","value2":"LEFT_STICK"},"15":{"value":"","value2":"RIGHT_STICK"},"16":{"value":"","value2":"LEFT_STICK_X:+1"},"17":{"value":"","value2":"LEFT_STICK_X:-1"},"18":{"value":"","value2":"LEFT_STICK_Y:+1"},"19":{"value":"","value2":"LEFT_STICK_Y:-1"},"20":{"value":"","value2":"RIGHT_STICK_X:+1"},"21":{"value":"","value2":"RIGHT_STICK_X:-1"},"22":{"value":"","value2":"RIGHT_STICK_Y:+1"},"23":{"value":"","value2":"RIGHT_STICK_Y:-1"},"24":{"value":"1"},"25":{"value":"2"},"26":{"value":"3"},"27":{"value":"add"},"28":{"value":"space"},"29":{"value":"subtract"}},"1":{},"2":{},"3":{}};if(cfg.bios)window.EJS_biosUrl=cfg.bios;const notify=(kind)=>parent.postMessage({cmGame:kind},location.origin==="null"?"*":location.origin);window.EJS_ready=()=>notify("ready");window.EJS_onGameStart=()=>{window.focus();notify("start");try{const emu=window.EJS_emulator;if(emu?.frontend?.changeSettingOption)emu.frontend.changeSettingOption("shader",cfg.shader);else if(emu?.enableShader)emu.enableShader(cfg.shader)}catch(e){console.warn("CineMATE Retro: filtro HQ no disponible",e)}};let lastActivity=0,lastPointer=null;function pointerActivity(e){if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;const point=e.clientX+":"+e.clientY;if(e.type==="pointermove"&&lastPointer===point)return;lastPointer=point;if(Date.now()-lastActivity>100){lastActivity=Date.now();notify("activity")}}for(const event of ["pointermove","pointerdown"])document.addEventListener(event,pointerActivity,{passive:true});(async()=>{try{const r=await fetch(cfg.url);if(!r.ok)throw Error("ROM");window.EJS_gameUrl=new File([await r.blob()],cfg.filename);const loader=document.createElement("script");loader.src=window.EJS_pathtodata+"loader.js";loader.onerror=()=>notify("error");document.body.append(loader)}catch(e){notify("error")}})();<\/script></body></html>';
   screen.append(f);loadTimer=setTimeout(()=>{if(id===loadId)message('El juego tarda en iniciar. Podés reiniciar o volver al catálogo.',true)},45000);showControls();
  }catch(e){if(id===loadId)message(e.message||String(e),true)}
 }
@@ -397,10 +397,34 @@ window.addEventListener('message',e=>{const f=screen.querySelector('iframe');if(
 $('gameBack').onclick=()=>{window.CineMATEBack?.leave('game');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});clearTimeout(hideTimer);clean();selected=null;document.documentElement.classList.remove('cm-game-open');document.body.classList.remove('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gamePlayer').hidden=true;$('gameCatalog').hidden=false;message('');requestAnimationFrame(()=>window.scrollTo({top:catalogScrollPosition,behavior:'instant'}))};
 $('gameRestart').onclick=()=>{if(selected)play(selected)};
 $('gameFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('gamePlayer').requestFullscreen()}catch(e){message('El dispositivo no permite pantalla completa desde este navegador.',true)}};
-let hideTimer;
-function showControls(){if(!selected)return;const player=$('gamePlayer');player.classList.remove('cm-controls-hidden');clearTimeout(hideTimer);if(!matchMedia('(pointer:coarse)').matches)hideTimer=setTimeout(()=>{if(selected&&!player.querySelector('.game-heading :focus-visible,.game-tools :focus-visible'))player.classList.add('cm-controls-hidden')},6000)}
-$('gamePlayer').addEventListener('pointermove',showControls,{passive:true});$('gamePlayer').addEventListener('pointerdown',showControls,{passive:true});$('gamePlayer').addEventListener('focusin',showControls);
-document.addEventListener('fullscreenchange',showControls);
+let hideTimer,lastControlPointer=null;
+function hideControls(){
+ const player=$('gamePlayer');
+ if(!selected||mobilePad.matches)return;
+ const focused=document.activeElement;
+ if(focused?.closest('.game-heading,.game-tools'))focused.blur();
+ player.classList.add('cm-controls-hidden');
+}
+function showControls(){
+ if(!selected||mobilePad.matches)return;
+ const player=$('gamePlayer');player.classList.remove('cm-controls-hidden');
+ clearTimeout(hideTimer);hideTimer=setTimeout(hideControls,5000);
+}
+function pointerControls(e){
+ if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+ const point=e.clientX+':'+e.clientY;
+ if(e.type==='pointermove'&&lastControlPointer===point)return;
+ lastControlPointer=point;showControls();
+}
+$('gamePlayer').addEventListener('pointermove',pointerControls,{passive:true});
+$('gamePlayer').addEventListener('pointerdown',pointerControls,{passive:true});
+$('gamePlayer').addEventListener('focusin',e=>{if(e.target.matches('button')&&e.target.matches(':focus-visible'))showControls()});
+document.addEventListener('keydown',e=>{if(e.key==='Tab'&&selected&&!mobilePad.matches)showControls()},true);
+document.addEventListener('fullscreenchange',()=>{
+ lastControlPointer=null;
+ if(document.fullscreenElement&&selected&&!mobilePad.matches){clearTimeout(hideTimer);hideControls()}
+ else showControls();
+});
 $('gameSearch').addEventListener('input',()=>{listingLimit=listPageSize;render()});
 const catalogStatus=document.createElement('p');
 catalogStatus.className='muted';
