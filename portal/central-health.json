@@ -1,15 +1,11 @@
 {
-  "updatedAt": "2026-12-12T19:40:36.076Z",
+  "updatedAt": "2026-12-13T08:13:17.252Z",
   "checks": {
-    "noir-stranger": {
-      "status": "metadata",
-      "detail": "Fuente HTTP accesible (no prueba reproducción completa)"
-    },
     "noir-detour": {
       "status": "unknown",
       "detail": "HTTP 429; no confirma fallo para espectadores"
     },
-    "western-angel": {
+    "western-train": {
       "status": "unknown",
       "detail": "HTTP 429; no confirma fallo para espectadores"
     },
@@ -17,7 +13,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "western-train": {
+    "western-angel": {
+      "status": "metadata",
+      "detail": "Fuente HTTP accesible (no prueba reproducción completa)"
+    },
+    "noir-stranger": {
       "status": "metadata",
       "detail": "Fuente HTTP accesible (no prueba reproducción completa)"
     },
@@ -49,10 +49,6 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-WhXrIE5H-gM": {
-      "status": "unknown",
-      "detail": "oEmbed HTTP 403; no confirma fallo"
-    },
     "doc-3BA9q6sRPqY": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
@@ -61,13 +57,9 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-BuZuETgppkc": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "doc-psaKHith4GI": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
+    "doc-WhXrIE5H-gM": {
+      "status": "unknown",
+      "detail": "oEmbed HTTP 403; no confirma fallo"
     },
     "doc-S2jYMgBf5Bw": {
       "status": "metadata",
@@ -81,11 +73,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-jhn-qFaPd8g": {
+    "doc-psaKHith4GI": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-YB_rETOO20I": {
+    "doc-BuZuETgppkc": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "doc-dT2dHb8SDEA": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "doc-jhn-qFaPd8g": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -93,7 +93,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-dT2dHb8SDEA": {
+    "doc-YB_rETOO20I": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -102,10 +102,6 @@
       "detail": "oEmbed responde; reproducción no verificada"
     },
     "doc-MzGu7JauM70": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "doc-S-CSzTnc1-Y": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -121,7 +117,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-4BeuCmIcTpM": {
+    "doc-S-CSzTnc1-Y": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -129,7 +125,15 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "doc-A5_psknIwCo": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "doc-OGJkmLwyD6s": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "doc-4BeuCmIcTpM": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -137,15 +141,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-A5_psknIwCo": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "doc-ITizmHvEddw": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "doc-b3QZxCMEozo": {
+    "doc-b-IU_U_SLFc": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -153,11 +149,15 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "doc-b3QZxCMEozo": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "doc-R5rmEyQ5mDM": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-b-IU_U_SLFc": {
+    "doc-ITizmHvEddw": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -181,6 +181,14 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "doc-3sEH9PJ_870": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "doc-n_Yf6hkg7BQ": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "doc-YLM0U4uMPww": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
@@ -189,23 +197,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-n_Yf6hkg7BQ": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "doc-np0HDz96BZU": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "doc-3sEH9PJ_870": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-filmisnow-creados-iguales": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-filmisnow-la-noche-del-raton": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -213,15 +205,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "doc-DuBWIfBwNec": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "editorial-filmisnow-7-cajas": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-filmisnow-tan-solo-otro-sueno": {
+    "editorial-filmisnow-creados-iguales": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "doc-DuBWIfBwNec": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-filmisnow-la-noche-del-raton": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -229,7 +225,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-filmisnow-mi-billonario-secreto": {
+    "editorial-filmisnow-fuera-del-menu": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -237,11 +233,23 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-filmisnow-fuera-del-menu": {
+    "editorial-filmisnow-mi-billonario-secreto": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-filmisnow-tan-solo-otro-sueno": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
     "editorial-filmisnow-no-soy-lorena": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-labios-callados-1938": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-filmisnow-poco-mas-de-un-ano": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -253,15 +261,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-filmisnow-poco-mas-de-un-ano": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-labios-callados-1938": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-algun-dia-volveras-a-serme-fiel-1939": {
+    "editorial-fff-un-cuento-de-amor-1943": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -269,7 +269,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-un-cuento-de-amor-1943": {
+    "editorial-fff-el-mandamiento-supremo-1941": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-algun-dia-volveras-a-serme-fiel-1939": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -277,11 +281,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-el-mandamiento-supremo-1941": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-salome-1945": {
+    "editorial-fff-amor-imposible-en-paris-1954": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -289,11 +289,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-amor-imposible-en-paris-1954": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-los-riesgos-de-enamorarse-1951": {
+    "editorial-fff-salome-1945": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -301,15 +297,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-crimen-TlTkKP0BInc": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-crimen-uPdW5KyMMcw": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-crimen-_oXF780APSA": {
+    "editorial-fff-los-riesgos-de-enamorarse-1951": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -317,19 +305,23 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "editorial-fff-crimen-_oXF780APSA": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-crimen-TlTkKP0BInc": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "editorial-fff-crimen-_Dq8tOBiT0Y": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-crimen-NYged4-R3-g": {
+    "editorial-fff-crimen-uPdW5KyMMcw": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
     "editorial-fff-crimen-tmt78LUkius": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-crimen-Z-KHVDaZmfY": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -341,7 +333,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-crimen-Azxt34AnvPE": {
+    "editorial-fff-crimen-NYged4-R3-g": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-crimen-Z-KHVDaZmfY": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -353,11 +349,23 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "editorial-fff-crimen-BPCvqVYsZYM": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-crimen-Azxt34AnvPE": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "editorial-fff-crimen-x6Gsd_F9ZXM": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-crimen-BPCvqVYsZYM": {
+    "editorial-fff-crimen-ZHrrUSuHhoA": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-crimen-lFZgymP620U": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -373,19 +381,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-crimen-lFZgymP620U": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-crimen-ZHrrUSuHhoA": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "editorial-fff-familiar-UcSqc5CvhpE": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-crimen-BTXeQqysgP4": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -393,7 +389,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-crimen-6pRB3ZaNGp8": {
+    "editorial-fff-crimen-BTXeQqysgP4": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -401,11 +397,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-familiar-WROp1g_MSzQ": {
+    "editorial-fff-crimen-6pRB3ZaNGp8": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-familiar-BrlwR34i7jU": {
+    "editorial-fff-familiar-WROp1g_MSzQ": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -421,11 +417,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-comedia-oeuDWRt7APo": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-comedia-ZtlBkhBKG8s": {
+    "editorial-fff-familiar-BrlwR34i7jU": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -441,15 +433,15 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-comedia-uHNV9Oo8SgE": {
+    "editorial-fff-comedia-ZtlBkhBKG8s": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-comedia-oeuDWRt7APo": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
     "editorial-fff-comedia-xylamzh82lQ": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-terror-1IoNrTye3yY": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -461,7 +453,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "editorial-fff-comedia-uHNV9Oo8SgE": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-terror-1IoNrTye3yY": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "editorial-fff-terror-ZAPtsjD0Ar4": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-terror-_vEm-LRRmCM": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -473,19 +477,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-terror-_vEm-LRRmCM": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "editorial-fff-terror-kWiuKwTKLfk": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
     "editorial-fff-terror-urfmIA_s0aQ": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-terror-C4Y-29QeLAU": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -501,15 +497,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "editorial-fff-terror-C4Y-29QeLAU": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "editorial-fff-terror-DMrrA4wtM4o": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-terror-pjBCd3OVrkw": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-terror-4SOB1E45Vdc": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -517,11 +509,27 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "editorial-fff-terror-4SOB1E45Vdc": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "editorial-fff-terror-9qvdXxWl7J4": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "editorial-fff-terror-pjBCd3OVrkw": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "editorial-fff-western-Zld2xtDtzkY": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-terror-6cGN6WjReCc": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-terror-ObyyDjIDYhg": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -533,27 +541,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-terror-ObyyDjIDYhg": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-terror-6cGN6WjReCc": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-western-dNpJr7i2oBI": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "editorial-fff-western-mYcKfoUcBRE": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-western-htTI2E6CwYE": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-western-nldQFK_23W8": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -561,11 +549,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-western-THtBfzyad-w": {
+    "editorial-fff-western-htTI2E6CwYE": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-western-s_aWwUFLhLI": {
+    "editorial-fff-western-dNpJr7i2oBI": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-western-nldQFK_23W8": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-western-THtBfzyad-w": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -573,23 +569,15 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-western-acs8Z-IVRoc": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "editorial-fff-western-t359Mqw0HhU": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-western-k1z7L45-skY": {
+    "editorial-fff-western-s_aWwUFLhLI": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-western-loGnYTWz-_E": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-fff-western-c_nr1cVyDiU": {
+    "editorial-fff-western-acs8Z-IVRoc": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -597,7 +585,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "editorial-fff-western-k1z7L45-skY": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "editorial-fff-western-OqsAsVY02PM": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-western-c_nr1cVyDiU": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-fff-western-loGnYTWz-_E": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -605,11 +605,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-western-zU7TOWeZCkU": {
+    "editorial-fff-western-_eZPelqGvHA": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-western-_eZPelqGvHA": {
+    "editorial-fff-western-zU7TOWeZCkU": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -621,15 +621,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-5xoHi34Pvn0": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "music-JOKc0ghT9Gs": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-fff-western-3BmUihH7Mm8": {
+    "music-5xoHi34Pvn0": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -641,15 +637,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-DZ7Bb_qullM": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-4V9Kj8Gbc1s": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-kulMVJgruIE": {
+    "editorial-fff-western-3BmUihH7Mm8": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -661,11 +649,15 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-DlGrSBlVc4M": {
+    "music-kulMVJgruIE": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-NgW5ZvDWHEQ": {
+    "music-4V9Kj8Gbc1s": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-DZ7Bb_qullM": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -673,11 +665,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "music-5NBLFH0ULjE": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-NgW5ZvDWHEQ": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "music-dNz4os3FkeM": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-5NBLFH0ULjE": {
+    "music-DlGrSBlVc4M": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -689,6 +689,10 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "music-6Sht6PHx6ys": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "music-DeXxIDjH_D8": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
@@ -697,19 +701,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-6Sht6PHx6ys": {
+    "music-TSWJdwAyri8": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
     "music-y6jms3GUMP8": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-qNfDg_LzHoE": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-TSWJdwAyri8": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -718,6 +714,14 @@
       "detail": "oEmbed responde; reproducción no verificada"
     },
     "music-AiXYLaAtZj8": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-qNfDg_LzHoE": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-tYJHD3Gynh4": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -733,11 +737,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-tYJHD3Gynh4": {
+    "music-eSDSbmQKXrc": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-eSDSbmQKXrc": {
+    "music-1XMzyCrVmvQ": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -749,15 +753,15 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-UWpnWPlOtBI": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "music-HAgC02S-thc": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-1XMzyCrVmvQ": {
+    "music-UWpnWPlOtBI": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-Y-D_pXpZirY": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -769,23 +773,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-QLoeJ1MVneE": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-Y-D_pXpZirY": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "music-fBDjdppW5qQ": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-Wo01Zn_zhY4": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-fiPheYin3UU": {
+    "music-QLoeJ1MVneE": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -793,7 +785,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-hkdQVWX6srA": {
+    "music-fiPheYin3UU": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -801,19 +793,11 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-Ij-Er9ua-Gk": {
+    "music-hkdQVWX6srA": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-1D_iHVACGRQ": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-Aa3bNchyQEk": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-MX4bGd5ShEw": {
+    "music-Wo01Zn_zhY4": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -821,11 +805,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-3PQkSCGbmUY": {
+    "music-Ij-Er9ua-Gk": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-GsQbxAi5_kw": {
+    "music-Aa3bNchyQEk": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-1D_iHVACGRQ": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-MX4bGd5ShEw": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -833,23 +825,23 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-tWztOIqxznA": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
     "music-BIdMaXuIu-Y": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "music-tWztOIqxznA": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-GsQbxAi5_kw": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-3PQkSCGbmUY": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "music-76ho1TtknJY": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-qyJ0-4lr16M": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-opSzQ6ftU2Q": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -861,11 +853,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-xdA4Kh505uI": {
+    "music-opSzQ6ftU2Q": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-Y89CZcmF_Ko": {
+    "music-qyJ0-4lr16M": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-emqfwU5Zb84": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-xdA4Kh505uI": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -877,23 +877,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-emqfwU5Zb84": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-GDmBI1NltPU": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-_3g5dfWHNYY": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-5qppyFovoH0": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "music-PCRmw4KaRAs": {
+    "music-Y89CZcmF_Ko": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -901,15 +885,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-OMzEqm7voQ4": {
+    "music-PCRmw4KaRAs": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-NrHgKQdEZLs": {
+    "music-GDmBI1NltPU": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "music-vhfuIUYwAxo": {
+    "music-5qppyFovoH0": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-_3g5dfWHNYY": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -917,7 +905,19 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
+    "music-OMzEqm7voQ4": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-vhfuIUYwAxo": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
     "music-LlsyV25tdHM": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "music-NrHgKQdEZLs": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -925,7 +925,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-retro-6dUsqUF4G6k": {
+    "editorial-retro-jkVRu_prEcE": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -933,11 +933,23 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-retro-jkVRu_prEcE": {
+    "editorial-retro--LX0LoexReU": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-retro--LX0LoexReU": {
+    "editorial-retro-6dUsqUF4G6k": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-retro-XFxG6iNWPbA": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-retro-d9LJkcsLsvo": {
+      "status": "metadata",
+      "detail": "oEmbed responde; reproducción no verificada"
+    },
+    "editorial-retro-mFOgBEnSs_c": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -949,19 +961,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-retro-mFOgBEnSs_c": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-retro-d9LJkcsLsvo": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-retro-XFxG6iNWPbA": {
-      "status": "metadata",
-      "detail": "oEmbed responde; reproducción no verificada"
-    },
-    "editorial-retro-CsBoC3VPvAE": {
+    "editorial-retro-HKwKCbuZpWI": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
@@ -973,7 +973,7 @@
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     },
-    "editorial-retro-HKwKCbuZpWI": {
+    "editorial-retro-CsBoC3VPvAE": {
       "status": "metadata",
       "detail": "oEmbed responde; reproducción no verificada"
     }
@@ -1018,6 +1018,12 @@
     {
       "at": "2026-12-12T19:40:36.076Z",
       "id": "western-angel",
+      "status": "unknown",
+      "detail": "HTTP 429; no confirma fallo para espectadores"
+    },
+    {
+      "at": "2026-12-13T08:13:17.252Z",
+      "id": "western-train",
       "status": "unknown",
       "detail": "HTTP 429; no confirma fallo para espectadores"
     }
