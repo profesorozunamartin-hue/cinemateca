@@ -201,7 +201,7 @@ load().then(items=>{continuityCollections=items;if(home){window.dispatchEvent(ne
 
 function setupCatalogMenus(){
  if(!nav)return;
- const definitions=[['series','Series','Todas las series'],['infantil','Infantil','Todo Infantil'],['documentales','Documentales','Todos los documentales'],['musica','Música','Toda la música']];
+ const definitions=[['series','Series','Todas las series'],['infantil','Infantil','Todo Infantil'],['documentales','Documentales','Todos los documentales'],['musica','Música','Toda la música'],['juegos','Juegos','Todos los juegos']];
  let openMenu=null;
  const seriesNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   function groupSeries(list){
@@ -231,6 +231,12 @@ function setupCatalogMenus(){
  function memoSeries(){return seriesPromise||(seriesPromise=json('/series-data.json').catch(e=>{seriesPromise=null;throw e}))}
  function memoCollections(){return collectionsPromise||(collectionsPromise=json('/collections-data.json').catch(e=>{collectionsPromise=null;throw e}))}
  async function categories(key){
+  if(key==='juegos'){
+   const data=await json('/api/retro'),classifier=window.CineMATERetroCategories;
+   if(!classifier||!Array.isArray(data.games))throw Error('Catálogo no disponible');
+   const names=new Set(data.games.map(classifier.categoryOf));
+   return [...new Set([...classifier.categoryOrder,...names])].filter(n=>names.has(n)).map(n=>[n,n]);
+  }
   if(key==='series'){
    const data=await memoSeries(),valid=(data.series||[]).filter(s=>s&&s.slug!=='el-puntero'&&typeof s.title==='string'&&s.playlist&&Number.isInteger(s.count)&&s.count>=1&&s.count<=2000);
    return groupSeries([{slug:'el-puntero',country:'Argentina',genre:'Drama político'},...valid]).map(g=>[g.key,g.title]);

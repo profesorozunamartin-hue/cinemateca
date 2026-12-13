@@ -27,37 +27,18 @@ function cover(g){
 }
 
 // Recognizable series and explicit genre terms; unknown titles are not guessed.
-const genreRules=[
- ['Peleas',/\b(street fighter|mortal kombat|killer instinct|fatal fury|art of fighting|king of fighters|world heroes|samurai shodown|samurai spirits|dragon\s*ball|butouden|hyper dimension|ranma|clay fighter|clayfighter|primal rage|weaponlord|power instinct|tuff e nuff|doomsday warrior|fight(er|ing)?|boxing|boxe|wrestl\w*|wwf|wwe|saturday night slam masters|super fire pro)\b/],
- ['Peleas callejeras',/\b(final fight|streets of rage|double dragon|battletoads|teenage mutant ninja turtles|turtles in time|rival turf|rushing beat|brawl brothers|the peace keepers|knights of the round|king of dragons|captain commando|combatribes|sonic blast man|spider.?man and venom|maximum carnage|separation anxiety|batman returns|undercover cops|super double dragon|iron commando)\b/],
- ['Carreras',/\b(mario kart|f.?zero|top gear|rock n.?roll racing|rock n roll racing|super off road|formula.?1|f1|grand prix|race|racing|racer|rally|nascar|indy|motocross|bike|biker|super chase|road riot|battle cars|lamborghini|exhaust heat|street racer|speed racer|outlander|micro machines)\b/],
- ['Deportes',/\b(soccer|football|futbol|fifa|iss|international superstar|super soccer|winning eleven|basketball|nba|basket|baseball|mlb|ken griffey|nfl|madden|nhl|hockey|tennis|golf|olympic|olympics|volleyball|volley|rugby|cricket|sports|skiing|snowboard|surfing|skateboard|billiards|pool|bowling|fishing|fishing derby|pel[eé]|j league|j\.league|captain tsubasa|super formation soccer)\b/],
- ['Rol y estrategia',/\b(final fantasy|chrono trigger|dragon quest|dragon warrior|secret of mana|seiken densetsu|breath of fire|lufia|earthbound|mother 2|romancing saga|saga|tales of phantasia|star ocean|ogre battle|tactics ogre|fire emblem|front mission|bahamut lagoon|super robot|sd gundam|langrisser|der langrisser|shin megami|megami tensei|wizardry|ultima|dungeon master|illusion of gaia|illusion of time|terranigma|soul blazer|secret of evermore|treasure hunter g|live a live|super mario rpg|simcity|sim city|civilization|populous|actraiser|nobunaga|romance of the three kingdoms|aerobiz|theme park|harvest moon|rpg|strategy|shining force|bomberman wars)\b/],
- ['Plataformas',/\b(super mario(?! kart| rpg)|mario bros|yoshi|donkey kong|kirby|sonic(?! blast man)|mega man|megaman|rockman|castlevania|contra(?! force)|super metroid|metroid|aladdin|lion king|mickey|donald duck|ducktales|duck tales|goof troop|bonkers|tiny toon|animaniacs|bubsy|earthworm jim|sparkster|rocket knight|super adventure island|adventure island|joe and mac|joe mac|caveman ninja|pocky|plok|cool spot|jungle book|toy story|flintstones|smurfs|asterix|obeli[xk]|tintin|tom and jerry|bugs bunny|looney tunes|road runner|porky pig|daze before christmas|do re mi fantasy|magic sword|super ghouls|ghouls n ghosts|demon.?s crest|super putty|putty squad|super turrican|turrican|pitfall|prince of persia|james pond|zool|the mask|blackthorne|blackhawk|cool world|prehistorik|oscar|super james pond|mr\.? nutz|skyblazer|sky blazer|super valis|valis|super bonk)\b/],
- ['Acción y disparos',/\b(contra|super c|probotector|gradius|parodius|r.?type|axelay|darius|area 88|u\.?n\.? squadron|thunder spirits|super aleste|space megaforce|bio metal|biometal|phalanx|raiden|strike gunner|aero fighters|sonic wings|super strike eagle|star fox|starwing|super smash tv|smash tv|total carnage|wild guns|sunset riders|zombies ate|ghoul patrol|doom|wolfenstein|super scope|metal combat|battle clash|operation logic bomb|super sw iv|super star wars|star wars|robocop|terminator|judge dredd|demolition man|alien|predator|jurassic park|batman|spider.?man|x.?men|wolverine|punisher|indiana jones|superman|waterworld|true lies|lawnmower man|syndicate|desert strike|jungle strike|urban strike|strike|shooter|shooting|gunner|gunship|choplifter|super battletank|tanks|wing commander|super conflict|rampart|cybernator|assault suits|metal warriors|mechwarrior|super earth defense force|edf|super r.?type|firepower|nosferatu)\b/],
- ['Aventura',/\b(zelda|link to the past|mystic quest|adventure|scooby.?doo|clock tower|another world|out of this world|flashback|lost vikings|equino[xk]|shadowrun|sos|survival|mystery|detective|sherlock|carmen sandiego|uninvited|leisure suit|monkey island|king.?s quest|quest for glory|jungle no ouja|wonder project|evo|e\.v\.o)\b/],
- ['Puzzle y juegos de mesa',/\b(tetris|dr\.? mario|puyo|puzzle|bomberman|panel de pon|tetris attack|yoshi.?s cookie|wordtris|columns|breakout|arkanoid|pac.?man|ms\.? pac|q.?bert|klax|lemmings|sokoban|picross|mahjong|shogi|go bang|othello|reversi|chess|checkers|monopoly|scrabble|jeopardy|wheel of fortune|quiz|trivia|casino|poker|blackjack|solitaire|pinball|bingo|board game|jigsaw|bust.?a.?move|puzzle bobble|ballz|troddlers|wario.?s woods|wild snake|super buster bros)\b/]
-];
-const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]+/g,' ');
-function genreOf(g){
- if(g.genre&&g.genre!=='Retro'&&g.genre!=='Otros')return g.genre;
- const title=normalize(g.title).replace(/\[[^\]]*\]|\([^)]*\)/g,' ').trim();
- for(const [genre,pattern] of genreRules)if(pattern.test(title))return genre;
- return 'Otros juegos · por clasificar';
-}
-const categoryOf=g=>g.file?'Mis juegos':g.core==='nes'?'Juegos clásicos':(systems[g.core]||g.system||'Otros juegos')+' · '+genreOf(g);
-const genreOrder=['Peleas','Peleas callejeras','Acción y disparos','Plataformas','Carreras','Deportes','Aventura','Rol y estrategia','Puzzle y juegos de mesa','Otros juegos · por clasificar'];
-const categoryOrder=['Juegos clásicos',...['Super Nintendo','Sega Mega Drive','Neo Geo','Game Boy Advance'].flatMap(s=>genreOrder.map(g=>s+' · '+g)),'Mis juegos'];
+const {normalize,genreOf,categoryOf,categoryOrder}=window.CineMATERetroCategories;
 const categoryLimits=new Map();
 const categorySelect=$('gameCategory');
+let requestedCategory=new URLSearchParams(location.search).get('grupo')||'';
 function render(){
  const term=normalize($('gameSearch').value.trim());
  const groups=new Map();
  for(const g of games){const name=categoryOf(g);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(g)}
  const order=[...new Set([...categoryOrder,...groups.keys()])].filter(n=>groups.has(n));
- const previous=categorySelect.value;
+ const previous=requestedCategory||categorySelect.value;
  categorySelect.replaceChildren(new Option('Todas las categorías',''),...order.map(n=>new Option(n+' ('+groups.get(n).length+')',n)));
- if(groups.has(previous))categorySelect.value=previous;
+ if(groups.has(previous)){categorySelect.value=previous;requestedCategory=''}
  const chosen=categorySelect.value;
  grid.replaceChildren();
  let found=0;
@@ -91,7 +72,7 @@ function render(){
  }
  if(!found)grid.append(text('p','No se encontraron juegos.','muted'));
 }
-categorySelect.addEventListener('change',()=>{categoryLimits.clear();render()});
+categorySelect.addEventListener('change',()=>{requestedCategory='';categoryLimits.clear();const url=new URL(location.href);if(categorySelect.value)url.searchParams.set('grupo',categorySelect.value);else url.searchParams.delete('grupo');history.replaceState(null,'',url.href);render()});
 function clean(){loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 async function play(g){
  clean();const id=loadId;selected=g;document.documentElement.classList.add('cm-game-open');document.body.classList.add('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gameTitle').textContent=g.title;$('gameCatalog').hidden=true;$('gamePlayer').hidden=false;window.scrollTo(0,0);message('Cargando juego…');
