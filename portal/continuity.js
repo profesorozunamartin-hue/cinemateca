@@ -364,6 +364,25 @@
  html:not(.cm-view-lock) body.cm-landscape-preview :is(.episode-grid,.collection-episode-rail).shelf-rail{box-sizing:border-box;width:100%;max-width:100%;min-width:0;grid-auto-columns:max(100px,calc((100% - 2 * var(--rail-gap))/3))!important;--rail-gap:9px;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
  html:not(.cm-view-lock) body.cm-landscape-preview :is(.episode-card,.collection-episode-card) strong{font-size:clamp(12px,1.7vw,15px);white-space:normal;overflow-wrap:anywhere}
  }
+
+ /* Landscape episode grid: fill the right panel, with a local scroll for all episodes. */
+ .cm-preview-all{display:none!important}
+ @media(orientation:landscape) and (max-height:600px) and (max-width:1200px) and (pointer:coarse){
+ html:not(.cm-view-lock) body.cm-landscape-preview.cm-title-series .series-content{display:flex;flex-direction:column;overflow:hidden}
+ html:not(.cm-view-lock) body.cm-landscape-preview.cm-title-series .series-content>.season-selector:not([hidden]){flex:0 0 auto}
+ html:not(.cm-view-lock) body.cm-landscape-preview[data-collection] #collectionDetail:not([hidden]):has(>.collection-intro){flex:1 1 0;min-height:0;overflow:hidden;grid-template-rows:auto minmax(0,1fr)}
+ html:not(.cm-view-lock) body.cm-landscape-preview[data-collection] #collectionDetail>.collection-intro{min-height:0!important}
+ html:not(.cm-view-lock) body.cm-landscape-preview :is(.series-episodes,.collection-episodes){display:flex;flex-direction:column;min-height:0;overflow:hidden!important;gap:5px}
+ html:not(.cm-view-lock) body.cm-landscape-preview.cm-title-series .series-episodes{flex:1 1 0}
+ html:not(.cm-view-lock) body.cm-landscape-preview :is(.series-episodes,.collection-episodes)>:not(.shelf-frame):not(.cm-preview-all){flex:0 0 auto}
+ html:not(.cm-view-lock) body.cm-landscape-preview :is(.series-episodes,.collection-episodes) .shelf-frame{flex:1 1 0;min-height:0;overflow:hidden}
+ html:not(.cm-view-lock) body.cm-landscape-preview :is(.series-episodes,.collection-episodes) .shelf-arrow{display:none!important}
+ html:not(.cm-view-lock) body.cm-landscape-preview :is(.episode-grid,.collection-episode-rail).shelf-rail{display:grid!important;grid-template-columns:repeat(var(--cm-grid-cols,4),minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-rows:none!important;grid-auto-rows:max-content!important;gap:8px!important;padding:2px!important;height:100%;min-height:0;align-content:start;align-items:start;overflow-x:hidden!important;overflow-y:auto!important;scroll-snap-type:none!important;touch-action:pan-y;overscroll-behavior:contain;cursor:auto}
+ html:not(.cm-view-lock) body.cm-landscape-preview :is(.episode-card,.collection-episode-card){width:100%;min-width:0;cursor:pointer}
+ html:not(.cm-view-lock) body.cm-landscape-preview :is(.episode-card,.collection-episode-card) strong{font-size:clamp(11px,1.7vw,14px);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+ html:not(.cm-view-lock) body.cm-landscape-preview .cm-preview-overflow{display:none!important}
+ html:not(.cm-view-lock) body.cm-landscape-preview .cm-preview-all:not([hidden]){display:flex!important;flex:0 0 32px;min-height:32px;align-items:center;justify-content:center;width:100%;padding:4px 8px;background:#252932;border:1px solid #76674e;border-radius:7px;color:#e6c58a;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}
+ }
  .cinema #player.cm-view-panel{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;padding:0!important;display:flex!important;flex-direction:column;overflow:hidden;background:#000!important}
  .cinema #player.cm-view-panel[hidden]{display:none!important}
  .cinema #player.cm-view-panel>.head{flex:0 0 auto;margin:0!important;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#191c22;gap:8px;min-width:0}
@@ -396,13 +415,57 @@
  const root=document.documentElement;
  const landscapePreview=matchMedia('(orientation:landscape) and (max-height:600px) and (max-width:1200px) and (pointer:coarse)');
  let previewHeader=null,previewToggle=null;
+ let previewGridFrame=0,previewGrid=null,previewGridObserver=null,previewAll=null,previewExpanded=false;
+ function episodeCapacity(height,rowHeight,gap,columns){return Math.max(1,Math.floor((Math.max(0,height)+gap)/(Math.max(1,rowHeight)+gap)))*columns}
+ function resetPreviewGrid(){
+  previewGridObserver?.disconnect();previewGridObserver=null;
+  if(previewGrid){previewGrid.style.removeProperty('--cm-grid-cols');for(const item of previewGrid.children)item.classList.remove('cm-preview-overflow')}
+  previewAll?.remove();previewAll=null;previewGrid=null;previewExpanded=false;
+ }
+ function queuePreviewGrid(){
+  if(!previewGridFrame)previewGridFrame=requestAnimationFrame(()=>{previewGridFrame=0;layoutPreviewGrid()});
+ }
+ function layoutPreviewGrid(){
+  if(!document.body.classList.contains('cm-landscape-preview')||document.documentElement.classList.contains('cm-view-lock')){if(previewGrid)resetPreviewGrid();return}
+  const rail=document.querySelector('.series-episodes:not([hidden]) .episode-grid.shelf-rail,.collection-episodes:not([hidden]) .collection-episode-rail.shelf-rail');
+  if(!rail||!rail.getClientRects().length){if(previewGrid)resetPreviewGrid();return}
+  const frame=rail.closest('.shelf-frame'),section=frame?.parentElement;if(!frame||!section)return;
+  if(rail!==previewGrid){
+   resetPreviewGrid();previewGrid=rail;rail.scrollLeft=0;rail.scrollTop=0;
+   previewAll=document.createElement('button');previewAll.type='button';previewAll.className='cm-preview-all';previewAll.hidden=true;previewAll.setAttribute('aria-expanded','false');
+   previewAll.addEventListener('click',()=>{previewExpanded=!previewExpanded;layoutPreviewGrid();rail.scrollTop=0});
+   section.append(previewAll);
+   if(window.ResizeObserver){previewGridObserver=new ResizeObserver(queuePreviewGrid);previewGridObserver.observe(section);previewGridObserver.observe(frame)}
+  }
+  const items=[...rail.children].filter(item=>item.matches('.episode-card,.collection-episode-card'));
+  if(!items.length){if(!previewAll.hidden)previewAll.hidden=true;return}
+  const columns=Math.max(2,Math.min(4,Math.floor((frame.clientWidth+8)/108)));
+  rail.style.setProperty('--cm-grid-cols',String(columns));
+  items[0].classList.remove('cm-preview-overflow');
+  const gap=8,rowHeight=items[0].getBoundingClientRect().height;
+  if(!rowHeight||!frame.clientHeight)return;
+  const available=frame.clientHeight+(previewAll.hidden?0:previewAll.offsetHeight+5)-4;
+  const full=episodeCapacity(available,rowHeight,gap,columns);
+  const hasMore=items.length>full;
+  const limit=hasMore?episodeCapacity(available-37,rowHeight,gap,columns):full;
+  const showAll=previewExpanded||!hasMore;
+  for(let i=0;i<items.length;i++)items[i].classList.toggle('cm-preview-overflow',!showAll&&i>=limit);
+  if(previewAll.hidden===hasMore)previewAll.hidden=!hasMore;
+  const label=previewExpanded?'Ver menos episodios':'Ver todos los episodios ('+items.length+') ›';
+  if(previewAll.textContent!==label)previewAll.textContent=label;
+  previewAll.setAttribute('aria-expanded',String(previewExpanded&&hasMore));
+  if(!hasMore)previewExpanded=false;
+ }
+ window.addEventListener('resize',queuePreviewGrid,{passive:true});
+
  function closePreviewMenu(){previewHeader?.classList.remove('cm-preview-open');previewToggle?.setAttribute('aria-expanded','false')}
  function syncPreview(playing=false){
   const body=document.body,series=body.classList.contains('cm-title-series'),collection=body.dataset.collection;
   const detail=series||Boolean(collection&&body.querySelector('#collectionDetail:not([hidden])>.collection-intro'));
   const enabled=detail&&landscapePreview.matches&&!playing;
   body.classList.toggle('cm-landscape-preview',enabled);
-  if(!enabled){closePreviewMenu();return}
+  if(!enabled){closePreviewMenu();if(previewGrid)resetPreviewGrid();return}
+  queuePreviewGrid();
   if(previewHeader)return;
   const header=body.querySelector('.masthead');
   const nav=header?.querySelector('.nav'),menu=header?.querySelector('.header-menu');if(!nav||!menu)return;
