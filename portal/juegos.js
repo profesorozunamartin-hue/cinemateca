@@ -30,14 +30,14 @@ function render(){
 }
 function clean(){loadId++;if(browser){try{browser.destroy()}catch(_){}browser=null}screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 async function play(g){
- clean();const id=loadId;selected=g;$('gameTitle').textContent=g.title;$('gameCatalog').hidden=true;$('gamePlayer').hidden=false;window.scrollTo(0,0);message('Cargando juego…');
+ clean();const id=loadId;selected=g;document.documentElement.classList.add('cm-game-open');document.body.classList.add('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gameTitle').textContent=g.title;$('gameCatalog').hidden=true;$('gamePlayer').hidden=false;window.scrollTo(0,0);message('Cargando juego…');
  try{
   if(g.core==='nes'){
    const bytes=g.file?new Uint8Array(await g.file.arrayBuffer()):await getDemo();
    if(!validNES(bytes))throw Error('El archivo no tiene una cabecera NES válida.');
    const js=await getCore();if(id!==loadId)return;
    browser=new js.Browser({container:screen,onError:e=>{if(id===loadId)message('Error del emulador: '+(e?.message||String(e)),true)}});
-   browser.loadROM(bytes);$('gameTouch').hidden=false;$('gameKeys').hidden=false;message('');screen.tabIndex=0;screen.focus();
+   browser.loadROM(bytes);$('gameTouch').hidden=false;$('gameKeys').hidden=false;message('');screen.tabIndex=0;screen.focus({preventScroll:true});requestAnimationFrame(()=>browser?.fitInParent());showControls();
   }else{
    if(!g.file)throw Error('Este juego todavía no está disponible.');
    blobUrl=URL.createObjectURL(g.file);
@@ -49,10 +49,15 @@ async function play(g){
  }catch(e){if(id===loadId)message(e.message||String(e),true)}
 }
 window.addEventListener('message',e=>{const f=screen.querySelector('iframe');if(f&&e.source===f.contentWindow&&e.data?.cmGameStart)message('')});
-$('gameBack').onclick=()=>{clean();selected=null;$('gamePlayer').hidden=true;$('gameCatalog').hidden=false;message('');window.scrollTo(0,0)};
+$('gameBack').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});clearTimeout(hideTimer);clean();selected=null;document.documentElement.classList.remove('cm-game-open');document.body.classList.remove('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gamePlayer').hidden=true;$('gameCatalog').hidden=false;message('');window.scrollTo(0,0)};
 $('gameRestart').onclick=()=>{if(selected)play(selected)};
-$('gameFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await screen.requestFullscreen()}catch(e){message('El dispositivo no permite pantalla completa desde este navegador.',true)}};
-document.addEventListener('fullscreenchange',()=>browser?.fitInParent());
+$('gameFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('gamePlayer').requestFullscreen()}catch(e){message('El dispositivo no permite pantalla completa desde este navegador.',true)}};
+let hideTimer;
+function showControls(){if(!selected)return;const player=$('gamePlayer');player.classList.remove('cm-controls-hidden');clearTimeout(hideTimer);if(!matchMedia('(pointer:coarse)').matches)hideTimer=setTimeout(()=>{if(selected&&!player.querySelector('.game-heading :focus-visible,.game-tools :focus-visible'))player.classList.add('cm-controls-hidden')},6000)}
+$('gamePlayer').addEventListener('pointermove',showControls,{passive:true});$('gamePlayer').addEventListener('pointerdown',showControls,{passive:true});$('gamePlayer').addEventListener('focusin',showControls);
+window.addEventListener('resize',()=>browser?.fitInParent());document.addEventListener('fullscreenchange',()=>{browser?.fitInParent();showControls()});
+const gameKeys=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Enter','x','z','X','Z','Shift','Control']);
+window.addEventListener('keydown',e=>{if(!selected)return;if(e.key==='Escape'){showControls();return}if(gameKeys.has(e.key)&&!e.target.closest?.('button'))e.preventDefault()},{capture:true});
 for(const button of $('gameTouch').querySelectorAll('button[data-key]')){
  const handle=(down,e)=>{e.preventDefault();if(!browser)return;const k=window.jsnes.Controller['BUTTON_'+button.dataset.key];if(down){try{button.setPointerCapture(e.pointerId)}catch(_){}browser.nes.buttonDown(1,k)}else browser.nes.buttonUp(1,k)};
  button.addEventListener('pointerdown',e=>handle(true,e));for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,e=>handle(false,e));
