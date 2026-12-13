@@ -58,7 +58,7 @@ function shelfFor(name,list){
 }
 function render(){
  const term=normalize($('gameSearch').value.trim());
- const filtered=games.filter(g=>(!pageCategory||categoryOf(g)===pageCategory)&&normalize([titleOf(g),g.title,g.system,genreOf(g),categoryOf(g)].join(' ')).includes(term));
+ const filtered=games.filter(g=>(!pageCategory||g.category===pageCategory)&&(!term||g.searchText.includes(term)));
  resizeObserver?.disconnect();resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
  grid.replaceChildren();categoryHeading.textContent=pageCategory||'Juegos';back.hidden=!pageCategory;
  grid.className=pageCategory||term?'films':'catalog-shelves';
@@ -68,7 +68,7 @@ function render(){
   if(filtered.length>listingLimit){const tail=text('div','','game-discovery-tail'),more=text('button','Seguir explorando','shelf-all');more.type='button';more.onclick=()=>{const end=Math.min(listingLimit+listPageSize,filtered.length),frag=document.createDocumentFragment();for(const g of filtered.slice(listingLimit,end))frag.append(cardFor(g));grid.insertBefore(frag,tail);listingLimit=end;if(end>=filtered.length)tail.remove()};tail.append(more);grid.append(tail)}
   return;
  }
- const groups=new Map();for(const g of filtered){const n=categoryOf(g);if(!groups.has(n))groups.set(n,[]);groups.get(n).push(g)}
+ const groups=new Map();for(const g of filtered){const n=g.category;if(!groups.has(n))groups.set(n,[]);groups.get(n).push(g)}
  for(const n of [...new Set([...categoryOrder,...groups.keys()])])if(groups.has(n))shelfFor(n,groups.get(n));
 }
 function clean(){loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
@@ -114,7 +114,7 @@ async function loadCatalog(){
  if(loadingCatalog)return;
  loadingCatalog=true;retry.hidden=true;catalogStatus.hidden=false;catalogStatus.textContent='Cargando…';
  try{
-  const res=await fetch('/api/retro',{credentials:'omit',cache:'no-store',headers:{Accept:'application/json'}});
+  const res=await fetch('/api/retro',{credentials:'same-origin',cache:retry.dataset.refresh==='1'?'reload':'default'});
   if(!res.ok)throw Error('HTTP '+res.status);
   const data=await res.json();
   if(!Array.isArray(data.games))throw Error('Respuesta inválida');
@@ -124,14 +124,14 @@ async function loadCatalog(){
    if(!g.id||typeof g.title!=='string'||!Object.hasOwn(cores,g.core)||typeof g.url!=='string'||!g.url.startsWith('/api/retro?rom='))continue;
    count++;
    if(seen.has(g.id))continue;
-   seen.add(g.id);games.push({...g,urls:[g.url]});
+   seen.add(g.id);const category=categoryOf(g);games.push({...g,category,searchText:normalize([titleOf(g),g.title,g.system,genreOf(g),category].join(' ')),urls:[g.url]});
   }
   render();
   catalogStatus.hidden=true;
  }catch(e){catalogStatus.hidden=false;catalogStatus.textContent='No se pudo cargar el catálogo.';retry.hidden=false}
  finally{loadingCatalog=false}
 }
-retry.onclick=loadCatalog;
+retry.onclick=()=>{retry.dataset.refresh='1';loadCatalog()};
 render();
 loadCatalog();
 })();

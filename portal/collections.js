@@ -231,12 +231,7 @@ function setupCatalogMenus(){
  function memoSeries(){return seriesPromise||(seriesPromise=json('/series-data.json').catch(e=>{seriesPromise=null;throw e}))}
  function memoCollections(){return collectionsPromise||(collectionsPromise=json('/collections-data.json').catch(e=>{collectionsPromise=null;throw e}))}
  async function categories(key){
-  if(key==='juegos'){
-   const data=await json('/api/retro'),classifier=window.CineMATERetroCategories;
-   if(!classifier||!Array.isArray(data.games))throw Error('Catálogo no disponible');
-   const names=new Set(data.games.map(classifier.categoryOf));
-   return [...new Set([...classifier.categoryOrder,...names])].filter(n=>names.has(n)).map(n=>[n,n]);
-  }
+  if(key==='juegos')return (window.CineMATERetroCategories?.categoryOrder||[]).filter(n=>n!=='Mis juegos').map(n=>[n,n]);
   if(key==='series'){
    const data=await memoSeries(),valid=(data.series||[]).filter(s=>s&&s.slug!=='el-puntero'&&typeof s.title==='string'&&s.playlist&&Number.isInteger(s.count)&&s.count>=1&&s.count<=2000);
    return groupSeries([{slug:'el-puntero',country:'Argentina',genre:'Drama político'},...valid]).map(g=>[g.key,g.title]);
@@ -260,6 +255,11 @@ function setupCatalogMenus(){
   const active=location.pathname===href?new URLSearchParams(location.search).get('grupo')||'':null;
   function option(value,title){const a=node('a','genre-choice',title);a.href=href+(value?'?grupo='+encodeURIComponent(value):'');if(active===value)a.setAttribute('aria-current','page');return a}
   const state={wrap,toggle,panel};let ready=false,loading=false;panel.append(option('',allLabel));
+  // Fixed thematic categories are ready immediately, without downloading the game inventory.
+  if(key==='juegos'){
+   for(const name of (window.CineMATERetroCategories?.categoryOrder||[]).filter(n=>n!=='Mis juegos'))panel.append(option(name,name));
+   ready=true;
+  }
   async function fill(){if(ready||loading)return;loading=true;const status=node('span','collection-menu-status','Cargando categorías…');panel.append(status);try{const entries=await categories(key);for(const [value,title] of entries)panel.append(option(value,title));ready=true;status.remove()}catch(_){status.textContent='No se pudieron cargar las categorías.';const retry=node('button','genre-choice','Reintentar');retry.type='button';retry.onclick=()=>{status.remove();retry.remove();fill()};panel.append(retry)}finally{loading=false}}
   toggle.addEventListener('click',()=>{if(openMenu===state){close();return}close();const movieToggle=document.getElementById('genreToggle'),moviePanel=document.getElementById('genreMenu');if(movieToggle&&moviePanel&&!moviePanel.hidden)movieToggle.click();openMenu=state;panel.hidden=false;toggle.setAttribute('aria-expanded','true');fill();});
   panel.addEventListener('click',e=>{if(e.target.closest('a'))close()});

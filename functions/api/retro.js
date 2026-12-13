@@ -69,7 +69,7 @@ export async function onRequestGet({request,env}){
     const filename=typeof g.filename==='string'?g.filename.split(/[\\/]/).pop():g.title+'.'+ext;
     return {id:g.id,title:g.title,core,system:systems[core],genre:'Retro',filename,url:'/api/retro?rom='+encodeURIComponent(g.key),...(core==='neogeo'&&hasBios?{biosUrl:'/api/retro?rom=bios%2Fneogeo.zip'}:{})};
    });
-   return new Response(JSON.stringify({games}),{headers:{...headers,'Content-Type':'application/json; charset=utf-8'}});
+   return new Response(JSON.stringify({games}),{headers:{...headers,'Cache-Control':'private, max-age=60','Content-Type':'application/json; charset=utf-8'}});
   }
   if(!validKey.test(key)&&key!=='bios/neogeo.zip')return error(400,'Juego inválido.');
   const object=await env.RETRO_BUCKET.get(key);
