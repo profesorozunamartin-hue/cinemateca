@@ -1,0 +1,111 @@
+name: CineMATE R2 - importar colección
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cinemate-r2-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_SOURCE_DRIVE_IDS: ${{ secrets.R2_SOURCE_DRIVE_IDS }}
+      AWS_DEFAULT_REGION: auto
+      AWS_PAGER: ''
+    steps:
+      - name: Preparar herramientas
+        run: |
+          python -m pip install --quiet 'boto3>=1.35,<2' 'gdown>=5.2,<6'
+          command -v 7z >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y p7zip-full)
+      - name: Transferir archivos autorizados directamente al depósito privado
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, re, json, hashlib, subprocess, tempfile
+          from pathlib import Path
+          import boto3, gdown
+          from botocore.config import Config
+          endpoint = re.sub(r'\s+', '', os.environ.get('R2_ENDPOINT','')).rstrip('/')
+          endpoint = re.sub(r'/cinemateretro$','',endpoint)
+          if re.fullmatch(r'[0-9a-fA-F]{32}',endpoint):
+              endpoint = 'https://'+endpoint+'.r2.cloudflarestorage.com'
+          elif not endpoint.startswith('https://'):
+              endpoint = 'https://'+endpoint
+          if not re.fullmatch(r'https://[0-9a-fA-F]{32}(?:\.(?:eu|fedramp|us))?\.r2\.cloudflarestorage\.com',endpoint):
+              raise SystemExit('Endpoint R2 no válido')
+          sources = [x for x in re.split(r'[\s,;]+',os.environ.get('R2_SOURCE_DRIVE_IDS','').strip()) if x]
+          if not sources or any(not re.fullmatch(r'[\w-]{15,150}',x) for x in sources):
+              raise SystemExit('Falta el secreto R2_SOURCE_DRIVE_IDS con los identificadores de Drive')
+          for x in sources: print('::add-mask::'+x,flush=True)
+          s3 = boto3.client('s3',endpoint_url=endpoint,region_name='auto',config=Config(signature_version='s3v4',s3={'addressing_style':'path'}))
+          bucket = 'cinemateretro'
+          limit = 8_000_000_000
+          existing = {}
+          for page in s3.get_paginator('list_objects_v2').paginate(Bucket=bucket):
+              existing.update({o['Key']:o['Size'] for o in page.get('Contents',[])})
+          used = sum(existing.values())
+          manifest = {}
+          if 'catalog/games.json' in existing:
+              old = json.loads(s3.get_object(Bucket=bucket,Key='catalog/games.json')['Body'].read())
+              manifest = {o['id']:o for o in old.get('games',[])}
+          failed = 0
+          added = 0
+          extensions = {'.nes':'nes','.sfc':'snes','.smc':'snes'}
+          archives = {'.zip','.rar','.7z'}
+          def unpack(archive, dest):
+              dest.mkdir(parents=True,exist_ok=True)
+              result = subprocess.run(['7z','x','-y','-bd','-bso0','-bse0','-o'+str(dest),str(archive),'-ir!*.nes','-ir!*.sfc','-ir!*.smc','-ir!*.zip','-ir!*.rar','-ir!*.7z'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+              return result.returncode in (0,1)
+          def scan(folder, depth=0):
+              global used, added
+              for path in sorted(folder.rglob('*')):
+                  if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(folder.resolve()): continue
+                  ext = path.suffix.lower()
+                  if ext in archives and depth<3:
+                      with tempfile.TemporaryDirectory() as nested:
+                          if unpack(path,Path(nested)): scan(Path(nested),depth+1)
+                  elif ext in extensions:
+                      size = path.stat().st_size
+                      if not 16 <= size <= 32*1024*1024: continue
+                      data = path.read_bytes()
+                      if ext=='.nes' and data[:4]!=b'NES\x1a': continue
+                      digest = hashlib.sha256(data).hexdigest()
+                      key = 'roms/'+extensions[ext]+'/'+digest+ext
+                      if digest not in manifest:
+                          if key not in existing:
+                              if used+size+10_000_000>limit: raise SystemExit('Se alcanzó el límite preventivo de 8 GB.')
+                              s3.put_object(Bucket=bucket,Key=key,Body=data,ContentType='application/octet-stream')
+                              existing[key] = size
+                              used += size
+                              added += 1
+                          manifest[digest]={'id':digest,'title':path.stem,'core':extensions[ext],'key':key,'size':size}
+          def save_catalog():
+              payload=json.dumps({'games':list(manifest.values())},ensure_ascii=False).encode()
+              s3.put_object(Bucket=bucket,Key='catalog/games.json',Body=payload,ContentType='application/json')
+          for index, source in enumerate(sources,1):
+              with tempfile.TemporaryDirectory() as tmp:
+                  root=Path(tmp)
+                  archive=root/'source.archive'
+                  try:
+                      result=gdown.download(id=source,output=str(archive),quiet=True)
+                      if not result or not archive.exists(): raise RuntimeError()
+                  except Exception:
+                      print(f'Fuente {index}: Drive no permitió descargar el archivo.',flush=True)
+                      failed+=1
+                      continue
+                  target=root/'extracted'
+                  if not unpack(archive,target):
+                      print(f'Fuente {index}: no se pudo descomprimir.',flush=True)
+                      failed+=1
+                      continue
+                  scan(target)
+                  save_catalog()
+                  print(f'Fuente {index} procesada: {len(manifest)} ROM únicas registradas.',flush=True)
+          print(f'ROM nuevas: {added}; catálogo total: {len(manifest)}; fuentes fallidas: {failed}; bytes de objetos: {used}',flush=True)
+          if failed or not manifest: raise SystemExit('Importación incompleta. Revisar las fuentes de Drive.')
+          PY
