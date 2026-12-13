@@ -82,6 +82,7 @@ function detail(s){
   if(individual)url='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1'+(offset>0?'&start='+Math.floor(offset):'');
   else if(playlistOk(s.playlist))url='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(s.playlist)+'&index='+(s.dynamicPlaylist&&!s.playlistZeroBased?i+1:i)+'&autoplay=1';
   else return;
+  window.CineMATEBack?.enter('collection-play',()=>{continuity?.reset(screen);screen.replaceChildren();screen.hidden=true});
   played=true;stopProbe();continuity?.reset(screen,Boolean(continuity?.expanded(screen)));
   iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');iframe.src=url;iframe.title=s.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
   const trackable=individual&&Boolean(continuity?.prepare(iframe));
@@ -161,6 +162,7 @@ async function referenceDetail(s){
  async function api(query){const res=await fetch('/api/cartoons?'+query,{signal:AbortSignal.timeout(query.includes('&art=1')?16000:12000)});const data=await res.json();if(!res.ok)throw Error(data.error||'No disponible');return data}
  function validPlayer(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&((u.hostname==='embedorigin.cc'&&/^\/e\/[a-zA-Z0-9_-]{6,80}$/.test(u.pathname))||(u.hostname==='ok.ru'&&/^\/videoembed\/\d+$/.test(u.pathname))||(u.hostname==='www.youtube-nocookie.com'&&/^\/embed\/[\w-]{11}$/.test(u.pathname)))}catch{return false}}
  async function start(ep){
+  window.CineMATEBack?.enter('collection-play',()=>{requestNumber++;window.CineMATEContinuity?.reset(screen);screen.replaceChildren();screen.hidden=true;notice.textContent=''});
   const seq=++requestNumber;active=ep;for(const btn of rail.querySelectorAll('button[data-episode]'))btn.setAttribute('aria-pressed',String(btn.dataset.episode===ep.id));notice.textContent='Cargando episodio…';if(directOk(s))window.CineMATEContinuity?.reset(screen,Boolean(window.CineMATEContinuity?.expanded(screen)));screen.hidden=true;screen.replaceChildren();
   try{const data=directOk(s)?{player:'https://ok.ru/videoembed/'+ep.id}:await api('episode='+encodeURIComponent(ep.id)+'&season='+encodeURIComponent(ep.season));if(seq!==requestNumber||!screen.isConnected)return;if(!validPlayer(data.player))throw Error('Reproductor no compatible');
    const iframe=node('iframe');if(new URL(data.player).hostname==='www.youtube-nocookie.com')iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');iframe.src=data.player+(data.player.includes('?')?'&':'?')+'autoplay=1';iframe.title=s.title+' · '+ep.title;if(new URL(data.player).hostname==='embedorigin.cc')iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
