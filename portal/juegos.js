@@ -191,6 +191,7 @@ padStyle.textContent += `
 #gamePlayer #gameTouch .cm-system .cm-start{position:absolute;left:81.25%;top:84.1667%;transform:translate(-50%,-50%);width:min(11.6667dvh,5.25vw);height:min(11.6667dvh,5.25vw);min-width:0;padding:0;font-size:clamp(9px,2.5dvh,15px);border-radius:50%}
 }
 `;
+padStyle.textContent += '\n@media(pointer:fine){#gamePlayer.cm-config-open .game-heading,#gamePlayer.cm-config-open .game-tools,#gamePlayer.cm-config-open #gameKeys{visibility:hidden!important;pointer-events:none!important}#gamePlayer.cm-config-open .game-heading button,#gamePlayer.cm-config-open .game-tools button{pointer-events:none!important}}';
 document.head.append(padStyle);
 const menuButton=text('button','☰');menuButton.id='cmPadMenuButton';menuButton.type='button';menuButton.hidden=true;menuButton.setAttribute('aria-label','Opciones de CineMATE');menuButton.setAttribute('aria-expanded','false');player.append(menuButton);
 const padMenu=text('div','');padMenu.id='cmPadMenu';padMenu.hidden=true;player.append(padMenu);
@@ -253,7 +254,45 @@ function prepareMobilePad(g){if(!mobilePad.matches)return;buildPad(g);menuButton
 function activateMobilePad(){if(mobilePad.matches&&selected)setCustomPad(true)}
 touchRoot.addEventListener('pointerdown',e=>{if(padActive&&!editingPad&&e.target.closest('.cm-pad-button,.cm-dpad'))touchRoot.classList.add('cm-playing')},true);
 
-function clean(){resetPad();loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
+
+/* Desktop control settings: close the emulator dialog without unloading the ROM. */
+let desktopControlCleanup=null,desktopControlEscape=null;
+function installDesktopControlExit(f){
+ if(mobilePad.matches||desktopControlCleanup)return;
+ const doc=f.contentDocument,win=f.contentWindow;if(!doc?.body||!win)return;
+ const host=$('gamePlayer');let menu=null,observer=null,waiting=null,returnButton=null,escapeConsumed=false;
+ const visible=el=>Boolean(el&&el.isConnected&&!el.hidden&&win.getComputedStyle(el).display!=='none'&&el.getClientRects().length);
+ const currentMenu=()=>win.EJS_emulator?.frontend?.controlMenu||doc.querySelector('.ejs_control_body')?.closest('.ejs_popup_container');
+ const capturePopup=()=>{const frontend=win.EJS_emulator?.frontend;const sub=frontend?.controlPopup?.parentElement?.parentElement;return sub&&menu?.contains(sub)?sub:menu?.querySelector('.ejs_popup_container')};
+ function syncDialog(){host.classList.toggle('cm-config-open',visible(menu))}
+ function closeSettings(cancelOnly=false){
+  if(!visible(menu))return false;
+  const sub=capturePopup();
+  if(visible(sub)){sub.setAttribute('hidden','');if(cancelOnly)return true}
+  const frontend=win.EJS_emulator?.frontend;
+  const nativeLabel=typeof frontend?.localization==='function'?frontend.localization('Close'):'Cerrar';
+  const close=[...menu.children].find(el=>el.classList.contains('ejs_button')&&[nativeLabel,'Close','Cerrar'].includes(el.textContent.trim()));
+  if(close)close.click();
+  if(visible(menu))menu.style.display='none';
+  syncDialog();doc.activeElement?.blur?.();win.focus();showControls();return true;
+ }
+ function keydown(e){if(e.key!=='Escape'||!visible(menu))return;e.preventDefault();e.stopImmediatePropagation();escapeConsumed=true;if(!e.repeat)closeSettings(true)}
+ function keyup(e){if(e.key==='Escape'&&escapeConsumed){escapeConsumed=false;e.preventDefault();e.stopImmediatePropagation()}}
+ function attach(){
+  const candidate=currentMenu();if(!candidate||candidate===menu)return;
+  observer?.disconnect();menu=candidate;menu.classList.add('cm-retro-control-popup');
+  returnButton=doc.createElement('button');returnButton.type='button';returnButton.className='cm-retro-return';returnButton.textContent='Volver a la partida';returnButton.title='Cerrar ajustes (Esc)';returnButton.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeSettings()});menu.append(returnButton);
+  observer=new win.MutationObserver(syncDialog);observer.observe(menu,{attributes:true,attributeFilter:['style','hidden','class']});syncDialog();
+ }
+ const css=doc.createElement('style');css.textContent='.cm-retro-control-popup>.cm-retro-return{position:absolute;top:10px;right:14px;z-index:100000;min-height:36px;padding:7px 14px;background:#17353b;color:#fff;border:1px solid #7a969a;border-radius:999px;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px #0008}.cm-retro-control-popup>.cm-retro-return:focus-visible{outline:2px solid #fff;outline-offset:3px}.cm-retro-control-popup>h4{padding-inline:165px;box-sizing:border-box}';doc.head.append(css);
+ waiting=new win.MutationObserver(attach);waiting.observe(doc.body,{childList:true,subtree:true});
+ win.addEventListener('keydown',keydown,true);win.addEventListener('keyup',keyup,true);desktopControlEscape=keydown;
+ desktopControlCleanup=()=>{waiting.disconnect();observer?.disconnect();win.removeEventListener('keydown',keydown,true);win.removeEventListener('keyup',keyup,true);returnButton?.remove();css.remove();host.classList.remove('cm-config-open');desktopControlEscape=null;desktopControlCleanup=null};
+ attach();
+}
+window.addEventListener('keydown',e=>desktopControlEscape?.(e),true);
+
+function clean(){desktopControlCleanup?.();resetPad();loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 async function play(g){
  clean();const id=loadId;selected=g;document.documentElement.classList.add('cm-game-open');document.body.classList.add('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gameTitle').textContent=g.title;$('gameCatalog').hidden=true;$('gamePlayer').hidden=false;window.scrollTo(0,0);message('Cargando juego…');prepareMobilePad(g);
  try{
@@ -275,7 +314,7 @@ async function play(g){
   screen.append(f);loadTimer=setTimeout(()=>{if(id===loadId)message('El juego tarda en iniciar. Podés reiniciar o volver al catálogo.',true)},45000);showControls();
  }catch(e){if(id===loadId)message(e.message||String(e),true)}
 }
-window.addEventListener('message',e=>{const f=screen.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;switch(e.data?.cmGame){case 'ready':message('');break;case 'start':clearTimeout(loadTimer);message('');activateMobilePad();break;case 'activity':if(!mobilePad.matches)showControls();break;case 'error':clearTimeout(loadTimer);message('No se pudo cargar el emulador. Volvé a intentar.',true);break}});
+window.addEventListener('message',e=>{const f=screen.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;switch(e.data?.cmGame){case 'ready':message('');installDesktopControlExit(f);break;case 'start':clearTimeout(loadTimer);message('');installDesktopControlExit(f);activateMobilePad();break;case 'activity':if(!mobilePad.matches)showControls();break;case 'error':clearTimeout(loadTimer);message('No se pudo cargar el emulador. Volvé a intentar.',true);break}});
 $('gameBack').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});clearTimeout(hideTimer);clean();selected=null;document.documentElement.classList.remove('cm-game-open');document.body.classList.remove('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gamePlayer').hidden=true;$('gameCatalog').hidden=false;message('');window.scrollTo(0,0)};
 $('gameRestart').onclick=()=>{if(selected)play(selected)};
 $('gameFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('gamePlayer').requestFullscreen()}catch(e){message('El dispositivo no permite pantalla completa desde este navegador.',true)}};
