@@ -25,17 +25,29 @@ function cover(g){
  const words=g.title.split(/\s+/);let lines=[''];for(const w of words){let i=lines.length-1;if((lines[i]+' '+w).trim().length>17&&lines[i])lines.push(w);else lines[i]=(lines[i]+' '+w).trim()}lines=lines.slice(0,3);
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450"><defs><linearGradient id="g" x2="0.8" y2="1"><stop stop-color="'+color+'"/><stop offset="1" stop-color="#101820"/></linearGradient><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24 24 0" stroke="#ffffff" opacity=".07"/></pattern></defs><rect width="300" height="450" fill="url(#g)"/><rect width="300" height="450" fill="url(#p)"/><rect x="15" y="15" width="270" height="420" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".28"/>'+ (icons[g.id]||'<g fill="#a9cbc7"><rect x="60" y="130" width="180" height="100" rx="28"/><path d="M90 180h60m-30-30v60" stroke="#22343e" stroke-width="14"/><circle cx="192" cy="170" r="10" fill="#d98d6d"/><circle cx="213" cy="193" r="10" fill="#d98d6d"/></g>')+'<rect x="0" y="323" width="300" height="127" fill="#081117" opacity=".84"/><text x="150" y="'+(386-(lines.length-1)*15)+'" text-anchor="middle" fill="#fff2d9" font-family="system-ui,sans-serif" font-size="26" font-weight="800">'+lines.map((line,i)=>'<tspan x="150" dy="'+(i?30:0)+'">'+esc(line)+'</tspan>').join('')+'</text></svg>')
 }
+const categoryOf=g=>g.file?'Mis juegos':g.core==='nes'?'Juegos clásicos':(systems[g.core]||g.system||'Otros juegos');
+const categoryOrder=['Juegos clásicos','Super Nintendo','Sega Mega Drive','Neo Geo','Game Boy Advance','Mis juegos'];
+const categoryLimits=new Map();
 function render(){
- const term=$('gameSearch').value.trim().toLocaleLowerCase('es');const visible=games.filter(g=>[g.title,g.system,g.genre].join(' ').toLocaleLowerCase('es').includes(term));grid.replaceChildren();
- for(const g of visible.slice(0,renderLimit)){
+ const term=$('gameSearch').value.trim().toLocaleLowerCase('es');const visible=games.filter(g=>[g.title,g.system,g.genre,categoryOf(g)].join(' ').toLocaleLowerCase('es').includes(term));grid.replaceChildren();
+ const groups=new Map();
+ for(const g of visible){const name=categoryOf(g);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(g)}
+ for(const name of [...new Set([...categoryOrder,...groups.keys()])]){
+  const list=groups.get(name);if(!list?.length)continue;
+  const section=text('section','','game-category');const heading=text('h2',name,'game-category-title');section.append(heading);
+  const shelf=text('div','','films');shelf.setAttribute('aria-label',name);section.append(shelf);
+  const limit=categoryLimits.get(name)||96;
+  for(const g of list.slice(0,limit)){
   const card=text('article','','film'),poster=text('div','','poster game-poster'),details=text('div','','details');
   poster.setAttribute('role','button');poster.tabIndex=0;poster.setAttribute('aria-label','Jugar: '+g.title);poster.append(text('span',g.title,'game-name'));
   {const img=document.createElement('img');img.src=cover(g);img.alt='';img.loading='lazy';img.decoding='async';poster.append(img)}
   const go=()=>play(g);poster.onclick=go;poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
-  details.append(text('h3',g.title));const button=text('button','Jugar');button.type='button';button.onclick=go;details.append(button);card.append(poster,details);grid.append(card)
+  details.append(text('h3',g.title));const button=text('button','Jugar');button.type='button';button.onclick=go;details.append(button);card.append(poster,details);shelf.append(card)
+  }
+  if(list.length>limit){const more=text('button','Ver más juegos','shelf-all');more.type='button';more.onclick=()=>{categoryLimits.set(name,limit+96);render()};section.append(more)}
+  grid.append(section);
  }
  if(!visible.length)grid.append(text('p','No se encontraron juegos.','muted'));
- if(visible.length>renderLimit){const more=text('button','Ver más juegos','shelf-all');more.type='button';more.onclick=()=>{renderLimit+=96;render()};grid.append(more)}
 }
 function clean(){loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 async function play(g){
@@ -67,12 +79,12 @@ let hideTimer;
 function showControls(){if(!selected)return;const player=$('gamePlayer');player.classList.remove('cm-controls-hidden');clearTimeout(hideTimer);if(!matchMedia('(pointer:coarse)').matches)hideTimer=setTimeout(()=>{if(selected&&!player.querySelector('.game-heading :focus-visible,.game-tools :focus-visible'))player.classList.add('cm-controls-hidden')},6000)}
 $('gamePlayer').addEventListener('pointermove',showControls,{passive:true});$('gamePlayer').addEventListener('pointerdown',showControls,{passive:true});$('gamePlayer').addEventListener('focusin',showControls);
 document.addEventListener('fullscreenchange',showControls);
-$('gameSearch').addEventListener('input',()=>{renderLimit=96;render()});
+$('gameSearch').addEventListener('input',()=>{categoryLimits.clear();render()});
 $('gameImport').onclick=()=>$('gameFiles').click();
 $('gameFiles').addEventListener('change',()=>{
  const known=new Set(games.filter(g=>g.file).map(g=>g.file.name+'|'+g.file.size));
  for(const file of $('gameFiles').files){const ext=file.name.split('.').pop().toLowerCase();if(!Object.hasOwn(extCore,ext))continue;const key=file.name+'|'+file.size;if(known.has(key))continue;known.add(key);games.push({id:'local-'+games.length,title:file.name.replace(/\.[^.]+$/,''),system:systems[extCore[ext]],core:extCore[ext],file})}
- $('gameFiles').value='';renderLimit=96;$('gameSearch').value='';render()
+ $('gameFiles').value='';categoryLimits.clear();$('gameSearch').value='';render()
 });
 const catalogStatus=document.createElement('p');
 catalogStatus.className='muted';
