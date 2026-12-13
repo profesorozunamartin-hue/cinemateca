@@ -27,8 +27,18 @@ jobs:
             echo "::error::Falta uno de los tres secretos R2."
             exit 1
           fi
-          if [[ ! "$R2_ENDPOINT" =~ ^https://[a-f0-9]{32}(\.(eu|fedramp))?\.r2\.cloudflarestorage\.com/?$ ]]; then
-            echo "::error::El endpoint no tiene el formato esperado."
+          # Normalize copied dashboard endpoints without exposing credentials.
+          R2_ENDPOINT="$(printf '%s' "$R2_ENDPOINT" | tr -d '[:space:]')"
+          R2_ENDPOINT="${R2_ENDPOINT%/}"
+          R2_ENDPOINT="${R2_ENDPOINT%/cinemateretro}"
+          R2_ENDPOINT="${R2_ENDPOINT%/cinemaretro}"
+          if [[ "$R2_ENDPOINT" =~ ^[a-fA-F0-9]{32}$ ]]; then
+            R2_ENDPOINT="https://${R2_ENDPOINT}.r2.cloudflarestorage.com"
+          elif [[ "$R2_ENDPOINT" != https://* ]]; then
+            R2_ENDPOINT="https://${R2_ENDPOINT}"
+          fi
+          if [[ ! "$R2_ENDPOINT" =~ ^https://[a-fA-F0-9]{32}(\.(eu|fedramp|us))?\.r2\.cloudflarestorage\.com$ ]]; then
+            echo "::error::R2_ENDPOINT debe contener la dirección S3 API de Cloudflare (no el token ni la URL del panel)."
             exit 1
           fi
           aws --endpoint-url "${R2_ENDPOINT%/}" s3api list-objects-v2 --bucket cinemateretro --max-keys 1 --no-paginate --query KeyCount --output text >/dev/null
