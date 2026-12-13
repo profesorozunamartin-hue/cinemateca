@@ -27979,11 +27979,18 @@ const FILMS=[
     "title": "Los chicos de la guerra",
     "year": "1984",
     "original": "Los chicos de la guerra",
-    "director": "Bebe Kamin",
+    "director": "Bebe Kamín",
     "genre": "Cine argentino, Drama, Bélico, Cine clásico",
-    "duration": 107,
+    "duration": 101,
     "synopsis": "Tres jóvenes de diferentes clases sociales atraviesan la guerra de Malvinas y afrontan las consecuencias de su regreso a la vida civil.",
-    "castNames": [],
+    "castNames": [
+      "Héctor Alterio",
+      "Carlos Carella",
+      "Ulises Dumont",
+      "Gustavo Belatti",
+      "Leandro Regúnaga",
+      "Gabriel Rovito"
+    ],
     "poster": "https://i.ytimg.com/vi/Mhde_rNT6hw/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/Mhde_rNT6hw/hqdefault.jpg"
@@ -28172,11 +28179,15 @@ const FILMS=[
     "title": "Facundo, el tigre de los llanos",
     "year": "1952",
     "original": "Facundo, el tigre de los llanos",
-    "director": "Miguel P. Tato, Carlos Borcosque",
+    "director": "Miguel P. Tato",
     "genre": "Cine argentino, Histórico, Drama, Cine clásico",
-    "duration": 73,
+    "duration": 85,
     "synopsis": "Recreación histórica de la vida del caudillo riojano Juan Facundo Quiroga y de los conflictos políticos de la Argentina del siglo XIX.",
-    "castNames": [],
+    "castNames": [
+      "Francisco Martínez Allende",
+      "Zoe Ducós",
+      "Félix Rivero"
+    ],
     "poster": "https://i.ytimg.com/vi/ggWXqNAq2aE/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/ggWXqNAq2aE/hqdefault.jpg"
@@ -28371,7 +28382,8 @@ const FILMS=[
     "synopsis": "Una mujer del mundo de la noche se enamora de un joven y debe elegir entre su felicidad y las exigencias sociales que rodean esa relación.",
     "castNames": [
       "Zully Moreno",
-      "Carlos Thompson"
+      "Carlos Thompson",
+      "Santiago Gómez Cou"
     ],
     "poster": "https://i.ytimg.com/vi/0lorBz3Oli0/hqdefault.jpg",
     "posterFallbacks": [
@@ -28395,7 +28407,7 @@ const FILMS=[
     "director": "Leopoldo Torre Nilsson",
     "genre": "Cine argentino, Drama, Policial, Cine clásico",
     "duration": 62,
-    "synopsis": "Una joven engañada y abandonada busca vengarse del hombre que la traicionó. Adaptación de Emma Zunz, de Jorge Luis Borges.",
+    "synopsis": "Al enterarse del suicidio de su padre, Emma Zunz planea vengarse del empresario al que considera responsable de la ruina de su familia. Adaptación de un cuento de Jorge Luis Borges.",
     "castNames": [
       "Elisa Galvé",
       "Nicolás Fregues"
@@ -28477,11 +28489,14 @@ const FILMS=[
     "original": "Los muchachos de mi barrio",
     "director": "Enrique Carreras",
     "genre": "Cine argentino, Comedia, Musical, Cine clásico",
-    "duration": 92,
+    "duration": 97,
     "synopsis": "Un cantante consagrado vuelve al barrio donde creció y se reencuentra con los amigos y los recuerdos de su juventud.",
     "castNames": [
       "Palito Ortega",
-      "Amalia Bernabé"
+      "Juan Carlos Altavista",
+      "Raúl Rossi",
+      "Rafael Carret",
+      "Javier Portales"
     ],
     "poster": "https://i.ytimg.com/vi/APx1BGhNYCI/hqdefault.jpg",
     "posterFallbacks": [
@@ -28530,9 +28545,14 @@ const FILMS=[
     "original": "Las puertitas del señor López",
     "director": "Alberto Fischerman",
     "genre": "Cine argentino, Comedia, Fantasía, Cine clásico",
-    "duration": 80,
+    "duration": 99,
     "synopsis": "Un empleado sometido a una vida rutinaria descubre que ciertas puertas le permiten escapar hacia mundos imaginarios donde puede realizar sus deseos.",
-    "castNames": [],
+    "castNames": [
+      "Lorenzo Quinteros",
+      "Mirta Busnelli",
+      "Katja Alemann",
+      "Darío Grandinetti"
+    ],
     "poster": "https://i.ytimg.com/vi/7pVPkeOSPkc/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/7pVPkeOSPkc/hqdefault.jpg"
@@ -28545,7 +28565,10 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "aliases": [
+      "Las puertitas del Sr. López"
+    ]
   },
   {
     "id": "editorial-transfer-20261213-un-muchacho-como-yo-1968",
