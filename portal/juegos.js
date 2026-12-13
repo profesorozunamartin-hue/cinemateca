@@ -84,6 +84,36 @@ $('gameFiles').addEventListener('change',()=>{
  for(const file of $('gameFiles').files){const ext=file.name.split('.').pop().toLowerCase();if(!['nes','smc','sfc'].includes(ext))continue;const key=file.name+'|'+file.size;if(known.has(key))continue;known.add(key);games.push({id:'local-'+games.length,title:file.name.replace(/\.(nes|smc|sfc)$/i,''),system:ext==='nes'?'Nintendo NES':'Super Nintendo',core:ext==='nes'?'nes':'snes',file})}
  $('gameFiles').value='';renderLimit=96;$('gameSearch').value='';render()
 });
+const catalogStatus=document.createElement('p');
+catalogStatus.className='muted';
+catalogStatus.setAttribute('role','status');
+$('gameSearch').after(catalogStatus);
+const retry=document.createElement('button');
+retry.type='button';retry.className='shelf-all';retry.textContent='Reintentar cargar juegos';retry.hidden=true;
+catalogStatus.after(retry);
+let loadingCatalog=false;
+async function loadCatalog(){
+ if(loadingCatalog)return;
+ loadingCatalog=true;retry.hidden=true;catalogStatus.textContent='Cargando catálogo de juegos…';
+ try{
+  const res=await fetch('/api/retro',{credentials:'omit',cache:'no-store',headers:{Accept:'application/json'}});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const data=await res.json();
+  if(!Array.isArray(data.games))throw Error('Respuesta inválida');
+  const seen=new Set(games.map(g=>g.id));
+  let count=0;
+  for(const g of data.games){
+   if(!g.id||typeof g.title!=='string'||!['nes','snes'].includes(g.core)||typeof g.url!=='string'||!g.url.startsWith('/api/retro?rom='))continue;
+   count++;
+   if(seen.has(g.id))continue;
+   seen.add(g.id);games.push({...g,urls:[g.url]});
+  }
+  render();
+  catalogStatus.textContent=count.toLocaleString('es-AR')+' juegos de la colección · '+games.length.toLocaleString('es-AR')+' disponibles';
+ }catch(e){catalogStatus.textContent='No se pudo cargar el catálogo ('+(e.message||'error de conexión')+').';retry.hidden=false}
+ finally{loadingCatalog=false}
+}
+retry.onclick=loadCatalog;
 render();
-(async()=>{try{const res=await fetch('/api/retro',{credentials:'same-origin',cache:'no-store'});if(!res.ok)return;const data=await res.json();const seen=new Set(games.map(g=>g.id));for(const g of data.games||[]){if(!g.id||seen.has(g.id)||!['nes','snes'].includes(g.core)||typeof g.url!=='string'||!g.url.startsWith('/api/retro?rom='))continue;seen.add(g.id);games.push({...g,urls:[g.url]})}render()}catch(e){console.warn('Colección privada no disponible')}})();
+loadCatalog();
 })();
