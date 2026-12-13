@@ -3,18 +3,12 @@
 const $=id=>document.getElementById(id),grid=$('gameGrid'),screen=$('gameScreen'),status=$('gameStatus');
 const demo={id:'lj65',title:'LJ65',system:'Nintendo NES',core:'nes',genre:'Puzzle',urls:['https://raw.githubusercontent.com/bfirsh/jsnes/main/roms/lj65/lj65.nes','https://cdn.jsdelivr.net/gh/bfirsh/jsnes@main/roms/lj65/lj65.nes']};
 const freeGames=[['pixel-viper','Pixel Viper','Acción','#136b55'],['thwaite','Thwaite','Acción','#a24f34'],['croom','Concentration Room','Puzzle','#536caa'],['robotfindskitten','Robot Finds Kitten','Aventura','#6d487e'],['rhde','RHDE: Furniture Fight','Estrategia','#a37435'],['2048','2048','Puzzle','#427d76']].map(([id,title,genre,color])=>({id,title,genre,color,system:'Nintendo NES',core:'nes',urls:['https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/'+id+'.nes','https://cdn.jsdelivr.net/gh/jimmykurc/nes-web-emu@main/roms/'+id+'.nes']}));demo.color='#314c85';
-let games=[demo,...freeGames],selected=null,browser=null,blobUrl=null,loadId=0,corePromise=null,demoPromise=null,art=null,renderLimit=96;
+const cores={nes:'fceumm',snes:'snes9x',segaMD:'genesis_plus_gx',neogeo:'fbneo',gba:'mgba'};
+const systems={nes:'Nintendo NES',snes:'Super Nintendo',segaMD:'Sega Mega Drive',neogeo:'Neo Geo',gba:'Game Boy Advance'};
+const extCore={nes:'nes',smc:'snes',sfc:'snes',md:'segaMD',gen:'segaMD',smd:'segaMD',gba:'gba',zip:'neogeo'};
+let games=[demo,...freeGames],selected=null,blobUrl=null,loadId=0,renderLimit=96,loadTimer=null;
 const text=(tag,value,cls)=>{const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node};
 const message=(value,error=false)=>{status.textContent=value;status.classList.toggle('game-error',error)};
-function script(src){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=()=>{el.remove();reject(new Error('No se pudo descargar el emulador'))};document.head.append(el)})}
-async function getCore(){
- if(window.jsnes?.Browser)return window.jsnes;
- if(!corePromise)corePromise=(async()=>{for(const url of ['https://cdn.jsdelivr.net/npm/jsnes@2/dist/jsnes.min.js','https://unpkg.com/jsnes@2/dist/jsnes.min.js']){try{await script(url);if(window.jsnes?.Browser)return window.jsnes}catch(_){}}throw new Error('No se pudo cargar JSNES. Revisá la conexión y volvé a intentar.')})().catch(e=>{corePromise=null;throw e});
- return corePromise
-}
-function validNES(bytes){return bytes.length>=16&&bytes[0]===78&&bytes[1]===69&&bytes[2]===83&&bytes[3]===26}
-const romCache=new Map();
-async function getROM(g){if(g.file)return new Uint8Array(await g.file.arrayBuffer());if(!romCache.has(g.id)){const p=(async()=>{for(const url of g.urls||[]){try{const r=await fetch(url);if(!r.ok)continue;const b=new Uint8Array(await r.arrayBuffer());if(validNES(b))return b}catch(_){}}throw Error('No se pudo cargar el juego. Volvé a intentar.')})().catch(e=>{romCache.delete(g.id);throw e});romCache.set(g.id,p)}return romCache.get(g.id)}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 function cover(g){
  const color=g.color||'#304a59';
@@ -41,47 +35,41 @@ function render(){
  if(!visible.length)grid.append(text('p','No se encontraron juegos.','muted'));
  if(visible.length>renderLimit){const more=text('button','Ver más juegos','shelf-all');more.type='button';more.onclick=()=>{renderLimit+=96;render()};grid.append(more)}
 }
-function clean(){loadId++;if(browser){try{browser.destroy()}catch(_){}browser=null}screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
+function clean(){loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 async function play(g){
  clean();const id=loadId;selected=g;document.documentElement.classList.add('cm-game-open');document.body.classList.add('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gameTitle').textContent=g.title;$('gameCatalog').hidden=true;$('gamePlayer').hidden=false;window.scrollTo(0,0);message('Cargando juego…');
  try{
-  if(g.core==='nes'){
-   const bytes=await getROM(g);
-   if(!validNES(bytes))throw Error('El archivo no tiene una cabecera NES válida.');
-   const js=await getCore();if(id!==loadId)return;
-   browser=new js.Browser({container:screen,onError:e=>{if(id===loadId)message('Error del emulador: '+(e?.message||String(e)),true)}});
-   browser.loadROM(bytes);$('gameTouch').hidden=false;$('gameKeys').hidden=false;message('');screen.tabIndex=0;screen.focus({preventScroll:true});requestAnimationFrame(()=>browser?.fitInParent());showControls();
-  }else{
-   let file=g.file;if(!file&&g.urls?.length){const response=await fetch(g.urls[0],{credentials:'same-origin'});if(!response.ok)throw Error('No se pudo cargar el juego privado.');file=await response.blob()}
-   if(id!==loadId)return;
-   if(!file)throw Error('Este juego todavía no está disponible.');
-   blobUrl=URL.createObjectURL(file);
-   const f=document.createElement('iframe');f.allow='autoplay; fullscreen; gamepad';f.title=g.title;f.allowFullscreen=true;
-   const cfg=JSON.stringify(blobUrl);
-   f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#000}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_core="snes";window.EJS_gameUrl='+cfg+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_onGameStart=function(){parent.postMessage({cmGameStart:true},location.origin==="null"?"*":location.origin)};<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js" onerror="document.getElementById(\'game\').textContent=\'No se pudo cargar EmulatorJS\'"><\/script></body></html>';
-   screen.append(f);message('Cargando juego…')
+  if(!Object.hasOwn(cores,g.core))throw Error('Consola no compatible.');
+  let file=g.file;
+  if(!file){
+   for(const url of g.urls||[]){try{const response=await fetch(url);if(!response.ok)continue;const bytes=await response.blob();if(!bytes.size)continue;file=bytes;break}catch(_){}}
   }
+  if(id!==loadId)return;
+  if(!file)throw Error('No se pudo cargar el juego.');
+  blobUrl=URL.createObjectURL(file);
+  const f=document.createElement('iframe');f.allow='autoplay; fullscreen; gamepad';f.title=g.title;f.allowFullscreen=true;
+  const ext=({nes:'nes',snes:'sfc',segaMD:'md',neogeo:'zip',gba:'gba'})[g.core];
+  const filename=g.file?.name||g.filename||g.title+'.'+ext;
+  const config={core:cores[g.core],url:blobUrl,name:g.title,filename,gameId:Array.from(String(g.id)).reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,17)||1};
+  if(g.core==='neogeo'&&g.biosUrl)config.bios=new URL(g.biosUrl,location.href).href;
+  const cfg=JSON.stringify(config).replace(/</g,'\\u003c');
+  f.srcdoc='<!doctype html><html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#000}</style></head><body><div id="game"></div><script>const cfg='+cfg+';window.EJS_player="#game";window.EJS_core=cfg.core;window.EJS_gameName=cfg.name;window.EJS_gameID=cfg.gameId;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_color="#27575d";window.EJS_language="es-ES";window.EJS_startOnLoaded=true;if(cfg.bios)window.EJS_biosUrl=cfg.bios;const notify=(kind)=>parent.postMessage({cmGame:kind},location.origin==="null"?"*":location.origin);window.EJS_ready=()=>notify("ready");window.EJS_onGameStart=()=>notify("start");let lastActivity=0;for(const event of ["pointermove","pointerdown","keydown","focusin"])document.addEventListener(event,()=>{if(Date.now()-lastActivity>150){lastActivity=Date.now();notify("activity")}}, {passive:true});(async()=>{try{const r=await fetch(cfg.url);if(!r.ok)throw Error("ROM");window.EJS_gameUrl=new File([await r.blob()],cfg.filename);const loader=document.createElement("script");loader.src=window.EJS_pathtodata+"loader.js";loader.onerror=()=>notify("error");document.body.append(loader)}catch(e){notify("error")}})();<\/script></body></html>';
+  screen.append(f);loadTimer=setTimeout(()=>{if(id===loadId)message('El juego tarda en iniciar. Podés reiniciar o volver al catálogo.',true)},45000);showControls();
  }catch(e){if(id===loadId)message(e.message||String(e),true)}
 }
-window.addEventListener('message',e=>{const f=screen.querySelector('iframe');if(f&&e.source===f.contentWindow&&e.data?.cmGameStart)message('')});
+window.addEventListener('message',e=>{const f=screen.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;switch(e.data?.cmGame){case 'ready':message('');break;case 'start':clearTimeout(loadTimer);message('');break;case 'activity':showControls();break;case 'error':clearTimeout(loadTimer);message('No se pudo cargar el emulador. Volvé a intentar.',true);break}});
 $('gameBack').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});clearTimeout(hideTimer);clean();selected=null;document.documentElement.classList.remove('cm-game-open');document.body.classList.remove('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gamePlayer').hidden=true;$('gameCatalog').hidden=false;message('');window.scrollTo(0,0)};
 $('gameRestart').onclick=()=>{if(selected)play(selected)};
 $('gameFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('gamePlayer').requestFullscreen()}catch(e){message('El dispositivo no permite pantalla completa desde este navegador.',true)}};
 let hideTimer;
 function showControls(){if(!selected)return;const player=$('gamePlayer');player.classList.remove('cm-controls-hidden');clearTimeout(hideTimer);if(!matchMedia('(pointer:coarse)').matches)hideTimer=setTimeout(()=>{if(selected&&!player.querySelector('.game-heading :focus-visible,.game-tools :focus-visible'))player.classList.add('cm-controls-hidden')},6000)}
 $('gamePlayer').addEventListener('pointermove',showControls,{passive:true});$('gamePlayer').addEventListener('pointerdown',showControls,{passive:true});$('gamePlayer').addEventListener('focusin',showControls);
-window.addEventListener('resize',()=>browser?.fitInParent());document.addEventListener('fullscreenchange',()=>{browser?.fitInParent();showControls()});
-const gameKeys=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Enter','x','z','X','Z','Shift','Control']);
-window.addEventListener('keydown',e=>{if(!selected)return;if(e.key==='Escape'){showControls();return}if(gameKeys.has(e.key)&&!e.target.closest?.('button'))e.preventDefault()},{capture:true});
-for(const button of $('gameTouch').querySelectorAll('button[data-key]')){
- const handle=(down,e)=>{e.preventDefault();if(!browser)return;const k=window.jsnes.Controller['BUTTON_'+button.dataset.key];if(down){try{button.setPointerCapture(e.pointerId)}catch(_){}browser.nes.buttonDown(1,k)}else browser.nes.buttonUp(1,k)};
- button.addEventListener('pointerdown',e=>handle(true,e));for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,e=>handle(false,e));
-}
+document.addEventListener('fullscreenchange',showControls);
 $('gameSearch').addEventListener('input',()=>{renderLimit=96;render()});
 $('gameImport').onclick=()=>$('gameFiles').click();
 $('gameFiles').addEventListener('change',()=>{
  const known=new Set(games.filter(g=>g.file).map(g=>g.file.name+'|'+g.file.size));
- for(const file of $('gameFiles').files){const ext=file.name.split('.').pop().toLowerCase();if(!['nes','smc','sfc'].includes(ext))continue;const key=file.name+'|'+file.size;if(known.has(key))continue;known.add(key);games.push({id:'local-'+games.length,title:file.name.replace(/\.(nes|smc|sfc)$/i,''),system:ext==='nes'?'Nintendo NES':'Super Nintendo',core:ext==='nes'?'nes':'snes',file})}
+ for(const file of $('gameFiles').files){const ext=file.name.split('.').pop().toLowerCase();if(!Object.hasOwn(extCore,ext))continue;const key=file.name+'|'+file.size;if(known.has(key))continue;known.add(key);games.push({id:'local-'+games.length,title:file.name.replace(/\.[^.]+$/,''),system:systems[extCore[ext]],core:extCore[ext],file})}
  $('gameFiles').value='';renderLimit=96;$('gameSearch').value='';render()
 });
 const catalogStatus=document.createElement('p');
@@ -103,7 +91,7 @@ async function loadCatalog(){
   const seen=new Set(games.map(g=>g.id));
   let count=0;
   for(const g of data.games){
-   if(!g.id||typeof g.title!=='string'||!['nes','snes'].includes(g.core)||typeof g.url!=='string'||!g.url.startsWith('/api/retro?rom='))continue;
+   if(!g.id||typeof g.title!=='string'||!Object.hasOwn(cores,g.core)||typeof g.url!=='string'||!g.url.startsWith('/api/retro?rom='))continue;
    count++;
    if(seen.has(g.id))continue;
    seen.add(g.id);games.push({...g,urls:[g.url]});
