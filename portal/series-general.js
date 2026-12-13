@@ -184,6 +184,7 @@
   function nextEpisode(i){const next=i+1;return next<buttons.length&&!buttons[next].disabled?{title:episodeLabel(next),index:next}:null;}
   function openEpisode(i,offset=0){
     if(!Number.isInteger(i)||i<0||i>=buttons.length||buttons[i].disabled)return;
+    window.CineMATEBack?.enter('episode',()=>el('close').click());
     stopThumbProbe();stopList();stopList=()=>{};
     continuity?.reset(screen,true);generation++;const token=generation;
     mark(i);el('hero').hidden=true;el('player').hidden=false;
@@ -226,6 +227,7 @@
   }
   el('playSeries').addEventListener('click',()=>openEpisode(selected));
   el('close').addEventListener('click',()=>{
+    window.CineMATEBack?.leave('episode');
     stopList();stopList=()=>{};continuity?.reset(screen);generation++;
     screen.replaceChildren();el('player').hidden=true;el('hero').hidden=false;
     el('hero').scrollIntoView({block:'start'});
