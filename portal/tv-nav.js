@@ -96,7 +96,7 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
  const q=s=>document.querySelector(s);
  const visible=e=>!!e&&!e.hidden&&!e.closest('[hidden]')&&e.getClientRects().length>0;
  const home=()=>['/','/index.html'].includes(location.pathname)&&!location.search&&(!location.hash||location.hash==='#hero'||location.hash==='#cartelera');
- let serial=0,activated=false,handling=false,queued=false,lastGuard=null,previousInternal=false;
+ let serial=0,activated=false,handling=false,queued=false,lastGuard=null,previousInternal=false,traversing=false;
  let sameDocumentParent=false;
  try{const ref=new URL(document.referrer);previousInternal=ref.origin===location.origin&&ref.pathname+ref.search!==location.pathname+location.search}catch(_){}
  // Track real SPA routes without interfering with the app's own popstate listener.
@@ -110,6 +110,7 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
    if(old.cmNavBase)keep.cmNavBase=old.cmNavBase;
    if(old.cmNavGuard)keep.cmNavGuard=old.cmNavGuard;
    rawReplace(Object.assign({},data||{},keep),title,url);
+   if(state().cmNavGuard?.doc===doc){lastGuard={...state().cmNavGuard,href:route()};rawReplace({...state(),cmNavGuard:lastGuard},'',location.href)}
  };
  function parent(){
    const p=location.pathname,params=new URLSearchParams(location.search);
@@ -138,7 +139,7 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
    return null;
  }
  function arm(){
-   if(handling||!activated||state().cmTvTheater)return;
+   if(handling||traversing||!activated||state().cmTvTheater)return;
    if(state().cmNavGuard?.doc===doc){lastGuard=state().cmNavGuard;return}
    if(home()&&!transient())return;
    const base=state(),token={doc,id:++serial,href:route(),internal:previousInternal||sameDocumentParent};
@@ -156,10 +157,11 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
  document.addEventListener('cinemate:viewportchange',schedule);
  document.addEventListener('fullscreenchange',schedule);
  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-expanded']});
- window.addEventListener('pageshow',()=>{lastGuard=state().cmNavGuard||null;schedule()});
+ window.addEventListener('pageshow',()=>{traversing=false;lastGuard=state().cmNavGuard||null;schedule()});
  window.addEventListener('popstate',e=>{
    const incoming=e.state||{},from=lastGuard;
    lastGuard=incoming.cmNavGuard||null;
+   if(traversing){traversing=false;return}
    if(!from||from.doc!==doc||incoming.cmNavGuard||incoming.cmNavBase?.id!==from.id||incoming.cmNavBase?.doc!==doc){schedule();return}
    e.stopImmediatePropagation();
    handling=true;
@@ -167,6 +169,7 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
    if(action){
      // A TV channel URL or search filter may have been replaced while the guard was active.
      // Restore the current logical route only when closing an in-page layer.
+     if(route()!==from.href)rawReplace({...incoming},'',from.href);
      try{action()}finally{
        handling=false;
        // Re-arm the same page: the next Back can return to its catalogue.
@@ -175,7 +178,7 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
      return;
    }
    handling=false;
-   if(from.internal||home()){history.back();return}
+   if(from.internal||home()){traversing=true;history.back();return}
    location.replace(parent());
  },true);
  window.CineMATEBack={arm,schedule};
