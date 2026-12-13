@@ -19,9 +19,9 @@ function genreOf(g){
  for(const [genre,pattern] of genreRules)if(pattern.test(title))return genre;
  return 'Más juegos';
 }
-const categoryOf=g=>g.file?'Mis juegos':g.core==='nes'?'Juegos clásicos':(systems[g.core]||g.system||'Otros juegos')+' · '+genreOf(g);
+const categoryOf=g=>g.file?'Mis juegos':g.core==='nes'?'Juegos clásicos':genreOf(g);
 const genreOrder=['Peleas','Peleas callejeras','Acción y disparos','Plataformas','Carreras','Deportes','Aventura','Rol y estrategia','Puzzle y juegos de mesa','Más juegos'];
-const categoryOrder=['Juegos clásicos',...['Super Nintendo','Sega Mega Drive','Neo Geo','Game Boy Advance'].flatMap(s=>genreOrder.map(g=>s+' · '+g)),'Mis juegos'];
+const categoryOrder=['Juegos clásicos',...genreOrder,'Mis juegos'];
 
 window.CineMATERetroCategories={normalize,genreOf,categoryOf,categoryOrder};
 })();
