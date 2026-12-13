@@ -107,10 +107,10 @@ function render(){
 
 const mobilePad=matchMedia('(pointer:coarse)');
 const touchRoot=$('gameTouch'),player=$('gamePlayer');
-const padDefaults={size:100,directionSize:100,opacity:30,height:46,directionHeight:42,left:2,right:2,direction:'cross'};
+const padDefaults={size:100,directionSize:100,opacity:30,height:35.28,directionHeight:34.86,left:6.5,right:4.375,direction:'cross'};
 let padActive=false,heldPointers=new Map(),heldInputs=new Set(),padPrefs={...padDefaults},editingPad=false;
 const padRanges=[['size',70,145],['directionSize',70,145],['opacity',15,90],['height',24,76],['directionHeight',24,76],['left',1,22],['right',1,22]];
-try{const stored=JSON.parse(localStorage.getItem('cm-retro-pad-v5')||'{}');for(const [k,min,max] of padRanges)if(Number.isFinite(stored[k]))padPrefs[k]=Math.max(min,Math.min(max,stored[k]));if(['cross','stick'].includes(stored.direction))padPrefs.direction=stored.direction}catch(_){}
+try{const stored=JSON.parse(localStorage.getItem('cm-retro-pad-v6')||'{}');for(const [k,min,max] of padRanges)if(Number.isFinite(stored[k]))padPrefs[k]=Math.max(min,Math.min(max,stored[k]));if(['cross','stick'].includes(stored.direction))padPrefs.direction=stored.direction}catch(_){}
 const padStyle=document.createElement('style');
 padStyle.textContent=`
 @media(pointer:coarse){
@@ -165,8 +165,31 @@ padStyle.textContent=`
 #gamePlayer #gameTouch .cm-right{right:max(12px,env(safe-area-inset-right))}
 }
 `;
+/* Approved 800 × 360 landscape reference. */
+padStyle.textContent += `
+@media (pointer:coarse){
+#gamePlayer #cmPadMenuButton{background:transparent;border:none;box-shadow:none;color:#ffffffaa;font-size:26px}
+#gamePlayer #gameTouch .cm-system button{transition:opacity .4s ease}
+#gamePlayer #gameTouch.cm-playing .cm-system button{opacity:.35}
+#gamePlayer #gameTouch.cm-playing .cm-system button.cm-held,
+#gamePlayer #gameTouch.cm-playing .cm-system button:active{opacity:1}
+}
+@media (pointer:coarse) and (orientation:landscape){
+#gamePlayer #gameTouch.cm-pad:not([hidden]){--pad-unit:min(16.1111dvh,7.25vw);--direction-unit:min(43.5185dvh,19.5833vw)}
+#gamePlayer #gameTouch .cm-dpad svg{width:100%;height:100%}
+#gamePlayer #gameTouch .cm-actions.six{gap:calc(var(--pad-unit)*.137931) calc(var(--pad-unit)*.12069);padding-right:calc(var(--pad-unit)*.137931)}
+#gamePlayer #gameTouch .cm-actions.six button{--row-x:0px;--col-y:0px;margin-left:0;transform:translate(var(--row-x),var(--col-y));font-size:calc(var(--pad-unit)*.275862)}
+#gamePlayer #gameTouch .cm-actions.six button:nth-child(-n+3){margin-left:0;--row-x:calc(var(--pad-unit)*.137931)}
+#gamePlayer #gameTouch .cm-actions.six button:nth-child(3n+1){--col-y:calc(var(--pad-unit)*.103448);transform:translate(var(--row-x),var(--col-y))}
+#gamePlayer #gameTouch .cm-actions.six button:nth-child(3n+2){--col-y:0px;transform:translate(var(--row-x),var(--col-y))}
+#gamePlayer #gameTouch .cm-actions.six button:nth-child(3n){--col-y:calc(var(--pad-unit)*-.103448);transform:translate(var(--row-x),var(--col-y))}
+#gamePlayer #gameTouch .cm-system{inset:0;display:block;pointer-events:none}
+#gamePlayer #gameTouch .cm-system .cm-select{position:absolute;left:18.75%;top:74.1667%;transform:translate(-50%,-50%);width:min(15.8333dvh,7.125vw);height:min(6.3889dvh,2.875vw);min-width:0;padding:0;font-size:clamp(9px,2.5dvh,15px);border-radius:8px}
+#gamePlayer #gameTouch .cm-system .cm-start{position:absolute;left:81.25%;top:74.1667%;transform:translate(-50%,-50%);width:min(11.6667dvh,5.25vw);height:min(11.6667dvh,5.25vw);min-width:0;padding:0;font-size:clamp(9px,2.5dvh,15px);border-radius:50%}
+}
+`;
 document.head.append(padStyle);
-const menuButton=text('button','');const mate=document.createElement('img');mate.src='/mate-transparent-icon.webp';mate.alt='';menuButton.append(mate);menuButton.id='cmPadMenuButton';menuButton.type='button';menuButton.hidden=true;menuButton.setAttribute('aria-label','Opciones de CineMATE');menuButton.setAttribute('aria-expanded','false');player.append(menuButton);
+const menuButton=text('button','☰');menuButton.id='cmPadMenuButton';menuButton.type='button';menuButton.hidden=true;menuButton.setAttribute('aria-label','Opciones de CineMATE');menuButton.setAttribute('aria-expanded','false');player.append(menuButton);
 const padMenu=text('div','');padMenu.id='cmPadMenu';padMenu.hidden=true;player.append(padMenu);
 let menuTimer;
 function closePadMenu(){clearTimeout(menuTimer);padMenu.hidden=true;menuButton.setAttribute('aria-expanded','false')}
@@ -175,7 +198,7 @@ menuButton.onclick=()=>{if(!padMenu.hidden){closePadMenu();return}padMenu.hidden
 padMenu.addEventListener('pointerdown',()=>clearTimeout(menuTimer));padMenu.addEventListener('pointerup',armMenu);padMenu.addEventListener('input',armMenu);
 for(const [label,id] of [['Pantalla completa','gameFull'],['Reiniciar juego','gameRestart'],['Volver al catálogo','gameBack']]){const b=text('button',label);b.type='button';b.onclick=()=>{closePadMenu();$(id).click()};padMenu.append(b)}
 const padSliders=new Map();
-function applyPadPrefs(){for(const [key,value] of Object.entries({'--pad-scale':padPrefs.size/100,'--direction-scale':padPrefs.directionSize/100,'--pad-alpha':padPrefs.opacity/100,'--pad-y':padPrefs.height+'%','--pad-direction-y':padPrefs.directionHeight+'%','--pad-left':padPrefs.left+'%','--pad-right':padPrefs.right+'%'}))touchRoot.style.setProperty(key,value);for(const [k,input] of padSliders)input.value=padPrefs[k];try{localStorage.setItem('cm-retro-pad-v5',JSON.stringify(padPrefs))}catch(_){}}
+function applyPadPrefs(){for(const [key,value] of Object.entries({'--pad-scale':padPrefs.size/100,'--direction-scale':padPrefs.directionSize/100,'--pad-alpha':padPrefs.opacity/100,'--pad-y':padPrefs.height+'%','--pad-direction-y':padPrefs.directionHeight+'%','--pad-left':padPrefs.left+'%','--pad-right':padPrefs.right+'%'}))touchRoot.style.setProperty(key,value);for(const [k,input] of padSliders)input.value=padPrefs[k];try{localStorage.setItem('cm-retro-pad-v6',JSON.stringify(padPrefs))}catch(_){}}
 const padLabels={size:'Tamaño de botones',directionSize:'Tamaño del direccional',opacity:'Transparencia (opacidad)',height:'Altura de botones',directionHeight:'Altura del direccional',left:'Margen izquierdo',right:'Margen derecho'};
 for(const [k,min,max] of padRanges){const l=text('label',padLabels[k]),input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.value=padPrefs[k];input.oninput=()=>{padPrefs[k]=Number(input.value);applyPadPrefs()};l.append(input);padMenu.append(l);padSliders.set(k,input)}
 const editDone=text('button','Guardar posición');editDone.id='cmPadEditDone';editDone.type='button';editDone.hidden=true;player.append(editDone);
@@ -213,9 +236,10 @@ function buildPad(g){touchRoot.classList.add('cm-pad');touchRoot.replaceChildren
 }
 function setCustomPad(enabled){releasePad();const f=screen.querySelector('iframe');const gm=manager();if(enabled&&(!gm||typeof gm.simulateInput!=='function'))return false;try{const doc=f?.contentDocument;if(!doc)return false;let css=doc.getElementById('cm-hide-native-pad');if(enabled&&!css){css=doc.createElement('style');css.id='cm-hide-native-pad';css.textContent='.ejs_virtualGamepad_parent{display:none!important}';doc.head.append(css)}else if(!enabled)css?.remove()}catch(_){return false}padActive=enabled;touchRoot.hidden=!enabled;nativeToggle.textContent=enabled?'Usar controles originales':'Usar controles CineMATE';return true}
 nativeToggle.onclick=()=>{setCustomPad(!padActive);closePadMenu()};
-function resetPad(){releasePad();stopEditing();editDrag=null;padActive=false;touchRoot.hidden=true;menuButton.hidden=true;closePadMenu()}
+function resetPad(){touchRoot.classList.remove('cm-playing');releasePad();stopEditing();editDrag=null;padActive=false;touchRoot.hidden=true;menuButton.hidden=true;closePadMenu()}
 function prepareMobilePad(g){if(!mobilePad.matches)return;buildPad(g);menuButton.hidden=false;nativeToggle.textContent='Usar controles CineMATE'}
 function activateMobilePad(){if(mobilePad.matches&&selected)setCustomPad(true)}
+touchRoot.addEventListener('pointerdown',e=>{if(padActive&&!editingPad&&e.target.closest('.cm-pad-button,.cm-dpad'))touchRoot.classList.add('cm-playing')},true);
 
 function clean(){resetPad();loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 async function play(g){
