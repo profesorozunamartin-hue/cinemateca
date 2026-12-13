@@ -246,22 +246,27 @@ function setupCatalogMenus(){
  function close(focus=false){if(!openMenu)return;const m=openMenu;openMenu=null;m.panel.hidden=true;m.toggle.setAttribute('aria-expanded','false');if(focus)m.toggle.focus({preventScroll:true})}
  for(const [key,label,allLabel] of definitions){
   const href='/'+key+'.html',link=nav.querySelector('a[href="'+href+'"]');
-  if(!link||link.closest('.collection-menu'))continue;
-  const wrap=node('div','genre-menu cm-movie-menu collection-menu'),toggle=node('button','header-link'),panel=node('div','genre-menu-panel collection-menu-panel');
-  link.before(wrap);wrap.append(link,toggle,panel);
-  panel.id='cmMenu-'+key;panel.hidden=true;panel.setAttribute('aria-label','Categorías de '+label);
-  toggle.type='button';toggle.setAttribute('aria-label','Elegir categoría de '+label);toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',panel.id);
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','m6 9 6 6 6-6');svg.append(path);toggle.append(svg);
+  if(!link)continue;
+  const existing=key==='juegos'?link.closest('[data-retro-menu]'):null;
+  if(!existing&&link.closest('.collection-menu'))continue;
+  const wrap=existing||node('div','genre-menu cm-movie-menu collection-menu'),toggle=existing?.querySelector('button')||node('button','header-link'),panel=existing?.querySelector('.genre-menu-panel')||node('div','genre-menu-panel collection-menu-panel');
+  if(!existing){
+   link.before(wrap);wrap.append(link,toggle,panel);
+   panel.id='cmMenu-'+key;panel.hidden=true;panel.setAttribute('aria-label','Categorías de '+label);
+   toggle.type='button';toggle.setAttribute('aria-label','Elegir categoría de '+label);toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',panel.id);
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','m6 9 6 6 6-6');svg.append(path);toggle.append(svg);
+  }
   const active=location.pathname===href?new URLSearchParams(location.search).get('grupo')||'':null;
   function option(value,title){const a=node('a','genre-choice',title);a.href=href+(value?'?grupo='+encodeURIComponent(value):'');if(active===value)a.setAttribute('aria-current','page');return a}
-  const state={wrap,toggle,panel};let ready=false,loading=false;panel.append(option('',allLabel));
-  // Fixed thematic categories are ready immediately, without downloading the game inventory.
+  const state={wrap,toggle,panel};let ready=!!existing,loading=false;
+  if(!existing)panel.append(option('',allLabel));
   if(key==='juegos'){
-   for(const name of (window.CineMATERetroCategories?.categoryOrder||[]).filter(n=>n!=='Mis juegos'))panel.append(option(name,name));
+   if(!existing)for(const name of (window.CineMATERetroCategories?.categoryOrder||[]).filter(n=>n!=='Mis juegos'))panel.append(option(name,name));
+   for(const a of panel.querySelectorAll('a'))if(active!==null&&(new URL(a.href).searchParams.get('grupo')||'')===active)a.setAttribute('aria-current','page');
    ready=true;
   }
   async function fill(){if(ready||loading)return;loading=true;const status=node('span','collection-menu-status','Cargando categorías…');panel.append(status);try{const entries=await categories(key);for(const [value,title] of entries)panel.append(option(value,title));ready=true;status.remove()}catch(_){status.textContent='No se pudieron cargar las categorías.';const retry=node('button','genre-choice','Reintentar');retry.type='button';retry.onclick=()=>{status.remove();retry.remove();fill()};panel.append(retry)}finally{loading=false}}
-  toggle.addEventListener('click',()=>{if(openMenu===state){close();return}close();const movieToggle=document.getElementById('genreToggle'),moviePanel=document.getElementById('genreMenu');if(movieToggle&&moviePanel&&!moviePanel.hidden)movieToggle.click();openMenu=state;panel.hidden=false;toggle.setAttribute('aria-expanded','true');fill();});
+  toggle.addEventListener('click',()=>{if(openMenu===state){close();return}close();const movieToggle=document.getElementById('genreToggle'),moviePanel=document.getElementById('genreMenu');if(movieToggle&&moviePanel&&!moviePanel.hidden)movieToggle.click();openMenu=state;panel.hidden=false;toggle.setAttribute('aria-expanded','true');if(key!=='juegos')fill();});
   panel.addEventListener('click',e=>{if(e.target.closest('a'))close()});
  }
  document.addEventListener('pointerdown',e=>{if(openMenu&&!openMenu.wrap.contains(e.target))close()});
