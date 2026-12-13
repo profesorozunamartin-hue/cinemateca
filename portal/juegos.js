@@ -30,7 +30,8 @@ function cover(g){
 
 const {normalize,genreOf,categoryOf,categoryOrder}=window.CineMATERetroCategories;
 const titleOf=g=>g.title.replace(/\s*\[[^\]]*\]/g,'').replace(/\s*\((?:[^)]*(?:USA|Europe|Japan|World|Brazil|Spain|France|Germany|Rev|PRG|En,|Beta|Proto)|[UEJWFSGI]|JU|JUE|UE|JE|[A-Z]{2})[^)]*\)/gi,'').replace(/_/g,' ').trim()||g.title;
-const pageCategory=(new URLSearchParams(location.search).get('grupo')||'').replace(/^(?:Super Nintendo|Sega Mega Drive|Neo Geo|Game Boy Advance) · /,'').replace('Otros juegos · por clasificar','Más juegos');
+const rawCategory=(new URLSearchParams(location.search).get('grupo')||'').replace(/^(?:Super Nintendo|Sega Mega Drive|Neo Geo|Game Boy Advance) · /,'');
+const pageCategory=({'Peleas':'Luchas','Peleas callejeras':'Luchas','Acción y disparos':'Acción','Aventura':'Aventuras','Puzzle y juegos de mesa':'Puzles y juegos de mesa','Otros juegos · por clasificar':'Más juegos'})[rawCategory]||rawCategory;
 const categoryUrl=name=>'/juegos.html'+(name?'?grupo='+encodeURIComponent(name):'');
 const categoryHeading=$('gameCatalogTitle'),back=$('gameCatalogBack');
 const listPageSize=24;
