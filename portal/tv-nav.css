@@ -94,3 +94,19 @@
 @media(max-width:370px){
  .cinema .masthead .header-menu{width:calc(100% + 26px);max-width:calc(100vw - 6px);column-gap:3px}
 }
+
+/* Same two-row portrait masthead as Películas. No changes to playback UI. */
+.cinema .cm-mobile-movie-menu>.header-link,.cinema .cm-mobile-only-search,.cinema .cm-nav-account-fallback{display:none}
+@media(max-width:600px) and (orientation:portrait){
+ .cinema .masthead .header-menu .cm-mobile-movie-menu>.header-link,.cinema .masthead .header-menu>.cm-mobile-only-search{display:inline-flex}
+ .cinema.cm-mobile-account-ready .masthead .header-menu>.cm-account-link{display:none!important}
+ .cinema .mobile-nav .cm-nav-account-fallback{display:flex;font:600 12px/1.35 system-ui,sans-serif;min-width:0;min-height:44px;justify-content:center}
+ .cinema .mobile-nav .cm-nav-account-fallback svg{width:22px;height:22px;flex-shrink:0}
+ .cinema.cm-tv .mobile-nav{display:flex}
+ .cinema.cm-tv.tv-theater-open .mobile-nav{display:none!important}
+ .cinema.cm-tv .tv-main{padding-bottom:90px}
+}
+@media(min-width:601px), (orientation:landscape){
+ .cinema.cm-tv .header-menu .collection-menu>.header-link,.cinema.cm-tv .header-menu .collection-menu>.genre-menu-panel{display:none!important}
+ .cinema.cm-tv .mobile-nav{display:none!important}
+}
