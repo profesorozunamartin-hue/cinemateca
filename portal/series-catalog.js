@@ -70,7 +70,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  const frame=el('div',null,'shelf-frame'),prev=el('button','‹','shelf-arrow shelf-prev'),next=el('button','›','shelf-arrow shelf-next');
  prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+title);next.setAttribute('aria-label','Siguiente: '+title);
  function update(){const max=rail.scrollWidth-rail.clientWidth;prev.hidden=rail.scrollLeft<=2;next.hidden=max<=2||rail.scrollLeft>=max-2}
- function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;rail.scrollBy({left:dir*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+ function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;window.CineMATESlideShelf(rail,dir*step*Math.max(1,Math.floor(rail.clientWidth/step)))}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);let arrowFrame=0;rail.addEventListener('scroll',()=>{if(!arrowFrame)arrowFrame=requestAnimationFrame(()=>{arrowFrame=0;if(rail.isConnected)update()})},{passive:true});
  
  head.append(heading,actions);

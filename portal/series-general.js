@@ -62,7 +62,7 @@
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const prev=el('episodePrev'),next=el('episodeNext');
   function updateRail(){const max=list.scrollWidth-list.clientWidth;prev.hidden=list.scrollLeft<=2;next.hidden=max<=2||list.scrollLeft>=max-2;}
-  function shift(dir){const c=list.firstElementChild;if(!c)return;const step=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(list).columnGap)||0);list.scrollBy({left:dir*step*Math.max(1,Math.floor(list.clientWidth/step)),behavior:reduced()?'instant':'smooth'});}
+  function shift(dir){const c=list.firstElementChild;if(!c)return;const step=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(list).columnGap)||0);window.CineMATESlideShelf(list,dir*step*Math.max(1,Math.floor(list.clientWidth/step)));}
   prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);
   list.addEventListener('scroll',updateRail,{passive:true});
   list.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1);}});
