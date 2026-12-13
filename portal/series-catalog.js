@@ -73,6 +73,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;window.CineMATESlideShelf(rail,dir*step*Math.max(1,Math.floor(rail.clientWidth/step)))}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);let arrowFrame=0;rail.addEventListener('scroll',()=>{if(!arrowFrame)arrowFrame=requestAnimationFrame(()=>{arrowFrame=0;if(rail.isConnected)update()})},{passive:true});
  
+ if(key!==null){const categoryLink=el('a',title,'shelf-category-link');categoryLink.href='/series.html?grupo='+encodeURIComponent(key);heading.replaceChildren(categoryLink)}
  head.append(heading,actions);
  // Only the first shelf builds its cards immediately. The others reserve one
  // row's height and create actual cards as the visitor approaches.
@@ -131,7 +132,8 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   clearTimeout(inputTimer);
   window.CineMATECatalogScroll?.stop(grid);
   setupObservers();
-  const q=norm(search.value),group=groups.find(g=>g.key===activeGroup);
+  const q=norm(search.value);let group=groups.find(g=>g.key===activeGroup);
+  if(!group&&activeGroup.startsWith('genero:')){const title=activeGroup.slice(7),wanted=norm(title);if(wanted)group={key:activeGroup,title,items:items.filter(s=>String(s.genre||'').split(/[,;|·]+/).some(v=>norm(v)===wanted))};}
   const filtered=Boolean(q||group);
   heading.textContent=group?.title||'Series';back.hidden=!filtered;
   grid.replaceChildren();grid.className=filtered?'films':'catalog-shelves';

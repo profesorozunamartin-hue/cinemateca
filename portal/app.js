@@ -437,6 +437,17 @@ function setupShelfObserver(){
 
 let moviesOnly=movieCatalogPage||location.hash==='#cartelera';
 function showGenre(key){location.assign(movieCatalogUrl(key));}
+function shelfCatalogHref(key,title){
+ if(key===null)return movieCatalogUrl('__recientes');
+ if(key==='__series_ar')return '/series.html?grupo=argentinas';
+ if(key==='__series_int')return '/series.html?grupo=internacionales';
+ if(key.startsWith('__series_genre:'))return '/series.html?grupo='+encodeURIComponent('genero:'+title.replace(/^Series · /,''));
+ if(key==='__infantil')return '/infantil.html';
+ if(key.startsWith('__infantil:'))return '/infantil.html?grupo='+encodeURIComponent(key.slice('__infantil:'.length));
+ if(key==='__documentales')return '/documentales.html';
+ if(key==='__musica')return '/musica.html';
+ return movieCatalogUrl(key);
+}
 function addShelf(container,title,list,key=null,before=null,repeat=false,options={}){
  if(!moviesOnly)list=distinctShelf(list);
  if(!list.length||(!moviesOnly&&list.length<HOME_SHELF_MIN))return;
@@ -449,6 +460,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;window.CineMATESlideShelf(rail,dir*step*Math.max(1,Math.floor(rail.clientWidth/step)))}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);let arrowFrame=0;rail.addEventListener('scroll',()=>{if(!arrowFrame)arrowFrame=requestAnimationFrame(()=>{arrowFrame=0;if(rail.isConnected)update()})},{passive:true});
  
+ const categoryLink=el('a',title,'shelf-category-link');categoryLink.href=shelfCatalogHref(key,title);heading.replaceChildren(categoryLink);
  head.append(heading,actions);
  // Only the first shelf builds its cards immediately. The others reserve one
  // row's height and create actual cards as the visitor approaches.
@@ -524,7 +536,7 @@ function collectionHomeGroups(){
  if(children.length)out.push(extraGroup('__infantil','Infantil','infantil',children,card));
  const byGroup=new Map();
  for(const x of items.filter(x=>x.section==='infantil')){
-  const group=x.network||x.genre?.split(' · ')[0]||'Dibujos animados';
+  const group=x.network||x.genre?.split(' · ')[0]||'Más títulos';
   if(!byGroup.has(group))byGroup.set(group,[]);
   byGroup.get(group).push(x);
  }
@@ -739,10 +751,10 @@ function render(){
  rowObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
  const q='',g=selectedGenre;
  const source=(q||g)&&pendingCatalog?pendingCatalog.movies:movies;
- const list=source.filter(m=>(!g||(movieGenres(m).length?movieGenres(m).map(genreKey).includes(g):g==='__sin_genero'))&&matchesSearch(m,q));
- list.sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||a.title.localeCompare(b.title,'es'));
+ const list=source.filter(m=>(!g||g==='__recientes'||(movieGenres(m).length?movieGenres(m).map(genreKey).includes(g):g==='__sin_genero'))&&matchesSearch(m,q));
+ if(g==='__recientes')list.reverse();else list.sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||a.title.localeCompare(b.title,'es'));
  const grid=$('grid');grid.replaceChildren();grid.className=q||g?'films':'catalog-shelves';renderActorMatches(source,q);
- $('count').textContent='';if(catalogReady){$('catalogState').hidden=list.length>0;$('status').textContent=list.length?'':source.length?'No hay películas que coincidan con la búsqueda.':'La cartelera todavía no tiene películas publicadas.';$('retry').hidden=true;}const filtered=Boolean(q||g);document.body.classList.toggle('catalog-filtered',filtered);$('resultHeader').hidden=!filtered;$('resultTitle').textContent=q?'Resultados de búsqueda':(genreGroups(movies).find(x=>x.key===g)?.label||'Películas');$('genreLabel').textContent=g?(genreGroups(movies).find(x=>x.key===g)?.label||'Géneros'):'Géneros';$('clearSearch').hidden=!$('search').value;for(const b of $('genreMenu').querySelectorAll('button[data-genre]'))b.setAttribute('aria-pressed',String(b.dataset.genre===g));
+ $('count').textContent='';if(catalogReady){$('catalogState').hidden=list.length>0;$('status').textContent=list.length?'':source.length?'No hay películas que coincidan con la búsqueda.':'La cartelera todavía no tiene películas publicadas.';$('retry').hidden=true;}const filtered=Boolean(q||g);document.body.classList.toggle('catalog-filtered',filtered);$('resultHeader').hidden=!filtered;$('resultTitle').textContent=q?'Resultados de búsqueda':g==='__recientes'?'Agregadas recientemente':(genreGroups(movies).find(x=>x.key===g)?.label||'Películas');$('genreLabel').textContent=g?(genreGroups(movies).find(x=>x.key===g)?.label||'Géneros'):'Géneros';$('clearSearch').hidden=!$('search').value;for(const b of $('genreMenu').querySelectorAll('button[data-genre]'))b.setAttribute('aria-pressed',String(b.dataset.genre===g));
  if(q||g){
   if(!catalogReady){$('catalogState').hidden=false;if($('retry').hidden)$('status').textContent='Cargando catálogo…';return}
   if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,list,filmCard,{visible:()=>!document.body.classList.contains('film-detail')});else for(const m of list)grid.append(filmCard(m));return
@@ -1098,7 +1110,7 @@ function installCatalog(data){
  movies=data.movies;creditCatalogArt(movies);catalogReady=true;genres();
  if(routeId()!==null){render();syncRoute()}
  else if(searchRoute()){restoreCatalog(null);syncSearchRoute()}
- else{restoreCatalog(null);const requestedGenre=genreKey(new URLSearchParams(location.search).get('genero'));if(requestedGenre&&movies.some(m=>movieGenres(m).some(g=>genreKey(g)===requestedGenre))){selectedGenre=requestedGenre;moviesOnly=true;if(!movieCatalogPage)history.replaceState(history.state,'','/#cartelera')}heroStarted=true;hero.hidden=false;feature();render();if(requestedGenre&&selectedGenre===requestedGenre)requestAnimationFrame(()=>$('cartelera').scrollIntoView({block:'start',behavior:'instant'}))}
+ else{restoreCatalog(null);const rawGenre=new URLSearchParams(location.search).get('genero');const requestedGenre=['__recientes','__sin_genero'].includes(rawGenre)?rawGenre:genreKey(rawGenre);if(requestedGenre&&(requestedGenre==='__recientes'||movies.some(m=>requestedGenre==='__sin_genero'?!movieGenres(m).length:movieGenres(m).some(g=>genreKey(g)===requestedGenre)))){selectedGenre=requestedGenre;moviesOnly=true;if(!movieCatalogPage)history.replaceState(history.state,'','/#cartelera')}heroStarted=true;hero.hidden=false;feature();render();if(requestedGenre&&selectedGenre===requestedGenre)requestAnimationFrame(()=>$('cartelera').scrollIntoView({block:'start',behavior:'instant'}))}
  window.dispatchEvent(new Event('cinemate:catalog'));
 }
 function applyPendingCatalog(){

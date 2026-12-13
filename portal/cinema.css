@@ -495,3 +495,6 @@
 
 /* Shared episode loading cover; use the existing movie cover visual language. */
 .cinema .cm-masked-screen{position:relative;isolation:isolate}.cinema .cm-masked-screen .cm-episode-mask{position:absolute;inset:0;z-index:10;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:#101114;color:#f4f1eb;pointer-events:none;opacity:1;transition:opacity .28s ease-out}.cinema .cm-masked-screen .cm-episode-mask-leaving{opacity:0}.cinema .cm-masked-screen .player-cover-loading{display:flex;justify-content:center;align-items:baseline;position:absolute;left:0;right:0;top:67%;transform:translateY(-50%);font:400 clamp(14px,2.3vw,28px)/1.15 Georgia,serif;color:#d6b77c;text-shadow:0 1px 5px #000}.cinema .cm-masked-screen .player-cover-mate{width:49%;height:76%;object-fit:contain}.cinema .cm-masked-screen .player-cover-art{width:100%;height:100%;object-fit:cover}.cinema .cm-masked-screen .player-cover-details h3{font-size:clamp(15px,3vw,36px)}
+
+/* Shelf headings are category links; preserve typography, dimensions and spacing. */
+.cinema .shelf-title .shelf-category-link{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}.cinema .shelf-title .shelf-category-link:hover{color:var(--gold)}.cinema .shelf-title .shelf-category-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
