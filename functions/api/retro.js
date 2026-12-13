@@ -45,6 +45,50 @@ const nesSelection=new Set([
   "Duck Tales 2 (U)",
   "Chip 'n Dale Rescue Rangers (U) [!]"
 ]);
+// Original front cover scans, referenced from the Libretro NES boxart archive.
+const nesCoverBase='https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/';
+const nesCovers={
+  "Contra (U)": "Contra (USA).png",
+  "Super C (U)": "Super C (USA).png",
+  "Contra Force": "Contra Force (USA).png",
+  "Jackal (U)": "Jackal (USA).png",
+  "Shatterhand": "Shatterhand (USA).png",
+  "Power Blade (U) [!]": "Power Blade (USA).png",
+  "Power Blade 2 (U)": "Power Blade 2 (USA).png",
+  "Metal Storm (U)": "Metal Storm (USA).png",
+  "Teenage Mutant Ninja Turtles II - The Arcade Game": "Teenage Mutant Ninja Turtles II - The Arcade Game (USA).png",
+  "Teenage Mutant Ninja Turtles III - The Manhattan Project": "Teenage Mutant Ninja Turtles III - The Manhattan Project (USA).png",
+  "Double Dragon II - The Revenge": "Double Dragon II - The Revenge (USA).png",
+  "Double Dragon III - The Rosetta Stone": "Double Dragon III - The Rosetta Stone (1991-02-22)(Technos Japan)(JP).png",
+  "Battletoads (U)": "Battletoads (USA).png",
+  "Battletoads Double Dragon (U)": "Battletoads-Double Dragon (USA).png",
+  "Mighty Final Fight (U)": "Mighty Final Fight (USA).png",
+  "Batman (U)": "Batman - The Video Game (USA).png",
+  "Batman - Return of the Joker (U)": "Batman - Return of the Joker (USA).png",
+  "Batman Returns (U)": "Batman Returns (USA).png",
+  "Darkwing Duck (U)": "Darkwing Duck (USA).png",
+  "Super Mario Bros (JU) (PRG 0)": "Super Mario Bros. (World).png",
+  "Super Mario Bros 2 (U) (PRG 1)": "Super Mario Bros. 2 (USA).png",
+  "Super Mario Bros 3 (U) (PRG 0)": "Super Mario Bros. 3 (USA).png",
+  "Kirby's Adventure (U) (PRG 1) [!]": "Kirby's Adventure (USA).png",
+  "Little Samson (U)": "Little Samson (USA).png",
+  "Felix the Cat (U)": "Felix the Cat (USA).png",
+  "Tiny Toon Adventures": "Tiny Toon Adventures (USA).png",
+  "Ninja Gaiden (U) [!]": "Ninja Gaiden (USA).png",
+  "Ninja Gaiden 2 - The Dark Sword of Chaos (U)": "Ninja Gaiden II - The Dark Sword of Chaos (USA).png",
+  "Ninja Gaiden 3 - The Ancient Ship of Doom (U) [!]": "Ninja Gaiden III - The Ancient Ship of Doom (USA).png",
+  "Castlevania (U) (PRG 0)": "Castlevania (USA).png",
+  "Castlevania III - Dracula's Curse (U) [!]": "Castlevania III - Dracula's Curse (USA).png",
+  "Bucky O'Hare (U) [!]": "Bucky O'Hare (USA).png",
+  "Mega Man 2 (U)": "Mega Man 2 (USA).png",
+  "Mega Man 3 (U) [!]": "Mega Man 3 (USA).png",
+  "Mega Man 4 (U)": "Mega Man 4 (USA).png",
+  "Mega Man 5 (U)": "Mega Man 5 (USA).png",
+  "Mega Man 6 (U)": "Mega Man 6 (USA).png",
+  "Duck Tales (U)": "DuckTales (USA).png",
+  "Duck Tales 2 (U)": "DuckTales 2 (USA).png",
+  "Chip 'n Dale Rescue Rangers (U) [!]": "Chip 'n Dale - Rescue Rangers (USA).png"
+};
 function curateNES(rows){
  const used=new Set();
  return rows.filter(g=>{
@@ -67,7 +111,7 @@ export async function onRequestGet({request,env}){
    const games=rows.map(g=>{
     const core=g.key.split('/')[1],ext=g.key.split('.').pop();
     const filename=typeof g.filename==='string'?g.filename.split(/[\\/]/).pop():g.title+'.'+ext;
-    return {id:g.id,title:g.title,core,system:systems[core],genre:'Retro',filename,url:'/api/retro?rom='+encodeURIComponent(g.key),...(core==='neogeo'&&hasBios?{biosUrl:'/api/retro?rom=bios%2Fneogeo.zip'}:{})};
+    return {id:g.id,title:g.title,core,system:systems[core],genre:'Retro',filename,...(core==='nes'&&Object.hasOwn(nesCovers,g.title)?{poster:nesCoverBase+encodeURIComponent(nesCovers[g.title])}:{}),url:'/api/retro?rom='+encodeURIComponent(g.key),...(core==='neogeo'&&hasBios?{biosUrl:'/api/retro?rom=bios%2Fneogeo.zip'}:{})};
    });
    return new Response(JSON.stringify({games}),{headers:{...headers,'Cache-Control':'private, max-age=60','Content-Type':'application/json; charset=utf-8'}});
   }
