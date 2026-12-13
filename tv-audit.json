@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T08:13:51.887545+00:00",
+  "checkedAt": "2026-12-13T23:51:36.542340+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -47,7 +47,7 @@
       "id": "tvpublica",
       "name": "TV Pública",
       "status": "offline",
-      "detail": "Live status: None"
+      "detail": "Live status: post_live"
     },
     {
       "id": "elnueve",
@@ -82,14 +82,14 @@
     {
       "id": "nmas",
       "name": "N+ FORO",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "ntn24",
       "name": "NTN24",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "rcn",
@@ -143,7 +143,7 @@
       "id": "hiox-telefe",
       "name": "Telefe",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCHc3el42hXKKhjs_1vzWk9A: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-eltrece",
@@ -281,13 +281,13 @@
       "id": "hiox-la100",
       "name": "La 100",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UC2zO2jZCDplwm8SVsXUcxCQ: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCxDteokWBemJvLI_I0VUGdA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-somos",
@@ -346,8 +346,8 @@
     {
       "id": "hiox-telediario",
       "name": "Telediario (México)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-imagen-noticias",
@@ -364,14 +364,14 @@
     {
       "id": "hiox-abc-tv-paraguay",
       "name": "ABC TV (Paraguay)",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCEklbFbPoMaV1ciEb-0mAxg: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-teleamazonas",
       "name": "Teleamazonas (Ecuador)",
       "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "detail": "ERROR: [youtube:tab] UCCwRtme3lumNRQXMO2EvCvw: The channel is not currently live"
     },
     {
       "id": "hiox-vpitv",
