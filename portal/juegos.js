@@ -25,30 +25,73 @@ function cover(g){
  const words=g.title.split(/\s+/);let lines=[''];for(const w of words){let i=lines.length-1;if((lines[i]+' '+w).trim().length>17&&lines[i])lines.push(w);else lines[i]=(lines[i]+' '+w).trim()}lines=lines.slice(0,3);
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450"><defs><linearGradient id="g" x2="0.8" y2="1"><stop stop-color="'+color+'"/><stop offset="1" stop-color="#101820"/></linearGradient><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24 24 0" stroke="#ffffff" opacity=".07"/></pattern></defs><rect width="300" height="450" fill="url(#g)"/><rect width="300" height="450" fill="url(#p)"/><rect x="15" y="15" width="270" height="420" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".28"/>'+ (icons[g.id]||'<g fill="#a9cbc7"><rect x="60" y="130" width="180" height="100" rx="28"/><path d="M90 180h60m-30-30v60" stroke="#22343e" stroke-width="14"/><circle cx="192" cy="170" r="10" fill="#d98d6d"/><circle cx="213" cy="193" r="10" fill="#d98d6d"/></g>')+'<rect x="0" y="323" width="300" height="127" fill="#081117" opacity=".84"/><text x="150" y="'+(386-(lines.length-1)*15)+'" text-anchor="middle" fill="#fff2d9" font-family="system-ui,sans-serif" font-size="26" font-weight="800">'+lines.map((line,i)=>'<tspan x="150" dy="'+(i?30:0)+'">'+esc(line)+'</tspan>').join('')+'</text></svg>')
 }
-const categoryOf=g=>g.file?'Mis juegos':g.core==='nes'?'Juegos clásicos':(systems[g.core]||g.system||'Otros juegos');
-const categoryOrder=['Juegos clásicos','Super Nintendo','Sega Mega Drive','Neo Geo','Game Boy Advance','Mis juegos'];
-const categoryLimits=new Map();
-function render(){
- const term=$('gameSearch').value.trim().toLocaleLowerCase('es');const visible=games.filter(g=>[g.title,g.system,g.genre,categoryOf(g)].join(' ').toLocaleLowerCase('es').includes(term));grid.replaceChildren();
- const groups=new Map();
- for(const g of visible){const name=categoryOf(g);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(g)}
- for(const name of [...new Set([...categoryOrder,...groups.keys()])]){
-  const list=groups.get(name);if(!list?.length)continue;
-  const section=text('section','','game-category');const heading=text('h2',name,'game-category-title');section.append(heading);
-  const shelf=text('div','','films');shelf.setAttribute('aria-label',name);section.append(shelf);
-  const limit=categoryLimits.get(name)||96;
-  for(const g of list.slice(0,limit)){
-  const card=text('article','','film'),poster=text('div','','poster game-poster'),details=text('div','','details');
-  poster.setAttribute('role','button');poster.tabIndex=0;poster.setAttribute('aria-label','Jugar: '+g.title);poster.append(text('span',g.title,'game-name'));
-  {const img=document.createElement('img');img.src=cover(g);img.alt='';img.loading='lazy';img.decoding='async';poster.append(img)}
-  const go=()=>play(g);poster.onclick=go;poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
-  details.append(text('h3',g.title));const button=text('button','Jugar');button.type='button';button.onclick=go;details.append(button);card.append(poster,details);shelf.append(card)
-  }
-  if(list.length>limit){const more=text('button','Ver más juegos','shelf-all');more.type='button';more.onclick=()=>{categoryLimits.set(name,limit+96);render()};section.append(more)}
-  grid.append(section);
- }
- if(!visible.length)grid.append(text('p','No se encontraron juegos.','muted'));
+
+// Recognizable series and explicit genre terms; unknown titles are not guessed.
+const genreRules=[
+ ['Peleas',/\b(street fighter|mortal kombat|killer instinct|fatal fury|art of fighting|king of fighters|world heroes|samurai shodown|samurai spirits|dragon\s*ball|butouden|hyper dimension|ranma|clay fighter|clayfighter|primal rage|weaponlord|power instinct|tuff e nuff|doomsday warrior|fight(er|ing)?|boxing|boxe|wrestl\w*|wwf|wwe|saturday night slam masters|super fire pro)\b/],
+ ['Peleas callejeras',/\b(final fight|streets of rage|double dragon|battletoads|teenage mutant ninja turtles|turtles in time|rival turf|rushing beat|brawl brothers|the peace keepers|knights of the round|king of dragons|captain commando|combatribes|sonic blast man|spider.?man and venom|maximum carnage|separation anxiety|batman returns|undercover cops|super double dragon|iron commando)\b/],
+ ['Carreras',/\b(mario kart|f.?zero|top gear|rock n.?roll racing|rock n roll racing|super off road|formula.?1|f1|grand prix|race|racing|racer|rally|nascar|indy|motocross|bike|biker|super chase|road riot|battle cars|lamborghini|exhaust heat|street racer|speed racer|outlander|micro machines)\b/],
+ ['Deportes',/\b(soccer|football|futbol|fifa|iss|international superstar|super soccer|winning eleven|basketball|nba|basket|baseball|mlb|ken griffey|nfl|madden|nhl|hockey|tennis|golf|olympic|olympics|volleyball|volley|rugby|cricket|sports|skiing|snowboard|surfing|skateboard|billiards|pool|bowling|fishing|fishing derby|pel[eé]|j league|j\.league|captain tsubasa|super formation soccer)\b/],
+ ['Rol y estrategia',/\b(final fantasy|chrono trigger|dragon quest|dragon warrior|secret of mana|seiken densetsu|breath of fire|lufia|earthbound|mother 2|romancing saga|saga|tales of phantasia|star ocean|ogre battle|tactics ogre|fire emblem|front mission|bahamut lagoon|super robot|sd gundam|langrisser|der langrisser|shin megami|megami tensei|wizardry|ultima|dungeon master|illusion of gaia|illusion of time|terranigma|soul blazer|secret of evermore|treasure hunter g|live a live|super mario rpg|simcity|sim city|civilization|populous|actraiser|nobunaga|romance of the three kingdoms|aerobiz|theme park|harvest moon|rpg|strategy|shining force|bomberman wars)\b/],
+ ['Plataformas',/\b(super mario(?! kart| rpg)|mario bros|yoshi|donkey kong|kirby|sonic(?! blast man)|mega man|megaman|rockman|castlevania|contra(?! force)|super metroid|metroid|aladdin|lion king|mickey|donald duck|ducktales|duck tales|goof troop|bonkers|tiny toon|animaniacs|bubsy|earthworm jim|sparkster|rocket knight|super adventure island|adventure island|joe and mac|joe mac|caveman ninja|pocky|plok|cool spot|jungle book|toy story|flintstones|smurfs|asterix|obeli[xk]|tintin|tom and jerry|bugs bunny|looney tunes|road runner|porky pig|daze before christmas|do re mi fantasy|magic sword|super ghouls|ghouls n ghosts|demon.?s crest|super putty|putty squad|super turrican|turrican|pitfall|prince of persia|james pond|zool|the mask|blackthorne|blackhawk|cool world|prehistorik|oscar|super james pond|mr\.? nutz|skyblazer|sky blazer|super valis|valis|super bonk)\b/],
+ ['Acción y disparos',/\b(contra|super c|probotector|gradius|parodius|r.?type|axelay|darius|area 88|u\.?n\.? squadron|thunder spirits|super aleste|space megaforce|bio metal|biometal|phalanx|raiden|strike gunner|aero fighters|sonic wings|super strike eagle|star fox|starwing|super smash tv|smash tv|total carnage|wild guns|sunset riders|zombies ate|ghoul patrol|doom|wolfenstein|super scope|metal combat|battle clash|operation logic bomb|super sw iv|super star wars|star wars|robocop|terminator|judge dredd|demolition man|alien|predator|jurassic park|batman|spider.?man|x.?men|wolverine|punisher|indiana jones|superman|waterworld|true lies|lawnmower man|syndicate|desert strike|jungle strike|urban strike|strike|shooter|shooting|gunner|gunship|choplifter|super battletank|tanks|wing commander|super conflict|rampart|cybernator|assault suits|metal warriors|mechwarrior|super earth defense force|edf|super r.?type|firepower|nosferatu)\b/],
+ ['Aventura',/\b(zelda|link to the past|mystic quest|adventure|scooby.?doo|clock tower|another world|out of this world|flashback|lost vikings|equino[xk]|shadowrun|sos|survival|mystery|detective|sherlock|carmen sandiego|uninvited|leisure suit|monkey island|king.?s quest|quest for glory|jungle no ouja|wonder project|evo|e\.v\.o)\b/],
+ ['Puzzle y juegos de mesa',/\b(tetris|dr\.? mario|puyo|puzzle|bomberman|panel de pon|tetris attack|yoshi.?s cookie|wordtris|columns|breakout|arkanoid|pac.?man|ms\.? pac|q.?bert|klax|lemmings|sokoban|picross|mahjong|shogi|go bang|othello|reversi|chess|checkers|monopoly|scrabble|jeopardy|wheel of fortune|quiz|trivia|casino|poker|blackjack|solitaire|pinball|bingo|board game|jigsaw|bust.?a.?move|puzzle bobble|ballz|troddlers|wario.?s woods|wild snake|super buster bros)\b/]
+];
+const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]+/g,' ');
+function genreOf(g){
+ if(g.genre&&g.genre!=='Retro'&&g.genre!=='Otros')return g.genre;
+ const title=normalize(g.title).replace(/\[[^\]]*\]|\([^)]*\)/g,' ').trim();
+ for(const [genre,pattern] of genreRules)if(pattern.test(title))return genre;
+ return 'Otros juegos · por clasificar';
 }
+const categoryOf=g=>g.file?'Mis juegos':g.core==='nes'?'Juegos clásicos':(systems[g.core]||g.system||'Otros juegos')+' · '+genreOf(g);
+const genreOrder=['Peleas','Peleas callejeras','Acción y disparos','Plataformas','Carreras','Deportes','Aventura','Rol y estrategia','Puzzle y juegos de mesa','Otros juegos · por clasificar'];
+const categoryOrder=['Juegos clásicos',...['Super Nintendo','Sega Mega Drive','Neo Geo','Game Boy Advance'].flatMap(s=>genreOrder.map(g=>s+' · '+g)),'Mis juegos'];
+const categoryLimits=new Map();
+const categorySelect=$('gameCategory');
+function render(){
+ const term=normalize($('gameSearch').value.trim());
+ const groups=new Map();
+ for(const g of games){const name=categoryOf(g);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(g)}
+ const order=[...new Set([...categoryOrder,...groups.keys()])].filter(n=>groups.has(n));
+ const previous=categorySelect.value;
+ categorySelect.replaceChildren(new Option('Todas las categorías',''),...order.map(n=>new Option(n+' ('+groups.get(n).length+')',n)));
+ if(groups.has(previous))categorySelect.value=previous;
+ const chosen=categorySelect.value;
+ grid.replaceChildren();
+ let found=0;
+ for(const name of order){
+  if(chosen&&chosen!==name)continue;
+  const list=groups.get(name).filter(g=>normalize([g.title,g.system,genreOf(g),name].join(' ')).includes(term));
+  if(!list.length)continue;found+=list.length;
+  const section=text('section','','game-category');
+  const heading=text('h2',name,'game-category-title');
+  const header=text('div','','shelf-head');header.append(heading);
+  const count=text('span',list.length+' juegos','muted game-count');header.append(count);section.append(header);
+  const frame=text('div','','shelf-frame');
+  const shelf=text('div','','films shelf-rail');shelf.setAttribute('aria-label',name);shelf.tabIndex=0;
+  const prev=text('button','‹','shelf-arrow shelf-prev'),next=text('button','›','shelf-arrow shelf-next');
+  prev.type=next.type='button';prev.setAttribute('aria-label','Anteriores: '+name);next.setAttribute('aria-label','Siguientes: '+name);
+  const arrows=()=>{prev.hidden=shelf.scrollLeft<=2;next.hidden=shelf.scrollWidth-shelf.clientWidth-shelf.scrollLeft<=2};
+  const shift=d=>{if(window.CineMATESlideShelf)window.CineMATESlideShelf(shelf,d*shelf.clientWidth);else shelf.scrollBy({left:d*shelf.clientWidth,behavior:'smooth'})};
+  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);shelf.addEventListener('scroll',arrows,{passive:true});
+  shelf.addEventListener('keydown',e=>{if(e.target===shelf&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}});
+  frame.append(shelf,prev,next);section.append(frame);
+  const limit=categoryLimits.get(name)||(chosen||term?48:24);
+  for(const g of list.slice(0,limit)){
+   const card=text('article','','film'),poster=text('div','','poster game-poster'),details=text('div','','details');
+   poster.setAttribute('role','button');poster.tabIndex=0;poster.setAttribute('aria-label','Jugar: '+g.title);poster.append(text('span',g.title,'game-name'));
+   const img=document.createElement('img');img.src=cover(g);img.alt='';img.loading='lazy';img.decoding='async';poster.append(img);
+   const go=()=>play(g);poster.onclick=go;poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+   details.append(text('h3',g.title));const button=text('button','Jugar');button.type='button';button.onclick=go;details.append(button);card.append(poster,details);shelf.append(card);
+  }
+  if(list.length>limit){const more=text('button','Mostrar '+Math.min(48,list.length-limit)+' juegos más','shelf-all');more.type='button';more.onclick=()=>{categoryLimits.set(name,limit+48);render()};section.append(more)}
+  grid.append(section);requestAnimationFrame(arrows);window.addEventListener('resize',arrows,{once:true});
+ }
+ if(!found)grid.append(text('p','No se encontraron juegos.','muted'));
+}
+categorySelect.addEventListener('change',()=>{categoryLimits.clear();render()});
 function clean(){loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 async function play(g){
  clean();const id=loadId;selected=g;document.documentElement.classList.add('cm-game-open');document.body.classList.add('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gameTitle').textContent=g.title;$('gameCatalog').hidden=true;$('gamePlayer').hidden=false;window.scrollTo(0,0);message('Cargando juego…');

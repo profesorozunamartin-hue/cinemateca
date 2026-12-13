@@ -53,4 +53,8 @@ jobs:
           matches=[g for g in games if g.get('core')=='snes' and re.search(r'dragon\s*ball|but[oō]u?den|hyper\s*dimension|super\s*gok[uū]',g.get('title',''),re.I)]
           print('Coincidencias Dragon Ball en SNES:',len(matches))
           for g in matches: print(g['title'])
+          print('INICIO INVENTARIO SNES')
+          for g in games:
+              if g.get('core')=='snes': print(g.get('title',''))
+          print('FIN INVENTARIO SNES')
           PY
