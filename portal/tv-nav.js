@@ -86,100 +86,54 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
  if(location.pathname==='/tv.html')for(const link of document.querySelectorAll('.header-menu a[href="/tv.html"],.mobile-nav a[href="/tv.html"]'))link.setAttribute('aria-current','page');
 })();
 
-/* Android/browser Back: consume a local view before traversing the catalogue. */
+
+/* Real same-document playback history. Ordinary links keep native browser history. */
 ;(()=>{
- if(window.CineMATEBack||!matchMedia('(any-pointer: coarse)').matches)return;
- const rawPush=history.pushState.bind(history),rawReplace=history.replaceState.bind(history);
- const doc=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
- const route=()=>location.pathname+location.search+location.hash;
- const state=()=>history.state&&typeof history.state==='object'?history.state:{};
- const q=s=>document.querySelector(s);
- const visible=e=>!!e&&!e.hidden&&!e.closest('[hidden]')&&e.getClientRects().length>0;
- const home=()=>['/','/index.html'].includes(location.pathname)&&!location.search&&(!location.hash||location.hash==='#hero'||location.hash==='#cartelera');
- let serial=0,activated=false,handling=false,queued=false,lastGuard=null,previousInternal=false,traversing=false;
- let sameDocumentParent=false;
- try{const ref=new URL(document.referrer);previousInternal=ref.origin===location.origin&&ref.pathname+ref.search!==location.pathname+location.search}catch(_){}
- // Track real SPA routes without interfering with the app's own popstate listener.
- history.pushState=function(data,title,url){
-   const before=route();rawPush(data,title,url);
-   if(route()!==before){sameDocumentParent=true;lastGuard=null}
-   else if(state().cmTvTheater)lastGuard=state().cmNavGuard||null;
- };
- history.replaceState=function(data,title,url){
-   const old=state();const keep={};
-   if(old.cmNavBase)keep.cmNavBase=old.cmNavBase;
-   if(old.cmNavGuard)keep.cmNavGuard=old.cmNavGuard;
-   rawReplace(Object.assign({},data||{},keep),title,url);
-   if(state().cmNavGuard?.doc===doc){lastGuard={...state().cmNavGuard,href:route()};rawReplace({...state(),cmNavGuard:lastGuard},'',location.href)}
- };
- function parent(){
-   const p=location.pathname,params=new URLSearchParams(location.search);
-   if(p.startsWith('/pelicula/'))return '/peliculas.html';
-   if(p==='/serie.html'||p==='/el-puntero.html')return '/series.html';
-   if(p.startsWith('/canal/'))return '/tv.html';
-   if(params.has('id')||params.has('grupo')||params.has('genero'))return p;
-   if(params.has('buscar'))return '/';
-   return '/';
+ if(window.CineMATEBack)return;
+ const doc=Date.now().toString(36)+Math.random().toString(36).slice(2);
+ const href=()=>location.pathname+location.search+location.hash;
+ let active=[],last=[],lastHref=href(),pending=false,scheduled=false,restoring=false;
+ const marker=s=>s?.cmLocalView?.doc===doc?s.cmLocalView.keys:[];
+ function enter(key,close){
+   if(restoring||active.some(x=>x.key===key))return;
+   if(lastHref!==href()){active=[];last=[];lastHref=href()}
+   active.push({key,close});last=active.map(x=>x.key);
+   history.pushState({...history.state,cmLocalView:{doc,keys:last}},'',location.href);
  }
- function transient(){
-   const intro=q('.cm-intro-overlay:not(.cm-out) .cm-intro-skip');if(visible(intro))return ()=>intro.click();
-   const fullscreen=document.fullscreenElement||document.webkitFullscreenElement;
-   if(fullscreen)return ()=>{try{Promise.resolve((document.exitFullscreen||document.webkitExitFullscreen)?.call(document)).catch(()=>{})}catch(_){}};
-   const fake=q('.cm-pilot-theater');if(fake)return ()=>window.CineMATEContinuity?.mobileExit(fake);
-   const guide=q('#centralGuide:not([hidden])');if(visible(guide))return ()=>q('#centralGuideToggle:not([hidden]),#cmDailyButton')?.click();
-   const picker=q('.tv-mobile-grid.is-open');if(visible(picker))return ()=>q('#tvMobileClose')?.click();
-   const dialog=q('dialog[open]');if(dialog)return ()=>dialog.close();
-   const menus=[...document.querySelectorAll('.masthead .header-menu button[aria-expanded="true"],.cm-preview-explore[aria-expanded="true"]')];
-   if(menus.length)return ()=>menus.forEach(b=>b.click());
-   if(document.body.classList.contains('cm-game-open'))return ()=>q('#gameBack')?.click();
-   if(document.body.classList.contains('cm-title-series')&&q('#player:not([hidden])'))return ()=>q('#close')?.click();
-   const screen=q('.collection-screen:not([hidden])');if(screen&&screen.querySelector('iframe,video')){
-     return ()=>{const back=screen.nextElementSibling?.querySelector('.cm-view-back');if(back)back.click();else{window.CineMATEContinuity?.reset(screen);screen.replaceChildren();screen.hidden=true}};
+ function flush(){
+   scheduled=false;if(restoring||pending)return;
+   const keys=marker(history.state),wanted=active.map(x=>x.key);
+   if(lastHref!==href()||!keys.length)return;
+   if(keys.length>wanted.length&&wanted.every((k,i)=>keys[i]===k)){
+     pending=true;history.go(wanted.length-keys.length);
    }
-   return null;
  }
- function arm(){
-   if(handling||traversing||!activated||state().cmTvTheater)return;
-   if(state().cmNavGuard?.doc===doc){lastGuard=state().cmNavGuard;return}
-   if(home()&&!transient())return;
-   const base=state(),token={doc,id:++serial,href:route(),internal:previousInternal||sameDocumentParent};
-   rawReplace({...base,cmNavBase:token},'',location.href);
-   rawPush({...base,cmNavBase:token,cmNavGuard:token},'',location.href);lastGuard=token;
+ function leave(key){
+   const i=active.findIndex(x=>x.key===key);if(i<0)return;
+   active.splice(i);
+   if(!restoring&&!scheduled){scheduled=true;queueMicrotask(flush)}
  }
- function schedule(){
-   if(queued)return;queued=true;queueMicrotask(()=>{queued=false;arm()});
- }
- // A genuine gesture makes the protective history entry eligible on Android Chrome.
- function activate(){activated=true;arm();schedule()}
- document.addEventListener('pointerdown',activate,true);
- document.addEventListener('click',activate,true);
- document.addEventListener('keydown',e=>{if(e.isTrusted)activate()},true);
- document.addEventListener('cinemate:viewportchange',schedule);
- document.addEventListener('fullscreenchange',schedule);
- new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-expanded']});
- window.addEventListener('pageshow',()=>{traversing=false;lastGuard=state().cmNavGuard||null;schedule()});
  window.addEventListener('popstate',e=>{
-   const incoming=e.state||{},from=lastGuard;
-   lastGuard=incoming.cmNavGuard||null;
-   if(traversing){traversing=false;return}
-   if(!from||from.doc!==doc||incoming.cmNavGuard||incoming.cmNavBase?.id!==from.id||incoming.cmNavBase?.doc!==doc){schedule();return}
+   const next=marker(e.state),same=lastHref===href(),was=last;
+   pending=false;
+   if(!same){active=[];last=next;lastHref=href();return}
+   if(!was.length&&!next.length)return;
+   // Prevent film route handlers from remounting a player when only a local layer changed.
    e.stopImmediatePropagation();
-   handling=true;
-   const action=transient();
-   if(action){
-     // A TV channel URL or search filter may have been replaced while the guard was active.
-     // Restore the current logical route only when closing an in-page layer.
-     if(route()!==from.href)rawReplace({...incoming},'',from.href);
-     try{action()}finally{
-       handling=false;
-       // Re-arm the same page: the next Back can return to its catalogue.
-       arm();schedule();
+   restoring=true;
+   try{
+     while(active.length>next.length||active.some((x,i)=>x.key!==next[i])){
+       const top=active.pop();if(!top)break;try{top.close()}catch(_){}
      }
-     return;
-   }
-   handling=false;
-   if(from.internal||home()){traversing=true;history.back();return}
-   location.replace(parent());
+     const now=active.map(x=>x.key);
+     // A closed session is not recreated by Forward; don't leave a phantom playback state.
+     if(next.length!==now.length||next.some((k,i)=>k!==now[i])){
+       const s={...history.state};if(now.length)s.cmLocalView={doc,keys:now};else delete s.cmLocalView;
+       history.replaceState(s,'',location.href);
+     }
+     last=now;
+   }finally{restoring=false}
  },true);
- window.CineMATEBack={arm,schedule};
+ window.addEventListener('pageshow',()=>{lastHref=href();last=marker(history.state);pending=false});
+ window.CineMATEBack={enter,leave};
 })();
