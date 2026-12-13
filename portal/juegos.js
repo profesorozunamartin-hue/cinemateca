@@ -45,8 +45,8 @@ function cardFor(g){
  details.append(text('h3',title));card.append(poster,details);return card;
 }
 function shelfFor(name,list){
- const section=text('section','','catalog-shelf'),header=text('div','','shelf-head'),heading=text('h3',name,'shelf-title'),actions=text('div','','shelf-actions'),all=text('a','Ver todos','shelf-all');
- all.href=categoryUrl(name);actions.append(all);header.append(heading,actions);section.append(header);
+ const section=text('section','','catalog-shelf'),header=text('div','','shelf-head'),heading=text('h3',name,'shelf-title');
+ header.append(heading);section.append(header);
  const frame=text('div','','shelf-frame'),rail=text('div','','films shelf-rail'),prev=text('button','‹','shelf-arrow shelf-prev'),next=text('button','›','shelf-arrow shelf-next');
  rail.tabIndex=0;rail.setAttribute('aria-label',name);prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+name);next.setAttribute('aria-label','Siguiente: '+name);
  // Progressive horizontal browsing: append new cards before reaching the end.
