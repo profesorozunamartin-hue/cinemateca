@@ -107,24 +107,24 @@ function render(){
 
 const mobilePad=matchMedia('(pointer:coarse)');
 const touchRoot=$('gameTouch'),player=$('gamePlayer');
-let padActive=false,heldPointers=new Map(),heldInputs=new Set(),padPrefs={size:100,opacity:65,height:52};
-try{const stored=JSON.parse(localStorage.getItem('cm-retro-pad-v1')||'{}');for(const [k,min,max] of [['size',80,115],['opacity',30,95],['height',38,72]])if(Number.isFinite(stored[k]))padPrefs[k]=Math.max(min,Math.min(max,stored[k]))}catch(_){}
+let padActive=false,heldPointers=new Map(),heldInputs=new Set(),padPrefs={size:100,opacity:65,height:62};
+try{const current=localStorage.getItem('cm-retro-pad-v2');const stored=JSON.parse(current||localStorage.getItem('cm-retro-pad-v1')||'{}');if(!current&&stored.height===52)delete stored.height;for(const [k,min,max] of [['size',80,115],['opacity',30,95],['height',38,72]])if(Number.isFinite(stored[k]))padPrefs[k]=Math.max(min,Math.min(max,stored[k]))}catch(_){}
 const padStyle=document.createElement('style');
 padStyle.textContent=`
 @media(pointer:coarse){
 #gamePlayer .game-screen{inset:0;height:100%;top:0;bottom:0}
 #gamePlayer .game-heading,#gamePlayer .game-tools{display:none!important}
 #gamePlayer #cmPadMenuButton{display:grid}
-#gamePlayer #gameTouch.cm-pad:not([hidden]){display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;padding:0;margin:0;z-index:7;pointer-events:none;--pad-unit:clamp(40px,11dvh,66px)}
+#gamePlayer #gameTouch.cm-pad:not([hidden]){display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;padding:0;margin:0;z-index:7;pointer-events:none;--pad-unit:clamp(40px,min(15.5dvh,9vw),86px)}
 #gamePlayer #gameTouch .cm-pad-button,#gamePlayer #gameTouch .cm-dpad{pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #gamePlayer #gameTouch .cm-pad-button{display:grid;place-items:center;position:relative;width:var(--pad-unit);height:var(--pad-unit);min-width:0;min-height:0;border-radius:50%;border:1px solid #b2d5dc9c;background:rgba(16,47,57,var(--pad-alpha,.65));color:#fff;font:700 clamp(14px,3.8dvh,21px)/1 system-ui;box-shadow:0 2px 4px #0004;padding:0}
 #gamePlayer #gameTouch .cm-pad-button.cm-held{background:#4e8792e8;border-color:#fff}
-#gamePlayer #gameTouch .cm-dpad{position:absolute;left:max(12px,env(safe-area-inset-left));top:var(--pad-y,52%);transform:translateY(-50%) scale(var(--pad-scale,1));transform-origin:left center;width:calc(var(--pad-unit)*2.75);height:calc(var(--pad-unit)*2.75);border:1px solid #b2d5dc70;border-radius:50%;background:rgba(16,47,57,calc(var(--pad-alpha,.65)*.38));display:grid;place-items:center}
+#gamePlayer #gameTouch .cm-dpad{position:absolute;left:max(12px,env(safe-area-inset-left));top:var(--pad-y,62%);transform:translateY(-50%) scale(var(--pad-scale,1));transform-origin:left center;width:calc(var(--pad-unit)*2.75);height:calc(var(--pad-unit)*2.75);border:1px solid #b2d5dc70;border-radius:50%;background:rgba(16,47,57,calc(var(--pad-alpha,.65)*.38));display:grid;place-items:center}
 #gamePlayer #gameTouch .cm-dpad svg{width:94%;height:94%;pointer-events:none}
 #gamePlayer #gameTouch .cm-dpad path{fill:rgba(16,47,57,var(--pad-alpha,.65));stroke:#a2c6cf;stroke-width:1.1}
 #gamePlayer #gameTouch .cm-dpad text{fill:#fff;font:700 15px system-ui;text-anchor:middle}
 #gamePlayer #gameTouch .cm-dpad.cm-held path{fill:#376b77c9}
-#gamePlayer #gameTouch .cm-actions{position:absolute;right:max(12px,env(safe-area-inset-right));top:var(--pad-y,52%);transform:translateY(-50%) scale(var(--pad-scale,1));transform-origin:right center;display:grid;gap:7px;pointer-events:none;align-items:center}
+#gamePlayer #gameTouch .cm-actions{position:absolute;right:max(12px,env(safe-area-inset-right));top:var(--pad-y,62%);transform:translateY(-50%) scale(var(--pad-scale,1));transform-origin:right center;display:grid;gap:7px;pointer-events:none;align-items:center}
 #gamePlayer #gameTouch .cm-actions.two{grid-template-columns:repeat(2,var(--pad-unit))}
 #gamePlayer #gameTouch .cm-actions.two .cm-pad-button:first-child{transform:translateY(12px)}
 #gamePlayer #gameTouch .cm-actions.two .cm-pad-button:last-child{transform:translateY(-12px)}
@@ -143,8 +143,8 @@ padStyle.textContent=`
 #gamePlayer #cmPadMenu label{display:grid;gap:3px}#gamePlayer #cmPadMenu input{width:100%;accent-color:#80bbc1}
 }
 @media(pointer:coarse) and (orientation:portrait){
-#gamePlayer #gameTouch.cm-pad:not([hidden]){--pad-unit:clamp(38px,12vw,57px)}
-#gamePlayer #gameTouch .cm-dpad,#gamePlayer #gameTouch .cm-actions{top:clamp(57%,calc(var(--pad-y,52%) + 15%),87%)}
+#gamePlayer #gameTouch.cm-pad:not([hidden]){--pad-unit:clamp(34px,13vw,65px)}
+#gamePlayer #gameTouch .cm-dpad,#gamePlayer #gameTouch .cm-actions{top:clamp(57%,calc(var(--pad-y,62%) + 8%),82%)}
 #gamePlayer #gameTouch .cm-shoulder{top:52%}
 #gamePlayer #gameTouch .cm-right{right:max(12px,env(safe-area-inset-right))}
 }
@@ -158,7 +158,7 @@ function armMenu(){clearTimeout(menuTimer);menuTimer=setTimeout(closePadMenu,600
 menuButton.onclick=()=>{if(!padMenu.hidden){closePadMenu();return}padMenu.hidden=false;menuButton.setAttribute('aria-expanded','true');armMenu()};
 padMenu.addEventListener('pointerdown',()=>clearTimeout(menuTimer));padMenu.addEventListener('pointerup',armMenu);padMenu.addEventListener('input',armMenu);
 for(const [label,id] of [['Pantalla completa','gameFull'],['Reiniciar juego','gameRestart'],['Volver al catálogo','gameBack']]){const b=text('button',label);b.type='button';b.onclick=()=>{closePadMenu();$(id).click()};padMenu.append(b)}
-function applyPadPrefs(){touchRoot.style.setProperty('--pad-scale',padPrefs.size/100);touchRoot.style.setProperty('--pad-alpha',padPrefs.opacity/100);touchRoot.style.setProperty('--pad-y',padPrefs.height+'%');try{localStorage.setItem('cm-retro-pad-v1',JSON.stringify(padPrefs))}catch(_){}}
+function applyPadPrefs(){touchRoot.style.setProperty('--pad-scale',padPrefs.size/100);touchRoot.style.setProperty('--pad-alpha',padPrefs.opacity/100);touchRoot.style.setProperty('--pad-y',padPrefs.height+'%');try{localStorage.setItem('cm-retro-pad-v2',JSON.stringify(padPrefs))}catch(_){}}
 for(const [k,label,min,max] of [['size','Tamaño de los controles',80,115],['opacity','Opacidad',30,95],['height','Altura de los controles',38,72]]){const l=text('label',label),input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.value=padPrefs[k];input.oninput=()=>{padPrefs[k]=Number(input.value);applyPadPrefs()};l.append(input);padMenu.append(l)}
 const nativeToggle=text('button','Usar controles originales');nativeToggle.type='button';padMenu.append(nativeToggle);
 function manager(){try{return screen.querySelector('iframe')?.contentWindow?.EJS_emulator?.gameManager}catch(_){return null}}
