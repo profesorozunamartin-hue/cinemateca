@@ -142,7 +142,8 @@ padStyle.textContent=`
 #gamePlayer #gameTouch .cm-system .cm-select{align-self:end}
 #gamePlayer #gameTouch .cm-dpad.cm-cross{border:0;background:transparent}
 #gamePlayer #gameTouch .cm-dpad.cm-cross path{stroke-width:1.15;stroke:#ffffffad}
-#gamePlayer #gameTouch .cm-dpad.cm-cross.cm-held path{fill:rgba(255,255,255,.48)}
+#gamePlayer #gameTouch .cm-dpad.cm-cross .cm-direction-light{fill:#fff;opacity:0;pointer-events:none}
+#gamePlayer #gameTouch .cm-dpad.cm-cross .cm-direction-light.cm-held{opacity:.30}
 #gamePlayer #gameTouch .cm-shoulder{position:absolute;top:max(12px,env(safe-area-inset-top))}
 #gamePlayer #gameTouch .cm-left{left:max(12px,env(safe-area-inset-left))}
 #gamePlayer #gameTouch .cm-right{right:max(60px,calc(env(safe-area-inset-right) + 55px))}
@@ -216,17 +217,26 @@ const directionLabel=text('label','Tipo de direccional'),directionSelect=documen
 const nativeToggle=text('button','Usar controles originales');nativeToggle.type='button';padMenu.append(nativeToggle);
 function manager(){try{return screen.querySelector('iframe')?.contentWindow?.EJS_emulator?.gameManager}catch(_){return null}}
 function sendPad(next){const gm=manager();if(!gm||typeof gm.simulateInput!=='function')return;for(const n of heldInputs)if(!next.has(n))gm.simulateInput(0,n,0);for(const n of next)if(!heldInputs.has(n))gm.simulateInput(0,n,1);heldInputs=next}
-function refreshPad(){sendPad(new Set([...heldPointers.values()].flat()));for(const node of touchRoot.querySelectorAll('[data-pad-input]'))node.classList.toggle('cm-held',heldInputs.has(Number(node.dataset.padInput)));const stick=touchRoot.querySelector('.cm-dpad');const moving=[4,5,6,7].some(n=>heldInputs.has(n));stick?.classList.toggle('cm-held',moving);if(!moving)stick?.querySelector('.cm-stick-knob')?.removeAttribute('transform')}
+function refreshPad(){sendPad(new Set([...heldPointers.values()].flat()));for(const node of touchRoot.querySelectorAll('[data-pad-input]'))node.classList.toggle('cm-held',heldInputs.has(Number(node.dataset.padInput)));const stick=touchRoot.querySelector('.cm-dpad');const moving=[4,5,6,7].some(n=>heldInputs.has(n));stick?.classList.toggle('cm-held',moving);for(const zone of touchRoot.querySelectorAll('[data-pad-direction]'))zone.classList.toggle('cm-held',heldInputs.has(Number(zone.dataset.padDirection)));if(!moving)stick?.querySelector('.cm-stick-knob')?.removeAttribute('transform')}
 function releasePad(){heldPointers.clear();refreshPad()}
 window.addEventListener('blur',releasePad);document.addEventListener('visibilitychange',()=>{if(document.hidden)releasePad()});
 function bindPad(node,resolve){let ids=new Set();node.addEventListener('pointerdown',e=>{if(!padActive||editingPad)return;e.preventDefault();e.stopPropagation();ids.add(e.pointerId);node.setPointerCapture(e.pointerId);heldPointers.set(e.pointerId,resolve(e));refreshPad()});node.addEventListener('pointermove',e=>{if(!ids.has(e.pointerId)||!heldPointers.has(e.pointerId)||!padActive)return;e.preventDefault();heldPointers.set(e.pointerId,resolve(e));refreshPad()});const up=e=>{if(!ids.delete(e.pointerId))return;heldPointers.delete(e.pointerId);refreshPad()};for(const n of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(n,up);node.addEventListener('contextmenu',e=>e.preventDefault())}
 function padButton(label,input,cls=''){const b=text('button',label,'cm-pad-button '+cls);b.type='button';b.dataset.padInput=input;bindPad(b,e=>{if(e.type==='pointerdown'||!b.closest('.cm-actions'))return [input];const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cm-actions [data-pad-input]');return hit&&touchRoot.contains(hit)?[Number(hit.dataset.padInput)]:[]});return b}
+function crossDirections(x,y,previous=[]){
+ const ax=Math.abs(x),ay=Math.abs(y),distance=Math.hypot(x,y);
+ if(distance<(previous.length ? .085 : .12))return [];
+ const horizontal=x<0?6:7,vertical=y<0?4:5;
+ const sameDiagonal=previous.includes(horizontal)&&previous.includes(vertical);
+ const threshold=sameDiagonal ? .22 : .32;
+ if(Math.min(ax,ay)>=Math.max(ax,ay)*threshold)return [horizontal,vertical];
+ return ax>=ay?[horizontal]:[vertical];
+}
 function buildPad(g){touchRoot.classList.add('cm-pad');touchRoot.replaceChildren();
  const d=text('div','','cm-dpad');d.setAttribute('aria-label','Joystick de ocho direcciones');d.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ffffff0b" stroke="#ffffff70" stroke-width=".8"/><circle cx="50" cy="50" r="34" fill="none" stroke="#ffffff26" stroke-width=".7" stroke-dasharray="2 4"/><g class="cm-stick-knob"><circle cx="50" cy="50" r="23" class="cm-stick-ball"/><circle cx="50" cy="50" r="18" fill="none" stroke="#ffffff40" stroke-width=".7"/></g></svg>';
- if(padPrefs.direction==='cross'){d.classList.add('cm-cross');d.setAttribute('aria-label','Cruceta de ocho direcciones');d.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M35 5Q33 5 33 8V33H8Q5 33 5 36V64Q5 67 8 67H33V92Q33 95 36 95H64Q67 95 67 92V67H92Q95 67 95 64V36Q95 33 92 33H67V8Q67 5 64 5Z"/><text x="50" y="26">▲</text><text x="50" y="86">▼</text><text x="19" y="55">◀</text><text x="81" y="55">▶</text></svg>'}
+ if(padPrefs.direction==='cross'){d.classList.add('cm-cross');d.setAttribute('aria-label','Cruceta de ocho direcciones');d.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M35 5Q33 5 33 8V33H8Q5 33 5 36V64Q5 67 8 67H33V92Q33 95 36 95H64Q67 95 67 92V67H92Q95 67 95 64V36Q95 33 92 33H67V8Q67 5 64 5Z"/><rect class="cm-direction-light" data-pad-direction="4" x="35" y="8" width="30" height="25" rx="3"/><rect class="cm-direction-light" data-pad-direction="5" x="35" y="67" width="30" height="25" rx="3"/><rect class="cm-direction-light" data-pad-direction="6" x="8" y="35" width="25" height="30" rx="3"/><rect class="cm-direction-light" data-pad-direction="7" x="67" y="35" width="25" height="30" rx="3"/><text x="50" y="26">▲</text><text x="50" y="86">▼</text><text x="19" y="55">◀</text><text x="81" y="55">▶</text></svg>'}
  const knob=d.querySelector('.cm-stick-knob');
  const center=()=>{knob?.removeAttribute('transform')};
- bindPad(d,e=>{const b=d.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/(b.width/2),y=(e.clientY-b.top-b.height/2)/(b.height/2),distance=Math.hypot(x,y);if(distance<.17){center();return []}const travel=23*Math.min(1,distance/.65);knob?.setAttribute('transform','translate('+(x/distance*travel).toFixed(2)+' '+(y/distance*travel).toFixed(2)+')');const sector=(Math.round(Math.atan2(y,x)/(Math.PI/4))+8)%8;return [[7],[7,5],[5],[5,6],[6],[6,4],[4],[4,7]][sector]});
+ bindPad(d,e=>{const b=d.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/(b.width/2),y=(e.clientY-b.top-b.height/2)/(b.height/2),distance=Math.hypot(x,y);if(d.classList.contains('cm-cross'))return crossDirections(x,y,heldPointers.get(e.pointerId)||[]);if(distance<.17){center();return []}const travel=23*Math.min(1,distance/.65);knob?.setAttribute('transform','translate('+(x/distance*travel).toFixed(2)+' '+(y/distance*travel).toFixed(2)+')');const sector=(Math.round(Math.atan2(y,x)/(Math.PI/4))+8)%8;return [[7],[7,5],[5],[5,6],[6],[6,4],[4],[4,7]][sector]});
  for(const evt of ['pointerup','pointercancel','lostpointercapture'])d.addEventListener(evt,center);
 
  touchRoot.append(d);
