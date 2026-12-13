@@ -38,6 +38,52 @@ const listPageSize=24;
 let listingLimit=listPageSize,resizeObserver=null,listObserver=null;
 const reduceGameMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let coverObserver=null,gameRevealObserver=null;
+// Local optimized WebP copies are optional: original verified covers remain the fallback.
+let gameArtManifest=Object.create(null),artManifestRequest;
+function readGameArtManifest(){
+ if(artManifestRequest)return artManifestRequest;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),1500);
+ artManifestRequest=fetch('/game-art/manifest.json',{signal:controller.signal,cache:'default'}).then(r=>r.ok?r.json():null).then(data=>{
+  if(data&&typeof data==='object'&&!Array.isArray(data))gameArtManifest=data;
+ }).catch(()=>{}).finally(()=>clearTimeout(timer));
+ return artManifestRequest;
+}
+const coverQueue=[];let coverActive=0,coverFrame=0;
+function scheduleCoverQueue(){
+ if(!coverFrame)coverFrame=requestAnimationFrame(()=>{coverFrame=0;runCoverQueue()});
+}
+function runCoverQueue(){
+ if(document.hidden)return;
+ for(let i=coverQueue.length-1;i>=0;i--)if(!coverQueue[i].poster.isConnected)coverQueue.splice(i,1);
+ const distance=job=>{const r=job.poster.getBoundingClientRect();return Math.max(0,r.top-innerHeight,-r.bottom)+Math.max(0,r.left-innerWidth,-r.right)};
+ coverQueue.sort((a,b)=>Number(b.priority)-Number(a.priority)||distance(a)-distance(b));
+ const limit=navigator.connection?.saveData||/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||'')?3:6;
+ while(coverActive<limit&&coverQueue.length){
+  const job=coverQueue.shift();if(!job.poster.isConnected)continue;
+  coverActive++;
+  const img=job.img,poster=job.poster,original=job.url;
+  const width=poster.getBoundingClientRect().width||180;
+  const selected=width*Math.min(devicePixelRatio||1,2)>320?'640':'320';
+  const file=gameArtManifest[original]?.[selected];
+  const local=typeof file==='string'&&/^[a-f0-9]{24}-(320|640)\.webp$/.test(file)?'/game-art/'+file:null;
+  let fallback=!local,finished=false,timer=0;
+  function finish(ok){
+   if(finished)return;finished=true;clearTimeout(timer);img.onload=img.onerror=null;
+   if(ok)img.classList.add('cm-game-art-ready');else img.remove();
+   coverActive--;scheduleCoverQueue();
+  }
+  function fail(){
+   clearTimeout(timer);if(!fallback&&poster.isConnected){fallback=true;start(original)}else finish(false)
+  }
+  function start(src){
+   timer=setTimeout(fail,16000);img.src=src;
+   if(img.complete&&img.naturalWidth)finish(true)
+  }
+  img.onload=()=>finish(true);img.onerror=fail;poster.append(img);start(local||original);
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleCoverQueue()});
+
 function resetGameObservers(){
  coverObserver?.disconnect();gameRevealObserver?.disconnect();
  coverObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{
@@ -60,9 +106,7 @@ function mountGameCover(poster,url,priority){
  let requested=false;
  function load(){
   if(requested)return;requested=true;coverObserver?.unobserve(poster);
-  img.onload=()=>img.classList.add('cm-game-art-ready');
-  img.onerror=()=>img.remove();img.src=url;poster.append(img);
-  if(img.complete&&img.naturalWidth)img.classList.add('cm-game-art-ready');
+  coverQueue.push({poster,url,img,priority});scheduleCoverQueue();
  }
  poster.cmLoadPoster=load;
  if(priority||!coverObserver)load();else coverObserver.observe(poster);
@@ -368,10 +412,12 @@ async function loadCatalog(){
  if(loadingCatalog)return;
  loadingCatalog=true;retry.hidden=true;catalogStatus.hidden=false;catalogStatus.textContent='Cargando…';
  try{
+  const artReady=readGameArtManifest();
   const res=await fetch('/api/retro',{credentials:'same-origin',cache:retry.dataset.refresh==='1'?'reload':'default'});
   if(!res.ok)throw Error('HTTP '+res.status);
   const data=await res.json();
   if(!Array.isArray(data.games))throw Error('Respuesta inválida');
+  await artReady;
   const seen=new Set(games.map(g=>g.id));
   let count=0;
   for(const g of data.games){
