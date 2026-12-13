@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T22:20:37.729898+00:00",
+  "checkedAt": "2026-12-13T00:34:21.548181+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -212,60 +212,6 @@
       "detail": "Identifier mismatch"
     },
     {
-      "id": "angel-24-7",
-      "name": "Angel 24/7",
-      "status": "unknown",
-      "detail": "No YouTube identifier"
-    },
-    {
-      "id": "el-fugitivo-24-7",
-      "name": "El Fugitivo 24/7",
-      "status": "unknown",
-      "detail": "No YouTube identifier"
-    },
-    {
-      "id": "er-24-7",
-      "name": "ER 24/7",
-      "status": "unknown",
-      "detail": "No YouTube identifier"
-    },
-    {
-      "id": "xena-24-7",
-      "name": "Xena 24/7",
-      "status": "unknown",
-      "detail": "No YouTube identifier"
-    },
-    {
-      "id": "friends-24-7",
-      "name": "Friends 24/7",
-      "status": "unknown",
-      "detail": "No YouTube identifier"
-    },
-    {
-      "id": "escalofrios-24-7",
-      "name": "Escalofríos 24/7",
-      "status": "unknown",
-      "detail": "No YouTube identifier"
-    },
-    {
-      "id": "el-zorro-1957-24-7",
-      "name": "El Zorro 24/7",
-      "status": "unknown",
-      "detail": "No YouTube identifier"
-    },
-    {
-      "id": "el-increible-hulk-1977-24-7",
-      "name": "Hulk 24/7",
-      "status": "unknown",
-      "detail": "No YouTube identifier"
-    },
-    {
-      "id": "el-hombre-nuclear-1974-24-7",
-      "name": "El hombre nuclear 24/7",
-      "status": "unknown",
-      "detail": "No YouTube identifier"
-    },
-    {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "status": "unknown",
@@ -340,8 +286,8 @@
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCxDteokWBemJvLI_I0VUGdA: The channel is not currently live"
     },
     {
       "id": "hiox-somos",
