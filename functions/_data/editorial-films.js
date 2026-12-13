@@ -27725,9 +27725,14 @@ const FILMS=[
     "original": "Un novio para Laura",
     "director": "Julio Saraceni",
     "genre": "Cine argentino, Comedia, Romance, Cine clásico",
-    "duration": 89,
-    "synopsis": "",
-    "castNames": [],
+    "duration": 93,
+    "synopsis": "Una joven en apuros económicos acepta fingir un noviazgo para obtener la ayuda de un tío rico, pero el engaño termina dando lugar a un amor verdadero.",
+    "castNames": [
+      "Lolita Torres",
+      "Alberto Berco",
+      "Francisco Alvarez",
+      "Isabel Pradas"
+    ],
     "poster": "https://i.ytimg.com/vi/daG1nUivowQ/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/daG1nUivowQ/hqdefault.jpg"
@@ -27749,9 +27754,13 @@ const FILMS=[
     "original": "Malambo",
     "director": "Alberto de Zavalía",
     "genre": "Cine argentino, Drama, Cine clásico",
-    "duration": 80,
-    "synopsis": "",
-    "castNames": [],
+    "duration": 99,
+    "synopsis": "Malambo, el hombre tigre de una leyenda andina, se enamora de Urpila, la joven ciega contra cuya familia ha prometido vengarse.",
+    "castNames": [
+      "Delia Garcés",
+      "Oscar Valicelli",
+      "Orestes Caviglia"
+    ],
     "poster": "https://i.ytimg.com/vi/scBVvIEHGxg/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/scBVvIEHGxg/hqdefault.jpg"
@@ -27774,8 +27783,11 @@ const FILMS=[
     "director": "Daniel Tinayre",
     "genre": "Cine argentino, Drama, Romance, Cine clásico",
     "duration": 114,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Una mujer de origen humilde cree poseer dones premonitorios. Su relación con un joven trabajador se vuelve cada vez más angustiosa.",
+    "castNames": [
+      "Susana Giménez",
+      "Carlos Monzón"
+    ],
     "poster": "https://i.ytimg.com/vi/CUlr51c_RV0/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/CUlr51c_RV0/hqdefault.jpg"
@@ -27797,9 +27809,14 @@ const FILMS=[
     "original": "El tío Disparate",
     "director": "Palito Ortega",
     "genre": "Cine argentino, Comedia, Cine clásico",
-    "duration": 83,
-    "synopsis": "",
-    "castNames": [],
+    "duration": 110,
+    "synopsis": "Un tío excéntrico y sus sobrinas protagonizan una sucesión de enredos familiares y situaciones cómicas.",
+    "castNames": [
+      "Carlos Balá",
+      "Javier Portales",
+      "Iris Láinez",
+      "Las Trillizas de Oro"
+    ],
     "poster": "https://i.ytimg.com/vi/a24L7pNEz5c/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/a24L7pNEz5c/hqdefault.jpg"
@@ -27825,8 +27842,13 @@ const FILMS=[
     "director": "Mario Soffici",
     "genre": "Cine argentino, Drama, Suspenso, Policial, Cine clásico",
     "duration": 98,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "La llegada de una misteriosa mujer a una pensión porteña desencadena una investigación en la que cada testigo ofrece una versión diferente de los hechos.",
+    "castNames": [
+      "Juan Verdaguer",
+      "Susana Campos",
+      "María Luisa Robledo",
+      "Alberto Dalbés"
+    ],
     "poster": "https://i.ytimg.com/vi/BraC8Jxet4A/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/BraC8Jxet4A/hqdefault.jpg"
@@ -27849,8 +27871,13 @@ const FILMS=[
     "director": "Armando Bó",
     "genre": "Cine argentino, Drama, Musical, Cine clásico",
     "duration": 113,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Dos amigos de barrio alcanzan el éxito como intérpretes de tango y ven transformarse sus vidas y su amistad.",
+    "castNames": [
+      "Juancito Díaz",
+      "Pola Alonso",
+      "Alfredo Dalton",
+      "Marcelo Ruggero"
+    ],
     "poster": "https://i.ytimg.com/vi/pswFJkxzyO4/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/pswFJkxzyO4/hqdefault.jpg"
@@ -27873,8 +27900,12 @@ const FILMS=[
     "director": "Leopoldo Torre Nilsson",
     "genre": "Cine argentino, Drama, Cine clásico",
     "duration": 110,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un inventor desesperado se vincula con una sociedad secreta que pretende transformar el mundo mediante un proyecto revolucionario y delirante.",
+    "castNames": [
+      "Alfredo Alcón",
+      "Norma Aleandro",
+      "Héctor Alterio"
+    ],
     "poster": "https://i.ytimg.com/vi/mYBfjX1ux8g/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/mYBfjX1ux8g/hqdefault.jpg"
@@ -27897,8 +27928,12 @@ const FILMS=[
     "director": "Leonardo Favio",
     "genre": "Cine argentino, Drama, Biografía, Cine clásico",
     "duration": 138,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "La vida del boxeador José María Gatica, desde su ascenso a la fama popular hasta su caída, recorre una etapa decisiva de la historia argentina.",
+    "castNames": [
+      "Edgardo Nieva",
+      "Horacio Taicher",
+      "Virginia Innocenti"
+    ],
     "poster": "https://i.ytimg.com/vi/UtRQctmg0vY/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/UtRQctmg0vY/hqdefault.jpg"
@@ -27921,8 +27956,10 @@ const FILMS=[
     "director": "Lautaro Murúa",
     "genre": "Cine argentino, Drama, Cine clásico",
     "duration": 90,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Una joven que ha vivido en instituciones de menores busca sobrevivir en Buenos Aires sin renunciar a su independencia.",
+    "castNames": [
+      "Marilina Ross"
+    ],
     "poster": "https://i.ytimg.com/vi/zkHKscOfXVg/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/zkHKscOfXVg/hqdefault.jpg"
@@ -27945,7 +27982,7 @@ const FILMS=[
     "director": "Bebe Kamin",
     "genre": "Cine argentino, Drama, Bélico, Cine clásico",
     "duration": 107,
-    "synopsis": "",
+    "synopsis": "Tres jóvenes de diferentes clases sociales atraviesan la guerra de Malvinas y afrontan las consecuencias de su regreso a la vida civil.",
     "castNames": [],
     "poster": "https://i.ytimg.com/vi/Mhde_rNT6hw/hqdefault.jpg",
     "posterFallbacks": [
@@ -27969,8 +28006,12 @@ const FILMS=[
     "director": "José A. Martínez Suárez",
     "genre": "Cine argentino, Drama, Cine clásico",
     "duration": 107,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Tres jóvenes que han terminado el servicio militar intentan encontrar su lugar en una sociedad marcada por las diferencias sociales y las aspiraciones de cambio.",
+    "castNames": [
+      "Leonardo Favio",
+      "Luis Medina Castro",
+      "Pablo Moret"
+    ],
     "poster": "https://i.ytimg.com/vi/H_LXT-8FUmk/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/H_LXT-8FUmk/hqdefault.jpg"
@@ -27992,9 +28033,14 @@ const FILMS=[
     "original": "El amor nunca muere",
     "director": "Luis César Amadori",
     "genre": "Cine argentino, Drama, Romance, Cine clásico",
-    "duration": 117,
-    "synopsis": "",
-    "castNames": [],
+    "duration": 124,
+    "synopsis": "Tres historias sentimentales ambientadas en distintas épocas exploran la permanencia del amor frente a los obstáculos del destino.",
+    "castNames": [
+      "Zully Moreno",
+      "Mirtha Legrand",
+      "Tita Merello",
+      "Alfredo Alcón"
+    ],
     "poster": "https://i.ytimg.com/vi/rY3aYOnfNHk/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/rY3aYOnfNHk/hqdefault.jpg"
@@ -28017,8 +28063,12 @@ const FILMS=[
     "director": "Adolfo Aristarain",
     "genre": "Cine argentino, Drama, Suspenso, Cine clásico",
     "duration": 108,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un trabajador de una empresa minera simula haber perdido el habla en un accidente para denunciar sus abusos y sostener un reclamo que pone en peligro su vida.",
+    "castNames": [
+      "Federico Luppi",
+      "Haydée Padilla",
+      "Ulises Dumont"
+    ],
     "poster": "https://i.ytimg.com/vi/RRDFi1r_3Rg/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/RRDFi1r_3Rg/hqdefault.jpg"
@@ -28041,8 +28091,12 @@ const FILMS=[
     "director": "Néstor Montalbano",
     "genre": "Cine argentino, Comedia",
     "duration": 112,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un músico llega a una localidad serrana donde se reúne una comunidad atraída por los ovnis y descubre un ambiente tan singular como inesperado.",
+    "castNames": [
+      "Diego Capusotto",
+      "Luis Luque",
+      "Verónica Llinás"
+    ],
     "poster": "https://i.ytimg.com/vi/FpKs8wGH-LI/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/FpKs8wGH-LI/hqdefault.jpg"
@@ -28065,8 +28119,10 @@ const FILMS=[
     "director": "Luis José Bayón Herrera",
     "genre": "Cine argentino, Comedia, Cine clásico",
     "duration": 88,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Cándida y su marido invierten sus ahorros en una casa de huéspedes, donde los celos y los malentendidos complican su vida matrimonial.",
+    "castNames": [
+      "Niní Marshall"
+    ],
     "poster": "https://i.ytimg.com/vi/XgLu8WBvqL8/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/XgLu8WBvqL8/hqdefault.jpg"
@@ -28092,8 +28148,11 @@ const FILMS=[
     "director": "Emilio Vieyra",
     "genre": "Cine argentino, Terror, Cine clásico",
     "duration": 76,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un grupo de jóvenes llega a una mansión patagónica vinculada con una antigua historia de vampirismo.",
+    "castNames": [
+      "Ricardo Bauleo",
+      "Susana Beltrán"
+    ],
     "poster": "https://i.ytimg.com/vi/KQY0hbmDcTc/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/KQY0hbmDcTc/hqdefault.jpg"
@@ -28116,7 +28175,7 @@ const FILMS=[
     "director": "Miguel P. Tato, Carlos Borcosque",
     "genre": "Cine argentino, Histórico, Drama, Cine clásico",
     "duration": 73,
-    "synopsis": "",
+    "synopsis": "Recreación histórica de la vida del caudillo riojano Juan Facundo Quiroga y de los conflictos políticos de la Argentina del siglo XIX.",
     "castNames": [],
     "poster": "https://i.ytimg.com/vi/ggWXqNAq2aE/hqdefault.jpg",
     "posterFallbacks": [
@@ -28139,9 +28198,14 @@ const FILMS=[
     "original": "Los chantas",
     "director": "José A. Martínez Suárez",
     "genre": "Cine argentino, Comedia, Drama, Cine clásico",
-    "duration": 125,
-    "synopsis": "",
-    "castNames": [],
+    "duration": 127,
+    "synopsis": "Las andanzas de personajes que recurren al engaño y a la improvisación para sobrevivir retratan las contradicciones de la sociedad porteña.",
+    "castNames": [
+      "Norberto Aroldi",
+      "Olinda Bozán",
+      "Alicia Bruzzo",
+      "Cacho Espíndola"
+    ],
     "poster": "https://i.ytimg.com/vi/DluhkUSab3I/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/DluhkUSab3I/hqdefault.jpg"
@@ -28164,8 +28228,11 @@ const FILMS=[
     "director": "Pablo Trapero",
     "genre": "Cine argentino, Policial, Drama, Suspenso",
     "duration": 109,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "En los primeros años de la democracia, la familia Puccio oculta detrás de una apariencia respetable una organización dedicada al secuestro extorsivo.",
+    "castNames": [
+      "Guillermo Francella",
+      "Peter Lanzani"
+    ],
     "poster": "https://i.ytimg.com/vi/-o5APvV63_M/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/-o5APvV63_M/hqdefault.jpg"
@@ -28187,9 +28254,13 @@ const FILMS=[
     "original": "Los isleros",
     "director": "Lucas Demare",
     "genre": "Cine argentino, Drama, Cine clásico",
-    "duration": 108,
-    "synopsis": "",
-    "castNames": [],
+    "duration": 112,
+    "synopsis": "En las islas del delta del Paraná, una mujer dominante ve amenazada la convivencia familiar cuando su hijo decide formar su propio hogar.",
+    "castNames": [
+      "Tita Merello",
+      "Arturo García Buhr",
+      "Roberto Fugazot"
+    ],
     "poster": "https://i.ytimg.com/vi/Vis4EZELv1o/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/Vis4EZELv1o/hqdefault.jpg"
@@ -28211,9 +28282,14 @@ const FILMS=[
     "original": "Yo tengo fe",
     "director": "Enrique Carreras",
     "genre": "Cine argentino, Comedia, Musical, Cine clásico",
-    "duration": 93,
-    "synopsis": "",
-    "castNames": [],
+    "duration": 90,
+    "synopsis": "Martín Ríos, un joven que sueña con cantar profesionalmente, enfrenta numerosas dificultades para alcanzar el éxito. La historia recrea aspectos de la vida de Palito Ortega.",
+    "castNames": [
+      "Palito Ortega",
+      "Santiago Bal",
+      "Ricardo Morán",
+      "Tono Andreu"
+    ],
     "poster": "https://i.ytimg.com/vi/4fuVuEPkr0I/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/4fuVuEPkr0I/hqdefault.jpg"
@@ -28236,8 +28312,13 @@ const FILMS=[
     "director": "Hugo del Carril",
     "genre": "Cine argentino, Drama, Cine clásico",
     "duration": 87,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "La lucha de colonos y trabajadores rurales por vivir dignamente de su trabajo pone de relieve las desigualdades y los conflictos del campo argentino.",
+    "castNames": [
+      "Hugo del Carril",
+      "Mario Soffici",
+      "Nelly Meden",
+      "Ricardo Castro Ríos"
+    ],
     "poster": "https://i.ytimg.com/vi/fqkWkFTp9sM/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/fqkWkFTp9sM/hqdefault.jpg"
@@ -28260,8 +28341,11 @@ const FILMS=[
     "director": "Lucas Demare",
     "genre": "Cine argentino, Drama, Histórico, Cine clásico",
     "duration": 111,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "La relación entre Domingo Faustino Sarmiento y su hijo adoptivo, Dominguito, atraviesa los conflictos y las campañas militares del siglo XIX.",
+    "castNames": [
+      "Enrique Muiño",
+      "Ángel Magaña"
+    ],
     "poster": "https://i.ytimg.com/vi/vgtY9a0nSLU/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/vgtY9a0nSLU/hqdefault.jpg"
@@ -28284,8 +28368,11 @@ const FILMS=[
     "director": "Ernesto Arancibia",
     "genre": "Cine argentino, Drama, Romance, Cine clásico",
     "duration": 109,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Una mujer del mundo de la noche se enamora de un joven y debe elegir entre su felicidad y las exigencias sociales que rodean esa relación.",
+    "castNames": [
+      "Zully Moreno",
+      "Carlos Thompson"
+    ],
     "poster": "https://i.ytimg.com/vi/0lorBz3Oli0/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/0lorBz3Oli0/hqdefault.jpg"
@@ -28308,8 +28395,11 @@ const FILMS=[
     "director": "Leopoldo Torre Nilsson",
     "genre": "Cine argentino, Drama, Policial, Cine clásico",
     "duration": 62,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Una joven engañada y abandonada busca vengarse del hombre que la traicionó. Adaptación de Emma Zunz, de Jorge Luis Borges.",
+    "castNames": [
+      "Elisa Galvé",
+      "Nicolás Fregues"
+    ],
     "poster": "https://i.ytimg.com/vi/76zOSvp5hCk/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/76zOSvp5hCk/hqdefault.jpg"
@@ -28331,9 +28421,13 @@ const FILMS=[
     "original": "Esposa último modelo",
     "director": "Carlos Schlieper",
     "genre": "Cine argentino, Comedia, Romance, Cine clásico",
-    "duration": 81,
-    "synopsis": "",
-    "castNames": [],
+    "duration": 86,
+    "synopsis": "Una joven millonaria se enamora de un abogado y, con ayuda de su familia, intenta convencerlo de que es una experta en las tareas domésticas.",
+    "castNames": [
+      "Mirtha Legrand",
+      "Ángel Magaña",
+      "Felisa Mary"
+    ],
     "poster": "https://i.ytimg.com/vi/dpGEfRtdPLs/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/dpGEfRtdPLs/hqdefault.jpg"
@@ -28356,8 +28450,12 @@ const FILMS=[
     "director": "Lucrecia Martel",
     "genre": "Cine argentino, Drama",
     "duration": 96,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Durante un verano sofocante en el norte argentino, dos familias emparentadas dejan al descubierto tensiones, frustraciones y relaciones deterioradas.",
+    "castNames": [
+      "Graciela Borges",
+      "Mercedes Morán",
+      "Martín Adjemián"
+    ],
     "poster": "https://i.ytimg.com/vi/r0h-ndcCV6Y/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/r0h-ndcCV6Y/hqdefault.jpg"
@@ -28380,8 +28478,11 @@ const FILMS=[
     "director": "Enrique Carreras",
     "genre": "Cine argentino, Comedia, Musical, Cine clásico",
     "duration": 92,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un cantante consagrado vuelve al barrio donde creció y se reencuentra con los amigos y los recuerdos de su juventud.",
+    "castNames": [
+      "Palito Ortega",
+      "Amalia Bernabé"
+    ],
     "poster": "https://i.ytimg.com/vi/APx1BGhNYCI/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/APx1BGhNYCI/hqdefault.jpg"
@@ -28404,8 +28505,10 @@ const FILMS=[
     "director": "Fernando E. Solanas",
     "genre": "Cine argentino, Drama, Cine clásico",
     "duration": 133,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un adolescente emprende un viaje por América Latina en busca de su padre, descubriendo las contradicciones políticas y sociales del continente.",
+    "castNames": [
+      "Walter Quiroz"
+    ],
     "poster": "https://i.ytimg.com/vi/jEOJQmK1hzs/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/jEOJQmK1hzs/hqdefault.jpg"
@@ -28428,7 +28531,7 @@ const FILMS=[
     "director": "Alberto Fischerman",
     "genre": "Cine argentino, Comedia, Fantasía, Cine clásico",
     "duration": 80,
-    "synopsis": "",
+    "synopsis": "Un empleado sometido a una vida rutinaria descubre que ciertas puertas le permiten escapar hacia mundos imaginarios donde puede realizar sus deseos.",
     "castNames": [],
     "poster": "https://i.ytimg.com/vi/7pVPkeOSPkc/hqdefault.jpg",
     "posterFallbacks": [
@@ -28452,8 +28555,11 @@ const FILMS=[
     "director": "Enrique Carreras",
     "genre": "Cine argentino, Comedia, Musical, Cine clásico",
     "duration": 78,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un joven de vida bohemia se enamora de una muchacha perteneciente a una familia acomodada.",
+    "castNames": [
+      "Palito Ortega",
+      "Evangelina Salazar"
+    ],
     "poster": "https://i.ytimg.com/vi/np1j2p9RAoU/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/np1j2p9RAoU/hqdefault.jpg"
@@ -28480,8 +28586,12 @@ const FILMS=[
     "director": "Daniel Tinayre",
     "genre": "Cine argentino, Comedia, Cine clásico",
     "duration": 101,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un grupo de parejas queda aislado en un hotel alojamiento por una cuarentena sanitaria, situación que obliga a enfrentar secretos y malentendidos.",
+    "castNames": [
+      "Mirtha Legrand",
+      "Arturo García Buhr",
+      "Luis Sandrini"
+    ],
     "poster": "https://i.ytimg.com/vi/vD8wlmbxQgA/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/vD8wlmbxQgA/hqdefault.jpg"
@@ -28507,8 +28617,11 @@ const FILMS=[
     "director": "Armando Bó",
     "genre": "Cine argentino, Drama, Cine clásico",
     "duration": 85,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un hacendado conoce a Laura a orillas del Nahuel Huapi y se ve arrastrado a una relación apasionada y conflictiva.",
+    "castNames": [
+      "Isabel Sarli",
+      "Armando Bó"
+    ],
     "poster": "https://i.ytimg.com/vi/576FE4O4vXY/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/576FE4O4vXY/hqdefault.jpg"
@@ -28531,8 +28644,11 @@ const FILMS=[
     "director": "Armando Bó",
     "genre": "Cine argentino, Drama, Cine clásico",
     "duration": 89,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Una trabajadora de un frigorífico enfrenta la violencia y el abuso de quienes intentan someterla.",
+    "castNames": [
+      "Isabel Sarli",
+      "Víctor Bó"
+    ],
     "poster": "https://i.ytimg.com/vi/Trt70-nfOlY/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/Trt70-nfOlY/hqdefault.jpg"
@@ -28555,8 +28671,10 @@ const FILMS=[
     "director": "Enrique Carreras",
     "genre": "Cine argentino, Comedia, Musical, Cine clásico",
     "duration": 79,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un joven de una familia acomodada abandona su hogar para perseguir su vocación artística.",
+    "castNames": [
+      "Palito Ortega"
+    ],
     "poster": "https://i.ytimg.com/vi/-6yAqY4NX5c/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/-6yAqY4NX5c/hqdefault.jpg"
@@ -28586,8 +28704,12 @@ const FILMS=[
     "director": "Leonardo Favio",
     "genre": "Cine argentino, Drama, Romance, Cine clásico",
     "duration": 59,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Aniceto, un humilde criador de gallos de pelea, se enamora de Francisca, pero la aparición de otra mujer altera su relación y precipita la tragedia.",
+    "castNames": [
+      "Federico Luppi",
+      "Elsa Daniel",
+      "María Vaner"
+    ],
     "poster": "https://i.ytimg.com/vi/FD1_uswa87w/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/FD1_uswa87w/hqdefault.jpg"
@@ -28609,9 +28731,14 @@ const FILMS=[
     "original": "Humo de marihuana",
     "director": "Lucas Demare",
     "genre": "Cine argentino, Drama, Policial, Cine clásico",
-    "duration": 101,
-    "synopsis": "",
-    "castNames": [],
+    "duration": 105,
+    "synopsis": "Un médico investiga la muerte de su esposa y se adentra en el ambiente del tráfico de drogas, donde descubre una red de intereses y violencia.",
+    "castNames": [
+      "Carlos Estrada",
+      "Marcela López Rey",
+      "Thelma Biral",
+      "Sergio Renán"
+    ],
     "poster": "https://i.ytimg.com/vi/kv964v7PTvU/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/kv964v7PTvU/hqdefault.jpg"
@@ -28634,8 +28761,12 @@ const FILMS=[
     "director": "Demián Rugna",
     "genre": "Cine argentino, Terror",
     "duration": 100,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Dos hermanos descubren una amenaza sobrenatural en una zona rural y tratan de proteger a sus familias mientras el mal se propaga.",
+    "castNames": [
+      "Ezequiel Rodríguez",
+      "Demián Salomón",
+      "Silvina Sabater"
+    ],
     "poster": "https://i.ytimg.com/vi/rWxycK0XxRI/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/rWxycK0XxRI/hqdefault.jpg"
@@ -28658,8 +28789,12 @@ const FILMS=[
     "director": "Sebastián Borensztein",
     "genre": "Cine argentino, Comedia, Drama",
     "duration": 94,
-    "synopsis": "",
-    "castNames": [],
+    "synopsis": "Un ferretero solitario de Buenos Aires acoge a un joven chino que no habla español y cuya llegada trastorna por completo su rutina.",
+    "castNames": [
+      "Ricardo Darín",
+      "Ignacio Huang",
+      "Muriel Santa Ana"
+    ],
     "poster": "https://i.ytimg.com/vi/lRvH-DCugOw/hqdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/lRvH-DCugOw/hqdefault.jpg"
@@ -28681,10 +28816,15 @@ const FILMS=[
     "original": "El profesor hippie",
     "director": "Fernando Ayala",
     "genre": "Cine argentino, Comedia, Musical, Cine clásico",
-    "duration": 94,
-    "synopsis": "",
-    "castNames": [],
-    "poster": "https://i.ytimg.com/vi/NyabEfPmmAk/hqdefault.jpg",
+    "duration": 99,
+    "synopsis": "Un profesor de ideas renovadoras desafía las normas de su colegio para defender el derecho de sus alumnos a organizar un festival artístico.",
+    "castNames": [
+      "Luis Sandrini",
+      "Homero Cárpena",
+      "Roberto Escalada",
+      "Soledad Silveyra"
+    ],
+    "poster": "https://img.cinenacional.com/insecure/rs:fill:1920::1/g:sm/q:78/plain/local:%2F%2F%2Fcinenacional%2Fposters%2F1611%2Fposter.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/NyabEfPmmAk/hqdefault.jpg"
     ],
@@ -28696,7 +28836,8 @@ const FILMS=[
     "channel": false,
     "order": 0,
     "playerCover": true,
-    "published": true
+    "published": true,
+    "posterSource": "https://cinenacional.com/pelicula/el-profesor-hippie"
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
