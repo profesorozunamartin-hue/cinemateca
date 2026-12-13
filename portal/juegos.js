@@ -39,13 +39,12 @@ let listingLimit=listPageSize,resizeObserver=null,listObserver=null;
 const reduceGameMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let coverObserver=null,gameRevealObserver=null;
 // Local optimized WebP copies are optional: original verified covers remain the fallback.
-let gameArtManifest=Object.create(null),artManifestRequest;
+let gameArtManifest=Object.create(null),gameArtHD=Object.create(null),artManifestRequest;
 function readGameArtManifest(){
  if(artManifestRequest)return artManifestRequest;
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),1500);
- artManifestRequest=fetch('/game-art/manifest.json',{signal:controller.signal,cache:'default'}).then(r=>r.ok?r.json():null).then(data=>{
-  if(data&&typeof data==='object'&&!Array.isArray(data))gameArtManifest=data;
- }).catch(()=>{}).finally(()=>clearTimeout(timer));
+ const read=path=>fetch(path,{signal:controller.signal,cache:'default'}).then(r=>r.ok?r.json():null).then(data=>data&&typeof data==='object'&&!Array.isArray(data)?data:Object.create(null)).catch(()=>Object.create(null));
+ artManifestRequest=Promise.all([read('/game-art/manifest.json'),read('/game-art/hd-manifest.json')]).then(([standard,hd])=>{gameArtManifest=standard;gameArtHD=hd}).finally(()=>clearTimeout(timer));
  return artManifestRequest;
 }
 const coverQueue=[];let coverActive=0,coverFrame=0;
@@ -66,20 +65,24 @@ function runCoverQueue(){
   const selected=width*Math.min(devicePixelRatio||1,2)>320?'640':'320';
   const file=gameArtManifest[original]?.[selected];
   const local=typeof file==='string'&&/^[a-f0-9]{24}-(320|640)\.webp$/.test(file)?'/game-art/'+file:null;
-  let fallback=!local,finished=false,timer=0;
+  const hd=gameArtHD[original],target=width*Math.min(devicePixelRatio||1,3);
+  const hdSize=target<=480?'480':target<=960?'960':'1440';
+  const hdFile=hd?.[hdSize];
+  const hdLocal=typeof hdFile==='string'&&/^[a-f0-9]{24}-hd(480|960|1440)\.webp$/.test(hdFile)?'/game-art/'+hdFile:null;
+  const choices=[...new Set([hdLocal,local,original].filter(Boolean))];let cursor=0,finished=false,timer=0;
   function finish(ok){
    if(finished)return;finished=true;clearTimeout(timer);img.onload=img.onerror=null;
    if(ok)img.classList.add('cm-game-art-ready');else img.remove();
    coverActive--;scheduleCoverQueue();
   }
   function fail(){
-   clearTimeout(timer);if(!fallback&&poster.isConnected){fallback=true;start(original)}else finish(false)
+   clearTimeout(timer);if(poster.isConnected&&++cursor<choices.length)start(choices[cursor]);else finish(false)
   }
   function start(src){
    timer=setTimeout(fail,16000);img.src=src;
    if(img.complete&&img.naturalWidth)finish(true)
   }
-  img.onload=()=>finish(true);img.onerror=fail;poster.append(img);start(local||original);
+  img.onload=()=>finish(true);img.onerror=fail;poster.append(img);start(choices[0]);
  }
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleCoverQueue()});
