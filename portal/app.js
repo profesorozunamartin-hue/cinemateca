@@ -33,6 +33,7 @@ function nextContinuityFilm(m){
 }
 function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const screen=$('screen'),n=el(p.type);n.title=m.title;
+ window.CineMATEBack?.enter('movie-play',()=>{window.CineMATEContinuity?.reset(screen);screen.replaceChildren(makePlayerCover(m,p,offset));});
  let readyTimer,holdTimer,removeTimer,started=false,watcher=null;
  const cancel=()=>{clearTimeout(readyTimer);clearTimeout(holdTimer);clearTimeout(removeTimer);watcher?.disconnect();watcher=null};
  const clickedAt=Date.now();
@@ -1154,7 +1155,8 @@ async function init(retry=false){
  }finally{hideStartup()}
 }
 $('retry').onclick=()=>init(true);
-$('close').onclick=()=>{if(history.state?.cmSearchReturn){history.back();return}restoreCatalog();$('cartelera').scrollIntoView()};
+function screenHasMoviePlayback(){return Boolean($('screen').querySelector(':scope > iframe,:scope > video'))}
+$('close').onclick=()=>{if(screenHasMoviePlayback()){window.CineMATEBack?.leave('movie-play');const m=detailMovie,p=m&&player(m);if(p){window.CineMATEContinuity?.reset($('screen'));$('screen').replaceChildren(makePlayerCover(m,p,0));return}}if(history.state?.cmSearchReturn){history.back();return}restoreCatalog();$('cartelera').scrollIntoView()};
 $('shareFilm').onclick=shareCurrentFilm;
 window.addEventListener('popstate',syncRoute);
 // A single sticky shell reserves the full original header height. Its visible
