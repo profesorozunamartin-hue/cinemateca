@@ -31,5 +31,5 @@ jobs:
             echo "::error::El endpoint no tiene el formato esperado."
             exit 1
           fi
-          aws --endpoint-url "${R2_ENDPOINT%/}" s3api list-objects-v2 --bucket cinemaretro --max-keys 1 --no-paginate --query KeyCount --output text >/dev/null
-          echo "Conexión R2 correcta: acceso de lectura al bucket cinemaretro verificado."
+          aws --endpoint-url "${R2_ENDPOINT%/}" s3api list-objects-v2 --bucket cinemateretro --max-keys 1 --no-paginate --query KeyCount --output text >/dev/null
+          echo "Conexión R2 correcta: acceso de lectura al bucket cinemateretro verificado."
