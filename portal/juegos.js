@@ -49,11 +49,37 @@ function shelfFor(name,list){
  all.href=categoryUrl(name);actions.append(all);header.append(heading,actions);section.append(header);
  const frame=text('div','','shelf-frame'),rail=text('div','','films shelf-rail'),prev=text('button','‹','shelf-arrow shelf-prev'),next=text('button','›','shelf-arrow shelf-next');
  rail.tabIndex=0;rail.setAttribute('aria-label',name);prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+name);next.setAttribute('aria-label','Siguiente: '+name);
- const arrows=()=>{prev.hidden=rail.scrollLeft<=2;next.hidden=rail.scrollWidth-rail.clientWidth-rail.scrollLeft<=2};
- const shift=d=>window.CineMATESlideShelf?window.CineMATESlideShelf(rail,d*rail.clientWidth):rail.scrollBy({left:d*rail.clientWidth,behavior:'smooth'});
- prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',arrows,{passive:true});
+ // Progressive horizontal browsing: append new cards before reaching the end.
+ const batch=12;
+ let loaded=0,arrowFrame=0;
+ function appendBatch(){
+  const end=Math.min(loaded+batch,list.length);
+  if(end<=loaded)return;
+  const fragment=document.createDocumentFragment();
+  for(let i=loaded;i<end;i++)fragment.append(cardFor(list[i]));
+  rail.append(fragment);loaded=end;
+ }
+ function prepareAhead(){
+  if(!rail.clientWidth)return;
+  const remaining=rail.scrollWidth-rail.clientWidth-rail.scrollLeft;
+  if(loaded<list.length&&remaining<=rail.clientWidth*2)appendBatch();
+ }
+ const arrows=()=>{
+  if(!rail.clientWidth)return;
+  prepareAhead();
+  prev.hidden=rail.scrollLeft<=2;
+  next.hidden=loaded>=list.length&&rail.scrollWidth-rail.clientWidth-rail.scrollLeft<=2;
+ };
+ const shift=d=>{
+  if(d>0)prepareAhead();
+  if(window.CineMATESlideShelf)window.CineMATESlideShelf(rail,d*rail.clientWidth);
+  else rail.scrollBy({left:d*rail.clientWidth,behavior:'smooth'});
+ };
+ prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);
+ rail.addEventListener('scroll',()=>{if(!arrowFrame)arrowFrame=requestAnimationFrame(()=>{arrowFrame=0;if(rail.isConnected)arrows()})},{passive:true});
  rail.addEventListener('keydown',e=>{if(e.target===rail&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}});
- for(const game of list.slice(0,12))rail.append(cardFor(game));
+ next.addEventListener('pointerenter',prepareAhead,{passive:true});
+ appendBatch();
  frame.append(rail,prev,next);section.append(frame);grid.append(section);requestAnimationFrame(arrows);resizeObserver?.observe(rail);
 }
 function render(){
