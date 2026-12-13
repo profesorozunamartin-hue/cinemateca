@@ -165,6 +165,37 @@ function remainingPoster(core,title){
  const best=matches.slice().sort((a,b)=>score(b)-score(a)||a.file.localeCompare(b.file))[0];
  return 'https://raw.githubusercontent.com/libretro-thumbnails/'+fightingCoverRepos[core]+'/master/Named_Boxarts/'+encodeURIComponent(best.file);
 }
+// Curated corrections for the fighting covers reported missing on mobile.
+// Use the actual console's cover; unofficial hacks use the original game's artwork.
+const curatedFightingCovers={"snes":["Battletoads-Double Dragon (USA).png","George Foreman's KO Boxing (USA) (Rev 1).png","Mortal Kombat (USA).png","Mortal Kombat II (USA) (Rev 1).png","Ranma 1-2 - Chounai Gekitou Hen (Japan).png","Ranma 1-2 - Bakuretsu Rantou Hen (Japan).png","Ranma 1-2 - Chougi Ranbu Hen (Japan).png","Spider-Man - Venom - Maximum Carnage (USA).png","Venom - Spider-Man - Separation Anxiety (USA).png","Street Fighter II (USA).png","Super Street Fighter II (USA).png"],"segaMD":["Battletoads-Double Dragon (USA).png","George Foreman's KO Boxing (USA).png","Mortal Kombat (World).png","Mortal Kombat II (World).png","Spider-Man - Venom - Maximum Carnage (World).png","Venom - Spider-Man - Separation Anxiety (USA, Europe).png","Street Fighter II' - Special Champion Edition (USA).png","Super Street Fighter II (USA).png"]};
+function curatedFightingPoster(core,title,filename){
+ const files=curatedFightingCovers[core];if(!files)return '';
+ const clean=value=>fightingNormalize(String(value||'').replace(/\.(?:sfc|smc|md|gen|smd)$/i,'')).replace(/\b(?:version|rev|v)\s*\d+(?:\.\d+)*\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const keys=[clean(filename),clean(title)].filter(Boolean);
+ let file='';
+ for(const key of keys){
+  if(/^battletoads (?:and )?double dragon\b/.test(key))file=files[0];
+  else if(/^george foreman s ko boxing\b/.test(key))file=files[1];
+  else if(/^mortal kombat (?:ii|2)$/.test(key))file=files[3];
+  else if(/^mortal kombat$/.test(key))file=files[2];
+  else if(core==='snes'&&/^ranma (?:nibun ?no ?ichi|nibunnoichi|1 2)\b/.test(key)){
+   if(/akanekodan|treasure|ougi|hard battle/.test(key))continue;
+   if(/bakuretsu/.test(key))file=files[5];
+   else if(/chougi/.test(key))file=files[6];
+   else if(/chounai|^ranma nibunnoichi$/.test(key))file=files[4];
+  }
+  else if(/^(?:spider man.*venom|venom.*spider man)\b/.test(key)){
+   if(/separation anxiety/.test(key))file=files[core==='snes'?8:5];
+   else if(/maximum carnage/.test(key))file=files[core==='snes'?7:4];
+  }
+  else if(/^super street fighter (?:ii|2)(?: the(?: new(?: challengers)?)?| fight again)?$/.test(key))file=files[core==='snes'?10:7];
+  else if(/^street fighter (?:ii|2) fight again$/.test(key)&&core==='snes')file=files[10];
+  else if(/^street fighter (?:5|v)$/.test(key)&&core==='snes')file=files[9];
+  else if(/^street fighter (?:ii|2) the new(?: generation| moves(?: edition)?)?$/.test(key)&&core==='snes')file=files[9];
+  if(file)break;
+ }
+ return file?'https://raw.githubusercontent.com/libretro-thumbnails/'+fightingCoverRepos[core]+'/master/Named_Boxarts/'+encodeURIComponent(file):'';
+}
 function curateNES(rows){
  const used=new Set();
  return rows.filter(g=>{
@@ -187,7 +218,7 @@ export async function onRequestGet({request,env}){
    const games=rows.map(g=>{
     const core=g.key.split('/')[1],ext=g.key.split('.').pop();
     const filename=typeof g.filename==='string'?g.filename.split(/[\\/]/).pop():g.title+'.'+ext;
-    const poster=core==='nes'&&Object.hasOwn(nesCovers,g.title)?nesCoverBase+encodeURIComponent(nesCovers[g.title]):fightingPoster(core,g.title)||remainingPoster(core,g.title);
+    const poster=core==='nes'&&Object.hasOwn(nesCovers,g.title)?nesCoverBase+encodeURIComponent(nesCovers[g.title]):curatedFightingPoster(core,g.title,filename)||fightingPoster(core,g.title)||remainingPoster(core,g.title)||fightingPoster(core,filename.replace(/\.[^.]+$/,''))||remainingPoster(core,filename.replace(/\.[^.]+$/,''));
     return {id:g.id,title:g.title,core,system:systems[core],genre:'Retro',filename,...(poster?{poster}:{}),url:'/api/retro?rom='+encodeURIComponent(g.key),...(core==='neogeo'&&hasBios?{biosUrl:'/api/retro?rom=bios%2Fneogeo.zip'}:{})};
    });
    return new Response(JSON.stringify({games}),{headers:{...headers,'Cache-Control':'private, max-age=60','Content-Type':'application/json; charset=utf-8'}});
