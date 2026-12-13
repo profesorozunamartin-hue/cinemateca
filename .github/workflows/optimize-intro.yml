@@ -1,0 +1,48 @@
+name: Compress CineMATE intro
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/optimize-intro.yml']
+permissions:
+  contents: write
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Compress and validate
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=portal/cinemate-intro.mp4
+          tmp=/tmp/cinemate-intro.mp4
+          ffmpeg -hide_banner -loglevel error -y -i "$src" -map 0:v:0 -map '0:a?' -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -c:a copy -movflags +faststart "$tmp"
+          ffmpeg -v error -xerror -i "$tmp" -f null -
+          python - "$src" "$tmp" <<'PY'
+          import json, subprocess, sys, os
+          def probe(p):
+              return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',p]))
+          a,b=map(probe,sys.argv[1:])
+          av,bv=([s for s in x['streams'] if s['codec_type']=='video'][0] for x in (a,b))
+          for k in ('width','height','avg_frame_rate'):
+              assert av[k]==bv[k], k
+          assert abs(float(a['format']['duration'])-float(b['format']['duration']))<0.05
+          assert [s['codec_name'] for s in a['streams'] if s['codec_type']=='audio']==[s['codec_name'] for s in b['streams'] if s['codec_type']=='audio']
+          old,new=map(os.path.getsize,sys.argv[1:])
+          print(f'Original: {old} bytes; compressed: {new} bytes; savings: {100*(1-new/old):.1f}%')
+          assert new<old, 'No size improvement; original preserved'
+          PY
+          mv "$tmp" "$src"
+      - name: Publish compressed intro
+        run: |
+          git config user.name "CineMATE catalog"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portal/cinemate-intro.mp4
+          git diff --cached --quiet && exit 0
+          git commit -m "Compress intro video without changing playback"
+          git pull --rebase origin main
+          git push origin HEAD:main
