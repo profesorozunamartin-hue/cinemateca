@@ -85,7 +85,7 @@
   f.button.textContent=on?'Salir de pantalla completa':'⛶ Pantalla completa';f.button.setAttribute('aria-pressed',String(on));
   if(on&&!screen.contains(f.exit))screen.append(f.exit);if(!on)f.exit.remove();if(changed)mobileFullChanged(screen,on);else if(on&&nativeFull()===screen)requestLandscape(screen);
  }
- function theater(screen,on){screen.classList.toggle('cm-pilot-theater',on);document.documentElement.classList.toggle('cm-continuity-theater-open',on);fullSync(screen)}
+ function theater(screen,on){if(on)window.CineMATEBack?.enter('theater',()=>theater(screen,false));else window.CineMATEBack?.leave('theater');screen.classList.toggle('cm-pilot-theater',on);document.documentElement.classList.toggle('cm-continuity-theater-open',on);fullSync(screen)}
  async function toggleFull(screen){
   const entry=full.get(screen);if(!entry||entry.pending||!screen.isConnected)return;
   entry.pending=true;
@@ -495,7 +495,7 @@
   ownTools=!t;
   if(!t){t=document.createElement('div');t.className='cm-pilot-tools';screen.after(t)}
   tools=t;t.classList.add('cm-view-collection-tools');
-  back=document.createElement('button');back.type='button';back.className='cm-view-back';back.textContent='Volver';back.onclick=()=>{window.CineMATEContinuity?.reset(screen);screen.replaceChildren();screen.hidden=true;clean()};
+  back=document.createElement('button');back.type='button';back.className='cm-view-back';back.textContent='Volver';back.onclick=()=>{window.CineMATEBack?.leave('collection-play');window.CineMATEContinuity?.reset(screen);screen.replaceChildren();screen.hidden=true;clean()};
   brand=document.createElement('div');brand.className='cm-view-brand';
   const logo=document.createElement('img');logo.src='/mate-transparent-icon.webp';logo.alt='';logo.draggable=false;
   const word=document.createElement('strong');word.append('Cine');const gold=document.createElement('b');gold.textContent='MATE';word.append(gold);
