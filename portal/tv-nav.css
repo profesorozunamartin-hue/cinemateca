@@ -34,3 +34,34 @@
 /* Only navigation spacing: preserve masthead, logo, type and animation. */
 @media(min-width:1151px){.cinema .masthead .header-menu{column-gap:clamp(8px,.75vw,14px)}}
 .cinema .header-menu .cm-account-link{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.cinema .header-menu .cm-account-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Mobile dropdowns: keep panels inside the navigation's usable width. */
+@media(max-width:800px){
+ .cinema .masthead .header-menu{position:relative;overflow:visible}
+ .cinema .masthead .header-menu .genre-menu{position:static}
+ .cinema .masthead .header-menu .genre-menu>.genre-menu-panel,
+ .cinema .masthead .header-menu .collection-menu:last-of-type>.genre-menu-panel,
+ .cinema .masthead .header-menu #cmMenu-documentales.collection-menu-panel{
+   position:absolute;
+   top:calc(100% + 8px);
+   left:50%;
+   right:auto;
+   transform:translateX(-50%);
+   box-sizing:border-box;
+   width:min(280px,100%,calc(100vw - 32px));
+   min-width:0;
+   max-width:100%;
+   max-height:min(55vh,55dvh);
+   overflow-x:hidden;
+   overflow-y:auto;
+   overscroll-behavior:contain;
+   white-space:normal;
+   z-index:20;
+ }
+ .cinema .masthead .header-menu .genre-menu-panel .genre-choice{
+   min-width:0;
+   max-width:100%;
+   white-space:normal;
+   overflow-wrap:anywhere;
+ }
+}
