@@ -35,12 +35,12 @@ const pageCategory=({'Peleas':'Luchas','Peleas callejeras':'Luchas','Acción y d
 const categoryUrl=name=>'/juegos.html'+(name?'?grupo='+encodeURIComponent(name):'');
 const categoryHeading=$('gameCatalogTitle'),back=$('gameCatalogBack');
 const listPageSize=24;
-let listingLimit=listPageSize,resizeObserver=null;
+let listingLimit=listPageSize,resizeObserver=null,listObserver=null;
 function cardFor(g){
  const title=titleOf(g),card=text('article','','film'),poster=text('div','','poster game-poster'),details=text('div','','details');
  poster.setAttribute('role','button');poster.tabIndex=0;poster.setAttribute('aria-label','Jugar: '+title);
  const fallback=text('div','','game-cover-fallback'),mate=document.createElement('img');mate.src='/mate-transparent-icon.webp';mate.alt='';mate.loading='lazy';mate.decoding='async';fallback.append(mate);poster.append(fallback);
- if(typeof g.poster==='string'&&g.poster){const img=document.createElement('img');img.className='game-cover-art';img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.remove();img.src=g.poster;poster.append(img)}
+ if(typeof g.poster==='string'&&g.poster){const img=document.createElement('img');img.className='game-cover-art';img.alt='';img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.onerror=()=>img.remove();img.src=g.poster;poster.append(img)}
  const go=()=>play(g);poster.onclick=go;poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
  details.append(text('h3',title));card.append(poster,details);return card;
 }
@@ -51,7 +51,7 @@ function shelfFor(name,list){
  const frame=text('div','','shelf-frame'),rail=text('div','','films shelf-rail'),prev=text('button','‹','shelf-arrow shelf-prev'),next=text('button','›','shelf-arrow shelf-next');
  rail.tabIndex=0;rail.setAttribute('aria-label',name);prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+name);next.setAttribute('aria-label','Siguiente: '+name);
  // Progressive horizontal browsing: append new cards before reaching the end.
- const batch=12;
+ const batch=8;
  let loaded=0,arrowFrame=0;
  function appendBatch(){
   const end=Math.min(loaded+batch,list.length);
@@ -63,7 +63,7 @@ function shelfFor(name,list){
  function prepareAhead(){
   if(!rail.clientWidth)return;
   const remaining=rail.scrollWidth-rail.clientWidth-rail.scrollLeft;
-  if(loaded<list.length&&remaining<=rail.clientWidth*2)appendBatch();
+  if(loaded<list.length&&remaining<=rail.clientWidth*0.75)appendBatch();
  }
  const arrows=()=>{
   if(!rail.clientWidth)return;
@@ -86,13 +86,19 @@ function shelfFor(name,list){
 function render(){
  const term=normalize($('gameSearch').value.trim());
  const filtered=games.filter(g=>(!pageCategory||g.category===pageCategory)&&(!term||g.searchText.includes(term)));
- resizeObserver?.disconnect();resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
+ listObserver?.disconnect();listObserver=null;resizeObserver?.disconnect();resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
  grid.replaceChildren();categoryHeading.textContent=pageCategory||'Juegos';back.hidden=!pageCategory;
  grid.className=pageCategory||term?'films':'catalog-shelves';
  if(!filtered.length){if(games.length)grid.append(text('p','No se encontraron juegos.','muted'));return}
  if(pageCategory||term){
   for(const g of filtered.slice(0,listingLimit))grid.append(cardFor(g));
-  if(filtered.length>listingLimit){const tail=text('div','','game-discovery-tail'),more=text('button','Seguir explorando','shelf-all');more.type='button';more.onclick=()=>{const end=Math.min(listingLimit+listPageSize,filtered.length),frag=document.createDocumentFragment();for(const g of filtered.slice(listingLimit,end))frag.append(cardFor(g));grid.insertBefore(frag,tail);listingLimit=end;if(end>=filtered.length)tail.remove()};tail.append(more);grid.append(tail)}
+  if(filtered.length>listingLimit){
+   const tail=text('div','','game-discovery-tail');tail.setAttribute('aria-hidden','true');tail.style.cssText='grid-column:1/-1;height:1px;padding:0;pointer-events:none';
+   grid.append(tail);
+   const appendMore=()=>{if(!tail.isConnected)return;const end=Math.min(listingLimit+listPageSize,filtered.length),frag=document.createDocumentFragment();for(const g of filtered.slice(listingLimit,end))frag.append(cardFor(g));grid.insertBefore(frag,tail);listingLimit=end;if(end>=filtered.length){listObserver?.disconnect();tail.remove()}};
+   if('IntersectionObserver' in window){listObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){listObserver.unobserve(tail);appendMore();if(tail.isConnected)listObserver.observe(tail)}},{rootMargin:'600px 0px'});listObserver.observe(tail)}
+   else while(tail.isConnected)appendMore();
+  }
   return;
  }
  const groups=new Map();for(const g of filtered){const n=g.category;if(!groups.has(n))groups.set(n,[]);groups.get(n).push(g)}
