@@ -1,0 +1,118 @@
+name: CineMATE R2 - procesar archivos subidos
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cinemate-r2-import
+  cancel-in-progress: false
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      AWS_DEFAULT_REGION: auto
+      AWS_PAGER: ''
+    steps:
+      - name: Preparar herramientas
+        run: |
+          python -m pip install --quiet 'boto3>=1.35,<2'
+          command -v 7z >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y p7zip-full)
+      - name: Descomprimir, deduplicar e indexar en R2 privado
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,re,json,hashlib,tempfile,subprocess
+          from pathlib import Path, PurePosixPath
+          import boto3
+          from botocore.config import Config
+          endpoint=re.sub(r'\s+','',os.environ['R2_ENDPOINT']).rstrip('/')
+          endpoint=re.sub(r'/cinemateretro$','',endpoint)
+          if re.fullmatch(r'[a-fA-F0-9]{32}',endpoint): endpoint='https://'+endpoint+'.r2.cloudflarestorage.com'
+          elif not endpoint.startswith('https://'): endpoint='https://'+endpoint
+          if not re.fullmatch(r'https://[a-fA-F0-9]{32}(?:\.(?:eu|fedramp|us))?\.r2\.cloudflarestorage\.com',endpoint): raise SystemExit('Endpoint R2 no válido')
+          s3=boto3.client('s3',endpoint_url=endpoint,region_name='auto',config=Config(signature_version='s3v4',s3={'addressing_style':'path'}))
+          bucket='cinemateretro'
+          existing={}
+          for page in s3.get_paginator('list_objects_v2').paginate(Bucket=bucket):
+              existing.update({o['Key']:o['Size'] for o in page.get('Contents',[])})
+          used=sum(existing.values())
+          limit=8_000_000_000
+          extensions={'.nes':'nes','.sfc':'snes','.smc':'snes'}
+          manifest={}
+          catalog='catalog/games.json'
+          if catalog in existing:
+              old=json.loads(s3.get_object(Bucket=bucket,Key=catalog)['Body'].read())
+              manifest={o['id']:o for o in old.get('games',[]) if o.get('key') in existing}
+          added=0
+          def save():
+              payload=json.dumps({'games':sorted(manifest.values(),key=lambda o:o['title'].casefold())},ensure_ascii=False).encode()
+              if used+len(payload)>limit: raise SystemExit('Límite preventivo de almacenamiento alcanzado.')
+              s3.put_object(Bucket=bucket,Key=catalog,Body=payload,ContentType='application/json')
+          def register(name,data):
+              global used,added
+              ext=Path(name).suffix.lower()
+              if ext not in extensions or not 16<=len(data)<=32*1024*1024: return
+              if ext=='.nes' and data[:4]!=b'NES\x1a': return
+              digest=hashlib.sha256(data).hexdigest()
+              if digest in manifest: return
+              core=extensions[ext]
+              key='roms/'+core+'/'+digest+ext
+              if key not in existing:
+                  if used+len(data)+10_000_000>limit:
+                      save()
+                      raise SystemExit('Límite preventivo de 8 GB alcanzado.')
+                  s3.put_object(Bucket=bucket,Key=key,Body=data,ContentType='application/octet-stream')
+                  existing[key]=len(data)
+                  used+=len(data)
+                  added+=1
+              manifest[digest]={'id':digest,'title':Path(name).stem,'core':core,'key':key,'size':len(data)}
+          originals=[k for k in existing if not k.startswith(('roms/','catalog/')) and Path(k).suffix.lower() in extensions and existing[k]<=32*1024*1024]
+          for key in originals:
+              register(PurePosixPath(key).name,s3.get_object(Bucket=bucket,Key=key)['Body'].read())
+          save()
+          sources=[k for k in existing if k.startswith('entrada/') and not k.endswith('/') and re.search(r'\.(?:rar|zip|7z|\d{3})$',k,re.I)]
+          failed=0
+          with tempfile.TemporaryDirectory() as td:
+              root=Path(td)
+              src=root/'archives'
+              src.mkdir()
+              names={}
+              for key in sources:
+                  name=PurePosixPath(key).name
+                  if name in names:
+                      raise SystemExit('Hay archivos comprimidos con nombres repetidos en entrada.')
+                  names[name]=key
+                  s3.download_file(bucket,key,str(src/name))
+              for i,path in enumerate(sorted(src.iterdir()),1):
+                  m=re.search(r'\.part(\d+)\.rar$',path.name,re.I)
+                  if m and int(m.group(1))!=1: continue
+                  m=re.search(r'\.(\d{3})$',path.name)
+                  if m and int(m.group(1))!=1: continue
+                  with tempfile.TemporaryDirectory(dir=root) as dest:
+                      base=Path(dest)
+                      # Reject very large expanded archives before extraction.
+                      info=subprocess.run(['7z','l','-slt',str(path)],capture_output=True,text=True,errors='replace')
+                      total=sum(int(n) for n in re.findall(r'^Size = (\d+)\s*$',info.stdout,re.M))
+                      if info.returncode or total>12_000_000_000:
+                          failed+=1
+                          print(f'Archivo {i}: incompleto o excede el límite de extracción.')
+                          continue
+                      run=subprocess.run(['7z','x','-y','-bd','-bso0','-bse0','-o'+dest,str(path),'-ir!*.nes','-ir!*.smc','-ir!*.sfc','-ir!*.NES','-ir!*.SMC','-ir!*.SFC'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                      if run.returncode not in (0,1):
+                          failed+=1
+                          print(f'Archivo {i}: error al descomprimir; revisar que estén todos los volúmenes.')
+                          continue
+                      for file in base.rglob('*'):
+                          if file.is_symlink() or not file.is_file() or not file.resolve().is_relative_to(base.resolve()): continue
+                          if file.suffix.lower() not in extensions or file.stat().st_size>32*1024*1024: continue
+                          register(file.name,file.read_bytes())
+                      save()
+                      print(f'Archivo {i} procesado: {len(manifest)} ROM únicas.')
+          save()
+          print(f'ROM nuevas: {added}; total en catálogo: {len(manifest)}; archivos con errores: {failed}; bytes en almacenamiento: {used}.')
+          if failed or not manifest: raise SystemExit('Importación incompleta.')
+          PY
