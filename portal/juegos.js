@@ -8,7 +8,7 @@ const freeGames=[['pixel-viper','Pixel Viper','Acción','#136b55'],['thwaite','T
 const cores={nes:'fceumm',snes:'snes9x',segaMD:'genesis_plus_gx',neogeo:'fbneo',gba:'mgba'};
 const systems={nes:'Nintendo NES',snes:'Super Nintendo',segaMD:'Sega Mega Drive',neogeo:'Neo Geo',gba:'Game Boy Advance'};
 const extCore={nes:'nes',smc:'snes',sfc:'snes',md:'segaMD',gen:'segaMD',smd:'segaMD',gba:'gba',zip:'neogeo'};
-let games=[demo,...freeGames],selected=null,blobUrl=null,loadId=0,renderLimit=96,loadTimer=null;
+let games=[],selected=null,blobUrl=null,loadId=0,renderLimit=96,loadTimer=null;
 const text=(tag,value,cls)=>{const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node};
 const message=(value,error=false)=>{status.textContent=value;status.classList.toggle('game-error',error)};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
