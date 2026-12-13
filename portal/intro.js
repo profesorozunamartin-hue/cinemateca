@@ -40,6 +40,7 @@
   const sound=document.createElement('button');sound.type='button';sound.className='cm-intro-skip cm-intro-sound';sound.textContent='Activar sonido';sound.hidden=true;
   overlay.append(v,line,skip,sound);document.body.append(overlay);
   document.body.classList.add('cm-intro-active','cm-intro-shown');
+  document.documentElement.classList.remove('cm-intro-pending');
   let ended=false,started=false,hardTimer;
   const focus=document.activeElement;
   const end=animate=>{if(ended)return;ended=true;clearTimeout(startTimer);clearTimeout(hardTimer);v.pause();document.removeEventListener('keydown',escape,true);if(animate&&(isDesktop||!reduced())){overlay.classList.add('cm-collapse');const fadeAt=isDesktop?740:450;setTimeout(()=>overlay.classList.add('cm-out'),fadeAt);setTimeout(remove,isDesktop?1080:800)}else remove()};
@@ -59,4 +60,5 @@
  const nav=performance.getEntriesByType('navigation')[0];
  let internal=false;try{const ref=new URL(document.referrer);internal=ref.origin===location.origin&& !['/','/index.html'].includes(ref.pathname)}catch{}
  if(home()&&nav?.type!=='back_forward'&&(!internal||nav?.type==='reload'))play(false);
+ else document.documentElement.classList.remove('cm-intro-pending');
 })();
