@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
-const $=id=>document.getElementById(id),grid=$('gameGrid'),screen=$('gameScreen'),status=$('gameStatus');
+const $=id=>document.getElementById(id),grid=$('grid'),screen=$('gameScreen'),status=$('gameStatus');
 // Keep the fixed player outside layout containers that may clip it.
 document.body.append($('gamePlayer'));
 const demo={id:'lj65',title:'LJ65',system:'Nintendo NES',core:'nes',genre:'Puzzle',urls:['https://raw.githubusercontent.com/bfirsh/jsnes/main/roms/lj65/lj65.nes','https://cdn.jsdelivr.net/gh/bfirsh/jsnes@main/roms/lj65/lj65.nes']};
@@ -27,52 +27,49 @@ function cover(g){
 }
 
 // Recognizable series and explicit genre terms; unknown titles are not guessed.
+
 const {normalize,genreOf,categoryOf,categoryOrder}=window.CineMATERetroCategories;
-const categoryLimits=new Map();
-const categorySelect=$('gameCategory');
-let requestedCategory=new URLSearchParams(location.search).get('grupo')||'';
+const titleOf=g=>g.title.replace(/\s*\[[^\]]*\]/g,'').replace(/\s*\((?:[^)]*(?:USA|Europe|Japan|World|Brazil|Spain|France|Germany|Rev|PRG|En,|Beta|Proto)|[UEJWFSGI]|JU|JUE|UE|JE|[A-Z]{2})[^)]*\)/gi,'').replace(/_/g,' ').trim()||g.title;
+const pageCategory=new URLSearchParams(location.search).get('grupo')||'';
+const categoryUrl=name=>'/juegos.html'+(name?'?grupo='+encodeURIComponent(name):'');
+const categoryHeading=$('gameCatalogTitle'),back=$('gameCatalogBack');
+const listPageSize=24;
+let listingLimit=listPageSize,resizeObserver=null;
+function cardFor(g){
+ const title=titleOf(g),card=text('article','','film'),poster=text('div','','poster game-poster'),details=text('div','','details');
+ poster.setAttribute('role','button');poster.tabIndex=0;poster.setAttribute('aria-label','Jugar: '+title);
+ const fallback=text('div','','game-cover-fallback'),mate=document.createElement('img');mate.src='/mate-transparent-icon.webp';mate.alt='';mate.loading='lazy';mate.decoding='async';fallback.append(mate);poster.append(fallback);
+ if(typeof g.poster==='string'&&g.poster){const img=document.createElement('img');img.className='game-cover-art';img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.remove();img.src=g.poster;poster.append(img)}
+ const go=()=>play(g);poster.onclick=go;poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+ details.append(text('h3',title));card.append(poster,details);return card;
+}
+function shelfFor(name,list){
+ const section=text('section','','catalog-shelf'),header=text('div','','shelf-head'),heading=text('h3',name,'shelf-title'),actions=text('div','','shelf-actions'),all=text('a','Ver todos','shelf-all');
+ all.href=categoryUrl(name);actions.append(all);header.append(heading,actions);section.append(header);
+ const frame=text('div','','shelf-frame'),rail=text('div','','films shelf-rail'),prev=text('button','‹','shelf-arrow shelf-prev'),next=text('button','›','shelf-arrow shelf-next');
+ rail.tabIndex=0;rail.setAttribute('aria-label',name);prev.type=next.type='button';prev.setAttribute('aria-label','Anterior: '+name);next.setAttribute('aria-label','Siguiente: '+name);
+ const arrows=()=>{prev.hidden=rail.scrollLeft<=2;next.hidden=rail.scrollWidth-rail.clientWidth-rail.scrollLeft<=2};
+ const shift=d=>window.CineMATESlideShelf?window.CineMATESlideShelf(rail,d*rail.clientWidth):rail.scrollBy({left:d*rail.clientWidth,behavior:'smooth'});
+ prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);rail.addEventListener('scroll',arrows,{passive:true});
+ rail.addEventListener('keydown',e=>{if(e.target===rail&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}});
+ for(const game of list.slice(0,12))rail.append(cardFor(game));
+ frame.append(rail,prev,next);section.append(frame);grid.append(section);requestAnimationFrame(arrows);resizeObserver?.observe(rail);
+}
 function render(){
  const term=normalize($('gameSearch').value.trim());
- const groups=new Map();
- for(const g of games){const name=categoryOf(g);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(g)}
- const order=[...new Set([...categoryOrder,...groups.keys()])].filter(n=>groups.has(n));
- const previous=requestedCategory||categorySelect.value;
- categorySelect.replaceChildren(new Option('Todas las categorías',''),...order.map(n=>new Option(n+' ('+groups.get(n).length+')',n)));
- if(groups.has(previous)){categorySelect.value=previous;requestedCategory=''}
- const chosen=categorySelect.value;
- grid.replaceChildren();
- let found=0;
- for(const name of order){
-  if(chosen&&chosen!==name)continue;
-  const list=groups.get(name).filter(g=>normalize([g.title,g.system,genreOf(g),name].join(' ')).includes(term));
-  if(!list.length)continue;found+=list.length;
-  const section=text('section','','game-category');
-  const heading=text('h2',name,'game-category-title');
-  const header=text('div','','shelf-head');header.append(heading);
-  const count=text('span',list.length+' juegos','muted game-count');header.append(count);section.append(header);
-  const frame=text('div','','shelf-frame');
-  const shelf=text('div','','films shelf-rail');shelf.setAttribute('aria-label',name);shelf.tabIndex=0;
-  const prev=text('button','‹','shelf-arrow shelf-prev'),next=text('button','›','shelf-arrow shelf-next');
-  prev.type=next.type='button';prev.setAttribute('aria-label','Anteriores: '+name);next.setAttribute('aria-label','Siguientes: '+name);
-  const arrows=()=>{prev.hidden=shelf.scrollLeft<=2;next.hidden=shelf.scrollWidth-shelf.clientWidth-shelf.scrollLeft<=2};
-  const shift=d=>{if(window.CineMATESlideShelf)window.CineMATESlideShelf(shelf,d*shelf.clientWidth);else shelf.scrollBy({left:d*shelf.clientWidth,behavior:'smooth'})};
-  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);shelf.addEventListener('scroll',arrows,{passive:true});
-  shelf.addEventListener('keydown',e=>{if(e.target===shelf&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}});
-  frame.append(shelf,prev,next);section.append(frame);
-  const limit=categoryLimits.get(name)||(chosen||term?48:24);
-  for(const g of list.slice(0,limit)){
-   const card=text('article','','film'),poster=text('div','','poster game-poster'),details=text('div','','details');
-   poster.setAttribute('role','button');poster.tabIndex=0;poster.setAttribute('aria-label','Jugar: '+g.title);poster.append(text('span',g.title,'game-name'));
-   const img=document.createElement('img');img.src=cover(g);img.alt='';img.loading='lazy';img.decoding='async';poster.append(img);
-   const go=()=>play(g);poster.onclick=go;poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
-   details.append(text('h3',g.title));const button=text('button','Jugar');button.type='button';button.onclick=go;details.append(button);card.append(poster,details);shelf.append(card);
-  }
-  if(list.length>limit){const more=text('button','Mostrar '+Math.min(48,list.length-limit)+' juegos más','shelf-all');more.type='button';more.onclick=()=>{categoryLimits.set(name,limit+48);render()};section.append(more)}
-  grid.append(section);requestAnimationFrame(arrows);window.addEventListener('resize',arrows,{once:true});
+ const filtered=games.filter(g=>(!pageCategory||categoryOf(g)===pageCategory)&&normalize([titleOf(g),g.title,g.system,genreOf(g),categoryOf(g)].join(' ')).includes(term));
+ resizeObserver?.disconnect();resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const e of entries)e.target.dispatchEvent(new Event('scroll'))}):null;
+ grid.replaceChildren();categoryHeading.textContent=pageCategory||'Juegos';back.hidden=!pageCategory;
+ grid.className=pageCategory||term?'films':'catalog-shelves';
+ if(!filtered.length){if(games.length)grid.append(text('p','No se encontraron juegos.','muted'));return}
+ if(pageCategory||term){
+  for(const g of filtered.slice(0,listingLimit))grid.append(cardFor(g));
+  if(filtered.length>listingLimit){const tail=text('div','','game-discovery-tail'),more=text('button','Seguir explorando','shelf-all');more.type='button';more.onclick=()=>{const end=Math.min(listingLimit+listPageSize,filtered.length),frag=document.createDocumentFragment();for(const g of filtered.slice(listingLimit,end))frag.append(cardFor(g));grid.insertBefore(frag,tail);listingLimit=end;if(end>=filtered.length)tail.remove()};tail.append(more);grid.append(tail)}
+  return;
  }
- if(!found)grid.append(text('p','No se encontraron juegos.','muted'));
+ const groups=new Map();for(const g of filtered){const n=categoryOf(g);if(!groups.has(n))groups.set(n,[]);groups.get(n).push(g)}
+ for(const n of [...new Set([...categoryOrder,...groups.keys()])])if(groups.has(n))shelfFor(n,groups.get(n));
 }
-categorySelect.addEventListener('change',()=>{requestedCategory='';categoryLimits.clear();const url=new URL(location.href);if(categorySelect.value)url.searchParams.set('grupo',categorySelect.value);else url.searchParams.delete('grupo');history.replaceState(null,'',url.href);render()});
 function clean(){loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 async function play(g){
  clean();const id=loadId;selected=g;document.documentElement.classList.add('cm-game-open');document.body.classList.add('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gameTitle').textContent=g.title;$('gameCatalog').hidden=true;$('gamePlayer').hidden=false;window.scrollTo(0,0);message('Cargando juego…');
@@ -103,24 +100,18 @@ let hideTimer;
 function showControls(){if(!selected)return;const player=$('gamePlayer');player.classList.remove('cm-controls-hidden');clearTimeout(hideTimer);if(!matchMedia('(pointer:coarse)').matches)hideTimer=setTimeout(()=>{if(selected&&!player.querySelector('.game-heading :focus-visible,.game-tools :focus-visible'))player.classList.add('cm-controls-hidden')},6000)}
 $('gamePlayer').addEventListener('pointermove',showControls,{passive:true});$('gamePlayer').addEventListener('pointerdown',showControls,{passive:true});$('gamePlayer').addEventListener('focusin',showControls);
 document.addEventListener('fullscreenchange',showControls);
-$('gameSearch').addEventListener('input',()=>{categoryLimits.clear();render()});
-$('gameImport').onclick=()=>$('gameFiles').click();
-$('gameFiles').addEventListener('change',()=>{
- const known=new Set(games.filter(g=>g.file).map(g=>g.file.name+'|'+g.file.size));
- for(const file of $('gameFiles').files){const ext=file.name.split('.').pop().toLowerCase();if(!Object.hasOwn(extCore,ext))continue;const key=file.name+'|'+file.size;if(known.has(key))continue;known.add(key);games.push({id:'local-'+games.length,title:file.name.replace(/\.[^.]+$/,''),system:systems[extCore[ext]],core:extCore[ext],file})}
- $('gameFiles').value='';categoryLimits.clear();$('gameSearch').value='';render()
-});
+$('gameSearch').addEventListener('input',()=>{listingLimit=listPageSize;render()});
 const catalogStatus=document.createElement('p');
 catalogStatus.className='muted';
 catalogStatus.setAttribute('role','status');
 $('gameSearch').after(catalogStatus);
 const retry=document.createElement('button');
-retry.type='button';retry.className='shelf-all';retry.textContent='Reintentar cargar juegos';retry.hidden=true;
+retry.type='button';retry.className='shelf-all';retry.textContent='Reintentar';retry.hidden=true;
 catalogStatus.after(retry);
 let loadingCatalog=false;
 async function loadCatalog(){
  if(loadingCatalog)return;
- loadingCatalog=true;retry.hidden=true;catalogStatus.textContent='Cargando catálogo de juegos…';
+ loadingCatalog=true;retry.hidden=true;catalogStatus.hidden=false;catalogStatus.textContent='Cargando…';
  try{
   const res=await fetch('/api/retro',{credentials:'omit',cache:'no-store',headers:{Accept:'application/json'}});
   if(!res.ok)throw Error('HTTP '+res.status);
@@ -135,8 +126,8 @@ async function loadCatalog(){
    seen.add(g.id);games.push({...g,urls:[g.url]});
   }
   render();
-  catalogStatus.textContent=count.toLocaleString('es-AR')+' juegos de la colección · '+games.length.toLocaleString('es-AR')+' disponibles';
- }catch(e){catalogStatus.textContent='No se pudo cargar el catálogo ('+(e.message||'error de conexión')+').';retry.hidden=false}
+  catalogStatus.hidden=true;
+ }catch(e){catalogStatus.hidden=false;catalogStatus.textContent='No se pudo cargar el catálogo.';retry.hidden=false}
  finally{loadingCatalog=false}
 }
 retry.onclick=loadCatalog;

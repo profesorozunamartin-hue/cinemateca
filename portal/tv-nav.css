@@ -30,3 +30,7 @@
  .cinema .masthead .collection-menu:last-of-type .genre-menu-panel{left:auto;right:0;transform:none}
  .cinema .mobile-nav .cm-tv-link{white-space:nowrap;font-size:11px}
 }
+
+/* Only navigation spacing: preserve masthead, logo, type and animation. */
+@media(min-width:1151px){.cinema .masthead .header-menu{column-gap:clamp(8px,.75vw,14px)}}
+.cinema .header-menu .cm-account-link{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.cinema .header-menu .cm-account-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

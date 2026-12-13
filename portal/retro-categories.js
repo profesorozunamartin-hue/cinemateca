@@ -17,10 +17,10 @@ function genreOf(g){
  if(g.genre&&g.genre!=='Retro'&&g.genre!=='Otros')return g.genre;
  const title=normalize(g.title).replace(/\[[^\]]*\]|\([^)]*\)/g,' ').trim();
  for(const [genre,pattern] of genreRules)if(pattern.test(title))return genre;
- return 'Otros juegos · por clasificar';
+ return 'Más juegos';
 }
 const categoryOf=g=>g.file?'Mis juegos':g.core==='nes'?'Juegos clásicos':(systems[g.core]||g.system||'Otros juegos')+' · '+genreOf(g);
-const genreOrder=['Peleas','Peleas callejeras','Acción y disparos','Plataformas','Carreras','Deportes','Aventura','Rol y estrategia','Puzzle y juegos de mesa','Otros juegos · por clasificar'];
+const genreOrder=['Peleas','Peleas callejeras','Acción y disparos','Plataformas','Carreras','Deportes','Aventura','Rol y estrategia','Puzzle y juegos de mesa','Más juegos'];
 const categoryOrder=['Juegos clásicos',...['Super Nintendo','Sega Mega Drive','Neo Geo','Game Boy Advance'].flatMap(s=>genreOrder.map(g=>s+' · '+g)),'Mis juegos'];
 
 window.CineMATERetroCategories={normalize,genreOf,categoryOf,categoryOrder};
