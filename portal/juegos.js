@@ -123,7 +123,8 @@ padStyle.textContent=`
 #gamePlayer #gameTouch .cm-dpad svg{width:94%;height:94%;pointer-events:none}
 #gamePlayer #gameTouch .cm-dpad path{fill:rgba(255,255,255,var(--pad-alpha,.34));stroke:#ffffffc0;stroke-width:1.1}
 #gamePlayer #gameTouch .cm-dpad text{fill:#fff;font:700 15px system-ui;text-anchor:middle}
-#gamePlayer #gameTouch .cm-dpad.cm-held path{fill:#ffffff80}
+#gamePlayer #gameTouch .cm-dpad .cm-stick-ball{fill:rgba(255,255,255,var(--pad-alpha,.34));stroke:#ffffffc0;stroke-width:1.2}
+#gamePlayer #gameTouch .cm-dpad.cm-held .cm-stick-ball{fill:rgba(255,255,255,.62);stroke:#fff}
 #gamePlayer #gameTouch .cm-actions{position:absolute;right:max(22px,env(safe-area-inset-right));top:var(--pad-y,56%);transform:translateY(-50%) scale(var(--pad-scale,1));transform-origin:right center;display:grid;gap:7px;pointer-events:none;align-items:center}
 #gamePlayer #gameTouch .cm-actions.two{grid-template-columns:repeat(2,var(--pad-unit))}
 #gamePlayer #gameTouch .cm-actions.two .cm-pad-button:first-child{transform:translateY(12px)}
@@ -165,14 +166,18 @@ for(const [k,label,min,max] of [['size','Tamaño de los controles',75,130],['opa
 const nativeToggle=text('button','Usar controles originales');nativeToggle.type='button';padMenu.append(nativeToggle);
 function manager(){try{return screen.querySelector('iframe')?.contentWindow?.EJS_emulator?.gameManager}catch(_){return null}}
 function sendPad(next){const gm=manager();if(!gm||typeof gm.simulateInput!=='function')return;for(const n of heldInputs)if(!next.has(n))gm.simulateInput(0,n,0);for(const n of next)if(!heldInputs.has(n))gm.simulateInput(0,n,1);heldInputs=next}
-function refreshPad(){sendPad(new Set([...heldPointers.values()].flat()));for(const node of touchRoot.querySelectorAll('[data-pad-input]'))node.classList.toggle('cm-held',heldInputs.has(Number(node.dataset.padInput)));touchRoot.querySelector('.cm-dpad')?.classList.toggle('cm-held',[4,5,6,7].some(n=>heldInputs.has(n)))}
+function refreshPad(){sendPad(new Set([...heldPointers.values()].flat()));for(const node of touchRoot.querySelectorAll('[data-pad-input]'))node.classList.toggle('cm-held',heldInputs.has(Number(node.dataset.padInput)));const stick=touchRoot.querySelector('.cm-dpad');const moving=[4,5,6,7].some(n=>heldInputs.has(n));stick?.classList.toggle('cm-held',moving);if(!moving)stick?.querySelector('.cm-stick-knob')?.removeAttribute('transform')}
 function releasePad(){heldPointers.clear();refreshPad()}
 window.addEventListener('blur',releasePad);document.addEventListener('visibilitychange',()=>{if(document.hidden)releasePad()});
 function bindPad(node,resolve){let ids=new Set();node.addEventListener('pointerdown',e=>{if(!padActive)return;e.preventDefault();e.stopPropagation();ids.add(e.pointerId);node.setPointerCapture(e.pointerId);heldPointers.set(e.pointerId,resolve(e));refreshPad()});node.addEventListener('pointermove',e=>{if(!ids.has(e.pointerId)||!heldPointers.has(e.pointerId)||!padActive)return;e.preventDefault();heldPointers.set(e.pointerId,resolve(e));refreshPad()});const up=e=>{if(!ids.delete(e.pointerId))return;heldPointers.delete(e.pointerId);refreshPad()};for(const n of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(n,up);node.addEventListener('contextmenu',e=>e.preventDefault())}
 function padButton(label,input,cls=''){const b=text('button',label,'cm-pad-button '+cls);b.type='button';b.dataset.padInput=input;bindPad(b,e=>{if(e.type==='pointerdown'||!b.closest('.cm-actions'))return [input];const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cm-actions [data-pad-input]');return hit&&touchRoot.contains(hit)?[Number(hit.dataset.padInput)]:[]});return b}
 function buildPad(g){touchRoot.classList.add('cm-pad');touchRoot.replaceChildren();
- const d=text('div','','cm-dpad');d.setAttribute('aria-label','Cruceta de ocho direcciones');d.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 6H64V36H94V64H64V94H36V64H6V36H36Z"/><text x="50" y="25">▲</text><text x="50" y="86">▼</text><text x="18" y="55">◀</text><text x="82" y="55">▶</text><circle cx="50" cy="50" r="8" fill="#ffffff55"/></svg>';
- bindPad(d,e=>{const b=d.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/(b.width/2),y=(e.clientY-b.top-b.height/2)/(b.height/2);if(Math.hypot(x,y)<.21)return [];const angle=Math.atan2(y,x),sector=(Math.round(angle/(Math.PI/4))+8)%8;return [[7],[7,5],[5],[5,6],[6],[6,4],[4],[4,7]][sector]});
+ const d=text('div','','cm-dpad');d.setAttribute('aria-label','Joystick de ocho direcciones');d.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ffffff0b" stroke="#ffffff70" stroke-width=".8"/><circle cx="50" cy="50" r="34" fill="none" stroke="#ffffff26" stroke-width=".7" stroke-dasharray="2 4"/><g class="cm-stick-knob"><circle cx="50" cy="50" r="23" class="cm-stick-ball"/><circle cx="50" cy="50" r="18" fill="none" stroke="#ffffff40" stroke-width=".7"/></g></svg>';
+ const knob=d.querySelector('.cm-stick-knob');
+ const center=()=>{knob.removeAttribute('transform')};
+ bindPad(d,e=>{const b=d.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/(b.width/2),y=(e.clientY-b.top-b.height/2)/(b.height/2),distance=Math.hypot(x,y);if(distance<.17){center();return []}const travel=23*Math.min(1,distance/.65);knob.setAttribute('transform','translate('+(x/distance*travel).toFixed(2)+' '+(y/distance*travel).toFixed(2)+')');const sector=(Math.round(Math.atan2(y,x)/(Math.PI/4))+8)%8;return [[7],[7,5],[5],[5,6],[6],[6,4],[4],[4,7]][sector]});
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])d.addEventListener(evt,center);
+
  touchRoot.append(d);
  const sixFight=g.core==='snes'&&/street\s*fighter/i.test(g.title);
  const layout=g.core==='segaMD'?[['X',10],['Y',9],['Z',11],['A',1],['B',0],['C',8]]:sixFight?[['Y',1],['X',9],['L',10],['B',0],['A',8],['R',11]]:g.core==='snes'?[['X',9],['Y',1],['A',8],['B',0]]:g.core==='neogeo'?[['B',8],['A',0],['D',9],['C',1]]:[['B',0],['A',8]];
