@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T00:34:21.548181+00:00",
+  "checkedAt": "2026-12-13T08:13:51.887545+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -82,14 +82,14 @@
     {
       "id": "nmas",
       "name": "N+ FORO",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "ntn24",
       "name": "NTN24",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "rcn",
@@ -190,8 +190,8 @@
     {
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-senado",
@@ -208,8 +208,8 @@
     {
       "id": "hiox-canale",
       "name": "Canal E",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCW53kA_WXKWVxJbpHrTOBfw: The channel is not currently live"
     },
     {
       "id": "hiox-mitre",
@@ -250,8 +250,8 @@
     {
       "id": "hiox-gelatina",
       "name": "Gelatina",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCWSfXECGo1qK_H7SXRaUSMg: The channel is not currently live"
     },
     {
       "id": "hiox-vorterix",
@@ -346,8 +346,8 @@
     {
       "id": "hiox-telediario",
       "name": "Telediario (México)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-imagen-noticias",
@@ -358,8 +358,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-abc-tv-paraguay",
@@ -371,7 +371,7 @@
       "id": "hiox-teleamazonas",
       "name": "Teleamazonas (Ecuador)",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCCwRtme3lumNRQXMO2EvCvw: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-vpitv",
