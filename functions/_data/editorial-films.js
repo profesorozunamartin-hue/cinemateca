@@ -29533,6 +29533,288 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
+  },
+  {
+    "id": "editorial-hl-gVlcOkYElH0",
+    "title": "Cabalgando en la tormenta",
+    "original": "Storm Rider",
+    "year": "2013",
+    "director": "Craig Clyde",
+    "genre": "Drama, Familiar, Cine cristiano",
+    "duration": 101,
+    "synopsis": "Tras perder las comodidades de su antigua vida, Dani se instala en la granja de su tío y aprende a cuidar de una mula.",
+    "castNames": [
+      "Danielle Chuchran",
+      "Kevin Sorbo",
+      "Kristy Swanson"
+    ],
+    "metadataSource": "https://www.justwatch.com/ar/pelicula/cabalgando-hacia-una-nueva-vida",
+    "poster": "https://i.ytimg.com/vi/gVlcOkYElH0/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/gVlcOkYElH0/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=gVlcOkYElH0",
+    "rightsSource": "",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-XxuUBfG92Zw",
+    "title": "El indicado",
+    "original": "Mr. Right",
+    "year": "2023",
+    "director": "Weston Childers",
+    "genre": "Romance, Comedia",
+    "duration": 94,
+    "synopsis": "Una escritora romántica se debate entre su amistad con un camarero y sus sentimientos por él.",
+    "castNames": [
+      "Sierra Reid",
+      "Tanner Gillman",
+      "Weixin Le"
+    ],
+    "metadataSource": "https://tv.apple.com/us/movie/el-indicado/umc.cmc.2yb1u9zrb707t86f0eqofpmzn",
+    "poster": "https://i.ytimg.com/vi/XxuUBfG92Zw/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/XxuUBfG92Zw/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=XxuUBfG92Zw",
+    "rightsSource": "",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-rlNebFqt6Yc",
+    "title": "Dos chefs y un pastel de bodas",
+    "original": "Two Chefs and a Wedding Cake",
+    "year": "2023",
+    "director": "Brianne Nord-Stewart",
+    "genre": "Romance, Comedia",
+    "duration": 91,
+    "synopsis": "Una crítica gastronómica debe colaborar con un chef que detesta las reseñas para organizar la boda de su hermana.",
+    "castNames": [
+      "Francesca Bianchi",
+      "Matt Hamilton",
+      "Caitlin McCarthy"
+    ],
+    "metadataSource": "https://www.studiotf1america.com/programming/two-chefs-and-a-wedding-cake/",
+    "poster": "https://i.ytimg.com/vi/rlNebFqt6Yc/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/rlNebFqt6Yc/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=rlNebFqt6Yc",
+    "rightsSource": "",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-1QPvCVYs5A4",
+    "title": "Un amor de novela",
+    "original": "A Bestselling Kind of Love",
+    "year": "2024",
+    "director": "",
+    "genre": "Romance, Comedia",
+    "duration": 90,
+    "synopsis": "Una escritora afronta los desafíos que trae el éxito de su novela y encuentra una inesperada oportunidad sentimental.",
+    "castNames": [
+      "Ashley Newbrough",
+      "Jason Diaz",
+      "Yani Gellman"
+    ],
+    "metadataSource": "https://www.justwatch.com/es/pelicula/a-bestselling-kind-of-love",
+    "poster": "https://i.ytimg.com/vi/1QPvCVYs5A4/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/1QPvCVYs5A4/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=1QPvCVYs5A4",
+    "rightsSource": "",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-1VYFRWRnu5k",
+    "title": "Romance en el viñedo",
+    "original": "Romance at the Vineyard",
+    "year": "2023",
+    "director": "Colin Budds",
+    "genre": "Romance, Drama",
+    "duration": 83,
+    "synopsis": "Allee busca salvar el viñedo familiar con ayuda de un hombre que oculta su relación con una empresa interesada en comprarlo.",
+    "castNames": [
+      "Susie Abromeit",
+      "Tim Ross",
+      "Cameron Robbie"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/romance_at_the_vineyard",
+    "poster": "https://i.ytimg.com/vi/1VYFRWRnu5k/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/1VYFRWRnu5k/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=1VYFRWRnu5k",
+    "rightsSource": "",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-l5KIf3cct6g",
+    "title": "Tiempo de creer",
+    "original": "Tempo de Acreditar",
+    "year": "2025",
+    "director": "",
+    "genre": "Drama, Cine cristiano, Familiar",
+    "duration": 87,
+    "synopsis": "Tras perder a su esposa, Lucas debe criar solo a su hijo y recuperar la esperanza.",
+    "castNames": [
+      "Kainan Ferraz",
+      "Bruna Liçarrassa",
+      "Pedrinho Maia"
+    ],
+    "metadataSource": "https://www.cinecristao.com/2025/08/filme-tempo-de-acreditar-estreia-no-dia.html",
+    "poster": "https://i.ytimg.com/vi/l5KIf3cct6g/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/l5KIf3cct6g/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=l5KIf3cct6g",
+    "rightsSource": "https://www.youtube.com/@feliz7playes",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-A-SZ9pbHqzY",
+    "title": "Paso decisivo",
+    "original": "Love Finds You in Charm",
+    "year": "2015",
+    "director": "Terry Cunningham",
+    "genre": "Romance, Drama, Cine cristiano",
+    "duration": 89,
+    "synopsis": "Emma, una joven amish, pasa el verano lejos de su hogar y debe decidir qué futuro desea construir.",
+    "castNames": [
+      "Danielle C. Ryan",
+      "Trevor Donovan",
+      "Drew Fuller"
+    ],
+    "metadataSource": "https://www.youtube.com/watch?v=A-SZ9pbHqzY",
+    "poster": "https://i.ytimg.com/vi/A-SZ9pbHqzY/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/A-SZ9pbHqzY/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=A-SZ9pbHqzY",
+    "rightsSource": "https://www.youtube.com/watch?v=A-SZ9pbHqzY",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-8dMJNnrmHWI",
+    "title": "Amor entre fogones",
+    "original": "Farm to Fork to Love",
+    "year": "2021",
+    "director": "Sandra L. Martin",
+    "genre": "Romance, Comedia, Cine cristiano",
+    "duration": 84,
+    "synopsis": "Una chef recibe una invitación profesional que la lleva a replantearse su relación sentimental y su carrera.",
+    "castNames": [],
+    "metadataSource": "https://www.rtve.es/play/videos/cine-internacional/amor-entre-fogones/6770148/",
+    "poster": "https://i.ytimg.com/vi/8dMJNnrmHWI/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/8dMJNnrmHWI/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=8dMJNnrmHWI",
+    "rightsSource": "https://www.youtube.com/watch?v=8dMJNnrmHWI",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-G-CtBINvEXE",
+    "title": "La segunda venida de Cristo",
+    "original": "The Second Coming of Christ",
+    "year": "2018",
+    "director": "Daniel Anghelcev",
+    "genre": "Drama, Cine cristiano",
+    "duration": 92,
+    "synopsis": "Una científica atraviesa una experiencia que transforma sus convicciones sobre la fe y los milagros.",
+    "castNames": [
+      "Diana Angelson",
+      "Jason London",
+      "Quinton Aaron"
+    ],
+    "metadataSource": "https://tv.apple.com/us/movie/la-segunda-venida-de-cristo/umc.cmc.4jgyzoetz8rfh8rao3arl162v",
+    "poster": "https://i.ytimg.com/vi/G-CtBINvEXE/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/G-CtBINvEXE/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=G-CtBINvEXE",
+    "rightsSource": "https://www.youtube.com/watch?v=G-CtBINvEXE",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-6clRKgUNCQs",
+    "title": "Dios está aquí",
+    "original": "",
+    "year": "",
+    "director": "",
+    "genre": "Drama, Cine cristiano",
+    "duration": 88,
+    "synopsis": "Una historia sobre el perdón y la fe.",
+    "castNames": [],
+    "metadataSource": "https://www.youtube.com/watch?v=6clRKgUNCQs",
+    "poster": "https://i.ytimg.com/vi/6clRKgUNCQs/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/6clRKgUNCQs/hqdefault.jpg"
+    ],
+    "url": "https://www.youtube.com/watch?v=6clRKgUNCQs",
+    "rightsSource": "https://www.youtube.com/watch?v=6clRKgUNCQs",
+    "provider": "youtube",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
