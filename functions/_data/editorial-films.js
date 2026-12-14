@@ -29092,6 +29092,34 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
+  },
+  {
+    "id": "editorial-pinnacle-el-libro-de-daniel-2013",
+    "title": "El libro de Daniel",
+    "original": "The Book of Daniel",
+    "year": "2013",
+    "director": "Anna Zielinski",
+    "genre": "Cine cristiano, Drama, Historia",
+    "duration": 88,
+    "synopsis": "Tras la conquista de Jerusalén, Daniel es llevado a Babilonia, donde se convierte en consejero del rey. Su fidelidad a sus convicciones religiosas será puesta a prueba cuando una orden real amenace su vida.",
+    "castNames": [
+      "Lance Henriksen",
+      "Robert Miano",
+      "Andrew Bongiorno",
+      "Rolf Saxon",
+      "Kevin McCorkle"
+    ],
+    "poster": "https://images.contentstack.io/v3/assets/blt13adb7e2033fcee5/blte0baa9f204b80034/690ea6e1e0fdbbce24b58c65/TheBookOfDaniel_Poster.jpg?width=2560",
+    "posterSource": "https://www.universalpicturesathome.com/movies/the-book-of-daniel",
+    "url": "https://www.youtube.com/watch?v=SgvqdHBaxsI",
+    "rightsSource": "https://pinnaclepeakpictures.com/film/the-book-of-daniel/",
+    "provider": "youtube",
+    "license": "Public distributor upload",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
