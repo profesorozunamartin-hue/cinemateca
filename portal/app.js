@@ -190,12 +190,15 @@ function play(m,offset=0,navigate=true,autoContinue=false){
 }
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function searchText(value){return normalize(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function castNameKey(name){return normalize(name).replace(/[^a-z0-9]+/g,' ').trim()}
 function movieCast(m){
- return (Array.isArray(m?.cast)?m.cast:[]).filter(a=>a&&Number.isSafeInteger(Number(a.id))&&Number(a.id)>0&&typeof a.name==='string'&&a.name.trim()).map(a=>{
+ const raw=Array.isArray(m?.cast)?[...m.cast]:[],names=new Set(raw.map(a=>castNameKey(typeof a==='string'?a:a?.name)).filter(Boolean));
+ for(const name of Array.isArray(m?.castNames)?m.castNames:[]){const key=castNameKey(name);if(key&&!names.has(key)){raw.push({name});names.add(key)}}
+ return raw.map(a=>typeof a==='string'?{name:a}:a).filter(a=>a&&typeof a.name==='string'&&castNameKey(a.name)).map(a=>{
   const automatic=typeof a.photo==='string'&&/^https:\/\/image\.tmdb\.org\/t\/p\/w185\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(a.photo)?a.photo:'';
   const manual=typeof a.manualPhoto==='string'&&a.manualPhoto.length<=2000&&/^https:\/\/[a-z0-9.-]+(?::443)?(?:[/?#]|$)/i.test(a.manualPhoto)&&!/[\\\s]/.test(a.manualPhoto)?a.manualPhoto:'';
   const reference=typeof a.referencePhoto==='string'&&/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//.test(a.referencePhoto)?a.referencePhoto:'';
-  return {id:String(a.id),name:a.name.trim(),photo:manual||automatic||reference,manualPhoto:manual,automatic:automatic||reference};
+  return {id:Number.isSafeInteger(Number(a.id))&&Number(a.id)>0?String(a.id):'name:'+castNameKey(a.name),name:a.name.trim(),photo:manual||automatic||reference,manualPhoto:manual,automatic:automatic||reference};
  });
 }
 const filmSearchIndex=new WeakMap();let lastSearchQuery=null,lastSearchTerms=[];
@@ -211,9 +214,11 @@ function matchesSearch(m,query){
 const actorIndexCache=new WeakMap();
 function actorIndex(source){
  const cached=actorIndexCache.get(source);if(cached)return cached;
- const people=new Map();
- for(const m of source)for(const a of movieCast(m)){
-  let p=people.get(a.id);if(!p){p={...a,films:new Map()};people.set(a.id,p)}
+ const people=new Map(),known=new Map(),credits=source.map(m=>[m,movieCast(m)]);
+ for(const [,cast] of credits)for(const a of cast){if(a.id.startsWith('name:'))continue;const k=castNameKey(a.name);if(!known.has(k))known.set(k,new Set());known.get(k).add(a.id)}
+ for(const [m,cast] of credits)for(const a of cast){
+  const ids=known.get(castNameKey(a.name)),id=a.id.startsWith('name:')&&ids?.size===1?[...ids][0]:a.id;
+  let p=people.get(id);if(!p){p={...a,id,films:new Map()};people.set(id,p)}
   if(a.manualPhoto&&!p.manualPhoto){p.manualPhoto=a.manualPhoto;p.photo=a.manualPhoto}if(!p.automatic&&a.automatic)p.automatic=a.automatic;if(!p.photo&&a.photo)p.photo=a.photo;
   p.films.set(String(m.id),m);
  }
@@ -256,7 +261,9 @@ function renderFilmCast(movie){
 }
 let actorDialog=null;
 function showActor(id){
- const a=actorIndex(pendingCatalog?.movies||movies).get(String(id));if(!a)return;
+ const index=actorIndex(pendingCatalog?.movies||movies),key=String(id);let a=index.get(key);
+ if(!a&&key.startsWith('name:')){const matches=[...index.values()].filter(p=>castNameKey(p.name)===key.slice(5));if(matches.length===1)a=matches[0]}
+ if(!a)return;
  if(!actorDialog){
   actorDialog=el('dialog',null,'cm-actor-dialog');actorDialog.setAttribute('aria-labelledby','cm-actor-title');document.body.append(actorDialog);
   actorDialog.addEventListener('click',e=>{if(e.target===actorDialog)actorDialog.close()});
