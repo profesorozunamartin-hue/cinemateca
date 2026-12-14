@@ -28764,7 +28764,7 @@ const FILMS=[
       "Elsa Daniel",
       "María Vaner"
     ],
-    "poster": "https://i.ytimg.com/vi/FD1_uswa87w/hqdefault.jpg",
+    "poster": "https://i.ytimg.com/vi/FD1_uswa87w/maxresdefault.jpg",
     "posterFallbacks": [
       "https://i.ytimg.com/vi/FD1_uswa87w/hqdefault.jpg"
     ],
@@ -28896,8 +28896,7 @@ const FILMS=[
     "playerCover": true,
     "published": true,
     "posterSource": "https://cinenacional.com/pelicula/el-profesor-hippie"
-  }
-,
+  },
   {
     "id": "editorial-the-batman-2022",
     "title": "Batman",
@@ -28981,8 +28980,7 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
-  }
-,
+  },
   {
     "id": "editorial-batman-mask-phantasm-1993",
     "title": "Batman: la máscara del fantasma",
