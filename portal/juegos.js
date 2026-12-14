@@ -5,9 +5,9 @@ const $=id=>document.getElementById(id),grid=$('grid'),screen=$('gameScreen'),st
 document.body.append($('gamePlayer'));
 const demo={id:'lj65',title:'LJ65',system:'Nintendo NES',core:'nes',genre:'Puzzle',urls:['https://raw.githubusercontent.com/bfirsh/jsnes/main/roms/lj65/lj65.nes','https://cdn.jsdelivr.net/gh/bfirsh/jsnes@main/roms/lj65/lj65.nes']};
 const freeGames=[['pixel-viper','Pixel Viper','Acción','#136b55'],['thwaite','Thwaite','Acción','#a24f34'],['croom','Concentration Room','Puzzle','#536caa'],['robotfindskitten','Robot Finds Kitten','Aventura','#6d487e'],['rhde','RHDE: Furniture Fight','Estrategia','#a37435'],['2048','2048','Puzzle','#427d76']].map(([id,title,genre,color])=>({id,title,genre,color,system:'Nintendo NES',core:'nes',urls:['https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/'+id+'.nes','https://cdn.jsdelivr.net/gh/jimmykurc/nes-web-emu@main/roms/'+id+'.nes']}));demo.color='#314c85';
-const cores={nes:'fceumm',snes:'snes9x',segaMD:'genesis_plus_gx',neogeo:'fbneo',gba:'mgba'};
-const systems={nes:'Nintendo NES',snes:'Super Nintendo',segaMD:'Sega Mega Drive',neogeo:'Neo Geo',gba:'Game Boy Advance'};
-const extCore={nes:'nes',smc:'snes',sfc:'snes',md:'segaMD',gen:'segaMD',smd:'segaMD',gba:'gba',zip:'neogeo'};
+const cores={nes:'fceumm',snes:'snes9x',segaMD:'genesis_plus_gx',neogeo:'fbneo',gba:'mgba',nds:'desmume'};
+const systems={nes:'Nintendo NES',snes:'Super Nintendo',segaMD:'Sega Mega Drive',neogeo:'Neo Geo',gba:'Game Boy Advance',nds:'Nintendo DS'};
+const extCore={nes:'nes',smc:'snes',sfc:'snes',md:'segaMD',gen:'segaMD',smd:'segaMD',gba:'gba',zip:'neogeo',nds:'nds'};
 let games=[],selected=null,blobUrl=null,loadId=0,renderLimit=96,loadTimer=null;
 const text=(tag,value,cls)=>{const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node};
 const message=(value,error=false)=>{status.textContent=value;status.classList.toggle('game-error',error)};
@@ -30,7 +30,7 @@ function cover(g){
 
 const {normalize,genreOf,categoryOf,categoryOrder}=window.CineMATERetroCategories;
 const titleOf=g=>g.title.replace(/\s*\[[^\]]*\]/g,'').replace(/\s*\((?:[^)]*(?:USA|Europe|Japan|World|Brazil|Spain|France|Germany|Rev|PRG|En,|Beta|Proto)|[UEJWFSGI]|JU|JUE|UE|JE|[A-Z]{2})[^)]*\)/gi,'').replace(/_/g,' ').trim()||g.title;
-const rawCategory=(new URLSearchParams(location.search).get('grupo')||'').replace(/^(?:Super Nintendo|Sega Mega Drive|Neo Geo|Game Boy Advance) · /,'');
+const rawCategory=(new URLSearchParams(location.search).get('grupo')||'').replace(/^(?:Super Nintendo|Sega Mega Drive|Neo Geo|Game Boy Advance|Nintendo DS) · /,'');
 const pageCategory=({'Peleas':'Luchas','Peleas callejeras':'Luchas','Acción y disparos':'Acción','Aventura':'Aventuras','Puzzle y juegos de mesa':'Puzles y juegos de mesa','Otros juegos · por clasificar':'Más juegos'})[rawCategory]||rawCategory;
 const categoryUrl=name=>'/juegos.html'+(name?'?grupo='+encodeURIComponent(name):'');
 const categoryHeading=$('gameCatalogTitle'),back=$('gameCatalogBack');
@@ -345,9 +345,9 @@ function buildPad(g){touchRoot.classList.add('cm-pad');touchRoot.replaceChildren
 
  touchRoot.append(d);
  const sixFight=g.core==='snes'&&/street\s*fighter/i.test(g.title);
- const layout=g.core==='segaMD'?[['X',10],['Y',9],['Z',11],['A',1],['B',0],['C',8]]:sixFight?[['Y',1],['X',9],['L',10],['B',0],['A',8],['R',11]]:g.core==='snes'?[['X',9],['Y',1],['A',8],['B',0]]:g.core==='neogeo'?[['B',8],['A',0],['D',9],['C',1]]:[['B',0],['A',8]];
+ const layout=g.core==='segaMD'?[['X',10],['Y',9],['Z',11],['A',1],['B',0],['C',8]]:sixFight?[['Y',1],['X',9],['L',10],['B',0],['A',8],['R',11]]:(g.core==='snes'||g.core==='nds')?[['X',9],['Y',1],['A',8],['B',0]]:g.core==='neogeo'?[['B',8],['A',0],['D',9],['C',1]]:[['B',0],['A',8]];
  const actions=text('div','','cm-actions '+({2:'two',4:'four',6:'six'}[layout.length]));for(const [label,n] of layout)actions.append(padButton(label,n));touchRoot.append(actions);
- if((g.core==='snes'&&!sixFight)||g.core==='gba')touchRoot.append(padButton('L',10,'cm-shoulder cm-left'),padButton('R',11,'cm-shoulder cm-right'));
+ if((g.core==='snes'&&!sixFight)||g.core==='gba'||g.core==='nds')touchRoot.append(padButton('L',10,'cm-shoulder cm-left'),padButton('R',11,'cm-shoulder cm-right'));
  const sys=text('div','','cm-system');sys.append(padButton(g.core==='segaMD'?'MODE':g.core==='neogeo'?'COIN':'SELECT',2,'cm-select'),padButton('START',3,'cm-start'));touchRoot.append(sys);applyPadPrefs()
 }
 function setCustomPad(enabled){releasePad();const f=screen.querySelector('iframe');const gm=manager();if(enabled&&(!gm||typeof gm.simulateInput!=='function'))return false;try{const doc=f?.contentDocument;if(!doc)return false;let css=doc.getElementById('cm-hide-native-pad');if(enabled&&!css){css=doc.createElement('style');css.id='cm-hide-native-pad';css.textContent='.ejs_virtualGamepad_parent{display:none!important}';doc.head.append(css)}else if(!enabled)css?.remove()}catch(_){return false}padActive=enabled;touchRoot.hidden=!enabled;nativeToggle.textContent=enabled?'Usar controles originales':'Usar controles CineMATE';return true}
@@ -410,7 +410,7 @@ async function play(g){
   if(!file)throw Error('No se pudo cargar el juego.');
   blobUrl=URL.createObjectURL(file);
   const f=document.createElement('iframe');f.allow='autoplay; fullscreen; gamepad';f.title=g.title;f.allowFullscreen=true;
-  const ext=({nes:'nes',snes:'sfc',segaMD:'md',neogeo:'zip',gba:'gba'})[g.core];
+  const ext=({nes:'nes',snes:'sfc',segaMD:'md',neogeo:'zip',gba:'gba',nds:'nds'})[g.core];
   const filename=g.file?.name||g.filename||g.title+'.'+ext;
   const config={core:cores[g.core],shader:'disabled',url:blobUrl,name:g.title,filename,gameId:Array.from(String(g.id)).reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,17)||1};
   if(g.core==='neogeo'&&g.biosUrl)config.bios=new URL(g.biosUrl,location.href).href;

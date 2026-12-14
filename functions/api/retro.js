@@ -1,7 +1,7 @@
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
 const error=(status,message)=>new Response(JSON.stringify({error:message}),{status,headers:{...headers,'Content-Type':'application/json; charset=utf-8'}});
-const systems={nes:'Nintendo NES',snes:'Super Nintendo',segaMD:'Sega Mega Drive',neogeo:'Neo Geo',gba:'Game Boy Advance'};
-const validKey=/^roms\/(nes\/[a-f0-9]{64}\.nes|snes\/[a-f0-9]{64}\.(?:sfc|smc)|segaMD\/[a-f0-9]{64}\.(?:md|gen|smd)|neogeo\/[a-f0-9]{64}\.zip|gba\/[a-f0-9]{64}\.gba)$/;
+const systems={nes:'Nintendo NES',snes:'Super Nintendo',segaMD:'Sega Mega Drive',neogeo:'Neo Geo',gba:'Game Boy Advance',nds:'Nintendo DS'};
+const validKey=/^roms\/(nes\/[a-f0-9]{64}\.nes|snes\/[a-f0-9]{64}\.(?:sfc|smc)|segaMD\/[a-f0-9]{64}\.(?:md|gen|smd)|neogeo\/[a-f0-9]{64}\.zip|gba\/[a-f0-9]{64}\.gba|nds\/[a-f0-9]{64}\.nds)$/;
 // Reversible public curation: never deletes stored ROMs or alters other console catalogs.
 const nesSelection=new Set([
   "Contra (U)",
