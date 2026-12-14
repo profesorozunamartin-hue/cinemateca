@@ -28897,6 +28897,91 @@ const FILMS=[
     "published": true,
     "posterSource": "https://cinenacional.com/pelicula/el-profesor-hippie"
   }
+,
+  {
+    "id": "editorial-the-batman-2022",
+    "title": "Batman",
+    "year": "2022",
+    "original": "The Batman",
+    "director": "Matt Reeves",
+    "genre": "Acción, Superhéroes, Crimen, Misterio",
+    "duration": 176,
+    "synopsis": "Batman investiga una serie de asesinatos que lo conducen a una trama de corrupción en Ciudad Gótica.",
+    "castNames": [
+      "Robert Pattinson",
+      "Zoë Kravitz",
+      "Paul Dano",
+      "Jeffrey Wright",
+      "Colin Farrell"
+    ],
+    "poster": "https://image.tmdb.org/t/p/original/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+    "url": "https://ok.ru/video/17497281071675",
+    "tmdbId": 414906,
+    "rightsSource": "",
+    "provider": "okru",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-batman-begins-2005",
+    "title": "Batman inicia",
+    "year": "2005",
+    "original": "Batman Begins",
+    "director": "Christopher Nolan",
+    "genre": "Acción, Superhéroes, Aventura, Crimen",
+    "duration": 140,
+    "synopsis": "Bruce Wayne regresa a Ciudad Gótica decidido a combatir el crimen bajo la identidad de Batman.",
+    "castNames": [
+      "Christian Bale",
+      "Michael Caine",
+      "Liam Neeson",
+      "Katie Holmes",
+      "Gary Oldman"
+    ],
+    "poster": "https://image.tmdb.org/t/p/original/8RW2runSEc34IwKN2D1aPcJd2UL.jpg",
+    "url": "https://ok.ru/video/5300879559407",
+    "tmdbId": 272,
+    "rightsSource": "",
+    "provider": "okru",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-dark-knight-rises-2012",
+    "title": "Batman: el caballero de la noche asciende",
+    "year": "2012",
+    "original": "The Dark Knight Rises",
+    "director": "Christopher Nolan",
+    "genre": "Acción, Superhéroes, Crimen, Suspenso",
+    "duration": 165,
+    "synopsis": "Batman sale de su retiro cuando Bane amenaza con destruir Ciudad Gótica.",
+    "castNames": [
+      "Christian Bale",
+      "Tom Hardy",
+      "Anne Hathaway",
+      "Michael Caine",
+      "Gary Oldman"
+    ],
+    "poster": "https://image.tmdb.org/t/p/original/hr0L2aueqlP2BYUblTTjmtn0hw4.jpg",
+    "url": "https://ok.ru/video/5484905237142",
+    "tmdbId": 49026,
+    "rightsSource": "",
+    "provider": "okru",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export function mergeEditorialFilms(movies){
