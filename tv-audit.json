@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T23:51:36.542340+00:00",
+  "checkedAt": "2026-12-14T03:46:49.006885+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -142,14 +142,14 @@
     {
       "id": "hiox-telefe",
       "name": "Telefe",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-eltrece",
       "name": "eltrece",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UC0DM_mHV2u6dj8ig51GkQwg: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-america",
@@ -191,7 +191,7 @@
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
       "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
     },
     {
       "id": "hiox-senado",
@@ -251,7 +251,7 @@
       "id": "hiox-gelatina",
       "name": "Gelatina",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCWSfXECGo1qK_H7SXRaUSMg: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-vorterix",
@@ -286,8 +286,8 @@
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCxDteokWBemJvLI_I0VUGdA: The channel is not currently live"
     },
     {
       "id": "hiox-somos",
@@ -359,13 +359,13 @@
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
       "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
     },
     {
       "id": "hiox-abc-tv-paraguay",
       "name": "ABC TV (Paraguay)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-teleamazonas",
@@ -424,6 +424,12 @@
     {
       "id": "iron-man-anime",
       "name": "IRON MAN ANIME 24/7",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "batman-serie-animada",
+      "name": "Batman: la serie animada 24/7",
       "status": "unknown",
       "detail": "No YouTube identifier"
     }
