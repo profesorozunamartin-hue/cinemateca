@@ -29815,6 +29815,65 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
+  },
+  {
+    "title": "Navidad sobre hielo",
+    "original": "Christmas on Ice",
+    "year": "2020",
+    "director": "John Stimpson",
+    "genre": "Romance, Navidad",
+    "duration": 87,
+    "synopsis": "Una expatinadora y un exjugador de hockey se unen para evitar el cierre de la pista de hielo de su comunidad.",
+    "castNames": [
+      "Abigail Klein",
+      "Ryan Cooper",
+      "Caroline Portu",
+      "Will Lyman"
+    ],
+    "metadataSource": "https://incendo.ca/title/christmas-on-ice/",
+    "id": "editorial-hl-TWeWPnwHdag",
+    "url": "https://www.youtube.com/watch?v=TWeWPnwHdag",
+    "poster": "https://i.ytimg.com/vi/TWeWPnwHdag/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/TWeWPnwHdag/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "title": "Luchando por una nueva vida",
+    "original": "Accidental Friendship",
+    "year": "2008",
+    "director": "Don McBrearty",
+    "genre": "Drama",
+    "duration": 87,
+    "synopsis": "Una mujer que vive en la calle y una policía entablan una amistad que cambia sus vidas.",
+    "castNames": [
+      "Chandra Wilson",
+      "Kathleen Munroe",
+      "Ben Vereen"
+    ],
+    "metadataSource": "https://www.youtube.com/watch?v=FdYsVUsxClI",
+    "id": "editorial-hl-UY5o0Qx72Jc",
+    "url": "https://www.youtube.com/watch?v=UY5o0Qx72Jc",
+    "poster": "https://i.ytimg.com/vi/UY5o0Qx72Jc/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/UY5o0Qx72Jc/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
