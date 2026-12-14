@@ -1,0 +1,39 @@
+name: Import official Swen Spanish films
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-swen-films.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cinemate-swen-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and import
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+        run: |
+          python -m py_compile scripts/import_swen_films.py
+          python scripts/import_swen_films.py
+      - name: Save verified additions and review queue
+        run: |
+          git config user.name 'CineMATE catalog'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add functions/_data/editorial-films.js portal/swen-import-report.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Import verified official Swen Spanish films'
+          git pull --rebase origin main
+          git push origin HEAD:main
