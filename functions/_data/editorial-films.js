@@ -30757,6 +30757,303 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
+  },
+  {
+    "id": "editorial-hl-Dhow1qpN1kE",
+    "title": "Ask Me to Dance",
+    "original": "Ask Me to Dance",
+    "year": "2022",
+    "director": "Tom Malloy",
+    "genre": "Romance, Comedia",
+    "duration": 94,
+    "synopsis": "Dos aficionados al baile reciben una predicción que les anuncia que encontrarán al amor de sus vidas antes de Año Nuevo.",
+    "castNames": [
+      "Tom Malloy",
+      "Briana Evigan",
+      "Mario Cantone",
+      "Joyce DeWitt"
+    ],
+    "metadataSource": "https://www.electricentertainment.com/ask-me-to-dance",
+    "url": "https://www.youtube.com/watch?v=Dhow1qpN1kE",
+    "poster": "https://i.ytimg.com/vi/Dhow1qpN1kE/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Dhow1qpN1kE/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-BvytDobWnWY",
+    "title": "Navidad en la nieve",
+    "original": "Snowed in for Christmas",
+    "year": "2021",
+    "director": "Jason Bourque",
+    "genre": "Romance, Familiar, Navidad",
+    "duration": 90,
+    "synopsis": "Una tormenta obliga a una niñera a pasar las fiestas con las niñas que cuida y su tío.",
+    "castNames": [
+      "Kayla Wallace",
+      "Jeremy Guilbaut",
+      "Juliette Hawk",
+      "Cassidy Slingsby"
+    ],
+    "metadataSource": "https://www.imdb.com/title/tt14256092/",
+    "url": "https://www.youtube.com/watch?v=BvytDobWnWY",
+    "poster": "https://i.ytimg.com/vi/BvytDobWnWY/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/BvytDobWnWY/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-I5eNWYIloIA",
+    "title": "El milagro de Rancho Esperanza",
+    "original": "Hope Ranch",
+    "year": "2020",
+    "director": "Paco Aguilar",
+    "genre": "Drama, Familiar, Cine cristiano",
+    "duration": 81,
+    "synopsis": "Una viuda y su hija intentan salvar el rancho familiar con la ayuda de su caballo.",
+    "castNames": [
+      "John Schneider",
+      "Grace Van Dien",
+      "Marisa Brown"
+    ],
+    "metadataSource": "https://visionfilms.net/film-detail?id=668e0501-ccfc-e911-94a9-0e563b5fb261",
+    "url": "https://www.youtube.com/watch?v=I5eNWYIloIA",
+    "poster": "https://i.ytimg.com/vi/I5eNWYIloIA/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/I5eNWYIloIA/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-iiWDAylAoNQ",
+    "title": "Elvis el cerdo",
+    "original": "Elvis the Pig",
+    "year": "2022",
+    "director": "Jason Mills",
+    "genre": "Drama, Familiar, Infantil",
+    "duration": 71,
+    "synopsis": "Una niña intenta impedir que su familia venda a su querido cerdo cuando atraviesa dificultades económicas.",
+    "castNames": [
+      "Aggie Bell",
+      "Sadie Silcock",
+      "Jackson Berlin"
+    ],
+    "metadataSource": "https://visionfilms.net/film-detail?id=777f41ce-9c24-ed11-8290-0e415c66ce57",
+    "url": "https://www.youtube.com/watch?v=iiWDAylAoNQ",
+    "poster": "https://i.ytimg.com/vi/iiWDAylAoNQ/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/iiWDAylAoNQ/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-C149I9jC0p4",
+    "title": "Project: Puppies for Christmas",
+    "original": "Project: Puppies for Christmas",
+    "year": "2019",
+    "director": "Dan Hewitt Owens",
+    "genre": "Comedia, Drama, Familiar, Navidad",
+    "duration": 93,
+    "synopsis": "Dos amigas esperan conseguir un cachorro para Navidad ayudando a un vecino solitario y malhumorado.",
+    "castNames": [
+      "John Ratzenberger",
+      "McKenna Roberts",
+      "Piper Sher",
+      "Basil Hoffman"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/project_puppies_for_christmas",
+    "url": "https://www.youtube.com/watch?v=C149I9jC0p4",
+    "poster": "https://i.ytimg.com/vi/C149I9jC0p4/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/C149I9jC0p4/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-4W5PB7uKxz4",
+    "title": "Chance",
+    "original": "Chance",
+    "year": "2019",
+    "director": "Kenny Roy",
+    "genre": "Animación, Drama",
+    "duration": 92,
+    "synopsis": "Un perro y sus compañeros intentan escapar de una red clandestina de peleas de perros.",
+    "castNames": [
+      "Will Cannon",
+      "Peppur Chambers",
+      "Eddie Goines",
+      "Kenny Young"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/chance_2019",
+    "url": "https://www.youtube.com/watch?v=4W5PB7uKxz4",
+    "poster": "https://i.ytimg.com/vi/4W5PB7uKxz4/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/4W5PB7uKxz4/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-7LzL7r8zdCo",
+    "title": "Después de la tormenta",
+    "original": "After the Storm",
+    "year": "2019",
+    "director": "Emma Jean Sutherland",
+    "genre": "Romance, Drama",
+    "duration": 90,
+    "synopsis": "Una maestra intenta reconstruir su hogar después de una tormenta y vuelve a encontrarse con un antiguo amor.",
+    "castNames": [
+      "Madeline Leon",
+      "Bo Yokely",
+      "Diana Chrisman"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/after_the_storm_2019",
+    "url": "https://www.youtube.com/watch?v=7LzL7r8zdCo",
+    "poster": "https://i.ytimg.com/vi/7LzL7r8zdCo/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/7LzL7r8zdCo/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-b5Hrzx7n3rw",
+    "title": "Holly Star",
+    "original": "Holly Star",
+    "year": "2018",
+    "director": "Michael A. Nickles",
+    "genre": "Comedia, Navidad",
+    "duration": 91,
+    "synopsis": "Una titiritera regresa a su pueblo natal y se embarca en una búsqueda de un tesoro durante las fiestas.",
+    "castNames": [
+      "Katlyn Carlson",
+      "Teya Patt",
+      "Brian Muller",
+      "Gary Galone"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/holly_star",
+    "url": "https://www.youtube.com/watch?v=b5Hrzx7n3rw",
+    "poster": "https://i.ytimg.com/vi/b5Hrzx7n3rw/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/b5Hrzx7n3rw/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-0yZRcUEDi0I",
+    "title": "El arte de enamorarse",
+    "original": "Art of Falling in Love",
+    "year": "2019",
+    "director": "Justin G. Dyck",
+    "genre": "Romance, Drama",
+    "duration": 90,
+    "synopsis": "Una artista que pinta un mural en un hospital se enamora del arquitecto del proyecto mientras guarda un secreto relacionado con su lista de deseos.",
+    "castNames": [
+      "Kimberly-Sue Murray",
+      "Josh Dean",
+      "Kelly Bishop",
+      "Michael Brown"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/art_of_falling_in_love_2019",
+    "url": "https://www.youtube.com/watch?v=0yZRcUEDi0I",
+    "poster": "https://i.ytimg.com/vi/0yZRcUEDi0I/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/0yZRcUEDi0I/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-xlRj6qo5GR0",
+    "title": "Navidad en París",
+    "original": "Christmas in Paris",
+    "year": "2019",
+    "director": "Justin G. Dyck",
+    "genre": "Romance, Navidad",
+    "duration": 91,
+    "synopsis": "Un empresario francés viaja a Montana por negocios y conoce a una mujer a la que invita a pasar las fiestas en París.",
+    "castNames": [
+      "Rebecca Dalton",
+      "Karl E. Landler",
+      "Daphne Zuniga",
+      "Carlos Pinder"
+    ],
+    "metadataSource": "https://tv.apple.com/ar/movie/christmas-in-paris/umc.cmc.521v9n7p7pj0a8zqzoxf4d477",
+    "url": "https://www.youtube.com/watch?v=xlRj6qo5GR0",
+    "poster": "https://i.ytimg.com/vi/xlRj6qo5GR0/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/xlRj6qo5GR0/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
