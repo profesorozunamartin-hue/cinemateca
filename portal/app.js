@@ -813,6 +813,19 @@ function heroWaitForMotion(incoming,move){
 }
 const posterCache=new Map(),readyHeroImages=new Set();
 const HERO_MIN_WIDTH=1280,HERO_MIN_HEIGHT=720;
+// Audience-facing editorial pool: box-office successes, audience-rated classics and regional favourites.
+// Only actual catalog entries matching the work and year can enter.
+const heroEditorialTitles=new Set([["Batman",2022],["Batman inicia",2005],["Batman: el caballero de la noche asciende",2012],["Batman: la máscara del fantasma",1993],["Batman: año uno",2011],["Batman",1966],["Batman: bajo cero",1998],["Thor",2011],["Thor: Un mundo oscuro",2013],["Thor: Ragnarok",2017],["Thor: Amor y trueno",2022],["Fuego contra fuego",1995],["Perros de la calle",1992],["Lock & Stock",1998],["Point Break",1991],["Comando",1985],["El quinto elemento",1997],["Papá por siempre",1993],["El cuervo",1994],["Invasión",1997],["Highlander: El inmortal",1986],["Halloween",1978],["El proyecto de la bruja de Blair",1999],["Conan el Bárbaro",1982],["Capitán de mar y guerra",2003],["Lawrence de Arabia",1962],["El nombre de la rosa",1986],["Doce del patíbulo",1967],["El francotirador",1978],["Mujer bonita",1990],["Ciudadano Kane",1941],["Las aventuras de Robin Hood",1938],["Perdición",1944],["Laura",1944],["El tercer hombre",1949],["Un tranvía llamado deseo",1951],["La malvada",1950],["Terciopelo azul",1986],["Sin novedad en el frente",1930],["La jungla de asfalto",1950],["Cayo Largo",1948],["Fuego en el cuerpo",1981],["Pasión de los fuertes",1946],["El beso de la muerte",1947],["Charada",1963],["Encadenados",1946],["Los olvidados",1950],["Ultimátum a la Tierra",1951],["Stalker",1979],["Solaris",1972],["Juan Moreira",1973],["La lengua de las mariposas",1999],["Escuela de vagabundos",1955],["Por mis pistolas",1968],["Astérix el Galo",1967],["Relatos salvajes",2014],["El secreto de sus ojos",2009],["El clan",2015],["Metegol",2013],["El robo del siglo",2020],["Nueve reinas",2000],["Argentina, 1985",2022],["Un cuento chino",2011],["La odisea de los giles",2019],["El hijo de la novia",2001],["La tregua",1974],["Camila",1984],["La Patagonia rebelde",1974],["Manuelita",1999],["Patoruzito",2004],["La historia oficial",1985],["El santo de la espada",1970],["The Batman",2022],["Batman Begins",2005],["The Dark Knight Rises",2012],["Heat",1995],["Reservoir Dogs",1992],["The Fifth Element",1997],["Mrs. Doubtfire",1993],["Pretty Woman",1990],["Citizen Kane",1941],["Double Indemnity",1944],["Sunset Boulevard",1950],["The Third Man",1949],["Master and Commander: The Far Side of the World",2003]].map(([title,year])=>heroTitleKey(title,year)));
+function heroTitleKey(title,year){return normalize(title).replace(/[^a-z0-9]+/g,' ').trim()+'|'+String(year||'').slice(0,4)}
+function heroEditorialMatch(m){return [m.title,m.original,m.originalTitle,m.original_title].some(t=>t&&heroEditorialTitles.has(heroTitleKey(t,m.year)))}
+function heroHasWide(m){return !!(localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m))}
+async function findEditorialHeroBackdrop(m){
+ try{const url=new URL('/api/backdrop',location.origin);url.searchParams.set('id',String(m.id));url.searchParams.set('v',String(m.year||'')+'-'+String(m.title||''));
+ const response=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(8500)});if(!response.ok)return '';
+ const data=await response.json(),image=https(data.backdrop?.url);
+ return image&&image.hostname==='image.tmdb.org'&&/^\/t\/p\/w1280\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(image.pathname)?image.href:'';
+ }catch{return ''}
+}
 let approvedHeroArt=new Map(),heroSelectionVersion=0;
 const heroQualityCache=new Map();
 function qualityHeroImage(raw,priority='low'){
@@ -825,6 +838,7 @@ async function qualifyHero(m,priority='low'){
  const local=localOpeningArt(m);
  const candidates=[local?.wide?local.url:'',customWideArt(m),storedWideArt(m),m.collectionPath?m.poster:''].filter(Boolean);
  for(const url of new Set(candidates)){const approved=await qualityHeroImage(url,priority);if(approved)return {movie:m,art:approved}}
+ if(heroEditorialMatch(m)&&!m.collectionPath){const url=await findEditorialHeroBackdrop(m);if(url){const approved=await qualityHeroImage(url,priority);if(approved)return {movie:m,art:approved}}}
  return null;
 }
 const openingBank=Array.isArray(window.CM_OPENING)?window.CM_OPENING.filter(m=>m&&m.id&&m.title&&/^\/opening\/[a-f0-9]{24}\.webp$/.test(m.art||'')).slice(0,20):[];
@@ -835,8 +849,9 @@ function localOpeningArt(m){
 }
 function chosenHeroArt(m){return localOpeningArt(m)?.url||wideArt(m)||m.poster}
 function showOpening(){
- if(!openingBank.length)return false;
- openingPick=openingBank[Math.floor(Math.random()*openingBank.length)];
+ const curated=openingBank.filter(m=>m.wide&&heroEditorialMatch(m));
+ if(!curated.length)return false;
+ openingPick=curated[Math.floor(Math.random()*curated.length)];
  openingShownAt=0;
  const slide=$('heroSlide'),img=$('heroImage'),m=openingPick;
  $('heroTitle').textContent=m.title;
@@ -978,14 +993,12 @@ function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta
 async function feature(){
  if(movieCatalogPage){hero.hidden=true;controls.hidden=true;hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return;}
  const version=++heroSelectionVersion;stopHero();controls.hidden=true;hero.dataset.state='loading';
- const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||m.collectionPath),movies.length+2);
- // Prioritize local wide artwork, but never skip the resolution verification.
- const groups=new Map();
- const patterns=randomSample([/accion|aventura/,/comedia/,/drama|romance/,/terror|suspenso|thriller/,/ciencia ficcion/,/cine argentino/,/cine negro|noir/,/western|oeste/,/familiar|animacion|infantil/,/documental/,/musical/,/fantasia/,/belic/],13);
- for(const m of pool){const genres=movieGenres(m).map(genreKey).join(' ');const matches=patterns.map((p,i)=>p.test(genres)?i:-1).filter(i=>i>=0);const key=matches.length?matches.reduce((a,b)=>(groups.get(a)?.length||0)<=(groups.get(b)?.length||0)?a:b):patterns.length; if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m)}
- for(const list of groups.values())list.sort((a,b)=>Number(!!localOpeningArt(b)?.wide)-Number(!!localOpeningArt(a)?.wide));
- const queues=randomSample([...groups.values()],groups.size),candidates=[];
- while(candidates.length<48&&queues.some(q=>q.length)){for(const q of queues){if(q.length&&candidates.length<48)candidates.push(q.shift())}}
+ const pool=distinctShelf(movies.filter(heroEditorialMatch));
+ const ready=randomSample(pool.filter(heroHasWide),pool.length);
+ const pending=randomSample(pool.filter(m=>!heroHasWide(m)),6);
+ // Start immediately with an existing panoramic candidate; mix a bounded number
+ // of new image lookups with the remaining candidates on each visit.
+ const candidates=[...ready.slice(0,1),...randomSample([...ready.slice(1),...pending],ready.length+pending.length)].slice(0,48);
 
  let cursor=0,accepted=0;
  function accept(picked){
