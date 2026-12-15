@@ -302,6 +302,7 @@ const movieGenresCache=new WeakMap();
 function movieGenres(m){
  const cached=movieGenresCache.get(m);if(cached)return cached;
  const seen=new Set(),values=[m.genre,m.genres].flat(2).filter(Boolean).flatMap(s=>String(typeof s==='object'?s.name||'':s).split(/[,;|·/]+/)).map(s=>s.trim()).filter(Boolean);
+ if(/\b(navidad|naviden[oa]s?|christmas|scrooge|papa noel|santa claus|nochebuena|noel|weihnachten)\b/.test(normalize([m.title,m.original,...values].filter(Boolean).join(' ')))||/^(holly star|my santa|the three dogateers)$/i.test(String(m.original||m.title||'')))values.push('Navidad');
  const year=String(m.year??'').trim();
  if(/^\d{4}$/.test(year)&&Number(year)>=1888&&Number(year)<=1999)values.push('Cine clásico');
  const countries=[m.country,m.countries,m.productionCountry,m.production_countries].flat(2).filter(Boolean).map(x=>typeof x==='object'?[x.name,x.iso_3166_1].filter(Boolean).join(' '):String(x));
@@ -384,7 +385,7 @@ function eligibleHomeGroups(groups){return groups.map(g=>({...g,movies:distinctS
 function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
 function filmCard(m){
  const card=el('article',null,'film'),poster=el('div',null,'poster'),details=el('div',null,'details');
- const source=https(m.poster)?m.poster:window.CineMATEArt?.movieFallback(m);
+ const source=https(m.poster)?m.poster:(m.originalPosterOnly?'':window.CineMATEArt?.movieFallback(m));
  if(source){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';const art=https(source);const backups=(Array.isArray(m.posterFallbacks)?m.posterFallbacks:[]).filter(u=>https(u)&&u!==source);poster.append(img);
   if(art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[500,780].map(w=>source.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.src=source;img.onerror=()=>window.CineMATEArt.set(img,backups.shift(),backups)}
   else window.CineMATEArt.set(img,source,backups);
@@ -468,7 +469,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  function shift(dir){const card=rail.firstElementChild,step=card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0):rail.clientWidth;window.CineMATESlideShelf(rail,dir*step*Math.max(1,Math.floor(rail.clientWidth/step)))}
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);let arrowFrame=0;rail.addEventListener('scroll',()=>{if(!arrowFrame)arrowFrame=requestAnimationFrame(()=>{arrowFrame=0;if(rail.isConnected)update()})},{passive:true});
  
- const categoryLink=el('a',title,'shelf-category-link');categoryLink.href=shelfCatalogHref(key,title);heading.replaceChildren(categoryLink);
+ const categoryLink=el('a',title,'shelf-category-link');categoryLink.href=shelfCatalogHref(key,title);if(title==='Especiales de Navidad'){const first=el('span','E');first.style.position='relative';const hat=el('span','');hat.setAttribute('aria-hidden','true');hat.style.cssText='position:absolute;left:-0.15em;top:-0.36em;width:0.9em;height:0.55em;background:#c82939;border-radius:85% 18% 10% 12%;transform:rotate(-22deg);border-bottom:0.13em solid white;box-shadow:0 1px 2px #0006;pointer-events:none;';const pom=el('span','');pom.style.cssText='position:absolute;right:-0.1em;top:-0.12em;width:0.23em;height:0.23em;background:white;border-radius:50%;';hat.append(pom);first.append(hat);categoryLink.replaceChildren(first,document.createTextNode(title.slice(1)));}heading.replaceChildren(categoryLink);
  head.append(heading,actions);
  // Only the first shelf builds its cards immediately. The others reserve one
  // row's height and create actual cards as the visitor approaches.
@@ -769,8 +770,9 @@ function render(){
  }
  if(!list.length)return;
  // Apps Script returns rows in insertion order; take the last twenty catalog entries.
+ if(!moviesOnly)addShelf(grid,'Especiales de Navidad',movies.filter(m=>movieGenres(m).map(genreKey).includes('navidad')).reverse(),'navidad');
  addShelf(grid,'Agregadas recientemente',movies.slice(-20).reverse());
- const groups=homeGroups(list);
+ const groups=homeGroups(list).filter(g=>moviesOnly||g.key!=='navidad');
  for(const group of groups)addShelf(grid,group.label,randomHomeMovies(group),group.key);
  if(!moviesOnly){insertHomeSeries();loadSearchSeries();}
  startDiscovery(grid,groups,groups.at(-1)?.key);
