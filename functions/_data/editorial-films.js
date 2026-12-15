@@ -30081,6 +30081,99 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
+  },
+  {
+    "id": "editorial-hl-vog3xj9ot1g",
+    "title": "Haz caso a tu corazón",
+    "original": "Listen to Your Heart",
+    "year": "2010",
+    "director": "Matt Thompson",
+    "genre": "Drama, Romance",
+    "duration": 100,
+    "synopsis": "Un músico con dificultades económicas se enamora de una joven sorda. Su relación debe superar la oposición familiar y una inesperada adversidad.",
+    "castNames": [
+      "Kent Moran",
+      "Alexia Rasmussen",
+      "Cybill Shepherd",
+      "Ernie Sabella"
+    ],
+    "metadataSource": "https://visionfilms.net/film-detail?id=f0c4218f-b69b-493e-8103-9e540158b330",
+    "url": "https://www.youtube.com/watch?v=vog3xj9ot1g",
+    "poster": "https://s3.amazonaws.com/cdn.filmtrackonline.com/c01142/starcm_vault_root/images/%7Bf0c4218f-b69b-493e-8103-9e540158b330%7D/2359_listentoyourheart_w_lg_%7Ba363ae2c-db78-4374-9a83-e446ef05ad37%7D.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/vog3xj9ot1g/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/vog3xj9ot1g/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-mNIIA3YHqK8",
+    "title": "Diario de una niñera",
+    "original": "The Nanny Diaries",
+    "year": "2007",
+    "director": "Shari Springer Berman, Robert Pulcini",
+    "genre": "Comedia, Drama, Romance",
+    "duration": 104,
+    "synopsis": "Una joven recién graduada acepta cuidar al hijo de una familia adinerada de Nueva York y descubre las contradicciones de su entorno privilegiado.",
+    "castNames": [
+      "Scarlett Johansson",
+      "Laura Linney",
+      "Alicia Keys",
+      "Chris Evans",
+      "Paul Giamatti"
+    ],
+    "metadataSource": "https://catalog.afi.com/Film/64402-THE-NANNY-DIARIES",
+    "url": "https://www.youtube.com/watch?v=mNIIA3YHqK8",
+    "poster": "https://i.ytimg.com/vi/mNIIA3YHqK8/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/mNIIA3YHqK8/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/mNIIA3YHqK8/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-OOKIWbaN1Tc",
+    "title": "Un amor que florece",
+    "original": "Love in Bloom",
+    "year": "2022",
+    "director": "Rogue Rubin",
+    "genre": "Romance, Comedia",
+    "duration": 88,
+    "synopsis": "Una florista de Chicago viaja a Australia para asistir a la boda de su hermana y termina organizando la celebración junto a un veterinario local.",
+    "castNames": [
+      "Susie Abromeit",
+      "Julian Haig",
+      "Monette Lee"
+    ],
+    "metadataSource": "https://www.classification.gov.au/titles/love-bloom",
+    "url": "https://www.youtube.com/watch?v=OOKIWbaN1Tc",
+    "poster": "https://www.classification.gov.au/sites/default/files/styles/poster_desktop_2x/public/posters/fv6tgzDgowchVOaCBg2mFUCeznv.jpg?itok=DsrxM07h",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/OOKIWbaN1Tc/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/OOKIWbaN1Tc/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
