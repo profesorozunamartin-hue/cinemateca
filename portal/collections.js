@@ -64,6 +64,7 @@ function detail(s){
  if(s.slug==='los-maestros-del-pensamiento-tomas-abraham')intro.classList.add('collection-abraham');if(s.slug==='el-rati-horror-show')intro.classList.add('collection-rati');
  if(editorialPoster(s)||videoOk(s.image)){const cover=node('img','collection-intro-art');intro.prepend(cover);setCollectionArt(cover,s,true)}
  box.append(intro);
+ try{window.CineMATETitleDetail?.layout(intro,s,continuityCollections,{copy,button:play,title,meta:info,summary:s.synopsis?summary:null,section:s.section,href:rowUrl,art:x=>editorialPoster(x)||(videoOk(x.image)?'https://i.ytimg.com/vi/'+x.image+'/hqdefault.jpg':x.poster)});}catch(e){console.warn('Ficha de colección',e)}
  if(s.officialSeasons?.length>1){
   const seasons=node('div','shelf-actions');
   for(let i=0;i<s.officialSeasons.length;i++){
@@ -139,6 +140,7 @@ async function referenceDetail(s){
  const intro=node('div','collection-intro'),copy=node('div','collection-intro-copy'),screen=node('div','collection-screen'),notice=node('p','hero-meta','Cargando episodios…'),play=node('button','primary','▶ Reproducir');play.type='button';play.disabled=true;screen.hidden=true;
  if(posterOk(s.poster)){const img=node('img','collection-intro-art');img.alt=s.title;intro.append(img);window.CineMATEArt.set(img,s.poster)}
  const meta=node('p','hero-meta',[s.network,s.year?String(s.year):''].filter(Boolean).join(' · '));copy.append(node('h1','collection-detail-title',s.title),meta,play,notice);intro.append(copy);box.append(intro,screen);
+ try{window.CineMATETitleDetail?.layout(intro,s,continuityCollections,{copy,button:play,meta,section:s.section,href:rowUrl,art:x=>editorialPoster(x)||x.poster});}catch(e){console.warn('Ficha de colección',e)}
  const section=node('section','collection-episodes'),seasons=node('div','shelf-actions'),frame=node('div','shelf-frame'),rail=node('div','shelf-rail collection-episode-rail'),prev=node('button','shelf-arrow shelf-prev','‹'),next=node('button','shelf-arrow shelf-next','›');section.hidden=true;rail.tabIndex=0;rail.setAttribute('aria-label','Episodios de '+s.title);prev.type=next.type='button';prev.setAttribute('aria-label','Episodios anteriores');next.setAttribute('aria-label','Episodios siguientes');frame.append(rail,prev,next);section.append(node('h2','','Episodios'),seasons,frame);box.append(section);
  let episodes=[],active=null,requestNumber=0;
  const thumbsEnabled=['Otros','Warner Channel'].includes(s.network),thumbCache=new Map(),thumbQueue=[];

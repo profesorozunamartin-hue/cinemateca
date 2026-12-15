@@ -1,0 +1,49 @@
+/* Shared preview only; never targets an active video or iframe. */
+.cm-title-info,.cm-title-similar{color:#f2f0eb;min-width:0;text-shadow:0 1px 4px #000;box-sizing:border-box}
+.cm-title-heading{font:600 clamp(18px,1.65vw,27px)/1.15 Georgia,serif;color:#e9c77e;margin:0 0 12px}
+.cm-title-info p{font:400 clamp(13px,1.17vw,18px)/1.48 system-ui,sans-serif;margin:0 0 10px;overflow-wrap:anywhere;color:#f3f1ed}
+.cm-title-credits{border-top:1px solid #d9b87755;margin-top:15px;padding-top:12px}
+.cm-title-credits strong{color:#e9c77e;font-weight:650}
+.cm-title-similar{border:1px solid #d6b77c44;border-radius:15px;padding:clamp(10px,1.3vw,20px);background:#09192366;transition:opacity .25s,border-color .25s,box-shadow .25s;opacity:.48}
+.cm-title-similar:hover,.cm-title-similar:focus-within{opacity:1;border-color:#e6bd7b;box-shadow:0 3px 18px #d6b77c33}
+.cm-title-related{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:9px 0;border-top:1px solid #fff1;min-width:0}
+.cm-title-related:first-of-type{border-top:0}.cm-title-related:hover,.cm-title-related:focus-visible{color:#f5d18b;outline-offset:2px}
+.cm-title-related-art{flex:0 0 clamp(43px,5vw,68px);height:clamp(52px,6vw,82px);border-radius:6px;overflow:hidden;background:#25313a}
+.cm-title-related-art img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-title-related-copy{display:grid;gap:3px;min-width:0}.cm-title-related-copy strong{font:600 clamp(13px,1.15vw,18px)/1.22 Georgia,serif;overflow-wrap:anywhere}.cm-title-related-copy small{font-size:clamp(10px,.9vw,13px);color:#d0cbd0}
+.cm-detail-cover:not(.player-cover-transition)>.cm-title-info,.cm-detail-cover:not(.player-cover-transition)>.cm-title-similar{position:absolute;top:50%;transform:translateY(-50%);width:29%;max-height:75%;overflow:auto;z-index:2;scrollbar-width:thin}
+.cm-detail-cover>.cm-title-info{left:3%;padding:6px 9px 6px 0}.cm-detail-cover>.cm-title-similar{right:3%}
+.cm-detail-cover:not(.player-cover-transition) .player-cover-mate{width:36%;opacity:.9}
+.cm-detail-cover:not(.player-cover-transition) .player-cover-details{left:32%;right:32%}
+.cm-detail-cover:not(.player-cover-transition) .player-cover-details h3{font-size:clamp(18px,3vw,40px)}
+.player-cover-transition>.cm-title-info,.player-cover-transition>.cm-title-similar{display:none!important}
+.cinema .cm-detail-intro{position:relative;isolation:isolate;min-height:clamp(450px,44vw,660px);height:auto;display:flex;align-items:stretch;overflow:hidden;background:#101519}
+.cinema .cm-detail-intro .hero-art{position:absolute;inset:0;width:100%;height:100%;opacity:.46;z-index:-2;pointer-events:none}
+.cinema .cm-detail-intro .hero-art img,.cinema .cm-detail-intro .collection-intro-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;z-index:-2;pointer-events:none}
+.cinema .cm-detail-intro:after{position:absolute;inset:0;content:'';background:linear-gradient(90deg,#081014d9, #08101444 50%,#081014c9),linear-gradient(0deg,#08090bed,transparent 55%);z-index:-1;pointer-events:none}
+.cinema .cm-detail-intro .cm-title-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:center;width:100%;max-width:none;padding:clamp(20px,3vw,48px);box-sizing:border-box}
+.cm-title-center{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;gap:8px}.cm-title-brand{color:#e5cf9f;font-weight:700;letter-spacing:.16em}
+.cm-title-play-area{width:100%;height:clamp(160px,22vw,330px);position:relative;display:grid;place-items:center}
+.cm-title-mate{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cinema .cm-title-play-button{position:relative;z-index:1;display:grid;place-items:center;width:clamp(54px,6vw,88px);height:clamp(54px,6vw,88px);padding:0 0 0 .1em;border-radius:50%;border:1px solid #d6b77c;color:#e9cc94;background:#101114cf;font-size:clamp(22px,3vw,36px);box-shadow:0 6px 24px #0007}
+.cinema .cm-title-play-button:hover{background:#24211b;transform:scale(1.04)}
+.cinema .cm-title-center h1,.cinema .cm-title-center .collection-detail-title{font:600 clamp(21px,3vw,40px)/1.12 Georgia,serif;max-width:100%;margin:0;overflow-wrap:anywhere;color:#f4f1eb;text-shadow:0 2px 9px #000}
+.cinema .cm-title-center .hero-meta{margin:0;text-align:center;max-width:100%}
+.cinema .cm-title-info .hero-synopsis{max-width:none;width:auto;margin:0 0 10px}
+.cm-title-layout>.hero-actions:empty{display:none}.cm-title-layout>p:not(.hero-meta):not(.hero-synopsis){grid-column:1/-1}
+.cm-title-similar[hidden],.cm-title-empty[hidden]{display:none!important}
+@media(hover:none){.cm-title-similar{opacity:1}}
+@media(max-width:800px){
+ .cinema .cm-detail-intro .cm-title-layout{grid-template-columns:1fr;gap:18px;padding:22px 16px}
+ .cm-title-center{grid-row:1}.cm-title-info{grid-row:2}.cm-title-similar{grid-row:3;opacity:1}
+ .cm-title-play-area{height:200px}
+ .cinema #screen:has(>.cm-detail-cover:not(.player-cover-transition)){height:auto!important;aspect-ratio:auto!important;max-height:none!important}
+ .cinema #screen .cm-detail-cover:not(.player-cover-transition){height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;align-items:stretch;padding:16px;gap:14px;box-sizing:border-box;overflow:visible}
+ .cm-detail-cover:not(.player-cover-transition) .player-cover-mate{position:relative;left:auto;top:auto;transform:none;width:100%;height:180px;order:1;z-index:0}
+ .cm-detail-cover:not(.player-cover-transition) .player-cover-brand{position:relative;top:auto;order:0}
+ .cm-detail-cover:not(.player-cover-transition) .player-cover-play{position:absolute;left:50%;top:115px;transform:translateX(-50%);z-index:3}
+ .cm-detail-cover:not(.player-cover-transition) .player-cover-details{position:relative;left:auto;right:auto;bottom:auto;order:2}
+ .cm-detail-cover:not(.player-cover-transition)>.cm-title-info,.cm-detail-cover:not(.player-cover-transition)>.cm-title-similar{position:relative;left:auto;right:auto;top:auto;transform:none;width:100%;max-height:none;order:3;overflow:visible}
+ .cm-detail-cover:not(.player-cover-transition)>.cm-title-similar{order:4}
+}
+@media(prefers-reduced-motion:reduce){.cm-title-similar,.cm-title-play-button{transition:none}}

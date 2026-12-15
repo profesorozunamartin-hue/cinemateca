@@ -2,12 +2,12 @@
 (async () => {
   const slug=new URLSearchParams(location.search).get('id')||'';
   const title=document.getElementById('seriesTitle'),summary=document.getElementById('seriesSummary');
-  let data,family=null;
+  let data,family=null,catalog;
   try{
     if(!/^[a-z0-9-]{1,150}$/i.test(slug))throw Error('Serie no encontrada');
     const response=await fetch('/series-data.json',{cache:'no-cache'});
     if(!response.ok)throw Error('No se pudo cargar la serie.');
-    const catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);if(data?.hidden===true){location.replace('/canal/'+encodeURIComponent(data.channel||'angel-24-7'));return;}family=window.CineMATESeasons?.families(catalog.series.filter(item=>item.hidden!==true)).get(slug)||null;
+    catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);if(data?.hidden===true){location.replace('/canal/'+encodeURIComponent(data.channel||'angel-24-7'));return;}family=window.CineMATESeasons?.families(catalog.series.filter(item=>item.hidden!==true)).get(slug)||null;
     if(!data||!data.title||(!data.playlist&&!(data.directEpisodes===true&&Array.isArray(data.episodes)&&data.episodes.length===data.count&&data.episodes.every(e=>data.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
   }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;window.CineMATEMask?.hide();return;}
   const direct=data.directEpisodes===true&&!data.playlist;
@@ -43,6 +43,7 @@
   }
   if(data.poster){const img=document.getElementById('seriesHeroImage');img.hidden=false;window.CineMATEArt.set(img,data.poster,[],()=>{},()=>{img.hidden=true});}
   document.getElementById('playSeries').disabled=false;
+  try{const root=document.getElementById('hero');window.CineMATETitleDetail?.layout(root,{...data,title:series.title},catalog.series,{copy:root.querySelector('.hero-content'),button:document.getElementById('playSeries'),summary,href:x=>'/serie.html?id='+encodeURIComponent(x.slug)+'&v=2'});}catch(e){console.warn('Ficha de serie',e)}
   const el = id => document.getElementById(id);
   let player=null, ready=false, selected=0, generation=0, ids=[];
   const list=el('episodeGrid'), buttons=[];

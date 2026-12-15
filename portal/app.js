@@ -86,6 +86,7 @@ function makePlayerCover(m,p,offset){
  for(let i=0;i<3;i++)dots.append(el('span','.','player-cover-loading-dot'));
  loading.append(dots);cover.append(loading);
  const details=el('div',null,'player-cover-details');details.append(el('h3',m.title),el('p',[m.year,m.director,m.genre,m.duration?m.duration+' min':''].filter(Boolean).join(' · ')));cover.append(details);
+ try{window.CineMATETitleDetail?.movie(cover,m,pendingCatalog?.movies||movies,{href:filmPath});}catch(e){console.warn('Ficha de título',e)}
  return cover;
 }
 
