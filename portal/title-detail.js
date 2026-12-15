@@ -6,7 +6,7 @@
  const groupName=v=>norm(v).replace(/\s*[-—–·:]?\s*temporada\s+\d+.*$/,'').trim();
  const words=m=>new Set([m.genre,m.network,m.genres].flat(2).filter(Boolean).flatMap(v=>norm(typeof v==='object'?v.name:v).split(/[,;|·/]+/)).map(v=>v.trim()).filter(v=>v&&!['cine clasico','cine argentino'].includes(v)));
  function names(m){return [...new Set([m.cast,m.castNames,m.actors].flat(2).map(v=>clean(typeof v==='object'?v?.name:v)).filter(Boolean))].slice(0,8)}
- function img(url,cls){let u;try{u=new URL(url,location.origin);if(u.protocol!=='https:'||u.username||u.password)return null}catch{return null}const a=make('img',cls);a.alt='';a.loading='lazy';a.decoding='async';a.onerror=()=>a.remove();a.src=u.href;return a}
+ function img(url,cls){if(typeof url!=='string'||!url.trim())return null;let u;try{u=new URL(url,location.origin);if(u.protocol!=='https:'||u.username||u.password)return null}catch{return null}const a=make('img',cls);a.alt='';a.loading='lazy';a.decoding='async';a.onerror=()=>a.remove();a.src=u.href;return a}
  function info(m,summary){const left=make('aside','cm-title-info');left.setAttribute('aria-label','Información del título');
   left.append(make('h2','cm-title-heading','Sinopsis'));
   if(summary){summary.classList.add('cm-title-summary');left.append(summary);if(!clean(summary.textContent)){const empty=make('p','cm-title-empty','Sinopsis no disponible.');left.append(empty);const update=()=>{empty.hidden=!!clean(summary.textContent)};new MutationObserver(update).observe(summary,{childList:true,characterData:true,subtree:true});update()}}

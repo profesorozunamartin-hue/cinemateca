@@ -47,3 +47,7 @@
  .cm-detail-cover:not(.player-cover-transition)>.cm-title-similar{order:4}
 }
 @media(prefers-reduced-motion:reduce){.cm-title-similar,.cm-title-play-button{transition:none}}
+
+.cinema .cm-detail-intro[hidden]{display:none!important}
+.cinema .cm-title-layout .hero-actions{margin:0}
+.cinema .cm-title-layout>.hero-actions:empty{display:none!important}
