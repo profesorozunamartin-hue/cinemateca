@@ -770,8 +770,8 @@ function render(){
  }
  if(!list.length)return;
  // Apps Script returns rows in insertion order; take the last twenty catalog entries.
- if(!moviesOnly)addShelf(grid,'Especiales navideños',movies.filter(m=>{const genres=movieGenres(m).map(genreKey);return genres.includes('navidad')&&!genres.some(g=>/\b(terror|horror|slasher)\b/.test(g))}).reverse(),'navidad');
  addShelf(grid,'Agregadas recientemente',movies.slice(-20).reverse());
+ if(!moviesOnly)addShelf(grid,'Especiales navideños',movies.filter(m=>{const genres=movieGenres(m).map(genreKey);return genres.includes('navidad')&&!genres.some(g=>/\b(terror|horror|slasher)\b/.test(g))}).reverse(),'navidad');
  const groups=homeGroups(list).filter(g=>moviesOnly||g.key!=='navidad');
  for(const group of groups)addShelf(grid,group.label,randomHomeMovies(group),group.key);
  if(!moviesOnly){insertHomeSeries();loadSearchSeries();}
