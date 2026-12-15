@@ -29874,6 +29874,124 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
+  },
+  {
+    "id": "editorial-hl-oA5CqbM8B5M",
+    "title": "Confiar es bueno, enamorarse es mejor",
+    "original": "Rosamunde Pilcher: Vertrauen ist gut, verlieben ist besser",
+    "year": "2014",
+    "director": "Stefan Bartmann",
+    "genre": "Drama, Romance",
+    "duration": 89,
+    "synopsis": "Un antiguo delincuente trabaja en la seguridad de una compañía farmacéutica y se enamora de una de sus propietarias mientras otras empresas buscan apropiarse de una investigación.",
+    "castNames": [
+      "Kai Scheve",
+      "Jana Klinge",
+      "Bruno Eyron",
+      "Franziska Schlattner"
+    ],
+    "metadataSource": "https://www.sensacine.com/peliculas/pelicula-232260/",
+    "url": "https://www.youtube.com/watch?v=oA5CqbM8B5M",
+    "poster": "https://i.ytimg.com/vi/oA5CqbM8B5M/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/oA5CqbM8B5M/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-CxMTq5NXavk",
+    "title": "De vuelta al mar",
+    "original": "Katie Fforde: Zurück ans Meer",
+    "year": "2015",
+    "director": "John Delbridge",
+    "genre": "Drama",
+    "duration": 88,
+    "synopsis": "Los problemas familiares de Graham y Amber toman un rumbo inesperado cuando desaparece el hijo de unos amigos.",
+    "castNames": [
+      "Jennifer Ulrich",
+      "Oliver Korittke",
+      "Heiko Ruprecht",
+      "Marleen Quentin"
+    ],
+    "metadataSource": "https://www.sensacine.com/peliculas/pelicula-235766/",
+    "url": "https://www.youtube.com/watch?v=CxMTq5NXavk",
+    "poster": "https://i.ytimg.com/vi/CxMTq5NXavk/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/CxMTq5NXavk/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-KVEE4N1YFFg",
+    "title": "Mi media vida entera",
+    "original": "My Whole Half Life",
+    "year": "2014",
+    "director": "Michael Karen",
+    "genre": "Romance, Drama",
+    "duration": 82,
+    "synopsis": "Tras separarse de su marido, Franziska viaja a Irlanda para asistir a una boda familiar e intenta reconciliar a dos antiguos enamorados con ayuda de un misterioso libro.",
+    "castNames": [
+      "Julia Richter",
+      "Roman Knizka",
+      "Yvonne Catterfeld"
+    ],
+    "metadataSource": "https://www.eitb.eus/es/television/detalle/4308128/mi-media-vida-entera-no-hay-preocuparse-14-agosto/",
+    "url": "https://www.youtube.com/watch?v=KVEE4N1YFFg",
+    "poster": "https://i.ytimg.com/vi/KVEE4N1YFFg/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/KVEE4N1YFFg/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-GLxJ6z6CF2o",
+    "title": "Una amistad diferente",
+    "original": "An Uncommon Grace",
+    "year": "2017",
+    "director": "David Mackay",
+    "genre": "Romance, Drama, Misterio",
+    "duration": 89,
+    "synopsis": "Una enfermera militar vuelve a la granja de su abuela y ayuda a una familia amish tras un incidente violento. Allí surge una relación que desafía las costumbres de la comunidad.",
+    "castNames": [
+      "Jes Macallan",
+      "Sean Faris",
+      "Kelly McGillis"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/an_uncommon_grace/cast-and-crew",
+    "url": "https://www.youtube.com/watch?v=GLxJ6z6CF2o",
+    "poster": "https://i.ytimg.com/vi/GLxJ6z6CF2o/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/GLxJ6z6CF2o/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
