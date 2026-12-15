@@ -31054,6 +31054,246 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
+  },
+  {
+    "id": "editorial-hl-tBr-iRmjmnU",
+    "title": "Love Meet Hope",
+    "original": "Love Meet Hope",
+    "year": "2016",
+    "director": "Bennie Woodell",
+    "genre": "Comedia, Drama, Romance",
+    "duration": 93,
+    "synopsis": "Un abuelo comparte historias sobre el amor con su nieto, mientras dos personas intentan encontrar un nuevo sentido a sus vidas.",
+    "castNames": [
+      "Amanda Markowitz",
+      "Bradley Fowler",
+      "Edward Asner"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/love_meet_hope",
+    "url": "https://www.youtube.com/watch?v=tBr-iRmjmnU",
+    "poster": "https://i.ytimg.com/vi/tBr-iRmjmnU/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/tBr-iRmjmnU/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-tb5_mhpkV_A",
+    "title": "Por amor a George",
+    "original": "For the Love of George",
+    "year": "2018",
+    "director": "Maria Burton",
+    "genre": "Comedia, Romance",
+    "duration": 89,
+    "synopsis": "Tras descubrir la infidelidad de su marido, una mujer británica viaja a Los Ángeles con la ilusión de conocer a George Clooney.",
+    "castNames": [
+      "Nadia Jordan",
+      "Rex Lee",
+      "Rosanna Arquette",
+      "Tate Donovan"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/for_the_love_of_george_2018",
+    "url": "https://www.youtube.com/watch?v=tb5_mhpkV_A",
+    "poster": "https://i.ytimg.com/vi/tb5_mhpkV_A/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/tb5_mhpkV_A/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-A3zeF7O88BQ",
+    "title": "Amor en Alaska",
+    "original": "Love Alaska",
+    "year": "2019",
+    "director": "Justin G. Dyck",
+    "genre": "Romance, Drama",
+    "duration": 95,
+    "synopsis": "Dos amigos de la infancia regresan a su pueblo natal de Alaska, donde deben afrontar su pasado y decidir si pueden construir un futuro juntos.",
+    "castNames": [
+      "Sarah Podemski",
+      "Victor Zinck Jr."
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/love_alaska",
+    "url": "https://www.youtube.com/watch?v=A3zeF7O88BQ",
+    "poster": "https://i.ytimg.com/vi/A3zeF7O88BQ/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/A3zeF7O88BQ/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-bYkaBQzAcoc",
+    "title": "Navidad en Beverly Hills",
+    "original": "Beverly Hills Christmas",
+    "year": "2015",
+    "director": "Brian Skiba",
+    "genre": "Drama, Fantasía, Comedia, Navidad",
+    "duration": 86,
+    "synopsis": "Una adolescente privilegiada recibe la ayuda de un ángel que le enseña el valor de la generosidad y el verdadero sentido de la Navidad.",
+    "castNames": [
+      "Dean Cain",
+      "Ravin Spangler",
+      "Donna Spangler",
+      "Vincent De Paul"
+    ],
+    "metadataSource": "https://tv.apple.com/us/movie/beverly-hills-christmas/umc.cmc.2z7jlt6dt5khheid9e5jbea3z",
+    "url": "https://www.youtube.com/watch?v=bYkaBQzAcoc",
+    "poster": "https://i.ytimg.com/vi/bYkaBQzAcoc/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/bYkaBQzAcoc/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-KlZenlLy1Xo",
+    "title": "Nunca es tarde para enamorarse",
+    "original": "Last Chance Harvey",
+    "year": "2008",
+    "director": "Joel Hopkins",
+    "genre": "Drama, Romance",
+    "duration": 92,
+    "synopsis": "Un músico estadounidense viaja a Londres para la boda de su hija y conoce a una mujer que le ofrece la posibilidad de empezar de nuevo.",
+    "castNames": [
+      "Dustin Hoffman",
+      "Emma Thompson",
+      "Eileen Atkins",
+      "James Brolin"
+    ],
+    "metadataSource": "https://catalog.afi.com/Film/64683-LAST-CHANCEHARVEY",
+    "url": "https://www.youtube.com/watch?v=KlZenlLy1Xo",
+    "poster": "https://i.ytimg.com/vi/KlZenlLy1Xo/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/KlZenlLy1Xo/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-YBziYhYpk70",
+    "title": "L!fe Happens",
+    "original": "Life Happens",
+    "year": "2011",
+    "director": "Kat Coiro",
+    "genre": "Comedia, Drama, Romance",
+    "duration": 95,
+    "synopsis": "Una joven madre intenta compaginar la crianza de su bebé con sus amistades y su vida sentimental.",
+    "castNames": [
+      "Krysten Ritter",
+      "Kate Bosworth",
+      "Rachel Bilson",
+      "Geoff Stults"
+    ],
+    "metadataSource": "https://www.imdb.com/title/tt1726589/",
+    "url": "https://www.youtube.com/watch?v=YBziYhYpk70",
+    "poster": "https://i.ytimg.com/vi/YBziYhYpk70/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/YBziYhYpk70/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-xh97BvsMjmk",
+    "title": "Una historia de amor",
+    "original": "A Case of You",
+    "year": "2013",
+    "director": "Kat Coiro",
+    "genre": "Comedia, Romance",
+    "duration": 91,
+    "synopsis": "Un escritor estudia los gustos de una joven barista en las redes sociales para conquistarla, pero su estrategia amenaza con complicar una relación auténtica.",
+    "castNames": [
+      "Justin Long",
+      "Evan Rachel Wood",
+      "Sam Rockwell",
+      "Peter Dinklage",
+      "Brendan Fraser"
+    ],
+    "metadataSource": "https://catalog.afi.com/Film/69823-A-CASE-OF-YOU",
+    "url": "https://www.youtube.com/watch?v=xh97BvsMjmk",
+    "poster": "https://i.ytimg.com/vi/xh97BvsMjmk/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/xh97BvsMjmk/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-Uq8cVtUUcWw",
+    "title": "De 5 a 7",
+    "original": "5 to 7",
+    "year": "2014",
+    "director": "Victor Levin",
+    "genre": "Drama, Comedia, Romance",
+    "duration": 95,
+    "synopsis": "Un joven escritor de Nueva York inicia una relación con una mujer francesa casada, limitada a dos horas al día.",
+    "castNames": [
+      "Anton Yelchin",
+      "Bérénice Marlohe",
+      "Olivia Thirlby",
+      "Lambert Wilson",
+      "Frank Langella",
+      "Glenn Close"
+    ],
+    "metadataSource": "https://en.wikipedia.org/wiki/5_to_7",
+    "url": "https://www.youtube.com/watch?v=Uq8cVtUUcWw",
+    "poster": "https://i.ytimg.com/vi/Uq8cVtUUcWw/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/Uq8cVtUUcWw/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
