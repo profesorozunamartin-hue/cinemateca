@@ -30448,6 +30448,315 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
+  },
+  {
+    "id": "editorial-hl-ZACVCIDmhxU",
+    "title": "Los tres mosqueperros",
+    "original": "The Three Dogateers",
+    "year": "2014",
+    "director": "Jesse Baget",
+    "genre": "Comedia, Aventura, Familiar, Infantil, Navidad",
+    "duration": 87,
+    "synopsis": "Tres perros salen en busca de los ladrones que robaron los regalos navideños de su familia.",
+    "castNames": [
+      "Dean Cain",
+      "Richard Riehle",
+      "Bill Oberst Jr."
+    ],
+    "metadataSource": "https://www.netflix.com/title/80015228",
+    "url": "https://www.youtube.com/watch?v=ZACVCIDmhxU",
+    "poster": "https://i.ytimg.com/vi/ZACVCIDmhxU/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/ZACVCIDmhxU/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/ZACVCIDmhxU/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-XSmDrhrwwPU",
+    "title": "Perro de Navidad",
+    "original": "A Doggone Christmas",
+    "year": "2016",
+    "director": "Jim Wynorski",
+    "genre": "Comedia, Familiar, Infantil, Navidad",
+    "duration": 83,
+    "synopsis": "Dos hermanos protegen a un perro con poderes telepáticos que ha escapado de un laboratorio gubernamental.",
+    "castNames": [
+      "Jaret Sacrey",
+      "Lauren Parkinson",
+      "Dilan Patton",
+      "Walker Mintz"
+    ],
+    "metadataSource": "https://visionfilms.net/film-detail?id=2f63c376-abf6-e511-9488-0e563b5fb261",
+    "url": "https://www.youtube.com/watch?v=XSmDrhrwwPU",
+    "poster": "https://s3.amazonaws.com/cdn.filmtrackonline.com/c01142/starcm_vault_root/images/%7B2f63c376-abf6-e511-9488-0e563b5fb261%7D/20160707T124417/ADoggoneChristmas_WebLg.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/XSmDrhrwwPU/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/XSmDrhrwwPU/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-KNQ9bEq0WJ8",
+    "title": "Caminos del corazón",
+    "original": "Pad na jou hart",
+    "year": "2014",
+    "director": "Jaco Smit",
+    "genre": "Romance, Aventura, Drama",
+    "duration": 112,
+    "synopsis": "Un empresario debe cumplir una serie de pruebas impuestas por el testamento de su padre durante un viaje por Sudáfrica. En el camino conoce a Amory.",
+    "castNames": [
+      "Ivan Botha",
+      "DonnaLee Roberts",
+      "Marius Weyers"
+    ],
+    "metadataSource": "https://www.samdb.co.za/titleproductionnotes/1816",
+    "url": "https://www.youtube.com/watch?v=KNQ9bEq0WJ8",
+    "poster": "https://i.ytimg.com/vi/KNQ9bEq0WJ8/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/KNQ9bEq0WJ8/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/KNQ9bEq0WJ8/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-jsQ4w80jC58",
+    "title": "Un milagro en el lago de Navidad",
+    "original": "A Miracle on Christmas Lake",
+    "year": "2016",
+    "director": "John Kissack",
+    "genre": "Drama, Fantasía, Familiar, Navidad",
+    "duration": 110,
+    "synopsis": "Un adolescente que atraviesa una pérdida encuentra esperanza cuando aparece una pista de hielo en el lago cercano a su hogar.",
+    "castNames": [
+      "Siobhan Williams",
+      "Will Sasso",
+      "Jake Church",
+      "Kristian Wang",
+      "Anne Hawthorne"
+    ],
+    "metadataSource": "https://www.filmaffinity.com/es/film892356.html",
+    "url": "https://www.youtube.com/watch?v=jsQ4w80jC58",
+    "poster": "https://i.ytimg.com/vi/jsQ4w80jC58/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/jsQ4w80jC58/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/jsQ4w80jC58/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-BW1I4dXD_q4",
+    "title": "Despedida de soltera",
+    "original": "Bachelorette",
+    "year": "2012",
+    "director": "Leslye Headland",
+    "genre": "Comedia",
+    "duration": 87,
+    "synopsis": "Tres antiguas amigas se reúnen para celebrar una boda, pero una noche de excesos amenaza con arruinar la ceremonia.",
+    "castNames": [
+      "Kirsten Dunst",
+      "Isla Fisher",
+      "Lizzy Caplan",
+      "Rebel Wilson",
+      "James Marsden"
+    ],
+    "metadataSource": "https://vertigofilms.es/movie/despedida-de-soltera-bachelorette/",
+    "url": "https://www.youtube.com/watch?v=BW1I4dXD_q4",
+    "poster": "https://i.ytimg.com/vi/BW1I4dXD_q4/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/BW1I4dXD_q4/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/BW1I4dXD_q4/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-jcryy2rPuYQ",
+    "title": "Las aventuras de Petey y sus amigos",
+    "original": "The Adventures of Petey and Friends",
+    "year": "2016",
+    "director": "Lucas Qiao",
+    "genre": "Animación, Aventura, Infantil, Familiar",
+    "duration": 72,
+    "synopsis": "Un joven avión de combate intenta rescatar a su mejor amigo, perdido en el desierto.",
+    "castNames": [
+      "Cutter Palacios",
+      "Troy Randal Smith",
+      "James Larabee",
+      "Jeannie Tirado"
+    ],
+    "metadataSource": "https://tubitv.com/movies/409850/adventures-of-petey-and-friends",
+    "url": "https://www.youtube.com/watch?v=jcryy2rPuYQ",
+    "poster": "https://i.ytimg.com/vi/jcryy2rPuYQ/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/jcryy2rPuYQ/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/jcryy2rPuYQ/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-TZaGtO8ZqQI",
+    "title": "Una historia de caballos",
+    "original": "A Horse Story",
+    "year": "2016",
+    "director": "John Rogers",
+    "genre": "Drama, Aventura, Familiar, Infantil",
+    "duration": 96,
+    "synopsis": "Una niña encuentra en su caballo un compañero extraordinario que la ayuda a comprender los desafíos de crecer.",
+    "castNames": [
+      "Jackie R. Jacobson",
+      "Kix Brooks",
+      "Joe Bell",
+      "Danny Trejo",
+      "Bernie Kopell"
+    ],
+    "metadataSource": "https://www.primevideo.com/detail/0L8DF84ZK9UB1KMNXL3G7ATFK8",
+    "url": "https://www.youtube.com/watch?v=TZaGtO8ZqQI",
+    "poster": "https://i.ytimg.com/vi/TZaGtO8ZqQI/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/TZaGtO8ZqQI/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/TZaGtO8ZqQI/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-XoL-LaK1RLM",
+    "title": "La princesa y el poni",
+    "original": "Princess and the Pony",
+    "year": "2011",
+    "director": "Rachel Lee Goldenberg",
+    "genre": "Drama, Familiar, Infantil",
+    "duration": 87,
+    "synopsis": "Una joven princesa viaja a Estados Unidos para vivir con su tía y entabla amistad con un poni al que intenta proteger.",
+    "castNames": [
+      "Fiona Perry",
+      "Bobbi Jo Lathan",
+      "Ron Hajak",
+      "Bill Oberst Jr."
+    ],
+    "metadataSource": "https://tv.apple.com/ar/movie/princess-and-the-pony/umc.cmc.13uxzuwsyyk9pzctbxtscj7q7",
+    "url": "https://www.youtube.com/watch?v=XoL-LaK1RLM",
+    "poster": "https://i.ytimg.com/vi/XoL-LaK1RLM/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/XoL-LaK1RLM/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/XoL-LaK1RLM/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-0vuitbYo8b8",
+    "title": "Dulce como el amor",
+    "original": "Love Is a Piece of Cake",
+    "year": "2020",
+    "director": "David I. Strasser",
+    "genre": "Romance, Comedia",
+    "duration": 90,
+    "synopsis": "Una pastelera intenta salvar su negocio familiar mientras descubre una nueva oportunidad sentimental al preparar una tarta de bodas.",
+    "castNames": [
+      "Lindsey Gort",
+      "Greyston Holt",
+      "Julia Benson"
+    ],
+    "metadataSource": "https://www.studiotf1america.com/programming/love-is-a-piece-of-cake/",
+    "url": "https://www.youtube.com/watch?v=0vuitbYo8b8",
+    "poster": "https://i.ytimg.com/vi/0vuitbYo8b8/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/0vuitbYo8b8/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/0vuitbYo8b8/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-mnEyQsN6Q3Y",
+    "title": "Sobre nosotros",
+    "original": "About Us",
+    "year": "2020",
+    "director": "Stefan Schwartz",
+    "genre": "Drama, Romance",
+    "duration": 97,
+    "synopsis": "Un matrimonio regresa al lugar de su luna de miel en Italia para intentar reconstruir su relación.",
+    "castNames": [
+      "Ross McCall",
+      "Allison Miller",
+      "Alessandra Mastronardi"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/about_us",
+    "url": "https://www.youtube.com/watch?v=mnEyQsN6Q3Y",
+    "poster": "https://i.ytimg.com/vi/mnEyQsN6Q3Y/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/mnEyQsN6Q3Y/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/mnEyQsN6Q3Y/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
