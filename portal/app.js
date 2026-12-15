@@ -397,6 +397,8 @@ function filmCard(m){
 }
 // Keep the navigation alphabetical; editorial order applies only to home shelves.
 const homeGenreOrder=[],homeMovieOrder=new Map();
+const homeShelfRanks=new Map();
+function homeShelfRank(key){if(!homeShelfRanks.has(key))homeShelfRanks.set(key,Math.random());return homeShelfRanks.get(key)}
 let rowObserver=null,shelfObserver=null,shelfPreloadObserver=null;
 const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap(),shelfReset=new WeakMap();
 const trackedShelves=new Set();let shelfRevealFrame=0;
@@ -419,6 +421,7 @@ function homeGroups(list){
  const rest=groups.filter(group=>group.key!=='__sin_genero'&&!homePriority.includes(group.key));
  const known=new Set(homeGenreOrder);
  for(const group of randomSample(rest.filter(group=>!known.has(group.key)),rest.length))homeGenreOrder.push(group.key);
+ if(!moviesOnly){for(const group of groups)homeShelfRank(group.key);return [...groups].sort((a,b)=>homeShelfRank(a.key)-homeShelfRank(b.key));}
  return [...homePriority,...homeGenreOrder.filter(key=>!homePriority.includes(key)),'__sin_genero'].map(key=>byKey.get(key)).filter(Boolean);
 }
 function randomHomeMovies(group){
@@ -459,7 +462,7 @@ function shelfCatalogHref(key,title){
 }
 function addShelf(container,title,list,key=null,before=null,repeat=false,options={}){
  if(!moviesOnly)list=distinctShelf(list);
- if(!list.length||(!moviesOnly&&list.length<HOME_SHELF_MIN))return;
+ if(!list.length||(!moviesOnly&&key!=='navidad'&&list.length<HOME_SHELF_MIN))return;
  if(!moviesOnly)list=orderShelfArt(list);
  const section=el('section',null,'catalog-shelf'),head=el('div',null,'shelf-head'),heading=el('h3',title,'shelf-title'),actions=el('div',null,'shelf-actions'),rail=el('div',null,'films shelf-rail');
  section.dataset.shelfKey=key===null?'recent':key;rail.setAttribute('aria-label',title);rail.tabIndex=0;
@@ -577,14 +580,15 @@ function insertHomeSeries(){
  if(!recent)return;
  const extras=eligibleHomeGroups([...homeSeriesGroups(),...collectionHomeGroups()]);
  const initialKeys=homeExtraOrder;
- const anchors=[recent,...Array.from(grid.children).filter(s=>s.classList.contains('catalog-shelf')&&!s.dataset.shelfKey?.startsWith('__')&&s!==recent&&!discovery?.rows.includes(s))];
+ const fixedKeys=new Set(['recent','navidad']);
  for(let i=0;i<initialKeys.length;i++){
   const g=extras.find(x=>x.key===initialKeys[i]);
   if(!g||Array.from(grid.children).some(s=>s.dataset.shelfKey===g.key))continue;
   let sample=homeExtraSamples.get(g.key);
   if(!sample){sample=orderShelfArt(randomSample(g.movies,g.movies.length)).slice(0,20);homeExtraSamples.set(g.key,sample)}
-  const anchor=anchors[Math.min(i,anchors.length-1)];
-  addShelf(grid,g.label,sample,g.key,anchor.nextElementSibling,false,{card:g.card});
+  const rank=homeShelfRank(g.key);
+  const before=Array.from(grid.children).find(s=>s===discovery?.marker||discovery?.rows.includes(s)||(s.classList.contains('catalog-shelf')&&!fixedKeys.has(s.dataset.shelfKey)&&homeShelfRank(s.dataset.shelfKey)>rank))||null;
+  addShelf(grid,g.label,sample,g.key,before,false,{card:g.card});
  }
  if(discovery?.grid===grid){
   discovery.groups=allDiscoveryGroups(discovery.movieGroups);
