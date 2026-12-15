@@ -30541,7 +30541,9 @@ const FILMS=[
     "metadataSource": "https://www.filmaffinity.com/es/film892356.html",
     "url": "https://www.youtube.com/watch?v=jsQ4w80jC58",
     "poster": "https://pics.filmaffinity.com/a_miracle_on_christmas_lake-643049069-large.jpg",
-    "posterFallbacks": ["https://m.media-amazon.com/images/M/MV5BYzA1MDM5YjItODU5Yy00YTI3LThmZTQtZDQzMjRhY2RjZGU1XkEyXkFqcGc%40._V1_.jpg"],
+    "posterFallbacks": [
+      "https://m.media-amazon.com/images/M/MV5BYzA1MDM5YjItODU5Yy00YTI3LThmZTQtZDQzMjRhY2RjZGU1XkEyXkFqcGc%40._V1_.jpg"
+    ],
     "provider": "youtube",
     "rightsSource": "",
     "license": "",
