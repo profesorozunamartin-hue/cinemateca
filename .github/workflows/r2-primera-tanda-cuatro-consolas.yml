@@ -1,0 +1,180 @@
+name: CineMATE R2 - primera tanda cuatro consolas
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: Diagnosticar (sin escrituras) o importar
+        type: choice
+        options: [diagnostico, importar]
+        default: diagnostico
+      limite_gb:
+        description: Limite total autorizado en R2 (GB decimales)
+        type: number
+        default: 8
+permissions:
+  contents: read
+concurrency:
+  group: cinemate-r2-import
+  cancel-in-progress: false
+jobs:
+  primera-tanda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      AWS_DEFAULT_REGION: auto
+      MODE: ${{ inputs.modo }}
+      LIMIT_GB: ${{ inputs.limite_gb }}
+    steps:
+      - name: Herramientas
+        run: |
+          python -m pip install --quiet 'boto3>=1.35,<2'
+          command -v 7z >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y p7zip-full)
+      - name: Comprobar lote, deduplicar y calcular espacio
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,re,json,hashlib,tempfile,subprocess,collections,shutil
+          from pathlib import Path
+          import boto3
+          from botocore.config import Config
+          endpoint=re.sub(r'\s+','',os.environ['R2_ENDPOINT']).rstrip('/')
+          endpoint=re.sub(r'/cinemateretro$','',endpoint)
+          if re.fullmatch(r'[a-fA-F0-9]{32}',endpoint): endpoint='https://'+endpoint+'.r2.cloudflarestorage.com'
+          elif not endpoint.startswith('https://'): endpoint='https://'+endpoint
+          if not re.fullmatch(r'https://[a-fA-F0-9]{32}(?:\.(?:eu|fedramp|us))?\.r2\.cloudflarestorage\.com',endpoint): raise SystemExit('Endpoint R2 no valido')
+          s3=boto3.client('s3',endpoint_url=endpoint,region_name='auto',config=Config(signature_version='s3v4',s3={'addressing_style':'path'}))
+          bucket='cinemateretro'
+          existing={}
+          for page in s3.get_paginator('list_objects_v2').paginate(Bucket=bucket):
+              existing.update({o['Key']:o['Size'] for o in page.get('Contents',[])})
+          parts={int(m[1]):k for k in existing if (m:=re.fullmatch(r'entrada/CineMATE_Juegos\.zip\.part(\d{2})\.rar',k,re.I))}
+          if set(parts)!=set(range(1,11)):
+              raise SystemExit(f'Se esperaban exactamente diez volumenes; encontrados: {sorted(parts)}')
+          used=sum(existing.values())
+          limit=int(float(os.environ['LIMIT_GB'])*1_000_000_000)
+          if limit<=0: raise SystemExit('Limite invalido')
+          key_catalog='catalog/games.json'
+          if key_catalog not in existing: raise SystemExit('No se encuentra el catalogo existente; no se modificara nada.')
+          old=json.loads(s3.get_object(Bucket=bucket,Key=key_catalog)['Body'].read())
+          if not isinstance(old.get('games'),list): raise SystemExit('Formato de catalogo inesperado')
+          manifest={o['id']:o for o in old['games']}
+          if len(manifest)!=len(old['games']): raise SystemExit('IDs repetidos en catalogo actual')
+          exclude=set("""
+          b20ee28d84754a7b2be177b6142265dd32a2b7aeb37555117c928e4c03edf677
+          1226be6fe6dd71e209cb369cb2f150ec352fc30a4b6affc690e0920bff81bde9
+          2016ec641bee31ee2ab586ef60ae5034064111ce09ebbf117b2d2b7a9e03f333
+          d83046ef64bce4aad9c31fd38e4f7925be7a8f6262f634ed07246822967656d9
+          a9411f45ae1acf9bc6ca191f07088998a6d7f92c29c4df25b44d1e466de67696
+          604f62f39f4212e4719cd12d1ea9e5a3be802e879070a0806e3b0d55a6ff0d4f
+          24945f067192e2ee9b532e5d07a31fd75a23c3a5521d9ae594868cf97646930a
+          d79790863c12154beb65190bcfb8236628f9aa132981ae0e7a3c05d6f18bdb3f
+          aab07891196a3875e384b843145f2212d49232545bca6bd14771defc6fd8e77a
+          acda2263a1adf96c30b71219fe540bed1b8f87d09d9c64dbcb521ef303afdb34
+          807fad62005e8bb10c239943a2c977560aee866d1db80140e762526120c07480
+          f78afa425051586922b8b3d19feda836be31309979aa31bd1cf56a706f609ccd
+          017c9bbe4f4b2a6eea9c2f7bc3b03900097168c1aa2f3e2899e625a0f5ca20e7
+          5a5497f47bf3892d60476151494b8e5b7949e6db728ed513d162095d54de1b9a
+          bcce72b5e64cd2b161033c3c2a9c089725a2c8b5c5d9d2180f9d7ff9659b140f
+          79711fa55e8a4ea66201cfa10e01e4e222380821bd10b03c660a1287ce5c64c3
+          81a30f887132792896796d0aebce628d7c092f3b2642b83bf2fc78f7c940ce34
+          338902a4ef8e5ca21578a09814bebb9736e3ce0e80357680ac78a4d29f0aa214
+          d45bd12001fdee3986cdf22bbd17a6165113a68f5cb8a7c9f51ed13904812347
+          dcb55852d49fce558c9115b1ae604afcafe61c4670cbc4082cc9d0bc3825464e
+          0d99786599912b6ac9abd4bf1d0d64748c108cd265472c3017a6cac2166ae285
+          f369f476334440ba86eec9866cb2be196efd20ca7e50da747c8f95256f90f475
+          """.split())
+          consoles={'nintendo_nes':('nes',{'.nes'}),'super_nintendo':('snes',{'.smc','.sfc'}),'sega_mega_drive':('segaMD',{'.bin','.smd','.md','.gen'}),'nintendo_64':('n64',{'.n64','.v64','.z64'})}
+          expected={'nes':3830,'snes':1501,'segaMD':911,'n64':13}
+          env={k:v for k,v in os.environ.items() if not k.startswith(('AWS_','R2_','ACTIONS_','GITHUB_'))}
+          def extract(archive,dest):
+              dest.mkdir()
+              info=subprocess.run(['7z','l','-slt',str(archive)],check=True,capture_output=True,text=True,errors='replace',env=env)
+              total=sum(int(n) for n in re.findall(r'^Size = (\d+)\s*$',info.stdout,re.M))
+              if total>6_500_000_000: raise SystemExit('Archivo excede limite de extraccion')
+              subprocess.run(['7z','x','-y','-bd','-bso0','-o'+str(dest),str(archive)],check=True,env=env)
+          with tempfile.TemporaryDirectory() as td:
+              root=Path(td)
+              if shutil.disk_usage(root).free<12_000_000_000: raise SystemExit('Espacio temporal insuficiente')
+              for n,k in sorted(parts.items()):
+                  s3.download_file(bucket,k,str(root/Path(k).name))
+              first=root/Path(parts[1]).name
+              outer=root/'outer'
+              extract(first,outer)
+              def regular(base):
+                  return [p for p in base.rglob('*') if p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(base.resolve())]
+              base=outer
+              nested=[p for p in regular(outer) if p.suffix.lower()=='.zip']
+              if len(nested)==1:
+                  base=root/'inner'
+                  extract(nested[0],base)
+              candidate={}
+              counts=collections.Counter()
+              skipped=0
+              for p in regular(base):
+                  rel=p.relative_to(base)
+                  match=[consoles[a.casefold()] for a in rel.parts[:-1] if a.casefold() in consoles]
+                  if len(match)!=1: continue
+                  core,exts=match[0]
+                  ext=p.suffix.lower()
+                  if ext not in exts: continue
+                  with p.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+                  if digest in exclude:
+                      skipped+=1
+                      continue
+                  if digest in candidate: raise SystemExit('Hash duplicado inesperado en el lote')
+                  size=p.stat().st_size
+                  key=f'roms/{core}/{digest}{ext}'
+                  candidate[digest]=(p,{'id':digest,'title':p.stem,'filename':p.name,'core':core,'key':key,'size':size})
+                  counts[core]+=1
+              fingerprint=hashlib.sha256('\n'.join(sorted(candidate)).encode()).hexdigest()
+              print('Conteo por consola:',dict(counts),'Excluidos:',skipped,flush=True)
+              if dict(counts)!=expected or fingerprint!='994254c7ea34c4fc87286fde6e53db7064c99ab4a556dbf089951af6c2795dcd':
+                  raise SystemExit('El lote no coincide con los 6255 hashes prevalidados; no se escribira nada.')
+              # Preserve every existing catalog entry. Existing N64 frontend support is not assumed:
+              # only stage N64 objects until frontend support is checked.
+              merged=dict(manifest)
+              pending=[]
+              already=0
+              n64_pending=0
+              for digest,(p,item) in candidate.items():
+                  if digest in manifest:
+                      olditem=manifest[digest]
+                      if olditem.get('key') not in existing or existing[olditem['key']]!=item['size']:
+                          raise SystemExit('Entrada previa inconsistente; se conserva sin cambios.')
+                      already+=1
+                      continue
+                  key=item['key']
+                  if key in existing and existing[key]!=item['size']:
+                      raise SystemExit('Objeto previo inconsistente; no se sobrescribira.')
+                  if key not in existing: pending.append((p,item))
+                  if item['core']=='n64':
+                      n64_pending+=1
+                  else:
+                      merged[digest]=item
+              payload=json.dumps({**old,'games':sorted(merged.values(),key=lambda o:str(o.get('title','')).casefold())},ensure_ascii=False).encode()
+              extra=sum(item['size'] for _,item in pending)
+              projected=used+extra+len(payload)
+              print('Catalogo anterior:',len(manifest),'Coincidencias:',already,'Objetos nuevos:',len(pending),'N64 pendientes de activar:',n64_pending,flush=True)
+              print('Bytes actuales:',used,'Bytes adicionales:',extra,'Proyeccion conservadora:',projected,'Limite:',limit,flush=True)
+              print('Nuevas entradas para catalogo:',len(merged)-len(manifest),flush=True)
+              if os.environ['MODE']!='importar':
+                  print('DIAGNOSTICO: no se ha escrito ni eliminado ningun objeto.')
+                  if projected>limit: print('La importacion excede el limite actual.')
+                  raise SystemExit(0)
+              if projected>limit: raise SystemExit('Se supera el limite autorizado; no se ha escrito nada.')
+              for i,(p,item) in enumerate(pending,1):
+                  # Conditional write prevents replacing a concurrent object.
+                  with p.open('rb') as f:
+                      s3.put_object(Bucket=bucket,Key=item['key'],Body=f,ContentType='application/octet-stream',IfNoneMatch='*')
+                  if i%100==0: print('Objetos nuevos escritos:',i,flush=True)
+              # Only update the catalog after every new object has been stored.
+              current=s3.get_object(Bucket=bucket,Key=key_catalog)
+              latest=json.loads(current['Body'].read())
+              if latest!=old: raise SystemExit('El catalogo cambio durante el proceso; se conservan las entradas previas.')
+              s3.put_object(Bucket=bucket,Key=key_catalog,Body=payload,ContentType='application/json',IfMatch=current['ETag'])
+              print('Importacion terminada. Catalogo:',len(merged),'N64 almacenados pendientes de activacion:',n64_pending)
+              print('Los comprimidos originales se conservan.')
+          PY
