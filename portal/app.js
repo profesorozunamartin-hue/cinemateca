@@ -813,6 +813,12 @@ function heroWaitForMotion(incoming,move){
 }
 const posterCache=new Map(),readyHeroImages=new Set();
 const HERO_MIN_WIDTH=1280,HERO_MIN_HEIGHT=720;
+function heroAudienceKey(title,year){return normalize(title).replace(/[^a-z0-9]+/g,' ').trim()+'|'+String(year||'').slice(0,4)}
+const heroAudienceTitles=new Set([["Batman",2022],["The Batman",2022],["Batman inicia",2005],["Batman Begins",2005],["Batman: el caballero de la noche asciende",2012],["The Dark Knight Rises",2012],["Thor",2011],["Thor: Un mundo oscuro",2013],["Thor: Ragnarok",2017],["Thor: Amor y trueno",2022],["Fuego contra fuego",1995],["Heat",1995],["Perros de la calle",1992],["Reservoir Dogs",1992],["El quinto elemento",1997],["Comando",1985],["Point Break",1991],["Papá por siempre",1993],["Mujer bonita",1990],["Pretty Woman",1990],["Ciudadano Kane",1941],["Las aventuras de Robin Hood",1938],["Perdición",1944],["Laura",1944],["El tercer hombre",1949],["Un tranvía llamado deseo",1951],["La malvada",1950],["Terciopelo azul",1986],["Cayo Largo",1948],["La jungla de asfalto",1950],["Sin novedad en el frente",1930],["Fuego en el cuerpo",1981],["Capitán de mar y guerra",2003],["Lawrence de Arabia",1962],["El cuervo",1994],["El francotirador",1978],["Conan el Bárbaro",1982],["Nueve reinas",2000],["El secreto de sus ojos",2009],["Relatos salvajes",2014],["Juan Moreira",1973],["El hijo de la novia",2001],["Argentina, 1985",2022],["El clan",2015],["La historia oficial",1985],["La odisea de los giles",2019],["El robo del siglo",2020],["Manuelita",1999],["Patoruzito",2004],["Halloween",1978],["El nombre de la rosa",1986],["Doce del patíbulo",1967],["El proyecto de la bruja de Blair",1999],["Invasión",1997],["Highlander: El inmortal",1986],["Lock & Stock",1998]].map(([t,y])=>heroAudienceKey(t,y)));
+const heroAudienceArt=new Map(Object.entries({"batman|2022":["https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/622b88a1b2fd8c568b0ebaf4/1647020193768/Better%2Bbat%2B.png?format=1500w"],"the batman|2022":["https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/622b88a1b2fd8c568b0ebaf4/1647020193768/Better%2Bbat%2B.png?format=1500w"],"thor ragnarok|2017":["https://hdqwalls.com/wallpapers/thor-ragnarok-hd-2.jpg","https://images.hdqwalls.com/download/thor-ragnarok-movie-2018-8o-3840x2160.jpg"],"fuego contra fuego|1995":["https://s.afisha.ru/mediastorage/10/fd/d982baeda9a847fcb1bd50a1fd10.jpg"],"heat|1995":["https://s.afisha.ru/mediastorage/10/fd/d982baeda9a847fcb1bd50a1fd10.jpg"]}));
+function heroAudienceKeys(m){return [m.title,m.original,m.originalTitle,m.original_title].filter(Boolean).map(t=>heroAudienceKey(t,m.year))}
+function heroAudienceMatch(m){return heroAudienceKeys(m).some(k=>heroAudienceTitles.has(k))}
+function heroExtraArt(m){return [...new Set(heroAudienceKeys(m).flatMap(k=>heroAudienceArt.get(k)||[]))]}
 let approvedHeroArt=new Map(),heroSelectionVersion=0;
 const heroQualityCache=new Map();
 function qualityHeroImage(raw,priority='low'){
@@ -823,7 +829,7 @@ function qualityHeroImage(raw,priority='low'){
 }
 async function qualifyHero(m,priority='low'){
  const local=localOpeningArt(m);
- const candidates=[local?.wide?local.url:'',customWideArt(m),storedWideArt(m),m.collectionPath?m.poster:''].filter(Boolean);
+ const candidates=[local?.wide?local.url:'',customWideArt(m),storedWideArt(m),...heroExtraArt(m),m.collectionPath?m.poster:''].filter(Boolean);
  for(const url of new Set(candidates)){const approved=await qualityHeroImage(url,priority);if(approved)return {movie:m,art:approved}}
  return null;
 }
@@ -836,7 +842,9 @@ function localOpeningArt(m){
 function chosenHeroArt(m){return localOpeningArt(m)?.url||wideArt(m)||m.poster}
 function showOpening(){
  if(!openingBank.length)return false;
- openingPick=openingBank[Math.floor(Math.random()*openingBank.length)];
+ const preferred=openingBank.filter(m=>m.wide&&heroAudienceMatch(m));
+ const choices=preferred.length?preferred:openingBank;
+ openingPick=choices[Math.floor(Math.random()*choices.length)];
  openingShownAt=0;
  const slide=$('heroSlide'),img=$('heroImage'),m=openingPick;
  $('heroTitle').textContent=m.title;
@@ -978,7 +986,7 @@ function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta
 async function feature(){
  if(movieCatalogPage){hero.hidden=true;controls.hidden=true;hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return;}
  const version=++heroSelectionVersion;stopHero();controls.hidden=true;hero.dataset.state='loading';
- const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||m.collectionPath),movies.length+2);
+ const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||heroExtraArt(m).length||m.collectionPath),movies.length+2);
  // Prioritize local wide artwork, but never skip the resolution verification.
  const groups=new Map();
  const patterns=randomSample([/accion|aventura/,/comedia/,/drama|romance/,/terror|suspenso|thriller/,/ciencia ficcion/,/cine argentino/,/cine negro|noir/,/western|oeste/,/familiar|animacion|infantil/,/documental/,/musical/,/fantasia/,/belic/],13);
@@ -986,6 +994,10 @@ async function feature(){
  for(const list of groups.values())list.sort((a,b)=>Number(!!localOpeningArt(b)?.wide)-Number(!!localOpeningArt(a)?.wide));
  const queues=randomSample([...groups.values()],groups.size),candidates=[];
  while(candidates.length<48&&queues.some(q=>q.length)){for(const q of queues){if(q.length&&candidates.length<48)candidates.push(q.shift())}}
+ // Select audience favourites first, randomly on each visit. Retain the proven fallback.
+ const preferred=randomSample(pool.filter(heroAudienceMatch),48);
+ const fallback=candidates.filter(m=>!preferred.includes(m));
+ candidates.splice(0,candidates.length,...preferred,...fallback);
 
  let cursor=0,accepted=0;
  function accept(picked){
