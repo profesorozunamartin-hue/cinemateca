@@ -30174,6 +30174,280 @@ const FILMS=[
     "order": 0,
     "playerCover": true,
     "published": true
+  },
+  {
+    "id": "editorial-hl-y58bEv3Sx5I",
+    "title": "Nicky Deuce va a Brooklyn",
+    "original": "Nicky Deuce",
+    "year": "2013",
+    "director": "Jonathan A. Rosenbaum",
+    "genre": "Comedia, Familiar, Infantil",
+    "duration": 67,
+    "synopsis": "Un adolescente sobreprotegido pasa el verano con su tío en Brooklyn y adopta una nueva personalidad mientras conoce los secretos de su familia.",
+    "castNames": [
+      "Noah Munck",
+      "Steve Schirripa",
+      "Michael Imperioli",
+      "James Gandolfini",
+      "Cristine Prosperi"
+    ],
+    "metadataSource": "https://www.imdb.com/title/tt2312862/",
+    "url": "https://www.youtube.com/watch?v=y58bEv3Sx5I",
+    "poster": "https://i.ytimg.com/vi/y58bEv3Sx5I/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/y58bEv3Sx5I/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-41BBLE2WpmM",
+    "title": "Zapped",
+    "original": "Zapped",
+    "year": "2014",
+    "director": "Peter DeLuise",
+    "genre": "Comedia, Fantasía, Familiar, Infantil",
+    "duration": 92,
+    "synopsis": "Zoey descubre que una aplicación para entrenar perros puede controlar a los chicos que la rodean, lo que complica su vida escolar y familiar.",
+    "castNames": [
+      "Zendaya",
+      "Spencer Boldman",
+      "Chanelle Peloso",
+      "Adam DiMarco"
+    ],
+    "metadataSource": "https://www.disneyplus.com/browse/entity-a5a15e46-50bb-476c-9a29-af6f20cb89ad",
+    "url": "https://www.youtube.com/watch?v=41BBLE2WpmM",
+    "poster": "https://i.ytimg.com/vi/41BBLE2WpmM/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/41BBLE2WpmM/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-jmrEmurFyes",
+    "title": "Mentiroso Jack",
+    "original": "Pants on Fire",
+    "year": "2014",
+    "director": "Jonathan A. Rosenbaum",
+    "genre": "Comedia, Fantasía, Familiar, Infantil",
+    "duration": 85,
+    "synopsis": "Un adolescente descubre que sus mentiras empiezan a materializarse y debe afrontar las consecuencias de sus engaños.",
+    "castNames": [
+      "Bradley Steven Perry",
+      "Joshua Ballard",
+      "Tyrel Jackson Williams",
+      "Taylor Russell"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/pants_on_fire_2014",
+    "url": "https://www.youtube.com/watch?v=jmrEmurFyes",
+    "poster": "https://i.ytimg.com/vi/jmrEmurFyes/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/jmrEmurFyes/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-qKx4oQhmg5k",
+    "title": "Un beso de Navidad",
+    "original": "Another Christmas Kiss",
+    "year": "2014",
+    "director": "Kevin Connor",
+    "genre": "Romance, Comedia, Navidad",
+    "duration": 88,
+    "synopsis": "Un encuentro inesperado en un ascensor acerca a Jenna a un empresario conocido por sus aventuras amorosas.",
+    "castNames": [
+      "Elisabeth Harnois",
+      "Adam Mayfield",
+      "Elisabeth Röhm",
+      "Jonathan Bennett"
+    ],
+    "metadataSource": "https://www.filmaffinity.com/es/film709979.html",
+    "url": "https://www.youtube.com/watch?v=qKx4oQhmg5k",
+    "poster": "https://i.ytimg.com/vi/qKx4oQhmg5k/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/qKx4oQhmg5k/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-CrkMlJiYHo4",
+    "title": "Un Santa Claus especial",
+    "original": "My Santa",
+    "year": "2013",
+    "director": "Sam Irvin",
+    "genre": "Romance, Fantasía, Familiar, Navidad",
+    "duration": 85,
+    "synopsis": "Una madre soltera recupera la ilusión navideña al conocer a un hombre que trabaja como Papá Noel en un centro comercial.",
+    "castNames": [
+      "Samaire Armstrong",
+      "Matthew Lawrence",
+      "Julie Brown",
+      "Jim O'Heir"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/my_santa_2013",
+    "url": "https://www.youtube.com/watch?v=CrkMlJiYHo4",
+    "poster": "https://i.ytimg.com/vi/CrkMlJiYHo4/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/CrkMlJiYHo4/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-4lEOSqGDqA0",
+    "title": "Mi padre es un gruñón",
+    "original": "My Dad Is Scrooge",
+    "year": "2014",
+    "director": "Justin G. Dyck",
+    "genre": "Comedia, Fantasía, Familiar, Navidad",
+    "duration": 86,
+    "synopsis": "Dos hermanos reciben la ayuda de unos animales parlantes para que su padre recupere el espíritu de la Navidad.",
+    "castNames": [
+      "Brian Cook",
+      "Laurie Campbell",
+      "Bonnie Wright",
+      "Jon Heder",
+      "Charles Shaughnessy"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/my_dad_is_scrooge",
+    "url": "https://www.youtube.com/watch?v=4lEOSqGDqA0",
+    "poster": "https://i.ytimg.com/vi/4lEOSqGDqA0/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/4lEOSqGDqA0/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-N4D5MZ1eBGM",
+    "title": "Hope Dances",
+    "original": "Hope Dances",
+    "year": "2017",
+    "director": "Andrew Dillon",
+    "genre": "Drama, Familiar, Música, Deportes",
+    "duration": 90,
+    "synopsis": "Una joven talentosa debe decidir entre su pasión por el ballet y las expectativas deportivas de su familia.",
+    "castNames": [
+      "Avarose Dillon",
+      "Michael Swan",
+      "Michael Cotter",
+      "Sunny Doench"
+    ],
+    "metadataSource": "https://visionfilms.net/film-detail?id=99ef7bff-7fcc-e611-9488-0e563b5fb261",
+    "url": "https://www.youtube.com/watch?v=N4D5MZ1eBGM",
+    "poster": "https://i.ytimg.com/vi/N4D5MZ1eBGM/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/N4D5MZ1eBGM/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-humwoFdmClc",
+    "title": "5 bodas",
+    "original": "5 Weddings",
+    "year": "2018",
+    "director": "Namrata Singh Gujral",
+    "genre": "Comedia, Drama, Romance",
+    "duration": 90,
+    "synopsis": "Una periodista estadounidense viaja a la India para cubrir bodas tradicionales y conoce a un policía encargado de acompañarla.",
+    "castNames": [
+      "Nargis Fakhri",
+      "Rajkummar Rao",
+      "Bo Derek",
+      "Candy Clark",
+      "Anneliese van der Pol"
+    ],
+    "metadataSource": "https://www.rottentomatoes.com/m/5_weddings",
+    "url": "https://www.youtube.com/watch?v=humwoFdmClc",
+    "poster": "https://i.ytimg.com/vi/humwoFdmClc/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/humwoFdmClc/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
+  },
+  {
+    "id": "editorial-hl-My5sAfwBo-Q",
+    "title": "Tiene que ser amor",
+    "original": "To musi być miłość",
+    "year": "2021",
+    "director": "Michał Rogalski",
+    "genre": "Comedia, Romance, Drama, Navidad",
+    "duration": 100,
+    "synopsis": "Tres hermanas se reúnen en Sopot durante las fiestas y deben reconsiderar sus relaciones cuando sus antiguas parejas regresan.",
+    "castNames": [
+      "Małgorzata Kożuchowska",
+      "Anna Smołowik",
+      "Ina Sobala",
+      "Małgorzata Zajączkowska",
+      "Tomasz Karolak"
+    ],
+    "metadataSource": "https://cineuropa.org/en/film/412624/",
+    "url": "https://www.youtube.com/watch?v=My5sAfwBo-Q",
+    "poster": "https://i.ytimg.com/vi/My5sAfwBo-Q/maxresdefault.jpg",
+    "posterFallbacks": [
+      "https://i.ytimg.com/vi/My5sAfwBo-Q/hqdefault.jpg"
+    ],
+    "provider": "youtube",
+    "rightsSource": "",
+    "license": "",
+    "featured": false,
+    "channel": false,
+    "order": 0,
+    "playerCover": true,
+    "published": true
   }
 ];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
