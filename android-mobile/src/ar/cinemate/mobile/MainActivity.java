@@ -15,10 +15,38 @@ import android.content.res.Configuration;
 import android.os.Build;
 import android.webkit.*;
 import android.widget.FrameLayout;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.SystemClock;
 
 public class MainActivity extends Activity {
  private static final String HOME="https://cinemateca.pages.dev/";
  private WebView web;
+ private SensorManager sensors;
+ private Sensor motionSensor;
+ private boolean motionBaseline=false;
+ private float lastX,lastY,lastZ;
+ private long lastMotionActivity=0;
+ private void playerActivity(){
+  if(web!=null&&foreground&&landscape&&full==null&&allowed(Uri.parse(web.getUrl()==null?"":web.getUrl())))
+   web.evaluateJavascript("(()=>{const s=document.querySelector('.cm-phone-browser-view.cm-pilot-expanded');if(s)s.dispatchEvent(new CustomEvent('cinemate:mobileactivity',{bubbles:true}));})()",null);
+ }
+ private final SensorEventListener movement=new SensorEventListener(){
+  @Override public void onAccuracyChanged(Sensor sensor,int accuracy){}
+  @Override public void onSensorChanged(SensorEvent event){
+   if(!foreground||!landscape){motionBaseline=false;return;}
+   if(event.values.length<3)return;
+   float x=event.values[0],y=event.values[1],z=event.values[2];
+   if(!motionBaseline){lastX=x;lastY=y;lastZ=z;motionBaseline=true;return;}
+   float dx=x-lastX,dy=y-lastY,dz=z-lastZ;
+   if(dx*dx+dy*dy+dz*dz<2.25f)return;
+   lastX=x;lastY=y;lastZ=z;
+   long now=SystemClock.elapsedRealtime();
+   if(now-lastMotionActivity>=250){lastMotionActivity=now;playerActivity();}
+  }
+ };
  private FrameLayout root;
  private View full;
  private WebChromeClient.CustomViewCallback fullCallback;
@@ -43,17 +71,19 @@ public class MainActivity extends Activity {
  private void bars(){boolean viewing=full!=null||landscape;getWindow().getDecorView().setSystemUiVisibility(viewing?5894:0);if(Build.VERSION.SDK_INT>=30){WindowInsetsController controller=getWindow().getInsetsController();if(controller!=null){controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);if(viewing)controller.hide(WindowInsets.Type.systemBars());else controller.show(WindowInsets.Type.systemBars());}}getWindow().setStatusBarColor(Color.rgb(19,22,27));getWindow().setNavigationBarColor(Color.rgb(19,22,27));}
  @Override public void onCreate(Bundle state){
   super.onCreate(state);
+  sensors=(SensorManager)getSystemService(SENSOR_SERVICE);if(sensors!=null)motionSensor=sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
   setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
   root=new FrameLayout(this);root.setBackgroundColor(Color.BLACK);web=new WebView(this);web.setBackgroundColor(Color.BLACK);root.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(root);bars();
-  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setTextZoom(100);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setUserAgentString(s.getUserAgentString()+" CineMATE-Mobile/0.4");
+  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setTextZoom(100);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(true);s.setUserAgentString(s.getUserAgentString()+" CineMATE-Mobile/0.5");
   web.setWebViewClient(new WebViewClient(){
-   @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){if(!req.isForMainFrame())return false;return !allowed(req.getUrl());}
+   @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){if(req.isForMainFrame())return !allowed(req.getUrl());if(!landscape||!req.hasGesture())return false;Uri u=req.getUrl();String p=u.getPath();if(p==null)return true;return !allowed(u)&&!(p.startsWith("/embed/")||p.startsWith("/videoembed/")||p.startsWith("/player/")||p.endsWith("/preview"));}
    @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return !allowed(Uri.parse(url));}
    @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){errorShown=false;navigationGeneration++;checkSequence++;checking=false;if(full==null)orient(false);}
    @Override public void onPageFinished(WebView v,String url){if(allowed(Uri.parse(url))){v.evaluateJavascript(LOGO,null);}}
    @Override public void onReceivedError(WebView v,WebResourceRequest req,WebResourceError err){if(req.isForMainFrame()&&!errorShown&&!isFinishing()){errorShown=true;new AlertDialog.Builder(MainActivity.this).setTitle("CineMATE").setMessage("No se pudo conectar. Verificá Internet.").setPositiveButton("Reintentar",(d,w)->web.loadUrl(HOME)).setNegativeButton("Salir",(d,w)->finish()).show();}}
   });
   web.setWebChromeClient(new WebChromeClient(){
+   @Override public boolean onCreateWindow(WebView v,boolean dialog,boolean gesture,android.os.Message resultMsg){return false;}
    @Override public void onShowCustomView(View view,CustomViewCallback callback){if(full!=null){callback.onCustomViewHidden();return;}full=view;fullCallback=callback;web.setVisibility(View.INVISIBLE);root.addView(view,new FrameLayout.LayoutParams(-1,-1));orient(true);bars();}
    @Override public void onHideCustomView(){closeFull();}
   });
@@ -61,15 +91,15 @@ public class MainActivity extends Activity {
  }
  private boolean allowed(Uri u){return "https".equals(u.getScheme())&&"cinemateca.pages.dev".equals(u.getHost());}
  private void closeFull(){if(full==null)return;root.removeView(full);full=null;web.setVisibility(View.VISIBLE);WebChromeClient.CustomViewCallback cb=fullCallback;fullCallback=null;if(cb!=null)cb.onCustomViewHidden();bars();}
- @Override public void onConfigurationChanged(Configuration configuration){super.onConfigurationChanged(configuration);bars();ui.postDelayed(()->bars(),120);}
+ @Override public void onConfigurationChanged(Configuration configuration){super.onConfigurationChanged(configuration);bars();ui.postDelayed(()->{bars();playerActivity();},120);}
  @Override public boolean dispatchTouchEvent(MotionEvent event){
-  if(web!=null&&landscape&&(event.getActionMasked()==MotionEvent.ACTION_DOWN||event.getActionMasked()==MotionEvent.ACTION_UP)&&allowed(Uri.parse(web.getUrl()==null?"":web.getUrl())))web.evaluateJavascript("(()=>{const s=document.querySelector('.cm-phone-browser-view.cm-pilot-expanded');if(s)s.dispatchEvent(new CustomEvent('cinemate:mobileactivity',{bubbles:true}));})()",null);
+  if(event.getActionMasked()==MotionEvent.ACTION_DOWN||event.getActionMasked()==MotionEvent.ACTION_UP)playerActivity();
   return super.dispatchTouchEvent(event);
  }
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus)bars();}
  @Override public void onBackPressed(){if(full!=null){closeFull();return;}if(web.canGoBack())web.goBack();else new AlertDialog.Builder(this).setTitle("Salir de CineMATE").setPositiveButton("Salir",(d,w)->finish()).setNegativeButton("Cancelar",null).show();}
  @Override protected void onSaveInstanceState(Bundle state){web.saveState(state);super.onSaveInstanceState(state);}
- @Override protected void onPause(){foreground=false;checking=false;checkSequence++;ui.removeCallbacks(orientationTick);super.onPause();if(web!=null){web.onPause();web.pauseTimers();}}
- @Override protected void onResume(){super.onResume();foreground=true;ui.removeCallbacks(orientationTick);ui.post(orientationTick);if(web!=null){web.onResume();web.resumeTimers();}bars();}
+ @Override protected void onPause(){if(sensors!=null)sensors.unregisterListener(movement);motionBaseline=false;foreground=false;checking=false;checkSequence++;ui.removeCallbacks(orientationTick);super.onPause();if(web!=null){web.onPause();web.pauseTimers();}}
+ @Override protected void onResume(){super.onResume();foreground=true;motionBaseline=false;if(sensors!=null&&motionSensor!=null)sensors.registerListener(movement,motionSensor,SensorManager.SENSOR_DELAY_UI);ui.removeCallbacks(orientationTick);ui.post(orientationTick);if(web!=null){web.onResume();web.resumeTimers();}bars();}
  @Override protected void onDestroy(){foreground=false;ui.removeCallbacks(orientationTick);if(web!=null){web.stopLoading();root.removeView(web);web.destroy();}super.onDestroy();}
 }
