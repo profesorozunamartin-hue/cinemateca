@@ -28,6 +28,50 @@ jobs:
         run: |
           node --check portal/continuity.js
           node --check portal/juegos.js
+      - name: Verify isolated player overlay and portrait layout
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          cat > player-check.cjs <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+          const src=fs.readFileSync(process.env.GITHUB_WORKSPACE+'/android-mobile/src/ar/cinemate/mobile/MainActivity.java','utf8');
+          const script=name=>JSON.parse(src.match(new RegExp('private static final String '+name+'=("(?:[^"\\\\]|\\\\.)*");'))[1]);
+          const base=script('PLAYING'),polish=script('PLAYER_POLISH');
+          new Function(base);new Function(polish);
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              const page=await context.newPage();
+              await page.route('**/*',r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html class="cm-native-mobile"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main class="cinema"><section id="player"><div id="screen" class="cm-phone-browser-view"><header>El bueno, el feo y el malo</header><div class="player-cover">Ficha original</div></div></section></main></body></html>'}));
+              await page.goto('https://cinemateca.pages.dev/');
+              const portrait=await page.locator('body').innerHTML();
+              await page.evaluate(polish);
+              assert.equal(await page.locator('body').innerHTML(),portrait);
+              assert.equal(await page.locator('#cm-player-polish-0131').count(),0);
+              await page.setViewportSize({width:844,height:390});
+              await page.evaluate(()=>{const e=document.querySelector('#screen');e.classList.add('cm-pilot-expanded');e.innerHTML='<iframe src="https://www.youtube.com/embed/test"></iframe><div class="cm-native-player-title"></div><div class="cm-vod-brand"></div>';window.__cmAppUntil=Date.now()+5000});
+              await page.evaluate(base);
+              const before=await page.locator('.cm-vod-brand').boundingBox();
+              await page.evaluate(polish);
+              const after=await page.locator('.cm-vod-brand').boundingBox();
+              assert(Math.abs(after.x-before.x)<1 && Math.abs(after.width-before.width)<1 && Math.abs((after.y+after.height)-(before.y+before.height))<1,'Horizontal anchor changed');
+              assert(after.height>before.height+8,'Insufficient vertical increase');
+              assert(after.y+after.height<=390 && after.x>=0 && after.x+after.width<=844,'Plaque clipped');
+              assert.equal(await page.locator('.cm-app-mate-mark').count(),1);
+              await page.waitForTimeout(250);
+              assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).visibility),'visible');
+              await page.evaluate(()=>window.__cmAppUntil=0);
+              await page.evaluate(base);await page.waitForTimeout(250);
+              assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).visibility),'hidden');
+              await page.setViewportSize({width:390,height:844});
+              assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).display),'none');
+              console.log('PASS: portrait unchanged; lower plaque fixed right, same width and bottom, taller; icon follows five-second plaque timer');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node player-check.cjs
       - name: Install Android build tools
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
@@ -86,8 +130,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.12.0-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.13.1-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.12.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.12.0 beta" --notes "Mobile beta for the updated online game library: console-specific controllers, local automatic saves, standard gamepad mappings and original covers. Existing audiovisual player and navigation unchanged. Physical-device validation pending. Test signing may differ from earlier betas." --target "$GITHUB_SHA"
+            gh release create mobile-v0.13.1-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.1 beta" --notes "Corrected 0.13 based on exact 0.12: only landscape YouTube playback plaque height and mate icon. Portrait screens, game library and native video player unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
           fi
