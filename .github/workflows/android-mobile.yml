@@ -110,9 +110,17 @@ jobs:
               assert.equal(await page.evaluate(()=>window.__reveals),1);
               await page.locator('#remoteTest').click();assert.equal(await page.evaluate(()=>window.__remoteTaps),1);
               await page.evaluate(()=>document.querySelector('#tvLoading').hidden=false);await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
-              await page.evaluate(()=>{document.querySelector('#tvLoading').hidden=true;document.querySelector('#tvMedia').innerHTML='<iframe src="https://www.youtube.com/embed/test"></iframe>'});await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
+              for(const provider of ['https://www.youtube.com/embed/test','https://drive.google.com/file/d/test/preview','https://ok.ru/videoembed/test','https://cinemateca.pages.dev/central.html?embed=1&host=tv']){
+                await page.evaluate(src=>{document.querySelector('#tvLoading').hidden=true;const frame=document.createElement('iframe');frame.src=src;frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';document.querySelector('#tvMedia').replaceChildren(frame)},provider);
+                await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),true);
+                assert.equal(await page.evaluate(()=>document.elementFromPoint(420,180)?.classList.contains('cm-app-tv-mask')),true);
+                const n=await page.evaluate(()=>window.__reveals);await page.mouse.click(420,180);assert.equal(await page.evaluate(()=>window.__reveals),n+1);
+                const r=await page.evaluate(()=>window.__remoteTaps);await page.locator('#remoteTest').click();assert.equal(await page.evaluate(()=>window.__remoteTaps),r+1);
+              }
+              await page.evaluate(()=>document.querySelector('#tvError').hidden=false);await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
+              await page.evaluate(()=>document.querySelector('#tvError').hidden=true);
               await page.evaluate(()=>{document.querySelector('#tvMedia').innerHTML='<video></video>';document.querySelector('#tvTheater').classList.remove('tv-expanded')});await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
-              console.log('PASS: TV direct video mask intercepts touches, remote works, no mask on external embed, loading or non-expanded view');
+              console.log('PASS: common TV mask intercepts direct video and all embedded-source touches; existing remote works; no mask during loading, error or non-expanded view');
 
 
             }finally{await browser.close()}
@@ -177,8 +185,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.13.4-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.13.5-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.13.4-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.4 beta" --notes "TV-only transparent touch layer and subtle gradient for direct video sources in landscape theater. External embedded players remain untouched by the layer. Approved VOD and navigation unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.13.5-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.5 beta" --notes "TV-only common touch layer and subtle gradient above direct and embedded sources, below existing station remote. Approved VOD and navigation unchanged. Physical-device and provider playback validation pending." --target "$GITHUB_SHA"
           fi
