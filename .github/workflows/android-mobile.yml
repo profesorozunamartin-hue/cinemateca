@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Validate shared web player
+        run: node --check portal/continuity.js
       - name: Install Android build tools
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
@@ -79,8 +81,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.3.0-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.4.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.3.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.3.0 beta" --notes "Portrait browsing; landscape only during playback; intro once per app session. Online catalog and channel updates do not require reinstalling. Physical-device verification pending. If the first beta used a temporary signing key, Android may require uninstalling it once." --target "$GITHUB_SHA"
+            gh release create mobile-v0.4.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.4.0 beta" --notes "Portrait browsing; landscape only during playback; intro once per app session. Online catalog and channel updates do not require reinstalling. Physical-device verification pending. If the first beta used a temporary signing key, Android may require uninstalling it once." --target "$GITHUB_SHA"
           fi

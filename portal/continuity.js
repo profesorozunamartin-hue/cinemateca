@@ -523,7 +523,7 @@
   const changed=active!==screen;
   if(changed){clean();active=screen;panel=screen.closest('#player');root.classList.add('cm-view-lock');if(panel)panel.classList.add('cm-view-panel');else screen.classList.add('cm-view-collection')}
   if(!panel)collectionTools(screen);
-  if(window.CineMATEContinuity?.phoneBrowser)window.CineMATEContinuity.mobileEnter(screen);
+  if(window.CineMATEContinuity?.phoneBrowser&&(!root.classList.contains('cm-native-mobile')||screen.querySelector(':scope > iframe,:scope > video')))window.CineMATEContinuity.mobileEnter(screen);
  }
  function schedule(){if(!queued){queued=true;queueMicrotask(sync)}}
  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
