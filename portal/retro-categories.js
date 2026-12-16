@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
-const systems={nes:'Nintendo NES',snes:'Super Nintendo',segaMD:'Sega Mega Drive',neogeo:'Neo Geo',gba:'Game Boy Advance'};
+const systems={nes:'Nintendo NES',snes:'Super Nintendo',segaMD:'Sega Mega Drive',neogeo:'Neo Geo',gba:'Game Boy Advance',nds:'Nintendo DS',n64:'Nintendo 64',mame:'Arcade MAME',psx:'PlayStation 1'};
 const genreRules=[
  ['Luchas',/\b(street fighter|mortal kombat|killer instinct|fatal fury|art of fighting|king of fighters|world heroes|samurai shodown|samurai spirits|dragon\s*ball|butouden|hyper dimension|ranma|clay fighter|clayfighter|primal rage|weaponlord|power instinct|tuff e nuff|doomsday warrior|fight(er|ing)?|boxing|boxe|wrestl\w*|wwf|wwe|saturday night slam masters|super fire pro)\b/],
  ['Luchas',/\b(final fight|streets of rage|double dragon|battletoads|teenage mutant ninja turtles|turtles in time|rival turf|rushing beat|brawl brothers|the peace keepers|knights of the round|king of dragons|captain commando|combatribes|sonic blast man|spider.?man and venom|maximum carnage|separation anxiety|batman returns|undercover cops|super double dragon|iron commando)\b/],
