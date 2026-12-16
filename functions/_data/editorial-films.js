@@ -31267,6 +31267,11 @@ const FILMS=[
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export function mergeEditorialFilms(movies){
  const result=[...movies];
+ // Keep the earliest original match, exactly as the previous findIndex did.
+ const byId=new Map(),byUrl=new Map(),byYearTitle=new Map();
+ const key=(year,title)=>JSON.stringify([String(year),fold(title)]);
+ const remember=(m,i)=>{if(!byId.has(m.id))byId.set(m.id,i);if(!byUrl.has(m.url))byUrl.set(m.url,i);const k=key(m.year,m.title);if(!byYearTitle.has(k))byYearTitle.set(k,i)};
+ result.forEach(remember);
  const actors=new Map();
  for(const m of movies)for(const a of Array.isArray(m.cast)?m.cast:[]){const k=fold(a?.name);if(!k||!Number.isSafeInteger(Number(a.id))||Number(a.id)<=0)continue;if(!actors.has(k))actors.set(k,new Map());const byId=actors.get(k),prev=byId.get(String(a.id));if(!prev||(!prev.photo&&!prev.manualPhoto&&(a.photo||a.manualPhoto)))byId.set(String(a.id),a)}
  const resolveActor=name=>{const k=fold(name);if(!k)return null;const matches=actors.get(k);return matches?.size===1?[...matches.values()][0]:{id:'name:'+k,name:String(name).trim()};};
@@ -31276,12 +31281,16 @@ export function mergeEditorialFilms(movies){
   return cast;
  };
  for(const film of FILMS){
-  const existing=result.findIndex(m=>m.id===film.id||m.url===film.url||([String(film.year),film.id==='editorial-gallito-ciego-2001'?'2000':String(film.year),...(film.dedupeYears||[])].includes(String(m.year))&&[film.title,film.original,...(film.id.startsWith('editorial-transfer-20261213-')?(film.aliases||[]):[])].filter(Boolean).some(t=>fold(t)===fold(m.title))));
+  let existing=Math.min(byId.get(film.id)??Infinity,byUrl.get(film.url)??Infinity);
+  const years=[String(film.year),film.id==='editorial-gallito-ciego-2001'?'2000':String(film.year),...(film.dedupeYears||[])];
+  const names=[film.title,film.original,...(film.id.startsWith('editorial-transfer-20261213-')?(film.aliases||[]):[])].filter(Boolean);
+  for(const year of years)if(typeof year==='string')for(const name of names)existing=Math.min(existing,byYearTitle.get(key(year,name))??Infinity);
+  if(!Number.isFinite(existing))existing=-1;
   if(existing!==-1){const m=result[existing];if(film.id==='editorial-hl-jsQ4w80jC58'){result[existing]={...m,poster:film.poster,posterFallbacks:film.posterFallbacks,posterSource:film.posterSource,originalPosterOnly:true,cast:enrichCast(m,film.castNames)};}else if(film.castNames?.length){result[existing]={...m,cast:enrichCast(m,film.castNames)};}continue;}
   const {castNames,...row}=film;
   Object.assign(row,({"editorial-filmisnow-7-cajas":{"posterFallbacks":["https://i.ytimg.com/vi/uhUnr9kI22M/hqdefault.jpg"],"posterSource":"https://www.ecartelera.com/peliculas/7-cajas/cartel/4682/"},"editorial-filmisnow-creados-iguales":{"posterFallbacks":["https://i.ytimg.com/vi/uXaGyA3tBoo/hqdefault.jpg"],"posterSource":"https://www.imdb.com/title/tt5873100/"},"editorial-filmisnow-la-noche-del-raton":{"posterFallbacks":["https://i.ytimg.com/vi/uhOyrD9YPcU/hqdefault.jpg"],"posterSource":"https://www.cinemaclock.com/films/night-of-the-rat-2015"},"editorial-filmisnow-mi-billonario-secreto":{"posterFallbacks":["https://i.ytimg.com/vi/H-clK2B-AgY/hqdefault.jpg"],"posterSource":"https://www.imdb.com/de/title/tt1001534/mediaviewer/rm3195591937/"},"editorial-filmisnow-tan-solo-otro-sueno":{"posterFallbacks":["https://i.ytimg.com/vi/pUHrW1mdw4g/hqdefault.jpg"],"posterSource":"https://www.imdb.com/title/tt8778296/mediaviewer/rm689229313/"},"editorial-western-un-dolar-entre-los-dientes":{"posterFallbacks":["https://i.ytimg.com/vi/vUwcASabUVI/hqdefault.jpg","https://i.ytimg.com/vi/vUwcASabUVI/hqdefault.jpg"],"posterSource":"https://www.benitomovieposter.com/catalog/dolar-entre-los-dientes-un-p-8539.html"},"editorial-western-vamos-a-matar-companeros":{"posterFallbacks":["https://i.ytimg.com/vi/0PZID3ITFRQ/hqdefault.jpg","https://i.ytimg.com/vi/0PZID3ITFRQ/hqdefault.jpg"],"posterSource":"https://www.imdb.com/title/tt0066612/mediaviewer/rm1792739584/"},"editorial-filmisnow-fuera-del-menu":{"posterFallbacks":["https://i.ytimg.com/vi/zN16dIlWUSA/hqdefault.jpg"],"posterSource":"https://www.imdb.com/title/tt6140580/plotsummary/"},"editorial-filmisnow-no-soy-lorena":{"posterFallbacks":["https://i.ytimg.com/vi/v0fM1lfwuZc/hqdefault.jpg"],"posterSource":"https://www.filmaffinity.com/en/film584436.html"},"editorial-doce-del-patibulo-1967":{"posterFallbacks":["https://i.ytimg.com/vi/kWOT1B9Hd6E/hqdefault.jpg"],"posterSource":"https://www.themoviedb.org/movie/1654-the-dirty-dozen/images/posters"},"editorial-potemkin-1925":{"posterFallbacks":["https://i.ytimg.com/vi/a_bkBbrdyyw/hqdefault.jpg"],"posterSource":"https://rusmuseum.ru/collections/engraving/plakat-k-filmu-s-eyzenshteyna-bronenosets-potemkin/"}})[film.id]||{});
   const cast=enrichCast({},castNames);
-  result.push({...row,cast});
+  const entry={...row,cast};remember(entry,result.length);result.push(entry);
  }
  return result.map(m=>m.id==='editorial-gallito-ciego-2001'||m.url==='https://www.youtube.com/watch?v=A3q7nlNE9_U'?{...m,poster:"https://m.media-amazon.com/images/M/MV5BZThkZjZlNzUtYzNkMS00YmRlLWFlNTYtZWFjMWFlNjRjOWZhXkEyXkFqcGc%40._V1_.jpg",posterFallbacks:["https://i.ytimg.com/vi/A3q7nlNE9_U/hqdefault.jpg"]}:m);
 }

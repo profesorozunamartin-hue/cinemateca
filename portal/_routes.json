@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/pelicula/*",
+    "/serie",
+    "/serie.html",
+    "/documentales",
+    "/documentales.html",
+    "/infantil",
+    "/infantil.html",
+    "/tv",
+    "/tv.html",
+    "/canal/*"
+  ],
+  "exclude": []
+}

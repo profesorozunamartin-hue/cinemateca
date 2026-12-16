@@ -105,7 +105,8 @@ function fightingRegion(s){
  if(tags.some(x=>/world|^(?:ju|ue|jue)$/.test(x)))return 'world';
  return '';
 }
-const fightingIndex=Object.fromEntries(Object.entries(fightingCoverFiles).map(([core,files])=>{
+let fightingIndex;
+function getFightingIndex(){return fightingIndex??=(Object.fromEntries(Object.entries(fightingCoverFiles).map(([core,files])=>{
  const map=new Map();
  for(const file of files){
   const variants=[file,...file.replace(/\.png$/i,'').split(/\s+_\s+/)];
@@ -116,7 +117,7 @@ const fightingIndex=Object.fromEntries(Object.entries(fightingCoverFiles).map(([
   }
  }
  return [core,map];
-}));
+})));}
 const fightingAliases={
  'streetfighter2theworldwarrior':'streetfighter2',
  'streetfighter2turbohyperfighting':'streetfighter2turbo',
@@ -127,6 +128,7 @@ const fightingAliases={
  'streetfighter2turbo':'streetfighter2turbohyperfighting'
 };
 function fightingPoster(core,title){
+ const fightingIndex=getFightingIndex();
  if(!fightingIndex[core]||!fightingRule.test(fightingNormalize(title)))return '';
  const key=fightingKey(title),files=fightingIndex[core].get(key)||fightingIndex[core].get(fightingAliases[key])||[];
  if(!files.length)return '';
@@ -144,7 +146,8 @@ function coverGenre(title){return coverGenreRules.find(([,rule])=>rule.test(figh
 function remainingCoverKey(title){
  return fightingKey(title.replace(/\.png$/i,'').replace(/\[[^\]]*\]|\([^)]*\)/g,' ').trim());
 }
-const remainingCoverIndex=Object.fromEntries(Object.entries(remainingCoverFiles).map(([core,groups])=>{
+let remainingCoverIndex;
+function getRemainingCoverIndex(){return remainingCoverIndex??=(Object.fromEntries(Object.entries(remainingCoverFiles).map(([core,groups])=>{
  const index=new Map();
  for(const category of remainingCoverOrder)for(const file of groups[category]){
   const parts=[file,...file.replace(/\.png$/i,'').split(/\s+_\s+/)];
@@ -155,9 +158,9 @@ const remainingCoverIndex=Object.fromEntries(Object.entries(remainingCoverFiles)
   }
  }
  return [core,index];
-}));
+})));}
 function remainingPoster(core,title){
- const index=remainingCoverIndex[core];if(!index)return '';
+ const index=getRemainingCoverIndex()[core];if(!index)return '';
  const key=remainingCoverKey(title),matches=index.get(key)||[];
  if(!matches.length)return '';
  const category=coverGenre(title),region=fightingRegion(title);
