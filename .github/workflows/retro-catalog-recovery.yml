@@ -1,0 +1,106 @@
+name: CineMATE - recuperar catálogo de juegos
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retro-catalog-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cinemate-retro-catalog-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnóstico de API pública
+        run: |
+          curl -sS --max-time 20 -o /tmp/retro-live.json -w 'API HTTP %{http_code}\n' 'https://cinemateca.pages.dev/api/retro?recoverycheck=1' || true
+          python -c "import json; d=json.load(open('/tmp/retro-live.json')); print('Juegos en API:', len(d.get('games',[])), 'Error:', d.get('error',''))" || true
+      - name: Leer catálogo original sin modificar R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+        run: |
+          python -m pip install --quiet 'boto3>=1.35,<2'
+          python - <<'PY'
+          import os,re,json,boto3
+          from botocore.config import Config
+          from botocore.exceptions import ClientError
+          endpoint=re.sub(r'\s+','',os.environ['R2_ENDPOINT']).rstrip('/')
+          endpoint=re.sub(r'/cinemateretro$','',endpoint)
+          if re.fullmatch(r'[a-fA-F0-9]{32}',endpoint): endpoint='https://'+endpoint+'.r2.cloudflarestorage.com'
+          elif not endpoint.startswith('https://'): endpoint='https://'+endpoint
+          if not re.fullmatch(r'https://[a-fA-F0-9]{32}(?:\.(?:eu|fedramp|us))?\.r2\.cloudflarestorage\.com',endpoint): raise SystemExit('Endpoint R2 no válido')
+          s3=boto3.client('s3',endpoint_url=endpoint,region_name='auto',config=Config(signature_version='s3v4',s3={'addressing_style':'path'}))
+          data=json.loads(s3.get_object(Bucket='cinemateretro',Key='catalog/games.json')['Body'].read())
+          assert isinstance(data.get('games'),list) and len(data['games'])>0,'Catálogo de origen vacío'
+          with open('/tmp/retro-original.json','w') as f: json.dump(data,f)
+          try: s3.head_object(Bucket='cinemateretro',Key='bios/neogeo.zip'); bios=True
+          except ClientError as e:
+              if e.response['ResponseMetadata']['HTTPStatusCode']!=404: raise
+              bios=False
+          with open('/tmp/retro-bios.json','w') as f: json.dump(bios,f)
+          print('Registros originales:',len(data['games']))
+          PY
+      - name: Generar respaldo con el mismo filtro y portadas de producción
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const source=fs.readFileSync('functions/api/retro.js','utf8');
+          const {onRequestGet}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+          const data=JSON.parse(fs.readFileSync('/tmp/retro-original.json','utf8'));
+          const bios=JSON.parse(fs.readFileSync('/tmp/retro-bios.json','utf8'));
+          const result=await onRequestGet({request:new Request('https://cinemateca.pages.dev/api/retro'),env:{RETRO_BUCKET:{get:async key=>key==='catalog/games.json'?{json:async()=>data}:null,head:async key=>key==='bios/neogeo.zip'&&bios?{}:null}}});
+          assert.equal(result.status,200);
+          const output=await result.json();
+          assert(Array.isArray(output.games)&&output.games.length>0);
+          assert(output.games.every(g=>g.id&&g.title&&g.core&&g.url.startsWith('/api/retro?rom=')));
+          fs.writeFileSync('portal/retro-catalog-backup.json',JSON.stringify(output));
+          console.log('Juegos públicos recuperados:',output.games.length);
+          JS
+      - name: Activar respaldo solo cuando falle la API
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('portal/juegos.js')
+          s=p.read_text()
+          old="""  const res=await fetch('/api/retro',{credentials:'same-origin',cache:retry.dataset.refresh==='1'?'reload':'default'});
+          if(!res.ok)throw Error('HTTP '+res.status);
+          const data=await res.json();
+          if(!Array.isArray(data.games))throw Error('Respuesta inválida');"""
+          old='\n'.join('  '+line.lstrip() for line in old.splitlines())
+          new="""  async function readCatalog(path){
+            const res=await fetch(path,{credentials:'same-origin',cache:retry.dataset.refresh==='1'?'reload':'default'});
+            if(!res.ok)throw Error('HTTP '+res.status);
+            const data=await res.json();
+            if(!Array.isArray(data.games)||!data.games.length)throw Error('Respuesta inválida');
+            return data;
+          }
+          let data;
+          try{data=await readCatalog('/api/retro')}
+          catch(error){console.warn('CineMATE: API de juegos no disponible',error);data=await readCatalog('/retro-catalog-backup.json')}"""
+          if old in s: p.write_text(s.replace(old,new,1))
+          elif "readCatalog('/retro-catalog-backup.json')" not in s: raise SystemExit('El cargador cambió; no se sobrescribe')
+          p=Path('portal/juegos.html')
+          s=p.read_text()
+          import re
+          if 'juegos.js?v=20261216-recovery' not in s:
+              s,n=re.subn(r'juegos\.js\?v=[^"\s]+','juegos.js?v=20261216-recovery',s,count=1)
+              assert n==1
+              p.write_text(s)
+          PY
+          node --check portal/juegos.js
+      - name: Publicar solamente recuperación de Juegos
+        run: |
+          git config user.name 'CineMATE catalog'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add portal/retro-catalog-backup.json portal/juegos.js portal/juegos.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Recover game catalog with verified R2 read-only snapshot and live API fallback'
+          git pull --rebase origin main
+          git push origin HEAD:main
