@@ -52,7 +52,7 @@ jobs:
               assert.equal(await page.locator('body').innerHTML(),portrait);
               assert.equal(await page.locator('#cm-player-polish-0131').count(),0);
               await page.setViewportSize({width:844,height:390});
-              await page.evaluate(()=>{const e=document.querySelector('#screen');e.classList.add('cm-pilot-expanded');e.innerHTML='<iframe src="https://www.youtube.com/embed/test"></iframe><div class="cm-native-player-title"></div><div class="cm-vod-brand"></div>';window.__cmAppUntil=Date.now()+5000});
+              await page.evaluate(()=>{const e=document.querySelector('#screen');e.classList.add('cm-pilot-expanded');e.innerHTML='<iframe src="https://www.youtube.com/embed/test"></iframe><div class="cm-native-player-title"></div><div class="cm-vod-brand"></div>';window.__cmAppUntil=Date.now()+6000});
               await page.evaluate(base);
               const before=await page.locator('.cm-vod-brand').boundingBox();
               await page.evaluate(polish);
@@ -69,18 +69,18 @@ jobs:
               assert.equal(await page.locator('.cm-vod-brand').evaluate(el=>el.classList.contains('cm-app-awake')),false);
               await page.evaluate(()=>document.querySelector('.player-cover').remove());
               await page.evaluate(base);
-              assert.equal(await page.evaluate(()=>window.__cmAppUntil),105000);
-              await page.evaluate(()=>window.__testNow=104999);await page.evaluate(base);
+              assert.equal(await page.evaluate(()=>window.__cmAppUntil),106000);
+              await page.evaluate(()=>window.__testNow=105999);await page.evaluate(base);
               assert.equal(await page.locator('.cm-vod-brand').evaluate(el=>el.classList.contains('cm-app-awake')),true);
-              // A touch near expiration must grant five more full seconds.
+              // A touch near expiration must grant six more full seconds.
               await page.evaluate(script('PLAYER_ACTIVITY'));
-              assert.equal(await page.evaluate(()=>window.__cmAppUntil),109999);
-              await page.evaluate(()=>window.__testNow=109998);await page.evaluate(base);
+              assert.equal(await page.evaluate(()=>window.__cmAppUntil),111999);
+              await page.evaluate(()=>window.__testNow=111998);await page.evaluate(base);
               assert.equal(await page.locator('.cm-vod-brand').evaluate(el=>el.classList.contains('cm-app-awake')),true);
-              await page.evaluate(()=>window.__testNow=109999);await page.evaluate(base);
+              await page.evaluate(()=>window.__testNow=111999);await page.evaluate(base);
               assert.equal(await page.locator('.cm-vod-brand').evaluate(el=>el.classList.contains('cm-app-awake')),false);
               assert.equal(await page.locator('.cm-native-player-title').evaluate(el=>el.classList.contains('cm-app-awake')),false);
-              console.log('PASS: initial five seconds after cover, touch resets five seconds, both plaques expire together');
+              console.log('PASS: initial six seconds after cover, touch resets six seconds, both plaques expire together');
               await page.evaluate(()=>window.__cmAppUntil=0);
               await page.evaluate(base);await page.waitForTimeout(250);
               assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).visibility),'hidden');
@@ -88,7 +88,7 @@ jobs:
               assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).display),'none');
               await page.evaluate(()=>{const e=document.querySelector('#screen');e.classList.remove('cm-pilot-expanded');e.querySelector('iframe').remove()});
               assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).display),'none');
-              console.log('PASS: portrait unchanged; lower plaque fixed right, same width and bottom, taller; icon follows five-second plaque timer');
+              console.log('PASS: portrait unchanged; lower plaque fixed right, same width and bottom, taller; icon follows six-second plaque timer');
               await page.evaluate(()=>{document.body.className='cm-tv';document.body.innerHTML='<header>TV en vivo</header><div id="tvTheater"><div id="tvCover"></div><div id="tvMedia"></div><button id="tvFullscreen">Ampliar</button><button id="tvStart">Play</button></div>';window.__tvExpandCalls=0;document.getElementById('tvFullscreen').onclick=()=>{window.__tvExpandCalls++;document.getElementById('tvTheater').classList.toggle('tv-expanded')};document.getElementById('tvStart').onclick=()=>document.getElementById('tvCover').hidden=true});
               assert.equal((await page.evaluate(base)).playing,false);
               assert.equal(await page.evaluate(()=>window.__tvExpandCalls),0);
@@ -123,7 +123,7 @@ jobs:
               await page.evaluate(()=>{document.querySelector('#tvMedia').innerHTML='<video></video>';document.querySelector('#tvTheater').classList.remove('tv-expanded')});await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
               console.log('PASS: common TV mask intercepts direct video and all embedded-source touches; existing remote works; no mask during loading, error or non-expanded view');
               // Exercise the actual TV script and HTML (not just the old Java fixture).
-              const root=process.env.GITHUB_WORKSPACE+'/portal/',real=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 CineMATE-Mobile/0.13.7'});
+              const root=process.env.GITHUB_WORKSPACE+'/portal/',real=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 CineMATE-Mobile/0.14.0'});
               const tv=await real.newPage();
               await tv.addInitScript(()=>{window.__nativeFullscreenCalls=0;Element.prototype.requestFullscreen=function(){window.__nativeFullscreenCalls++;return Promise.reject(new Error('not available'))}});
               await tv.route('**/*',r=>{const u=new URL(r.request().url()),p=u.pathname;const send=(body,contentType='application/json')=>r.fulfill({status:200,body,contentType});if(u.hostname==='drive.google.com')return send('<!doctype html><body style="margin:0;background:#111;color:white"><button style="position:absolute;inset:0">Provider controls</button></body>','text/html');if(u.hostname!=='cinemateca.pages.dev')return r.abort();if(p.startsWith('/canal/')||p==='/tv.html')return send(fs.readFileSync(root+'tv.html','utf8'),'text/html');if(p==='/tv.js')return send(fs.readFileSync(root+'tv.js','utf8'),'text/javascript');if(p==='/tv.css')return send(fs.readFileSync(root+'tv.css','utf8'),'text/css');if(p.endsWith('.js'))return send('','text/javascript');if(p==='/el-fugitivo-24-7.json')return send(JSON.stringify({seriesSlug:'test-series',slotMinutes:45}));if(p==='/api/series-index')return send(JSON.stringify({series:[{slug:'test-series',title:'El Fugitivo',hidden:true,channel:'el-fugitivo-24-7',provider:'drive',episodes:[{id:'abcdefghijklmnopqrstuvwxyz123456',season:1,episode:1}]}]}));if(p.endsWith('.json'))return send('{}');return r.fulfill({status:404,body:''})});
@@ -208,8 +208,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.13.7-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.14.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.13.7-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.7 beta" --notes "Drive TV iframe touch lock only; existing external navigation protection and six-second remote unchanged. Approved VOD and navigation unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.14.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.14.0 beta" --notes "Mobile playback lifecycle, game and TV back navigation, six-second controls. Physical device validation pending." --target "$GITHUB_SHA"
           fi
