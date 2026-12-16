@@ -10,7 +10,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -53,8 +53,52 @@ jobs:
           matches=[g for g in games if g.get('core')=='snes' and re.search(r'dragon\s*ball|but[oō]u?den|hyper\s*dimension|super\s*gok[uū]',g.get('title',''),re.I)]
           print('Coincidencias Dragon Ball en SNES:',len(matches))
           for g in matches: print(g['title'])
-          print('INICIO INVENTARIO SNES')
-          for g in games:
-              if g.get('core')=='snes': print(g.get('title',''))
-          print('FIN INVENTARIO SNES')
+          PY
+          aws --endpoint-url "${R2_ENDPOINT%/}" s3api list-objects-v2 --bucket cinemateretro --output json > /tmp/cinemate-r2-inventory.json
+          python - <<'PY'
+          import json,collections,pathlib
+          objects=json.load(open('/tmp/cinemate-r2-inventory.json')).get('Contents',[])
+          games=json.load(open('/tmp/cinemate-catalog.json')).get('games',[])
+          indexed={g.get('key') for g in games}
+          roms=[o for o in objects if o['Key'].startswith('roms/')]
+          print('OBJETOS POR CONSOLA:',dict(collections.Counter(o['Key'].split('/')[1] for o in roms)))
+          print('ROMS SIN INDEXAR:',dict(collections.Counter(o['Key'].split('/')[1] for o in roms if o['Key'] not in indexed)))
+          print('TOTAL BYTES:',sum(o['Size'] for o in objects))
+          sources=[o for o in objects if not o['Key'].startswith(('roms/','catalog/','bios/')) and not o['Key'].endswith('/')]
+          print('ARCHIVOS ORIGINALES:',len(sources))
+          for o in sources: print('ORIGINAL',json.dumps(o['Key']),o['Size'])
+          PY
+          command -v 7z >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y p7zip-full)
+          mkdir -p /tmp/cinemate-archive-audit
+          export R2_ENDPOINT
+          python - <<'PY'
+          import json,re,os,subprocess,collections,tempfile,pathlib
+          objects=json.load(open('/tmp/cinemate-r2-inventory.json')).get('Contents',[])
+          parts={int(m[1]):o['Key'] for o in objects if (m:=re.fullmatch(r'entrada/CineMATE_Juegos\.zip\.part(\d{2})\.rar',o['Key'],re.I))}
+          if set(parts)!=set(range(1,11)):
+              print('DIEZ VOLUMENES NO COMPLETOS:',sorted(parts));raise SystemExit(0)
+          root=pathlib.Path('/tmp/cinemate-archive-audit')
+          for i,key in sorted(parts.items()):
+              subprocess.run(['aws','--endpoint-url',os.environ['R2_ENDPOINT'],'s3','cp','s3://cinemateretro/'+key,str(root/pathlib.Path(key).name),'--only-show-errors'],check=True)
+          clean_env={k:v for k,v in os.environ.items() if not k.startswith(('AWS_','R2_','ACTIONS_','GITHUB_'))}
+          def listing(path):
+              out=subprocess.run(['7z','l','-slt',str(path)],capture_output=True,text=True,errors='replace',check=True,env=clean_env).stdout
+              return [x.strip() for x in re.findall(r'^Path = (.+)$',out,re.M)[1:]]
+          first=root/pathlib.Path(parts[1]).name
+          paths=listing(first)
+          print('CONTENIDO EXTERIOR:',len(paths),paths[:30])
+          nested=[p for p in paths if p.lower().endswith('.zip')]
+          if len(nested)==1 and len(paths)<10:
+              name=nested[0];p=pathlib.PurePosixPath(name.replace('\\','/'))
+              if p.is_absolute() or '..' in p.parts:raise SystemExit('Ruta no segura')
+              subprocess.run(['7z','e','-y','-bd','-bso0','-o'+str(root),str(first),name],check=True,env=clean_env)
+              paths=listing(root/p.name)
+          print('TOTAL ENTRADAS EN ARCHIVO:',len(paths))
+          print('EXTENSIONES:',dict(collections.Counter(pathlib.PurePosixPath(p).suffix.lower() for p in paths)))
+          dirs=collections.Counter('/'.join(p.replace('\\','/').split('/')[:-1][:3]) for p in paths if '/' in p.replace('\\','/'))
+          for folder,n in dirs.most_common(100):print('CARPETA',n,json.dumps(folder))
+          print('ARCHIVOS DE OTRAS CONSOLAS:')
+          other=[p for p in paths if re.search(r'\.(gba|nds|chd|cue|iso|pbp|cso|gdi|gb|gbc|zip|7z|rar)$',p,re.I)]
+          print('CANTIDAD',len(other))
+          for p in other[:100]:print(json.dumps(p))
           PY
