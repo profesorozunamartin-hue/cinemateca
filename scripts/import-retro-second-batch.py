@@ -17,11 +17,11 @@ def system(s):
     n=norm(s)
     if 'neogeo' in n: return 'neogeo'
     if 'mame' in n: return 'mame'
-    if 'playstation1' in n or 'ps1' in n or n=='psx': return 'psx'
+    if n in ('playstation','sonyplaystation','playstationone','psx','ps1') or 'playstation1' in n or 'ps1' in n: return 'psx'
     return None
 def archive(k):
     return re.search(r'\.(rar|zip|7z|\d{3})$',k,re.I)
-# Only explicitly named second-batch sources; never read first-batch archives again.
+# Explicit second-batch sources; if absent, inspect the exact previously verified ten-volume collection.
 sources=[]
 for k in existing:
     if k.startswith(('roms/','catalog/','bios/')) or k.endswith('/'): continue
@@ -30,8 +30,13 @@ for k in existing:
         sources.append(k)
     elif k.startswith('entrada/') and any(system(x) for x in Path(k).parts) and Path(k).suffix.lower() in {'.bin','.iso','.chd','.cue','.pbp'}:
         sources.append(k)
+if not sources:
+    parts={int(m[1]):k for k in existing if (m:=re.fullmatch(r'entrada/CineMATE_Juegos\.zip\.part(\d{2})\.rar',k,re.I))}
+    if set(parts)!=set(range(1,11)):
+        raise SystemExit('No hay segunda tanda independiente ni diez volumenes verificados completos.')
+    sources=[parts[i] for i in range(1,11)]
+    print('Se inspeccionara la coleccion original de diez volumenes exclusivamente para Arcade, Neo Geo y PS1.',flush=True)
 print('Fuentes detectadas:',len(sources),'bytes:',sum(existing[k] for k in sources),flush=True)
-if not sources: raise SystemExit('No se encontraron comprimidos con nombre de segunda tanda.')
 # All writes are additive and originals are retained.
 key_catalog='catalog/games.json'
 current=s3.get_object(Bucket=bucket,Key=key_catalog)
@@ -143,7 +148,7 @@ with tempfile.TemporaryDirectory() as td:
         for p in regular(base):
             rel=p.relative_to(base)
             core=next((system(x) for x in reversed(rel.parts[:-1]) if system(x)),default)
-            if p.suffix.lower() in ('.rar','.7z') or (p.suffix.lower()=='.zip' and not is_romzip(p)):
+            if p.suffix.lower() in ('.rar','.7z') or (p.suffix.lower()=='.zip' and (norm(p.stem)=='cinematejuegos' or (core and not is_romzip(p)))):
                 if re.search(r'\.part(?!0*1\.rar)\d+\.rar$',p.name,re.I):continue
                 dest=root/'nested'/hashlib.sha256(str(p).encode()).hexdigest()[:20]
                 extract(p,dest);nested.append((dest,core));continue
@@ -152,7 +157,7 @@ with tempfile.TemporaryDirectory() as td:
         roots.extend(nested)
         if len(roots)>500: raise SystemExit('Estructura de archivo inesperada')
     print('Nuevas entradas por consola:',dict(counts),'Auxiliares o pendientes:',dict(skipped),flush=True)
-    if not any(counts[k] or counts[k+' duplicados'] for k in ('mame','neogeo','psx')): raise SystemExit('No se encontraron juegos válidos.')
+    if not any(counts[k] or counts[k+' duplicados'] for k in ('mame','neogeo','psx')): raise SystemExit('No se encontraron juegos válidos de estas tres consolas en los archivos disponibles; originales y catalogo intactos.')
     print('Catalogo previo:',len(manifest),'Nuevos:',len(merged)-len(manifest),'Bytes adicionales:',sum(g['size'] for p,g in pending.values()),flush=True)
     if bios and 'bios/neogeo.zip' not in existing:
         with bios.open('rb') as f:s3.put_object(Bucket=bucket,Key='bios/neogeo.zip',Body=f,ContentType='application/zip',IfNoneMatch='*')
