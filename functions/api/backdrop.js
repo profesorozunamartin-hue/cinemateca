@@ -17,7 +17,7 @@ function chooseImage(images){
  .sort((a,b)=>Number(b.iso_639_1==null)-Number(a.iso_639_1==null)||Number(b.width>=1920)-Number(a.width>=1920)||(b.vote_average||0)-(a.vote_average||0)||(b.vote_count||0)-(a.vote_count||0)||b.width-a.width)[0]||null;
 }
 async function lookup(m,token){
- const year=yearOf(m.year),titles=[m.title,m.originalTitle,m.original_title].filter(Boolean).map(String),director=normalize(m.director);
+ const year=yearOf(m.year),titles=[m.title,m.original,m.originalTitle,m.original_title].filter(Boolean).map(String),director=normalize(m.director);
  if(!year||!titles.length)return null;
  const target=new Set(titles.map(normalize));
  for(const title of [...new Set(titles)].slice(0,2)){
