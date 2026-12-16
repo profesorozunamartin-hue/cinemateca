@@ -27,6 +27,7 @@ import androidx.media3.common.util.UnstableApi;
 public class MainActivity extends Activity {
  private static final String HOME="https://cinemateca.pages.dev/";
  private WebView web;
+ private PublicArtCache artCache;
  private boolean cinemaLocked=false,unlockGesture=false;
  private android.widget.TextView unlockButton;
  private final Runnable hideUnlock=()->{if(unlockButton!=null)unlockButton.setVisibility(View.GONE);};
@@ -86,8 +87,10 @@ public class MainActivity extends Activity {
   setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
   setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
   root=new FrameLayout(this);root.setBackgroundColor(Color.BLACK);web=new WebView(this);web.setBackgroundColor(Color.BLACK);web.setOnLongClickListener(v->landscape);root.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(root);bars();
-  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setTextZoom(100);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(true);s.setUserAgentString(s.getUserAgentString()+" CineMATE-Mobile/0.10");
+  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setTextZoom(100);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(true);s.setCacheMode(WebSettings.LOAD_DEFAULT);s.setUserAgentString(s.getUserAgentString()+" CineMATE-Mobile/0.11");
+  artCache=PublicArtCache.get(getApplicationContext());
   web.setWebViewClient(new WebViewClient(){
+   @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest req){return artCache==null?null:artCache.intercept(req);}
    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){if(req.isForMainFrame())return !allowed(req.getUrl());if(!landscape||!req.hasGesture())return false;Uri u=req.getUrl();String p=u.getPath();if(p==null)return true;return !allowed(u)&&!(p.startsWith("/embed/")||p.startsWith("/videoembed/")||p.startsWith("/player/")||p.endsWith("/preview"));}
    @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return !allowed(Uri.parse(url));}
    @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){errorShown=false;navigationGeneration++;checkSequence++;checking=false;if(full==null)orient(false);}
