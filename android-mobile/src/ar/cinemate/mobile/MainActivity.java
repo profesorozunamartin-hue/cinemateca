@@ -68,13 +68,14 @@ public class MainActivity extends Activity {
   ui.postDelayed(this,120);
  }};
 
- private void bars(){boolean viewing=full!=null||landscape;getWindow().getDecorView().setSystemUiVisibility(viewing?5894:0);if(Build.VERSION.SDK_INT>=30){WindowInsetsController controller=getWindow().getInsetsController();if(controller!=null){controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);if(viewing)controller.hide(WindowInsets.Type.systemBars());else controller.show(WindowInsets.Type.systemBars());}}getWindow().setStatusBarColor(Color.rgb(19,22,27));getWindow().setNavigationBarColor(Color.rgb(19,22,27));}
+ private void bars(){boolean viewing=true;getWindow().getDecorView().setSystemUiVisibility(viewing?5894:0);if(Build.VERSION.SDK_INT>=30){WindowInsetsController controller=getWindow().getInsetsController();if(controller!=null){controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);if(viewing)controller.hide(WindowInsets.Type.systemBars());else controller.show(WindowInsets.Type.systemBars());}}getWindow().setStatusBarColor(Color.rgb(19,22,27));getWindow().setNavigationBarColor(Color.rgb(19,22,27));}
  @Override public void onCreate(Bundle state){
   super.onCreate(state);
   sensors=(SensorManager)getSystemService(SENSOR_SERVICE);if(sensors!=null)motionSensor=sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
   setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+  setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
   root=new FrameLayout(this);root.setBackgroundColor(Color.BLACK);web=new WebView(this);web.setBackgroundColor(Color.BLACK);root.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(root);bars();
-  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setTextZoom(100);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(true);s.setUserAgentString(s.getUserAgentString()+" CineMATE-Mobile/0.5");
+  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setTextZoom(100);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(true);s.setUserAgentString(s.getUserAgentString()+" CineMATE-Mobile/0.6");
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){if(req.isForMainFrame())return !allowed(req.getUrl());if(!landscape||!req.hasGesture())return false;Uri u=req.getUrl();String p=u.getPath();if(p==null)return true;return !allowed(u)&&!(p.startsWith("/embed/")||p.startsWith("/videoembed/")||p.startsWith("/player/")||p.endsWith("/preview"));}
    @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return !allowed(Uri.parse(url));}
