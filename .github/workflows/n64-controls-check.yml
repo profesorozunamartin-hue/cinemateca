@@ -33,7 +33,7 @@ jobs:
                 const html=await (await fetch(base+'/juegos.html?test='+i,{cache:'no-store'})).text();
                 const response=await fetch(base+'/api/retro?test='+i,{cache:'no-store'});
                 const data=await response.json();
-                if(html.includes('juegos.js?v=20261216-arcade-psx-pads')&&data.games.length>=2469){games=data.games;break}
+                if(html.includes('juegos.js?v=20261216-local-save-gamepad')&&data.games.length>=2469){games=data.games;break}
               }catch(e){console.log(e.message)}
               await new Promise(r=>setTimeout(r,5000));
             }
@@ -69,6 +69,26 @@ jobs:
                     assert(calls.some(x=>x[0]===0&&x[1]===16&&x[2]===0),'No se liberó el eje');
                     assert(calls.some(x=>x[0]===0&&x[1]===0&&x[2]===1),'No llegó botón A');
                     console.log('ENTRADAS CONFIRMADAS',name,mobile?'táctil':'teclado',JSON.stringify(calls));
+                    if(!mobile&&name==='Mario Kart 64'){
+                      await frame.locator('body').evaluate(()=>{
+                        const pad={id:'CineMATE test standard gamepad',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0,touched:false}))};
+                        Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]});window.__testPad=pad;
+                      });
+                      await page.waitForTimeout(350);
+                      await frame.locator('body').evaluate(()=>{window.__inputs=[];window.__testPad.axes[0]=.85;window.__testPad.buttons[0]={pressed:true,value:1,touched:true}});
+                      await page.waitForTimeout(350);
+                      await frame.locator('body').evaluate(()=>{window.__testPad.axes[0]=0;window.__testPad.buttons[0]={pressed:false,value:0,touched:false}});
+                      await page.waitForTimeout(250);
+                      const physical=await frame.locator('body').evaluate(()=>window.__inputs);
+                      console.log('MANDO ESTANDAR SIMULADO',JSON.stringify(physical));
+                      assert(physical.some(x=>x[0]===0&&x[1]===16&&x[2]>10000),'No responde el eje del mando estándar');
+                      assert(physical.some(x=>x[0]===0&&x[1]===0&&x[2]===1),'No responde el botón A del mando estándar');
+                      await page.locator('#gameBack').evaluate(b=>b.click());
+                      await page.waitForFunction(()=>new Promise(resolve=>{const r=indexedDB.open('cinemate-retro-saves-v1',1);r.onerror=()=>resolve(false);r.onsuccess=()=>{const db=r.result;try{const q=db.transaction('states').objectStore('states').count();q.onsuccess=()=>{db.close();resolve(q.result>0)};q.onerror=()=>{db.close();resolve(false)}}catch(e){db.close();resolve(false)}}}),{},{timeout:15000});
+                      await page.locator('#grid .game-poster[role="button"]').first().click();
+                      await page.waitForFunction(()=>document.querySelector('#gameScreen iframe')?.dataset.localResume==='restored',{},{timeout:120000});
+                      console.log('GUARDADO LOCAL Y RESTAURACION CONFIRMADOS');
+                    }
                   }finally{await context.close()}
                 }
               }
