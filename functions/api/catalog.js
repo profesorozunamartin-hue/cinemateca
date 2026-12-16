@@ -93,7 +93,48 @@ async function filterYouTubeMovies(movies,context){
  try{return apply(await refresh(),'verified')}catch{return apply(null,'unavailable')}
 }
 
-async function publicResponse(stored,state,context){const data=await stored.json();const merged=classifyClassicFilms(applyReferencePhotos(mergeEditorialFilms(data.movies)));const audit=await filterYouTubeMovies(merged,context);const response=new Response(JSON.stringify({...data,movies:audit.movies}),stored);response.headers.delete('Content-Length');response.headers.set('Cache-Control','private, max-age='+Math.max(0,Math.min(15,FRESH_TTL-ageOf(stored))));response.headers.set('X-CineMATE-Cache',state);response.headers.set('X-CineMATE-YouTube-Audit',audit.status);response.headers.set('X-CineMATE-YouTube-Hidden',String(audit.hidden));return response}
+// Cache the final public representation separately from the raw source snapshot.
+// Key by snapshot and viewer country because YouTube availability is regional.
+// Admin invalidation of the raw snapshot automatically makes old prepared keys unreachable.
+const PREPARED_TTL=30;
+function publicHeaders(response,stored,state,prepared){
+ const headers=new Headers(response.headers);
+ headers.delete('Content-Length');
+ headers.set('Cache-Control','private, max-age='+Math.max(0,Math.min(15,FRESH_TTL-ageOf(stored))));
+ headers.set('X-CineMATE-Cache',state);
+ headers.set('X-CineMATE-Prepared',prepared);
+ return headers;
+}
+async function publicResponse(stored,state,context){
+ const stamp=stored.headers.get('X-CineMATE-Cached-At');
+ const country=/^[A-Z]{2}$/.test(context.request.cf?.country||'')?context.request.cf.country:'AR';
+ const configured=String(context.env?.YOUTUBE_API_KEY||'').trim()?'configured':'unconfigured';
+ let cache,key;
+ try{
+  if(stamp&&Number(stamp)>0){
+   cache=caches.default;
+   key=new Request(new URL('/__cm-prepared-catalog-v1/'+stamp+'/'+country+'/'+configured,context.request.url).href);
+   const hit=await cache.match(key);
+   if(hit&&hit.ok)return new Response(hit.body,{status:hit.status,headers:publicHeaders(hit,stored,state,'HIT')});
+  }
+ }catch{}
+ const data=await stored.json();
+ const merged=classifyClassicFilms(applyReferencePhotos(mergeEditorialFilms(data.movies)));
+ const audit=await filterYouTubeMovies(merged,context);
+ const headers=publicHeaders(stored,stored,state,'MISS');
+ headers.set('X-CineMATE-YouTube-Audit',audit.status);
+ headers.set('X-CineMATE-YouTube-Hidden',String(audit.hidden));
+ const response=new Response(JSON.stringify({...data,movies:audit.movies}),{status:200,headers});
+ // Do not cache transient audit failures or stale checks; allow normal refresh/recovery.
+ if(cache&&key&&['verified','not-needed','unconfigured'].includes(audit.status)){
+  try{
+   const copy=response.clone();
+   copy.headers.set('Cache-Control','public, max-age='+PREPARED_TTL);
+   context.waitUntil(cache.put(key,copy).catch(()=>{}));
+  }catch{}
+ }
+ return response;
+}
 async function upstream(){
  const started=Date.now();
  try{
