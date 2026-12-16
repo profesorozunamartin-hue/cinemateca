@@ -91,7 +91,7 @@ async function filterYouTubeMovies(movies,context){
   return audit;
  };
  if(saved){context.waitUntil(refresh().catch(()=>{}));return apply(saved,'stale')}
- try{return apply(await refresh(),'verified')}catch{return apply(null,'unavailable')}
+ context.waitUntil(refresh().catch(()=>{}));return apply(null,'pending')
 }
 
 // Cache the final public representation separately from the raw source snapshot.
@@ -148,7 +148,7 @@ async function upstream(){
   if(!r.ok)return reply({error:'Apps Script respondió HTTP '+r.status},502);
   if(!Array.isArray(data?.movies))return reply({error:'Apps Script no devolvió un catálogo válido'},502);
   // Normalize and enrich once, when the source snapshot is refreshed, not on each read.
-  const response=reply({movies:prepareBase(applyReferencePhotos(data.movies))});
+  const response=reply({movies:prepareBase(data.movies)});
   response.headers.set('X-CineMATE-Base-Version',BASE_VERSION);
   response.headers.set('X-CineMATE-Cached-At',String(Date.now()));
   response.headers.set('Server-Timing','apps-script;dur='+(Date.now()-started));
