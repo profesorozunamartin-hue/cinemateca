@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+ namespace 'ar.cinemate.mobile'
+ compileSdk 35
+ defaultConfig { applicationId 'ar.cinemate.mobile'; minSdk 23; targetSdk 34; versionCode 7; versionName '0.7.0-beta' }
+ sourceSets { main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs = ['src']; res.srcDirs = ['../build-mobile/res'] } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+ implementation 'androidx.media3:media3-exoplayer:1.6.1'
+ implementation 'androidx.media3:media3-exoplayer-hls:1.6.1'
+ implementation 'androidx.media3:media3-exoplayer-dash:1.6.1'
+ implementation 'androidx.media3:media3-ui:1.6.1'
+}
