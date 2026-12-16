@@ -67,6 +67,8 @@ jobs:
               assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).visibility),'hidden');
               await page.setViewportSize({width:390,height:844});
               assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).display),'none');
+              await page.evaluate(()=>{const e=document.querySelector('#screen');e.classList.remove('cm-pilot-expanded');e.querySelector('iframe').remove()});
+              assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).display),'none');
               console.log('PASS: portrait unchanged; lower plaque fixed right, same width and bottom, taller; icon follows five-second plaque timer');
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exitCode=1});
@@ -130,8 +132,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.13.1-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.13.1-corrected-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.13.1-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.1 beta" --notes "Corrected 0.13 based on exact 0.12: only landscape YouTube playback plaque height and mate icon. Portrait screens, game library and native video player unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.13.1-corrected-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.1 beta" --notes "Corrected 0.13 based on exact 0.12: only landscape YouTube playback plaque height and mate icon. Portrait screens, game library and native video player unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
           fi
