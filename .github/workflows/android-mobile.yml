@@ -101,6 +101,19 @@ jobs:
               await page.locator('#tvStart').click();assert.equal((await page.evaluate(base)).playing,true);
               assert.equal(await page.evaluate(()=>window.__tvExpandCalls),3);
               console.log('PASS: TV automatically enters existing theater, exits without reopening, reenters on new play');
+              await page.setViewportSize({width:844,height:390});
+              await page.evaluate(()=>{document.body.innerHTML='<div id="tvTheater" class="tv-expanded" style="position:fixed;inset:0"><div id="tvScreen" style="position:absolute;inset:0;isolation:isolate"><div id="tvMedia" style="position:absolute;inset:0"><video style="width:100%;height:100%"></video></div><div id="tvCover" hidden></div><div id="tvLoading" hidden></div><div id="tvError" hidden></div></div><button id="tvReveal" hidden>Mostrar</button><button id="remoteTest" style="position:absolute;bottom:8px;left:8px;z-index:5">Canal</button></div>';window.__videoTaps=0;window.__remoteTaps=0;window.__reveals=0;document.querySelector('video').addEventListener('pointerdown',()=>window.__videoTaps++);document.querySelector('#remoteTest').onclick=()=>window.__remoteTaps++;document.querySelector('#tvReveal').onclick=()=>window.__reveals++});
+              const mask=script('TV_MASK');new Function(mask);await page.evaluate(mask);
+              assert.equal(await page.locator('.cm-app-tv-mask').count(),1);
+              await page.mouse.click(420,180);
+              assert.equal(await page.evaluate(()=>window.__videoTaps),0);
+              assert.equal(await page.evaluate(()=>window.__reveals),1);
+              await page.locator('#remoteTest').click();assert.equal(await page.evaluate(()=>window.__remoteTaps),1);
+              await page.evaluate(()=>document.querySelector('#tvLoading').hidden=false);await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
+              await page.evaluate(()=>{document.querySelector('#tvLoading').hidden=true;document.querySelector('#tvMedia').innerHTML='<iframe src="https://www.youtube.com/embed/test"></iframe>'});await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
+              await page.evaluate(()=>{document.querySelector('#tvMedia').innerHTML='<video></video>';document.querySelector('#tvTheater').classList.remove('tv-expanded')});await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
+              console.log('PASS: TV direct video mask intercepts touches, remote works, no mask on external embed, loading or non-expanded view');
+
 
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exitCode=1});
@@ -164,8 +177,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.13.3-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.13.4-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.13.3-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.3 beta" --notes "Same approved VOD layout and five-second countdown; mobile live TV automatically enters existing theater fullscreen on playback and leaves it with Back. Physical-device validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.13.4-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.4 beta" --notes "TV-only transparent touch layer and subtle gradient for direct video sources in landscape theater. External embedded players remain untouched by the layer. Approved VOD and navigation unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
           fi
