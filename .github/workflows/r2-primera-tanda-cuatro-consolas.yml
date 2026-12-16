@@ -27,6 +27,11 @@ jobs:
       AWS_DEFAULT_REGION: auto
       MODE: ${{ github.event_name == 'push' && 'importar' || inputs.modo }}
     steps:
+      - uses: actions/checkout@v4
+      - name: Validar sintaxis del reproductor y API
+        run: |
+          node --check portal/juegos.js
+          node --input-type=module --check < functions/api/retro.js
       - name: Herramientas
         run: |
           python -m pip install --quiet 'boto3>=1.35,<2'
@@ -130,12 +135,11 @@ jobs:
               print('Conteo por consola:',dict(counts),'Excluidos:',skipped,flush=True)
               if dict(counts)!=expected or fingerprint!='994254c7ea34c4fc87286fde6e53db7064c99ab4a556dbf089951af6c2795dcd':
                   raise SystemExit('El lote no coincide con los 6255 hashes prevalidados; no se escribira nada.')
-              # Preserve every existing catalog entry. Existing N64 frontend support is not assumed:
-              # only stage N64 objects until frontend support is checked.
+              # Preserve existing entries and add all four supported systems.
               merged=dict(manifest)
               pending=[]
               already=0
-              n64_pending=0
+              n64_new=0
               for digest,(p,item) in candidate.items():
                   if digest in manifest:
                       olditem=manifest[digest]
@@ -147,14 +151,12 @@ jobs:
                   if key in existing and existing[key]!=item['size']:
                       raise SystemExit('Objeto previo inconsistente; no se sobrescribira.')
                   if key not in existing: pending.append((p,item))
-                  if item['core']=='n64':
-                      n64_pending+=1
-                  else:
-                      merged[digest]=item
+                  if item['core']=='n64': n64_new+=1
+                  merged[digest]=item
               payload=json.dumps({**old,'games':sorted(merged.values(),key=lambda o:str(o.get('title','')).casefold())},ensure_ascii=False).encode()
               extra=sum(item['size'] for _,item in pending)
               projected=used+extra+len(payload)
-              print('Catalogo anterior:',len(manifest),'Coincidencias:',already,'Objetos nuevos:',len(pending),'N64 pendientes de activar:',n64_pending,flush=True)
+              print('Catalogo anterior:',len(manifest),'Coincidencias:',already,'Objetos nuevos:',len(pending),'N64 nuevas entradas:',n64_new,flush=True)
               print('Bytes actuales:',used,'Bytes adicionales:',extra,'Proyeccion conservadora:',projected,flush=True)
               print('Nuevas entradas para catalogo:',len(merged)-len(manifest),flush=True)
               if os.environ['MODE']!='importar':
@@ -170,6 +172,42 @@ jobs:
               latest=json.loads(current['Body'].read())
               if latest!=old: raise SystemExit('El catalogo cambio durante el proceso; se conservan las entradas previas.')
               s3.put_object(Bucket=bucket,Key=key_catalog,Body=payload,ContentType='application/json',IfMatch=current['ETag'])
-              print('Importacion terminada. Catalogo:',len(merged),'N64 almacenados pendientes de activacion:',n64_pending)
+              print('Importacion terminada. Catalogo:',len(merged),'N64 activados:',n64_new)
               print('Los comprimidos originales se conservan.')
+          PY
+      - name: Comprobar catalogo y entrega de ROM en CineMATE publicado
+        if: env.MODE == 'importar'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json,time,urllib.request,collections,hashlib
+          base='https://cinemateca.pages.dev'
+          def open_url(path):
+              return urllib.request.urlopen(urllib.request.Request(base+path,headers={'Cache-Control':'no-cache','User-Agent':'CineMATE-deployment-smoke-test'}),timeout=60)
+          for attempt in range(15):
+              try:
+                  with open_url('/api/retro?check=n64-'+str(attempt)) as f: games=json.load(f)['games']
+                  with open_url('/juegos.html') as f: html=f.read().decode()
+                  n64=[g for g in games if g.get('core')=='n64']
+                  if len(n64)>=13 and 'juegos.js?v=20261215-n64' in html: break
+              except Exception as e: print('Despliegue pendiente:',type(e).__name__,flush=True)
+              time.sleep(20)
+          else: raise SystemExit('El despliegue publico aun no expone Nintendo 64')
+          print('Catalogo publico por consola:',dict(collections.Counter(g['core'] for g in games)),flush=True)
+          # Verify all 13 Nintendo 64 ROMs and representative NES/SNES/Sega entries without logging file contents.
+          samples=n64[:13]
+          for core in ('nes','snes','segaMD'):
+              group=[g for g in games if g['core']==core]
+              if not group: raise SystemExit('Consola ausente: '+core)
+              samples.append(next((g for g in group if core=='segaMD' and g.get('filename','').lower().endswith('.bin')),group[0]))
+          for g in samples:
+              with open_url(g['url']) as f:
+                  if f.headers.get_content_type()!='application/octet-stream': raise SystemExit('Tipo de contenido invalido')
+                  h=hashlib.sha256()
+                  size=0
+                  while data:=f.read(1024*1024):
+                      h.update(data);size+=len(data)
+                  if not size or h.hexdigest()!=g['id']: raise SystemExit('Hash de ROM no coincide: '+g['core'])
+              print('ROM verificada:',g['core'],size,flush=True)
+          print('Entrega publica verificada; prueba de emulacion interactiva independiente.')
           PY
