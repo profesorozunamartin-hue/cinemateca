@@ -5,7 +5,8 @@
   let data,family=null,catalog;
   try{
     if(!/^[a-z0-9-]{1,150}$/i.test(slug))throw Error('Serie no encontrada');
-    const response=await fetch('/series-data.json',{cache:'no-cache'});
+    let response;try{response=await fetch('/api/series-index?id='+encodeURIComponent(slug),{signal:AbortSignal.timeout(8000)})}catch(_){}
+    if(!response?.ok)response=await fetch('/series-data.json',{cache:'default'});
     if(!response.ok)throw Error('No se pudo cargar la serie.');
     catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);if(data?.hidden===true){location.replace('/canal/'+encodeURIComponent(data.channel||'angel-24-7'));return;}family=window.CineMATESeasons?.families(catalog.series.filter(item=>item.hidden!==true)).get(slug)||null;
     if(!data||!data.title||(!data.playlist&&!(data.directEpisodes===true&&Array.isArray(data.episodes)&&data.episodes.length===data.count&&data.episodes.every(e=>data.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');

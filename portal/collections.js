@@ -197,7 +197,9 @@ async function load(){
   return (data.items||[]).filter(s=>referenceOk(s)&&s.section==='infantil'&&s.network==='Nickelodeon'&&/^lacartoons-\d+$/.test(s.slug));
  }
  const cartoons=(home||kind==='infantil')?catalogJSON('/cartoons-data.json').catch(()=>null):null;
- const playable=playableItems(await catalogJSON('/collections-data.json'));
+ let source;
+ if(!home&&kind){try{source=await catalogJSON('/api/collection-index?section='+encodeURIComponent(kind)+(id?'&id='+encodeURIComponent(id):''))}catch(_){}}
+ const playable=playableItems(source||await catalogJSON('/collections-data.json'));
  if(!cartoons)return playable;
  try{const data=await cartoons;if(!data)return playable;return [...playable,...marvelItems(data),...nickelodeonItems(data),...otrosItems(data),...warnerItems(data)]}catch(_){return playable}
 }

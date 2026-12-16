@@ -150,14 +150,15 @@ async function driveLoopPlay(c,token){
     let state=driveLoops.get(c.id);
     if(!state){
       const before=Date.now();
-      const [configResponse,seriesResponse]=await Promise.all([
-        fetch('/'+c.id+'.json?v=shared-clock2',{cache:'no-cache',signal:AbortSignal.timeout(10000)}),
-        fetch('/series-data.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)})
-      ]);
-      if(!configResponse.ok||!seriesResponse.ok)throw Error('No hay programación');
+      const configResponse=await fetch('/'+c.id+'.json?v=shared-clock2',{cache:'no-cache',signal:AbortSignal.timeout(10000)});
+      if(!configResponse.ok)throw Error('No hay programación');
       const stamp=Date.parse(configResponse.headers.get('Date')||''),midpoint=(before+Date.now())/2;
       const clockDelta=Number.isFinite(stamp)&&Math.abs(stamp-midpoint)<600000?stamp-midpoint:0;
-      const config=await configResponse.json(),catalog=await seriesResponse.json();
+      const config=await configResponse.json();
+      let seriesResponse;try{seriesResponse=await fetch('/api/series-index?id='+encodeURIComponent(config.seriesSlug)+'&channel='+encodeURIComponent(c.id),{signal:AbortSignal.timeout(8000)})}catch(_){}
+      if(!seriesResponse?.ok)seriesResponse=await fetch('/series-data.json',{cache:'default',signal:AbortSignal.timeout(10000)});
+      if(!seriesResponse.ok)throw Error('No hay programación');
+      const catalog=await seriesResponse.json();
       const data=catalog.series?.find(s=>s.slug===config.seriesSlug&&s.hidden===true&&s.channel===c.id&&s.provider==='drive');
       if(!data||!Array.isArray(data.episodes)||!data.episodes.length||!data.episodes.every(e=>/^[\w-]{20,100}$/.test(e.id||'')&&Number.isInteger(e.season)&&Number.isInteger(e.episode)))throw Error('Programación inválida');
       const queue=[...data.episodes].sort((a,b)=>a.season-b.season||a.episode-b.episode);
