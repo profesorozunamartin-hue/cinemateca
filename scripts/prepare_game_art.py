@@ -4,6 +4,8 @@ import hashlib
 import io
 import json
 import pathlib
+import re
+import unicodedata
 import time
 import urllib.parse
 import urllib.request
@@ -60,10 +62,77 @@ def prepare(url):
             tmp.replace(dest)
     return url, names, len(raw), sum((ROOT / name).stat().st_size for name in names.values())
 
+# Fill gaps only with a real matching boxart scan, never synthetic art.
+def title_key(s):
+    s = re.sub(r"\.(png|nes|smc|sfc|md|smd|gen|bin|n64|v64|z64)$", "", str(s), flags=re.I)
+    s = re.sub(r"\([^)]*\)|\[[^]]*\]", "", s).strip()
+    s = re.sub(r"^(.*),\s*(The|A|An)$", r"\2 \1", s, flags=re.I)
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+def fill_missing(games):
+    repos = {"n64":"Nintendo_-_Nintendo_64", "nes":"Nintendo_-_Nintendo_Entertainment_System",
+             "snes":"Nintendo_-_Super_Nintendo_Entertainment_System", "segaMD":"Sega_-_Mega_Drive_-_Genesis"}
+    manifest_path = ROOT / "fallback-manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text())
+        if not isinstance(manifest, dict): raise ValueError()
+    except (FileNotFoundError, ValueError):
+        manifest = {}
+    added = 0
+    for core, repo in repos.items():
+        missing = [g for g in games if g.get("core") == core and not g.get("poster") and g.get("id") not in manifest]
+        if not missing: continue
+        try:
+            tree = json.loads(request("https://api.github.com/repos/libretro-thumbnails/" + repo + "/git/trees/master?recursive=1", 20*1024*1024))
+            if tree.get("truncated"): raise ValueError("Incomplete boxart tree")
+            index = {}
+            for item in tree.get("tree", []):
+                path = item.get("path","")
+                if item.get("type") != "blob" or not path.startswith("Named_Boxarts/") or not path.lower().endswith(".png"): continue
+                name = pathlib.PurePosixPath(path).name
+                if re.search(r"\b(beta|proto|sample|demo|hack|unlicensed)\b",name,re.I):continue
+                key = title_key(name)
+                if key: index.setdefault(key,[]).append(path)
+            for g in missing:
+                if added >= 180: break
+                options = index.get(title_key(g.get("filename",""))) or index.get(title_key(g.get("title","")))
+                if not options: continue
+                name = str(g.get("filename",""))
+                def rank(path):
+                    low=path.lower()
+                    regions=[r for r in ("usa","europe","japan","world","spain") if r in name.lower()]
+                    return (sum(r in low for r in regions), "(world)" in low, "(usa)" in low, "(europe)" in low, -len(path))
+                path = max(options,key=rank)
+                url = "https://raw.githubusercontent.com/libretro-thumbnails/" + repo + "/master/" + urllib.parse.quote(path,safe="/")
+                try:
+                    raw = request(url,12*1024*1024,attempts=2)
+                    with Image.open(io.BytesIO(raw)) as opened:
+                        if opened.width*opened.height > 25_000_000:continue
+                        image = ImageOps.exif_transpose(opened).convert("RGB")
+                        image.thumbnail((960,1440),Image.Resampling.LANCZOS)
+                        file = hashlib.sha256(url.encode()).hexdigest()[:24]+"-fallback.webp"
+                        dest = ROOT / file
+                        if not dest.is_file():
+                            temp=dest.with_suffix(".tmp")
+                            image.save(temp,format="WEBP",quality=87,method=4)
+                            temp.replace(dest)
+                    manifest[g["id"]]={"file":file,"source":url}
+                    added += 1
+                    print("Original boxart:",core,g["title"],flush=True)
+                except Exception as exc:
+                    print("Boxart unavailable:",g.get("title"),str(exc),flush=True)
+        except Exception as exc:
+            print("Boxart index unavailable:",core,str(exc),flush=True)
+    if added:
+        manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n")
+    print("New exact-match boxarts:",added,flush=True)
+
 def main():
     data = json.loads(request("https://cinemateca.pages.dev/api/retro", 40 * 1024 * 1024))
     if not isinstance(data.get("games"), list):
         raise ValueError("Invalid public catalog")
+    fill_missing(data["games"])
     sources = sorted({g["poster"] for g in data["games"] if valid_source(g.get("poster"))})
     if not sources:
         raise ValueError("No available cover references; keep existing manifest")
