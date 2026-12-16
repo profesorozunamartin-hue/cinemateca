@@ -2,6 +2,9 @@ package ar.cinemate.mobile;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.view.View;
@@ -14,20 +17,38 @@ public class MainActivity extends Activity {
  private FrameLayout root;
  private View full;
  private WebChromeClient.CustomViewCallback fullCallback;
- private boolean errorShown=false;
+ private boolean errorShown=false,foreground=false,landscape=false,pageReady=false,checking=false;
+ private int navigationGeneration=0;
+ private final Handler ui=new Handler(Looper.getMainLooper());
+ // Evaluate only the trusted top-level page. No JavaScript bridge is exposed to external media frames.
+ private static final String PLAYING="(()=>{if(location.origin!=='https://cinemateca.pages.dev')return false;const visible=e=>e&&!e.closest('[hidden]');if(document.body?.classList.contains('cm-game-open'))return true;for(const e of document.querySelectorAll('#player:not([hidden]) #screen,.collection-screen:not([hidden])'))if(visible(e)&&e.querySelector(':scope > iframe,:scope > video'))return true;const tv=document.getElementById('tvCover');if(tv&&tv.hidden&&document.getElementById('tvMedia'))return true;if(location.pathname==='/central.html'&&document.querySelector('#media iframe,#media video'))return true;return false})()";
+ private static final String LOGO="(()=>{if(location.origin!=='https://cinemateca.pages.dev'||window.__cmMobileLogo)return;window.__cmMobileLogo=true;document.addEventListener('click',e=>{const a=e.target.closest?.('.masthead .logo');if(!a)return;if(location.pathname!=='/'&&location.pathname!=='/index.html'){try{sessionStorage.setItem('cm-mobile-intro-manual','1')}catch(_){}}},true)})()";
+ private void orient(boolean next){if(landscape==next)return;landscape=next;setRequestedOrientation(next?ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE:ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);}
+ private final Runnable orientationTick=new Runnable(){@Override public void run(){
+  if(!foreground||web==null)return;
+  if(full!=null){orient(true);}
+  else if(pageReady&&!checking&&allowed(Uri.parse(web.getUrl()==null?"":web.getUrl()))){
+   checking=true;final int generation=navigationGeneration;
+   web.evaluateJavascript(PLAYING,value->{checking=false;if(foreground&&pageReady&&generation==navigationGeneration&&full==null)orient("true".equals(value));});
+  }
+  ui.postDelayed(this,300);
+ }};
+
  private void bars(){getWindow().getDecorView().setSystemUiVisibility(full!=null?5894:0);getWindow().setStatusBarColor(Color.rgb(19,22,27));getWindow().setNavigationBarColor(Color.rgb(19,22,27));}
  @Override public void onCreate(Bundle state){
   super.onCreate(state);
+  setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
   root=new FrameLayout(this);root.setBackgroundColor(Color.BLACK);web=new WebView(this);web.setBackgroundColor(Color.BLACK);root.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(root);bars();
-  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);
+  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setUserAgentString(s.getUserAgentString()+" CineMATE-Mobile/0.2");
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){if(!req.isForMainFrame())return false;return !allowed(req.getUrl());}
    @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return !allowed(Uri.parse(url));}
-   @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){errorShown=false;}
+   @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){errorShown=false;pageReady=false;navigationGeneration++;if(full==null)orient(false);}
+   @Override public void onPageFinished(WebView v,String url){if(allowed(Uri.parse(url))){pageReady=true;v.evaluateJavascript(LOGO,null);}}
    @Override public void onReceivedError(WebView v,WebResourceRequest req,WebResourceError err){if(req.isForMainFrame()&&!errorShown&&!isFinishing()){errorShown=true;new AlertDialog.Builder(MainActivity.this).setTitle("CineMATE").setMessage("No se pudo conectar. Verificá Internet.").setPositiveButton("Reintentar",(d,w)->web.loadUrl(HOME)).setNegativeButton("Salir",(d,w)->finish()).show();}}
   });
   web.setWebChromeClient(new WebChromeClient(){
-   @Override public void onShowCustomView(View view,CustomViewCallback callback){if(full!=null){callback.onCustomViewHidden();return;}full=view;fullCallback=callback;web.setVisibility(View.INVISIBLE);root.addView(view,new FrameLayout.LayoutParams(-1,-1));bars();}
+   @Override public void onShowCustomView(View view,CustomViewCallback callback){if(full!=null){callback.onCustomViewHidden();return;}full=view;fullCallback=callback;web.setVisibility(View.INVISIBLE);root.addView(view,new FrameLayout.LayoutParams(-1,-1));orient(true);bars();}
    @Override public void onHideCustomView(){closeFull();}
   });
   if(state==null||web.restoreState(state)==null)web.loadUrl(HOME);
@@ -37,7 +58,7 @@ public class MainActivity extends Activity {
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus)bars();}
  @Override public void onBackPressed(){if(full!=null){closeFull();return;}if(web.canGoBack())web.goBack();else new AlertDialog.Builder(this).setTitle("Salir de CineMATE").setPositiveButton("Salir",(d,w)->finish()).setNegativeButton("Cancelar",null).show();}
  @Override protected void onSaveInstanceState(Bundle state){web.saveState(state);super.onSaveInstanceState(state);}
- @Override protected void onPause(){super.onPause();if(web!=null){web.onPause();web.pauseTimers();}}
- @Override protected void onResume(){super.onResume();if(web!=null){web.onResume();web.resumeTimers();}bars();}
- @Override protected void onDestroy(){if(web!=null){web.stopLoading();root.removeView(web);web.destroy();}super.onDestroy();}
+ @Override protected void onPause(){foreground=false;ui.removeCallbacks(orientationTick);super.onPause();if(web!=null){web.onPause();web.pauseTimers();}}
+ @Override protected void onResume(){super.onResume();foreground=true;ui.removeCallbacks(orientationTick);ui.post(orientationTick);if(web!=null){web.onResume();web.resumeTimers();}bars();}
+ @Override protected void onDestroy(){foreground=false;ui.removeCallbacks(orientationTick);if(web!=null){web.stopLoading();root.removeView(web);web.destroy();}super.onDestroy();}
 }

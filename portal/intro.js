@@ -2,6 +2,7 @@
 (()=>{
  const src='/cinemate-intro.mp4?v=2';
  const home=()=>['/','/index.html'].includes(location.pathname)&&!location.search&&!document.body.classList.contains('film-detail')&&(!location.hash||location.hash==='#hero');
+ const nativeMobile=/CineMATE-Mobile\//.test(navigator.userAgent);
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const desktop=()=>matchMedia('(any-pointer: fine)').matches;
  let active=false;
@@ -59,6 +60,10 @@
  // Returning from another CineMATE section should not interrupt navigation.
  const nav=performance.getEntriesByType('navigation')[0];
  let internal=false;try{const ref=new URL(document.referrer);internal=ref.origin===location.origin&& !['/','/index.html'].includes(ref.pathname)}catch{}
- if(home()&&nav?.type!=='back_forward'&&(!internal||nav?.type==='reload'))play(false);
+ if(nativeMobile){
+  let shown=false,manual=false;try{shown=sessionStorage.getItem('cm-mobile-intro-seen')==='1';manual=sessionStorage.getItem('cm-mobile-intro-manual')==='1'}catch(_){}
+  if(home()&&(manual||(!shown&&nav?.type!=='back_forward'))){try{sessionStorage.setItem('cm-mobile-intro-seen','1');sessionStorage.removeItem('cm-mobile-intro-manual')}catch(_){}play(manual)}
+  else document.documentElement.classList.remove('cm-intro-pending');
+ }else if(home()&&nav?.type!=='back_forward'&&(!internal||nav?.type==='reload'))play(false);
  else document.documentElement.classList.remove('cm-intro-pending');
 })();

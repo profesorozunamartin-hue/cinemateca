@@ -79,8 +79,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.1.0-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.2.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.1.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.1.0 beta" --notes "First Android mobile test build. Online catalog and channel updates do not require reinstalling. Playback compatibility has not yet been validated on a physical phone. Test signature if production signing secrets are not configured." --target "$GITHUB_SHA"
+            gh release create mobile-v0.2.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.2.0 beta" --notes "Portrait browsing; landscape only during playback; intro once per app session. Online catalog and channel updates do not require reinstalling. Physical-device verification pending. If the first beta used a temporary signing key, Android may require uninstalling it once." --target "$GITHUB_SHA"
           fi
