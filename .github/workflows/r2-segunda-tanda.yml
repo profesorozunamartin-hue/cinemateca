@@ -25,7 +25,7 @@ jobs:
           python -m pip install --quiet 'boto3>=1.35,<2'
           sudo apt-get update -qq
           sudo apt-get install -y p7zip-full mame-tools
-      - name: Importar únicamente segunda tanda
+      - name: Incorporar Arcade, Neo Geo y PS1 desde los archivos existentes
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
