@@ -2,11 +2,12 @@ plugins { id 'com.android.application' version '8.7.3' }
 android {
  namespace 'ar.cinemate.mobile'
  compileSdk 35
- defaultConfig { applicationId 'ar.cinemate.mobile'; minSdk 23; targetSdk 34; versionCode 21; versionName '0.14.0-beta' }
+ defaultConfig { applicationId 'ar.cinemate.mobile'; if(project.hasProperty('driveTrial')) { applicationIdSuffix '.drivetest' }; manifestPlaceholders = [appLabel: project.hasProperty('driveTrial') ? 'CineMATE Prueba' : 'CineMATE']; minSdk 23; targetSdk 34; versionCode 22; versionName '0.14.1-beta' }
  sourceSets { main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs = ['src']; res.srcDirs = ['../build-mobile/res'] } }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies {
+ implementation 'androidx.webkit:webkit:1.12.1'
  implementation 'com.squareup.okhttp3:okhttp:4.12.0'
  implementation 'androidx.media3:media3-exoplayer:1.6.1'
  implementation 'androidx.media3:media3-exoplayer-hls:1.6.1'

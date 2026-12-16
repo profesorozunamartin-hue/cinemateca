@@ -122,8 +122,21 @@ jobs:
               await page.evaluate(()=>document.querySelector('#tvError').hidden=true);
               await page.evaluate(()=>{document.querySelector('#tvMedia').innerHTML='<video></video>';document.querySelector('#tvTheater').classList.remove('tv-expanded')});await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
               console.log('PASS: common TV mask intercepts direct video and all embedded-source touches; existing remote works; no mask during loading, error or non-expanded view');
+              await page.evaluate(script('DRIVE_HOST'));
+              await page.evaluate(()=>{document.body.innerHTML='<div id="screen" class="cm-pilot-expanded"><iframe style="position:fixed;inset:0;width:100%;height:100%;border:0" src="https://drive.google.com/file/d/test/preview"></iframe></div>'});
+              await page.frameLocator('iframe').locator('body').waitFor({state:'attached'});
+              const driveFrame=page.frames().find(f=>f.url().startsWith('https://drive.google.com/'));
+              await driveFrame.evaluate(script('DRIVE_WATCH'));
+              await driveFrame.evaluate(()=>{const v=document.createElement('video');document.body.append(v);Object.defineProperty(v,'paused',{value:false});v.dispatchEvent(new Event('playing'))});
+              await page.waitForTimeout(1100);
+              const point=await page.evaluate(()=>window.__cmDrivePoint());
+              assert(point&&Math.abs(point.x-.5)<.01&&Math.abs(point.y-.35)<.01);
+              assert.equal(await page.evaluate(()=>window.__cmDrivePoint()),null);
+              assert.equal((await page.evaluate(id=>window.__cmDrivePoint(id),point.id)).id,point.id);
+              assert.equal(await page.evaluate(id=>window.__cmDrivePoint(id),point.id),null);
+              console.log('PASS: Drive playing event and one pair of coordinates per video');
               // Exercise the actual TV script and HTML (not just the old Java fixture).
-              const root=process.env.GITHUB_WORKSPACE+'/portal/',real=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 CineMATE-Mobile/0.14.0'});
+              const root=process.env.GITHUB_WORKSPACE+'/portal/',real=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 CineMATE-Mobile/0.14.1'});
               const tv=await real.newPage();
               await tv.addInitScript(()=>{window.__nativeFullscreenCalls=0;Element.prototype.requestFullscreen=function(){window.__nativeFullscreenCalls++;return Promise.reject(new Error('not available'))}});
               await tv.route('**/*',r=>{const u=new URL(r.request().url()),p=u.pathname;const send=(body,contentType='application/json')=>r.fulfill({status:200,body,contentType});if(u.hostname==='drive.google.com')return send('<!doctype html><body style="margin:0;background:#111;color:white"><button style="position:absolute;inset:0">Provider controls</button></body>','text/html');if(u.hostname!=='cinemateca.pages.dev')return r.abort();if(p.startsWith('/canal/')||p==='/tv.html')return send(fs.readFileSync(root+'tv.html','utf8'),'text/html');if(p==='/tv.js')return send(fs.readFileSync(root+'tv.js','utf8'),'text/javascript');if(p==='/tv.css')return send(fs.readFileSync(root+'tv.css','utf8'),'text/css');if(p.endsWith('.js'))return send('','text/javascript');if(p==='/el-fugitivo-24-7.json')return send(JSON.stringify({seriesSlug:'test-series',slotMinutes:45}));if(p==='/api/series-index')return send(JSON.stringify({series:[{slug:'test-series',title:'El Fugitivo',hidden:true,channel:'el-fugitivo-24-7',provider:'drive',episodes:[{id:'abcdefghijklmnopqrstuvwxyz123456',season:1,episode:1}]}]}));if(p.endsWith('.json'))return send('{}');return r.fulfill({status:404,body:''})});
@@ -185,7 +198,7 @@ jobs:
           SDK="$ANDROID_HOME"
           BT="$SDK/build-tools/35.0.0"
           PLATFORM="$SDK/platforms/android-35/android.jar"
-          gradle -p android-mobile assembleRelease --no-daemon --stacktrace
+          gradle -p android-mobile -PdriveTrial assembleRelease --no-daemon --stacktrace
           cp "$(find android-mobile/build/outputs/apk/release -name '*-unsigned.apk' -print -quit)" build-mobile/unsigned.apk
           "$BT/zipalign" -p -f 4 build-mobile/unsigned.apk build-mobile/aligned.apk
           if [ -n "$MOBILE_KEYSTORE_B64" ]; then
@@ -208,8 +221,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.14.0-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.14.1-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.14.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.14.0 beta" --notes "Mobile playback lifecycle, game and TV back navigation, six-second controls. Physical device validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.14.1-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.14.1 beta" --notes "Separate experimental install for Drive only. Physical test required." --target "$GITHUB_SHA"
           fi
