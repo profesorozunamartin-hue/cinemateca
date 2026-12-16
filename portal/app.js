@@ -1118,6 +1118,8 @@ document.addEventListener('keydown',e=>{
 });
 // Cache only the public catalog, never credentials or private administrative data.
 const LOCAL_CATALOG_KEY='cinemate-public-catalog-v3',LOCAL_CATALOG_MAX_AGE=6*60*60*1000;
+const MOBILE_CATALOG_FRESH=120000, isCineMobile=/CineMATE-Mobile\//.test(navigator.userAgent);
+let catalogRequest=null;
 let pendingCatalog=null,splashTimer=0;
 function validatePublicCatalog(data){
  if(!data||!Array.isArray(data.movies))throw Error(data?.error||'Respuesta inválida');
@@ -1132,7 +1134,13 @@ function readLocalCatalog(){
 function saveLocalCatalog(data){
  try{localStorage.setItem(LOCAL_CATALOG_KEY,JSON.stringify({savedAt:Date.now(),data}))}catch{}
 }
-async function fetchPublicCatalog(retry=false){
+function localCatalogFresh(){try{const saved=JSON.parse(localStorage.getItem(LOCAL_CATALOG_KEY)||'null');const age=Date.now()-saved?.savedAt;return Number.isFinite(age)&&age>=0&&age<MOBILE_CATALOG_FRESH}catch{return false}}
+function fetchPublicCatalog(retry=false){
+ if(catalogRequest)return catalogRequest;
+ catalogRequest=requestPublicCatalog(retry).finally(()=>{catalogRequest=null});
+ return catalogRequest;
+}
+async function requestPublicCatalog(retry=false){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
  try{
   const r=await fetch('/api/catalog',{cache:retry?'reload':'default',signal:controller.signal});
@@ -1188,7 +1196,7 @@ async function init(retry=false){
   // Only dimension-verified catalog art may enter the main carousel; keep the normal startup splash.
   const hasOpening=false;
   const cached=!deep&&!retry?readLocalCatalog():null;
-  if(cached){installCatalog(cached);refreshLocalCatalog(cached);return}
+  if(cached){installCatalog(cached);if(!isCineMobile||!localCatalogFresh())refreshLocalCatalog(cached);return}
   if(deep||movieCatalogPage){showStartup();}else if(!searching&&!hasOpening){showStartup();setTimeout(hideStartup,1200);}
   const data=await fetchPublicCatalog(retry);installCatalog(data);
  }catch(e){
