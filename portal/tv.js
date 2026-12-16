@@ -197,6 +197,7 @@ async function driveLoopPlay(c,token){
     // Drive may ignore timestamps on preview embeds; request the scheduled position without bypassing provider controls.
     url.searchParams.set('t',String(slot.offset)+'s');
     frame.src=url.href;
+    if(nativeMobile){frame.style.pointerEvents='none';frame.tabIndex=-1;}
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const current=()=>token===generation&&power&&selected===c;
     const arm=(expected)=>{clearTimeout(linearTimer);linearTimer=setTimeout(()=>{if(expected===generation&&power&&selected===c)start()},Math.max(100,slot.end-driveNow(state)+100))};
