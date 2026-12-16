@@ -529,7 +529,7 @@ function hideControls(){
 function showControls(){
  if(!selected||mobilePad.matches)return;
  const player=$('gamePlayer');player.classList.remove('cm-controls-hidden');
- clearTimeout(hideTimer);hideTimer=setTimeout(hideControls,5000);
+ clearTimeout(hideTimer);hideTimer=setTimeout(hideControls,6000);
 }
 function pointerControls(e){
  if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
