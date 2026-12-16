@@ -14,10 +14,12 @@ jobs:
       - name: Verify public Pages after deployment
         run: |
           python - <<'PY'
-          import urllib.request, urllib.error, json, time
+          import urllib.request, urllib.error, urllib.parse, json, time, unicodedata, re
           base='https://cinemateca.pages.dev'
-          paths=['/','/peliculas','/serie.html','/api/catalog','/api/retro','/pelicula/de-5-a-7-2014--editorial-hl-Uq8cVtUUcWw?v=2']
+          paths=['/','/peliculas','/serie.html','/api/catalog','/api/retro']
+          film_path=None
           def probe(path):
+              global film_path
               req=urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0 CineMATE-Mobile/0.10','Accept':'application/json' if path.startswith('/api/') else 'text/html'})
               try:
                   with urllib.request.urlopen(req,timeout=25) as r:
@@ -28,7 +30,13 @@ jobs:
                           data=json.loads(body)
                           key='movies' if path.endswith('catalog') else 'games'
                           if not isinstance(data.get(key),list) or not data[key]: raise ValueError('empty catalog')
-                          print(path,status,key,len(data[key]),flush=True)
+                          print(path,status,key,len(data[key]),'prepared',r.headers.get('X-CineMATE-Prepared','not-present'),flush=True)
+                          if key=='movies':
+                              m=next(x for x in data[key] if x.get('id') and x.get('title'))
+                              name=' '.join(str(m[k]) for k in ('title','year') if m.get(k))
+                              name=''.join(c for c in unicodedata.normalize('NFD',name) if not 0x300<=ord(c)<=0x36f).lower()
+                              slug=re.sub(r'[^a-z0-9]+','-',name).strip('-')[:100].rstrip('-') or 'pelicula'
+                              film_path='/pelicula/'+slug+'--'+urllib.parse.quote(str(m['id']),safe='')+'?v=2'
                       else: print(path,status,len(body),flush=True)
                       return status==200
               except Exception as e:
@@ -36,7 +44,9 @@ jobs:
                   return False
           for attempt in range(6):
               print('Attempt',attempt+1,flush=True)
+              film_path=None
               results=[probe(p) for p in paths]
+              results.append(bool(film_path) and probe(film_path))
               if all(results):
                   print('All routes available',flush=True)
                   break
