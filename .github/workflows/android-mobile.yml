@@ -17,6 +17,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - name: Validate shared web player
         run: node --check portal/continuity.js
       - name: Install Android build tools
@@ -54,12 +61,8 @@ jobs:
           SDK="$ANDROID_HOME"
           BT="$SDK/build-tools/35.0.0"
           PLATFORM="$SDK/platforms/android-35/android.jar"
-          "$BT/aapt2" compile --dir build-mobile/res -o build-mobile/res.zip
-          "$BT/aapt2" link -I "$PLATFORM" --manifest android-mobile/AndroidManifest.xml -o build-mobile/unsigned.apk build-mobile/res.zip
-          javac -source 8 -target 8 -encoding UTF-8 -classpath "$PLATFORM" -d build-mobile/classes $(find android-mobile/src -name '*.java')
-          jar cf build-mobile/classes.jar -C build-mobile/classes .
-          "$BT/d8" --release --min-api 23 --lib "$PLATFORM" --output build-mobile/dex build-mobile/classes.jar
-          zip -j build-mobile/unsigned.apk build-mobile/dex/classes.dex
+          gradle -p android-mobile assembleRelease --no-daemon --stacktrace
+          cp "$(find android-mobile/build/outputs/apk/release -name '*-unsigned.apk' -print -quit)" build-mobile/unsigned.apk
           "$BT/zipalign" -p -f 4 build-mobile/unsigned.apk build-mobile/aligned.apk
           if [ -n "$MOBILE_KEYSTORE_B64" ]; then
             printf '%s' "$MOBILE_KEYSTORE_B64" | base64 -d > build-mobile/signing.jks
@@ -81,8 +84,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.6.0-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.7.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.6.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.6.0 beta" --notes "Native mobile playback overlays; five seconds of inactivity; touch and device motion activity; external window navigation blocked. Portrait browsing and intro behavior preserved. Physical-device verification pending. If the first beta used a temporary signing key, Android may require uninstalling it once." --target "$GITHUB_SHA"
+            gh release create mobile-v0.7.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.7.0 beta" --notes "Native Media3 player for direct HTTPS media; compatible embedded player retained for other sources. Native app-only styling; website unchanged. Physical-device verification pending." --target "$GITHUB_SHA"
           fi

@@ -50,11 +50,12 @@ final class NativeCinemaPlayer {
  private AlertDialog dialog;
  private final int gold=Color.rgb(220,190,125),white=Color.rgb(246,244,235);
  private int limit=0;
- private final Runnable hide=()->{if(!closed&&!dragging&&!settingsOpen){top.setVisibility(View.INVISIBLE);bottom.setVisibility(View.INVISIBLE);}};
+ private final Runnable hide=this::hideControls;
+ private void hideControls(){if(!closed&&!dragging&&!settingsOpen){top.setVisibility(View.INVISIBLE);bottom.setVisibility(View.INVISIBLE);}}
  private final Runnable tick=new Runnable(){public void run(){if(closed)return;refresh();ui.postDelayed(this,300);}};
  NativeCinemaPlayer(Activity a,Uri uri,String title,long start,Listener cb){
   activity=a;listener=cb;root=new FrameLayout(a);root.setBackgroundColor(Color.BLACK);
-  player=new ExoPlayer.Builder(a).build();
+  player=new ExoPlayer.Builder(a).setSeekBackIncrementMs(10000).setSeekForwardIncrementMs(10000).build();
   player.setAudioAttributes(new AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(),true);
   player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon().setMaxVideoSize(Integer.MAX_VALUE,Integer.MAX_VALUE).build());
   surface=new PlayerView(a);surface.setUseController(false);surface.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT);surface.setShutterBackgroundColor(Color.BLACK);surface.setPlayer(player);

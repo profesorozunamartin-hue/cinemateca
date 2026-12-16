@@ -20,16 +20,23 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.SystemClock;
+import org.json.JSONObject;
+import androidx.media3.common.util.UnstableApi;
 
+@UnstableApi
 public class MainActivity extends Activity {
  private static final String HOME="https://cinemateca.pages.dev/";
  private WebView web;
+ private NativeCinemaPlayer nativePlayer;
+ private boolean openingNative=false;
+ private String nativeSource="";
  private SensorManager sensors;
  private Sensor motionSensor;
  private boolean motionBaseline=false;
  private float lastX,lastY,lastZ;
  private long lastMotionActivity=0;
  private void playerActivity(){
+  if(nativePlayer!=null)return;
   if(web!=null&&foreground&&landscape&&full==null&&allowed(Uri.parse(web.getUrl()==null?"":web.getUrl())))
    web.evaluateJavascript("(()=>{const s=document.querySelector('.cm-phone-browser-view.cm-pilot-expanded');if(s)s.dispatchEvent(new CustomEvent('cinemate:mobileactivity',{bubbles:true}));})()",null);
  }
@@ -54,15 +61,15 @@ public class MainActivity extends Activity {
  private int navigationGeneration=0,checkSequence=0;
  private final Handler ui=new Handler(Looper.getMainLooper());
  // Evaluate only the trusted top-level page. No JavaScript bridge is exposed to external media frames.
- private static final String PLAYING="(()=>{if(location.origin!=='https://cinemateca.pages.dev'||!document.body)return null;const visible=e=>e&&!e.closest('[hidden]')&&getComputedStyle(e).display!=='none';if(document.documentElement.classList.contains('cm-game-open')||document.body.classList.contains('cm-game-open'))return true;for(const e of document.querySelectorAll('#player:not([hidden]) #screen,.collection-screen:not([hidden])'))if(visible(e)&&(e.querySelector('iframe,video,.cm-episode-mask,.player-cover-loading')||document.body.classList.contains('cm-title-series')))return true;const tv=document.getElementById('tvCover');if(tv&&tv.hidden&&document.getElementById('tvMedia'))return true;if(location.pathname==='/central.html'&&document.querySelector('#media iframe,#media video'))return true;return false})()";
+ private static final String PLAYING="(()=>{if(location.origin!=='https://cinemateca.pages.dev'||!document.body)return null;\n const visible=e=>e&&!e.closest('[hidden]')&&getComputedStyle(e).display!=='none';\n if(!document.getElementById('cm-app-only-07')){const s=document.createElement('style');s.id='cm-app-only-07';s.textContent='html.cm-native-mobile .cinema .cm-phone-browser-view.cm-pilot-expanded:has(>iframe)>.cm-vod-brand,html.cm-native-mobile .cinema .cm-phone-browser-view.cm-pilot-expanded:has(>iframe)>.cm-native-settings{display:none!important}html.cm-native-mobile .cinema .cm-phone-browser-view.cm-pilot-expanded:has(>iframe)>iframe{inset:42px 0 0!important;height:calc(100% - 42px)!important;width:100%!important}html.cm-native-mobile .cinema .cm-phone-browser-view.cm-pilot-expanded:has(>iframe)>.cm-native-player-title{top:3px!important;height:36px!important;left:8px!important;right:8px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}html.cm-native-mobile .cinema .cm-phone-browser-view.cm-pilot-expanded:has(>iframe)>.cm-native-player-title>button:last-child{display:none!important}';document.head.append(s)}\n const game=document.documentElement.classList.contains('cm-game-open')||document.body.classList.contains('cm-game-open');\n if(game)return {playing:true};\n for(const e of document.querySelectorAll('#player:not([hidden]) #screen,.collection-screen:not([hidden])')){if(!visible(e))continue;const v=e.querySelector(':scope > video');const f=e.querySelector('iframe,video,.cm-episode-mask,.player-cover-loading:not([hidden])');if(!f&&!document.body.classList.contains('cm-title-series'))continue;\n if(v&&!v.dataset.cmNativeAttempt&&/^https:\\/\\//.test(v.currentSrc||v.src||'')){const url=v.currentSrc||v.src;return {playing:true,url,title:v.title||document.getElementById('watchTitle')?.textContent||document.title,position:Math.max(0,Math.floor((v.currentTime||0)*1000))}}\n return {playing:true}}\n const tv=document.getElementById('tvCover');if(tv&&tv.hidden&&document.getElementById('tvMedia'))return {playing:true};if(location.pathname==='/central.html'&&document.querySelector('#media iframe,#media video'))return {playing:true};return {playing:false}})()";
  private static final String LOGO="(()=>{if(location.origin!=='https://cinemateca.pages.dev'||window.__cmMobileLogo)return;window.__cmMobileLogo=true;document.addEventListener('click',e=>{const a=e.target.closest?.('.masthead .logo');if(!a)return;if(location.pathname!=='/'&&location.pathname!=='/index.html'){try{sessionStorage.setItem('cm-mobile-intro-manual','1')}catch(_){}}},true)})()";
  private void orient(boolean next){if(landscape==next)return;landscape=next;setRequestedOrientation(next?ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE:ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);bars();}
  private final Runnable orientationTick=new Runnable(){@Override public void run(){
   if(!foreground||web==null)return;
-  if(full!=null){orient(true);}
+  if(nativePlayer!=null||openingNative||full!=null){orient(true);}
   else if(!checking&&allowed(Uri.parse(web.getUrl()==null?"":web.getUrl()))){
    checking=true;final int generation=navigationGeneration,sequence=++checkSequence;
-   web.evaluateJavascript(PLAYING,value->{if(sequence!=checkSequence)return;checking=false;if(foreground&&generation==navigationGeneration&&full==null&&("true".equals(value)||"false".equals(value)))orient("true".equals(value));});
+   web.evaluateJavascript(PLAYING,value->{if(sequence!=checkSequence)return;checking=false;if(foreground&&generation==navigationGeneration&&full==null&&nativePlayer==null&&!openingNative){try{JSONObject state=new JSONObject(value);orient(state.optBoolean("playing"));if(state.has("url"))openNative(state);}catch(Exception ignored){}}});
    ui.postDelayed(()->{if(checkSequence==sequence&&checking){checking=false;checkSequence++;}},1200);
   }
   ui.postDelayed(this,120);
@@ -75,7 +82,7 @@ public class MainActivity extends Activity {
   setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
   setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
   root=new FrameLayout(this);root.setBackgroundColor(Color.BLACK);web=new WebView(this);web.setBackgroundColor(Color.BLACK);root.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(root);bars();
-  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setTextZoom(100);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(true);s.setUserAgentString(s.getUserAgentString()+" CineMATE-Mobile/0.6");
+  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setTextZoom(100);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(true);s.setUserAgentString(s.getUserAgentString()+" CineMATE-Mobile/0.7");
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){if(req.isForMainFrame())return !allowed(req.getUrl());if(!landscape||!req.hasGesture())return false;Uri u=req.getUrl();String p=u.getPath();if(p==null)return true;return !allowed(u)&&!(p.startsWith("/embed/")||p.startsWith("/videoembed/")||p.startsWith("/player/")||p.endsWith("/preview"));}
    @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return !allowed(Uri.parse(url));}
@@ -90,6 +97,29 @@ public class MainActivity extends Activity {
   });
   if(state==null||web.restoreState(state)==null)web.loadUrl(HOME);
  }
+ private void openNative(JSONObject data){
+  if(nativePlayer!=null||openingNative||!foreground)return;
+  Uri uri=Uri.parse(data.optString("url"));if(!"https".equals(uri.getScheme())||uri.getHost()==null||uri.getUserInfo()!=null)return;
+  openingNative=true;nativeSource=uri.toString();final String src=JSONObject.quote(nativeSource);
+  final int generation=navigationGeneration;
+  web.evaluateJavascript("(()=>{const v=[...document.querySelectorAll('#screen>video,.collection-screen>video')].find(x=>(x.currentSrc||x.src)==="+src+");if(!v)return false;v.dataset.cmNativeAttempt='1';v.pause();return true})()",result->{
+   openingNative=false;if(!"true".equals(result)||!foreground||generation!=navigationGeneration||nativePlayer!=null)return;
+   try{
+    orient(true);
+    nativePlayer=new NativeCinemaPlayer(this,uri,data.optString("title","CineMATE"),data.optLong("position",0),(position,fallback)->{
+     NativeCinemaPlayer previous=nativePlayer;nativePlayer=null;
+     if(previous!=null)root.removeView(previous.view());
+     web.setVisibility(View.VISIBLE);bars();
+     if(fallback){
+      web.evaluateJavascript("(()=>{const v=[...document.querySelectorAll('#screen>video,.collection-screen>video')].find(x=>(x.currentSrc||x.src)==="+src+");if(v){try{v.currentTime="+(position/1000.0)+"}catch(_){}v.play().catch(()=>{})}})()",null);
+     }else{
+      web.evaluateJavascript("(()=>{if(history.state?.cmLocalView?.keys?.length){history.back();return true}const b=document.querySelector('#close,.cm-view-back');if(b){b.click();return true}return false})()",null);
+     }
+    });
+    root.addView(nativePlayer.view(),new FrameLayout.LayoutParams(-1,-1));web.setVisibility(View.INVISIBLE);bars();
+   }catch(Exception error){nativePlayer=null;web.setVisibility(View.VISIBLE);web.evaluateJavascript("(()=>{const v=[...document.querySelectorAll('#screen>video,.collection-screen>video')].find(x=>(x.currentSrc||x.src)==="+src+");if(v)v.play().catch(()=>{})})()",null);}
+  });
+ }
  private boolean allowed(Uri u){return "https".equals(u.getScheme())&&"cinemateca.pages.dev".equals(u.getHost());}
  private void closeFull(){if(full==null)return;root.removeView(full);full=null;web.setVisibility(View.VISIBLE);WebChromeClient.CustomViewCallback cb=fullCallback;fullCallback=null;if(cb!=null)cb.onCustomViewHidden();bars();}
  @Override public void onConfigurationChanged(Configuration configuration){super.onConfigurationChanged(configuration);bars();ui.postDelayed(()->{bars();playerActivity();},120);}
@@ -98,9 +128,9 @@ public class MainActivity extends Activity {
   return super.dispatchTouchEvent(event);
  }
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus)bars();}
- @Override public void onBackPressed(){if(full!=null){closeFull();return;}if(web.canGoBack())web.goBack();else new AlertDialog.Builder(this).setTitle("Salir de CineMATE").setPositiveButton("Salir",(d,w)->finish()).setNegativeButton("Cancelar",null).show();}
+ @Override public void onBackPressed(){if(nativePlayer!=null){nativePlayer.close(false);return;}if(full!=null){closeFull();return;}if(web.canGoBack())web.goBack();else new AlertDialog.Builder(this).setTitle("Salir de CineMATE").setPositiveButton("Salir",(d,w)->finish()).setNegativeButton("Cancelar",null).show();}
  @Override protected void onSaveInstanceState(Bundle state){web.saveState(state);super.onSaveInstanceState(state);}
- @Override protected void onPause(){if(sensors!=null)sensors.unregisterListener(movement);motionBaseline=false;foreground=false;checking=false;checkSequence++;ui.removeCallbacks(orientationTick);super.onPause();if(web!=null){web.onPause();web.pauseTimers();}}
- @Override protected void onResume(){super.onResume();foreground=true;motionBaseline=false;if(sensors!=null&&motionSensor!=null)sensors.registerListener(movement,motionSensor,SensorManager.SENSOR_DELAY_UI);ui.removeCallbacks(orientationTick);ui.post(orientationTick);if(web!=null){web.onResume();web.resumeTimers();}bars();}
- @Override protected void onDestroy(){foreground=false;ui.removeCallbacks(orientationTick);if(web!=null){web.stopLoading();root.removeView(web);web.destroy();}super.onDestroy();}
+ @Override protected void onPause(){if(nativePlayer!=null)nativePlayer.pause();if(sensors!=null)sensors.unregisterListener(movement);motionBaseline=false;foreground=false;checking=false;checkSequence++;ui.removeCallbacks(orientationTick);super.onPause();if(web!=null){web.onPause();web.pauseTimers();}}
+ @Override protected void onResume(){super.onResume();if(nativePlayer!=null)nativePlayer.resume();foreground=true;motionBaseline=false;if(sensors!=null&&motionSensor!=null)sensors.registerListener(movement,motionSensor,SensorManager.SENSOR_DELAY_UI);ui.removeCallbacks(orientationTick);ui.post(orientationTick);if(web!=null){web.onResume();web.resumeTimers();}bars();}
+ @Override protected void onDestroy(){if(nativePlayer!=null){nativePlayer.dispose();nativePlayer=null;}foreground=false;ui.removeCallbacks(orientationTick);if(web!=null){web.stopLoading();root.removeView(web);web.destroy();}super.onDestroy();}
 }
