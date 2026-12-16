@@ -62,6 +62,24 @@ jobs:
               assert.equal(await page.locator('.cm-app-mate-mark').count(),1);
               await page.waitForTimeout(250);
               assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).visibility),'visible');
+              // Simulate the time elapsed while a movie is loading, then reveal it.
+              await page.evaluate(()=>{const e=document.querySelector('#screen');const cover=document.createElement('div');cover.className='player-cover';e.append(cover);window.__cmAppUntil=Date.now()-10000;window.__testNow=100000;Date.now=()=>window.__testNow});
+              await page.evaluate(base);
+              assert.equal(await page.locator('.cm-vod-brand').evaluate(el=>el.classList.contains('cm-app-awake')),false);
+              await page.evaluate(()=>document.querySelector('.player-cover').remove());
+              await page.evaluate(base);
+              assert.equal(await page.evaluate(()=>window.__cmAppUntil),105000);
+              await page.evaluate(()=>window.__testNow=104999);await page.evaluate(base);
+              assert.equal(await page.locator('.cm-vod-brand').evaluate(el=>el.classList.contains('cm-app-awake')),true);
+              // A touch near expiration must grant five more full seconds.
+              await page.evaluate(script('PLAYER_ACTIVITY'));
+              assert.equal(await page.evaluate(()=>window.__cmAppUntil),109999);
+              await page.evaluate(()=>window.__testNow=109998);await page.evaluate(base);
+              assert.equal(await page.locator('.cm-vod-brand').evaluate(el=>el.classList.contains('cm-app-awake')),true);
+              await page.evaluate(()=>window.__testNow=109999);await page.evaluate(base);
+              assert.equal(await page.locator('.cm-vod-brand').evaluate(el=>el.classList.contains('cm-app-awake')),false);
+              assert.equal(await page.locator('.cm-native-player-title').evaluate(el=>el.classList.contains('cm-app-awake')),false);
+              console.log('PASS: initial five seconds after cover, touch resets five seconds, both plaques expire together');
               await page.evaluate(()=>window.__cmAppUntil=0);
               await page.evaluate(base);await page.waitForTimeout(250);
               assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).visibility),'hidden');
@@ -132,8 +150,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.13.1-corrected-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.13.2-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.13.1-corrected-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.1 beta" --notes "Corrected 0.13 based on exact 0.12: only landscape YouTube playback plaque height and mate icon. Portrait screens, game library and native video player unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.13.2-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.2 beta" --notes "Same approved 0.13.1 player layout. Start the five-second plaque countdown only once playback is visible; restart on every touch. Physical-device validation pending." --target "$GITHUB_SHA"
           fi
