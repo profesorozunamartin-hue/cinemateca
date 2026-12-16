@@ -77,7 +77,7 @@ public class MainActivity extends Activity {
   if(nativePlayer!=null||openingNative||full!=null){orient(true);}
   else if(!checking&&allowed(Uri.parse(web.getUrl()==null?"":web.getUrl()))){
    checking=true;final int generation=navigationGeneration,sequence=++checkSequence;
-   web.evaluateJavascript(PLAYING,value->{if(sequence!=checkSequence)return;checking=false;if(foreground&&generation==navigationGeneration&&full==null&&nativePlayer==null&&!openingNative){try{JSONObject state=new JSONObject(value);orient(state.optBoolean("playing"));if(landscape&&state.optBoolean("playing"))web.evaluateJavascript(PLAYER_POLISH,null);web.evaluateJavascript(TV_MASK,null);if(state.optBoolean("lockRequested")&&!cinemaLocked)setCinemaLocked(true);if(state.has("url"))openNative(state);}catch(Exception ignored){}}});
+   web.evaluateJavascript(PLAYING,value->{if(sequence!=checkSequence)return;checking=false;if(foreground&&generation==navigationGeneration&&full==null&&nativePlayer==null&&!openingNative){try{JSONObject state=new JSONObject(value);orient(state.optBoolean("playing"));if(landscape&&state.optBoolean("playing"))web.evaluateJavascript(PLAYER_POLISH,null);if(state.optBoolean("lockRequested")&&!cinemaLocked)setCinemaLocked(true);if(state.has("url"))openNative(state);}catch(Exception ignored){}}});
    ui.postDelayed(()->{if(checkSequence==sequence&&checking){checking=false;checkSequence++;}},1200);
   }
   ui.postDelayed(this,120);

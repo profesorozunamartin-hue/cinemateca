@@ -28,6 +28,7 @@ jobs:
         run: |
           node --check portal/continuity.js
           node --check portal/juegos.js
+          node --check portal/tv.js
       - name: Verify isolated player overlay and portrait layout
         run: |
           cd "$RUNNER_TEMP"
@@ -121,6 +122,28 @@ jobs:
               await page.evaluate(()=>document.querySelector('#tvError').hidden=true);
               await page.evaluate(()=>{document.querySelector('#tvMedia').innerHTML='<video></video>';document.querySelector('#tvTheater').classList.remove('tv-expanded')});await page.evaluate(mask);assert.equal(await page.locator('.cm-app-tv-mask').isVisible(),false);
               console.log('PASS: common TV mask intercepts direct video and all embedded-source touches; existing remote works; no mask during loading, error or non-expanded view');
+              // Exercise the actual TV script and HTML (not just the old Java fixture).
+              const root=process.env.GITHUB_WORKSPACE+'/portal/',real=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 CineMATE-Mobile/0.13.6'});
+              const tv=await real.newPage();
+              await tv.addInitScript(()=>{window.__nativeFullscreenCalls=0;Element.prototype.requestFullscreen=function(){window.__nativeFullscreenCalls++;return Promise.reject(new Error('not available'))}});
+              await tv.route('**/*',r=>{const u=new URL(r.request().url()),p=u.pathname;const send=(body,contentType='application/json')=>r.fulfill({status:200,body,contentType});if(u.hostname==='drive.google.com')return send('<!doctype html><body style="margin:0;background:#111;color:white"><button style="position:absolute;inset:0">Provider controls</button></body>','text/html');if(u.hostname!=='cinemateca.pages.dev')return r.abort();if(p.startsWith('/canal/')||p==='/tv.html')return send(fs.readFileSync(root+'tv.html','utf8'),'text/html');if(p==='/tv.js')return send(fs.readFileSync(root+'tv.js','utf8'),'text/javascript');if(p==='/tv.css')return send(fs.readFileSync(root+'tv.css','utf8'),'text/css');if(p.endsWith('.js'))return send('','text/javascript');if(p==='/el-fugitivo-24-7.json')return send(JSON.stringify({seriesSlug:'test-series',slotMinutes:45}));if(p==='/api/series-index')return send(JSON.stringify({series:[{slug:'test-series',title:'El Fugitivo',hidden:true,channel:'el-fugitivo-24-7',provider:'drive',episodes:[{id:'abcdefghijklmnopqrstuvwxyz123456',season:1,episode:1}]}]}));if(p.endsWith('.json'))return send('{}');return r.fulfill({status:404,body:''})});
+              await tv.goto('https://cinemateca.pages.dev/canal/el-fugitivo-24-7');
+              await tv.locator('#tvStart').click();
+              await tv.evaluate(base);
+              await tv.waitForFunction(()=>document.querySelector('#tvTheater').classList.contains('tv-expanded')&&document.querySelector('#tvScreen').classList.contains('cm-tv-guard-active'));
+              assert.equal(await tv.evaluate(()=>window.__nativeFullscreenCalls),0);
+              assert.equal(await tv.locator('#tvMedia iframe').evaluate(e=>getComputedStyle(e).pointerEvents),'none');
+              assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),true);
+              await tv.waitForFunction(()=>document.querySelector('#tvLoading').hidden);
+              await tv.waitForFunction(()=>document.querySelector('#tvTheater').classList.contains('tv-controls-hidden'),{},{timeout:10000});
+              await tv.locator('.cm-tv-page-guard').click({position:{x:200,y:100},force:true});
+              await tv.waitForFunction(()=>!document.querySelector('#tvTheater').classList.contains('tv-controls-hidden'));
+              assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),true);
+              await tv.locator('#tvPower').click();assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),false);
+              assert.equal(await tv.locator('#tvCover').isVisible(),true);
+              await real.close();
+              console.log('PASS: real TV page, Drive channel, no native fullscreen, touch guard stays on when remote hides, touch reveals remote, power remains functional');
+
 
 
             }finally{await browser.close()}
@@ -185,8 +208,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.13.5-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.13.6-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.13.5-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.5 beta" --notes "TV-only common touch layer and subtle gradient above direct and embedded sources, below existing station remote. Approved VOD and navigation unchanged. Physical-device and provider playback validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.13.6-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.6 beta" --notes "Mobile TV uses in-page theater and early touch guard; existing remote six-second timer unchanged. Drive embed visual controls are provider-owned. Approved VOD and navigation unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
           fi

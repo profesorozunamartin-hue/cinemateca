@@ -10,6 +10,21 @@ let centralFrame=null,centralTitle='',centralNext='',centralNextTime='',selected
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch(_){return fallback}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const requested=new URLSearchParams(location.search).get('canal')||location.pathname.match(/^\/canal\/([a-z0-9-]+)\/?$/)?.[1];const startupPool=catalog.filter(c=>!c.directorySource&&!c.central&&!c.driveLoop);const startupChoices=startupPool.length?startupPool:catalog;selected=catalog.find(c=>c.id===requested)||startupChoices[Math.floor(Math.random()*startupChoices.length)];
 const nativeMobile=/CineMATE-Mobile\//.test(navigator.userAgent);
+/* Mobile TV: the page owns the touch layer even while an embedded source starts.
+   No change to desktop TV, the provider's media, or the station remote. */
+function installMobileTvGuard(){
+ if(!nativeMobile)return;
+ const style=el('style');style.id='cm-tv-page-guard-style';
+ style.textContent='body.cm-tv #tvScreen{isolation:isolate}body.cm-tv #tvScreen>.cm-tv-page-guard{position:absolute;inset:0;z-index:3;background:linear-gradient(to bottom,rgba(8,19,24,.035),transparent 22%,transparent 76%,rgba(8,19,24,.09));touch-action:none;user-select:none;pointer-events:auto}body.cm-tv #tvScreen>.cm-tv-page-guard[hidden]{display:none!important}body.cm-tv #tvScreen>.cm-app-tv-mask{display:none!important}body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia iframe,body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia video{pointer-events:none!important}';
+ document.head.append(style);
+ const guard=el('div','cm-tv-page-guard');guard.hidden=true;guard.setAttribute('aria-hidden','true');screen.append(guard);
+ const sync=()=>{const active=power&&cover.hidden&&error.hidden&&!!media.querySelector('iframe,video');screen.classList.toggle('cm-tv-guard-active',active);guard.hidden=!active;for(const frame of media.querySelectorAll('iframe')){frame.tabIndex=-1;if(active&&document.activeElement===frame)frame.blur()}};
+ guard.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();showRemote()});
+ guard.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+ guard.addEventListener('contextmenu',e=>e.preventDefault());
+ const observer=new MutationObserver(sync);observer.observe(media,{childList:true,subtree:true});for(const node of [cover,error])observer.observe(node,{attributes:true,attributeFilter:['hidden']});sync();
+}
+
 let power=!nativeMobile, muted=false, audioTouched=false,audioBlocked=false,volume=Math.max(0,Math.min(100,Number(read('cm-tv-volume',75))||0));
 function soundIsOff(){return muted||audioBlocked||!volume}
 function syncControls(){const p=$('tvPower'),s=$('tvSound');p.setAttribute('aria-pressed',String(power));p.setAttribute('aria-label',power?'Apagar televisión':'Encender televisión');p.title=p.getAttribute('aria-label');s.setAttribute('aria-pressed',String(!soundIsOff()));s.setAttribute('aria-label',soundIsOff()?'Activar sonido':'Silenciar');s.title=s.getAttribute('aria-label');$('tvChannelName').textContent=selected.name;$('tvChannelName').title=selected.name;const badge=$('centralLive');if(badge)badge.hidden=!(power&&playing);}
@@ -215,12 +230,12 @@ let lastDesktopPointer=null;
 function showRemote(){theater.classList.remove('tv-controls-hidden');reveal.hidden=true;if(selected.central)centralCommand('remote',{visible:true});clearTimeout(theaterTimer);theaterTimer=setTimeout(()=>{const desktop=desktopExpanded();if(!power||(!playing&&(!desktop||!cover.hidden||!loading.hidden||!error.hidden)))return;if(theater.querySelector('.tv-mobile-grid.is-open')||(!desktop&&theater.querySelector('.tv-remote :focus-visible'))||!$('centralGuide').hidden){showRemote();return}theater.classList.add('tv-controls-hidden');reveal.hidden=false;if(selected.central)centralCommand('remote',{visible:false})},6000)}
 function setExpanded(on){expanded=on;lastDesktopPointer=null;theater.classList.toggle('tv-expanded',on);document.body.classList.toggle('tv-theater-open',on);expand.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa');expand.title=expand.getAttribute('aria-label');expand.querySelector('span').textContent=on?'Salir':'Ampliar';clearTimeout(theaterTimer);theater.classList.remove('tv-controls-hidden');reveal.hidden=true;showRemote()}
 async function exitTheater(){if(document.fullscreenElement===theater){try{await document.exitFullscreen()}catch(_){}return}if(fallbackHistory&&history.state?.cmTvTheater){history.back();return}fallbackHistory=false;setExpanded(false)}
-expand.onclick=async()=>{if(expanded){await exitTheater();return}try{if(theater.requestFullscreen&&document.fullscreenEnabled){await theater.requestFullscreen();if(document.fullscreenElement===theater){setExpanded(true);return}}}catch(_){}if(!expanded){history.pushState({...history.state,cmTvTheater:true},'',location.href);fallbackHistory=true;setExpanded(true)}};
+expand.onclick=async()=>{if(expanded){await exitTheater();return}try{if(!nativeMobile&&theater.requestFullscreen&&document.fullscreenEnabled){await theater.requestFullscreen();if(document.fullscreenElement===theater){setExpanded(true);return}}}catch(_){}if(!expanded){history.pushState({...history.state,cmTvTheater:true},'',location.href);fallbackHistory=true;setExpanded(true)}};
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===theater)setExpanded(true);else if(expanded&&!fallbackHistory)setExpanded(false)});
 window.addEventListener('popstate',()=>{if(fallbackHistory&&!history.state?.cmTvTheater){fallbackHistory=false;setExpanded(false)}});
 document.addEventListener('keydown',e=>{if(!expanded)return;if(e.key==='Escape'){e.preventDefault();void exitTheater()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(e.target.closest('input,button'))return;e.preventDefault();stepChannel(e.key==='ArrowLeft'?-1:1);showRemote()}else showRemote()});
 reveal.onclick=()=>showRemote();theater.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(desktopExpanded()){const point=[e.clientX,e.clientY];if(lastDesktopPointer&&lastDesktopPointer[0]===point[0]&&lastDesktopPointer[1]===point[1])return;lastDesktopPointer=point}showRemote()},{passive:true});theater.addEventListener('pointerdown',()=>showRemote(),{passive:true});theater.addEventListener('focusin',()=>showRemote());theater.addEventListener('pointerenter',()=>showRemote(),{passive:true});window.addEventListener('blur',()=>{setTimeout(()=>{if(!document.hidden&&document.activeElement?.tagName==='IFRAME'&&media.contains(document.activeElement))showRemote()},0)});
 window.addEventListener('pagehide',()=>{generation++;clear()});window.addEventListener('pageshow',e=>{if(e.persisted&&power)start()});
-shareChannel(selected);render();updateBar();if(nativeMobile){cover.hidden=false;loading.hidden=true;error.hidden=true}else start();void refreshVisibility();setInterval(refreshVisibility,60000);
+installMobileTvGuard();shareChannel(selected);render();updateBar();if(nativeMobile){cover.hidden=false;loading.hidden=true;error.hidden=true}else start();void refreshVisibility();setInterval(refreshVisibility,60000);
 if(linearEngine)linearEngine.ready().then(()=>{render();updateBar();});
 })();
