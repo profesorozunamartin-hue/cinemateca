@@ -278,6 +278,7 @@ padStyle.textContent += `
 `;
 padStyle.textContent += '\n@media(pointer:fine){#gamePlayer.cm-config-open .game-heading,#gamePlayer.cm-config-open .game-tools,#gamePlayer.cm-config-open #gameKeys{visibility:hidden!important;pointer-events:none!important}#gamePlayer.cm-config-open .game-heading button,#gamePlayer.cm-config-open .game-tools button{pointer-events:none!important}}';
 padStyle.textContent += '\n#gamePlayer #gameTouch .cm-n64-cross{position:absolute;left:max(1%,env(safe-area-inset-left));bottom:max(4px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1px;pointer-events:none;--pad-unit:clamp(20px,7dvh,36px)} #gamePlayer #gameTouch .cm-n64-cross button{font-size:12px;border-radius:5px} #gamePlayer #gameTouch .cm-n64-cross button:nth-child(1){grid-area:1/2} #gamePlayer #gameTouch .cm-n64-cross button:nth-child(2){grid-area:2/1} #gamePlayer #gameTouch .cm-n64-cross button:nth-child(3){grid-area:2/3} #gamePlayer #gameTouch .cm-n64-cross button:nth-child(4){grid-area:3/2}';
+ padStyle.textContent += '\n#gamePlayer #gameTouch .cm-n64-ab{top:auto;bottom:18%;transform:scale(var(--pad-scale,1))} #gamePlayer #gameTouch .cm-n64-c{position:absolute;right:max(4%,env(safe-area-inset-right));top:20%;display:grid;grid-template-columns:repeat(3,var(--pad-unit));grid-template-rows:repeat(3,var(--pad-unit));--pad-unit:clamp(25px,min(8dvh,4.5vw),44px);gap:2px;pointer-events:none} #gamePlayer #gameTouch .cm-n64-c button{background:#a98a24a8;font-size:14px} #gamePlayer #gameTouch .cm-n64-c button:nth-child(1){grid-area:1/2} #gamePlayer #gameTouch .cm-n64-c button:nth-child(2){grid-area:2/1} #gamePlayer #gameTouch .cm-n64-c button:nth-child(3){grid-area:2/3} #gamePlayer #gameTouch .cm-n64-c button:nth-child(4){grid-area:3/2} #gamePlayer #gameTouch .cm-neo-actions{grid-template-columns:repeat(4,var(--pad-unit));--pad-unit:clamp(32px,min(13dvh,6vw),64px);gap:5px} #gamePlayer #gameTouch .cm-neo-actions button:nth-child(2){transform:translateY(-8px)} #gamePlayer #gameTouch .cm-neo-actions button:nth-child(3){transform:translateY(-13px)} #gamePlayer #gameTouch .cm-neo-actions button:nth-child(4){transform:translateY(-8px)}';
  padStyle.textContent += '\n#gamePlayer #cmPadEditDone:not([hidden]){z-index:2147483645;pointer-events:auto!important;touch-action:manipulation;min-height:44px;cursor:pointer}';
 document.head.append(padStyle);
 const menuButton=text('button','☰');menuButton.id='cmPadMenuButton';menuButton.type='button';menuButton.hidden=true;menuButton.setAttribute('aria-label','Opciones de CineMATE');menuButton.setAttribute('aria-expanded','false');player.append(menuButton);
@@ -363,8 +364,9 @@ function buildPad(g){touchRoot.classList.add('cm-pad');touchRoot.replaceChildren
    touchRoot.append(cross);
   }
  const sixFight=g.core==='snes'&&/street\s*fighter/i.test(g.title);
- const layout=n64?[['C↑',23],['C←',21],['C→',20],['B',1],['A',0],['C↓',22]]:g.core==='segaMD'?[['X',10],['Y',9],['Z',11],['A',1],['B',0],['C',8]]:sixFight?[['Y',1],['X',9],['L',10],['B',0],['A',8],['R',11]]:(g.core==='snes'||g.core==='nds')?[['X',9],['Y',1],['A',8],['B',0]]:g.core==='neogeo'?[['B',8],['A',0],['D',9],['C',1]]:[['B',0],['A',8]];
- const actions=text('div','','cm-actions '+({2:'two',4:'four',6:'six'}[layout.length]));for(const [label,n] of layout)actions.append(padButton(label,n));touchRoot.append(actions);
+ const layout=n64?[['B',1],['A',0]]:g.core==='segaMD'?[['X',10],['Y',9],['Z',11],['A',1],['B',0],['C',8]]:sixFight?[['Y',1],['X',9],['L',10],['B',0],['A',8],['R',11]]:(g.core==='snes'||g.core==='nds')?[['X',9],['Y',1],['A',8],['B',0]]:g.core==='neogeo'?[['B',8],['A',0],['D',9],['C',1]]:[['B',0],['A',8]];
+ const actions=text('div','','cm-actions '+({2:'two',4:'four',6:'six'}[layout.length]));for(const [label,n] of layout)actions.append(padButton(label,n));if(n64)actions.classList.add('cm-n64-ab');if(g.core==='neogeo'){actions.classList.remove('four');actions.classList.add('cm-neo-actions');actions.replaceChildren(...[['A',0],['B',8],['C',1],['D',9]].map(([label,n])=>padButton(label,n)))}touchRoot.append(actions);
+  if(n64){const c=text('div','','cm-n64-c');c.setAttribute('aria-label','Botones C Nintendo 64');for(const [label,n] of [['▲',23],['◀',21],['▶',20],['▼',22]])c.append(padButton(label,n));touchRoot.append(c)}
  if(n64||(g.core==='snes'&&!sixFight)||g.core==='gba'||g.core==='nds')touchRoot.append(padButton('L',10,'cm-shoulder cm-left'),padButton('R',11,'cm-shoulder cm-right'));
  const sys=text('div','','cm-system');sys.append(padButton(n64?'Z':g.core==='segaMD'?'MODE':g.core==='neogeo'?'COIN':'SELECT',n64?12:2,'cm-select'),padButton('START',3,'cm-start'));touchRoot.append(sys);applyPadPrefs()
 }
@@ -377,7 +379,7 @@ touchRoot.addEventListener('pointerdown',e=>{if(padActive&&!editingPad&&e.target
 
 
 /* Desktop control settings: close the emulator dialog without unloading the ROM. */
-let desktopControlCleanup=null,desktopControlEscape=null;
+let desktopControlCleanup=null,desktopControlEscape=null,keyboardCleanup=null;
 function installDesktopControlExit(f){
  if(mobilePad.matches||desktopControlCleanup)return;
  const doc=f.contentDocument,win=f.contentWindow;if(!doc?.body||!win)return;
@@ -413,7 +415,23 @@ function installDesktopControlExit(f){
 }
 window.addEventListener('keydown',e=>desktopControlEscape?.(e),true);
 
-function clean(){desktopControlCleanup?.();resetPad();loadId++;downloadController?.abort();downloadController=null;clearTimeout(loadTimer);if(biosBlobUrl){URL.revokeObjectURL(biosBlobUrl);biosBlobUrl=null}screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
+function installN64Keyboard(f){
+  if(mobilePad.matches||selected?.core!=='n64'||keyboardCleanup)return;
+  const win=f.contentWindow,doc=f.contentDocument,gm=manager();if(!win||!doc||!gm)return;
+  const mapping={KeyW:19,KeyS:18,KeyA:17,KeyD:16,ArrowUp:4,ArrowDown:5,ArrowLeft:6,ArrowRight:7,KeyK:0,KeyJ:1,KeyU:10,KeyO:11,KeyL:12,KeyT:23,KeyF:21,KeyH:20,KeyG:22,Enter:3};
+  const pressed=new Map();
+  function release(){for(const n of pressed.values())gm.simulateInput(0,n,0);pressed.clear()}
+  function handle(e){const n=mapping[e.code];if(n===undefined)return;
+   if(e.type==='keyup'&&pressed.has(e.code)){e.preventDefault();e.stopImmediatePropagation();pressed.delete(e.code);gm.simulateInput(0,n,0);return}
+   if(e.type!=='keydown'||e.ctrlKey||e.altKey||e.metaKey||e.target?.closest?.('input,textarea,select,[contenteditable=true]'))return;
+   const menu=win.EJS_emulator?.frontend?.controlMenu;
+   if(menu?.isConnected&&menu.getClientRects().length&&win.getComputedStyle(menu).visibility!=='hidden'&&win.getComputedStyle(menu).display!=='none')return;
+   e.preventDefault();e.stopImmediatePropagation();if(pressed.has(e.code))return;pressed.set(e.code,n);gm.simulateInput(0,n,n>=16&&n<=23?0x7fff:1)
+  }
+  for(const target of [window,win]){target.addEventListener('keydown',handle,true);target.addEventListener('keyup',handle,true);target.addEventListener('blur',release)}
+  keyboardCleanup=()=>{release();for(const target of [window,win]){target.removeEventListener('keydown',handle,true);target.removeEventListener('keyup',handle,true);target.removeEventListener('blur',release)}keyboardCleanup=null}
+ }
+ function clean(){keyboardCleanup?.();desktopControlCleanup?.();resetPad();loadId++;downloadController?.abort();downloadController=null;clearTimeout(loadTimer);if(biosBlobUrl){URL.revokeObjectURL(biosBlobUrl);biosBlobUrl=null}screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 let catalogScrollPosition=0;
 async function play(g){
  if(!selected){catalogScrollPosition=window.scrollY;window.CineMATEBack?.enter('game',()=>$('gameBack').click())}
@@ -456,7 +474,7 @@ async function play(g){
   screen.append(f);loadTimer=setTimeout(()=>{if(id===loadId)message('El juego tarda en iniciar. Podés reiniciar o volver al catálogo.',true)},g.core==='psx'?180000:60000);showControls();
  }catch(e){if(id===loadId)message(e.message||String(e),true)}
 }
-window.addEventListener('message',e=>{const f=screen.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;switch(e.data?.cmGame){case 'ready':message('');installDesktopControlExit(f);break;case 'start':clearTimeout(loadTimer);message('');installDesktopControlExit(f);activateMobilePad();if(selected?.core==='n64'&&!mobilePad.matches){f.focus();f.contentWindow?.focus()}break;case 'activity':if(!mobilePad.matches)showControls();break;case 'error':clearTimeout(loadTimer);message('No se pudo cargar el emulador. Volvé a intentar.',true);break}});
+window.addEventListener('message',e=>{const f=screen.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;switch(e.data?.cmGame){case 'ready':message('');installDesktopControlExit(f);break;case 'start':clearTimeout(loadTimer);message('');installDesktopControlExit(f);activateMobilePad();installN64Keyboard(f);if(selected?.core==='n64'&&!mobilePad.matches){f.focus();f.contentWindow?.focus()}break;case 'activity':if(!mobilePad.matches)showControls();break;case 'error':clearTimeout(loadTimer);message('No se pudo cargar el emulador. Volvé a intentar.',true);break}});
 $('gameBack').onclick=()=>{window.CineMATEBack?.leave('game');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});clearTimeout(hideTimer);clean();selected=null;document.documentElement.classList.remove('cm-game-open');document.body.classList.remove('cm-game-open');$('gamePlayer').classList.remove('cm-controls-hidden');$('gamePlayer').hidden=true;$('gameCatalog').hidden=false;message('');requestAnimationFrame(()=>window.scrollTo({top:catalogScrollPosition,behavior:'instant'}))};
 $('gameRestart').onclick=()=>{if(selected)play(selected)};
 $('gameFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('gamePlayer').requestFullscreen()}catch(e){message('El dispositivo no permite pantalla completa desde este navegador.',true)}};
