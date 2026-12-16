@@ -33,7 +33,7 @@ jobs:
                 const html=await (await fetch(base+'/juegos.html?test='+i,{cache:'no-store'})).text();
                 const response=await fetch(base+'/api/retro?test='+i,{cache:'no-store'});
                 const data=await response.json();
-                if(html.includes('juegos.js?v=20261216-console-pads')&&data.games.length>=2469){games=data.games;break}
+                if(html.includes('juegos.js?v=20261216-arcade-psx-pads')&&data.games.length>=2469){games=data.games;break}
               }catch(e){console.log(e.message)}
               await new Promise(r=>setTimeout(r,5000));
             }
