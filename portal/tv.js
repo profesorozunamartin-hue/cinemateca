@@ -190,6 +190,32 @@ async function driveLoopPlay(c,token){
     if(c.id==='friends-24-7'&&ep.title){const name=String(ep.title).replace(/^Episodio\s+\d+\s*·\s*/i,'').trim();if(name)centralTitle+=' · '+name;}
     if(c.id==='escalofrios-24-7'){centralTitle=state.title+' · '+ep.title;}
     if(c.id==='el-zorro-1957-24-7'||c.id==='el-increible-hulk-1977-24-7'||c.id==='el-hombre-nuclear-1974-24-7'){centralTitle+=' · '+String(ep.title||'').replace(/^Episodio\s+\d+\s*·\s*/i,'');}
+    // Opt-in ER trial, with fallback to the original player.
+    if(c.id==='er-24-7'&&new URLSearchParams(location.search).get('erDirect')==='1'&&!state.directFailed){
+      const v=el('video');v.autoplay=true;v.playsInline=true;v.controls=false;v.disablePictureInPicture=true;v.preload='metadata';
+      const active=()=>token===generation&&power&&selected===c&&media.contains(v);
+      let ready=false;
+      const fallback=()=>{if(!active())return;state.directFailed=true;start()};
+      const sync=()=>{if(!active()||!v.readyState)return;
+        const target=(driveNow(state)-slot.start)/1000;
+        if(driveNow(state)>=slot.end){start();return}
+        if(Number.isFinite(v.duration)&&target>=v.duration){fallback();return}
+        if(!v.seeking&&Math.abs(v.currentTime-target)>1.5){try{v.currentTime=Math.max(0,target)}catch(_){fallback();return}}
+        if(v.playbackRate!==1)v.playbackRate=1;
+      };
+      v.addEventListener('loadedmetadata',()=>{sync();if(active())v.play().catch(fallback)},{once:true});
+      v.addEventListener('playing',()=>{if(!active())return;sync();if(!ready&&active()){ready=true;success(token,true)}});
+      for(const event of ['seeked','ratechange','timeupdate'])v.addEventListener(event,sync);
+      v.addEventListener('pause',()=>{if(active()&&ready&&!v.ended){sync();v.play().catch(fallback)}});
+      v.addEventListener('ended',fallback);v.addEventListener('error',fallback,{once:true});
+      const ac=new AbortController();const observer=new MutationObserver(()=>{if(!media.contains(v)){ac.abort();observer.disconnect()}});
+      observer.observe(media,{childList:true});
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()},{signal:ac.signal});
+      media.append(v);applyAudio();
+      v.src='https://drive.usercontent.google.com/download?id='+encodeURIComponent(ep.id)+'&export=download';
+      linearTimer=setTimeout(()=>{if(active())start()},Math.max(100,slot.end-driveNow(state)+100));
+      timeLimit(token,c,fallback);return;
+    }
     const frame=el('iframe');frame.title=centralTitle;
     frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     const url=new URL('https://drive.google.com/file/d/'+encodeURIComponent(ep.id)+'/preview');
