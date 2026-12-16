@@ -86,8 +86,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.13.0-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.12.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.13.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.0 beta" --notes "Android-only YouTube player plaque height adjustment with lower-right anchoring and separate interaction-only mate icon. Existing native audiovisual player, game catalog and navigation unchanged. Physical-device validation pending. Test signing may differ from earlier betas." --target "$GITHUB_SHA"
+            gh release create mobile-v0.12.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.12.0 beta" --notes "Mobile beta for the updated online game library: console-specific controllers, local automatic saves, standard gamepad mappings and original covers. Existing audiovisual player and navigation unchanged. Physical-device validation pending. Test signing may differ from earlier betas." --target "$GITHUB_SHA"
           fi
