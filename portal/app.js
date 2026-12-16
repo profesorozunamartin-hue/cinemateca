@@ -1123,7 +1123,7 @@ let catalogRequest=null;
 let pendingCatalog=null,splashTimer=0;
 function validatePublicCatalog(data){
  if(!data||!Array.isArray(data.movies))throw Error(data?.error||'Respuesta inválida');
- return {movies:data.movies.filter(valid).map(m=>m.id==='editorial-gallito-ciego-2001'||m.url==='https://www.youtube.com/watch?v=A3q7nlNE9_U'?{...m,poster:"https://m.media-amazon.com/images/M/MV5BZThkZjZlNzUtYzNkMS00YmRlLWFlNTYtZWFjMWFlNjRjOWZhXkEyXkFqcGc%40._V1_.jpg",posterFallbacks:["https://i.ytimg.com/vi/A3q7nlNE9_U/hqdefault.jpg"]}:m)};
+ return {catalogVersion:typeof data.catalogVersion==='string'?data.catalogVersion:'',movies:data.movies.filter(valid).map(m=>m.id==='editorial-gallito-ciego-2001'||m.url==='https://www.youtube.com/watch?v=A3q7nlNE9_U'?{...m,poster:"https://m.media-amazon.com/images/M/MV5BZThkZjZlNzUtYzNkMS00YmRlLWFlNTYtZWFjMWFlNjRjOWZhXkEyXkFqcGc%40._V1_.jpg",posterFallbacks:["https://i.ytimg.com/vi/A3q7nlNE9_U/hqdefault.jpg"]}:m)};
 }
 function readLocalCatalog(){
  try{const saved=JSON.parse(localStorage.getItem(LOCAL_CATALOG_KEY)||'null');
@@ -1132,7 +1132,7 @@ function readLocalCatalog(){
  }catch{return null}
 }
 function saveLocalCatalog(data){
- try{localStorage.setItem(LOCAL_CATALOG_KEY,JSON.stringify({savedAt:Date.now(),data}))}catch{}
+ try{localStorage.setItem(LOCAL_CATALOG_KEY,JSON.stringify({savedAt:Date.now(),data}));if(isCineMobile){const version=/^[0-9]+\.[A-Z]{2}\.(?:verified|not-needed|unconfigured)\.[0-9]+$/.test(data.catalogVersion||'')?data.catalogVersion:'';document.cookie='cm_catalog_snapshot='+version+'; Path=/pelicula/; Max-Age='+(version?120:0)+'; SameSite=Strict; Secure'}}catch{}
 }
 function localCatalogFresh(){try{const saved=JSON.parse(localStorage.getItem(LOCAL_CATALOG_KEY)||'null');const age=Date.now()-saved?.savedAt;return Number.isFinite(age)&&age>=0&&age<MOBILE_CATALOG_FRESH}catch{return false}}
 function fetchPublicCatalog(retry=false){
@@ -1145,7 +1145,7 @@ async function requestPublicCatalog(retry=false){
  try{
   const r=await fetch('/api/catalog',{cache:retry?'reload':'default',signal:controller.signal});
   const data=await r.json();if(!r.ok)throw Error(data.error||'Respuesta inválida');
-  const clean=validatePublicCatalog(data);saveLocalCatalog(clean);return clean;
+  const clean=validatePublicCatalog({...data,catalogVersion:r.headers.get('X-CineMATE-Catalog-Version')||''});saveLocalCatalog(clean);return clean;
  }finally{clearTimeout(timer)}
 }
 function showStartup(){
@@ -1191,6 +1191,13 @@ async function init(retry=false){
  hero.hidden=false;hero.dataset.state='loading';hero.setAttribute('aria-busy','true');$('heroLoading').hidden=false;controls.hidden=true;
  $('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';
  try{
+  const compact=$('filmDetail');
+  if(compact&&!retry){
+   const item=JSON.parse(compact.textContent);compact.remove();
+   const saved=readLocalCatalog();
+   if(saved&&item.catalogVersion&&saved.catalogVersion===item.catalogVersion&&saved.movies.some(m=>String(m.id)===String(item.movie?.id))){installCatalog(saved);return}
+   const data=await fetchPublicCatalog();installCatalog(data);return;
+  }
   const embedded=$('filmCatalog');
   if(embedded&&!retry){const data=validatePublicCatalog(JSON.parse(embedded.textContent));embedded.remove();saveLocalCatalog(data);installCatalog(data);return}
   // Only dimension-verified catalog art may enter the main carousel; keep the normal startup splash.

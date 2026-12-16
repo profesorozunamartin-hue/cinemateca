@@ -79,7 +79,7 @@ async function filterYouTubeMovies(movies,context){
  const apply=(audit,status)=>{
   if(!audit)return {movies,status,hidden:0};
   const filtered=movies.filter(m=>{const id=ytId(m);return !id||!ytBlocked(audit.checks[id],country)});
-  return {movies:filtered.map(m=>{const language=audit.checks[ytId(m)]?.defaultAudioLanguage;return language?{...m,defaultAudioLanguage:language}:m}),status,hidden:movies.length-filtered.length};
+  return {movies:filtered.map(m=>{const language=audit.checks[ytId(m)]?.defaultAudioLanguage;return language?{...m,defaultAudioLanguage:language}:m}),status,hidden:movies.length-filtered.length,checkedAt:audit.checkedAt};
  };
  if(saved&&Date.now()-saved.checkedAt<YT_AUDIT_FRESH)return apply(saved,'verified');
  if(!apiKey)return apply(saved,saved?'stale':'unconfigured');
@@ -127,6 +127,7 @@ async function publicResponse(stored,state,context){
  const headers=publicHeaders(stored,stored,state,'MISS');
  headers.set('X-CineMATE-YouTube-Audit',audit.status);
  headers.set('X-CineMATE-YouTube-Hidden',String(audit.hidden));
+ if(stamp&&Number(stamp)>0&&['verified','not-needed','unconfigured'].includes(audit.status))headers.set('X-CineMATE-Catalog-Version',[stamp,country,audit.status,audit.checkedAt||0].join('.'));
  const response=new Response(JSON.stringify({...data,movies:audit.movies}),{status:200,headers});
  // Do not cache transient audit failures or stale checks; allow normal refresh/recovery.
  if(cache&&key&&['verified','not-needed','unconfigured'].includes(audit.status)){
