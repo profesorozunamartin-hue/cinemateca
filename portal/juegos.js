@@ -465,10 +465,16 @@ async function loadCatalog(){
  loadingCatalog=true;retry.hidden=true;catalogStatus.hidden=false;catalogStatus.textContent='Cargando…';
  try{
   const artReady=readGameArtManifest();
-  const res=await fetch('/api/retro',{credentials:'same-origin',cache:retry.dataset.refresh==='1'?'reload':'default'});
+  async function readCatalog(path){
+  const res=await fetch(path,{credentials:'same-origin',cache:retry.dataset.refresh==='1'?'reload':'default'});
   if(!res.ok)throw Error('HTTP '+res.status);
   const data=await res.json();
-  if(!Array.isArray(data.games))throw Error('Respuesta inválida');
+  if(!Array.isArray(data.games)||!data.games.length)throw Error('Respuesta inválida');
+  return data;
+}
+let data;
+try{data=await readCatalog('/api/retro')}
+catch(error){console.warn('CineMATE: API de juegos no disponible',error);data=await readCatalog('/retro-catalog-backup.json')}
   await artReady;
   const seen=new Set(games.map(g=>g.id));
   let count=0;
