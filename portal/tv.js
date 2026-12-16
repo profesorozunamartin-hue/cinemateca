@@ -18,7 +18,7 @@ function installMobileTvGuard(){
  style.textContent='body.cm-tv #tvScreen{isolation:isolate}body.cm-tv #tvScreen>.cm-tv-page-guard{position:absolute;inset:0;z-index:3;background:linear-gradient(to bottom,rgba(8,19,24,.035),transparent 22%,transparent 76%,rgba(8,19,24,.09));touch-action:none;user-select:none;pointer-events:auto}body.cm-tv #tvScreen>.cm-tv-page-guard[hidden]{display:none!important}body.cm-tv #tvScreen>.cm-app-tv-mask{display:none!important}body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia iframe,body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia video{pointer-events:none!important}';
  document.head.append(style);
  const guard=el('div','cm-tv-page-guard');guard.hidden=true;guard.setAttribute('aria-hidden','true');screen.append(guard);
- const sync=()=>{const active=power&&cover.hidden&&error.hidden&&!!media.querySelector('iframe,video');screen.classList.toggle('cm-tv-guard-active',active);guard.hidden=!active;for(const frame of media.querySelectorAll('iframe')){frame.tabIndex=-1;if(active&&document.activeElement===frame)frame.blur()}};
+ const sync=()=>{const active=power&&!selected.driveLoop&&cover.hidden&&error.hidden&&!!media.querySelector('iframe,video');screen.classList.toggle('cm-tv-guard-active',active);guard.hidden=!active;for(const frame of media.querySelectorAll('iframe')){frame.tabIndex=-1;if(active&&document.activeElement===frame)frame.blur()}};
  guard.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();showRemote()});
  guard.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
  guard.addEventListener('contextmenu',e=>e.preventDefault());

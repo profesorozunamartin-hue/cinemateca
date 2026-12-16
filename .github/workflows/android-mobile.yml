@@ -130,19 +130,19 @@ jobs:
               await tv.goto('https://cinemateca.pages.dev/canal/el-fugitivo-24-7');
               await tv.locator('#tvStart').click();
               await tv.evaluate(base);
-              await tv.waitForFunction(()=>document.querySelector('#tvTheater').classList.contains('tv-expanded')&&document.querySelector('#tvScreen').classList.contains('cm-tv-guard-active'));
+              await tv.waitForFunction(()=>document.querySelector('#tvTheater').classList.contains('tv-expanded')&&!!document.querySelector('#tvMedia iframe'));
               assert.equal(await tv.evaluate(()=>window.__nativeFullscreenCalls),0);
-              assert.equal(await tv.locator('#tvMedia iframe').evaluate(e=>getComputedStyle(e).pointerEvents),'none');
-              assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),true);
+              assert.equal(await tv.locator('#tvMedia iframe').evaluate(e=>getComputedStyle(e).pointerEvents),'auto');
+              assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),false);
               await tv.waitForFunction(()=>document.querySelector('#tvLoading').hidden);
               await tv.waitForFunction(()=>document.querySelector('#tvTheater').classList.contains('tv-controls-hidden'),{},{timeout:10000});
-              await tv.locator('.cm-tv-page-guard').click({position:{x:200,y:100},force:true});
+              await tv.locator('#tvScreen').click({position:{x:200,y:100},force:true});
               await tv.waitForFunction(()=>!document.querySelector('#tvTheater').classList.contains('tv-controls-hidden'));
-              assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),true);
+              assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),false);
               await tv.locator('#tvPower').click();assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),false);
               assert.equal(await tv.locator('#tvCover').isVisible(),true);
               await real.close();
-              console.log('PASS: real TV page, Drive channel, no native fullscreen, touch guard stays on when remote hides, touch reveals remote, power remains functional');
+              console.log('PASS: real TV page, Drive channel, no native fullscreen, Drive mask stays disabled, touch reveals remote, power remains functional');
 
 
 
