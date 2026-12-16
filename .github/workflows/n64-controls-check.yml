@@ -33,7 +33,7 @@ jobs:
                 const html=await (await fetch(base+'/juegos.html?test='+i,{cache:'no-store'})).text();
                 const response=await fetch(base+'/api/retro?test='+i,{cache:'no-store'});
                 const data=await response.json();
-                if(html.includes('juegos.js?v=20261216-n64-controls')&&data.games.length>=2469){games=data.games;break}
+                if(html.includes('juegos.js?v=20261216-console-pads')&&data.games.length>=2469){games=data.games;break}
               }catch(e){console.log(e.message)}
               await new Promise(r=>setTimeout(r,5000));
             }
@@ -64,7 +64,7 @@ jobs:
                       await page.keyboard.press('d');
                       await page.keyboard.press('k');
                     }
-                    const calls=await frame.locator('body').evaluate(()=>window.__inputs);
+                    await page.waitForTimeout(150);const calls=await frame.locator('body').evaluate(()=>window.__inputs);
                     assert(calls.some(x=>x[0]===0&&x[1]===16&&x[2]>=16000),'No llegó eje analógico derecho: '+JSON.stringify(calls));
                     assert(calls.some(x=>x[0]===0&&x[1]===16&&x[2]===0),'No se liberó el eje');
                     assert(calls.some(x=>x[0]===0&&x[1]===0&&x[2]===1),'No llegó botón A');
