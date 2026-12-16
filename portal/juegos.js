@@ -33,7 +33,7 @@ const downloads=window.CineMATEGameDownloads;
  async function startSaveSession(f,g,resume){
   endSaveSession();const gm=f.contentWindow?.EJS_emulator?.gameManager;if(!gm||typeof gm.getState!=='function'||typeof gm.loadState!=='function')return;
   const session={gm,key:g.core+':'+g.id,active:true,ready:false,busy:false,timer:null};saveSession=session;
-  if(resume){const saved=await readSnapshot(session.key);if(!session.active||saveSession!==session)return;try{if(saved?.bytes?.length&&(typeof gm.supportsStates!=='function'||gm.supportsStates()))gm.loadState(new Uint8Array(saved.bytes))}catch(_){}}
+  if(resume){const saved=await readSnapshot(session.key);if(!session.active||saveSession!==session)return;try{if(saved?.bytes?.length&&(typeof gm.supportsStates!=='function'||gm.supportsStates())){gm.loadState(new Uint8Array(saved.bytes));f.dataset.localResume='restored'}}catch(_){}}
   if(!session.active||saveSession!==session)return;session.ready=true;
   session.timer=setInterval(()=>{if(!document.hidden)snapshot(session)},30000)
  }
