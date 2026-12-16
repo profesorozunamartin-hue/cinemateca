@@ -1,0 +1,83 @@
+name: CineMATE - prueba real de cuatro emuladores
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/retro-browser-smoke.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cinemate-retro-browser-smoke
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Instalar navegador de prueba
+        run: |
+          mkdir -p "$RUNNER_TEMP/cinemate-retro-smoke"
+          cd "$RUNNER_TEMP/cinemate-retro-smoke"
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Abrir cuatro juegos reales y comprobar arranque del emulador
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/cinemate-retro-smoke"
+          cat > smoke.cjs <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const base = 'https://cinemateca.pages.dev';
+          const sleep = ms => new Promise(r => setTimeout(r,ms));
+          async function main(){
+            let games;
+            for(let i=0;i<24;i++){
+              try{
+                const r=await fetch(base+'/api/retro?browsercheck='+i,{cache:'no-store'});
+                const html=await (await fetch(base+'/juegos.html',{cache:'no-store'})).text();
+                const data=await r.json();
+                if(data.games.filter(g=>g.core==='n64').length>=13&&html.includes('juegos.js?v=20261215-n64')){games=data.games;break}
+              }catch(e){console.log('Esperando despliegue:',e.message)}
+              await sleep(15000);
+            }
+            assert(games,'Catalogo N64 no disponible en produccion');
+            const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--autoplay-policy=no-user-gesture-required']});
+            const failures=[];
+            try{
+              for(const [core,preferred] of [['nes',/^contra\b/i],['snes',/^super mario world\b/i],['segaMD',/^sonic the hedgehog\b/i],['n64',/^(super mario 64|mario kart 64)\b/i]]){
+                const group=games.filter(g=>g.core===core);
+                const g=group.find(g=>preferred.test(g.title)&&!/\b(beta|proto|hack|demo)\b/i.test(g.title))||group[0];
+                const context=await browser.newContext({viewport:{width:1280,height:800}});
+                const page=await context.newPage();
+                try{
+                  assert(g,'Consola ausente: '+core);
+                  await page.addInitScript(()=>{
+                    if(window===window.top){
+                      window.__cmSmokeEvents=[];
+                      window.addEventListener('message',e=>{
+                        const f=document.querySelector('#gameScreen iframe');
+                        if(f&&e.source===f.contentWindow&&e.data?.cmGame)window.__cmSmokeEvents.push(e.data.cmGame)
+                      })
+                    }
+                  });
+                  await page.goto(base+'/juegos.html',{waitUntil:'domcontentloaded',timeout:60000});
+                  await page.locator('#gameSearch').fill(g.title+' '+g.system);
+                  const card=page.locator('#grid .game-poster[role="button"]').first();
+                  await card.waitFor({state:'visible',timeout:60000});
+                  await card.click({timeout:45000});
+                  await page.waitForFunction(()=>window.__cmSmokeEvents.includes('start')||window.__cmSmokeEvents.includes('error'),{},{timeout:120000});
+                  const events=await page.evaluate(()=>window.__cmSmokeEvents);
+                  assert(events.includes('start'),'El emulador no emitio inicio: '+events.join(','));
+                  console.log('ARRANQUE CONFIRMADO:',core,g.title);
+                }catch(e){
+                  failures.push(core+': '+e.message);
+                  console.log('FALLO:',core,e.message);
+                }finally{await context.close()}
+              }
+            }finally{await browser.close()}
+            assert(!failures.length,failures.join('\n'));
+          }
+          main().catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
+          node smoke.cjs
