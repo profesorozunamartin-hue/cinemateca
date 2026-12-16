@@ -10,14 +10,15 @@ export function seriesDetail(data,id,channel=''){
  if(channel)return {series:[selected]};
  return {series:data.series.map(s=>{if(s.slug===id)return s;const {episodes,...rest}=s;return rest})};
 }
-export async function onRequestGet({request,env}){
+export async function onRequestGet({request,env,waitUntil}){
  try{
-  const asset=await env.ASSETS.fetch(new Request(new URL('/series-data.json',request.url)));
-  if(!asset.ok)throw Error('Catalog unavailable');
   const q=new URL(request.url).searchParams,id=q.get('id'),channel=q.get('channel')||'';
   if(id!==null&&(!/^[a-z0-9-]{1,150}$/.test(id)||channel&&!/^[a-z0-9-]{1,100}$/.test(channel)))return new Response('{}',{status:400});
+  const key=new URL(request.url);key.search='';if(id!==null)key.searchParams.set('id',id);if(channel)key.searchParams.set('channel',channel);if(q.get('v')==='2')key.searchParams.set('v','2');let cache;try{cache=caches.default;const hit=await cache.match(key.href);if(hit)return hit}catch{}
+  const asset=await env.ASSETS.fetch(new Request(new URL('/series-data.json',request.url)));if(!asset.ok)throw Error('Catalog unavailable');
   const source=await asset.json(),data=id!==null?seriesDetail(source,id,channel):compactSeries(source,q.get('v')==='2');
   if(!data)return new Response('{}',{status:404,headers:{'Cache-Control':'no-store'}});
-  return new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=60, stale-while-revalidate=120','X-Content-Type-Options':'nosniff'}});
+  const response=new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=60, stale-while-revalidate=120','X-Content-Type-Options':'nosniff'}});
+  if(cache&&waitUntil)waitUntil(cache.put(key.href,response.clone()).catch(()=>{}));return response;
  }catch{return new Response(JSON.stringify({error:'Catálogo no disponible'}),{status:502,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}})}
 }
