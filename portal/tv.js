@@ -44,7 +44,7 @@ function placeCentralControls(){
  const target=document.querySelector('.tv-remote');
  if(guide.parentElement!==target)target.append(guide,expandButton);
 }
-function updateFriendsGraphics(){const branded=selected.id==='friends-24-7'||selected.id==='escalofrios-24-7'||selected.id==='el-zorro-1957-24-7'||selected.id==='el-increible-hulk-1977-24-7'||selected.id==='el-hombre-nuclear-1974-24-7';const active=branded&&power&&playing&&Boolean(centralTitle);const bug=$('friendsChannelBug'),watch=$('friendsNowPlaying');if(!bug||!watch)return;bug.hidden=!active;watch.hidden=!active;if(active){const img=bug.querySelector('img'),logo='/'+selected.id+'-logo.svg';if(img&&img.getAttribute('src')!==logo)img.src=logo;if(img)img.alt=selected.name;$('friendsWatchTitle').textContent=centralTitle;}}
+function updateFriendsGraphics(){const branded=Boolean(selected.driveLoop);const active=branded&&power&&playing&&Boolean(centralTitle);const bug=$('friendsChannelBug'),watch=$('friendsNowPlaying');if(!bug||!watch)return;bug.hidden=!active;watch.hidden=!active;if(active){const img=bug.querySelector('img'),logo=selected.logo||'/'+selected.id+'-logo.svg';if(img&&img.getAttribute('src')!==logo)img.src=logo;if(img)img.alt=selected.name;$('friendsWatchTitle').textContent=centralTitle;}}
 function updateBar(){placeCentralControls();syncControls();updateFriendsGraphics();$('tvTitle').textContent=selected.name;$('tvMeta').textContent=[selected.country,selected.category,playing?'En reproducción':''].filter(Boolean).join(' · ');$('tvCoverTitle').textContent=selected.name;document.body.classList.toggle('central-selected',Boolean(selected.central));$('centralGuideToggle').hidden=!selected.central;if(!selected.central)$('centralGuide').hidden=true;if((selected.central||selected.driveLoop)&&centralTitle)$('tvMeta').textContent='Estás viendo: '+centralTitle;const bar=$('cmNowNext');if(bar){bar.hidden=!selected.central;$('cmNowTitle').textContent=centralTitle||'Sintonizando…';$('cmNextTitle').textContent=centralNext||'Consultando programación…';$('cmNextTime').textContent=centralNextTime?' · '+centralNextTime:'';if(!selected.central)$('cmDailyButton').setAttribute('aria-expanded','false')}}
 async function loadMetadata(){try{const r=await fetch('/tv-live.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)});if(r.ok){const l=await r.json();if(l?.channels&&typeof l.channels==='object')live=l.channels}}catch(_){}}
 loadMetadata();setInterval(loadMetadata,300000);
@@ -189,7 +189,7 @@ async function driveLoopPlay(c,token){
     centralTitle=state.title+' · T'+ep.season+' E'+String(ep.episode).padStart(2,'0')+(ep.language==='Subtitulado'?' · Subtitulado':'');
     if(c.id==='friends-24-7'&&ep.title){const name=String(ep.title).replace(/^Episodio\s+\d+\s*·\s*/i,'').trim();if(name)centralTitle+=' · '+name;}
     if(c.id==='escalofrios-24-7'){centralTitle=state.title+' · '+ep.title;}
-    if(c.id==='el-zorro-1957-24-7'||c.id==='el-increible-hulk-1977-24-7'||c.id==='el-hombre-nuclear-1974-24-7'){centralTitle+=' · '+String(ep.title||'').replace(/^Episodio\s+\d+\s*·\s*/i,'');}
+    if(c.id!=='friends-24-7'&&c.id!=='escalofrios-24-7'&&ep.title){const name=String(ep.title).replace(/^Episodio\s+\d+\s*·\s*/i,'').trim();if(name)centralTitle+=' · '+name;}
     // Opt-in ER trial, with fallback to the original player.
     if(c.id==='er-24-7'&&new URLSearchParams(location.search).get('erDirect')==='1'&&!state.directFailed){
       const v=el('video');v.autoplay=true;v.playsInline=true;v.controls=false;v.disablePictureInPicture=true;v.preload='metadata';
