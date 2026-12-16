@@ -47,14 +47,14 @@ final class NativeCinemaPlayer {
  private final SeekBar seek;
  private final TextView sound;
  private final ProgressBar loading;
- private boolean dragging,closed,pausedByLifecycle,settingsOpen;
+ private boolean dragging,closed,pausedByLifecycle,settingsOpen,locked;
  private AlertDialog dialog;
  private final int gold=Color.rgb(220,190,125),white=Color.rgb(246,244,235);
  private int limit=0;
  private final Runnable hide=this::hideControls;
- private void hideControls(){if(!closed&&!dragging&&!settingsOpen){top.setVisibility(View.INVISIBLE);bottom.setVisibility(View.INVISIBLE);tools.setVisibility(View.INVISIBLE);progress.setVisibility(View.INVISIBLE);play.setVisibility(View.INVISIBLE);}}
+ private void hideControls(){if(!closed&&(locked||(!dragging&&!settingsOpen))){top.setVisibility(View.INVISIBLE);bottom.setVisibility(View.INVISIBLE);tools.setVisibility(View.INVISIBLE);progress.setVisibility(View.INVISIBLE);play.setVisibility(View.INVISIBLE);}}
  private final Runnable tick=new Runnable(){public void run(){if(closed)return;refresh();ui.postDelayed(this,300);}};
- NativeCinemaPlayer(Activity a,Uri uri,String title,long start,Listener cb){
+ NativeCinemaPlayer(Activity a,Uri uri,String title,long start,Runnable onLock,Listener cb){
   activity=a;listener=cb;root=new FrameLayout(a);root.setBackgroundColor(Color.BLACK);
   player=new ExoPlayer.Builder(a).setSeekBackIncrementMs(10000).setSeekForwardIncrementMs(10000).build();
   player.setAudioAttributes(new AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(),true);
@@ -71,7 +71,7 @@ final class NativeCinemaPlayer {
   quality=button("⚙","Calidad y ajustes",this::options);tools.addView(quality,box(44,40));
   sound=button("♪","Silenciar o activar sonido",()->{player.setVolume(player.getVolume()>0?0:1);refresh();});tools.addView(sound,box(44,40));
   bottom=bar();FrameLayout.LayoutParams b=new FrameLayout.LayoutParams(-2,dp(44),Gravity.BOTTOM|Gravity.END);b.setMargins(dp(8),0,dp(8),dp(5));root.addView(bottom,b);
-  ImageView mark=new ImageView(a);mark.setImageResource(a.getResources().getIdentifier("icon","drawable",a.getPackageName()));mark.setScaleType(ImageView.ScaleType.FIT_CENTER);bottom.addView(mark,box(30,30));bottom.addView(brand(),box(-2,-1));bottom.addView(rule(),box(1,26));TextView enjoy=label("Seguí disfrutando de CineMATE",16);enjoy.setTypeface(Typeface.SERIF,Typeface.BOLD_ITALIC);enjoy.setSingleLine(true);enjoy.setPadding(dp(8),0,dp(4),0);bottom.addView(enjoy,box(-2,-1));
+  ImageView mark=new ImageView(a);mark.setImageResource(a.getResources().getIdentifier("icon","drawable",a.getPackageName()));mark.setScaleType(ImageView.ScaleType.FIT_CENTER);bottom.addView(mark,box(30,30));bottom.addView(brand(),box(-2,-1));bottom.addView(rule(),box(1,26));TextView enjoy=label("Seguí disfrutando de CineMATE",16);enjoy.setTypeface(Typeface.SERIF,Typeface.BOLD_ITALIC);enjoy.setSingleLine(true);enjoy.setPadding(dp(8),0,dp(4),0);bottom.addView(enjoy,box(-2,-1));bottom.addView(rule(),box(1,26));bottom.addView(button("🔒","Bloquear reproducción",onLock),box(40,40));
   play=button("Ⅱ","Reproducir o pausar",()->{if(player.isPlaying())player.pause();else player.play();refresh();});play.setTextSize(28);GradientDrawable circle=new GradientDrawable();circle.setShape(GradientDrawable.OVAL);circle.setColor(0x99000000);play.setBackground(circle);root.addView(play,new FrameLayout.LayoutParams(dp(60),dp(60),Gravity.CENTER));
   progress=new LinearLayout(a);progress.setOrientation(LinearLayout.VERTICAL);progress.setPadding(dp(12),0,dp(12),0);progress.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{Color.TRANSPARENT,0x99000000}));FrameLayout.LayoutParams pp=new FrameLayout.LayoutParams(-1,dp(52),Gravity.BOTTOM);pp.bottomMargin=dp(49);root.addView(progress,pp);
   clock=label("0:00 / 0:00",12);progress.addView(clock,new LinearLayout.LayoutParams(-1,dp(20)));
@@ -91,7 +91,8 @@ final class NativeCinemaPlayer {
  private LinearLayout bar(){LinearLayout l=new LinearLayout(activity);l.setGravity(Gravity.CENTER_VERTICAL);l.setPadding(dp(5),dp(2),dp(5),dp(2));l.setBackground(glass());return l;}
  private TextView label(String text,int size){TextView v=new TextView(activity);v.setText(text);v.setTextSize(size);v.setTextColor(white);v.setGravity(Gravity.CENTER_VERTICAL);return v;}
  private TextView button(String text,String desc,Runnable action){TextView v=label(text,16);v.setGravity(Gravity.CENTER);v.setContentDescription(desc);v.setFocusable(true);v.setClickable(true);v.setOnClickListener(w->{show();action.run();});return v;}
- void show(){if(closed)return;top.setVisibility(View.VISIBLE);bottom.setVisibility(View.VISIBLE);tools.setVisibility(View.VISIBLE);progress.setVisibility(View.VISIBLE);play.setVisibility(View.VISIBLE);ui.removeCallbacks(hide);ui.postDelayed(hide,5000);}
+ void setLocked(boolean value){locked=value;if(value){ui.removeCallbacks(hide);hideControls();}else show();}
+ void show(){if(closed||locked)return;top.setVisibility(View.VISIBLE);bottom.setVisibility(View.VISIBLE);tools.setVisibility(View.VISIBLE);progress.setVisibility(View.VISIBLE);play.setVisibility(View.VISIBLE);ui.removeCallbacks(hide);ui.postDelayed(hide,5000);}
  private String stamp(long ms){if(ms<0)return "0:00";long sec=ms/1000;return sec>=3600?String.format(Locale.ROOT,"%d:%02d:%02d",sec/3600,(sec/60)%60,sec%60):String.format(Locale.ROOT,"%d:%02d",sec/60,sec%60);}
  private void refresh(){if(closed)return;long d=player.getDuration(),p=player.getCurrentPosition();clock.setText(stamp(p)+" / "+(d>0?stamp(d):"En vivo"));seek.setEnabled(d>0&&player.isCurrentMediaItemSeekable());if(!dragging&&d>0)seek.setProgress((int)Math.min(1000,1000*p/d));sound.setText(player.getVolume()>0?"♪":"×");play.setText(player.isPlaying()?"Ⅱ":"▶");cc.setVisibility(player.getCurrentTracks().containsType(C.TRACK_TYPE_TEXT)?View.VISIBLE:View.GONE);cc.setTextColor(player.getTrackSelectionParameters().disabledTrackTypes.contains(C.TRACK_TYPE_TEXT)?white:gold);quality.setText("⚙");}
  private void options(){if(closed||settingsOpen)return;TreeSet<Integer> heights=new TreeSet<>();for(Tracks.Group group:player.getCurrentTracks().getGroups())if(group.getType()==C.TRACK_TYPE_VIDEO)for(int i=0;i<group.length;i++)if(group.isTrackSupported(i)&&group.getTrackFormat(i).height>0)heights.add(group.getTrackFormat(i).height);

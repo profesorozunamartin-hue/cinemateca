@@ -84,8 +84,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.9.0-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.10.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.9.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.9.0 beta" --notes "Full landscape playback area, compact CineMATE Glass plaques, five-second touch/motion timing, original provider playback controls, automatic playback request and Android Back. Physical-device validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.10.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.10.0 beta" --notes "Android playback lock and touch-only five-second CineMATE plaques; edge-to-edge playback preserving aspect ratio; adjusted plaque positions. Web and catalog unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
           fi
