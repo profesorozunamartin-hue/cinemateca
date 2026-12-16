@@ -127,16 +127,23 @@ jobs:
               await page.frameLocator('iframe').locator('body').waitFor({state:'attached'});
               const driveFrame=page.frames().find(f=>f.url().startsWith('https://drive.google.com/'));
               await driveFrame.evaluate(script('DRIVE_WATCH'));
-              await driveFrame.evaluate(()=>{const v=document.createElement('video');document.body.append(v);Object.defineProperty(v,'paused',{value:false});v.dispatchEvent(new Event('playing'))});
-              await page.waitForTimeout(1100);
-              const point=await page.evaluate(()=>window.__cmDrivePoint());
-              assert(point&&Math.abs(point.x-.5)<.01&&Math.abs(point.y-.35)<.01);
-              assert.equal(await page.evaluate(()=>window.__cmDrivePoint()),null);
-              assert.equal((await page.evaluate(id=>window.__cmDrivePoint(id),point.id)).id,point.id);
-              assert.equal(await page.evaluate(id=>window.__cmDrivePoint(id),point.id),null);
-              console.log('PASS: Drive playing event and one pair of coordinates per video');
+              await page.evaluate(()=>{const s=document.querySelector('#screen');s.classList.add('cm-phone-browser-view');s.insertAdjacentHTML('beforeend','<div class="cm-native-player-title"></div><div class="cm-vod-brand"></div>');document.body.className='cinema';document.body.id='player';window.__testNow=200000});
+              await driveFrame.evaluate(()=>{document.body.innerHTML='<video></video><div class="ytp-chrome-bottom">Controls</div><div class="ytp-caption-window">Caption</div>';const v=document.querySelector('video');Object.defineProperty(v,'paused',{get:()=>!!window.stopped});v.dispatchEvent(new Event('playing'))});
+              const bar=driveFrame.locator('.ytp-chrome-bottom');
+              await page.evaluate(base);
+              await page.evaluate(()=>window.__testNow=205999);await page.evaluate(base);
+              assert(await bar.isVisible());
+              await page.evaluate(()=>window.__testNow=206000);await page.evaluate(base);
+              await bar.waitFor({state:'hidden',timeout:2500});
+              assert(await driveFrame.locator('.ytp-caption-window').isVisible());
+              await driveFrame.evaluate(()=>document.dispatchEvent(new Event('pointerdown')));
+              await page.evaluate(script('PLAYER_ACTIVITY'));await page.evaluate(base);assert(await bar.isVisible());
+              await page.evaluate(()=>window.__testNow=212000);await page.evaluate(base);await bar.waitFor({state:'hidden',timeout:2500});
+              await driveFrame.evaluate(()=>{window.stopped=true;document.querySelector('video').dispatchEvent(new Event('pause'))});assert(await bar.isVisible());
+              await driveFrame.evaluate(()=>{window.stopped=false;document.querySelector('video').dispatchEvent(new Event('playing'))});assert(!await bar.isVisible());
+              console.log('PASS: Drive mock controls follow six seconds, touch, pause and resume with captions preserved');
               // Exercise the actual TV script and HTML (not just the old Java fixture).
-              const root=process.env.GITHUB_WORKSPACE+'/portal/',real=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 CineMATE-Mobile/0.14.1'});
+              const root=process.env.GITHUB_WORKSPACE+'/portal/',real=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 CineMATE-Mobile/0.14.2'});
               const tv=await real.newPage();
               await tv.addInitScript(()=>{window.__nativeFullscreenCalls=0;Element.prototype.requestFullscreen=function(){window.__nativeFullscreenCalls++;return Promise.reject(new Error('not available'))}});
               await tv.route('**/*',r=>{const u=new URL(r.request().url()),p=u.pathname;const send=(body,contentType='application/json')=>r.fulfill({status:200,body,contentType});if(u.hostname==='drive.google.com')return send('<!doctype html><body style="margin:0;background:#111;color:white"><button style="position:absolute;inset:0">Provider controls</button></body>','text/html');if(u.hostname!=='cinemateca.pages.dev')return r.abort();if(p.startsWith('/canal/')||p==='/tv.html')return send(fs.readFileSync(root+'tv.html','utf8'),'text/html');if(p==='/tv.js')return send(fs.readFileSync(root+'tv.js','utf8'),'text/javascript');if(p==='/tv.css')return send(fs.readFileSync(root+'tv.css','utf8'),'text/css');if(p.endsWith('.js'))return send('','text/javascript');if(p==='/el-fugitivo-24-7.json')return send(JSON.stringify({seriesSlug:'test-series',slotMinutes:45}));if(p==='/api/series-index')return send(JSON.stringify({series:[{slug:'test-series',title:'El Fugitivo',hidden:true,channel:'el-fugitivo-24-7',provider:'drive',episodes:[{id:'abcdefghijklmnopqrstuvwxyz123456',season:1,episode:1}]}]}));if(p.endsWith('.json'))return send('{}');return r.fulfill({status:404,body:''})});
@@ -221,8 +228,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.14.1-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.14.2-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.14.1-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.14.1 beta" --notes "Separate experimental install for Drive only. Physical test required." --target "$GITHUB_SHA"
+            gh release create mobile-v0.14.2-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.14.2 beta" --notes "Drive controls synchronized with CineMATE. No synthetic taps. Physical test required." --target "$GITHUB_SHA"
           fi
