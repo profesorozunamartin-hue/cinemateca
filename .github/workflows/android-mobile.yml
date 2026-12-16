@@ -131,8 +131,8 @@ jobs:
               await tv.locator('#tvStart').click();
               await tv.evaluate(base);
               await tv.waitForFunction(()=>document.querySelector('#tvTheater').classList.contains('tv-expanded')&&!!document.querySelector('#tvMedia iframe'));
-              assert.equal(await tv.evaluate(()=>window.__nativeFullscreenCalls),0);
-              assert.equal(await tv.locator('#tvMedia iframe').evaluate(e=>getComputedStyle(e).pointerEvents),'none');
+              assert.equal(await tv.evaluate(()=>window.__nativeFullscreenCalls),1);
+              assert.equal(await tv.locator('#tvMedia iframe').evaluate(e=>getComputedStyle(e).pointerEvents),'auto');
               assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),false);
               await tv.waitForFunction(()=>document.querySelector('#tvLoading').hidden);
               await tv.waitForFunction(()=>document.querySelector('#tvTheater').classList.contains('tv-controls-hidden'),{},{timeout:10000});
@@ -142,7 +142,7 @@ jobs:
               await tv.locator('#tvPower').click();assert.equal(await tv.locator('.cm-tv-page-guard').isVisible(),false);
               assert.equal(await tv.locator('#tvCover').isVisible(),true);
               await real.close();
-              console.log('PASS: real TV page, Drive channel, no native fullscreen, Drive iframe touch blocked without visual overlay, touch reveals remote, power remains functional');
+              console.log('PASS: real TV page, Drive channel, native fullscreen attempted with fallback, Drive original iframe interaction, touch reveals remote, power remains functional');
 
 
 
