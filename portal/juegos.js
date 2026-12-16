@@ -412,9 +412,9 @@ async function play(g){
     if(saved)return saved;
    }
    if(id!==loadId)throw Error('Cancelado');
-   if(downloads?.enabled)message('Descargando '+(title===g.title?'juego':'recursos del juego')+'…');
-   const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error('Descarga no disponible');
-   const bytes=await response.blob();if(!bytes.size||/^(text\/html|application\/json)/i.test(bytes.type))throw Error('Descarga inválida');
+   
+   const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error('No se pudo cargar el juego.');
+   const bytes=await response.blob();if(!bytes.size||/^(text\/html|application\/json)/i.test(bytes.type))throw Error('No se pudo cargar el juego.');
    if(id!==loadId)throw Error('Cancelado');
    if(downloads?.enabled)await downloads.put(url,bytes,title);
    return bytes;
@@ -473,26 +473,6 @@ document.addEventListener('fullscreenchange',()=>{
  else showControls();
 });
 $('gameSearch').addEventListener('input',()=>{listingLimit=listPageSize;render()});
-if(downloads?.enabled){
- const manage=document.createElement('button');manage.type='button';manage.className='shelf-all';manage.textContent='Descargas';manage.style.margin='0 0 12px';
- $('gameSearch').before(manage);
- const dialog=document.createElement('dialog');dialog.style.cssText='color:#fff;background:#14292e;border:1px solid #52686b;border-radius:14px;padding:18px;width:min(440px,90vw);max-height:75vh;overflow:auto';
- const heading=text('h2','Juegos descargados');const content=document.createElement('div');
- const close=text('button','Cerrar','shelf-all');close.type='button';close.onclick=()=>dialog.close();
- dialog.append(heading,content,close);document.body.append(dialog);
- async function updateDownloads(){
-  const rows=await downloads.list();content.replaceChildren();
-  const mb=n=>n>=1024*1024?(n/(1024*1024)).toFixed(1)+' MB':Math.ceil(n/1024)+' KB';
-  content.append(text('p',rows.length?'Espacio usado: '+mb(rows.reduce((n,r)=>n+r.size,0)):'Todavía no hay juegos descargados.'));
-  for(const r of rows.sort((a,b)=>b.usedAt-a.usedAt)){
-   const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #ffffff20';
-   const label=text('span',r.title+' · '+mb(r.size));const del=text('button','Eliminar','shelf-all');del.type='button';
-   del.onclick=async()=>{del.disabled=true;if(await downloads.remove(r.key))await updateDownloads();else del.disabled=false};
-   row.append(label,del);content.append(row);
-  }
- }
- manage.onclick=async()=>{await updateDownloads();if(!dialog.open)dialog.showModal()};
-}
 const catalogStatus=document.createElement('p');
 catalogStatus.className='muted';
 catalogStatus.setAttribute('role','status');
