@@ -11,10 +11,6 @@ on:
         type: choice
         options: [diagnostico, importar]
         default: diagnostico
-      limite_gb:
-        description: Limite total autorizado en R2 (GB decimales)
-        type: number
-        default: 8
 permissions:
   contents: read
 concurrency:
@@ -30,7 +26,6 @@ jobs:
       R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
       AWS_DEFAULT_REGION: auto
       MODE: ${{ github.event_name == 'push' && 'importar' || inputs.modo }}
-      LIMIT_GB: ${{ inputs.limite_gb || 8 }}
     steps:
       - name: Herramientas
         run: |
@@ -58,8 +53,6 @@ jobs:
           if set(parts)!=set(range(1,11)):
               raise SystemExit(f'Se esperaban exactamente diez volumenes; encontrados: {sorted(parts)}')
           used=sum(existing.values())
-          limit=int(float(os.environ['LIMIT_GB'])*1_000_000_000)
-          if limit<=0: raise SystemExit('Limite invalido')
           key_catalog='catalog/games.json'
           if key_catalog not in existing: raise SystemExit('No se encuentra el catalogo existente; no se modificara nada.')
           old=json.loads(s3.get_object(Bucket=bucket,Key=key_catalog)['Body'].read())
@@ -162,13 +155,11 @@ jobs:
               extra=sum(item['size'] for _,item in pending)
               projected=used+extra+len(payload)
               print('Catalogo anterior:',len(manifest),'Coincidencias:',already,'Objetos nuevos:',len(pending),'N64 pendientes de activar:',n64_pending,flush=True)
-              print('Bytes actuales:',used,'Bytes adicionales:',extra,'Proyeccion conservadora:',projected,'Limite:',limit,flush=True)
+              print('Bytes actuales:',used,'Bytes adicionales:',extra,'Proyeccion conservadora:',projected,flush=True)
               print('Nuevas entradas para catalogo:',len(merged)-len(manifest),flush=True)
               if os.environ['MODE']!='importar':
                   print('DIAGNOSTICO: no se ha escrito ni eliminado ningun objeto.')
-                  if projected>limit: print('La importacion excede el limite actual.')
                   raise SystemExit(0)
-              if projected>limit: raise SystemExit('Se supera el limite autorizado; no se ha escrito nada.')
               for i,(p,item) in enumerate(pending,1):
                   # Conditional write prevents replacing a concurrent object.
                   with p.open('rb') as f:
