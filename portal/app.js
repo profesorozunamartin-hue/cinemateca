@@ -69,6 +69,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  rememberContinuity(m);
  if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,onRetry:position=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,Math.max(0,Number(position)||0),false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
  if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
+ if(autoplay)continuation?.enterDesktopFull(screen);
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
  window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));
 }

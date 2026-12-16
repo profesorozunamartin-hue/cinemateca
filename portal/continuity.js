@@ -242,7 +242,7 @@
   states.set(screen,{stop:()=>tools.remove()});
   return message=>{status.textContent=message;status.hidden=!message};
  }
- window.CineMATEContinuity={prepare,attach,reset,expanded,resolveList,prepareList,attachUntracked,ensureFull,ownFullscreen,mobileEnter,phoneBrowser,mobileBack,mobileExit,nativePlayer:media=>nativePlayers.get(media)};
+ window.CineMATEContinuity={prepare,attach,reset,expanded,enterDesktopFull(screen){if(phoneBrowser||!screen?.isConnected||expanded(screen))return;ensureFull(screen,screen.closest('#player')?.querySelector('.head')||screen.nextElementSibling);if(navigator.userActivation?.isActive)void toggleFull(screen);else theater(screen,true)},resolveList,prepareList,attachUntracked,ensureFull,ownFullscreen,mobileEnter,phoneBrowser,mobileBack,mobileExit,nativePlayer:media=>nativePlayers.get(media)};
 })();
 
 
@@ -514,6 +514,7 @@
   const measure=()=>{if(tools===t)root.style.setProperty('--cm-view-top',Math.ceil(t.getBoundingClientRect().height)+'px')};
   measure();if(window.ResizeObserver){resize=new ResizeObserver(measure);resize.observe(t)}
  }
+ let desktopPlaybackMedia=null;
  function sync(){
   queued=false;
   const candidates=[...document.querySelectorAll('body.cinema #player:not([hidden]) #screen,body.cinema .collection-screen:not([hidden])')];
@@ -524,6 +525,7 @@
   if(changed){clean();active=screen;panel=screen.closest('#player');root.classList.add('cm-view-lock');if(panel)panel.classList.add('cm-view-panel');else screen.classList.add('cm-view-collection')}
   if(!panel)collectionTools(screen);
   if(window.CineMATEContinuity?.phoneBrowser&&(!root.classList.contains('cm-native-mobile')||screen.querySelector(':scope > iframe,:scope > video')))window.CineMATEContinuity.mobileEnter(screen);
+  else if(!window.CineMATEContinuity?.phoneBrowser&&screen.querySelector(':scope > iframe,:scope > video')&&desktopPlaybackMedia!==screen.querySelector(':scope > iframe,:scope > video')){desktopPlaybackMedia=screen.querySelector(':scope > iframe,:scope > video');window.CineMATEContinuity?.enterDesktopFull(screen);}
  }
  function schedule(){if(!queued){queued=true;queueMicrotask(sync)}}
  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
