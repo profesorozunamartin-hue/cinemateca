@@ -88,6 +88,20 @@ jobs:
               await page.evaluate(()=>{const e=document.querySelector('#screen');e.classList.remove('cm-pilot-expanded');e.querySelector('iframe').remove()});
               assert.equal(await page.locator('.cm-app-mate-mark').evaluate(el=>getComputedStyle(el).display),'none');
               console.log('PASS: portrait unchanged; lower plaque fixed right, same width and bottom, taller; icon follows five-second plaque timer');
+              await page.evaluate(()=>{document.body.className='cm-tv';document.body.innerHTML='<header>TV en vivo</header><div id="tvTheater"><div id="tvCover"></div><div id="tvMedia"></div><button id="tvFullscreen">Ampliar</button><button id="tvStart">Play</button></div>';window.__tvExpandCalls=0;document.getElementById('tvFullscreen').onclick=()=>{window.__tvExpandCalls++;document.getElementById('tvTheater').classList.toggle('tv-expanded')};document.getElementById('tvStart').onclick=()=>document.getElementById('tvCover').hidden=true});
+              assert.equal((await page.evaluate(base)).playing,false);
+              assert.equal(await page.evaluate(()=>window.__tvExpandCalls),0);
+              await page.locator('#tvStart').click();
+              assert.equal((await page.evaluate(base)).playing,true);
+              assert.equal(await page.evaluate(()=>window.__tvExpandCalls),1);
+              await page.evaluate(base);assert.equal(await page.evaluate(()=>window.__tvExpandCalls),1);
+              await page.locator('#tvFullscreen').click();
+              assert.equal((await page.evaluate(base)).playing,false);
+              await page.evaluate(base);assert.equal(await page.evaluate(()=>window.__tvExpandCalls),2);
+              await page.locator('#tvStart').click();assert.equal((await page.evaluate(base)).playing,true);
+              assert.equal(await page.evaluate(()=>window.__tvExpandCalls),3);
+              console.log('PASS: TV automatically enters existing theater, exits without reopening, reenters on new play');
+
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
@@ -150,8 +164,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.13.2-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.13.3-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.13.2-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.2 beta" --notes "Same approved 0.13.1 player layout. Start the five-second plaque countdown only once playback is visible; restart on every touch. Physical-device validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.13.3-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.13.3 beta" --notes "Same approved VOD layout and five-second countdown; mobile live TV automatically enters existing theater fullscreen on playback and leaves it with Back. Physical-device validation pending." --target "$GITHUB_SHA"
           fi
