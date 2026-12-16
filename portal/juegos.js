@@ -8,7 +8,8 @@ const freeGames=[['pixel-viper','Pixel Viper','Acción','#136b55'],['thwaite','T
 const cores={nes:'fceumm',snes:'snes9x',segaMD:'genesis_plus_gx',neogeo:'fbneo',gba:'mgba',nds:'desmume',n64:'n64',mame:'mame2003',psx:'psx'};
 const systems={nes:'Nintendo NES',snes:'Super Nintendo',segaMD:'Sega Mega Drive',neogeo:'Neo Geo',gba:'Game Boy Advance',nds:'Nintendo DS',n64:'Nintendo 64',mame:'Arcade MAME',psx:'PlayStation 1'};
 const extCore={nes:'nes',smc:'snes',sfc:'snes',md:'segaMD',gen:'segaMD',smd:'segaMD',gba:'gba',zip:'neogeo',nds:'nds',n64:'n64',z64:'n64',v64:'n64'};
-let games=[],selected=null,blobUrl=null,loadId=0,renderLimit=96,loadTimer=null;
+let games=[],selected=null,blobUrl=null,biosBlobUrl=null,downloadController=null,loadId=0,renderLimit=96,loadTimer=null;
+const downloads=window.CineMATEGameDownloads;
 const text=(tag,value,cls)=>{const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node};
 const message=(value,error=false)=>{status.textContent=value;status.classList.toggle('game-error',error)};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -396,7 +397,7 @@ function installDesktopControlExit(f){
 }
 window.addEventListener('keydown',e=>desktopControlEscape?.(e),true);
 
-function clean(){desktopControlCleanup?.();resetPad();loadId++;clearTimeout(loadTimer);screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
+function clean(){desktopControlCleanup?.();resetPad();loadId++;downloadController?.abort();downloadController=null;clearTimeout(loadTimer);if(biosBlobUrl){URL.revokeObjectURL(biosBlobUrl);biosBlobUrl=null}screen.replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('gameTouch').hidden=true;$('gameKeys').hidden=true}
 let catalogScrollPosition=0;
 async function play(g){
  if(!selected){catalogScrollPosition=window.scrollY;window.CineMATEBack?.enter('game',()=>$('gameBack').click())}
@@ -404,8 +405,22 @@ async function play(g){
  try{
   if(!Object.hasOwn(cores,g.core))throw Error('Consola no compatible.');
   let file=g.file;
+  const controller=new AbortController();downloadController=controller;
+  async function loadFile(url,title){
+   if(downloads?.enabled){
+    const saved=await downloads.read(url);if(id!==loadId)throw Error('Cancelado');
+    if(saved)return saved;
+   }
+   if(id!==loadId)throw Error('Cancelado');
+   if(downloads?.enabled)message('Descargando '+(title===g.title?'juego':'recursos del juego')+'…');
+   const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error('Descarga no disponible');
+   const bytes=await response.blob();if(!bytes.size||/^(text\/html|application\/json)/i.test(bytes.type))throw Error('Descarga inválida');
+   if(id!==loadId)throw Error('Cancelado');
+   if(downloads?.enabled)await downloads.put(url,bytes,title);
+   return bytes;
+  }
   if(!file){
-   for(const url of g.urls||[]){try{const response=await fetch(url);if(!response.ok)continue;const bytes=await response.blob();if(!bytes.size)continue;file=bytes;break}catch(_){}}
+   for(const url of g.urls||[]){try{file=await loadFile(url,g.title);break}catch(_){if(id!==loadId)return}}
   }
   if(id!==loadId)return;
   if(!file)throw Error('No se pudo cargar el juego.');
@@ -414,7 +429,12 @@ async function play(g){
   const ext=({nes:'nes',snes:'sfc',segaMD:'md',neogeo:'zip',gba:'gba',nds:'nds',n64:'z64',mame:'zip',psx:'chd'})[g.core];
   const filename=g.file?.name||g.filename||g.title+'.'+ext;
   const config={core:cores[g.core],shader:'disabled',url:blobUrl,name:g.title,filename,gameId:Array.from(String(g.id)).reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,17)||1};
-  if(g.biosUrl)config.bios=new URL(g.biosUrl,location.href).href;
+  if(g.biosUrl){
+   config.bios=new URL(g.biosUrl,location.href).href;
+   if(downloads?.enabled){try{const bios=await loadFile(g.biosUrl,'Recursos de '+g.system);if(id!==loadId)return;biosBlobUrl=URL.createObjectURL(bios);config.bios=biosBlobUrl}catch(_){if(id!==loadId)return}}
+  }
+  if(id!==loadId)return;
+  downloadController=null;message('Cargando juego…');
   const cfg=JSON.stringify(config).replace(/</g,'\\u003c');
   f.srcdoc='<!doctype html><html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style></head><body><div id="game"></div><script>const cfg='+cfg+';window.EJS_player="#game";window.EJS_core=cfg.core;window.EJS_gameName=cfg.name;window.EJS_gameID=cfg.gameId;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_color="#27575d";window.EJS_language="es-ES";window.EJS_startOnLoaded=true;window.EJS_defaultOptions={shader:cfg.shader};if(cfg.core==="n64"){window.EJS_controlScheme="n64";window.EJS_defaultControls={"0":{"0":{"value":"k","value2":"BUTTON_2"},"1":{"value":"j","value2":"BUTTON_4"},"3":{"value":"enter","value2":"START"},"4":{"value":"up arrow","value2":"DPAD_UP"},"5":{"value":"down arrow","value2":"DPAD_DOWN"},"6":{"value":"left arrow","value2":"DPAD_LEFT"},"7":{"value":"right arrow","value2":"DPAD_RIGHT"},"8":{"value":"","value2":"BUTTON_1"},"9":{"value":"","value2":"BUTTON_3"},"10":{"value":"u","value2":"LEFT_TOP_SHOULDER"},"11":{"value":"o","value2":"RIGHT_TOP_SHOULDER"},"12":{"value":"l","value2":"LEFT_BOTTOM_SHOULDER"},"13":{"value":"","value2":"RIGHT_BOTTOM_SHOULDER"},"16":{"value":"d","value2":"LEFT_STICK_X:+1"},"17":{"value":"a","value2":"LEFT_STICK_X:-1"},"18":{"value":"s","value2":"LEFT_STICK_Y:+1"},"19":{"value":"w","value2":"LEFT_STICK_Y:-1"},"20":{"value":"h","value2":"RIGHT_STICK_X:+1"},"21":{"value":"f","value2":"RIGHT_STICK_X:-1"},"22":{"value":"g","value2":"RIGHT_STICK_Y:+1"},"23":{"value":"t","value2":"RIGHT_STICK_Y:-1"}},"1":{},"2":{},"3":{}}}else if(!["mame2003","psx"].includes(cfg.core))window.EJS_defaultControls={"0":{"0":{"value":"j","value2":"BUTTON_2"},"1":{"value":"i","value2":"BUTTON_4"},"2":{"value":"shift","value2":"SELECT"},"3":{"value":"enter","value2":"START"},"4":{"value":"w","value2":"DPAD_UP"},"5":{"value":"s","value2":"DPAD_DOWN"},"6":{"value":"a","value2":"DPAD_LEFT"},"7":{"value":"d","value2":"DPAD_RIGHT"},"8":{"value":"k","value2":"BUTTON_1"},"9":{"value":"l","value2":"BUTTON_3"},"10":{"value":"u","value2":"LEFT_TOP_SHOULDER"},"11":{"value":"o","value2":"RIGHT_TOP_SHOULDER"},"12":{"value":"","value2":"LEFT_BOTTOM_SHOULDER"},"13":{"value":"","value2":"RIGHT_BOTTOM_SHOULDER"},"14":{"value":"","value2":"LEFT_STICK"},"15":{"value":"","value2":"RIGHT_STICK"},"16":{"value":"","value2":"LEFT_STICK_X:+1"},"17":{"value":"","value2":"LEFT_STICK_X:-1"},"18":{"value":"","value2":"LEFT_STICK_Y:+1"},"19":{"value":"","value2":"LEFT_STICK_Y:-1"},"20":{"value":"","value2":"RIGHT_STICK_X:+1"},"21":{"value":"","value2":"RIGHT_STICK_X:-1"},"22":{"value":"","value2":"RIGHT_STICK_Y:+1"},"23":{"value":"","value2":"RIGHT_STICK_Y:-1"},"24":{"value":"1"},"25":{"value":"2"},"26":{"value":"3"},"27":{"value":"add"},"28":{"value":"space"},"29":{"value":"subtract"}},"1":{},"2":{},"3":{}};if(cfg.bios)window.EJS_biosUrl=cfg.bios;const notify=(kind)=>parent.postMessage({cmGame:kind},location.origin==="null"?"*":location.origin);window.EJS_ready=()=>notify("ready");window.EJS_onGameStart=()=>{window.focus();notify("start");try{const emu=window.EJS_emulator;if(emu?.frontend?.changeSettingOption)emu.frontend.changeSettingOption("shader",cfg.shader);else if(emu?.enableShader)emu.enableShader(cfg.shader)}catch(e){console.warn("CineMATE Retro: filtro HQ no disponible",e)}};let lastActivity=0,lastPointer=null;function pointerActivity(e){if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;const point=e.clientX+":"+e.clientY;if(e.type==="pointermove"&&lastPointer===point)return;lastPointer=point;if(Date.now()-lastActivity>100){lastActivity=Date.now();notify("activity")}}for(const event of ["pointermove","pointerdown"])document.addEventListener(event,pointerActivity,{passive:true});(async()=>{try{const r=await fetch(cfg.url);if(!r.ok)throw Error("ROM");window.EJS_gameUrl=new File([await r.blob()],cfg.filename);const loader=document.createElement("script");loader.src=window.EJS_pathtodata+"loader.js";loader.onerror=()=>notify("error");document.body.append(loader)}catch(e){notify("error")}})();<\/script></body></html>';
   screen.append(f);loadTimer=setTimeout(()=>{if(id===loadId)message('El juego tarda en iniciar. Podés reiniciar o volver al catálogo.',true)},g.core==='psx'?180000:60000);showControls();
@@ -453,6 +473,26 @@ document.addEventListener('fullscreenchange',()=>{
  else showControls();
 });
 $('gameSearch').addEventListener('input',()=>{listingLimit=listPageSize;render()});
+if(downloads?.enabled){
+ const manage=document.createElement('button');manage.type='button';manage.className='shelf-all';manage.textContent='Descargas';manage.style.margin='0 0 12px';
+ $('gameSearch').before(manage);
+ const dialog=document.createElement('dialog');dialog.style.cssText='color:#fff;background:#14292e;border:1px solid #52686b;border-radius:14px;padding:18px;width:min(440px,90vw);max-height:75vh;overflow:auto';
+ const heading=text('h2','Juegos descargados');const content=document.createElement('div');
+ const close=text('button','Cerrar','shelf-all');close.type='button';close.onclick=()=>dialog.close();
+ dialog.append(heading,content,close);document.body.append(dialog);
+ async function updateDownloads(){
+  const rows=await downloads.list();content.replaceChildren();
+  const mb=n=>n>=1024*1024?(n/(1024*1024)).toFixed(1)+' MB':Math.ceil(n/1024)+' KB';
+  content.append(text('p',rows.length?'Espacio usado: '+mb(rows.reduce((n,r)=>n+r.size,0)):'Todavía no hay juegos descargados.'));
+  for(const r of rows.sort((a,b)=>b.usedAt-a.usedAt)){
+   const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #ffffff20';
+   const label=text('span',r.title+' · '+mb(r.size));const del=text('button','Eliminar','shelf-all');del.type='button';
+   del.onclick=async()=>{del.disabled=true;if(await downloads.remove(r.key))await updateDownloads();else del.disabled=false};
+   row.append(label,del);content.append(row);
+  }
+ }
+ manage.onclick=async()=>{await updateDownloads();if(!dialog.open)dialog.showModal()};
+}
 const catalogStatus=document.createElement('p');
 catalogStatus.className='muted';
 catalogStatus.setAttribute('role','status');
