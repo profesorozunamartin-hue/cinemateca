@@ -25,7 +25,9 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Validate shared web player
-        run: node --check portal/continuity.js
+        run: |
+          node --check portal/continuity.js
+          node --check portal/juegos.js
       - name: Install Android build tools
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
@@ -84,8 +86,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view mobile-v0.11.0-beta >/dev/null 2>&1; then
+          if gh release view mobile-v0.12.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create mobile-v0.11.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.11.0 beta" --notes "Persistent bounded public artwork disk cache, adaptive to available storage. Existing playback and navigation unchanged. Physical-device validation pending." --target "$GITHUB_SHA"
+            gh release create mobile-v0.12.0-beta build-mobile/CineMATE-mobile-beta.apk build-mobile/CineMATE-mobile-beta.apk.sha256 --prerelease --title "CineMATE mobile 0.12.0 beta" --notes "Mobile beta for the updated online game library: console-specific controllers, local automatic saves, standard gamepad mappings and original covers. Existing audiovisual player and navigation unchanged. Physical-device validation pending. Test signing may differ from earlier betas." --target "$GITHUB_SHA"
           fi
