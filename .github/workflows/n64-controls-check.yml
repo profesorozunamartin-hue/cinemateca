@@ -1,0 +1,78 @@
+name: CineMATE - validar controles Nintendo 64
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n64-controls-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar JavaScript
+        run: node --check portal/juegos.js
+      - name: Preparar navegador
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Comprobar catálogo y entradas reales del emulador
+        run: |
+          cd "$RUNNER_TEMP"
+          cat > n64-check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='https://cinemateca.pages.dev';
+          (async()=>{
+            let games;
+            for(let i=0;i<24;i++){
+              try{
+                const html=await (await fetch(base+'/juegos.html?test='+i,{cache:'no-store'})).text();
+                const response=await fetch(base+'/api/retro?test='+i,{cache:'no-store'});
+                const data=await response.json();
+                if(html.includes('juegos.js?v=20261216-n64-controls')&&data.games.length>=2469){games=data.games;break}
+              }catch(e){console.log(e.message)}
+              await new Promise(r=>setTimeout(r,5000));
+            }
+            assert(games,'Despliegue o catálogo no disponible');
+            console.log('Catálogo conservado:',games.length);
+            const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--autoplay-policy=no-user-gesture-required']});
+            try{
+              for(const name of ['Mario Kart 64','Killer Instinct Gold']){
+                for(const mobile of [false,true]){
+                  const context=await browser.newContext(mobile?{viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:2}:{viewport:{width:1280,height:800}});
+                  try{
+                    const page=await context.newPage();
+                    await page.goto(base+'/juegos.html',{waitUntil:'domcontentloaded',timeout:60000});
+                    await page.locator('#gameSearch').fill(name);
+                    await page.locator('#grid .game-poster[role="button"]').first().click({timeout:60000});
+                    const frame=page.frameLocator('#gameScreen iframe');
+                    await page.waitForFunction(()=>{const e=document.querySelector('#gameScreen iframe')?.contentWindow?.EJS_emulator;return !!(e?.started&&e?.gameManager?.simulateInput)},{},{timeout:120000});
+                    await frame.locator('body').evaluate(()=>{const gm=window.EJS_emulator.gameManager;const original=gm.simulateInput.bind(gm);window.__inputs=[];gm.simulateInput=(...args)=>{window.__inputs.push(args);return original(...args)}});
+                    if(mobile){
+                      await page.locator('#gameTouch').waitFor({state:'visible'});
+                      const d=page.locator('#gameTouch .cm-dpad');
+                      const box=await d.boundingBox();
+                      assert(box,'Joystick ausente');
+                      await page.touchscreen.tap(box.x+box.width*.85,box.y+box.height*.5);
+                      await page.locator('#gameTouch [data-pad-input="0"]').tap();
+                    }else{
+                      await page.locator('#gameScreen iframe').evaluate(f=>{f.focus();f.contentWindow.focus()});
+                      await page.keyboard.press('d');
+                      await page.keyboard.press('k');
+                    }
+                    const calls=await frame.locator('body').evaluate(()=>window.__inputs);
+                    assert(calls.some(x=>x[0]===0&&x[1]===16&&x[2]>=16000),'No llegó eje analógico derecho: '+JSON.stringify(calls));
+                    assert(calls.some(x=>x[0]===0&&x[1]===16&&x[2]===0),'No se liberó el eje');
+                    assert(calls.some(x=>x[0]===0&&x[1]===0&&x[2]===1),'No llegó botón A');
+                    console.log('ENTRADAS CONFIRMADAS',name,mobile?'táctil':'teclado',JSON.stringify(calls));
+                  }finally{await context.close()}
+                }
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node n64-check.cjs
