@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ar.cinemate.mobile" android:versionCode="2" android:versionName="0.2.0-beta">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ar.cinemate.mobile" android:versionCode="3" android:versionName="0.3.0-beta">
  <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <application android:label="CineMATE" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false" android:allowBackup="false" android:hardwareAccelerated="true">
