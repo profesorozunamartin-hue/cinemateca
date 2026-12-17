@@ -1325,6 +1325,27 @@ function mountBatmanTrial(screen,frame,m){
  const events=['pointerdown','pointermove','pointerup','keydown','pointerenter'];
  for(const type of events)screen.addEventListener(type,wake,true);
  layer.oncontextmenu=e=>e.preventDefault();
+ if(new URLSearchParams(location.search).get('pruebaOK')==='api'){
+  const badge=document.createElement('output');
+  badge.style.cssText='position:absolute;left:12%;top:25%;z-index:40;max-width:75%;background:#141921;color:white;font:15px system-ui;padding:10px';
+  const kinds=new Set();
+  const listen=e=>{
+   if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow||kinds.size>=12)return;
+   let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch{return}}
+   if(!d||typeof d!=='object')return;
+   const names=[d.type,d.event,d.method,d.context,d.name].filter(v=>typeof v==='string'&&/^[a-zA-Z._:-]{1,40}$/.test(v));
+   kinds.add(Object.keys(d).slice(0,8).join(',')+' '+names.join(' '));
+   badge.textContent='Señales del reproductor · '+[...kinds].join(' / ');
+  };
+  badge.textContent='Esperando respuesta de OK.ru';
+  layer.append(badge);window.addEventListener('message',listen);
+  let count=0;
+  const ping=setInterval(()=>{
+   if(!frame.isConnected||++count>20){clearInterval(ping);window.removeEventListener('message',listen);return}
+   frame.contentWindow.postMessage(JSON.stringify({context:'player.js',version:'0.0.11',method:'getDuration',listener:'cmDuration'}),'https://ok.ru');
+   if(!kinds.size)badge.textContent='OK.ru · Sin respuesta a getDuration ('+count+')';
+  },1000);
+ }
  screen.append(layer);
  // The fullscreen container can reserve a separate row below the iframe.
  const align=()=>{
