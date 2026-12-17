@@ -158,11 +158,11 @@
   const captainPilot=!nativeMobile&&screen.id==='screen'&&screen.closest('#player')&&
    media.title==='Capitán de mar y guerra'&&media.tagName==='IFRAME'&&
    new URL(media.src).pathname==='/embed/yBooF6DceeA';
-  let filmGuard=null,filmToggle=null,filmControls=null,syncFilmProgress=null,syncFilmAudio=null;
+  let filmGuard=null,filmToggle=null,filmControls=null,syncFilmProgress=null,syncFilmAudio=null,syncFilmCC=null;
   function removeFilmGuard(){
    if(!filmGuard)return;
    filmGuard.remove();filmGuard=null;
-   filmControls?.remove();filmControls=filmToggle=syncFilmProgress=syncFilmAudio=null;
+   filmControls?.remove();filmControls=filmToggle=syncFilmProgress=syncFilmAudio=syncFilmCC=null;
    media.style.removeProperty('pointer-events');
    media.removeAttribute('tabindex');
   }
@@ -285,7 +285,73 @@
     }
     displayAudio(value,value===0);readAfter=Date.now()+600;activity();
    };
-   audioRow.append(mute,volume,level);
+   const cc=create('button','cm-captain-cc','CC');
+   cc.type='button';cc.setAttribute('aria-label','Subtítulos');
+   const notice=create('div','cm-captain-cc-status');
+   notice.setAttribute('role','status');notice.hidden=true;
+   let activeCC=false,requestCC=null,deadline=0,noticeUntil=0,attempted='',remembered=null;
+   const readCC=(player,key)=>{
+    try{return player.getOption?.('captions',key)}catch(_){return undefined}
+   };
+   function showCCStatus(message){
+    notice.textContent=message;notice.hidden=false;noticeUntil=Date.now()+3000;
+    activity();
+   }
+   function finishCC(message){
+    requestCC=null;cc.disabled=false;cc.textContent='CC';
+    showCCStatus(message);
+   }
+   function markCC(on){
+    activeCC=on;
+    cc.setAttribute('aria-pressed',String(on));
+    cc.title=on?'Desactivar subtítulos':'Activar subtítulos';
+   }
+   // Some embeds expose captions only after loading the module.
+   syncFilmCC=player=>{
+    if(!player||!alive||ended)return;
+    if(!notice.hidden&&Date.now()>=noticeUntil)notice.hidden=true;
+    const track=readCC(player,'track');
+    if(track?.languageCode)remembered=track;
+    if(requestCC===null){
+     if(track!==undefined)markCC(Boolean(track?.languageCode));
+     return;
+    }
+    if(requestCC&&track?.languageCode){
+     markCC(true);finishCC('Subtítulos activados');return;
+    }
+    if(!requestCC&&!track?.languageCode){
+     markCC(false);finishCC('Subtítulos desactivados');return;
+    }
+    if(Date.now()>=deadline){
+     finishCC('No se pudo confirmar el cambio de subtítulos');return;
+    }
+    if(requestCC){
+     const tracks=readCC(player,'tracklist');
+     const available=Array.isArray(tracks)?tracks.filter(t=>t?.languageCode):[];
+     const pick=available.find(t=>/^es(-|$)/i.test(t.languageCode))||remembered||available[0];
+     const key=(available.length?'ready:':'loading:')+(pick?.languageCode||'default');
+     if(attempted===key)return;
+     attempted=key;
+     try{player.setOption?.('captions','track',pick||{languageCode:'es'})}catch(_){}
+    }
+   };
+   markCC(false);
+   cc.onclick=e=>{
+    e.stopPropagation();
+    if(!alive||ended||!yt||requestCC!==null)return;
+    syncFilmCC(yt);
+    requestCC=!activeCC;attempted='';deadline=Date.now()+4000;
+    cc.disabled=true;cc.textContent='…';notice.hidden=true;activity();
+    try{
+     if(requestCC)yt.loadModule?.('captions');
+     else{
+      yt.setOption?.('captions','track',{});
+      yt.unloadModule?.('captions');
+     }
+    }catch(_){}
+    syncFilmCC(yt);
+   };
+   audioRow.append(mute,volume,level,cc,notice);
    filmControls.append(skipButton(-10),filmToggle,skipButton(10),progress,audioRow);
    const style=create('style');
    style.textContent=`
@@ -293,6 +359,9 @@
     #screen>.cm-captain-controls{position:absolute;z-index:4;left:50%;top:min(66%,calc(100% - 140px));transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:6px;width:min(300px,96%)}
     #screen>.cm-captain-controls>button{padding:8px 2px;min-width:0;min-height:46px;background:#151a23;color:white;border:1px solid #fff;border-radius:8px;font:600 clamp(13px,4vw,16px) system-ui;touch-action:manipulation}
     #screen .cm-captain-audio{position:absolute;bottom:calc(100% + 6px);left:0;width:100%;display:flex;align-items:center;gap:8px;padding:0 8px 0 0;box-sizing:border-box;color:white;background:#151a23ed;border-radius:8px;font:600 13px system-ui;font-variant-numeric:tabular-nums}
+    #screen .cm-captain-cc{flex:none;min-width:44px;height:44px;padding:0 5px;color:#fff;background:#151a23;border:1px solid white;border-radius:8px;font:700 15px system-ui;touch-action:manipulation}
+    #screen .cm-captain-cc[aria-pressed=true]{color:#151a23;background:#dfbd7d}
+    #screen .cm-captain-cc-status:not([hidden]){position:absolute;bottom:calc(100% + 4px);right:0;max-width:100%;background:#151a23;color:white;padding:5px 9px;border-radius:6px;pointer-events:none}
     #screen .cm-captain-mute{width:106px;min-height:44px;padding:0 4px;border:1px solid #fff;border-radius:8px;background:#151a23;color:white;font:600 13px system-ui;touch-action:manipulation}
     #screen .cm-captain-volume{flex:1;min-width:0;height:44px;padding:0;margin:0;accent-color:#dfbd7d;cursor:pointer;touch-action:none}
     #screen .cm-captain-audio span{min-width:5ch;text-align:right}
@@ -376,6 +445,7 @@
     const duration=media.tagName==='VIDEO'?media.duration:target.getDuration(),time=media.tagName==='VIDEO'?media.currentTime:target.getCurrentTime(),remaining=Number(duration)-Number(time);
     syncFilmProgress?.(time,duration);
     syncFilmAudio?.(target);
+    syncFilmCC?.(target);
     rememberPosition(Number(time),Number(duration));sampleActivity(target,state,Number(time));
     if(state!==3){stallDismissed=false;if(panel?.dataset.mode==='stalled')hide()}
     if(stalled(state===3,!document.hidden,Date.now())){if(!stallDismissed)show('stalled',0);return}
@@ -396,7 +466,7 @@
    function connect(){
     if(!alive||ended||!media.isConnected)return;
     if(!window.YT?.Player){if(Date.now()-started<15000)wait=setTimeout(connect,250);return}
-    try{yt=new window.YT.Player(media.id,{events:{onReady:e=>{if(!alive||ended||!media.isConnected)return;if(nativeMobile)nativePlayers.set(media,e.target);clearInterval(poll);tick(e.target);if(ended)return;poll=setInterval(()=>tick(e.target),500);if(options.playOnReady){try{e.target.playVideo()}catch(_){}}},onStateChange:e=>{if(!alive||ended||!media.isConnected)return;if(e.data===1||e.data===2)activity();if(e.data===0)finish();else tick(e.target)},onPlaybackRateChange:activity,onPlaybackQualityChange:activity,onApiChange:()=>{if(phoneBrowser||screen.id==='screen')activity()},onError:()=>{if(alive&&media.isConnected)finish(true)}}})}catch(_){}
+    try{yt=new window.YT.Player(media.id,{events:{onReady:e=>{if(!alive||ended||!media.isConnected)return;if(nativeMobile)nativePlayers.set(media,e.target);clearInterval(poll);tick(e.target);if(ended)return;poll=setInterval(()=>tick(e.target),500);if(options.playOnReady){try{e.target.playVideo()}catch(_){}}},onStateChange:e=>{if(!alive||ended||!media.isConnected)return;if(e.data===1||e.data===2)activity();if(e.data===0)finish();else tick(e.target)},onPlaybackRateChange:activity,onPlaybackQualityChange:activity,onApiChange:()=>{syncFilmCC?.(yt);if(phoneBrowser||screen.id==='screen')activity()},onError:()=>{if(alive&&media.isConnected)finish(true)}}})}catch(_){}
    }connect();
   }
   fullSync(screen);
