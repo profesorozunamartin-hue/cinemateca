@@ -1326,12 +1326,12 @@ function mountBatmanTrial(screen,frame,m){
  for(const type of events)screen.addEventListener(type,wake,true);
  layer.oncontextmenu=e=>e.preventDefault();
  if(window.CineMATEContinuity?.okTrialReady){
-  let position=0,duration=0,volume=100,muted=false,state=2,attached=false,started=false;
+  let position=0,duration=0,volume=100,muted=false,state=2,attached=false,started=false,holdPause=false;
   const send=(action,data={})=>frame.contentWindow?.postMessage({action,...data},'https://ok.ru');
   const remote={
    getCurrentTime:()=>position,getDuration:()=>duration,getPlayerState:()=>state,
    getVolume:()=>volume,isMuted:()=>muted,
-   playVideo:()=>send('play'),pauseVideo:()=>send('pause'),
+   playVideo:()=>{holdPause=false;send('play')},pauseVideo:()=>{holdPause=true;send('pause')},
    mute:()=>send('mute'),unMute:()=>send('unmute'),
    setVolume:v=>send('volume',{volume:v/100}),
    seekTo:time=>send('seek',{time}),destroy:cleanup
@@ -1340,9 +1340,9 @@ function mountBatmanTrial(screen,frame,m){
   function receive(e){
    if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow||!frame.isConnected)return;
    const d=e.data;if(!d||typeof d!=='object')return;
-   if(['started','resumed','playing'].includes(d.event)){state=1;started=true}
-   if(d.event==='paused')state=2;
-   if(d.event==='ended'){state=2;position=duration}
+   if(['started','resumed','playing'].includes(d.event)){if(!holdPause)state=1;started=true}
+   if(d.event==='paused'){state=2;if(attached)holdPause=true}
+   if(d.event==='ended'){state=2;holdPause=true;position=duration}
    if(d.event==='mute')muted=true;
    if(d.event==='unmute')muted=false;
    if(d.event==='volumechange'){
