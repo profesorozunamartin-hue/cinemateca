@@ -96,11 +96,18 @@
  window.addEventListener('pagehide',()=>{if(mobileScreen)unlockOrientation(mobileScreen)});
  }
  function nativeFull(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+ // Desktop pilot: window-filling playback is the base view, not a history step.
+ function windowFilm(screen){return !!screen.querySelector(':scope > iframe[data-cm-window-film]')}
  function expanded(screen){return nativeFull()===screen||screen.classList.contains('cm-pilot-theater')}
  function fullSync(screen){
   const f=full.get(screen);if(!f)return;
   const on=expanded(screen),changed=screen.classList.contains('cm-pilot-expanded')!==on;screen.classList.toggle('cm-pilot-expanded',on);if(changed)screen.dispatchEvent(new CustomEvent('cinemate:viewportchange',{bubbles:true}));
-  f.button.textContent=on?'Salir de pantalla completa':'⛶ Pantalla completa';f.button.setAttribute('aria-pressed',String(on));
+  const pilot=windowFilm(screen),real=nativeFull()===screen;
+  if(pilot&&f.real!==real){
+   f.real=real;
+   screen.dispatchEvent(new CustomEvent('cinemate:viewportchange',{bubbles:true}));
+  }
+  f.button.textContent=(pilot?real:on)?'Salir de pantalla completa':'⛶ Pantalla completa';f.button.setAttribute('aria-pressed',String(pilot?real:on));
   if(on&&!screen.contains(f.exit))screen.append(f.exit);if(!on)f.exit.remove();if(changed)mobileFullChanged(screen,on);else if(on&&nativeFull()===screen)requestLandscape(screen);
  }
  function theater(screen,on){if(!nativeMobile){if(on)window.CineMATEBack?.enter('theater',()=>theater(screen,false));else window.CineMATEBack?.leave('theater');}screen.classList.toggle('cm-pilot-theater',on);document.documentElement.classList.toggle('cm-continuity-theater-open',on);fullSync(screen)}
@@ -108,6 +115,14 @@
   const entry=full.get(screen);if(!entry||entry.pending||!screen.isConnected)return;
   entry.pending=true;
   try{
+  if(windowFilm(screen)){
+   try{
+    if(nativeFull()===screen)await (document.exitFullscreen||document.webkitExitFullscreen)?.call(document);
+    else await (screen.requestFullscreen||screen.webkitRequestFullscreen)?.call(screen);
+   }catch(_){/* Keep playing in the window if the browser declines. */}
+   if(full.get(screen)===entry)fullSync(screen);
+   return;
+  }
   if(expanded(screen)){
    if(nativeMobile){mobileBack(screen);return;}
    if(screen.classList.contains('cm-pilot-theater')){theater(screen,false);return}
@@ -123,7 +138,7 @@
   if(!f){
    const button=create('button','cm-pilot-fullscreen','⛶ Pantalla completa'),exit=create('button','cm-pilot-exit','⛶ Salir de pantalla completa');
    button.type=exit.type='button';button.onclick=exit.onclick=()=>toggleFull(screen);
-   const sync=()=>fullSync(screen),escape=e=>{if(e.key==='Escape'&&screen.classList.contains('cm-pilot-theater')){e.preventDefault();theater(screen,false)}};
+   const sync=()=>fullSync(screen),escape=e=>{if(e.key==='Escape'&&!windowFilm(screen)&&screen.classList.contains('cm-pilot-theater')){e.preventDefault();theater(screen,false)}};
    document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);document.addEventListener('keydown',escape);
    f={button,exit,sync,escape};full.set(screen,f);
   }
@@ -366,11 +381,14 @@
    const fullButton=create('button','cm-film-full');
    fullButton.type='button';
    function syncFullLabel(){
-    const label=expanded(screen)?'Salir de pantalla completa':'Pantalla completa';
+    const real=nativeFull()===screen;
+    fullButton.classList.toggle('cm-shrink',windowFilm(screen)&&real);
+    const label=(windowFilm(screen)?real:expanded(screen))?'Salir de pantalla completa':'Pantalla completa';
     fullButton.setAttribute('aria-label',label);fullButton.title=label;
    }
    syncFullLabel();
    fullButton.onclick=()=>{
+    if(windowFilm(screen))return toggleFull(screen);
     if(nativeFull()===screen&&screen.classList.contains('cm-pilot-theater'))theater(screen,false);
     return toggleFull(screen);
    };
@@ -379,6 +397,7 @@
    const paths={
     back:'<path d="M15 5l-7 7 7 7"/>',
     lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+    shrink:'<path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/>',
     full:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
     pause:'<path stroke-width="4" d="M8 5v14M16 5v14"/>',
     play:'<path fill="white" d="M6 4l13 8-13 8z"/>',
@@ -457,6 +476,7 @@
     #screen .cm-captain-mute{--glyph:${icon('sound')}}
     #screen .cm-captain-mute.is-silent{--glyph:${icon('silent')}}
     #screen .cm-film-full{--glyph:${icon('full')}}
+    #screen .cm-film-full.cm-shrink{--glyph:${icon('shrink')}}
     #screen .cm-film-lock{--glyph:${icon('lock')}}
     #screen .cm-film-back{--glyph:${icon('back')}}
     #screen:not(.cm-pilot-expanded) .cm-film-lock{display:none}
@@ -627,6 +647,9 @@ function bindVod(screen,frame){
  const continuation=window.CineMATEContinuity;
  // Keep the shared visibility timer and mobile lock, without the legacy banners.
  frame.dataset.cmWebFilm='1';
+ const pilot=!phoneBrowser&&screen.id==='screen'&&location.pathname.endsWith('--editorial-batman-begins-2005')&&
+  /^https:\/\/ok\.ru\/videoembed\/5300879559407(?:[?#]|$)/.test(frame.src);
+ if(pilot)frame.dataset.cmWindowFilm='1';
  const style=document.createElement('style');
  style.textContent=`
   :is(#screen,.collection-screen):has(>iframe[data-cm-web-film]) > :is(.cm-vod-brand,.cm-web-title,.cm-mobile-reveal){display:none!important}
@@ -646,9 +669,10 @@ function bindVod(screen,frame){
  };
  const clicked=e=>{
   if(!active()||!continuation?.expanded(screen)||!e.target.closest('.cm-film-full,.cm-pilot-exit,.cm-pilot-fullscreen'))return;
-  e.preventDefault();e.stopImmediatePropagation();exit();
+  e.preventDefault();e.stopImmediatePropagation();if(pilot)void toggleFull(screen);else exit();
  };
  const changed=()=>{
+  if(pilot)return;
   if(!continuation?.expanded(screen))queueMicrotask(()=>{if(!continuation?.expanded(screen))exit()});
  };
  const head=screen.closest('#player')||screen;
@@ -726,7 +750,13 @@ function sectionPlayback(screen,frame,release){
  const observer=new MutationObserver(check);observer.observe(screen,{childList:true});
  timer=setTimeout(check,6500);return true;
 }
- window.CineMATEContinuity={bindVod,attachOk,sectionPlayback,okTrialReady:true,prepare,attach,reset,expanded,enterDesktopFull(screen){if(phoneBrowser||!screen?.isConnected||expanded(screen))return;ensureFull(screen,screen.closest('#player')?.querySelector('.head')||screen.nextElementSibling);if(navigator.userActivation?.isActive)void toggleFull(screen);else theater(screen,true)},resolveList,prepareList,attachUntracked,ensureFull,ownFullscreen,mobileEnter,phoneBrowser,mobileBack,mobileExit,nativePlayer:media=>nativePlayers.get(media)};
+ window.CineMATEContinuity={bindVod,attachOk,sectionPlayback,okTrialReady:true,prepare,attach,reset,expanded,enterDesktopFull(screen){if(phoneBrowser||!screen?.isConnected||expanded(screen))return;ensureFull(screen,screen.closest('#player')?.querySelector('.head')||screen.nextElementSibling);if(windowFilm(screen)){
+  screen.classList.add('cm-pilot-theater');
+  document.documentElement.classList.add('cm-continuity-theater-open');
+  fullSync(screen);
+  if(navigator.userActivation?.isActive)void toggleFull(screen);
+  return;
+ }if(navigator.userActivation?.isActive)void toggleFull(screen);else theater(screen,true)},resolveList,prepareList,attachUntracked,ensureFull,ownFullscreen,mobileEnter,phoneBrowser,mobileBack,mobileExit,nativePlayer:media=>nativePlayers.get(media)};
 })();
 
 
