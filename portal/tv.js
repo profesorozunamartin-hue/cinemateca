@@ -41,6 +41,14 @@ async function enterPhoneTV(){
  finally{requestingTV=false}
 }
 function installTvGuard(){
+ const topBar=el('div','cm-tv-topbar');
+ topBar.setAttribute('aria-hidden','true');
+ const brand=el('span','cm-tv-wordmark');
+ const gold=el('b');gold.textContent='MATE';brand.append('Cine',gold);
+ const title=el('span','cm-tv-top-title');
+ title.id='cmTvTopTitle';
+ topBar.append(brand,title);
+ screen.append(topBar);
  // Check the mounted source again after a channel change or a provider fallback.
  const guardedFrame=frame=>{
   try{
@@ -114,7 +122,7 @@ function placeCentralControls(){
  if(guide.parentElement!==target)target.append(guide,expandButton);
 }
 function updateFriendsGraphics(){const branded=Boolean(selected.driveLoop);const active=branded&&power&&playing&&Boolean(centralTitle);const bug=$('friendsChannelBug'),watch=$('friendsNowPlaying');if(!bug||!watch)return;bug.hidden=!active;watch.hidden=!active;if(active){const img=bug.querySelector('img'),logo=selected.logo||'/'+selected.id+'-logo.svg';if(img&&img.getAttribute('src')!==logo)img.src=logo;if(img)img.alt=selected.name;$('friendsWatchTitle').textContent=centralTitle;}}
-function updateBar(){placeCentralControls();syncControls();updateFriendsGraphics();$('tvTitle').textContent=selected.name;$('tvMeta').textContent=[selected.country,selected.category,playing?'En reproducción':''].filter(Boolean).join(' · ');$('tvCoverTitle').textContent=selected.name;document.body.classList.toggle('central-selected',Boolean(selected.central));$('centralGuideToggle').hidden=!selected.central;if(!selected.central)$('centralGuide').hidden=true;if((selected.central||selected.driveLoop)&&centralTitle)$('tvMeta').textContent='Estás viendo: '+centralTitle;const bar=$('cmNowNext');if(bar){bar.hidden=!selected.central;$('cmNowTitle').textContent=centralTitle||'Sintonizando…';$('cmNextTitle').textContent=centralNext||'Consultando programación…';$('cmNextTime').textContent=centralNextTime?' · '+centralNextTime:'';if(!selected.central)$('cmDailyButton').setAttribute('aria-expanded','false')}}
+function updateBar(){placeCentralControls();syncControls();updateFriendsGraphics();$('tvTitle').textContent=selected.name;const topTitle=$('cmTvTopTitle');if(topTitle)topTitle.textContent=selected.name;$('tvMeta').textContent=[selected.country,selected.category,playing?'En reproducción':''].filter(Boolean).join(' · ');$('tvCoverTitle').textContent=selected.name;document.body.classList.toggle('central-selected',Boolean(selected.central));$('centralGuideToggle').hidden=!selected.central;if(!selected.central)$('centralGuide').hidden=true;if((selected.central||selected.driveLoop)&&centralTitle)$('tvMeta').textContent='Estás viendo: '+centralTitle;const bar=$('cmNowNext');if(bar){bar.hidden=!selected.central;$('cmNowTitle').textContent=centralTitle||'Sintonizando…';$('cmNextTitle').textContent=centralNext||'Consultando programación…';$('cmNextTime').textContent=centralNextTime?' · '+centralNextTime:'';if(!selected.central)$('cmDailyButton').setAttribute('aria-expanded','false')}}
 let metadataLoading=false;
 async function loadMetadata(){if(document.hidden||metadataLoading)return;metadataLoading=true;try{const r=await fetch('/tv-live.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)});if(r.ok){const l=await r.json();if(l?.channels&&typeof l.channels==='object')live=l.channels}}catch(_){}finally{metadataLoading=false}}
 loadMetadata();setInterval(loadMetadata,300000);
