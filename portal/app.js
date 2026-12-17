@@ -62,7 +62,16 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
    n.addEventListener('load',()=>{
     if(started||!active())return;
     clearTimeout(readyTimer);
-    readyTimer=setTimeout(reveal,Math.max(1500,6500-(Date.now()-clickedAt)));
+    const allowManualPlay=()=>{
+     if(started||!active())return;
+     let buffering=false;
+     try{buffering=window.YT?.get?.(n.id)?.getPlayerState?.()===3}catch{}
+     if(buffering&&Date.now()-clickedAt<30000&&!screen.querySelector('.cm-next-episode')){
+      readyTimer=setTimeout(allowManualPlay,400);return;
+     }
+     reveal();
+    };
+    readyTimer=setTimeout(allowManualPlay,Math.max(1500,6500-(Date.now()-clickedAt)));
    },{once:true});
   }
   if(!direct)n.addEventListener(p.type==='iframe'?'load':'playing',reveal,{once:true});
@@ -1332,7 +1341,8 @@ function bindFullscreenFilm(screen,frame,continuation){
  style.textContent=`
   #screen:has(>iframe[data-cm-web-film]) > :is(.cm-vod-brand,.cm-web-title,.cm-mobile-reveal){display:none!important}
   #screen.cm-pilot-expanded:has(>iframe[data-cm-web-film]){padding-bottom:0!important}
-  #screen:has(>iframe[data-cm-web-film]) > .cm-pilot-exit{display:none!important}
+  #screen:has(>iframe[data-cm-web-film]):has(>.player-cover,>.cm-captain-controls) > .cm-pilot-exit{display:none!important}
+  #screen:has(>iframe[data-cm-web-film]):not(:has(>.player-cover,>.cm-captain-controls)) > .cm-pilot-exit{top:6px;bottom:auto;background:#141921}
   #screen:has(>iframe[data-cm-web-film]):has(>.player-cover) > :is(.cm-captain-header,.cm-captain-controls,.cm-captain-guard,.cm-desktop-share-cover){display:none!important}
  `;
  screen.append(style);
