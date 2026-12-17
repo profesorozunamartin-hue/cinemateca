@@ -1330,13 +1330,13 @@ function mountBatmanTrial(screen,frame,m){
   badge.style.cssText='position:absolute;left:10%;top:20%;z-index:40;max-width:80%;background:#141921;color:white;font:15px system-ui;padding:10px;pointer-events:auto';
   layer.append(badge);
   const out=document.createElement('output');badge.append(out);
-  let log=[],idx=0,clock,paused=false,start=false;
+  let log=[],idx=7,clock,paused=false,start=false;
   const note=v=>{log.push(v);out.textContent=log.slice(-18).join(' / ')};
   const listen=e=>{
    if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow)return;
    let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch{return}}
    if(!d?.event)return;
-   if(d.event==='timeupdate'){if(!start){start=true;note(typeof e.data+' '+d.time+' de '+d.duration)}return}
+   if(d.event==='timeupdate'){if(!start||d.duration>0&&start===true){start=d.duration>0?2:true;note(typeof e.data+' '+d.time+' de '+d.duration)}return}
    note(idx+' '+d.event+' '+[d.volume,d.muted,d.time].filter(x=>x!=null).join(' '));
    if(/pause/i.test(d.event)){paused=true;clearInterval(clock)}
   };
@@ -1347,7 +1347,16 @@ function mountBatmanTrial(screen,frame,m){
     frame.contentWindow.postMessage(i===18?cmd:i%2?JSON.stringify(obj):obj,'https://ok.ru');
   };
   const btn=(label,act)=>{let b=document.createElement('button');b.textContent=label;b.style.cssText='padding:10px;background:#345;color:white';b.onclick=act;badge.append(b)};
-  note('Prueba de pausa');
+  note('Prueba de volumen');
+  btn('Medir volumen',()=>{
+   let list=['volume','setvolume','volumechange','changeVolume','set_volume','set-volume','setVolume','adjustVolume','changevolume','volumeChange','setSoundVolume','sound'];
+   let j=0;clock=setInterval(()=>{
+    if(j>=list.length||!frame.isConnected){clearInterval(clock);return}
+    const action=list[j++];note(action);send(6,action,(30+j)/100);
+   },600)
+  });
+  btn('Restaurar',()=>{for(const a of ['volume','setvolume','volumechange','changeVolume','set_volume','set-volume','setVolume','adjustVolume','changevolume','volumeChange','setSoundVolume','sound'])send(6,a,.85)});
+  btn('Movimiento',()=>frame.contentWindow.postMessage({action:'seek',time:80,value:81,seconds:82,position:83,data:84},'https://ok.ru'));
   btn('Probar pausa',()=>{clearInterval(clock);idx=0;paused=false;clock=setInterval(()=>{if(!frame.isConnected||idx>=19||paused){clearInterval(clock);return}send(idx++,'pause');note('P'+idx)},450)});
   for(const cmd of ['play','resume','seek','seekTo','setVolume','mute','unmute','setMuted'])btn(cmd,()=>send(idx-1,cmd,cmd.startsWith('seek')?60:cmd==='setVolume'?0.4:undefined));
   const cleanup=new MutationObserver(()=>{if(!frame.isConnected){clearInterval(clock);window.removeEventListener('message',listen);cleanup.disconnect()}});cleanup.observe(screen,{childList:true});
