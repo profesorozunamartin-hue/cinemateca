@@ -1303,13 +1303,16 @@ function mountBatmanTrial(screen,frame,m){
  if(m.id!=='editorial-batman-begins-2005'||m.provider!=='okru'||m.channel||
     !/^https:\/\/ok\.ru\/videoembed\/5300879559407(?:\?|$)/.test(frame.src)||
     !new URLSearchParams(location.search).has('pruebaOK')||/CineMATE-Mobile\//.test(navigator.userAgent))return;
- // Keep the loading cover clear until it is removed, including its fade.
- const cover=screen.querySelector(':scope > .player-cover');
- if(cover){
-  const style=document.createElement('style');
-  style.textContent='#screen:has(> .player-cover) > :is(.cm-pilot-exit,.cm-vod-brand,.cm-web-title,.cm-mobile-reveal,.cm-captain-header,.cm-captain-controls,.cm-captain-guard){display:none!important}';
-  cover.append(style);
- }
+ // Keep the shared visibility timer and mobile lock, without the legacy banners.
+ frame.dataset.cmOkFilm='1';
+ const style=document.createElement('style');
+ style.textContent=`
+  #screen:has(>iframe[data-cm-ok-film]) > :is(.cm-vod-brand,.cm-web-title,.cm-mobile-reveal){display:none!important}
+  #screen.cm-pilot-expanded:has(>iframe[data-cm-ok-film]):has(>.player-cover,>.cm-captain-controls){padding-bottom:0!important}
+  #screen:has(>iframe[data-cm-ok-film]):has(>.player-cover,>.cm-captain-controls) > .cm-pilot-exit{display:none!important}
+  #screen:has(>iframe[data-cm-ok-film]):has(>.player-cover) > :is(.cm-captain-header,.cm-captain-controls,.cm-captain-guard){display:none!important}
+ `;
+ screen.append(style);
  if(window.CineMATEContinuity?.okTrialReady){
   let position=0,duration=0,volume=100,muted=false,state=2,attached=false,started=false,holdPause=false;
   const send=(action,data={})=>frame.contentWindow?.postMessage({action,...data},'https://ok.ru');
