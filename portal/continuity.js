@@ -154,9 +154,10 @@
  function recoveryClock(){let since=null;return (buffering,visible,now)=>{if(!buffering||!visible){since=null;return false}if(since===null)since=now;return now-since>=30000}}
  function attach(screen,media,options){
   reset(screen,true);css();
-  // Only the web movie catalog passes film metadata for prepared YouTube embeds.
-  const film=options.film;
-  const webFilmControls=!nativeMobile&&film&&screen.id==='screen'&&screen.closest('#player')&&
+  // The series pages set the current season and episode before attaching a resolved embed.
+  const episode=options.orderedQueue&&document.body.classList.contains('cm-title-series')&&document.getElementById('episodeGrid');
+  const metadata=options.film||(episode?{title:document.getElementById('watchTitle')?.textContent?.trim()||media.title}:null);
+  const webFilmControls=!nativeMobile&&metadata&&screen.id==='screen'&&screen.closest('#player')&&
    media.tagName==='IFRAME'&&/^https:\/\/www\.youtube\.com\/embed\/[\w-]{11}(?:[?#]|$)/.test(media.src);
   let filmGuard=null,filmHeader=null,filmToggle=null,filmControls=null,syncFilmProgress=null,syncFilmAudio=null,syncFilmCC=null;
   let disposeFilmBar=null;
@@ -405,12 +406,17 @@
    filmHeader=create('div','cm-captain-header');
    const wordmark=create('span','cm-film-wordmark','Cine');
    wordmark.append(create('span','','MATE'));
-   const heading=create('span','cm-film-heading',film.title);
-   const year=String(film.year||'').trim();
+   const heading=create('span','cm-film-heading',metadata.title);
+   const year=String(metadata.year||'').trim();
    if(year)heading.append(create('span','',' ('+year+')'));
    filmHeader.append(wordmark,heading);
    const style=create('style');
    style.textContent=`
+    .cm-title-series #screen:has(>.cm-captain-controls)>.cm-next-episode{
+     bottom:calc(var(--episode-bar-height,clamp(74px,22%,132px)) + 6px);z-index:17
+    }
+    @container (max-width:780px){.cm-title-series #screen>.cm-next-episode{--episode-bar-height:max(104px,calc(90px + env(safe-area-inset-bottom)))}}
+    @container (max-width:545px){.cm-title-series #screen>.cm-next-episode{--episode-bar-height:138px}}
     #screen:has(>.cm-captain-guard)>iframe{pointer-events:none!important}
     #screen:has(>.cm-captain-controls)>:is(.cm-web-title,.cm-vod-brand,.cm-desktop-share-cover,.cm-pilot-exit,.cm-mobile-reveal){display:none!important}
     #screen>.cm-captain-header{
