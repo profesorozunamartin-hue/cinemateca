@@ -11,6 +11,7 @@
  const nativeMobile=/\bCineMATE-Mobile\//.test(navigator.userAgent||'');
  const phoneBrowser=nativeMobile||isPhoneBrowser(navigator.userAgent||'',navigator.standalone===true||matchMedia('(display-mode: standalone)').matches);
  if(nativeMobile)document.documentElement.classList.add('cm-native-mobile');
+ let webPlayback=null;
  let mobileScreen=null,mobileHint=null,mobileReveal=null,orientationOwner=null,orientationPending=null;
  function removeMobileDock(){mobileReveal?.remove();mobileReveal=null}
  function syncMobileDock(screen){
@@ -35,7 +36,7 @@
   Promise.resolve().then(()=>{if(mobileScreen===screen&&nativeFull()===screen)return orientation.lock('landscape');throw Error('inactive')}).then(()=>{if(mobileScreen===screen&&nativeFull()===screen){orientationOwner=screen}else if(!orientationOwner&&!orientationPending){try{orientation.unlock?.()}catch(_){}}}).catch(()=>{}).finally(()=>{if(orientationPending===screen)orientationPending=null});
  }
  function mobileFullChanged(screen,on){if(!phoneBrowser||screen!==mobileScreen)return;if(on){if(nativeFull()===screen)requestLandscape(screen);syncMobileDock(screen)}else{unlockOrientation(screen);removeMobileDock()}}
- function mobileLeave(screen){if(!phoneBrowser||mobileScreen!==screen)return;unlockOrientation(screen);removeMobileDock();mobileHint?.remove();mobileHint=null;screen.classList.remove('cm-phone-browser-view');mobileScreen=null}
+ function mobileLeave(screen){if(!phoneBrowser||mobileScreen!==screen)return;unlockOrientation(screen);removeMobileDock();mobileHint?.remove();mobileHint=null;screen.classList.remove('cm-phone-browser-view');mobileScreen=null;webPlayback=null}
  function mobileEnter(screen){
   if(!phoneBrowser||!screen?.isConnected||screen.closest('[hidden]'))return;
   const fresh=mobileScreen!==screen;
@@ -51,8 +52,17 @@
    const button=create('button','','Pantalla completa');button.type='button';button.onclick=()=>{if(!expanded(screen))toggleFull(screen);else requestLandscape(screen)};
    hint.append(text,button);screen.append(hint);mobileHint=hint;
   }
-  if(expanded(screen)){syncMobileDock(screen);if(fresh)requestLandscape(screen);return}
-  if(fresh&&navigator.userActivation?.isActive===true)toggleFull(screen);
+  const item=screen.querySelector(':scope > iframe,:scope > video');
+  if(expanded(screen)){webPlayback=item;syncMobileDock(screen);if(fresh)requestLandscape(screen);return}
+  if(!item||/^https?:\/\/(?:drive|docs)\.google\.com\//i.test(item.src)){
+   if(fresh&&navigator.userActivation?.isActive===true)void toggleFull(screen);
+   return;
+  }
+  if(item!==webPlayback){
+   webPlayback=item;
+   if(navigator.userActivation?.isActive===true)void toggleFull(screen);
+   else theater(screen,true);
+  }
  }
  if(phoneBrowser){
   const style=create('style');style.textContent=
@@ -570,6 +580,62 @@
  const contacts=new Set();
  const mobile=Boolean(window.CineMATEContinuity?.phoneBrowser);
  const nativeMobile=document.documentElement.classList.contains('cm-native-mobile');
+ const webPhone=mobile&&!nativeMobile;
+ let shield=null,unlockTimer=0,locked=false;
+ if(webPhone){
+  const css=document.createElement('style');
+  css.textContent=`
+.cinema .cm-phone-browser-view.cm-pilot-expanded.cm-web-film{--cm-mobile-edge:0px;overflow:hidden!important}
+.cinema .cm-phone-browser-view.cm-pilot-expanded.cm-web-film>.cm-mobile-reveal{height:22px;width:38%;left:31%;right:auto}
+.cinema .cm-web-film.cm-pilot-expanded>.cm-mobile-rotate{top:calc(max(6px,env(safe-area-inset-top)) + 58px)}
+.cinema .cm-web-title,.cinema .cm-vod-brand .cm-web-lock,.cinema .cm-web-shield{display:none}
+.cinema .cm-phone-browser-view.cm-pilot-expanded.cm-web-film>.cm-web-title,
+.cinema .cm-phone-browser-view.cm-pilot-expanded.cm-web-film>.cm-vod-brand{
+ box-sizing:border-box;position:absolute;display:flex;align-items:center;gap:8px!important;
+ border:1px solid #d8ad52;border-radius:9px;background:linear-gradient(115deg,#10171e,#0a2535 58%,#10171e);
+ color:#fff;box-shadow:inset 0 1px 8px #82a5b426;transform:none!important;
+ width:max-content!important;max-width:calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right))!important;
+ padding:3px 9px!important;z-index:15;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+.cinema .cm-web-film.cm-pilot-expanded>.cm-web-title{top:max(6px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));height:clamp(42px,13dvh,50px)}
+.cinema .cm-web-film.cm-pilot-expanded>.cm-web-title img{width:28px;height:28px;object-fit:contain}
+.cinema .cm-web-title strong{font:bold 18px Georgia,serif}
+.cinema .cm-web-title b{color:#dfbd7d}
+.cinema .cm-web-title span{font:600 14px system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cinema .cm-phone-browser-view.cm-pilot-expanded.cm-web-film>.cm-vod-brand{height:clamp(48px,13.5dvh,54px)!important;bottom:max(6px,env(safe-area-inset-bottom))!important}
+.cinema .cm-phone-browser-view.cm-pilot-expanded.cm-web-film>.is-visible:is(.cm-vod-brand,.cm-web-title){opacity:1;visibility:visible}
+.cinema .cm-phone-browser-view.cm-pilot-expanded.cm-web-film>.cm-vod-brand .cm-web-lock{display:grid;width:40px;height:40px}
+.cinema .cm-phone-browser-view.cm-pilot-expanded.cm-web-film>.cm-vod-brand .cm-vod-brand-message{display:block;font-size:13px!important}
+@media(max-width:480px){.cinema .cm-web-film.cm-pilot-expanded>.cm-vod-brand .cm-vod-brand-message,.cinema .cm-web-film.cm-pilot-expanded>.cm-vod-brand .cm-vod-brand-divider{display:none!important}}
+.cinema .cm-phone-browser-view.cm-web-film.cm-pilot-expanded>.cm-web-shield:not([hidden]){display:block;position:absolute;inset:0;z-index:50;touch-action:none;user-select:none;background:transparent}
+.cinema .cm-web-shield button{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #d8ad52;background:#0a2535;color:white;font:600 15px system-ui}
+.cinema .cm-web-shield button[hidden]{display:none!important}`;
+  document.head.append(css);
+ }
+ function releaseLock(){
+  clearTimeout(unlockTimer);locked=false;
+  if(shield)shield.hidden=true;
+  if(media)media.inert=false;
+ }
+ function installFilmControls(){
+  screen.classList.add('cm-web-film');
+  topBanner=document.createElement('div');topBanner.className='cm-web-title';
+  const name=document.createElement('strong');name.innerHTML='Cine<b>MATE</b>';
+  const title=document.createElement('span');
+  title.textContent='Estás viendo: '+(screen.closest('#player')?.querySelector('#watchTitle')?.textContent.trim()||media.title||document.title);
+  topBanner.append(banner.querySelector('img').cloneNode(),name,title);
+  const lock=document.createElement('button');lock.type='button';lock.className='cm-web-lock';
+  lock.setAttribute('aria-label','Bloquear reproducción');
+  lock.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>';
+  banner.querySelector('.cm-mobile-nav-actions').prepend(lock);
+  shield=document.createElement('div');shield.className='cm-web-shield';shield.hidden=true;
+  const unlock=document.createElement('button');unlock.type='button';unlock.textContent='Desbloquear';
+  const reveal=()=>{clearTimeout(unlockTimer);unlock.hidden=false;unlockTimer=setTimeout(()=>{unlock.hidden=true},6000)};
+  shield.append(unlock);screen.append(topBanner,shield);
+  lock.onclick=e=>{e.stopPropagation();locked=true;hide();media.inert=true;shield.hidden=false;reveal()};
+  shield.onclick=e=>{e.stopPropagation();reveal()};
+  shield.oncontextmenu=e=>e.preventDefault();
+  unlock.onclick=e=>{e.stopPropagation();releaseLock();show()};
+ }
  let activationFrame=0,activationSeen=false,deliveryState=null;
  function browserActive(){return media?.tagName==='IFRAME'&&media.isConnected&&!document.hidden&&navigator.userActivation?.isActive===true}
  function desktopMovie(){return !mobile&&screen?.id==='screen'&&Boolean(screen.closest('#player'))}
@@ -587,12 +653,13 @@
  function hide(){clearTimeout(timer);timer=0;visibleUntil=0;banner?.classList.remove('is-visible');topBanner?.classList.remove('is-visible');if(settings)settings.hidden=true}
  function expire(){timer=0;if((mobile&&screen?.isConnected&&!document.hidden&&(contacts.size||(!nativeMobile&&browserActive())))||focusedMovieActivation()){timer=setTimeout(expire,100);return}const remaining=visibleUntil-Date.now();if(remaining>0){timer=setTimeout(expire,remaining);return}hide()}
  function show(){
+  if(locked)return;
   if(!screen?.isConnected||!media?.isConnected||!banner?.isConnected||screen.closest('[hidden]')||document.hidden)return;
   if(covered())return;
   banner.classList.add('is-visible');topBanner?.classList.add('is-visible');updateNative?.();visibleUntil=Date.now()+6000;if(!timer)timer=setTimeout(expire,6000);
  }
  const mediaActivityEvents=['pointerenter','focus','play','pause','seeking','seeked','volumechange','ratechange',...(mobile?['pointerdown','pointerup','touchstart','touchend','click']:['mouseenter','pointerdown','pointerup','click','wheel'])];
- function detach(){clearInterval(nativeTimer);nativeTimer=0;updateNative=null;settings?.remove();settings=null;stopBrowserActivation();contacts.clear();hide();for(const event of mediaActivityEvents)media?.removeEventListener(event,show);screen?.removeEventListener('pointerenter',show);screen?.querySelector(':scope > .cm-desktop-share-cover')?.remove();banner?.remove();topBanner?.remove();topBanner=null;screen=media=banner=null;initialShown=false}
+ function detach(){if(shield){releaseLock();shield.remove();shield=null;screen?.classList.remove("cm-web-film")}clearInterval(nativeTimer);nativeTimer=0;updateNative=null;settings?.remove();settings=null;stopBrowserActivation();contacts.clear();hide();for(const event of mediaActivityEvents)media?.removeEventListener(event,show);screen?.removeEventListener('pointerenter',show);screen?.querySelector(':scope > .cm-desktop-share-cover')?.remove();banner?.remove();topBanner?.remove();topBanner=null;screen=media=banner=null;initialShown=false}
  function provider(m){try{return m.tagName==='IFRAME'&&['www.youtube.com','www.youtube-nocookie.com','youtube.com'].includes(new URL(m.src).hostname)?'youtube':'other'}catch(_){return 'other'}}
  function sync(){
   queued=false;
@@ -655,6 +722,7 @@
    if(native)m.controls=false;
    updateNative();nativeTimer=setInterval(()=>{if(banner?.classList.contains('is-visible'))updateNative?.()},300);
   }
+  if(webPhone&&(media.tagName==="IFRAME"||media.tagName==="VIDEO")&&!/^https?:\/\/(?:drive|docs)\.google\.com\//i.test(media.src))installFilmControls();
   screen.append(banner);
   screen.addEventListener('pointerenter',show,{passive:true});for(const event of mediaActivityEvents)media.addEventListener(event,show,{passive:true});initial();startBrowserActivation();
  }
@@ -721,7 +789,7 @@
  window.addEventListener('blur',()=>{if(mobile&&contacts.size){contacts.clear();show()}const focusedFrame=()=>{if(media?.tagName==='IFRAME'&&document.activeElement===media&&!document.hidden){show();return true}return false};if(!focusedFrame()){queueMicrotask(()=>{if(!focusedFrame())requestAnimationFrame(focusedFrame)})}});
  window.addEventListener('focus',()=>{if(desktopMovie()&&document.activeElement===media)show()},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){contacts.clear();activationSeen=false;hide()}else sampleBrowserActivation()});
- document.addEventListener('cinemate:viewportchange',e=>{if(e.target===screen)show()});
+ document.addEventListener('cinemate:viewportchange',e=>{if(e.target!==screen)return;if(locked&&!screen.classList.contains('cm-pilot-expanded'))releaseLock();show()});
  function viewportChange(){if(screen)show()}
  document.addEventListener('fullscreenchange',viewportChange);
  document.addEventListener('webkitfullscreenchange',viewportChange);
