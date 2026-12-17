@@ -167,7 +167,12 @@
    media.removeAttribute('tabindex');
   }
   function guardPlayingFilm(){
-   if(filmGuard||media.parentNode!==screen)return;
+   if(media.parentNode!==screen)return;
+   if(filmGuard){
+    if(filmGuard.parentNode!==screen)screen.append(filmGuard);
+    if(filmToggle.parentNode!==screen)screen.append(filmToggle);
+    return;
+   }
    filmGuard=create('div','cm-captain-guard');
    filmGuard.setAttribute('aria-hidden','true');
    filmGuard.style.cssText='position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(8,19,24,.035),transparent 22%,transparent 76%,rgba(8,19,24,.09));touch-action:none;user-select:none;pointer-events:auto';
@@ -182,7 +187,7 @@
    filmToggle.type='button';
    filmToggle.style.cssText='position:absolute;z-index:4;left:50%;top:66%;transform:translate(-50%,-50%);padding:10px 20px;min-height:46px;background:#151a23;color:white;border:1px solid #fff;border-radius:8px;font:600 16px system-ui;touch-action:manipulation';
    const style=create('style');
-   style.textContent='#screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-toggle:not(.paused):not(:focus-visible){opacity:0;pointer-events:none}#screen:has(>.cm-web-shield:not([hidden]))>.cm-captain-toggle{visibility:hidden}';
+   style.textContent='#screen:has(>.cm-captain-guard)>iframe{pointer-events:none!important}#screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-toggle:not(.paused):not(:focus-visible){opacity:0;pointer-events:none}#screen:has(>.cm-web-shield:not([hidden]))>.cm-captain-toggle{visibility:hidden}';
    filmGuard.append(style);
    filmToggle.onclick=e=>{
     e.stopPropagation();
@@ -243,14 +248,15 @@
    try{
     const state=media.tagName==='VIDEO'?(media.ended?0:media.paused?2:nativeBuffering?3:1):target.getPlayerState();
     if(captainPilot){
-     if(state===1||state===2){
-      guardPlayingFilm();
+     // Keep one guard throughout playback, including buffering and transient player resets.
+     if(state===1||filmGuard)guardPlayingFilm();
+     if(filmToggle&&(state===1||state===2)){
       const label=state===2?'Reproducir':'Pausar';
-      if(filmToggle&&filmToggle.textContent!==label){
+      if(filmToggle.textContent!==label){
        filmToggle.textContent=label;
        filmToggle.classList.toggle('paused',state===2);
       }
-     }else if(state!==3)removeFilmGuard();
+     }
     }
     if(state===0){finish();return}
     const duration=media.tagName==='VIDEO'?media.duration:target.getDuration(),time=media.tagName==='VIDEO'?media.currentTime:target.getCurrentTime(),remaining=Number(duration)-Number(time);
