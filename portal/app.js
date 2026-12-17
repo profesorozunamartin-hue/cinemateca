@@ -1333,7 +1333,7 @@ function mountBatmanTrial(screen,frame,m){
    getVolume:()=>volume,isMuted:()=>muted,
    playVideo:()=>{holdPause=false;send('play')},pauseVideo:()=>{holdPause=true;send('pause')},
    mute:()=>send('mute'),unMute:()=>send('unmute'),
-   setVolume:v=>send('volume',{volume:v/100}),
+   setVolume:v=>{const value=v/100;send('volume',{volume:value,value,data:value,argument:value,args:[value],position:value,seconds:value,time:value})},
    seekTo:time=>send('seek',{time}),destroy:cleanup
   };
   function cleanup(){window.removeEventListener('message',receive);watch.disconnect()}
