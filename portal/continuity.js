@@ -158,11 +158,12 @@
   const captainPilot=!nativeMobile&&screen.id==='screen'&&screen.closest('#player')&&
    media.title==='Capitán de mar y guerra'&&media.tagName==='IFRAME'&&
    new URL(media.src).pathname==='/embed/yBooF6DceeA';
-  let filmGuard=null,filmToggle=null,filmControls=null,syncFilmProgress=null,syncFilmAudio=null,syncFilmCC=null;
+  let filmGuard=null,filmHeader=null,filmToggle=null,filmControls=null,syncFilmProgress=null,syncFilmAudio=null,syncFilmCC=null;
   let disposeFilmBar=null;
   function removeFilmGuard(){
    disposeFilmBar?.();disposeFilmBar=null;
    if(!filmGuard)return;
+   filmHeader?.remove();filmHeader=null;
    filmGuard.remove();filmGuard=null;
    filmControls?.remove();filmControls=filmToggle=syncFilmProgress=syncFilmAudio=syncFilmCC=null;
    media.style.removeProperty('pointer-events');
@@ -172,6 +173,7 @@
    if(media.parentNode!==screen)return;
    if(filmGuard){
     if(filmGuard.parentNode!==screen)screen.append(filmGuard);
+    if(filmHeader.parentNode!==screen)screen.append(filmHeader);
     if(filmControls.parentNode!==screen)screen.append(filmControls);
     return;
    }
@@ -400,10 +402,26 @@
     filmControls.append(lock,back);
    }
    filmControls.append(fullButton,notice);
+   filmHeader=create('div','cm-captain-header');
+   const wordmark=create('span','cm-film-wordmark','Cine');
+   wordmark.append(create('span','','MATE'));
+   const heading=create('span','cm-film-heading',media.title);
+   heading.append(create('span','',' (2003)'));
+   filmHeader.append(wordmark,heading);
    const style=create('style');
    style.textContent=`
     #screen:has(>.cm-captain-guard)>iframe{pointer-events:none!important}
-    #screen:has(>.cm-captain-controls)>:is(.cm-vod-brand,.cm-desktop-share-cover,.cm-pilot-exit,.cm-mobile-reveal){display:none!important}
+    #screen:has(>.cm-captain-controls)>:is(.cm-web-title,.cm-vod-brand,.cm-desktop-share-cover,.cm-pilot-exit,.cm-mobile-reveal){display:none!important}
+    #screen>.cm-captain-header{
+     position:absolute;inset:0 0 auto;z-index:16;display:flex;align-items:center;box-sizing:border-box;
+     height:calc(clamp(52px,12.2%,94px) + env(safe-area-inset-top));pointer-events:none;user-select:none;
+     padding:env(safe-area-inset-top) max(2.8cqw,env(safe-area-inset-right)) 0 max(2.8cqw,env(safe-area-inset-left));
+     background:#141921;border-bottom:1px solid #383e48;color:#f5f6fa;text-align:left;
+    }
+    #screen .cm-film-wordmark{flex:none;font:700 clamp(17px,2.78cqw,40px)/1.15 Georgia,serif;border-right:2px solid #e8c778;padding-right:1.8cqw;margin-right:1.8cqw}
+    #screen .cm-film-wordmark span{color:#e8c778}
+    #screen .cm-film-heading{font:700 clamp(13px,2.04cqw,29px)/1.2 system-ui,sans-serif;text-wrap:balance}
+    #screen .cm-film-heading span{font-weight:400;color:#bec0c6;white-space:nowrap}
     #screen>.cm-captain-controls{
      --key:clamp(44px,5.3cqw,62px);--gap:clamp(6px,1.55cqw,26px);--gold:#e8c778;
      position:absolute;inset:auto 0 0;z-index:16;box-sizing:border-box;width:100%;
@@ -465,8 +483,8 @@
      #screen .cm-film-mate{width:var(--key);height:var(--key)}
     }
     @container (max-width:330px){#screen .cm-film-mate{display:none}}
-    #screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-controls:not(:has(:focus-visible,:active)){opacity:0;pointer-events:none}
-    #screen:has(>.cm-web-shield:not([hidden]))>.cm-captain-controls{visibility:hidden}`;
+    #screen:not(:has(>.cm-vod-brand.is-visible,>.cm-captain-controls :is(:focus-visible,:active)))>:is(.cm-captain-controls,.cm-captain-header){opacity:0;pointer-events:none}
+    #screen:has(>.cm-web-shield:not([hidden]))>:is(.cm-captain-controls,.cm-captain-header){visibility:hidden}`;
    filmGuard.append(style);
    filmToggle.onclick=e=>{
     e.stopPropagation();
@@ -475,7 +493,7 @@
     if(current===1)yt.pauseVideo();
     else if(current===2)yt.playVideo();
    };
-   screen.append(filmGuard,filmControls);activity();
+   screen.append(filmGuard,filmHeader,filmControls);activity();
   }
   let alive=true,ended=false,dismissed=false,panel=null,status=null,chosen=null,poll=null,wait=null,yt=null,observer=null;
   let position=0,stallDismissed=false,nativeBuffering=false;const stalled=recoveryClock();
