@@ -15,7 +15,7 @@ const nativeMobile=/CineMATE-Mobile\//.test(navigator.userAgent);
 function installMobileTvGuard(){
  const mobileWeb=matchMedia('(pointer:coarse) and (max-width:1100px)');
  const youtubeFrame=frame=>{try{return /^(?:www\.)?youtube(?:-nocookie)?\.com$/.test(new URL(frame.src,location.href).hostname)}catch(_){return false}};
- const pilot=()=>!nativeMobile&&mobileWeb.matches&&(['cm-music','cm-classics'].includes(selected.id)||Array.from(media.querySelectorAll('iframe')).some(frame=>{if(youtubeFrame(frame))return true;if(frame!==centralFrame)return false;try{return !!frame.contentDocument?.querySelector('.youtube-source')}catch(_){return false}}));
+ const pilot=()=>!nativeMobile&&mobileWeb.matches&&(['cm-music','cm-classics','iron-man-anime'].includes(selected.id)||Array.from(media.querySelectorAll('iframe')).some(frame=>{if(youtubeFrame(frame))return true;if(frame!==centralFrame)return false;try{return !!frame.contentDocument?.querySelector('.youtube-source')}catch(_){return false}}));
  let centralObserver=null,observedCentral=null;
  function watchCentral(){if(observedCentral===centralFrame)return;centralObserver?.disconnect();observedCentral=centralFrame;if(!centralFrame)return;const frame=centralFrame;const attach=()=>{if(frame!==centralFrame)return;centralObserver?.disconnect();try{const doc=frame.contentDocument;if(doc?.documentElement){centralObserver=new MutationObserver(sync);centralObserver.observe(doc.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','src']})}}catch(_){}sync()};frame.addEventListener('load',attach);}
  const style=el('style');style.id='cm-tv-page-guard-style';
