@@ -158,11 +158,11 @@
   const captainPilot=!nativeMobile&&screen.id==='screen'&&screen.closest('#player')&&
    media.title==='Capitán de mar y guerra'&&media.tagName==='IFRAME'&&
    new URL(media.src).pathname==='/embed/yBooF6DceeA';
-  let filmGuard=null,filmToggle=null;
+  let filmGuard=null,filmToggle=null,filmControls=null;
   function removeFilmGuard(){
    if(!filmGuard)return;
    filmGuard.remove();filmGuard=null;
-   filmToggle?.remove();filmToggle=null;
+   filmControls?.remove();filmControls=filmToggle=null;
    media.style.removeProperty('pointer-events');
    media.removeAttribute('tabindex');
   }
@@ -170,7 +170,7 @@
    if(media.parentNode!==screen)return;
    if(filmGuard){
     if(filmGuard.parentNode!==screen)screen.append(filmGuard);
-    if(filmToggle.parentNode!==screen)screen.append(filmToggle);
+    if(filmControls.parentNode!==screen)screen.append(filmControls);
     return;
    }
    filmGuard=create('div','cm-captain-guard');
@@ -185,9 +185,31 @@
    for(const event of ['click','dblclick','contextmenu'])filmGuard.addEventListener(event,e=>{e.preventDefault();e.stopPropagation()});
    filmToggle=create('button','cm-captain-toggle','Pausar');
    filmToggle.type='button';
-   filmToggle.style.cssText='position:absolute;z-index:4;left:50%;top:66%;transform:translate(-50%,-50%);padding:10px 20px;min-height:46px;background:#151a23;color:white;border:1px solid #fff;border-radius:8px;font:600 16px system-ui;touch-action:manipulation';
+   filmControls=create('div','cm-captain-controls');
+   filmControls.setAttribute('role','group');
+   filmControls.setAttribute('aria-label','Controles de reproducción');
+   function skipButton(delta){
+    const button=create('button','cm-captain-skip',delta<0?'−10 s':'+10 s');
+    button.type='button';
+    button.setAttribute('aria-label',delta<0?'Retroceder 10 segundos':'Avanzar 10 segundos');
+    button.onclick=e=>{
+     e.stopPropagation();
+     if(!alive||ended||!yt)return;
+     const state=yt.getPlayerState(),time=yt.getCurrentTime(),duration=yt.getDuration();
+     if(![1,2,3].includes(state)||!Number.isFinite(time)||!Number.isFinite(duration)||duration<=0)return;
+     yt.seekTo(Math.max(0,Math.min(duration,time+delta)),true);
+     activity();
+    };
+    return button;
+   }
+   filmControls.append(skipButton(-10),filmToggle,skipButton(10));
    const style=create('style');
-   style.textContent='#screen:has(>.cm-captain-guard)>iframe{pointer-events:none!important}#screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-toggle:not(.paused):not(:focus-visible){opacity:0;pointer-events:none}#screen:has(>.cm-web-shield:not([hidden]))>.cm-captain-toggle{visibility:hidden}';
+   style.textContent=`
+    #screen:has(>.cm-captain-guard)>iframe{pointer-events:none!important}
+    #screen>.cm-captain-controls{position:absolute;z-index:4;left:50%;top:66%;transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:6px;width:min(300px,96%)}
+    #screen>.cm-captain-controls>button{padding:8px 2px;min-width:0;min-height:46px;background:#151a23;color:white;border:1px solid #fff;border-radius:8px;font:600 clamp(13px,4vw,16px) system-ui;touch-action:manipulation}
+    #screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-controls:not(:has(.paused,:focus-visible)){opacity:0;pointer-events:none}
+    #screen:has(>.cm-web-shield:not([hidden]))>.cm-captain-controls{visibility:hidden}`;
    filmGuard.append(style);
    filmToggle.onclick=e=>{
     e.stopPropagation();
@@ -196,7 +218,7 @@
     if(current===1)yt.pauseVideo();
     else if(current===2)yt.playVideo();
    };
-   screen.append(filmGuard,filmToggle);
+   screen.append(filmGuard,filmControls);
   }
   let alive=true,ended=false,dismissed=false,panel=null,status=null,chosen=null,poll=null,wait=null,yt=null,observer=null;
   let position=0,stallDismissed=false,nativeBuffering=false;const stalled=recoveryClock();
