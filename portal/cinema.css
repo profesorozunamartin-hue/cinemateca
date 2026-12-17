@@ -524,3 +524,36 @@
 /* Conservar el desplazamiento de la página sin mostrar la barra lateral. */
 html,body.cinema{scrollbar-width:none}
 html::-webkit-scrollbar,body.cinema::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* CineMATE Fade. La luz se conserva arriba y el texto queda sobre el fondo. */
+body.cinema{
+  --cm-fade:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.54) 23%,rgba(0,0,0,.16) 51%,transparent 78%);
+  --cm-fade-card:linear-gradient(to top,rgba(0,0,0,.38),rgba(0,0,0,.88) 22%,#000 46%);
+}
+.cinema :is(.hero-slide,.series-hero,.collection-intro,.cm-detail-intro)::after{
+  z-index:-2;
+}
+.cinema :is(.hero-slide,.series-hero,.collection-intro,.cm-detail-intro,.tv-cover)::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--cm-fade);
+  pointer-events:none;
+}
+.cinema .tv-cover{isolation:isolate}
+.cinema #screen .player-cover:not(.player-cover-transition,.cm-episode-mask)::before{
+  background:var(--cm-fade),linear-gradient(to bottom,#08090bab,transparent 55%);
+  pointer-events:none;
+}
+/* En las miniaturas se atenúa solo la imagen. */
+.cinema :is(.poster>img,.episode-art>img,.game-cover-art,.collection-episode-thumb,.cm-title-related-art img){
+  -webkit-mask-image:var(--cm-fade-card);
+  mask-image:var(--cm-fade-card);
+}
+.cinema :is(.poster:has(>img),.episode-art:has(>img),.collection-episode-art.has-thumb,.cm-title-related-art:has(img)){
+  background-color:#060709;
+  background-image:none;
+}
+.cinema .game-library #grid .game-poster:has(.cm-game-art-ready) .game-cover-fallback{visibility:hidden}
+.cinema .game-library #grid .game-poster:has(.cm-game-art-ready){background:#060709}
