@@ -158,11 +158,11 @@
   const captainPilot=!nativeMobile&&screen.id==='screen'&&screen.closest('#player')&&
    media.title==='Capitán de mar y guerra'&&media.tagName==='IFRAME'&&
    new URL(media.src).pathname==='/embed/yBooF6DceeA';
-  let filmGuard=null,filmToggle=null,filmControls=null,syncFilmProgress=null;
+  let filmGuard=null,filmToggle=null,filmControls=null,syncFilmProgress=null,syncFilmAudio=null;
   function removeFilmGuard(){
    if(!filmGuard)return;
    filmGuard.remove();filmGuard=null;
-   filmControls?.remove();filmControls=filmToggle=syncFilmProgress=null;
+   filmControls?.remove();filmControls=filmToggle=syncFilmProgress=syncFilmAudio=null;
    media.style.removeProperty('pointer-events');
    media.removeAttribute('tabindex');
   }
@@ -236,12 +236,67 @@
    };
    slider.onkeydown=e=>e.stopPropagation();
    progress.append(elapsed,slider,total);
-   filmControls.append(skipButton(-10),filmToggle,skipButton(10),progress);
+   const audioRow=create('div','cm-captain-audio');
+   const mute=create('button','cm-captain-mute','Silenciar');
+   const volume=create('input','cm-captain-volume'),level=create('span','','');
+   mute.type='button';
+   volume.type='range';volume.min='0';volume.max='100';volume.step='1';
+   volume.setAttribute('aria-label','Volumen');
+   let lastAudible=50,adjusting=false,readAfter=0;
+   function displayAudio(value,silent){
+    if(value>0)lastAudible=value;
+    const shown=silent?0:value;
+    const label=shown?'Silenciar':'Activar sonido';
+    if(mute.textContent!==label)mute.textContent=label;
+    if(volume.valueAsNumber!==shown)volume.value=String(shown);
+    const percent=shown+'%';
+    if(level.textContent!==percent){
+     level.textContent=percent;
+     volume.setAttribute('aria-valuetext',percent);
+    }
+   }
+   syncFilmAudio=player=>{
+    if(adjusting||Date.now()<readAfter)return;
+    try{
+     const value=player.getVolume();
+     if(Number.isFinite(value))displayAudio(Math.round(value),player.isMuted());
+    }catch(_){}
+   };
+   mute.onclick=e=>{
+    e.stopPropagation();
+    if(!alive||ended||!yt)return;
+    if(volume.valueAsNumber>0){
+     yt.mute();displayAudio(volume.valueAsNumber,true);
+    }else{
+     yt.setVolume(lastAudible);yt.unMute();displayAudio(lastAudible,false);
+    }
+    readAfter=Date.now()+600;activity();
+   };
+   volume.onpointerdown=()=>{adjusting=true;activity()};
+   volume.onpointerup=volume.onpointercancel=volume.onblur=()=>{adjusting=false};
+   volume.onkeydown=e=>e.stopPropagation();
+   volume.oninput=()=>{
+    if(!alive||ended||!yt)return;
+    const value=volume.valueAsNumber;
+    if(value===0)yt.mute();
+    else{
+     yt.setVolume(value);
+     if(yt.isMuted()||level.textContent==='0%')yt.unMute();
+    }
+    displayAudio(value,value===0);readAfter=Date.now()+600;activity();
+   };
+   audioRow.append(mute,volume,level);
+   filmControls.append(skipButton(-10),filmToggle,skipButton(10),progress,audioRow);
    const style=create('style');
    style.textContent=`
     #screen:has(>.cm-captain-guard)>iframe{pointer-events:none!important}
     #screen>.cm-captain-controls{position:absolute;z-index:4;left:50%;top:min(66%,calc(100% - 140px));transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:6px;width:min(300px,96%)}
     #screen>.cm-captain-controls>button{padding:8px 2px;min-width:0;min-height:46px;background:#151a23;color:white;border:1px solid #fff;border-radius:8px;font:600 clamp(13px,4vw,16px) system-ui;touch-action:manipulation}
+    #screen .cm-captain-audio{position:absolute;bottom:calc(100% + 6px);left:0;width:100%;display:flex;align-items:center;gap:8px;padding:0 8px 0 0;box-sizing:border-box;color:white;background:#151a23ed;border-radius:8px;font:600 13px system-ui;font-variant-numeric:tabular-nums}
+    #screen .cm-captain-mute{width:106px;min-height:44px;padding:0 4px;border:1px solid #fff;border-radius:8px;background:#151a23;color:white;font:600 13px system-ui;touch-action:manipulation}
+    #screen .cm-captain-volume{flex:1;min-width:0;height:44px;padding:0;margin:0;accent-color:#dfbd7d;cursor:pointer;touch-action:none}
+    #screen .cm-captain-audio span{min-width:5ch;text-align:right}
+    @media(orientation:landscape) and (min-height:310px) and (max-height:480px){#screen .cm-captain-audio{bottom:calc(100% + 18dvh)}}
     #screen .cm-captain-progress{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(640px,92vw);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;background:#151a23ed;color:white;font:600 13px system-ui;font-variant-numeric:tabular-nums}
     #screen .cm-captain-progress span{min-width:7ch;text-align:center}
     #screen .cm-captain-seek{flex:1;min-width:0;height:44px;margin:0;padding:0;accent-color:#dfbd7d;touch-action:none;cursor:pointer}
@@ -320,6 +375,7 @@
     if(state===0){finish();return}
     const duration=media.tagName==='VIDEO'?media.duration:target.getDuration(),time=media.tagName==='VIDEO'?media.currentTime:target.getCurrentTime(),remaining=Number(duration)-Number(time);
     syncFilmProgress?.(time,duration);
+    syncFilmAudio?.(target);
     rememberPosition(Number(time),Number(duration));sampleActivity(target,state,Number(time));
     if(state!==3){stallDismissed=false;if(panel?.dataset.mode==='stalled')hide()}
     if(stalled(state===3,!document.hidden,Date.now())){if(!stallDismissed)show('stalled',0);return}
