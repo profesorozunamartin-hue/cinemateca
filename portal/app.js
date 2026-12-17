@@ -1326,9 +1326,17 @@ function mountBatmanTrial(screen,frame,m){
  for(const type of events)screen.addEventListener(type,wake,true);
  layer.oncontextmenu=e=>e.preventDefault();
  screen.append(layer);
+ // The fullscreen container can reserve a separate row below the iframe.
+ const align=()=>{
+  layer.style.inset='auto';
+  layer.style.top=frame.offsetTop+'px';layer.style.left=frame.offsetLeft+'px';
+  layer.style.width=frame.offsetWidth+'px';layer.style.height=frame.offsetHeight+'px';
+ };
+ const sizes=new ResizeObserver(align);
+ sizes.observe(frame);sizes.observe(screen);align();
  const observer=new MutationObserver(()=>{
   if(frame.parentNode===screen&&layer.parentNode===screen)return;
-  observer.disconnect();clearTimeout(timer);layer.remove();
+  sizes.disconnect();observer.disconnect();clearTimeout(timer);layer.remove();
   for(const type of events)screen.removeEventListener(type,wake,true);
  });
  observer.observe(screen,{childList:true});
