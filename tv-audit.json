@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T10:05:40.453200+00:00",
+  "checkedAt": "2026-12-17T16:37:44.739093+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -142,14 +142,14 @@
     {
       "id": "hiox-telefe",
       "name": "Telefe",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCHc3el42hXKKhjs_1vzWk9A: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-eltrece",
       "name": "eltrece",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-america",
@@ -196,8 +196,8 @@
     {
       "id": "hiox-senado",
       "name": "Senado TV",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-infobae",
@@ -233,7 +233,7 @@
       "id": "hiox-carajo",
       "name": "Carajo",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UC4mdhKZXjrKoq5aVG6juHEg: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-olga",
@@ -250,14 +250,14 @@
     {
       "id": "hiox-gelatina",
       "name": "Gelatina",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-vorterix",
       "name": "Vorterix",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCvCTWHCbBC0b9UIeLeNs8ug: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-urbana",
@@ -292,8 +292,8 @@
     {
       "id": "hiox-somos",
       "name": "Somos Radio AM 530",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCN3gx_z62nxCeFIkaK2HbrA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-radio-nacional",
@@ -358,8 +358,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-abc-tv-paraguay",
@@ -370,8 +370,8 @@
     {
       "id": "hiox-teleamazonas",
       "name": "Teleamazonas (Ecuador)",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCCwRtme3lumNRQXMO2EvCvw: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-vpitv",
