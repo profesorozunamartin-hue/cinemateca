@@ -158,10 +158,11 @@
   const captainPilot=!nativeMobile&&screen.id==='screen'&&screen.closest('#player')&&
    media.title==='Capitán de mar y guerra'&&media.tagName==='IFRAME'&&
    new URL(media.src).pathname==='/embed/yBooF6DceeA';
-  let filmGuard=null;
+  let filmGuard=null,filmToggle=null;
   function removeFilmGuard(){
    if(!filmGuard)return;
    filmGuard.remove();filmGuard=null;
+   filmToggle?.remove();filmToggle=null;
    media.style.removeProperty('pointer-events');
    media.removeAttribute('tabindex');
   }
@@ -177,7 +178,20 @@
     screen.dispatchEvent(new CustomEvent('cinemate:mobileactivity',{bubbles:true}));
    });
    for(const event of ['click','dblclick','contextmenu'])filmGuard.addEventListener(event,e=>{e.preventDefault();e.stopPropagation()});
-   screen.append(filmGuard);
+   filmToggle=create('button','cm-captain-toggle','Pausar');
+   filmToggle.type='button';
+   filmToggle.style.cssText='position:absolute;z-index:4;left:50%;top:66%;transform:translate(-50%,-50%);padding:10px 20px;min-height:46px;background:#151a23;color:white;border:1px solid #fff;border-radius:8px;font:600 16px system-ui;touch-action:manipulation';
+   const style=create('style');
+   style.textContent='#screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-toggle:not(.paused):not(:focus-visible){opacity:0;pointer-events:none}#screen:has(>.cm-web-shield:not([hidden]))>.cm-captain-toggle{visibility:hidden}';
+   filmGuard.append(style);
+   filmToggle.onclick=e=>{
+    e.stopPropagation();
+    if(!alive||ended||!yt)return;
+    const current=yt.getPlayerState();
+    if(current===1)yt.pauseVideo();
+    else if(current===2)yt.playVideo();
+   };
+   screen.append(filmGuard,filmToggle);
   }
   let alive=true,ended=false,dismissed=false,panel=null,status=null,chosen=null,poll=null,wait=null,yt=null,observer=null;
   let position=0,stallDismissed=false,nativeBuffering=false;const stalled=recoveryClock();
@@ -229,8 +243,14 @@
    try{
     const state=media.tagName==='VIDEO'?(media.ended?0:media.paused?2:nativeBuffering?3:1):target.getPlayerState();
     if(captainPilot){
-     if(state===1)guardPlayingFilm();
-     else if(state!==3)removeFilmGuard();
+     if(state===1||state===2){
+      guardPlayingFilm();
+      const label=state===2?'Reproducir':'Pausar';
+      if(filmToggle&&filmToggle.textContent!==label){
+       filmToggle.textContent=label;
+       filmToggle.classList.toggle('paused',state===2);
+      }
+     }else if(state!==3)removeFilmGuard();
     }
     if(state===0){finish();return}
     const duration=media.tagName==='VIDEO'?media.duration:target.getDuration(),time=media.tagName==='VIDEO'?media.currentTime:target.getCurrentTime(),remaining=Number(duration)-Number(time);
