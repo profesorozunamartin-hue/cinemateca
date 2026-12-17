@@ -14,7 +14,7 @@ const nativeMobile=/CineMATE-Mobile\//.test(navigator.userAgent);
    No change to desktop TV, the provider's media, or the station remote. */
 function installMobileTvGuard(){
  const mobileWeb=matchMedia('(pointer:coarse) and (max-width:1100px)');
- const pilot=()=>!nativeMobile&&mobileWeb.matches&&selected.id==='cm-music';
+ const pilot=()=>!nativeMobile&&mobileWeb.matches&&['cm-music','cm-classics'].includes(selected.id);
  const style=el('style');style.id='cm-tv-page-guard-style';
  style.textContent='body.cm-tv #tvScreen{isolation:isolate}body.cm-tv #tvScreen>.cm-tv-page-guard{position:absolute;inset:0;z-index:3;background:linear-gradient(to bottom,rgba(8,19,24,.035),transparent 22%,transparent 76%,rgba(8,19,24,.09));touch-action:none;user-select:none;pointer-events:auto}body.cm-tv #tvScreen>.cm-tv-page-guard[hidden]{display:none!important}body.cm-tv #tvScreen.cm-tv-guard-active>.cm-app-tv-mask{display:none!important}body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia iframe,body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia video{pointer-events:none!important}';
  document.head.append(style);
