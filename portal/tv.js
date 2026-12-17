@@ -15,14 +15,12 @@ const nativeMobile=/CineMATE-Mobile\//.test(navigator.userAgent);
 function installMobileTvGuard(){
  const mobileWeb=matchMedia('(pointer:coarse) and (max-width:1100px)');
  const youtubeFrame=frame=>{try{return /^(?:www\.)?youtube(?:-nocookie)?\.com$/.test(new URL(frame.src,location.href).hostname)}catch(_){return false}};
- const pilot=()=>!nativeMobile&&mobileWeb.matches&&(['cm-music','cm-classics','iron-man-anime'].includes(selected.id)||Array.from(media.querySelectorAll('iframe')).some(frame=>{if(youtubeFrame(frame))return true;if(frame!==centralFrame)return false;try{return !!frame.contentDocument?.querySelector('.youtube-source')}catch(_){return false}}));
- let centralObserver=null,observedCentral=null;
- function watchCentral(){if(observedCentral===centralFrame)return;centralObserver?.disconnect();observedCentral=centralFrame;if(!centralFrame)return;const frame=centralFrame;const attach=()=>{if(frame!==centralFrame)return;centralObserver?.disconnect();try{const doc=frame.contentDocument;if(doc?.documentElement){centralObserver=new MutationObserver(sync);centralObserver.observe(doc.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','src']})}}catch(_){}sync()};frame.addEventListener('load',attach);}
+ const mobileGuard=()=>!nativeMobile&&mobileWeb.matches&&(selected.central||['iron-man-anime','batman-serie-animada'].includes(selected.id)||Array.from(media.querySelectorAll('iframe')).some(youtubeFrame));
  const style=el('style');style.id='cm-tv-page-guard-style';
  style.textContent='body.cm-tv #tvScreen{isolation:isolate}body.cm-tv #tvScreen>.cm-tv-page-guard{position:absolute;inset:0;z-index:3;background:linear-gradient(to bottom,rgba(8,19,24,.035),transparent 22%,transparent 76%,rgba(8,19,24,.09));touch-action:none;user-select:none;pointer-events:auto}body.cm-tv #tvScreen>.cm-tv-page-guard[hidden]{display:none!important}body.cm-tv #tvScreen.cm-tv-guard-active>.cm-app-tv-mask{display:none!important}body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia iframe,body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia video{pointer-events:none!important}';
  document.head.append(style);
  const guard=el('div','cm-tv-page-guard');guard.hidden=true;guard.setAttribute('aria-hidden','true');screen.append(guard);
- const sync=()=>{watchCentral();const active=(nativeMobile||pilot())&&power&&!selected.driveLoop&&cover.hidden&&error.hidden&&!!media.querySelector('iframe,video');screen.classList.toggle('cm-tv-guard-active',active);guard.hidden=!active;if(active)for(const frame of media.querySelectorAll('iframe')){frame.tabIndex=-1;if(active&&document.activeElement===frame)frame.blur()}};
+ const sync=()=>{const active=(nativeMobile||mobileGuard())&&power&&!selected.driveLoop&&cover.hidden&&error.hidden&&!!media.querySelector('iframe,video');screen.classList.toggle('cm-tv-guard-active',active);guard.hidden=!active;if(active)for(const frame of media.querySelectorAll('iframe')){frame.tabIndex=-1;if(active&&document.activeElement===frame)frame.blur()}};
  guard.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();showRemote()});
  guard.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
  guard.addEventListener('contextmenu',e=>e.preventDefault());
