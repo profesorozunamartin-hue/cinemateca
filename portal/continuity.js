@@ -158,11 +158,11 @@
   const captainPilot=!nativeMobile&&screen.id==='screen'&&screen.closest('#player')&&
    media.title==='Capitán de mar y guerra'&&media.tagName==='IFRAME'&&
    new URL(media.src).pathname==='/embed/yBooF6DceeA';
-  let filmGuard=null,filmToggle=null,filmControls=null;
+  let filmGuard=null,filmToggle=null,filmControls=null,syncFilmProgress=null;
   function removeFilmGuard(){
    if(!filmGuard)return;
    filmGuard.remove();filmGuard=null;
-   filmControls?.remove();filmControls=filmToggle=null;
+   filmControls?.remove();filmControls=filmToggle=syncFilmProgress=null;
    media.style.removeProperty('pointer-events');
    media.removeAttribute('tabindex');
   }
@@ -202,13 +202,50 @@
     };
     return button;
    }
-   filmControls.append(skipButton(-10),filmToggle,skipButton(10));
+   const progress=create('div','cm-captain-progress');
+   const elapsed=create('span','','0:00'),total=create('span','','–:––');
+   const slider=create('input','cm-captain-seek');
+   slider.type='range';slider.min='0';slider.step='1';slider.value='0';slider.disabled=true;
+   slider.setAttribute('aria-label','Posición de la película');
+   const stamp=seconds=>{
+    const t=Math.max(0,Math.floor(seconds)),h=Math.floor(t/3600),m=Math.floor(t/60)%60;
+    const pad=n=>String(n).padStart(2,'0');
+    return (h?h+':'+pad(m):m)+':'+pad(t%60);
+   };
+   function preview(){
+    const label=stamp(slider.valueAsNumber);
+    if(elapsed.textContent!==label)elapsed.textContent=label;
+    slider.setAttribute('aria-valuetext',label+' de '+total.textContent);
+   }
+   let dragging=false;
+   syncFilmProgress=(time,duration)=>{
+    if(dragging||!Number.isFinite(duration)||duration<=0||!Number.isFinite(time))return;
+    slider.disabled=false;
+    slider.max=String(Math.floor(duration));
+    if(total.textContent!==stamp(duration))total.textContent=stamp(duration);
+    slider.value=String(Math.floor(time));preview();
+   };
+   slider.onpointerdown=()=>{dragging=true;activity()};
+   slider.onpointerup=slider.onpointercancel=slider.onblur=()=>{dragging=false};
+   slider.oninput=()=>{preview();activity()};
+   slider.onchange=()=>{
+    dragging=false;
+    if(!alive||ended||!yt||slider.disabled)return;
+    yt.seekTo(slider.valueAsNumber,true);
+    activity();
+   };
+   slider.onkeydown=e=>e.stopPropagation();
+   progress.append(elapsed,slider,total);
+   filmControls.append(skipButton(-10),filmToggle,skipButton(10),progress);
    const style=create('style');
    style.textContent=`
     #screen:has(>.cm-captain-guard)>iframe{pointer-events:none!important}
-    #screen>.cm-captain-controls{position:absolute;z-index:4;left:50%;top:66%;transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:6px;width:min(300px,96%)}
+    #screen>.cm-captain-controls{position:absolute;z-index:4;left:50%;top:min(66%,calc(100% - 140px));transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:6px;width:min(300px,96%)}
     #screen>.cm-captain-controls>button{padding:8px 2px;min-width:0;min-height:46px;background:#151a23;color:white;border:1px solid #fff;border-radius:8px;font:600 clamp(13px,4vw,16px) system-ui;touch-action:manipulation}
-    #screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-controls:not(:has(.paused,:focus-visible)){opacity:0;pointer-events:none}
+    #screen .cm-captain-progress{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(640px,92vw);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;background:#151a23ed;color:white;font:600 13px system-ui;font-variant-numeric:tabular-nums}
+    #screen .cm-captain-progress span{min-width:7ch;text-align:center}
+    #screen .cm-captain-seek{flex:1;min-width:0;height:44px;margin:0;padding:0;accent-color:#dfbd7d;touch-action:none;cursor:pointer}
+    #screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-controls:not(:has(.paused,:focus-visible,:active)){opacity:0;pointer-events:none}
     #screen:has(>.cm-web-shield:not([hidden]))>.cm-captain-controls{visibility:hidden}`;
    filmGuard.append(style);
    filmToggle.onclick=e=>{
@@ -282,6 +319,7 @@
     }
     if(state===0){finish();return}
     const duration=media.tagName==='VIDEO'?media.duration:target.getDuration(),time=media.tagName==='VIDEO'?media.currentTime:target.getCurrentTime(),remaining=Number(duration)-Number(time);
+    syncFilmProgress?.(time,duration);
     rememberPosition(Number(time),Number(duration));sampleActivity(target,state,Number(time));
     if(state!==3){stallDismissed=false;if(panel?.dataset.mode==='stalled')hide()}
     if(stalled(state===3,!document.hidden,Date.now())){if(!stallDismissed)show('stalled',0);return}
