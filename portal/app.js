@@ -1325,41 +1325,40 @@ function mountBatmanTrial(screen,frame,m){
  const events=['pointerdown','pointermove','pointerup','keydown','pointerenter'];
  for(const type of events)screen.addEventListener(type,wake,true);
  layer.oncontextmenu=e=>e.preventDefault();
- if(new URLSearchParams(location.search).get('pruebaOK')==='api'){
-  const badge=document.createElement('div');
-  badge.style.cssText='position:absolute;left:10%;top:20%;z-index:40;max-width:80%;background:#141921;color:white;font:15px system-ui;padding:10px;pointer-events:auto';
-  layer.append(badge);
-  const out=document.createElement('output');badge.append(out);
-  let log=[],idx=7,clock,paused=false,start=false;
-  const note=v=>{log.push(v);out.textContent=log.slice(-18).join(' / ')};
-  const listen=e=>{
-   if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow)return;
-   let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch{return}}
-   if(!d?.event)return;
-   if(d.event==='timeupdate'){if(!start||d.duration>0&&start===true){start=d.duration>0?2:true;note(typeof e.data+' '+d.time+' de '+d.duration)}return}
-   note(idx+' '+d.event+' '+[d.volume,d.muted,d.time].filter(x=>x!=null).join(' '));
-   if(/pause/i.test(d.event)){paused=true;clearInterval(clock)}
+ if(window.CineMATEContinuity?.okTrialReady){
+  let position=0,duration=0,volume=100,muted=false,state=2,attached=false,started=false;
+  const send=(action,data={})=>frame.contentWindow?.postMessage({action,...data},'https://ok.ru');
+  const remote={
+   getCurrentTime:()=>position,getDuration:()=>duration,getPlayerState:()=>state,
+   getVolume:()=>volume,isMuted:()=>muted,
+   playVideo:()=>send('play'),pauseVideo:()=>send('pause'),
+   mute:()=>send('mute'),unMute:()=>send('unmute'),
+   setVolume:v=>send('volume',{volume:v/100}),
+   seekTo:time=>send('seek',{time}),destroy:cleanup
   };
-  window.addEventListener('message',listen);
-  const send=(i,cmd,value)=>{
-    let k=['method','command','event','action','type','cmd','message','name','func'][Math.floor(i/2)];
-    const obj={[k]:cmd,...(value===undefined?{}:{value,time:value,volume:value,seconds:value,position:value,data:value,argument:value,args:[value]})};
-    frame.contentWindow.postMessage(i===18?cmd:i%2?JSON.stringify(obj):obj,'https://ok.ru');
-  };
-  const btn=(label,act)=>{let b=document.createElement('button');b.textContent=label;b.style.cssText='padding:10px;background:#345;color:white';b.onclick=act;badge.append(b)};
-  note('Prueba de volumen');
-  btn('Medir volumen',()=>{
-   let list=['volume','setvolume','volumechange','changeVolume','set_volume','set-volume','setVolume','adjustVolume','changevolume','volumeChange','setSoundVolume','sound'];
-   let j=0;clock=setInterval(()=>{
-    if(j>=list.length||!frame.isConnected){clearInterval(clock);return}
-    const action=list[j++];note(action);send(6,action,(30+j)/100);
-   },600)
-  });
-  btn('Restaurar',()=>{for(const a of ['volume','setvolume','volumechange','changeVolume','set_volume','set-volume','setVolume','adjustVolume','changevolume','volumeChange','setSoundVolume','sound'])send(6,a,.85)});
-  btn('Movimiento',()=>frame.contentWindow.postMessage({action:'seek',time:80,value:81,seconds:82,position:83,data:84},'https://ok.ru'));
-  btn('Probar pausa',()=>{clearInterval(clock);idx=0;paused=false;clock=setInterval(()=>{if(!frame.isConnected||idx>=19||paused){clearInterval(clock);return}send(idx++,'pause');note('P'+idx)},450)});
-  for(const cmd of ['play','resume','seek','seekTo','setVolume','mute','unmute','setMuted'])btn(cmd,()=>send(idx-1,cmd,cmd.startsWith('seek')?60:cmd==='setVolume'?0.4:undefined));
-  const cleanup=new MutationObserver(()=>{if(!frame.isConnected){clearInterval(clock);window.removeEventListener('message',listen);cleanup.disconnect()}});cleanup.observe(screen,{childList:true});
+  function cleanup(){window.removeEventListener('message',receive);watch.disconnect()}
+  function receive(e){
+   if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow||!frame.isConnected)return;
+   const d=e.data;if(!d||typeof d!=='object')return;
+   if(['started','resumed','playing'].includes(d.event)){state=1;started=true}
+   if(d.event==='paused')state=2;
+   if(d.event==='ended'){state=2;position=duration}
+   if(d.event==='mute')muted=true;
+   if(d.event==='unmute')muted=false;
+   if(d.event==='volumechange'){
+    if(Number.isFinite(d.volume))volume=Math.round(100*d.volume);
+    if(typeof d.muted==='boolean')muted=d.muted;
+   }
+   if(Number.isFinite(d.time)&&d.time>=0)position=d.time;
+   if(Number.isFinite(d.duration)&&d.duration>0)duration=d.duration;
+   if(!attached&&started&&duration>0&&frame.parentNode===screen){
+    attached=true;
+    window.CineMATEContinuity.attach(screen,frame,{film:{title:m.title,year:m.year},okTrial:remote,controls:$('close').parentElement});
+    layer.remove();
+   }
+  }
+  const watch=new MutationObserver(()=>{if(frame.parentNode!==screen)cleanup()});
+  watch.observe(screen,{childList:true});window.addEventListener('message',receive);
  }
  screen.append(layer);
  // The fullscreen container can reserve a separate row below the iframe.
