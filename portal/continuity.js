@@ -96,7 +96,7 @@
  window.addEventListener('pagehide',()=>{if(mobileScreen)unlockOrientation(mobileScreen)});
  }
  function nativeFull(){return document.fullscreenElement||document.webkitFullscreenElement||null}
- // Desktop pilot: window-filling playback is the base view, not a history step.
+ // Desktop VOD: window-filling playback is the base view, not a history step.
  function windowFilm(screen){return !!screen.querySelector(':scope > iframe[data-cm-window-film]')}
  function expanded(screen){return nativeFull()===screen||screen.classList.contains('cm-pilot-theater')}
  function fullSync(screen){
@@ -647,8 +647,12 @@ function bindVod(screen,frame){
  const continuation=window.CineMATEContinuity;
  // Keep the shared visibility timer and mobile lock, without the legacy banners.
  frame.dataset.cmWebFilm='1';
- const pilot=!phoneBrowser&&screen.id==='screen'&&location.pathname.endsWith('--editorial-batman-begins-2005')&&
-  /^https:\/\/ok\.ru\/videoembed\/5300879559407(?:[?#]|$)/.test(frame.src);
+ // Only on-demand movie and episode mounts call bindVod.
+ const source=new URL(frame.src);
+ const pilot=!phoneBrowser&&(
+  (source.origin==='https://ok.ru'&&/^\/videoembed\/\d+$/.test(source.pathname))||
+  (['https://www.youtube.com','https://www.youtube-nocookie.com'].includes(source.origin)&&/^\/embed\/[\w-]+$/.test(source.pathname))
+ );
  if(pilot)frame.dataset.cmWindowFilm='1';
  const style=document.createElement('style');
  style.textContent=`
@@ -682,7 +686,11 @@ function bindVod(screen,frame){
   if(nativeFull()===screen)void toggleFull(screen);
  };
  if(pilot){
-  style.textContent+=' #player:has(#screen>iframe[data-cm-window-film]) .cm-fixed-movie-head{display:none!important}';
+  style.textContent+=`
+   #player:has(#screen>iframe[data-cm-window-film]) .cm-fixed-movie-head,
+   #player.cm-view-panel:has(#screen>iframe[data-cm-window-film])>.head,
+   .collection-screen:has(>iframe[data-cm-window-film])+.cm-view-collection-tools{display:none!important}
+  `;
   window.addEventListener('keydown',escapeWindow,true);
  }
  head.addEventListener('click',clicked,true);
