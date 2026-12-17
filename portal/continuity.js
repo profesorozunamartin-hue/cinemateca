@@ -676,11 +676,21 @@ function bindVod(screen,frame){
   if(!continuation?.expanded(screen))queueMicrotask(()=>{if(!continuation?.expanded(screen))exit()});
  };
  const head=screen.closest('#player')||screen;
+ const escapeWindow=e=>{
+  if(!active()||e.key!=='Escape'||e.repeat)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(nativeFull()===screen)void toggleFull(screen);
+ };
+ if(pilot){
+  style.textContent+=' #player:has(#screen>iframe[data-cm-window-film]) .cm-fixed-movie-head{display:none!important}';
+  window.addEventListener('keydown',escapeWindow,true);
+ }
  head.addEventListener('click',clicked,true);
  screen.addEventListener('cinemate:viewportchange',changed);
  const cleanup=new MutationObserver(()=>{
   if(active())return;
   cleanup.disconnect();style.remove();
+  if(pilot)window.removeEventListener('keydown',escapeWindow,true);
   head.removeEventListener('click',clicked,true);
   screen.removeEventListener('cinemate:viewportchange',changed);
  });
