@@ -667,7 +667,7 @@
  function resolveList(screen,frame,playlist,index,onResolved,onUnavailable){
   loadYT();let live=true,player=null,timer=null,wait=null,observer=null;
   const start=Date.now(),stop=()=>{live=false;clearInterval(timer);clearTimeout(wait);observer?.disconnect();if(player&&!frame.isConnected){try{player.destroy()}catch(_){}}};
-  function fallback(){if(!live)return;stop();if(!frame.isConnected)return;onUnavailable?.();try{if(player){player.playVideoAt(index);return}}catch(_){}if(frame.isConnected){const u=new URL(frame.src);u.searchParams.set('autoplay','1');frame.src=u.href}}
+  function fallback(){if(!live)return;stop();if(!frame.isConnected)return;onUnavailable?.();if(frame.dataset.cmWebFilm&&document.body.classList.contains('cm-title-series'))return;try{if(player){player.playVideoAt(index);return}}catch(_){}if(frame.isConnected){const u=new URL(frame.src);u.searchParams.set('autoplay','1');frame.src=u.href}}
   function check(target){if(!live||!frame.isConnected)return;try{const values=target.getPlaylist();if(Array.isArray(values)&&values.length&&videoId(values[index])){stop();onResolved(values)}}catch(_){}}
   observer=new MutationObserver(()=>{if(!frame.isConnected)stop()});observer.observe(screen,{childList:true});
   function connect(){
@@ -797,6 +797,7 @@ function sectionPlayback(screen,frame,release){
  carryBars(screen,frame);
  const carrying=!!screen.querySelector(':scope > [data-cm-carry]');
  let timer,done=false;
+ const ready=()=>['header','controls','guard'].every(part=>screen.querySelector(':scope > .cm-captain-'+part+':not([data-cm-carry])'));
  const start=Date.now();
  const finish=()=>{
   if(done)return;
@@ -811,6 +812,14 @@ function sectionPlayback(screen,frame,release){
  const check=()=>{
   if(frame.parentNode!==screen||!frame.isConnected)return finish();
   const age=Date.now()-start;
+  if(series){
+   clearTimeout(timer);
+   if(!ready())return;
+   const remaining=(carrying?1000:4000)-age;
+   if(remaining>0)timer=setTimeout(check,remaining);
+   else finish();
+   return;
+  }
   if(screen.querySelector(':scope > .cm-captain-controls:not([data-cm-carry])')){
    clearTimeout(timer);timer=setTimeout(finish,Math.max(160,(series&&!carrying?4000:1000)-age));return;
   }
@@ -824,7 +833,7 @@ function sectionPlayback(screen,frame,release){
   finish();
  };
  const observer=new MutationObserver(check);observer.observe(screen,{childList:true});
- timer=setTimeout(check,6500);return true;
+ if(series)check();else timer=setTimeout(check,6500);return true;
 }
  window.CineMATEContinuity={bindVod,attachOk,sectionPlayback,okTrialReady:true,prepare,attach,reset,expanded,enterDesktopFull(screen){if(phoneBrowser||!screen?.isConnected||expanded(screen))return;ensureFull(screen,screen.closest('#player')?.querySelector('.head')||screen.nextElementSibling);if(windowFilm(screen)){
   screen.classList.add('cm-pilot-theater');

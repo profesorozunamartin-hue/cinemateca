@@ -192,12 +192,14 @@
     continuity?.reset(screen,true);generation++;const token=generation;
     mark(i);el('hero').hidden=true;el('player').hidden=false;
     const id=resolvedEpisode(i),frame=document.createElement('iframe');
+    const art=el('seriesHeroImage');
+    const coverArt=(!art?.hidden&&art?.currentSrc)||data.poster||(id&&!okru&&!drive?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'');
     if(okru){
       frame.src='https://ok.ru/videoembed/'+data.episodes[i].id+'?autoplay=1';
       frame.title=series.title+' · '+episodeLabel(i);
       frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.referrerPolicy='no-referrer';
       continuity?.ownFullscreen(frame);
-      if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,data.poster);else screen.replaceChildren(frame);
+      if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,coverArt,()=>openEpisode(i,offset));else screen.replaceChildren(frame);
       const options={controls,orderedQueue:true,offset,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:position=>openEpisode(i,position)};
       if(!continuity?.attachOk?.(screen,frame,options))continuity?.attachUntracked(screen,options);
       return;
@@ -222,7 +224,7 @@
     frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const trackable=id&&Boolean(continuity?.prepare(frame));
     if(!id&&continuity)continuity.prepareList(frame);
-    continuity?.ownFullscreen(frame);if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':data.poster);
+    continuity?.ownFullscreen(frame);if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,coverArt,()=>openEpisode(i,offset));
     else screen.replaceChildren(frame);
     const options={controls,orderedQueue:true,playOnReady:true,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:position=>openEpisode(i,position)};
     if(trackable)continuity.attach(screen,frame,options);
