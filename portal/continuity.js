@@ -156,9 +156,10 @@
   reset(screen,true);css();
   // The series pages set the current season and episode before attaching a resolved embed.
   const episode=options.orderedQueue&&document.body.classList.contains('cm-title-series')&&document.getElementById('episodeGrid');
-  const metadata=options.film||(episode?{title:document.getElementById('watchTitle')?.textContent?.trim()||media.title}:null);
-  const webFilmControls=!nativeMobile&&metadata&&screen.id==='screen'&&screen.closest('#player')&&
-   media.tagName==='IFRAME'&&(options.okTrial||/^https:\/\/www\.youtube\.com\/embed\/[\w-]{11}(?:[?#]|$)/.test(media.src));
+  const collection=screen.classList.contains('collection-screen');
+  const metadata=options.film||(collection?{title:media.title}:null)||(episode?{title:document.getElementById('watchTitle')?.textContent?.trim()||media.title}:null);
+  const webFilmControls=!nativeMobile&&metadata&&(collection||(screen.id==='screen'&&screen.closest('#player')))&&
+   media.tagName==='IFRAME'&&(options.okTrial||/^https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/[\w-]{11}(?:[?#]|$)/.test(media.src));
   let filmGuard=null,filmHeader=null,filmToggle=null,filmControls=null,syncFilmProgress=null,syncFilmAudio=null,syncFilmCC=null;
   let disposeFilmBar=null;
   function removeFilmGuard(){
@@ -347,7 +348,7 @@
    cc.onclick=e=>{
     e.stopPropagation();
     if(!alive||ended||!yt||requestCC!==null)return;
-    if(options.okTrial){showCCStatus('No hay subtítulos disponibles en esta fuente');return}
+    if(options.okTrial){showCCStatus('Subtítulos no disponibles en este reproductor');return}
     syncFilmCC(yt);
     requestCC=!activeCC;attempted='';deadline=Date.now()+4000;
     cc.disabled=true;cc.textContent='…';notice.hidden=true;activity();
@@ -493,6 +494,7 @@
     @container (max-width:330px){#screen .cm-film-mate{display:none}}
     #screen:not(:has(>.cm-vod-brand.is-visible,>.cm-captain-controls :is(:focus-visible,:active)))>:is(.cm-captain-controls,.cm-captain-header){opacity:0;pointer-events:none}
     #screen:has(>.cm-web-shield:not([hidden]))>:is(.cm-captain-controls,.cm-captain-header){visibility:hidden}`;
+   if(collection)style.textContent=style.textContent.replaceAll('#screen',':is(#screen,.collection-screen)');
    filmGuard.append(style);
    filmToggle.onclick=e=>{
     e.stopPropagation();
@@ -510,7 +512,7 @@
   const tools=create('div','cm-pilot-tools'),autoButton=create('button','cm-pilot-auto',''),manual=create('button','cm-pilot-next','Siguiente ›');
   autoButton.type=manual.type='button';
   function syncAuto(){autoButton.textContent='Reproducción continua';autoButton.setAttribute('aria-pressed',String(auto));autoButton.title=auto?'Reproducción continua activada':'Reproducción continua desactivada';autoButton.setAttribute('aria-label','Reproducción continua')}
-  syncAuto();tools.append(autoButton);ensureFull(screen,tools);tools.append(manual);if(options.okTrial)tools.hidden=true;
+  syncAuto();tools.append(autoButton);ensureFull(screen,tools);tools.append(manual);if(options.okTrial&&!options.orderedQueue)tools.hidden=true;
   if(options.controls)options.controls.append(tools);else screen.after(tools);
   function candidate(){if(!chosen)chosen=options.next?.()||null;return chosen}
   function hide(){panel?.remove();panel=null;status=null}
@@ -620,7 +622,111 @@
   states.set(screen,{stop:()=>tools.remove()});
   return message=>{status.textContent=message;status.hidden=!message};
  }
- window.CineMATEContinuity={okTrialReady:true,prepare,attach,reset,expanded,enterDesktopFull(screen){if(phoneBrowser||!screen?.isConnected||expanded(screen))return;ensureFull(screen,screen.closest('#player')?.querySelector('.head')||screen.nextElementSibling);if(navigator.userActivation?.isActive)void toggleFull(screen);else theater(screen,true)},resolveList,prepareList,attachUntracked,ensureFull,ownFullscreen,mobileEnter,phoneBrowser,mobileBack,mobileExit,nativePlayer:media=>nativePlayers.get(media)};
+function bindVod(screen,frame){
+ if(nativeMobile||frame.dataset.cmWebFilm)return;
+ const continuation=window.CineMATEContinuity;
+ // Keep the shared visibility timer and mobile lock, without the legacy banners.
+ frame.dataset.cmWebFilm='1';
+ const style=document.createElement('style');
+ style.textContent=`
+  :is(#screen,.collection-screen):has(>iframe[data-cm-web-film]) > :is(.cm-vod-brand,.cm-web-title,.cm-mobile-reveal){display:none!important}
+  :is(#screen,.collection-screen).cm-pilot-expanded:has(>iframe[data-cm-web-film]){padding-bottom:0!important}
+  :is(#screen,.collection-screen):has(>iframe[data-cm-web-film]):has(>.player-cover,>.cm-captain-controls) > .cm-pilot-exit{display:none!important}
+  :is(#screen,.collection-screen):has(>iframe[data-cm-web-film]):not(:has(>.player-cover,>.cm-captain-controls)) > .cm-pilot-exit{top:6px;bottom:auto;background:#141921}
+  :is(#screen,.collection-screen):has(>iframe[data-cm-web-film]):has(>.player-cover) > :is(.cm-captain-header,.cm-captain-controls,.cm-captain-guard,.cm-desktop-share-cover){display:none!important}
+ `;
+ screen.append(style);
+
+ const active=()=>frame.parentNode===screen;
+ const exit=()=>{
+  if(!active())return;
+  const close=screen.closest('#player')?.querySelector('#close')||screen.nextElementSibling?.querySelector('.cm-view-back');
+  if(close)close.click();
+  else{window.CineMATEBack?.leave('collection-play');reset(screen);screen.replaceChildren();screen.hidden=true}
+ };
+ const clicked=e=>{
+  if(!active()||!continuation?.expanded(screen)||!e.target.closest('.cm-film-full,.cm-pilot-exit,.cm-pilot-fullscreen'))return;
+  e.preventDefault();e.stopImmediatePropagation();exit();
+ };
+ const changed=()=>{
+  if(!continuation?.expanded(screen))queueMicrotask(()=>{if(!continuation?.expanded(screen))exit()});
+ };
+ const head=screen.closest('#player')||screen;
+ head.addEventListener('click',clicked,true);
+ screen.addEventListener('cinemate:viewportchange',changed);
+ const cleanup=new MutationObserver(()=>{
+  if(active())return;
+  cleanup.disconnect();style.remove();
+  head.removeEventListener('click',clicked,true);
+  screen.removeEventListener('cinemate:viewportchange',changed);
+ });
+ cleanup.observe(screen,{childList:true});
+}
+function attachOk(screen,frame,options){
+ if(nativeMobile||!/^https:\/\/ok\.ru\/videoembed\/\d+(?:[?#]|$)/.test(frame.src))return false;
+ let position=0,duration=0,volume=100,muted=false,state=2,attached=false,started=false,holdPause=false;
+  const send=(action,data={})=>frame.contentWindow?.postMessage({action,...data},'https://ok.ru');
+  const remote={
+   getCurrentTime:()=>position,getDuration:()=>duration,getPlayerState:()=>state,
+   getVolume:()=>volume,isMuted:()=>muted,
+   playVideo:()=>{holdPause=false;send('play')},pauseVideo:()=>{holdPause=true;send('pause')},
+   mute:()=>send('mute'),unMute:()=>send('unmute'),
+   setVolume:v=>{const value=v/100;send('volume',{volume:value,value,data:value,argument:value,args:[value],position:value,seconds:value,time:value})},
+   seekTo:time=>send('seek',{time}),destroy:cleanup
+  };
+  function cleanup(){window.removeEventListener('message',receive);watch.disconnect()}
+  function receive(e){
+   if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow||!frame.isConnected)return;
+   const d=e.data;if(!d||typeof d!=='object')return;
+   if(['started','resumed','playing'].includes(d.event)){if(!holdPause)state=1;started=true}
+   if(d.event==='paused'){state=2;if(attached)holdPause=true}
+   if(d.event==='ended'){state=0;holdPause=true;position=duration}
+   if(d.event==='mute')muted=true;
+   if(d.event==='unmute')muted=false;
+   if(d.event==='volumechange'){
+    if(Number.isFinite(d.volume))volume=Math.round(100*d.volume);
+    if(typeof d.muted==='boolean')muted=d.muted;
+   }
+   if(Number.isFinite(d.time)&&d.time>=0)position=d.time;
+   if(Number.isFinite(d.duration)&&d.duration>0)duration=d.duration;
+   if(!attached&&started&&duration>0&&frame.parentNode===screen){
+    attached=true;
+    attach(screen,frame,{...options,film:options.film||{title:frame.title},okTrial:remote});
+    if(options.offset>0)remote.seekTo(Math.min(options.offset,duration));
+   }
+  }
+  const watch=new MutationObserver(()=>{if(frame.parentNode!==screen)cleanup()});
+  watch.observe(screen,{childList:true});window.addEventListener('message',receive);
+ return true;
+}
+
+function sectionPlayback(screen,frame,release){
+ if(nativeMobile||!(screen.matches('.collection-screen')||document.body.classList.contains('cm-title-series')))return false;
+ const u=new URL(frame.src);
+ const ok=u.origin==='https://ok.ru'&&/^\/videoembed\/\d+$/.test(u.pathname);
+ if(!ok&&!(['https://www.youtube.com','https://www.youtube-nocookie.com'].includes(u.origin)&&/^\/embed\/[\w-]+$/.test(u.pathname)))return false;
+ bindVod(screen,frame);
+ let timer,done=false;
+ const start=Date.now();
+ const finish=()=>{if(done)return;done=true;clearTimeout(timer);observer.disconnect();release()};
+ const check=()=>{
+  if(frame.parentNode!==screen||!frame.isConnected)return finish();
+  const age=Date.now()-start;
+  if(screen.querySelector(':scope > .cm-captain-controls')){
+   clearTimeout(timer);timer=setTimeout(finish,Math.max(160,1000-age));return;
+  }
+  if(age<6500)return;
+  let buffering=false;
+  try{buffering=window.YT?.get?.(frame.id)?.getPlayerState?.()===3}catch{}
+  if((ok&&age<15000||buffering&&age<30000)&&!screen.querySelector('.cm-next-episode')){
+   clearTimeout(timer);timer=setTimeout(check,400);return;
+  }
+  finish();
+ };
+ const observer=new MutationObserver(check);observer.observe(screen,{childList:true});
+ timer=setTimeout(check,6500);return true;
+}
+ window.CineMATEContinuity={bindVod,attachOk,sectionPlayback,okTrialReady:true,prepare,attach,reset,expanded,enterDesktopFull(screen){if(phoneBrowser||!screen?.isConnected||expanded(screen))return;ensureFull(screen,screen.closest('#player')?.querySelector('.head')||screen.nextElementSibling);if(navigator.userActivation?.isActive)void toggleFull(screen);else theater(screen,true)},resolveList,prepareList,attachUntracked,ensureFull,ownFullscreen,mobileEnter,phoneBrowser,mobileBack,mobileExit,nativePlayer:media=>nativePlayers.get(media)};
 })();
 
 

@@ -21,7 +21,7 @@
  function accept(data,indexVersion){
   if(!Array.isArray(data)||!data.length)return false;
   const map=new Map([[puntero.slug,puntero]]);
-  for(const s of data){if(!s||s.hidden===true||!/^[-a-z0-9]{1,150}$/i.test(s.slug)||typeof s.title!=='string'||!s.title.trim()||(!s.playlist&&!(s.directEpisodes===true&&((indexVersion===2&&s.episodeIndexValid===true)||(Array.isArray(s.episodes)&&s.episodes.length===s.count&&s.episodes.every(e=>s.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))))||!Number.isInteger(s.count)||s.count<1||s.count>2000||map.has(s.slug))continue;map.set(s.slug,s);}
+  for(const s of data){if(!s||s.hidden===true||!/^[-a-z0-9]{1,150}$/i.test(s.slug)||typeof s.title!=='string'||!s.title.trim()||(!s.playlist&&!(s.directEpisodes===true&&((indexVersion===2&&s.episodeIndexValid===true)||(Array.isArray(s.episodes)&&s.episodes.length===s.count&&s.episodes.every(e=>s.provider==='okru'?/^\d{1,20}$/.test(e?.id||''):s.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))))||!Number.isInteger(s.count)||s.count<1||s.count>2000||map.has(s.slug))continue;map.set(s.slug,s);}
   items=(window.CineMATESeasons?.collapse([...map.values()])||[...map.values()]).sort((a,b)=>a.title.localeCompare(b.title,'es'));
   groups=groupSeries(items);
   return true;

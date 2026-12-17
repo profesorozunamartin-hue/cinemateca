@@ -34,7 +34,7 @@ function nextContinuityFilm(m){
 function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const screen=$('screen'),n=el(p.type);n.title=m.title;
  const direct=Boolean(cover&&autoplay&&!m.channel&&!/CineMATE-Mobile\//.test(navigator.userAgent)&&
-   (m.provider==='youtube'||isBatmanTrial(m,p.src)));
+   (m.provider==='youtube'||m.provider==='okru'));
  window.CineMATEBack?.enter('movie-play',()=>{window.CineMATEContinuity?.reset(screen);screen.replaceChildren(makePlayerCover(m,p,offset));});
  let readyTimer,holdTimer,removeTimer,started=false,watcher=null;
  const cancel=()=>{clearTimeout(readyTimer);clearTimeout(holdTimer);clearTimeout(removeTimer);watcher?.disconnect();watcher=null};
@@ -85,19 +85,19 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  // Fullscreen belongs to CineMATE so its overlays remain in the same document.
  if(p.type==='iframe')continuation?.ownFullscreen(n);
  if(cover){screen.prepend(n);if(!started)readyTimer=setTimeout(()=>{
-   if(!direct||m.provider==='youtube')return reveal();
+   if(!direct||m.provider==='youtube'||!continuation?.attachOk)return reveal();
    if(!active())return;
    if(screen.querySelector(':scope > .cm-captain-controls'))return reveal();
-   // Restore the play button if a provider never starts.
-   $('close').click();
-  },direct&&m.provider==='okru'?20000:COVER_READY_TIMEOUT_MS);
+   // A blocked autoplay can require interaction in the embedded player.
+   reveal();
+  },direct&&m.provider==='okru'?15000:COVER_READY_TIMEOUT_MS);
   watcher=new MutationObserver(()=>{
    if(!active())return cancel();
    if(direct&&screen.querySelector(':scope > .cm-captain-controls'))reveal();
   });watcher.observe(screen,{childList:true})}else screen.replaceChildren(n);
  rememberContinuity(m);
- if(direct)bindFullscreenFilm(screen,n,continuation);
- mountBatmanTrial(screen,n,m);
+ if(direct)continuation?.bindVod?.(screen,n);
+ if(direct&&m.provider==='okru')continuation?.attachOk?.(screen,n,{film:{title:m.title,year:m.year},controls:$('close').parentElement,offset});
  if(trackable)continuation.attach(screen,n,{film:m.provider==='youtube'&&!m.channel?{title:m.title,year:m.year}:null,controls:$('close').parentElement,onRetry:position=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,Math.max(0,Number(position)||0),false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
  if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
  if(autoplay)continuation?.enterDesktopFull(screen);
@@ -1328,79 +1328,3 @@ function smartHeader(){
 }
 smartHeader();
 init();
-// Use the shared film controls once the OK.ru player reports playback.
-function isBatmanTrial(m,src){
- return !(m.id!=='editorial-batman-begins-2005'||m.provider!=='okru'||m.channel||
-    !/^https:\/\/ok\.ru\/videoembed\/5300879559407(?:\?|$)/.test(src)||
-    !new URLSearchParams(location.search).has('pruebaOK')||/CineMATE-Mobile\//.test(navigator.userAgent));
-}
-function bindFullscreenFilm(screen,frame,continuation){
- // Keep the shared visibility timer and mobile lock, without the legacy banners.
- frame.dataset.cmWebFilm='1';
- const style=document.createElement('style');
- style.textContent=`
-  #screen:has(>iframe[data-cm-web-film]) > :is(.cm-vod-brand,.cm-web-title,.cm-mobile-reveal){display:none!important}
-  #screen.cm-pilot-expanded:has(>iframe[data-cm-web-film]){padding-bottom:0!important}
-  #screen:has(>iframe[data-cm-web-film]):has(>.player-cover,>.cm-captain-controls) > .cm-pilot-exit{display:none!important}
-  #screen:has(>iframe[data-cm-web-film]):not(:has(>.player-cover,>.cm-captain-controls)) > .cm-pilot-exit{top:6px;bottom:auto;background:#141921}
-  #screen:has(>iframe[data-cm-web-film]):has(>.player-cover) > :is(.cm-captain-header,.cm-captain-controls,.cm-captain-guard,.cm-desktop-share-cover){display:none!important}
- `;
- screen.append(style);
-
- const active=()=>frame.parentNode===screen;
- const exit=()=>{if(active())$('close').click()};
- const clicked=e=>{
-  if(!active()||!continuation?.expanded(screen)||!e.target.closest('.cm-film-full,.cm-pilot-exit,.cm-pilot-fullscreen'))return;
-  e.preventDefault();e.stopImmediatePropagation();exit();
- };
- const changed=()=>{
-  if(!continuation?.expanded(screen))queueMicrotask(()=>{if(!continuation?.expanded(screen))exit()});
- };
- const head=screen.closest('#player');
- head.addEventListener('click',clicked,true);
- screen.addEventListener('cinemate:viewportchange',changed);
- const cleanup=new MutationObserver(()=>{
-  if(active())return;
-  cleanup.disconnect();style.remove();
-  head.removeEventListener('click',clicked,true);
-  screen.removeEventListener('cinemate:viewportchange',changed);
- });
- cleanup.observe(screen,{childList:true});
-}
-function mountBatmanTrial(screen,frame,m){
- if(!isBatmanTrial(m,frame.src))return;
- if(window.CineMATEContinuity?.okTrialReady){
-  let position=0,duration=0,volume=100,muted=false,state=2,attached=false,started=false,holdPause=false;
-  const send=(action,data={})=>frame.contentWindow?.postMessage({action,...data},'https://ok.ru');
-  const remote={
-   getCurrentTime:()=>position,getDuration:()=>duration,getPlayerState:()=>state,
-   getVolume:()=>volume,isMuted:()=>muted,
-   playVideo:()=>{holdPause=false;send('play')},pauseVideo:()=>{holdPause=true;send('pause')},
-   mute:()=>send('mute'),unMute:()=>send('unmute'),
-   setVolume:v=>{const value=v/100;send('volume',{volume:value,value,data:value,argument:value,args:[value],position:value,seconds:value,time:value})},
-   seekTo:time=>send('seek',{time}),destroy:cleanup
-  };
-  function cleanup(){window.removeEventListener('message',receive);watch.disconnect()}
-  function receive(e){
-   if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow||!frame.isConnected)return;
-   const d=e.data;if(!d||typeof d!=='object')return;
-   if(['started','resumed','playing'].includes(d.event)){if(!holdPause)state=1;started=true}
-   if(d.event==='paused'){state=2;if(attached)holdPause=true}
-   if(d.event==='ended'){state=2;holdPause=true;position=duration}
-   if(d.event==='mute')muted=true;
-   if(d.event==='unmute')muted=false;
-   if(d.event==='volumechange'){
-    if(Number.isFinite(d.volume))volume=Math.round(100*d.volume);
-    if(typeof d.muted==='boolean')muted=d.muted;
-   }
-   if(Number.isFinite(d.time)&&d.time>=0)position=d.time;
-   if(Number.isFinite(d.duration)&&d.duration>0)duration=d.duration;
-   if(!attached&&started&&duration>0&&frame.parentNode===screen){
-    attached=true;
-    window.CineMATEContinuity.attach(screen,frame,{film:{title:m.title,year:m.year},okTrial:remote,controls:$('close').parentElement});
-   }
-  }
-  const watch=new MutationObserver(()=>{if(frame.parentNode!==screen)cleanup()});
-  watch.observe(screen,{childList:true});window.addEventListener('message',receive);
- }
-}

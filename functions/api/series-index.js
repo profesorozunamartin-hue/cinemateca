@@ -1,7 +1,7 @@
 // Read-only browsing index. The canonical series data and every episode remain unchanged.
 export function compactSeries(data,light=false){
  if(!Array.isArray(data?.series))throw Error('Invalid series catalog');
- return { ...(light?{indexVersion:2}:{}),series:data.series.filter(item=>item.hidden!==true).map(({episodes,...item})=>{if(item.directEpisodes!==true)return item;if(!light)return {...item,episodes};const valid=Array.isArray(episodes)&&episodes.length===item.count&&episodes.every(e=>item.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''));return {...item,episodeIndexValid:valid}})};
+ return { ...(light?{indexVersion:2}:{}),series:data.series.filter(item=>item.hidden!==true).map(({episodes,...item})=>{if(item.directEpisodes!==true)return item;if(!light)return {...item,episodes};const valid=Array.isArray(episodes)&&episodes.length===item.count&&episodes.every(e=>item.provider==='okru'?/^\d{1,20}$/.test(e?.id||''):item.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''));return {...item,episodeIndexValid:valid}})};
 }
 export function seriesDetail(data,id,channel=''){
  if(!Array.isArray(data?.series))throw Error('Invalid catalog');

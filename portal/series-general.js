@@ -9,9 +9,10 @@
     if(!response?.ok)response=await fetch('/series-data.json',{cache:'default'});
     if(!response.ok)throw Error('No se pudo cargar la serie.');
     catalog=await response.json();data=catalog.series.find(item=>item.slug===slug);if(data?.hidden===true){location.replace('/canal/'+encodeURIComponent(data.channel||'angel-24-7'));return;}family=window.CineMATESeasons?.families(catalog.series.filter(item=>item.hidden!==true)).get(slug)||null;
-    if(!data||!data.title||(!data.playlist&&!(data.directEpisodes===true&&Array.isArray(data.episodes)&&data.episodes.length===data.count&&data.episodes.every(e=>data.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
+    if(!data||!data.title||(!data.playlist&&!(data.directEpisodes===true&&Array.isArray(data.episodes)&&data.episodes.length===data.count&&data.episodes.every(e=>data.provider==='okru'?/^\d{1,20}$/.test(e?.id||''):data.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))||!Number.isInteger(data.count)||data.count<1||data.count>2000)throw Error('Serie no disponible.');
   }catch(e){title.textContent='Serie no disponible';summary.textContent=e.message;window.CineMATEMask?.hide();return;}
   const direct=data.directEpisodes===true&&!data.playlist;
+  const okru=direct&&data.provider==='okru';
   const drive=direct&&data.provider==='drive';
   const countLabel=drive&&Number.isInteger(data.totalEpisodes)?data.count+' de '+data.totalEpisodes+' episodios disponibles':data.count+' episodios';
   const episodeLabel=i=>direct?(data.episodes[i].title||'Episodio '+(i+1)):'Episodio '+(i+1);
@@ -86,7 +87,7 @@
     const cover=document.createElement('span');cover.className='episode-cover-title';cover.textContent=series.title;
     const mate=document.createElement('img');mate.className='episode-mate';mate.src='/mate-transparent-icon.webp';mate.alt='';mate.draggable=false;
     art.append(cover,number,mate,play);
-    if(!drive&&data.episodes?.[i]?.id)addThumb(art,data.episodes[i].id);
+    if(!drive&&!okru&&data.episodes?.[i]?.id)addThumb(art,data.episodes[i].id);
     const title=document.createElement('strong');title.textContent=episodeLabel(i);
     button.append(art,title);
     if(Number.isFinite(data.episodes?.[i]?.minutes)){const meta=document.createElement('span');meta.className='episode-duration';meta.textContent=data.episodes[i].minutes+' min';button.append(meta);}button.addEventListener('click',()=>openEpisode(i));list.append(button);buttons.push(button);
@@ -191,6 +192,16 @@
     continuity?.reset(screen,true);generation++;const token=generation;
     mark(i);el('hero').hidden=true;el('player').hidden=false;
     const id=resolvedEpisode(i),frame=document.createElement('iframe');
+    if(okru){
+      frame.src='https://ok.ru/videoembed/'+data.episodes[i].id+'?autoplay=1';
+      frame.title=series.title+' · '+episodeLabel(i);
+      frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.referrerPolicy='no-referrer';
+      continuity?.ownFullscreen(frame);
+      if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,data.poster);else screen.replaceChildren(frame);
+      const options={controls,orderedQueue:true,offset,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:position=>openEpisode(i,position)};
+      if(!continuity?.attachOk?.(screen,frame,options))continuity?.attachUntracked(screen,options);
+      return;
+    }
     if(drive){
       const fileId=data.episodes[i].id;
       if(slug.startsWith('batman-1966-temporada-')||slug.startsWith('la-doctora-quinn-temporada-')||slug.startsWith('cuentos-de-la-cripta-temporada-')||slug==='casper-y-sus-amigos'||slug==='historias-asombrosas-1985'||slug==='la-mujer-maravilla-1975'||slug==='la-pantera-rosa-clasica'||slug==='le-temes-a-la-oscuridad-1992'||slug==='lobo-del-aire-1984'||slug==='power-rangers-alien-1996'||slug==='los-deslizadores-1995'||slug==='starsky-y-hutch-1975'||slug==='superman-1941'||slug==='tarzan-1966'||slug==='el-tunel-del-tiempo-1966'||slug.startsWith('xena-1995-temporada-')||slug==='galactica-1980'||slug.startsWith('friends-1994-temporada-')||slug==='escalofrios-1995'||slug.startsWith('el-zorro-1990-temporada-')||slug.startsWith('el-zorro-1957-temporada-')||slug.startsWith('el-increible-hulk-1977-temporada-')||slug.startsWith('el-hombre-nuclear-1974-temporada-')||slug.startsWith('el-gran-heroe-americano-1981-temporada-')||['matrimonio-con-hijos-1987','misterios-sin-resolver-1987','tres-por-tres-1987','shogun','star-trek-1966','viajeros-1982','cinco-en-familia-1994','academia-espacial-1977','automan-1983','el-avispon-verde-1966','v-invasion-extraterrestre','el-auto-fantastico-1982'].some(prefix=>slug===prefix||slug.startsWith(prefix+'-temporada-')))frame.setAttribute('sandbox','allow-scripts allow-same-origin');
