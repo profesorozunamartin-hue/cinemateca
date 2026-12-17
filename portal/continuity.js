@@ -154,6 +154,31 @@
  function recoveryClock(){let since=null;return (buffering,visible,now)=>{if(!buffering||!visible){since=null;return false}if(since===null)since=now;return now-since>=30000}}
  function attach(screen,media,options){
   reset(screen,true);css();
+  // Web-only trial for Capitán de mar y guerra. Keep the initial Play gesture available.
+  const captainPilot=!nativeMobile&&screen.id==='screen'&&screen.closest('#player')&&
+   media.title==='Capitán de mar y guerra'&&media.tagName==='IFRAME'&&
+   new URL(media.src).pathname==='/embed/yBooF6DceeA';
+  let filmGuard=null;
+  function removeFilmGuard(){
+   if(!filmGuard)return;
+   filmGuard.remove();filmGuard=null;
+   media.style.removeProperty('pointer-events');
+   media.removeAttribute('tabindex');
+  }
+  function guardPlayingFilm(){
+   if(filmGuard||media.parentNode!==screen)return;
+   filmGuard=create('div','cm-captain-guard');
+   filmGuard.setAttribute('aria-hidden','true');
+   filmGuard.style.cssText='position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(8,19,24,.035),transparent 22%,transparent 76%,rgba(8,19,24,.09));touch-action:none;user-select:none;pointer-events:auto';
+   media.style.setProperty('pointer-events','none','important');media.tabIndex=-1;
+   if(document.activeElement===media)media.blur();
+   filmGuard.addEventListener('pointerdown',e=>{
+    e.preventDefault();e.stopPropagation();
+    screen.dispatchEvent(new CustomEvent('cinemate:mobileactivity',{bubbles:true}));
+   });
+   for(const event of ['click','dblclick','contextmenu'])filmGuard.addEventListener(event,e=>{e.preventDefault();e.stopPropagation()});
+   screen.append(filmGuard);
+  }
   let alive=true,ended=false,dismissed=false,panel=null,status=null,chosen=null,poll=null,wait=null,yt=null,observer=null;
   let position=0,stallDismissed=false,nativeBuffering=false;const stalled=recoveryClock();
   function rememberPosition(time,duration){if(Number.isFinite(time)&&time>=0&&(!Number.isFinite(duration)||duration<=0||time<duration-2))position=Math.floor(time)}
@@ -181,7 +206,7 @@
    play.type=close.type='button';play.onclick=go;close.onclick=()=>{if(mode==='stalled')stallDismissed=true;else dismissed=true;hide()};close.setAttribute('aria-label','Cerrar y cancelar la reproducción automática');
    if(n&&mode!=='stalled'){if(recover)play.textContent='Siguiente ›';actions.append(play)}if((recover||!n)&&options.onRetry){const retry=create('button','cm-next-secondary','Reintentar');retry.type='button';retry.onclick=()=>{if(!alive)return;retry.disabled=true;options.onRetry(recover?position:0)};actions.append(retry)}actions.append(close);panel.append(mate,info,actions);screen.append(panel);
   }
-  function finish(failed=false){
+  function finish(failed=false){removeFilmGuard();
    if(!alive||ended)return;ended=true;clearInterval(poll);clearTimeout(wait);
    if(!failed&&auto&&!dismissed&&!document.hidden&&candidate()){go();return}
    if(failed||!dismissed)show(failed?'error':'ended',0);
@@ -203,6 +228,10 @@
    if(!alive||ended||!media.isConnected)return;
    try{
     const state=media.tagName==='VIDEO'?(media.ended?0:media.paused?2:nativeBuffering?3:1):target.getPlayerState();
+    if(captainPilot){
+     if(state===1)guardPlayingFilm();
+     else if(state!==3)removeFilmGuard();
+    }
     if(state===0){finish();return}
     const duration=media.tagName==='VIDEO'?media.duration:target.getDuration(),time=media.tagName==='VIDEO'?media.currentTime:target.getCurrentTime(),remaining=Number(duration)-Number(time);
     rememberPosition(Number(time),Number(duration));sampleActivity(target,state,Number(time));
@@ -215,7 +244,7 @@
   autoButton.onclick=()=>{auto=!auto;try{localStorage.setItem('cm-next-episode',auto?'on':'off')}catch(_){}syncAuto();if(!auto&&!ended)hide();else if(!ended)tick(yt||media)};
   manual.onclick=go;updateManual();
   const time=()=>tick(media),end=()=>finish(),error=()=>{if(media.tagName==='VIDEO')rememberPosition(media.currentTime,media.duration);finish(true)},waiting=()=>{nativeBuffering=true;tick(media)},playing=()=>{nativeBuffering=false;tick(media)};
-  function stop(){nativePlayers.delete(media);alive=false;clearInterval(poll);clearTimeout(wait);observer?.disconnect();hide();tools.remove();if(yt&&!media.isConnected){try{yt.destroy()}catch(_){}}yt=null;media.removeEventListener('timeupdate',time);media.removeEventListener('ended',end);media.removeEventListener('error',error);media.removeEventListener('waiting',waiting);media.removeEventListener('playing',playing);media.removeEventListener('pause',playing)}
+  function stop(){removeFilmGuard();nativePlayers.delete(media);alive=false;clearInterval(poll);clearTimeout(wait);observer?.disconnect();hide();tools.remove();if(yt&&!media.isConnected){try{yt.destroy()}catch(_){}}yt=null;media.removeEventListener('timeupdate',time);media.removeEventListener('ended',end);media.removeEventListener('error',error);media.removeEventListener('waiting',waiting);media.removeEventListener('playing',playing);media.removeEventListener('pause',playing)}
   states.set(screen,{stop});
   observer=new MutationObserver(()=>{if(!media.isConnected&&states.get(screen)?.stop===stop)reset(screen)});observer.observe(screen,{childList:true});
   if(media.tagName==='VIDEO'){
