@@ -13,15 +13,18 @@ const nativeMobile=/CineMATE-Mobile\//.test(navigator.userAgent);
 /* Mobile TV: the page owns the touch layer even while an embedded source starts.
    No change to desktop TV, the provider's media, or the station remote. */
 function installMobileTvGuard(){
- if(!nativeMobile)return;
+ const mobileWeb=matchMedia('(pointer:coarse) and (max-width:1100px)');
+ const pilot=()=>!nativeMobile&&mobileWeb.matches&&selected.id==='cm-music';
  const style=el('style');style.id='cm-tv-page-guard-style';
- style.textContent='body.cm-tv #tvScreen{isolation:isolate}body.cm-tv #tvScreen>.cm-tv-page-guard{position:absolute;inset:0;z-index:3;background:linear-gradient(to bottom,rgba(8,19,24,.035),transparent 22%,transparent 76%,rgba(8,19,24,.09));touch-action:none;user-select:none;pointer-events:auto}body.cm-tv #tvScreen>.cm-tv-page-guard[hidden]{display:none!important}body.cm-tv #tvScreen>.cm-app-tv-mask{display:none!important}body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia iframe,body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia video{pointer-events:none!important}';
+ style.textContent='body.cm-tv #tvScreen{isolation:isolate}body.cm-tv #tvScreen>.cm-tv-page-guard{position:absolute;inset:0;z-index:3;background:linear-gradient(to bottom,rgba(8,19,24,.035),transparent 22%,transparent 76%,rgba(8,19,24,.09));touch-action:none;user-select:none;pointer-events:auto}body.cm-tv #tvScreen>.cm-tv-page-guard[hidden]{display:none!important}body.cm-tv #tvScreen.cm-tv-guard-active>.cm-app-tv-mask{display:none!important}body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia iframe,body.cm-tv #tvScreen.cm-tv-guard-active #tvMedia video{pointer-events:none!important}';
  document.head.append(style);
  const guard=el('div','cm-tv-page-guard');guard.hidden=true;guard.setAttribute('aria-hidden','true');screen.append(guard);
- const sync=()=>{const active=power&&!selected.driveLoop&&cover.hidden&&error.hidden&&!!media.querySelector('iframe,video');screen.classList.toggle('cm-tv-guard-active',active);guard.hidden=!active;if(!selected.driveLoop)for(const frame of media.querySelectorAll('iframe')){frame.tabIndex=-1;if(active&&document.activeElement===frame)frame.blur()}};
+ const sync=()=>{const active=(nativeMobile||pilot())&&power&&!selected.driveLoop&&cover.hidden&&error.hidden&&!!media.querySelector('iframe,video');screen.classList.toggle('cm-tv-guard-active',active);guard.hidden=!active;if(active)for(const frame of media.querySelectorAll('iframe')){frame.tabIndex=-1;if(active&&document.activeElement===frame)frame.blur()}};
  guard.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();showRemote()});
  guard.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
  guard.addEventListener('contextmenu',e=>e.preventDefault());
+ guard.addEventListener('dblclick',e=>{e.preventDefault();e.stopPropagation()});
+ if(mobileWeb.addEventListener)mobileWeb.addEventListener('change',sync);else mobileWeb.addListener(sync);
  const observer=new MutationObserver(sync);observer.observe(media,{childList:true,subtree:true});for(const node of [cover,error])observer.observe(node,{attributes:true,attributeFilter:['hidden']});sync();
 }
 
