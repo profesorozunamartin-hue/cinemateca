@@ -67,6 +67,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  if(p.type==='iframe')continuation?.ownFullscreen(n);
  if(cover){screen.prepend(n);if(!started)readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS);watcher=new MutationObserver(()=>{if(!active())cancel()});watcher.observe(screen,{childList:true})}else screen.replaceChildren(n);
  rememberContinuity(m);
+ mountBatmanTrial(screen,n,m);
  if(trackable)continuation.attach(screen,n,{film:m.provider==='youtube'&&!m.channel?{title:m.title,year:m.year}:null,controls:$('close').parentElement,onRetry:position=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,Math.max(0,Number(position)||0),false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
  if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
  if(autoplay)continuation?.enterDesktopFull(screen);
@@ -1297,3 +1298,38 @@ function smartHeader(){
 }
 smartHeader();
 init();
+// Isolated OK.ru web trial. Keep the actual timeline and audio controls interactive.
+function mountBatmanTrial(screen,frame,m){
+ if(m.id!=='editorial-batman-begins-2005'||m.provider!=='okru'||m.channel||
+    !/^https:\/\/ok\.ru\/videoembed\/5300879559407(?:\?|$)/.test(frame.src)||
+    !new URLSearchParams(location.search).has('pruebaOK')||/CineMATE-Mobile\//.test(navigator.userAgent))return;
+ const layer=document.createElement('div');
+ layer.className='cm-ok-trial';
+ layer.innerHTML=`<style>
+ #screen:has(>.cm-ok-trial)>:is(.cm-vod-brand,.cm-web-title,.cm-mobile-reveal){display:none!important}
+ #screen>.cm-ok-trial{position:absolute;inset:0;z-index:16;pointer-events:none;color:#f5f6fa;container-type:inline-size;user-select:none}
+ .cm-ok-trial .ok-mask{position:absolute;inset:0;pointer-events:auto;touch-action:manipulation}
+ .cm-ok-trial.awake .ok-mask{bottom:72px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,calc(50% - 56px) calc(50% - 20px),calc(50% - 56px) calc(50% + 92px),calc(50% + 56px) calc(50% + 92px),calc(50% + 56px) calc(50% - 20px),calc(50% - 56px) calc(50% - 20px),0 0)}
+ .cm-ok-trial .ok-head,.cm-ok-trial .ok-foot{position:absolute;left:0;right:0;display:flex;align-items:center;opacity:0;transition:opacity .16s;background:#141921;box-sizing:border-box}
+ .cm-ok-trial.awake :is(.ok-head,.ok-foot){opacity:1}
+ .cm-ok-trial .ok-head{top:0;height:clamp(52px,12.2%,94px);padding:0 3%;border-bottom:1px solid #383e48;font:700 clamp(13px,2.04cqw,29px)/1.2 system-ui;pointer-events:auto}
+ .cm-ok-trial strong{font:700 clamp(17px,2.78cqw,40px)/1.15 Georgia,serif;border-right:2px solid #e8c778;padding-right:2cqw;margin-right:2cqw}
+ .cm-ok-trial b{color:#e8c778}
+ .cm-ok-trial .ok-foot{bottom:0;height:72px;border-top:1px solid #383e48;background:linear-gradient(#14192199,#14192142);mix-blend-mode:screen}
+ .cm-ok-trial .ok-edge{position:absolute;right:0;bottom:0;height:43px;width:46px;pointer-events:auto;background:#141921;display:grid;place-items:center;opacity:0;color:#e8c778;font:bold 22px Georgia}
+ .cm-ok-trial.awake .ok-edge{opacity:1}
+ </style><div class="ok-mask"></div><div class="ok-head"><strong>Cine<b>MATE</b></strong><span></span></div><div class="ok-foot"></div><div class="ok-edge" aria-hidden="true">M</div>`;
+ layer.querySelector('.ok-head span').textContent=m.title+' ('+m.year+')';
+ let timer;
+ const wake=()=>{layer.classList.add('awake');clearTimeout(timer);timer=setTimeout(()=>layer.classList.remove('awake'),6000)};
+ const events=['pointerdown','pointermove','pointerup','keydown','pointerenter'];
+ for(const type of events)screen.addEventListener(type,wake,true);
+ layer.oncontextmenu=e=>e.preventDefault();
+ screen.append(layer);
+ const observer=new MutationObserver(()=>{
+  if(frame.parentNode===screen&&layer.parentNode===screen)return;
+  observer.disconnect();clearTimeout(timer);layer.remove();
+  for(const type of events)screen.removeEventListener(type,wake,true);
+ });
+ observer.observe(screen,{childList:true});
+}
