@@ -159,9 +159,7 @@
    media.title==='Capitán de mar y guerra'&&media.tagName==='IFRAME'&&
    new URL(media.src).pathname==='/embed/yBooF6DceeA';
   let filmGuard=null,filmToggle=null,filmControls=null,syncFilmProgress=null,syncFilmAudio=null,syncFilmCC=null;
-  let qualityTimeout=0;
   function removeFilmGuard(){
-   clearTimeout(qualityTimeout);
    if(!filmGuard)return;
    filmGuard.remove();filmGuard=null;
    filmControls?.remove();filmControls=filmToggle=syncFilmProgress=syncFilmAudio=syncFilmCC=null;
@@ -353,60 +351,14 @@
     }catch(_){}
     syncFilmCC(yt);
    };
-   const quality=create('button','cm-captain-quality','Calidad');
-   quality.type='button';
-   quality.setAttribute('aria-expanded','false');
-   const panelQuality=create('div','cm-captain-quality-panel');
-   panelQuality.hidden=true;
-   const explain=create('span','','En YouTube, elegí ⚙ → Calidad. La máscara se desactivará temporalmente.');
-   const openQuality=create('button','','Usar controles de YouTube');
-   const backQuality=create('button','','Cancelar');
-   openQuality.type=backQuality.type='button';
-   panelQuality.append(explain,openQuality,backQuality);
-   function restoreControls(){
-    clearTimeout(qualityTimeout);
-    if(!filmGuard||!filmControls)return;
-    filmControls.classList.remove('quality-open','quality-help');
-    panelQuality.hidden=true;
-    quality.setAttribute('aria-expanded','false');
-    media.style.setProperty('pointer-events','none','important');media.tabIndex=-1;
-    if(document.activeElement===media)media.blur();
-    activity();
-   }
-   quality.onclick=e=>{
-    e.stopPropagation();
-    filmControls.classList.add('quality-help');
-    panelQuality.hidden=false;explain.hidden=openQuality.hidden=false;
-    backQuality.textContent='Cancelar';
-    quality.setAttribute('aria-expanded','true');
-    openQuality.focus({preventScroll:true});
-   };
-   openQuality.onclick=e=>{
-    e.stopPropagation();
-    filmControls.classList.replace('quality-help','quality-open');
-    explain.hidden=openQuality.hidden=true;
-    backQuality.textContent='Volver a CineMATE';
-    media.style.removeProperty('pointer-events');media.removeAttribute('tabindex');
-    backQuality.focus({preventScroll:true});
-    qualityTimeout=setTimeout(restoreControls,45000);
-   };
-   backQuality.onclick=e=>{e.stopPropagation();restoreControls();quality.focus({preventScroll:true})};
-   audioRow.append(mute,volume,level,cc,quality,notice);
-   filmControls.append(skipButton(-10),filmToggle,skipButton(10),progress,audioRow,panelQuality);
+   audioRow.append(mute,volume,level,cc,notice);
+   filmControls.append(skipButton(-10),filmToggle,skipButton(10),progress,audioRow);
    const style=create('style');
    style.textContent=`
-    #screen:has(>.cm-captain-guard):not(:has(>.quality-open))>iframe{pointer-events:none!important}
-    #screen .cm-captain-quality,#screen .cm-captain-quality-panel button{min-height:44px;padding:0 9px;border:1px solid white;border-radius:8px;background:#151a23;color:white;font:600 13px system-ui;touch-action:manipulation}
-    #screen .cm-captain-quality-panel:not([hidden]){display:grid;gap:7px;text-align:center;color:white;background:#151a23;padding:10px;border-radius:10px;font:500 14px/1.4 system-ui}
-    #screen>.cm-captain-controls:is(.quality-open,.quality-help){z-index:25;grid-template-columns:1fr;top:50%}
-    #screen>.cm-captain-controls:is(.quality-open,.quality-help)>:not(.cm-captain-quality-panel){display:none}
-    #screen>.cm-captain-controls.quality-open{left:max(10px,env(safe-area-inset-left));top:24%;transform:none;width:max-content}
-    #screen>.quality-open .cm-captain-quality-panel:not([hidden]){padding:0}
-    #screen:has(>.quality-open)>:is(.cm-captain-guard,.cm-web-title,.cm-vod-brand,.cm-mobile-reveal,.cm-desktop-share-cover,.cm-mobile-rotate){display:none!important}
-    #screen:has(>.quality-open)>iframe{pointer-events:auto!important}
+    #screen:has(>.cm-captain-guard)>iframe{pointer-events:none!important}
     #screen>.cm-captain-controls{position:absolute;z-index:4;left:50%;top:min(66%,calc(100% - 140px));transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:6px;width:min(300px,96%)}
     #screen>.cm-captain-controls>button{padding:8px 2px;min-width:0;min-height:46px;background:#151a23;color:white;border:1px solid #fff;border-radius:8px;font:600 clamp(13px,4vw,16px) system-ui;touch-action:manipulation}
-    #screen .cm-captain-audio{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(390px,96vw);display:flex;align-items:center;gap:6px;padding:0 4px 0 0;box-sizing:border-box;color:white;background:#151a23ed;border-radius:8px;font:600 13px system-ui;font-variant-numeric:tabular-nums}
+    #screen .cm-captain-audio{position:absolute;bottom:calc(100% + 6px);left:0;width:100%;display:flex;align-items:center;gap:8px;padding:0 8px 0 0;box-sizing:border-box;color:white;background:#151a23ed;border-radius:8px;font:600 13px system-ui;font-variant-numeric:tabular-nums}
     #screen .cm-captain-cc{flex:none;min-width:44px;height:44px;padding:0 5px;color:#fff;background:#151a23;border:1px solid white;border-radius:8px;font:700 15px system-ui;touch-action:manipulation}
     #screen .cm-captain-cc[aria-pressed=true]{color:#151a23;background:#dfbd7d}
     #screen .cm-captain-cc-status:not([hidden]){position:absolute;bottom:calc(100% + 4px);right:0;max-width:100%;background:#151a23;color:white;padding:5px 9px;border-radius:6px;pointer-events:none}
@@ -417,7 +369,7 @@
     #screen .cm-captain-progress{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(640px,92vw);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;background:#151a23ed;color:white;font:600 13px system-ui;font-variant-numeric:tabular-nums}
     #screen .cm-captain-progress span{min-width:7ch;text-align:center}
     #screen .cm-captain-seek{flex:1;min-width:0;height:44px;margin:0;padding:0;accent-color:#dfbd7d;touch-action:none;cursor:pointer}
-    #screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-controls:not(.quality-open,.quality-help):not(:has(.paused,:focus-visible,:active)){opacity:0;pointer-events:none}
+    #screen:not(:has(>.cm-vod-brand.is-visible))>.cm-captain-controls:not(:has(.paused,:focus-visible,:active)){opacity:0;pointer-events:none}
     #screen:has(>.cm-web-shield:not([hidden]))>.cm-captain-controls{visibility:hidden}`;
    filmGuard.append(style);
    filmToggle.onclick=e=>{
