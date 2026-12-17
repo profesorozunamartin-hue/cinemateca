@@ -549,7 +549,7 @@
     #screen:has(>iframe[data-cm-episode-phase])>:is(.cm-captain-controls,.cm-captain-header){opacity:1!important;transition:none!important}
     #screen:has(>iframe[data-cm-episode-phase])>.cm-captain-controls{pointer-events:auto}
     #screen:has(>.cm-web-shield:not([hidden]))>:is(.cm-captain-controls,.cm-captain-header){visibility:hidden}`;
-   if(collection)style.textContent=style.textContent.replaceAll('#screen',':is(#screen,.collection-screen)');
+   if(collection)style.textContent=style.textContent.replaceAll('.cm-title-series #screen','.cinema #screen').replaceAll('#screen',':is(#screen,.collection-screen)');
    filmGuard.append(style);
    filmToggle.onclick=e=>{
     e.stopPropagation();
@@ -667,7 +667,7 @@
  function resolveList(screen,frame,playlist,index,onResolved,onUnavailable){
   loadYT();let live=true,player=null,timer=null,wait=null,observer=null;
   const start=Date.now(),stop=()=>{live=false;clearInterval(timer);clearTimeout(wait);observer?.disconnect();if(player&&!frame.isConnected){try{player.destroy()}catch(_){}}};
-  function fallback(){if(!live)return;stop();if(!frame.isConnected)return;onUnavailable?.();if(frame.dataset.cmWebFilm&&document.body.classList.contains('cm-title-series'))return;try{if(player){player.playVideoAt(index);return}}catch(_){}if(frame.isConnected){const u=new URL(frame.src);u.searchParams.set('autoplay','1');frame.src=u.href}}
+  function fallback(){if(!live)return;stop();if(!frame.isConnected)return;onUnavailable?.();if(frame.dataset.cmWebFilm&&(frame.dataset.cmMultipart||document.body.classList.contains('cm-title-series')))return;try{if(player){player.playVideoAt(index);return}}catch(_){}if(frame.isConnected){const u=new URL(frame.src);u.searchParams.set('autoplay','1');frame.src=u.href}}
   function check(target){if(!live||!frame.isConnected)return;try{const values=target.getPlaylist();if(Array.isArray(values)&&values.length&&videoId(values[index])){stop();onResolved(values)}}catch(_){}}
   observer=new MutationObserver(()=>{if(!frame.isConnected)stop()});observer.observe(screen,{childList:true});
   function connect(){
@@ -793,7 +793,7 @@ function sectionPlayback(screen,frame,release){
  const ok=u.origin==='https://ok.ru'&&/^\/videoembed\/\d+$/.test(u.pathname);
  if(!ok&&!(['https://www.youtube.com','https://www.youtube-nocookie.com'].includes(u.origin)&&/^\/embed\/[\w-]+$/.test(u.pathname)))return false;
  bindVod(screen,frame);
- const series=document.body.classList.contains('cm-title-series');
+ const series=document.body.classList.contains('cm-title-series')||frame.dataset.cmMultipart==='1';
  carryBars(screen,frame);
  const carrying=!!screen.querySelector(':scope > [data-cm-carry]');
  let timer,done=false;
