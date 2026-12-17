@@ -154,10 +154,10 @@
  function recoveryClock(){let since=null;return (buffering,visible,now)=>{if(!buffering||!visible){since=null;return false}if(since===null)since=now;return now-since>=30000}}
  function attach(screen,media,options){
   reset(screen,true);css();
-  // Web-only trial for Capitán de mar y guerra. Keep the initial Play gesture available.
-  const captainPilot=!nativeMobile&&screen.id==='screen'&&screen.closest('#player')&&
-   media.title==='Capitán de mar y guerra'&&media.tagName==='IFRAME'&&
-   new URL(media.src).pathname==='/embed/yBooF6DceeA';
+  // Only the web movie catalog passes film metadata for prepared YouTube embeds.
+  const film=options.film;
+  const webFilmControls=!nativeMobile&&film&&screen.id==='screen'&&screen.closest('#player')&&
+   media.tagName==='IFRAME'&&/^https:\/\/www\.youtube\.com\/embed\/[\w-]{11}(?:[?#]|$)/.test(media.src);
   let filmGuard=null,filmHeader=null,filmToggle=null,filmControls=null,syncFilmProgress=null,syncFilmAudio=null,syncFilmCC=null;
   let disposeFilmBar=null;
   function removeFilmGuard(){
@@ -405,8 +405,9 @@
    filmHeader=create('div','cm-captain-header');
    const wordmark=create('span','cm-film-wordmark','Cine');
    wordmark.append(create('span','','MATE'));
-   const heading=create('span','cm-film-heading',media.title);
-   heading.append(create('span','',' (2003)'));
+   const heading=create('span','cm-film-heading',film.title);
+   const year=String(film.year||'').trim();
+   if(year)heading.append(create('span','',' ('+year+')'));
    filmHeader.append(wordmark,heading);
    const style=create('style');
    style.textContent=`
@@ -420,7 +421,7 @@
     }
     #screen .cm-film-wordmark{flex:none;font:700 clamp(17px,2.78cqw,40px)/1.15 Georgia,serif;border-right:2px solid #e8c778;padding-right:1.8cqw;margin-right:1.8cqw}
     #screen .cm-film-wordmark span{color:#e8c778}
-    #screen .cm-film-heading{font:700 clamp(13px,2.04cqw,29px)/1.2 system-ui,sans-serif;text-wrap:balance}
+    #screen .cm-film-heading{font:700 clamp(13px,2.04cqw,29px)/1.2 system-ui,sans-serif;text-wrap:balance;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
     #screen .cm-film-heading span{font-weight:400;color:#bec0c6;white-space:nowrap}
     #screen>.cm-captain-controls{
      --key:clamp(44px,5.3cqw,62px);--gap:clamp(6px,1.55cqw,26px);--gold:#e8c778;
@@ -544,7 +545,7 @@
    if(!alive||ended||!media.isConnected)return;
    try{
     const state=media.tagName==='VIDEO'?(media.ended?0:media.paused?2:nativeBuffering?3:1):target.getPlayerState();
-    if(captainPilot){
+    if(webFilmControls){
      // Keep one guard throughout playback, including buffering and transient player resets.
      if(state===1||filmGuard)guardPlayingFilm();
      if(filmToggle&&(state===1||state===2)){
