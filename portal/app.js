@@ -1326,25 +1326,31 @@ function mountBatmanTrial(screen,frame,m){
  for(const type of events)screen.addEventListener(type,wake,true);
  layer.oncontextmenu=e=>e.preventDefault();
  if(new URLSearchParams(location.search).get('pruebaOK')==='api'){
-  const badge=document.createElement('output');
-  badge.style.cssText='position:absolute;left:12%;top:25%;z-index:40;max-width:75%;background:#141921;color:white;font:15px system-ui;padding:10px';
-  const kinds=new Set();
+  const badge=document.createElement('div');
+  badge.style.cssText='position:absolute;left:10%;top:20%;z-index:40;max-width:80%;background:#141921;color:white;font:15px system-ui;padding:10px;pointer-events:auto';
+  layer.append(badge);
+  const out=document.createElement('output');badge.append(out);
+  let log=[],idx=0,clock,paused=false,start=false;
+  const note=v=>{log.push(v);out.textContent=log.slice(-18).join(' / ')};
   const listen=e=>{
-   if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow||kinds.size>=12)return;
+   if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow)return;
    let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch{return}}
-   if(!d||typeof d!=='object')return;
-   const names=[d.type,d.event,d.method,d.context,d.name].filter(v=>typeof v==='string'&&/^[a-zA-Z._:-]{1,40}$/.test(v));
-   kinds.add(Object.keys(d).slice(0,8).join(',')+' '+names.join(' '));
-   badge.textContent='Señales del reproductor · '+[...kinds].join(' / ');
+   if(!d?.event)return;
+   if(d.event==='timeupdate'){if(!start){start=true;note(typeof e.data+' '+d.time+' de '+d.duration)}return}
+   note(idx+' '+d.event+' '+[d.volume,d.muted,d.time].filter(x=>x!=null).join(' '));
+   if(/pause/i.test(d.event)){paused=true;clearInterval(clock)}
   };
-  badge.textContent='Esperando respuesta de OK.ru';
-  layer.append(badge);window.addEventListener('message',listen);
-  let count=0;
-  const ping=setInterval(()=>{
-   if(!frame.isConnected||++count>20){clearInterval(ping);window.removeEventListener('message',listen);return}
-   frame.contentWindow.postMessage(JSON.stringify({context:'player.js',version:'0.0.11',method:'getDuration',listener:'cmDuration'}),'https://ok.ru');
-   if(!kinds.size)badge.textContent='OK.ru · Sin respuesta a getDuration ('+count+')';
-  },1000);
+  window.addEventListener('message',listen);
+  const send=(i,cmd,value)=>{
+    let k=['method','command','event','action','type','cmd','message','name','func'][Math.floor(i/2)];
+    const obj={[k]:cmd,...(value===undefined?{}:{value,time:value,volume:value,seconds:value,position:value,data:value,argument:value,args:[value]})};
+    frame.contentWindow.postMessage(i===18?cmd:i%2?JSON.stringify(obj):obj,'https://ok.ru');
+  };
+  const btn=(label,act)=>{let b=document.createElement('button');b.textContent=label;b.style.cssText='padding:10px;background:#345;color:white';b.onclick=act;badge.append(b)};
+  note('Prueba de pausa');
+  btn('Probar pausa',()=>{clearInterval(clock);idx=0;paused=false;clock=setInterval(()=>{if(!frame.isConnected||idx>=19||paused){clearInterval(clock);return}send(idx++,'pause');note('P'+idx)},450)});
+  for(const cmd of ['play','resume','seek','seekTo','setVolume','mute','unmute','setMuted'])btn(cmd,()=>send(idx-1,cmd,cmd.startsWith('seek')?60:cmd==='setVolume'?0.4:undefined));
+  const cleanup=new MutationObserver(()=>{if(!frame.isConnected){clearInterval(clock);window.removeEventListener('message',listen);cleanup.disconnect()}});cleanup.observe(screen,{childList:true});
  }
  screen.append(layer);
  // The fullscreen container can reserve a separate row below the iframe.
