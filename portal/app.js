@@ -67,7 +67,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  if(p.type==='iframe')continuation?.ownFullscreen(n);
  if(cover){screen.prepend(n);if(!started)readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS);watcher=new MutationObserver(()=>{if(!active())cancel()});watcher.observe(screen,{childList:true})}else screen.replaceChildren(n);
  rememberContinuity(m);
- if(trackable)continuation.attach(screen,n,{controls:$('close').parentElement,onRetry:position=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,Math.max(0,Number(position)||0),false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
+ if(trackable)continuation.attach(screen,n,{film:m.provider==='youtube'&&!m.channel?{title:m.title,year:m.year}:null,controls:$('close').parentElement,onRetry:position=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,Math.max(0,Number(position)||0),false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
  if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
  if(autoplay)continuation?.enterDesktopFull(screen);
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
@@ -162,9 +162,11 @@ function restoreCatalog(path=movieCatalogPage?movieCatalogUrl(selectedGenre):'/'
  return wasDetail;
 }
 function detailError(message){window.CineMATEContinuity?.reset($('screen'));setDetailMode(true);detailMovie=null;renderFilmCast(null);$('screen').replaceChildren();$('screen').hidden=true;$('watchTitle').textContent='Película no disponible';$('watchInfo').textContent=message;$('shareFilm').hidden=true;$('shareStatus').hidden=true;$('player').hidden=false;document.title='Película no disponible | CineMATE';window.dispatchEvent(new Event('cinemate:detail'))}
-function syncRoute(){
+function syncRoute(event){
  if(actorDialog?.open)actorDialog.close();
  const id=routeId();
+ // Leaving theater mode keeps the current movie playing.
+ if(event?.state?.cmLocalView?.keys?.includes('movie-play')&&id===String(detailMovie?.id)&&$('screen').querySelector('.cm-captain-controls'))return;
  if(id===null){
   const wasDetail=restoreCatalog(null);
   if(searchRoute())syncSearchRoute();
