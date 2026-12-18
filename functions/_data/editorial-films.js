@@ -1,3 +1,4 @@
+import {YOUTUBE_BATCH_20261218} from './youtube-batch-20261218.js';
 // Repository-managed editorial additions. These are not written to Apps Script.
 const FILMS=[
   {
@@ -31374,7 +31375,12 @@ export function mergeEditorialFilms(movies){
   for(const name of Array.isArray(names)?names:[]){const k=fold(name);if(!k||seen.has(k))continue;const actor=resolveActor(name);if(actor){cast.push(actor);seen.add(k)}}
   return cast;
  };
- for(const film of FILMS){
+ // The new batch has no verified release years: conservatively skip matches against the complete upstream and editorial catalog.
+ const knownBatchTitles=new Set([...movies,...FILMS].flatMap(m=>[m.title,m.original,...(m.aliases||[])].map(fold).filter(Boolean)));
+ const videoKey=m=>{try{const u=new URL(m.url);if(u.hostname==='youtu.be')return u.pathname.slice(1);if(/^(www\.)?youtube\.com$/.test(u.hostname))return u.searchParams.get('v')||u.pathname.match(/^\/(?:embed|live|shorts)\/([\w-]{11})/)?.[1]||''}catch{}return ''};
+ const knownBatchVideos=new Set([...movies,...FILMS].map(videoKey).filter(Boolean));
+ for(const film of [...FILMS,...YOUTUBE_BATCH_20261218]){
+  if(film.id.startsWith('editorial-ytbatch-')&&(knownBatchTitles.has(fold(film.title))||knownBatchVideos.has(videoKey(film))))continue;
   let existing=Math.min(byId.get(film.id)??Infinity,byUrl.get(film.url)??Infinity);
   const years=[String(film.year),film.id==='editorial-gallito-ciego-2001'?'2000':String(film.year),...(film.dedupeYears||[])];
   const names=[film.title,film.original,...(film.id.startsWith('editorial-transfer-20261213-')?(film.aliases||[]):[])].filter(Boolean);
