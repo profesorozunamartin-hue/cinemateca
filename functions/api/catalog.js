@@ -116,14 +116,16 @@ async function publicResponse(stored,state,context){
  try{
   if(stamp&&Number(stamp)>0){
    cache=caches.default;
-   key=new Request(new URL('/__cm-prepared-catalog-v1/'+stamp+'/'+country+'/'+configured,context.request.url).href);
+   key=new Request(new URL('/__cm-prepared-catalog-v2/'+stamp+'/'+country+'/'+configured,context.request.url).href);
    const hit=await cache.match(key);
    if(hit&&hit.ok)return new Response(hit.body,{status:hit.status,headers:publicHeaders(hit,stored,state,'HIT')});
   }
  }catch{}
  const data=await stored.json();
  const merged=stored.headers.get('X-CineMATE-Base-Version')===BASE_VERSION?data.movies:prepareBase(data.movies);
- const audit=await filterYouTubeMovies(merged,context);
+ // Keep the editorial record private until the TokyVideo source is replaced.
+ const visible=merged.filter(m=>!(m.id==='366d68d0-f05a-439e-b14a-698282cc7229'&&m.provider==='tokyvideo'));
+ const audit=await filterYouTubeMovies(visible,context);
  const headers=publicHeaders(stored,stored,state,'MISS');
  headers.set('X-CineMATE-YouTube-Audit',audit.status);
  headers.set('X-CineMATE-YouTube-Hidden',String(audit.hidden));

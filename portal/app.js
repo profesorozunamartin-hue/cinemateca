@@ -5,6 +5,8 @@ const $=id=>document.getElementById(id);
 let movies=[],selectedGenre='',detailMovie=null,catalogReady=false,heroStarted=false;
 function https(s){try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u:null}catch{return null}}
 function player(m){
+ // Also exclude the retired source in previously cached catalogs.
+ if(m.id==='366d68d0-f05a-439e-b14a-698282cc7229'&&m.provider==='tokyvideo')return null;
  const u=https(m.url);if(!u)return null;
  if(m.provider==='youtube'&&['www.youtube.com','youtube.com','youtu.be'].includes(u.hostname)&&!u.port){const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.match(/^\/embed\/([A-Za-z0-9_-]{11})\/?$/)?.[1];return /^[A-Za-z0-9_-]{11}$/.test(id||'')?{type:'iframe',src:'https://www.youtube.com/embed/'+id}:null}
  if(m.provider==='tokyvideo'&&['tokyvideo.com','www.tokyvideo.com'].includes(u.hostname)&&!u.port&&!u.username&&!u.password){const id=u.pathname.match(/^\/embed\/([1-9]\d{0,14})\/?$/)?.[1];return id?{type:'iframe',src:'https://www.tokyvideo.com/embed/'+id}:null}
