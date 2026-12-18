@@ -243,8 +243,14 @@ function syncRoute(event){
   else if(!$('searchPanel').hidden||wasDetail){setSearchOpen(false);$('search').value='';searchType='todo';startHomeHero();render()}
   return;
  }
+ // Returning from playback must keep the open title even during a catalog refresh.
+ if(event?.type==='popstate'&&detailMovie&&String(detailMovie.id)===id){
+  if(!screenHasMoviePlayback()&&$('screen').querySelector(':scope > .player-cover'))return;
+  play(detailMovie,0,false);return;
+ }
  if(!catalogReady)return;
- const m=(pendingCatalog?.movies||movies).find(x=>String(x.id)===id);
+ const m=pendingCatalog?.movies.find(x=>String(x.id)===id)||
+  (!pendingCatalog||event?.type==='popstate'?movies.find(x=>String(x.id)===id):null);
  if(m)play(m,0,false);else detailError('Esta película ya no está disponible en el catálogo.');
 }
 async function shareCurrentFilm(){if(!detailMovie)return;const m=detailMovie,url=new URL(filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=4':'?v=2'),location.origin).href;const status=$('shareStatus');status.hidden=true;
