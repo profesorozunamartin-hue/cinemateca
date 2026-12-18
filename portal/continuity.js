@@ -619,7 +619,8 @@
     #screen:has(>iframe[data-cm-episode-phase])>.cm-captain-controls{pointer-events:auto}
     #screen:has(>iframe[data-cm-mobile-film-start])>.player-cover-transition{background-color:#101114!important;opacity:1!important;z-index:60!important;pointer-events:auto!important;transition:none!important;isolation:isolate}
     #screen:has(>.player-cover-transition)>iframe[data-cm-mobile-film-start]{z-index:0!important}
-    #screen:has(>.cm-web-shield:not([hidden]))>:is(.cm-captain-controls,.cm-captain-header){visibility:hidden}`;
+    #screen:has(>.cm-web-shield:not([hidden]))>:is(.cm-captain-controls,.cm-captain-header){pointer-events:none!important}
+    #screen:has(>.cm-web-shield:not([hidden])):not(:has(>.cm-vod-brand.is-visible))>:is(.cm-captain-controls,.cm-captain-header){visibility:hidden}`;
    if(collection)style.textContent=style.textContent.replaceAll('.cm-title-series #screen','.cinema #screen').replaceAll('#screen',':is(#screen,.collection-screen)');
    filmGuard.append(style);
    filmToggle.onclick=e=>{
@@ -1393,11 +1394,41 @@ function sectionPlayback(screen,frame,release){
 @media(max-width:480px){.cinema .cm-web-film.cm-pilot-expanded>.cm-vod-brand .cm-vod-brand-message,.cinema .cm-web-film.cm-pilot-expanded>.cm-vod-brand .cm-vod-brand-divider{display:none!important}}
 .cinema .cm-phone-browser-view.cm-web-film.cm-pilot-expanded>.cm-web-shield:not([hidden]){display:block;position:absolute;inset:0;z-index:50;touch-action:none;user-select:none;background:transparent}
 .cinema .cm-web-shield button{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #d8ad52;background:#0a2535;color:white;font:600 15px system-ui}
+.cinema .cm-web-film:has(>.cm-vod-brand.is-visible)>.cm-web-shield button{bottom:50%;transform:translateY(50%)}
 .cinema .cm-web-shield button[hidden]{display:none!important}`;
   document.head.append(css);
  }
+ // Older Android shells remove cm-app-awake when they receive the lock tap.
+ // Hold only the plaques belonging to the current video, never the next one.
+ if(nativeMobile){
+  const css=document.createElement('style');
+  css.textContent='html.cm-native-mobile .cinema .cm-phone-browser-view.cm-pilot-expanded:has(>iframe)>.cm-app-plaque.cm-lock-hold{opacity:1!important;visibility:visible!important;pointer-events:none!important}';
+  document.head.append(css);
+  document.addEventListener('click',event=>{
+   const panel=event.target.closest?.('.cm-app-lock')?.closest('.cm-phone-browser-view.cm-pilot-expanded');
+   if(!panel)return;
+   const plaques=panel.querySelectorAll(':scope > .cm-app-plaque');
+   for(const plaque of plaques){
+    clearTimeout(plaque.cmLockTimeout);
+    plaque.classList.add('cm-lock-hold');
+    plaque.cmLockTimeout=setTimeout(()=>plaque.classList.remove('cm-lock-hold'),6000);
+   }
+  },true);
+ }
+ function holdLockedBars(unlock){
+  clearTimeout(timer);timer=0;visibleUntil=0;
+  clearTimeout(unlockTimer);
+  banner.classList.add('is-visible');topBanner?.classList.add('is-visible');
+  unlock.hidden=false;
+  unlockTimer=setTimeout(()=>{unlock.hidden=true;hide()},6000);
+ }
+ function setLockInput(value){
+  media.inert=value;
+  banner.inert=value;
+  for(const controls of screen.querySelectorAll(':scope > .cm-captain-controls'))controls.inert=value;
+ }
  function releaseLock(){
-  clearTimeout(unlockTimer);locked=false;
+  clearTimeout(unlockTimer);if(locked)setLockInput(false);locked=false;
   if(shield)shield.hidden=true;
   if(media)media.inert=false;
  }
@@ -1414,9 +1445,9 @@ function sectionPlayback(screen,frame,release){
   banner.querySelector('.cm-mobile-nav-actions').prepend(lock);
   shield=document.createElement('div');shield.className='cm-web-shield';shield.hidden=true;
   const unlock=document.createElement('button');unlock.type='button';unlock.textContent='Desbloquear';
-  const reveal=()=>{clearTimeout(unlockTimer);unlock.hidden=false;unlockTimer=setTimeout(()=>{unlock.hidden=true},6000)};
+  const reveal=()=>holdLockedBars(unlock);
   shield.append(unlock);screen.append(topBanner,shield);
-  lock.onclick=e=>{e.stopPropagation();locked=true;hide();media.inert=true;shield.hidden=false;reveal()};
+  lock.onclick=e=>{e.stopPropagation();locked=true;setLockInput(true);shield.hidden=false;reveal()};
   shield.onclick=e=>{e.stopPropagation();reveal()};
   shield.oncontextmenu=e=>e.preventDefault();
   unlock.onclick=e=>{e.stopPropagation();releaseLock();show()};
