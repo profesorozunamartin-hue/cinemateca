@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T20:48:38.827510+00:00",
+  "checkedAt": "2026-12-18T00:37:43.248066+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -64,8 +64,8 @@
     {
       "id": "luzu",
       "name": "Luzu TV",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "dw",
@@ -142,8 +142,8 @@
     {
       "id": "hiox-telefe",
       "name": "Telefe",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-eltrece",
@@ -191,7 +191,7 @@
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
       "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
     },
     {
       "id": "hiox-senado",
@@ -232,14 +232,14 @@
     {
       "id": "hiox-carajo",
       "name": "Carajo",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-olga",
       "name": "Olga",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC7mJ2EDXFomeDIRFu5FtEbA: The channel is not currently live"
     },
     {
       "id": "hiox-blender",
@@ -256,8 +256,8 @@
     {
       "id": "hiox-vorterix",
       "name": "Vorterix",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCvCTWHCbBC0b9UIeLeNs8ug: The channel is not currently live"
     },
     {
       "id": "hiox-urbana",
@@ -352,8 +352,8 @@
     {
       "id": "hiox-imagen-noticias",
       "name": "Imagen Noticias (México)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-tvperu-noticias",
