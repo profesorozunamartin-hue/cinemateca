@@ -68,6 +68,17 @@
   const style=create('style');style.textContent=
    '.cm-phone-browser-view>.cm-mobile-rotate{position:absolute;z-index:14;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 12px;padding:9px 12px;border:1px solid #b89a61;border-radius:10px;background:#141a21eb;color:#fff;font:600 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none}.cm-phone-browser-view>.cm-mobile-rotate button{pointer-events:auto;color:#fff;background:transparent;border:1px solid #b89a61;border-radius:999px;padding:6px 10px;font:600 12px system-ui}.cm-phone-browser-view.cm-pilot-expanded>.cm-mobile-rotate button{display:none}@media(orientation:landscape){.cm-phone-browser-view>.cm-mobile-rotate{display:none}}';
   style.textContent+=`
+
+ /* Drive pilot — Entrevista con el vampiro, browser only.
+    Keep the same visible rectangle and the existing bottom touch strip. */
+ html:not(.cm-native-mobile) .cinema #player #screen.cm-phone-browser-view.cm-pilot-expanded:has(>iframe[src^="https://drive.google.com/file/d/1QR_8yBJhAuVv0mYWfKfpm9I8qglkOwyr/preview"]){overflow:hidden!important}
+ html:not(.cm-native-mobile) .cinema #player #screen.cm-phone-browser-view.cm-pilot-expanded>iframe[src^="https://drive.google.com/file/d/1QR_8yBJhAuVv0mYWfKfpm9I8qglkOwyr/preview"]{
+  width:125%!important;height:calc((100% - var(--cm-mobile-edge)) * 1.25)!important;
+  transform-origin:0 0!important;transform:scale(.8)!important;inset:0 auto auto 0!important
+ }
+ html:not(.cm-native-mobile) .cinema #player #screen.cm-phone-browser-view:has(>iframe[src^="https://drive.google.com/file/d/1QR_8yBJhAuVv0mYWfKfpm9I8qglkOwyr/preview"]):not(:has(>.player-cover))::after{
+  content:"";position:absolute;top:0;right:0;width:52px;height:52px;z-index:3;pointer-events:auto
+ }
  /* Stable viewer geometry, like desktop: no reflow when controls appear. */
  .cinema .cm-phone-browser-view.cm-pilot-expanded{--cm-mobile-edge:24px;padding:0!important;min-height:0!important;height:100%!important}
  .cinema .cm-phone-browser-view.cm-pilot-theater{height:100dvh!important}
