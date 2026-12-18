@@ -1173,7 +1173,7 @@ function sectionPlayback(screen,frame,release){
   const detail=series||Boolean(collection&&body.querySelector('#collectionDetail:not([hidden])>.collection-intro'));
   // A rotated phone still reports portrait viewport dimensions.
   const phoneSeries=series&&root.classList.contains('cm-phone-vod');
-  const enabled=detail&&(landscapePreview.matches||phoneSeries)&&!playing;
+  const enabled=detail&&(landscapePreview.matches||phoneSeries)&&!playing&&!root.classList.contains('cm-phone-sheet');
   body.classList.toggle('cm-landscape-preview',enabled);
   if(!enabled){closePreviewMenu();if(previewGrid)resetPreviewGrid();return}
   queuePreviewGrid();
@@ -1519,4 +1519,146 @@ function sectionPlayback(screen,frame,release){
  document.addEventListener('webkitfullscreenchange',viewportChange);
  window.addEventListener('resize',viewportChange,{passive:true});
  schedule();
+})();
+
+// One phone title page. Keep the existing catalog and the original playback
+// handlers, including the user gesture needed to request fullscreen.
+(()=>{
+ if(!document.documentElement.classList.contains('cm-phone-vod')||!document.body.matches('.cinema:not(.cm-tv)')||!window.HTMLDialogElement?.prototype.showModal||!document.querySelector('#screen,#collectionDetail'))return;
+ document.documentElement.classList.add('cm-phone-sheet');
+ const make=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n};
+ const style=make('style','');
+ style.textContent=`
+ #cmPhoneTitle{position:fixed;inset:0;margin:0;border:none;padding:0;width:100dvw;height:100dvh;max-width:none;max-height:none;background:#0c1016;color:#f6f4ed;overflow:hidden;font-family:system-ui,sans-serif}
+ #cmPhoneTitle::backdrop{background:#0c1016}
+ #cmPhoneTitle *{box-sizing:border-box}
+ #cmPhoneTitle .pt-stage{position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;padding:clamp(9px,3.7vmin,22px) max(4vmax,env(safe-area-inset-left),env(safe-area-inset-right));gap:2vmin;overflow:hidden}
+ @media(orientation:portrait){#cmPhoneTitle .pt-stage{inset:0 auto auto 0;width:100dvh;height:100dvw;transform-origin:0 0;transform:translateX(100dvw) rotate(90deg)}}
+ #cmPhoneTitle .pt-art,#cmPhoneTitle .pt-stage:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 32%;z-index:-2}
+ #cmPhoneTitle .pt-stage:before{content:"";z-index:-1;background:linear-gradient(to top,#06080cee,transparent 80%),linear-gradient(90deg,#0c1016fa,#0c1016bf 45%,#0c101620)}
+ #cmPhoneTitle .pt-bar,#cmPhoneTitle .pt-actions{display:flex;align-items:center;gap:1.4vmax;flex:none}
+ #cmPhoneTitle .pt-logo{margin-left:auto;font:bold clamp(18px,6vmin,30px) Georgia,serif;color:white}
+ #cmPhoneTitle .pt-logo b{color:#e6bd7b}
+ #cmPhoneTitle :is(button,a){display:inline-flex;justify-content:center;align-items:center;min-height:40px;min-width:42px;padding:0 2.2vmax;background:#141b24dc;color:#fff;border:1px solid #ffffff52;border-radius:25px;font:650 clamp(13px,4vmin,18px)/1.2 system-ui;text-decoration:none;touch-action:manipulation}
+ #cmPhoneTitle button:focus:not(:focus-visible){outline:none}
+ #cmPhoneTitle .pt-stage:focus{outline:none}
+ #cmPhoneTitle button:disabled{opacity:.5}
+ #cmPhoneTitle .pt-play{background:#e4bf82;color:#10141b;padding:0 3vmax}
+ #cmPhoneTitle .pt-main{flex:1;min-height:0;display:flex;justify-content:center;flex-direction:column;gap:2vmin}
+ #cmPhoneTitle .pt-main>*{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;margin:0;text-shadow:0 1px 5px #000}
+ #cmPhoneTitle h1{width:88%;font:700 clamp(22px,9vmin,50px)/1.04 Georgia,serif;-webkit-line-clamp:2;overflow-wrap:anywhere}
+ #cmPhoneTitle .pt-meta{font:600 clamp(12px,3.6vmin,17px)/1.3 system-ui;color:#ebce9e;-webkit-line-clamp:1}
+ #cmPhoneTitle .pt-summary{max-width:70%;font:400 clamp(13px,4.1vmin,20px)/1.36 system-ui;-webkit-line-clamp:3}
+ #cmPhoneTitle [hidden]{display:none!important}
+ #cmPhoneTitle .pt-sheet{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));align-content:start;gap:10px;padding:3px}
+ #cmPhoneTitle .pt-sheet :is(button,a){min-height:50px;border-radius:10px;padding:9px 12px;background:#161e29ef;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+ #cmPhoneTitle .pt-sheet :is([aria-current=page],[aria-pressed=true]){border-color:#e6bd7b;color:#e6bd7b}
+ #cmPhoneTitle .pt-sheet :is(h2,p,.pt-seasons){grid-column:1/-1;margin:0}
+ #cmPhoneTitle .pt-sheet h2{font:600 21px Georgia;color:#edce95}
+ #cmPhoneTitle .pt-sheet p{font-size:16px;line-height:1.45}
+ #cmPhoneTitle .pt-seasons{display:flex;flex-wrap:wrap;gap:6px}
+ #cmPhoneTitle .pt-stage:has(.pt-sheet:not([hidden])):before{background:#090e15ed}
+ @media(orientation:portrait){#cmPhoneTitle .pt-sheet,#cmPhoneTitle .pt-sheet :is(button,a){touch-action:pinch-zoom}}
+ @media(max-height:265px),(max-width:265px){#cmPhoneTitle .pt-summary{-webkit-line-clamp:1}#cmPhoneTitle h1{font-size:20px}}
+ @media(max-height:340px),(max-width:340px){#cmPhoneTitle .pt-stage{padding-block:7px;gap:4px}#cmPhoneTitle .pt-main{gap:4px}#cmPhoneTitle .pt-summary{-webkit-line-clamp:2;max-width:88%}#cmPhoneTitle :is(button,a){padding-inline:1.6vmax}}
+ `;
+ document.head.append(style);
+ const dialog=make('dialog','');dialog.id='cmPhoneTitle';dialog.setAttribute('aria-label','Portada');
+ const stage=make('div','pt-stage'),art=make('img','pt-art'),bar=make('div','pt-bar'),logo=make('span','pt-logo','Cine'),main=make('div','pt-main'),actions=make('div','pt-actions'),sheet=make('div','pt-sheet');
+ const title=make('h1',''),meta=make('p','pt-meta'),summary=make('p','pt-summary');
+ const button=(label,fn,cls='')=>{const b=make('button',cls,label);b.type='button';b.onclick=fn;return b};
+ const back=button('‹ Volver',goBack);
+ stage.tabIndex=-1;stage.autofocus=true;
+ logo.append(make('b','','MATE'));bar.append(back,logo);art.alt='';art.onerror=()=>art.hidden=true;
+ main.append(title,meta,summary);stage.append(art,bar,main,actions,sheet);dialog.append(stage);document.body.append(dialog);
+ let current=null,mode='',drag=null;
+ const movie=()=>current?.classList.contains('player-cover');
+ const play=()=>current.querySelector('.player-cover-play,.cm-title-play-button');
+ const episodes=()=>Array.from(document.querySelectorAll('#episodeGrid .episode-card,#collectionDetail .collection-episode-card')).filter(x=>!x.disabled);
+ const seasons=()=>Array.from(document.querySelectorAll('#seasonSelector:not([hidden]) .season-choice,#collectionDetail .shelf-actions:not([hidden]) :is(button,a)'));
+ const similar=()=>current.querySelectorAll('.cm-title-similar:not([hidden]) a');
+ const get=q=>current.querySelector(q)?.textContent.trim()||'';
+ function start(target){
+  if(!target||target.disabled)return;
+  target.click();sync();
+ }
+ function goBack(){
+  if(mode){display('');return}
+  if(movie()){dialog.close();document.getElementById('close')?.click();return}
+  location.href=document.body.dataset.collection?location.pathname:'/series.html';
+ }
+ dialog.oncancel=e=>{e.preventDefault();goBack()};
+ function display(kind){
+  mode=kind;sheet.hidden=!kind;main.hidden=actions.hidden=!!kind;
+  back.textContent=kind?'‹ Portada':'‹ Volver';
+  sheet.replaceChildren();
+  if(!kind)return;
+  sheet.append(make('h2','',kind));
+  if(kind==='Episodios'){
+   const row=make('div','pt-seasons');
+   for(const s of seasons()){
+    const link=s.tagName==='A'?s.cloneNode(true):button(s.textContent,()=>{s.click();display(kind)});
+    if(s.getAttribute('aria-pressed')==='true')link.setAttribute('aria-pressed','true');
+    row.append(link)
+   }
+   if(row.childElementCount)sheet.append(row);
+   episodes().forEach((ep,i)=>{
+    const pick=button('▶︎  '+(ep.querySelector('strong')?.textContent||'Episodio '+(i+1)),()=>start(ep));
+    if(ep.getAttribute('aria-pressed')==='true')pick.setAttribute('aria-pressed','true');
+    sheet.append(pick)
+   })
+  }else if(kind==='Similares'){
+   for(const a of similar()){const link=make('a','',a.querySelector('strong')?.textContent||a.textContent);link.href=a.href;sheet.append(link)}
+  }else{
+   sheet.append(make('p','',title.textContent),make('p','',meta.textContent));
+   for(const p of current.querySelectorAll('.cm-title-info p:not([hidden])'))if(p.textContent.trim())sheet.append(make('p','',p.textContent))
+  }
+  sheet.scrollTop=0
+ }
+ const launch=button('▶︎ Reproducir',null,'pt-play'),list=button('Episodios',()=>display('Episodios')),related=button('Similares',()=>display('Similares')),details=button('Ficha',()=>display('Ficha'));
+ actions.append(launch,list,related,details);
+ function set(node,value){if(node.textContent!==value)node.textContent=value}
+ function sync(){
+  const source=document.querySelector('#player:not([hidden]) #screen>.cm-detail-cover:not(.player-cover-transition,.cm-toky-cover),#hero.cm-detail-intro:not([hidden]),#collectionDetail:not([hidden])>.cm-detail-intro');
+  if(!source||source.closest('[hidden]')||document.querySelector('#collectionDetail .collection-screen:not([hidden]),#player:not([hidden]) #screen>:is(iframe,video)')){
+   if(dialog.open)dialog.close();current=null;return
+  }
+  const fresh=current!==source;current=source;
+  if(!play())return;
+  const img=source.querySelector('.player-cover-art,.collection-intro-art,#seriesHeroImage');
+  const url=img?.getAttribute('src')||'';
+  if(url!==art.getAttribute('src')){art.hidden=!url;if(url)art.src=url;else art.removeAttribute('src')}
+  set(title,get('.player-cover-details h3,h1'));
+  set(meta,get('.player-cover-details p,.cm-title-center .hero-meta'));
+  const description=get('.cm-title-summary:not([hidden])');
+  const notice=source.querySelector('.cm-title-layout > .hero-meta');
+  const retry=notice?.querySelector('button');
+  const waiting=notice?.textContent.includes('Cargando episodio…');
+  set(summary,notice?.textContent|| (description==='Sinopsis no disponible.'?'':description));
+  summary.hidden=!summary.textContent;meta.hidden=!meta.textContent;
+  launch.disabled=!retry&&(play().disabled||waiting);
+  set(launch,retry?'Reintentar':waiting?'Cargando…':'▶︎ Reproducir');
+  launch.onclick=()=>start(source.querySelector('.cm-title-layout > .hero-meta button')||play());
+  if(waiting&&mode)display('');
+  list.hidden=movie()||(!document.querySelector('#episodeGrid .episode-card:not(:disabled),#collectionDetail .collection-episode-card:not(:disabled)')&&!seasons().length);
+  related.hidden=!similar().length;
+  if(fresh)display('');
+  if(!dialog.open)dialog.showModal()
+ }
+ // When the browser stays portrait the local vertical axis runs right to left.
+ sheet.onpointerdown=e=>{
+  drag=e.isPrimary&&e.pointerType==='touch'&&matchMedia('(orientation:portrait)').matches?{x:e.clientX,top:sheet.scrollTop,id:e.pointerId}:null
+ };
+ sheet.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x;
+  if(Math.abs(dx)<7&&!sheet.hasPointerCapture(e.pointerId))return;
+  sheet.setPointerCapture(e.pointerId);sheet.scrollTop=drag.top+dx
+ };
+ sheet.onpointerup=sheet.onpointercancel=()=>drag=null;
+ new MutationObserver(records=>{
+  if(!current&&!document.body.matches('.film-detail,.cm-title-series,[data-collection]'))return;
+  if(records.some(r=>!dialog.contains(r.target)&&(r.type==='childList'||r.target.closest('#player,#hero,#collectionDetail,#episodeGrid'))))sync()
+ }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','disabled','src']});
+ sync()
 })();
