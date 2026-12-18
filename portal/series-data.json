@@ -62246,6 +62246,722 @@
           "title": "Episodio 22"
         }
       ]
+    },
+    {
+      "slug": "samurai-x-1996-temporada-1",
+      "title": "Samurai X — Temporada 1",
+      "year": 1996,
+      "genre": "Animación · Anime · Acción · Aventuras",
+      "publisher": "Fuji TV",
+      "country": "Japón",
+      "synopsis": "Kenshin Himura, antiguo espadachín al servicio de la revolución, recorre el Japón de la era Meiji decidido a proteger a los inocentes sin volver a matar. Su pasado y nuevos adversarios ponen a prueba su promesa.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 1,
+      "count": 28,
+      "poster": "https://image.tmdb.org/t/p/w780/AwhfYDJHEsgUzEkd7Dp3fKaeHHU.jpg",
+      "episodes": [
+        {
+          "id": "1Lg9-Ssnkkw3Dd7PRtt9FMb6cEslHl0Rz",
+          "sourceSeason": 1,
+          "sourceNumber": 1,
+          "number": 1,
+          "title": "Episodio 1 · El batusai Himura, el espadachin legendario"
+        },
+        {
+          "id": "1Eq3xOHgmhgxAZFvu5szS-iZNUBV-NcP0",
+          "sourceSeason": 1,
+          "sourceNumber": 2,
+          "number": 2,
+          "title": "Episodio 2 · Yahiko Myoujin, el estudiante indomable"
+        },
+        {
+          "id": "1ebVi38-M90N5C93ZT-i6O_C-Q-6gFaWW",
+          "sourceSeason": 1,
+          "sourceNumber": 3,
+          "number": 3,
+          "title": "Episodio 3 · El hombre que mato el pasado"
+        },
+        {
+          "id": "1sHotD6fSiWFFawTNwCPFF4dHfi4VmGCM",
+          "sourceSeason": 1,
+          "sourceNumber": 4,
+          "number": 4,
+          "title": "Episodio 4 · Solo el mal camino es el correcto, guerrero Sanosuke"
+        },
+        {
+          "id": "1gYwpBBHqIV7pq24DaRKviPFXU8ivMbyX",
+          "sourceSeason": 1,
+          "sourceNumber": 5,
+          "number": 5,
+          "title": "Episodio 5 · La espada de doble filo versus la espada Zanba"
+        },
+        {
+          "id": "13sfH0Ay5L_lB_cLnyV2yT8W2_GTfkhSm",
+          "sourceSeason": 1,
+          "sourceNumber": 6,
+          "number": 6,
+          "title": "Episodio 6 · El visitante de las sombras"
+        },
+        {
+          "id": "1WSwTfYMGv8woahhjB6uTPwpK5mIaobaM",
+          "sourceSeason": 1,
+          "sourceNumber": 7,
+          "number": 7,
+          "title": "Episodio 7 · Duelo en plenilunio"
+        },
+        {
+          "id": "1v5PxYncazdceM461Nmq08TQO4GpV8PrE",
+          "sourceSeason": 1,
+          "sourceNumber": 8,
+          "number": 8,
+          "title": "Episodio 8 · La mujer misteriosa y el nuevo combate"
+        },
+        {
+          "id": "1F85Qmik7BswLxivg0-0BwFQYPdY0krTi",
+          "sourceSeason": 1,
+          "sourceNumber": 9,
+          "number": 9,
+          "title": "Episodio 9 · Los mas poderosos cuerpos de asalto"
+        },
+        {
+          "id": "1BRIHdbHzx5hUosNxhaiqviNXkaICbkWX",
+          "sourceSeason": 1,
+          "sourceNumber": 10,
+          "number": 10,
+          "title": "Episodio 10 · Aoshi, tan impresionante que es casi hermoso"
+        },
+        {
+          "id": "1mwgJaKZLxEx5IXX82Xobov1F_rpEjUSa",
+          "sourceSeason": 1,
+          "sourceNumber": 11,
+          "number": 11,
+          "title": "Episodio 11 · La batalla de la luz y la obscuridad"
+        },
+        {
+          "id": "1MAHk5SIhl7jv4xs1IZGAvxSb2CcJWqGd",
+          "sourceSeason": 1,
+          "sourceNumber": 12,
+          "number": 12,
+          "title": "Episodio 12 · Nace un espadachin, el combate de Yahiko"
+        },
+        {
+          "id": "143WnIVJt5NLytVamdGwN6rWdxVLRC8Ae",
+          "sourceSeason": 1,
+          "sourceNumber": 13,
+          "number": 13,
+          "title": "Episodio 13 · Toramaru, el luchador de Sumo"
+        },
+        {
+          "id": "1yZcxjn0c0wIpWlnCMHoVLA3721-kY0SQ",
+          "sourceSeason": 1,
+          "sourceNumber": 14,
+          "number": 14,
+          "title": "Episodio 14 · La doctora Megumi al rescate"
+        },
+        {
+          "id": "1PgMF07GGgGsqGddDhzF1HTmVQtIPCwpk",
+          "sourceSeason": 1,
+          "sourceNumber": 15,
+          "number": 15,
+          "title": "Episodio 15 · Dos espadachines legendarios"
+        },
+        {
+          "id": "1W8ryK-Zr5AnVFc_25dab3bpD1ZsJgD3x",
+          "sourceSeason": 1,
+          "sourceNumber": 16,
+          "number": 16,
+          "title": "Episodio 16 · La espada secreta de Shilem"
+        },
+        {
+          "id": "1zhpPXMViugSpLalFgdosu1ZLIkFfuJ90",
+          "sourceSeason": 1,
+          "sourceNumber": 17,
+          "number": 17,
+          "title": "Episodio 17 · Marimo, la bala humana"
+        },
+        {
+          "id": "1_PuV1q8qJS27XiZCWFTK62YswvY_aIli",
+          "sourceSeason": 1,
+          "sourceNumber": 18,
+          "number": 18,
+          "title": "Episodio 18 · Corre Yahiko, recupera la espada sin filo"
+        },
+        {
+          "id": "1Tq9ebJqG0NbuqsB_GzqUOKRegNV3wQbG",
+          "sourceSeason": 1,
+          "sourceNumber": 19,
+          "number": 19,
+          "title": "Episodio 19 · El reino prohibido"
+        },
+        {
+          "id": "1sQze2c6ZvjPHuUs9Aqcx4MsFdEp4_3Dl",
+          "sourceSeason": 1,
+          "sourceNumber": 20,
+          "number": 20,
+          "title": "Episodio 20 · El estilo Shinko, renace la espada asesina"
+        },
+        {
+          "id": "1RqM9mKsDpz7N7vLX-ES0AZunNGDFl-wn",
+          "sourceSeason": 1,
+          "sourceNumber": 21,
+          "number": 21,
+          "title": "Episodio 21 · La destruccion de una pesadilla, la ambicion de Raiyuta"
+        },
+        {
+          "id": "1Ddf6p7oOqaOnbzOy_SypAXlOMFHtvTwS",
+          "sourceSeason": 1,
+          "sourceNumber": 22,
+          "number": 22,
+          "title": "Episodio 22 · Incidente en la locomotora del ferrocarril"
+        },
+        {
+          "id": "1ivyyGA2pvpqmy-d9YM13OqRJRF3ZN3RU",
+          "sourceSeason": 1,
+          "sourceNumber": 23,
+          "number": 23,
+          "title": "Episodio 23 · Sanosuke y los retratos a color"
+        },
+        {
+          "id": "1oer4VhwaiFLwj7NDnmCePxdajs2j28Lm",
+          "sourceSeason": 1,
+          "sourceNumber": 24,
+          "number": 24,
+          "title": "Episodio 24 · Kenshin y Sanosuke se enfrentan de nuevo"
+        },
+        {
+          "id": "1Vt8ZTpSC0gERNQFHpvigQSXt0N6D1y8S",
+          "sourceSeason": 1,
+          "sourceNumber": 25,
+          "number": 25,
+          "title": "Episodio 25 · El pirata rojo separa a Kenshin y a Kaoru"
+        },
+        {
+          "id": "1_RdesH-KlW4zzrvSjuT-f7JAK8g5aZWw",
+          "sourceSeason": 1,
+          "sourceNumber": 26,
+          "number": 26,
+          "title": "Episodio 26 · Shura, la misteriosa mujer pirata"
+        },
+        {
+          "id": "1l_qwWkfvDOeOgSxAk6Ht5FleSA__18fZ",
+          "sourceSeason": 1,
+          "sourceNumber": 27,
+          "number": 27,
+          "title": "Episodio 27 · Los ultimos dias del pirata rojo"
+        },
+        {
+          "id": "1VZY0ly-pUtlZUz2-xOF6d9dTrY4K0rbD",
+          "sourceSeason": 1,
+          "sourceNumber": 28,
+          "number": 28,
+          "title": "Episodio 28 · El regreso del lobo Prologo de una guerra sangrienta"
+        }
+      ]
+    },
+    {
+      "slug": "samurai-x-1996-temporada-2",
+      "title": "Samurai X — Temporada 2",
+      "year": 1996,
+      "genre": "Animación · Anime · Acción · Aventuras",
+      "publisher": "Fuji TV",
+      "country": "Japón",
+      "synopsis": "Kenshin Himura, antiguo espadachín al servicio de la revolución, recorre el Japón de la era Meiji decidido a proteger a los inocentes sin volver a matar. Su pasado y nuevos adversarios ponen a prueba su promesa.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 2,
+      "count": 34,
+      "poster": "https://image.tmdb.org/t/p/w780/AwhfYDJHEsgUzEkd7Dp3fKaeHHU.jpg",
+      "episodes": [
+        {
+          "id": "1SwreYoZPd2Hdp9dePean8rOI8QFDZRxu",
+          "sourceSeason": 2,
+          "sourceNumber": 29,
+          "number": 29,
+          "title": "Episodio 29 · El mas poderoso enemigo, colmillo al ataque"
+        },
+        {
+          "id": "1C2klyvQsku55g3FR9M1-jldXDvdy-2ol",
+          "sourceSeason": 2,
+          "sourceNumber": 30,
+          "number": 30,
+          "title": "Episodio 30 · La venganza del demonio, un complot de Makoto Shishio"
+        },
+        {
+          "id": "1Y1xTe6nRBMR4cQClZraz5xO737kGUm8b",
+          "sourceSeason": 2,
+          "sourceNumber": 31,
+          "number": 31,
+          "title": "Episodio 31 · La partida de Kenshin, realidad inaceptable"
+        },
+        {
+          "id": "14KEYre9SAhaxvoSA2Ja1KeVBxEKHN8ni",
+          "sourceSeason": 2,
+          "sourceNumber": 32,
+          "number": 32,
+          "title": "Episodio 32 · El viaje de Kaoru a Kioto"
+        },
+        {
+          "id": "16yYdVI3Tyz8yCi41zP-wsky3CxNOiZGH",
+          "sourceSeason": 2,
+          "sourceNumber": 33,
+          "number": 33,
+          "title": "Episodio 33 · La obsesion de Aoshi"
+        },
+        {
+          "id": "1TkuwfybsfCskeW55R7fa4TWWLMVrg81Y",
+          "sourceSeason": 2,
+          "sourceNumber": 34,
+          "number": 34,
+          "title": "Episodio 34 · Misao Makimashi, la ladronzuela"
+        },
+        {
+          "id": "1B_Cjy2xilTw561QUYO3ZjRFSrxFd-3Ds",
+          "sourceSeason": 2,
+          "sourceNumber": 35,
+          "number": 35,
+          "title": "Episodio 35 · La aldea abandonada"
+        },
+        {
+          "id": "1L01zoN0g_Vj3n4eSpvTvKMwzQcoaMLWZ",
+          "sourceSeason": 2,
+          "sourceNumber": 36,
+          "number": 36,
+          "title": "Episodio 36 · Se acerca el fin de la era Tokugawa. Shishio y Kenshin frente a frente"
+        },
+        {
+          "id": "1w_LUK2njyCiZEuL3urQiLad4-8L0o1Io",
+          "sourceSeason": 2,
+          "sourceNumber": 37,
+          "number": 37,
+          "title": "Episodio 37 · Soujiro contra Kenshin La espada sin filo se rompe"
+        },
+        {
+          "id": "1reVo9HOWcQySzM33U2fuuLQxGp2VPXU3",
+          "sourceSeason": 2,
+          "sourceNumber": 38,
+          "number": 38,
+          "title": "Episodio 38 · El entrenamiento de Sanosuke"
+        },
+        {
+          "id": "1WEaFWK6JiUjNL-WG91YcTPqcZC_iJ2tv",
+          "sourceSeason": 2,
+          "sourceNumber": 39,
+          "number": 39,
+          "title": "Episodio 39 · La ultima espada de Shako"
+        },
+        {
+          "id": "13M6ZaeD6LTq6_3jxnj1ZzzxKbRFQ4UWz",
+          "sourceSeason": 2,
+          "sourceNumber": 40,
+          "number": 40,
+          "title": "Episodio 40 · Combate mortal con Shoo, uno de los 10 asesinos"
+        },
+        {
+          "id": "1S86LIqumj0tVjkaeFwvbDzTRUbQqbuuY",
+          "sourceSeason": 2,
+          "sourceNumber": 41,
+          "number": 41,
+          "title": "Episodio 41 · Encuentro con el maestro Seijuro"
+        },
+        {
+          "id": "1FEmlgLv5DMD4XuKHzWcaWBUW1UXCZAEi",
+          "sourceSeason": 2,
+          "sourceNumber": 42,
+          "number": 42,
+          "title": "Episodio 42 · Aoshi y Shishio aliados"
+        },
+        {
+          "id": "186rjVIdxr8qwkR9VzAIJ4AQMgsB-FldO",
+          "sourceSeason": 2,
+          "sourceNumber": 43,
+          "number": 43,
+          "title": "Episodio 43 · Un principio secreto"
+        },
+        {
+          "id": "1zeMgfUa5nOMWXwtyEdGX31bh5xl23oRm",
+          "sourceSeason": 2,
+          "sourceNumber": 44,
+          "number": 44,
+          "title": "Episodio 44 · El Juppongatana"
+        },
+        {
+          "id": "1wm3XqQxhsEsN-vhTNXJNsOkcoruXEVik",
+          "sourceSeason": 2,
+          "sourceNumber": 45,
+          "number": 45,
+          "title": "Episodio 45 · Detengan el Rengoku"
+        },
+        {
+          "id": "1nC5A9HufOzYHRkeDm9bTyxxGGcimq4OT",
+          "sourceSeason": 2,
+          "sourceNumber": 46,
+          "number": 46,
+          "title": "Episodio 46 · Destruccion del Rengoku"
+        },
+        {
+          "id": "1ybQqXLu0G8ZIimweJuwqdABPc_t5oldq",
+          "sourceSeason": 2,
+          "sourceNumber": 47,
+          "number": 47,
+          "title": "Episodio 47 · El puno de Sanosuke"
+        },
+        {
+          "id": "1icNMlfJvWvTdtWOD5eB5JNUkycr4YdYA",
+          "sourceSeason": 2,
+          "sourceNumber": 48,
+          "number": 48,
+          "title": "Episodio 48 · La conversion de Anyi"
+        },
+        {
+          "id": "1rfJLHdrqEATciVYZqKbARVO7rKnWHj4A",
+          "sourceSeason": 2,
+          "sourceNumber": 49,
+          "number": 49,
+          "title": "Episodio 49 · El duelo de Saito y Usui"
+        },
+        {
+          "id": "1B5S829nZtmvvLGc6S3ynlO1K8ArzAy42",
+          "sourceSeason": 2,
+          "sourceNumber": 50,
+          "number": 50,
+          "title": "Episodio 50 · El reencuentro de Kenshin y Aoshi"
+        },
+        {
+          "id": "13Z_3pxhb1itlNFWOv2xEOVrfKbIVkYW6",
+          "sourceSeason": 2,
+          "sourceNumber": 51,
+          "number": 51,
+          "title": "Episodio 51 · Aoshi contra Kenshin, la batalla final"
+        },
+        {
+          "id": "1G61qL28SSPDBzyrKpTMBvDaZ-Aeh7_6L",
+          "sourceSeason": 2,
+          "sourceNumber": 52,
+          "number": 52,
+          "title": "Episodio 52 · El milagro"
+        },
+        {
+          "id": "1Rb4Tl9W9FdZWMC4ROL0FbVv1JeNDomwM",
+          "sourceSeason": 2,
+          "sourceNumber": 53,
+          "number": 53,
+          "title": "Episodio 53 · La superpelea"
+        },
+        {
+          "id": "1TQO79ADus7Gm6aUJAh2C7_IqVtCXkKeV",
+          "sourceSeason": 2,
+          "sourceNumber": 54,
+          "number": 54,
+          "title": "Episodio 54 · El poder de Soujiro"
+        },
+        {
+          "id": "1oot1J-Iq1r8f1t2y7R0drsuIWXM0yo2g",
+          "sourceSeason": 2,
+          "sourceNumber": 55,
+          "number": 55,
+          "title": "Episodio 55 · El pasado de Soujiro"
+        },
+        {
+          "id": "1fNnWxqoN25CGDsSNyUKkSCrrbffgmziH",
+          "sourceSeason": 2,
+          "sourceNumber": 56,
+          "number": 56,
+          "title": "Episodio 56 · El ultimo ataque de Soujiro"
+        },
+        {
+          "id": "1kFaZP1Jxk4YCAbiEuTMBbbU119THeVZD",
+          "sourceSeason": 2,
+          "sourceNumber": 57,
+          "number": 57,
+          "title": "Episodio 57 · Shisio contra Kenshin"
+        },
+        {
+          "id": "1nx4HQgdcw3ZuFiCw2SYGoaS4O9sa-W4V",
+          "sourceSeason": 2,
+          "sourceNumber": 58,
+          "number": 58,
+          "title": "Episodio 58 · Kenshin en peligro"
+        },
+        {
+          "id": "1OBCviI0QaFfdbyv5fPPUSOavNWf84txr",
+          "sourceSeason": 2,
+          "sourceNumber": 59,
+          "number": 59,
+          "title": "Episodio 59 · Resurreccion"
+        },
+        {
+          "id": "1Tc3D61sqsLvGnwbzMlRsW0h9ywa68-7M",
+          "sourceSeason": 2,
+          "sourceNumber": 60,
+          "number": 60,
+          "title": "Episodio 60 · Shishio contra Kenshin, la ultima batalla"
+        },
+        {
+          "id": "1zkwb_gCeBpB8rpZ9X5NG987EVWerE43O",
+          "sourceSeason": 2,
+          "sourceNumber": 61,
+          "number": 61,
+          "title": "Episodio 61 · El Juppongatana, una accion de vida"
+        },
+        {
+          "id": "1Q40_fG9citTDxc_QZuXrJaFwqMi2s04i",
+          "sourceSeason": 2,
+          "sourceNumber": 62,
+          "number": 62,
+          "title": "Episodio 62 · Regreso a casa"
+        }
+      ]
+    },
+    {
+      "slug": "samurai-x-1996-temporada-3",
+      "title": "Samurai X — Temporada 3",
+      "year": 1996,
+      "genre": "Animación · Anime · Acción · Aventuras",
+      "publisher": "Fuji TV",
+      "country": "Japón",
+      "synopsis": "Kenshin Himura, antiguo espadachín al servicio de la revolución, recorre el Japón de la era Meiji decidido a proteger a los inocentes sin volver a matar. Su pasado y nuevos adversarios ponen a prueba su promesa.",
+      "provider": "drive",
+      "directEpisodes": true,
+      "playlist": "",
+      "season": 3,
+      "count": 33,
+      "poster": "https://image.tmdb.org/t/p/w780/AwhfYDJHEsgUzEkd7Dp3fKaeHHU.jpg",
+      "episodes": [
+        {
+          "id": "1vD6fHc9Hj-mOlcHPVtRBDYOxYmQeByQd",
+          "sourceSeason": 3,
+          "sourceNumber": 63,
+          "number": 63,
+          "title": "Episodio 63 · La leyenda del fuego volador"
+        },
+        {
+          "id": "17np9F46FtDaA8fF6NrMRiZVyanT4RUNA",
+          "sourceSeason": 3,
+          "sourceNumber": 64,
+          "number": 64,
+          "title": "Episodio 64 · El nacimiento del principe Yahiko"
+        },
+        {
+          "id": "1ZobY9WSM4fk_tMFxmsx2huwknsqEz-4E",
+          "sourceSeason": 3,
+          "sourceNumber": 65,
+          "number": 65,
+          "title": "Episodio 65 · Notaro, el famoso perro detective"
+        },
+        {
+          "id": "1k59Hw7cvEPDR8I9le6THof1IuJuyrdtO",
+          "sourceSeason": 3,
+          "sourceNumber": 66,
+          "number": 66,
+          "title": "Episodio 66 · Una propuesta de Kenshin"
+        },
+        {
+          "id": "169tV86wpeOPGb198whnb9m8bFcHt5jRV",
+          "sourceSeason": 3,
+          "sourceNumber": 67,
+          "number": 67,
+          "title": "Episodio 67 · La espada legendaria"
+        },
+        {
+          "id": "1X7qbuvrUDtrWlciYRvq3pt5WzQVH-qPC",
+          "sourceSeason": 3,
+          "sourceNumber": 68,
+          "number": 68,
+          "title": "Episodio 68 · El medallon del destino"
+        },
+        {
+          "id": "1H4Qe3c-pBNQDaSvwfBP7v8kAHCfbNtJy",
+          "sourceSeason": 3,
+          "sourceNumber": 69,
+          "number": 69,
+          "title": "Episodio 69 · El momento de la verdad"
+        },
+        {
+          "id": "1AqiNPHwbt-Nijn9oEuYjBKfcfkitmpJq",
+          "sourceSeason": 3,
+          "sourceNumber": 70,
+          "number": 70,
+          "title": "Episodio 70 · Kenshin Sepultado en la obscuridad"
+        },
+        {
+          "id": "1ON9gshsHCZbQnUxNHHNU5s5u-oJAs43h",
+          "sourceSeason": 3,
+          "sourceNumber": 71,
+          "number": 71,
+          "title": "Episodio 71 · Shogo atrapado"
+        },
+        {
+          "id": "1jN8HjSxbILfKNONfeqV9OBBGyv7P4Vsq",
+          "sourceSeason": 3,
+          "sourceNumber": 72,
+          "number": 72,
+          "title": "Episodio 72 · El triste pasado de Shogo y Sayo"
+        },
+        {
+          "id": "1xMGWD4TtfMoP3IP_TbAdNXnoj3f5KoyG",
+          "sourceSeason": 3,
+          "sourceNumber": 73,
+          "number": 73,
+          "title": "Episodio 73 · El demonio despreciable"
+        },
+        {
+          "id": "1pE-QQNN84SxzrpwhZdmHJpkJDuP4Bgez",
+          "sourceSeason": 3,
+          "sourceNumber": 74,
+          "number": 74,
+          "title": "Episodio 74 · El adios definitivo"
+        },
+        {
+          "id": "1NBTrBh7fj0fyNFX0tPBDIJT142z_3r3W",
+          "sourceSeason": 3,
+          "sourceNumber": 75,
+          "number": 75,
+          "title": "Episodio 75 · El enfrentamiento de los dos Amakakeru Ryu no Hirameki"
+        },
+        {
+          "id": "1Bhowa0aLWI5pjgHSQTRH8UgPUdUVse5c",
+          "sourceSeason": 3,
+          "sourceNumber": 76,
+          "number": 76,
+          "title": "Episodio 76 · La partida"
+        },
+        {
+          "id": "134Y-vEMgV9_9juAAdMzc3928ORJmlq7n",
+          "sourceSeason": 3,
+          "sourceNumber": 77,
+          "number": 77,
+          "title": "Episodio 77 · Aparece otro Battusai"
+        },
+        {
+          "id": "1kUtW9ZMsO_oYtu5YncUb07ybByiAaPS8",
+          "sourceSeason": 3,
+          "sourceNumber": 78,
+          "number": 78,
+          "title": "Episodio 78 · Una dama admirada por un estudiante de artes"
+        },
+        {
+          "id": "1JqN1TrHHZOKtFrhllVVXRXbXM5H-uSZy",
+          "sourceSeason": 3,
+          "sourceNumber": 79,
+          "number": 79,
+          "title": "Episodio 79 · El destino de dos sujetos que vivieron al final de la era Tokugawa"
+        },
+        {
+          "id": "1qTNRkp-L6ZRuKJ3PBb3bH75mUoJHQ2gX",
+          "sourceSeason": 3,
+          "sourceNumber": 80,
+          "number": 80,
+          "title": "Episodio 80 · El final sin fin de la era Tokugawa"
+        },
+        {
+          "id": "1cFGIDbwDZyV8Dyz7kfXn1G7L-f96AIBh",
+          "sourceSeason": 3,
+          "sourceNumber": 81,
+          "number": 81,
+          "title": "Episodio 81 · Un fantasma del final de la era que trata de asesinar a Kaishu"
+        },
+        {
+          "id": "1bFR75MOao4E1abeLLIx6m_Vqr22kzPbg",
+          "sourceSeason": 3,
+          "sourceNumber": 82,
+          "number": 82,
+          "title": "Episodio 82 · La verdad mas alla de la era"
+        },
+        {
+          "id": "1IBybaeS1gb5VURSDrmKhRgYGdnvQlw1o",
+          "sourceSeason": 3,
+          "sourceNumber": 83,
+          "number": 83,
+          "title": "Episodio 83 · El regreso de Yutaro"
+        },
+        {
+          "id": "1yn1DbOy2ER4W7lFbomUZe-HvMTyJDbYA",
+          "sourceSeason": 3,
+          "sourceNumber": 84,
+          "number": 84,
+          "title": "Episodio 84 · El grupo ninja Sanada y la medicinamilagrosa"
+        },
+        {
+          "id": "1HtXK-53XwfVRtFO8JrfFit40ainffdNa",
+          "sourceSeason": 3,
+          "sourceNumber": 85,
+          "number": 85,
+          "title": "Episodio 85 · Una trampa en el cruce de Dios"
+        },
+        {
+          "id": "1uTRloNekgHGTVbwfcIS59NkADMzIWB8C",
+          "sourceSeason": 3,
+          "sourceNumber": 86,
+          "number": 86,
+          "title": "Episodio 86 · Kaita ve la verdad"
+        },
+        {
+          "id": "1bYJfNoldIYrclKHbZBk9gDebVI933kG5",
+          "sourceSeason": 3,
+          "sourceNumber": 87,
+          "number": 87,
+          "title": "Episodio 87 · Schneider defiende a Misanagi"
+        },
+        {
+          "id": "1NweLsxkyGFRSOvKO_wQpGqmqdMGdrV9S",
+          "sourceSeason": 3,
+          "sourceNumber": 88,
+          "number": 88,
+          "title": "Episodio 88 · Las cenizas de la medicina sagrada"
+        },
+        {
+          "id": "1kwVqL-KQPPcKljILyG9FBCGXSO_QVzLL",
+          "sourceSeason": 3,
+          "sourceNumber": 89,
+          "number": 89,
+          "title": "Episodio 89 · Para mi angel Misao de Kioto"
+        },
+        {
+          "id": "1PwoXmgub9jBrtgy2bAL7UOvuvbEwGlOL",
+          "sourceSeason": 3,
+          "sourceNumber": 90,
+          "number": 90,
+          "title": "Episodio 90 · El Ki, espada de doble filo"
+        },
+        {
+          "id": "1_posFd112KFkhflexnKc6HIIiFP0E3Zk",
+          "sourceSeason": 3,
+          "sourceNumber": 91,
+          "number": 91,
+          "title": "Episodio 91"
+        },
+        {
+          "id": "1frVBOnvx1tQIEloFJ-bxx4tiJqi0xZDC",
+          "sourceSeason": 3,
+          "sourceNumber": 92,
+          "number": 92,
+          "title": "Episodio 92"
+        },
+        {
+          "id": "18OXht4kxZdRIxuFeuuPIcDqKR5qNs6IE",
+          "sourceSeason": 3,
+          "sourceNumber": 93,
+          "number": 93,
+          "title": "Episodio 93"
+        },
+        {
+          "id": "1ZujFEDXOg9jWmbw1-wqHctitDROQWRe0",
+          "sourceSeason": 3,
+          "sourceNumber": 94,
+          "number": 94,
+          "title": "Episodio 94"
+        },
+        {
+          "id": "1lJ7Zq9zKmJIJsdY3RQDj56HfkqefwxKc",
+          "sourceSeason": 3,
+          "sourceNumber": 95,
+          "number": 95,
+          "title": "Episodio 95 · El final de los vagabundos"
+        }
+      ]
     }
   ]
 }
