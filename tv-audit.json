@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T12:49:38.408808+00:00",
+  "checkedAt": "2026-12-18T18:08:44.523427+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -82,8 +82,8 @@
     {
       "id": "nmas",
       "name": "N+ FORO",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "ntn24",
@@ -190,8 +190,8 @@
     {
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-senado",
@@ -226,20 +226,20 @@
     {
       "id": "hiox-neura",
       "name": "Neura",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-carajo",
       "name": "Carajo",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-olga",
       "name": "Olga",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC7mJ2EDXFomeDIRFu5FtEbA: The channel is not currently live"
     },
     {
       "id": "hiox-blender",
@@ -250,14 +250,14 @@
     {
       "id": "hiox-gelatina",
       "name": "Gelatina",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCWSfXECGo1qK_H7SXRaUSMg: The channel is not currently live"
     },
     {
       "id": "hiox-vorterix",
       "name": "Vorterix",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCvCTWHCbBC0b9UIeLeNs8ug: The channel is not currently live"
     },
     {
       "id": "hiox-urbana",
@@ -280,8 +280,8 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-convos",
@@ -352,8 +352,8 @@
     {
       "id": "hiox-imagen-noticias",
       "name": "Imagen Noticias (México)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-tvperu-noticias",
