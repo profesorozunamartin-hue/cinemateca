@@ -28,7 +28,7 @@ function makePage(template, data, m, fresh=false,compact=false){
  return html;
 }
 export async function onRequestGet(context){
- const raw=String(context.params.film||''),cut=raw.lastIndexOf('--');
+ const raw=String(context.params.film||''),cut=raw.indexOf('--');
  let id='';try{id=cut<0?'':decodeURIComponent(raw.slice(cut+2))}catch{}
  const asset=await context.env.ASSETS.fetch(new URL('/',context.request.url));
  if(!asset.ok)return new Response('No se pudo cargar CineMATE.',{status:503});
