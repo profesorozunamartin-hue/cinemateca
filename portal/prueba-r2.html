@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>CineMATE · Prueba R2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b0e;color:#f5f2eb;font:16px system-ui;display:grid;place-items:center;min-height:100dvh}main{width:min(1150px,96vw);background:#141921;border-radius:16px;overflow:hidden}header,footer{display:flex;align-items:center;gap:18px;padding:14px 3%}strong{font:700 clamp(22px,4vw,36px) Georgia}b{color:#e3c17d}span{border-left:2px solid #e3c17d;padding-left:18px;font-weight:600}video{width:100%;aspect-ratio:16/9;max-height:75dvh;display:block;background:black}footer{font-size:14px;color:#d6dce3;justify-content:space-between}button{font:inherit;color:#141921;background:#e3c17d;border:none;border-radius:24px;padding:9px 15px;cursor:pointer}
+</style></head>
+<body><main><header><strong>Cine<b>MATE</b></strong><span>Prueba de video · R2</span></header>
+<video controls playsinline preload="metadata"></video>
+<footer><output aria-live="polite">Buscando el video…</output><button hidden>Reintentar</button></footer></main>
+<script>
+const video=document.querySelector('video'),statusLine=document.querySelector('output'),retry=document.querySelector('button');
+const source='/api/prueba-r2?k='+encodeURIComponent(location.hash.slice(1));
+function fail(message){statusLine.textContent=message;retry.hidden=false}
+async function start(){
+ retry.hidden=true;
+ try{
+  const r=await fetch(source,{method:'HEAD'});
+  if(!r.ok)return fail(({403:'Abrí el enlace completo de prueba.',404:'Todavía no aparece prueba.mp4 en la raíz del bucket.',503:'Falta vincular RETRO_BUCKET en la vista previa de Cloudflare.',422:'El archivo está vacío.'})[r.status]||'No se pudo leer el video.');
+  statusLine.textContent='Cargando el video…';video.src=source;
+ }catch{fail('No se pudo conectar con R2.')}
+}
+video.onloadedmetadata=()=>{statusLine.textContent='Cloudflare R2 · '+video.videoWidth+' × '+video.videoHeight+' · '+Math.ceil(video.duration/60)+' min'};
+video.onerror=()=>fail(video.error?.code===4?'Verificá el formato del archivo. Se recomienda MP4 con H.264 y AAC.':'No se pudo reproducir el video.');
+retry.onclick=start;start();
+</script></body></html>
