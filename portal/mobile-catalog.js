@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const ua=navigator.userAgent;
- if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||/;\s*wv\b|WebView|Android TV|SmartTV|GoogleTV|CineMATE|Version\/4\.0/i.test(ua)||!(/Android.*Mobile/i.test(ua)||/iPhone|iPod/i.test(ua)))return;
+ if(/;\s*wv\b|WebView|Android TV|SmartTV|GoogleTV|CineMATE|Version\/4\.0/i.test(ua)||!(/Android.*Mobile/i.test(ua)||/iPhone|iPod/i.test(ua)))return;
  const net=navigator.connection;
  const save=!!net?.saveData||/^(slow-)?2g$/.test(net?.effectiveType);
  const light=save||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=4;
