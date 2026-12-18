@@ -45,7 +45,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const screen=$('screen'),n=el(p.type);n.title=m.title;
  const direct=Boolean(cover&&autoplay&&!m.channel&&!/CineMATE-Mobile\//.test(navigator.userAgent)&&
    (m.provider==='youtube'||m.provider==='okru'));
- const phoneYoutube=direct&&m.provider==='youtube'&&window.CineMATEContinuity?.phoneBrowser===true;
+ const phoneCover=Boolean(cover&&autoplay&&!m.channel&&window.CineMATEContinuity?.phoneBrowser===true&&!/CineMATE-Mobile\//.test(navigator.userAgent));
  window.CineMATEBack?.enter('movie-play',()=>restoreMovieCover(m,offset));
  let readyTimer,holdTimer,removeTimer,started=false,watcher=null;
  const cancel=()=>{clearTimeout(readyTimer);clearTimeout(holdTimer);clearTimeout(removeTimer);watcher?.disconnect();watcher=null};
@@ -57,12 +57,12 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   holdTimer=setTimeout(()=>{
    if(!active())return;
    // A single atomic handoff on mobile: full cover for six seconds, then the player.
-   if(phoneYoutube){cover.remove();cancel();return;}
+   if(phoneCover){cover.remove();cancel();return;}
    cover.classList.add('player-cover-fading');
    cover.setAttribute('aria-hidden','true');cover.inert=true;
    const fade=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:COVER_FADE_MS;
    removeTimer=setTimeout(()=>{if(active())cover.remove();cancel()},fade);
-  },Math.max(phoneYoutube?0:direct?160:0,(phoneYoutube?6000:COVER_HOLD_MS)-(Date.now()-clickedAt)));
+  },Math.max(phoneCover?0:direct?160:0,(phoneCover?6000:COVER_HOLD_MS)-(Date.now()-clickedAt)));
  }
  if(cover){
   cover.classList.add('player-cover-transition');
@@ -70,7 +70,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   if(button){button.disabled=true;button.hidden=true}
   const loading=cover.querySelector('.player-cover-loading');
   if(loading)loading.hidden=false;
-  if(direct&&!phoneYoutube&&m.provider==='youtube'){
+  if(direct&&!phoneCover&&m.provider==='youtube'){
    // Some browsers require an explicit click inside the YouTube player.
    n.addEventListener('load',()=>{
     if(started||!active())return;
@@ -87,8 +87,8 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
     readyTimer=setTimeout(allowManualPlay,Math.max(1500,6500-(Date.now()-clickedAt)));
    },{once:true});
   }
-  if(!direct)n.addEventListener(p.type==='iframe'?'load':'playing',reveal,{once:true});
-  if(!direct)n.addEventListener('error',reveal,{once:true});
+  if(!direct&&!phoneCover)n.addEventListener(p.type==='iframe'?'load':'playing',reveal,{once:true});
+  if(!direct&&!phoneCover)n.addEventListener('error',reveal,{once:true});
  }
  if(p.type==='iframe'){if(m.provider==='youtube')n.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy=m.provider==='youtube'?'strict-origin-when-cross-origin':'no-referrer';
   // The official embed may require a second click; iframe load does not prove playback.
@@ -99,7 +99,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  if(p.type==='iframe')continuation?.ownFullscreen(n);
  if(cover){
   screen.prepend(n);
-  if(!started&&!phoneYoutube)readyTimer=setTimeout(reveal,direct&&m.provider==='okru'?15000:COVER_READY_TIMEOUT_MS);
+  if(!started&&!phoneCover)readyTimer=setTimeout(reveal,direct&&m.provider==='okru'?15000:COVER_READY_TIMEOUT_MS);
   watcher=new MutationObserver(()=>{
    if(!active())return cancel();
    if(direct&&screen.querySelector(':scope > .cm-captain-controls'))reveal();
@@ -109,7 +109,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  if(direct&&m.provider==='okru')continuation?.attachOk?.(screen,n,{film:{title:m.title,year:m.year},controls:$('close').parentElement,offset});
  if(trackable)continuation.attach(screen,n,{film:m.provider==='youtube'&&!m.channel?{title:m.title,year:m.year}:null,controls:$('close').parentElement,onRetry:position=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,Math.max(0,Number(position)||0),false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
  if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
- if(phoneYoutube)reveal();
+ if(phoneCover)reveal();
  if(autoplay)continuation?.enterDesktopFull(screen);
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
  window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));

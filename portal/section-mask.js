@@ -15,6 +15,7 @@
  const active=new WeakMap();
  function playback(screen,frame,title,poster,retry){
   active.get(screen)?.();
+  const phone=document.documentElement.classList.contains('cm-phone-vod');
   const cover=node('div','player-cover cm-episode-mask');
   if(retry){
    cover.classList.add('player-cover-transition');
@@ -29,7 +30,7 @@
   const info=node('div','player-cover-details');info.append(node('h3','',title));
   cover.append(mate,brand,loading,info);
   let done=false,timeout,watcher=null;
-  const release=()=>{if(done)return;done=true;clearTimeout(timeout);watcher?.disconnect();frame.removeEventListener('load',release);frame.removeEventListener('error',release);if(active.get(screen)===release)active.delete(screen);cover.classList.add('cm-episode-mask-leaving');if(retry)cover.classList.add('player-cover-fading');if(reduced())cover.remove();else setTimeout(()=>cover.remove(),retry?800:280)};
+  const release=()=>{if(done)return;done=true;clearTimeout(timeout);watcher?.disconnect();frame.removeEventListener('load',release);frame.removeEventListener('error',release);if(active.get(screen)===release)active.delete(screen);if(phone){cover.remove();return}cover.classList.add('cm-episode-mask-leaving');if(retry)cover.classList.add('player-cover-fading');if(reduced())cover.remove();else setTimeout(()=>cover.remove(),retry?800:280)};
   active.set(screen,release);
 
   screen.classList.add('cm-masked-screen');screen.replaceChildren(frame,cover);
@@ -40,6 +41,12 @@
     button.type='button';button.style.pointerEvents='auto';button.onclick=retry;
     loading.replaceChildren(button);
    },15000);
+   return release;
+  }
+  if(phone){
+   watcher=new MutationObserver(()=>{if(frame.parentNode!==screen)release()});
+   watcher.observe(screen,{childList:true});
+   timeout=setTimeout(release,6000);
    return release;
   }
   frame.addEventListener('load',release,{once:true});frame.addEventListener('error',release,{once:true});

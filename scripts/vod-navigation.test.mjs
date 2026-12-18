@@ -114,7 +114,8 @@ test('A detached player is disposed once, without destroying a reused frame',asy
   }
 });
 
-test('Mobile YouTube cover lasts six seconds and cancels on navigation',()=>{
+test('Mobile movie cover lasts six seconds and cancels on navigation',()=>{
+  for(const provider of ['youtube','okru','drive','archive','mega','dropbox'])
   for(const leave of [true,false]){
     let now=0,watch,removed=false;
     const jobs=new Map();
@@ -132,7 +133,7 @@ test('Mobile YouTube cover lasts six seconds and cancels on navigation',()=>{
       $:id=>id==='screen'?screen:{parentElement:{}},el:()=>({tagName:'IFRAME',setAttribute(){},addEventListener(){}})
     };
     runInNewContext(section(app,'function mountPlayer(','// TokyVideo needs'),env);
-    env.mountPlayer({title:'Escuela de vagabundos',provider:'youtube',id:'1'},
+    env.mountPlayer({title:'Película',provider,id:'1'},
       {type:'iframe',src:'https://www.youtube.com/embed/abcdefghijk'},0,true,cover);
     assert.deepEqual([...jobs.values()],[6000]);
     now=5999;
@@ -181,4 +182,26 @@ test('Phone portrait fallback rotates only playback and leaves the title scrolla
   const selectors=css.slice(css.indexOf('\n'),css.lastIndexOf('{')).trim().split('\n');
   assert.equal(selectors.length,2);
   for(const selector of selectors)assert.match(selector,/:has\(.*iframe:not\(\[data-toky-preview\]\),>??video/);
+});
+
+test('Mobile episodes and collections release even without provider events',()=>{
+  for(const series of [true,false])for(const src of ['https://ok.ru/videoembed/123','https://www.youtube.com/embed/abcdefghijk']){
+    let now=0,releases=0,watch;
+    const timers=new Map();
+    const screen={matches:()=>!series,querySelector:()=>null,querySelectorAll:()=>[],dispatchEvent(){}};
+    const frame={src,dataset:{},isConnected:true,parentNode:screen};
+    const ctx={URL,webVod:true,nativeMobile:false,document:{body:{classList:{contains:()=>series}}},
+      bindVod(){},carryBars(){},CustomEvent:class{},Date:{now:()=>now},
+      MutationObserver:class{constructor(fn){watch=fn}observe(){}disconnect(){}},
+      setTimeout(fn,ms){timers.set(fn,now+ms);return fn},clearTimeout(fn){timers.delete(fn)}};
+    runInNewContext(section(continuity,'function sectionPlayback(',' window.CineMATEContinuity={'),ctx);
+    assert.equal(ctx.sectionPlayback(screen,frame,()=>releases++),true);
+    now=5999;watch();
+    assert.equal(releases,0);
+    assert.deepEqual([...timers.values()],[6000]);
+    now=6000;
+    for(const fn of timers.keys())fn();
+    assert.equal(releases,1);
+    assert.equal(timers.size,0);
+  }
 });
