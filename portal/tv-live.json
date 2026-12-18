@@ -2,27 +2,31 @@
   "channels": {
     "nmas": {
       "video": "p2AzyIEuFak",
-      "checkedAt": "2026-12-18T18:08:44.523427+00:00"
+      "checkedAt": "2026-12-18T22:00:39.971329+00:00"
     },
     "ntn24": {
       "video": "jwPDuxta-p0",
-      "checkedAt": "2026-12-18T18:08:44.523427+00:00"
+      "checkedAt": "2026-12-18T22:00:39.971329+00:00"
     },
     "peppa": {
-      "video": "GjdVt_HkjJQ",
-      "checkedAt": "2026-12-18T18:08:44.523427+00:00"
+      "video": "ypaIlgz3Gi4",
+      "checkedAt": "2026-12-18T22:00:39.971329+00:00"
     },
     "pocoyo": {
       "video": "jfcElTG5jLE",
-      "checkedAt": "2026-12-18T18:08:44.523427+00:00"
+      "checkedAt": "2026-12-18T22:00:39.971329+00:00"
     },
     "bluey": {
       "video": "a0I5Ug69HIE",
-      "checkedAt": "2026-12-18T18:08:44.523427+00:00"
+      "checkedAt": "2026-12-18T22:00:39.971329+00:00"
     },
     "hiox-telediario": {
       "video": "HuTByhWoy9c",
-      "checkedAt": "2026-12-18T18:08:44.523427+00:00"
+      "checkedAt": "2026-12-18T22:00:39.971329+00:00"
+    },
+    "hiox-tvperu-noticias": {
+      "video": "Ylst5lVgA64",
+      "checkedAt": "2026-12-18T22:00:39.971329+00:00"
     }
   }
 }
