@@ -954,24 +954,24 @@ function sectionPlayback(screen,frame,release){
  /* Portrait title detail: bound the preview to the viewport and keep
     episode scrolling local. Playback still uses the original view lock. */
  @media(max-width:800px) and (orientation:portrait){
- html:not(.cm-view-lock):has(body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))){width:100%;max-width:100%;overflow:hidden!important}
- html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)){width:100%;max-width:100%;min-width:0;overflow:hidden!important}
- html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>main{align-self:stretch;box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-x:none;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
- html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>.mobile-nav{box-sizing:border-box;width:100%;max-width:100%;min-width:0;flex:0 0 auto}
- html:not(.cm-view-lock) body.cm-title-series>main>#hero:not([hidden]){flex:1 0 auto;min-height:220px!important;width:calc(100% - 24px);max-width:calc(100% - 24px)}
- html:not(.cm-view-lock) body.cm-title-series .series-content{min-width:0;max-width:100%;flex:0 0 auto}
- html:not(.cm-view-lock) body[data-collection] #collectionDetail:not([hidden]):has(>.collection-intro){width:100%;max-width:100%;min-width:0;flex:1 0 auto;overflow:visible}
- html:not(.cm-view-lock) body[data-collection] #collectionDetail>.collection-intro{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:220px!important;flex:1 0 auto}
- html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero .hero-content,.collection-intro-copy){width:100%;max-width:100%;min-width:0}
- html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero h1,.collection-intro-copy .collection-detail-title){font-size:clamp(28px,8.5vw,44px)!important;max-width:100%;white-space:normal;overflow-wrap:anywhere}
- html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero,.collection-intro) :is(.hero-meta,.hero-synopsis){max-width:100%;white-space:normal;overflow-wrap:anywhere}
- html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-episodes,.collection-episodes,.shelf-frame){width:100%;max-width:100%;min-width:0;flex:0 0 auto}
- html:not(.cm-view-lock) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.episode-grid,.collection-episode-rail).shelf-rail{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))):has(body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))){width:100%;max-width:100%;overflow:hidden!important}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)){width:100%;max-width:100%;min-width:0;overflow:hidden!important}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>main{align-self:stretch;box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-x:none;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro))>.mobile-nav{box-sizing:border-box;width:100%;max-width:100%;min-width:0;flex:0 0 auto}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body.cm-title-series>main>#hero:not([hidden]){flex:1 0 auto;min-height:220px!important;width:calc(100% - 24px);max-width:calc(100% - 24px)}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body.cm-title-series .series-content{min-width:0;max-width:100%;flex:0 0 auto}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body[data-collection] #collectionDetail:not([hidden]):has(>.collection-intro){width:100%;max-width:100%;min-width:0;flex:1 0 auto;overflow:visible}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body[data-collection] #collectionDetail>.collection-intro{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:220px!important;flex:1 0 auto}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero .hero-content,.collection-intro-copy){width:100%;max-width:100%;min-width:0}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero h1,.collection-intro-copy .collection-detail-title){font-size:clamp(28px,8.5vw,44px)!important;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-hero,.collection-intro) :is(.hero-meta,.hero-synopsis){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.series-episodes,.collection-episodes,.shelf-frame){width:100%;max-width:100%;min-width:0;flex:0 0 auto}
+ html:not(.cm-view-lock):where(:not(:has(body.cm-landscape-preview))) body:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)) :is(.episode-grid,.collection-episode-rail).shelf-rail{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
  }
 
- /* Approved compact landscape preview; never applied during playback. */
+ /* The preview class also covers phones rotated inside a portrait viewport. */
  .cm-preview-back,.cm-preview-explore{display:none!important}
- @media(orientation:landscape) and (max-height:600px) and (max-width:1200px) and (pointer:coarse){
+ @media (pointer:coarse), (orientation:portrait){
  html:not(.cm-view-lock) body.cm-landscape-preview{width:100%;max-width:100%;min-width:0;overflow:hidden!important}
  html:not(.cm-view-lock) body.cm-landscape-preview>.masthead{position:relative;flex:0 0 auto;z-index:30;width:100%;max-width:100%;overflow:visible}
  html:not(.cm-view-lock) body.cm-landscape-preview>.masthead>.nav{position:relative;display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:12px!important;width:100%;max-width:none;min-height:46px!important;padding:4px 14px!important}
@@ -1019,7 +1019,7 @@ function sectionPlayback(screen,frame,release){
 
  /* Landscape episode grid: fill the right panel, with a local scroll for all episodes. */
  .cm-preview-all{display:none!important}
- @media(orientation:landscape) and (max-height:600px) and (max-width:1200px) and (pointer:coarse){
+ @media (pointer:coarse), (orientation:portrait){
  html:not(.cm-view-lock) body.cm-landscape-preview.cm-title-series .series-content{display:flex;flex-direction:column;overflow:hidden}
  html:not(.cm-view-lock) body.cm-landscape-preview.cm-title-series .series-content>.season-selector:not([hidden]){flex:0 0 auto}
  html:not(.cm-view-lock) body.cm-landscape-preview[data-collection] #collectionDetail:not([hidden]):has(>.collection-intro){flex:1 1 0;min-height:0;overflow:hidden;grid-template-rows:auto minmax(0,1fr)}
@@ -1035,7 +1035,40 @@ function sectionPlayback(screen,frame,release){
  html:not(.cm-view-lock) body.cm-landscape-preview .cm-preview-overflow{display:none!important}
  html:not(.cm-view-lock) body.cm-landscape-preview .cm-preview-all:not([hidden]){display:flex!important;flex:0 0 32px;min-height:32px;align-items:center;justify-content:center;width:100%;padding:4px 8px;background:#252932;border:1px solid #76674e;border-radius:7px;color:#e6c58a;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}
  }
- .cinema #player.cm-view-panel{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;padding:0!important;display:flex!important;flex-direction:column;overflow:hidden;background:#000!important}
+
+ html.cm-phone-vod:not(.cm-view-lock) body.cm-title-series.cm-landscape-preview>main{
+  flex:1 1 0!important;min-height:0!important;height:auto!important;grid-template-rows:minmax(0,1fr)!important
+ }
+ html.cm-phone-vod:not(.cm-view-lock) body.cm-title-series.cm-landscape-preview>main>#hero.cm-detail-intro:not([hidden]){
+  min-height:0!important;max-height:100%;overflow:auto!important;overscroll-behavior:contain;align-items:flex-start;scrollbar-width:none
+ }
+ html.cm-phone-vod body.cm-title-series.cm-landscape-preview #hero .cm-title-layout{
+  display:flex!important;flex-direction:column;align-items:stretch;gap:10px;min-height:100%;padding:10px!important
+ }
+ html.cm-phone-vod body.cm-title-series.cm-landscape-preview #hero .cm-title-center{
+  order:-1;flex:none;gap:4px;max-height:none;overflow:visible
+ }
+ html.cm-phone-vod body.cm-title-series.cm-landscape-preview #hero .cm-title-play-area{
+  height:clamp(64px,25vmin,124px)
+ }
+ html.cm-phone-vod body.cm-title-series.cm-landscape-preview #hero h1{
+  font-size:clamp(17px,5.5vmin,24px)!important;line-height:1.1;margin:3px 0!important
+ }
+ html.cm-phone-vod body.cm-title-series.cm-landscape-preview #hero :is(.cm-title-info,.cm-title-similar){
+  max-height:none;overflow:visible;flex:none
+ }
+ 
+ html.cm-phone-vod:not(.cm-view-lock) body.cm-title-series.cm-landscape-preview .series-content .series-episodes #episodeGrid.shelf-rail{
+  overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;scrollbar-width:none
+ }
+ @media (orientation:portrait){
+  html.cm-phone-vod body.cm-title-series.cm-landscape-preview #episodeGrid.shelf-rail,
+  html.cm-phone-vod body.cm-title-series.cm-landscape-preview #hero.cm-detail-intro{touch-action:pinch-zoom!important}
+ }
+ html.cm-phone-vod body.cm-title-series.cm-landscape-preview .series-episodes h2{font-size:18px!important;line-height:1.1}
+ html.cm-phone-vod body.cm-title-series.cm-landscape-preview .series-episodes .hero-meta{font-size:12px!important;line-height:1.2}
+ html.cm-phone-vod body.cm-title-series.cm-landscape-preview .cm-preview-all:not([hidden]){min-height:38px;flex-basis:38px}
+  .cinema #player.cm-view-panel{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;padding:0!important;display:flex!important;flex-direction:column;overflow:hidden;background:#000!important}
  .cinema #player.cm-view-panel[hidden]{display:none!important}
  .cinema #player.cm-view-panel>.head{flex:0 0 auto;margin:0!important;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#191c22;gap:8px;min-width:0}
  .cinema #player.cm-view-panel>.head h2{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:clamp(15px,2vw,22px)}
@@ -1077,6 +1110,30 @@ function sectionPlayback(screen,frame,release){
  function queuePreviewGrid(){
   if(!previewGridFrame)previewGridFrame=requestAnimationFrame(()=>{previewGridFrame=0;layoutPreviewGrid()});
  }
+ // In the rotated view, local vertical scrolling follows the physical X axis.
+ if(root.classList.contains('cm-phone-vod')&&document.body.classList.contains('cm-title-series')){
+  let swipe=null;
+  document.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary){swipe=null;return}
+   if(e.pointerType!=='touch'||!matchMedia('(orientation:portrait)').matches||root.classList.contains('cm-view-lock'))return;
+   const box=e.target.closest('#episodeGrid,#hero.cm-detail-intro');
+   if(box&&box.scrollHeight>box.clientHeight)swipe={box,id:e.pointerId,x:e.clientX,y:e.clientY,top:box.scrollTop,drag:false};
+  },{passive:true});
+  document.addEventListener('pointermove',e=>{
+   if(!swipe||swipe.id!==e.pointerId)return;
+   const dx=e.clientX-swipe.x;
+   if(!swipe.drag){
+    if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(e.clientY-swipe.y))return;
+    swipe.drag=true;
+    swipe.box.setPointerCapture(e.pointerId);
+   }
+   swipe.box.scrollTop=swipe.top+dx;
+  },{passive:true});
+  const finish=e=>{if(swipe?.id===e.pointerId)swipe=null};
+  document.addEventListener('pointerup',finish,true);
+  document.addEventListener('pointercancel',finish,true);
+  window.addEventListener('resize',()=>{swipe=null});
+ }
  function layoutPreviewGrid(){
   if(!document.body.classList.contains('cm-landscape-preview')||document.documentElement.classList.contains('cm-view-lock')){if(previewGrid)resetPreviewGrid();return}
   const rail=document.querySelector('.series-episodes:not([hidden]) .episode-grid.shelf-rail,.collection-episodes:not([hidden]) .collection-episode-rail.shelf-rail');
@@ -1094,12 +1151,12 @@ function sectionPlayback(screen,frame,release){
   const columns=Math.max(2,Math.min(4,Math.floor((frame.clientWidth+8)/108)));
   rail.style.setProperty('--cm-grid-cols',String(columns));
   items[0].classList.remove('cm-preview-overflow');
-  const gap=8,rowHeight=items[0].getBoundingClientRect().height;
+  const gap=8,rowHeight=items[0].offsetHeight;
   if(!rowHeight||!frame.clientHeight)return;
   const available=frame.clientHeight+(previewAll.hidden?0:previewAll.offsetHeight+5)-4;
   const full=episodeCapacity(available,rowHeight,gap,columns);
   const hasMore=items.length>full;
-  const limit=hasMore?episodeCapacity(available-37,rowHeight,gap,columns):full;
+  const limit=hasMore?episodeCapacity(available-(document.body.matches(".cm-title-series")&&root.classList.contains("cm-phone-vod")?43:37),rowHeight,gap,columns):full;
   const showAll=previewExpanded||!hasMore;
   for(let i=0;i<items.length;i++)items[i].classList.toggle('cm-preview-overflow',!showAll&&i>=limit);
   if(previewAll.hidden===hasMore)previewAll.hidden=!hasMore;
@@ -1114,7 +1171,9 @@ function sectionPlayback(screen,frame,release){
  function syncPreview(playing=false){
   const body=document.body,series=body.classList.contains('cm-title-series'),collection=body.dataset.collection;
   const detail=series||Boolean(collection&&body.querySelector('#collectionDetail:not([hidden])>.collection-intro'));
-  const enabled=detail&&landscapePreview.matches&&!playing;
+  // A rotated phone still reports portrait viewport dimensions.
+  const phoneSeries=series&&root.classList.contains('cm-phone-vod');
+  const enabled=detail&&(landscapePreview.matches||phoneSeries)&&!playing;
   body.classList.toggle('cm-landscape-preview',enabled);
   if(!enabled){closePreviewMenu();if(previewGrid)resetPreviewGrid();return}
   queuePreviewGrid();
