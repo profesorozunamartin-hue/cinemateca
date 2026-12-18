@@ -104,6 +104,35 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
  window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));
 }
+// TokyVideo needs a gesture inside its own player. Keep the same frame alive
+// from the title page through playback so the gesture and video are preserved.
+function prepareTokyCover(m,p,offset,cover){
+ const screen=$('screen');
+ if(!cover.isConnected||cover.parentNode!==screen||screen.querySelector('iframe,video'))return;
+ const frame=el('iframe');frame.title=m.title;frame.dataset.tokyPreview='';frame.src=p.src;
+ frame.allow='autoplay; encrypted-media';frame.referrerPolicy='no-referrer';
+ window.CineMATEContinuity?.ownFullscreen(frame);
+ let timer=0;
+ const stop=()=>{clearTimeout(timer);frame.removeEventListener('focus',focusCheck);window.removeEventListener('blur',focusCheck);observer.disconnect()};
+ const observer=new MutationObserver(()=>{if(!frame.isConnected||!cover.isConnected)stop()});
+ function focusCheck(){
+  clearTimeout(timer);
+  // Wait for the native click to finish before changing the frame dimensions.
+  timer=setTimeout(()=>{
+   if(!frame.isConnected||!cover.isConnected||document.activeElement!==frame)return;
+   stop();
+   window.CineMATEBack?.enter('movie-play',()=>{window.CineMATEContinuity?.reset(screen);screen.replaceChildren(makePlayerCover(m,p,offset))});
+   delete frame.dataset.tokyPreview;
+   cover.remove();
+   rememberContinuity(m);
+   window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));
+  },260);
+ }
+ frame.addEventListener('focus',focusCheck,{once:true});
+ window.addEventListener('blur',focusCheck);
+ screen.prepend(frame);
+ observer.observe(screen,{childList:true});
+}
 function makePlayerCover(m,p,offset){
  const cover=el('div',null,'player-cover');
  const coverArt=customWideArt(m)||m.poster;
@@ -119,6 +148,10 @@ function makePlayerCover(m,p,offset){
  loading.append(dots);cover.append(loading);
  const details=el('div',null,'player-cover-details');details.append(el('h3',m.title),el('p',[m.year,m.director,m.genre,m.duration?m.duration+' min':''].filter(Boolean).join(' · ')));cover.append(details);
  try{window.CineMATETitleDetail?.movie(cover,m,pendingCatalog?.movies||movies,{href:filmPath});}catch(e){console.warn('Ficha de título',e)}
+ if(m.provider==='tokyvideo'&&!m.channel&&!isCineMobile){
+  button.remove();cover.classList.add('cm-toky-cover');
+  queueMicrotask(()=>prepareTokyCover(m,p,offset,cover));
+ }
  return cover;
 }
 
@@ -1247,7 +1280,7 @@ async function init(retry=false){
  }finally{hideStartup()}
 }
 $('retry').onclick=()=>init(true);
-function screenHasMoviePlayback(){return Boolean($('screen').querySelector(':scope > iframe,:scope > video'))}
+function screenHasMoviePlayback(){return Boolean($('screen').querySelector(':scope > iframe:not([data-toky-preview]),:scope > video'))}
 $('close').onclick=()=>{if(screenHasMoviePlayback()){window.CineMATEBack?.leave('movie-play');const m=detailMovie,p=m&&player(m);if(p){window.CineMATEContinuity?.reset($('screen'));$('screen').replaceChildren(makePlayerCover(m,p,0));return}}if(history.state?.cmSearchReturn){history.back();return}restoreCatalog();$('cartelera').scrollIntoView()};
 $('shareFilm').onclick=shareCurrentFilm;
 window.addEventListener('popstate',syncRoute);

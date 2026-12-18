@@ -48,7 +48,7 @@
    if(!expanded(screen))theater(screen,true);
    syncMobileDock(screen);return;
   }
-  const item=screen.querySelector(':scope > iframe,:scope > video');
+  const item=screen.querySelector(':scope > iframe:not([data-toky-preview]),:scope > video');
   if(!item){webPlayback=null;return}
   if(expanded(screen)){webPlayback=item;syncMobileDock(screen);return}
   if(item===webPlayback)return;
@@ -860,11 +860,25 @@ function sectionPlayback(screen,frame,release){
  style.textContent=`
  html.cm-view-lock,html.cm-view-lock body{overflow:hidden!important;overscroll-behavior:none!important}
 
+ /* One visible, native TokyVideo player on the title page. */
+ html .cinema #player.cm-view-panel #screen>iframe[data-toky-preview]{
+  position:absolute!important;inset:46% auto auto 50%!important;transform:translate(-50%,-50%)!important;
+  width:34%!important;height:auto!important;aspect-ratio:16/9;z-index:5;border:0;border-radius:10px;background:#101114
+ }
+ .cinema #screen .cm-toky-cover .player-cover-mate{display:none}
+ .cinema #screen .cm-toky-cover .player-cover-details{top:77%;bottom:auto}
+ html.cm-phone-vod .cinema #player.cm-view-panel #screen .cm-toky-cover{
+  display:block!important;position:relative!important;height:100%!important;overflow:hidden!important
+ }
+ html.cm-phone-vod .cinema #screen .cm-toky-cover .player-cover-brand{position:absolute;top:4%}
+ html.cm-phone-vod .cinema #screen .cm-toky-cover .player-cover-details{position:absolute;left:10%;right:10%;top:78%}
+ html.cm-phone-vod .cinema #screen .cm-toky-cover :is(.cm-title-info,.cm-title-similar){display:none}
+ html.cm-phone-vod .cinema #player.cm-view-panel #screen>iframe[data-toky-preview]{width:48%!important;max-height:59%!important}
  /* Phone VOD has only a title view and an edge-to-edge player. */
- html.cm-phone-vod .cinema #player.cm-view-panel:has(#screen>:is(iframe,video))>.head,
+ html.cm-phone-vod .cinema #player.cm-view-panel:has(#screen>:is(iframe:not([data-toky-preview]),video))>.head,
  html.cm-phone-vod .cinema .cm-view-collection-tools,
  html.cm-phone-vod .cinema #player.cm-view-panel .head .cm-pilot-fullscreen{display:none!important}
- html.cm-phone-vod .cinema #player.cm-view-panel #screen.cm-phone-browser-view:has(>iframe,>video),
+ html.cm-phone-vod .cinema #player.cm-view-panel #screen.cm-phone-browser-view:has(>iframe:not([data-toky-preview]),>video),
  html.cm-phone-vod .cinema .collection-screen.cm-view-collection:not([hidden]){
   position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;
   max-width:none!important;max-height:none!important;z-index:2147483646!important;overflow:hidden!important
@@ -877,7 +891,7 @@ function sectionPlayback(screen,frame,release){
    width:100dvh!important;height:100dvw!important;max-height:none!important;max-width:none!important;
    margin:0!important;transform-origin:top left!important;transform:translateX(100dvw) rotate(90deg)!important
   }
-  html.cm-phone-vod .cinema #player.cm-view-panel #screen.cm-phone-browser-view:has(>iframe,>video){height:100%!important}
+  html.cm-phone-vod .cinema #player.cm-view-panel #screen.cm-phone-browser-view:has(>iframe:not([data-toky-preview]),>video){height:100%!important}
   html.cm-phone-vod .cinema #player.cm-view-panel #screen:has(>.cm-detail-cover:not(.player-cover-transition)){overflow:auto!important}
   html.cm-phone-vod .cinema #screen .cm-detail-cover:not(.player-cover-transition){min-height:100%!important}
   html.cm-phone-vod .cinema .cm-detail-intro .cm-title-layout{grid-template-columns:1fr 1fr 1fr;align-items:center;padding:10px}
@@ -1154,7 +1168,7 @@ function sectionPlayback(screen,frame,release){
   if(changed){clean();active=screen;panel=screen.closest('#player');root.classList.add('cm-view-lock');if(panel)panel.classList.add('cm-view-panel');else screen.classList.add('cm-view-collection')}
   if(!panel)collectionTools(screen);
   if(window.CineMATEContinuity?.phoneBrowser&&(!root.classList.contains('cm-native-mobile')||screen.querySelector(':scope > iframe,:scope > video')))window.CineMATEContinuity.mobileEnter(screen);
-  else if(!window.CineMATEContinuity?.phoneBrowser&&screen.querySelector(':scope > iframe,:scope > video')&&desktopPlaybackMedia!==screen.querySelector(':scope > iframe,:scope > video')){desktopPlaybackMedia=screen.querySelector(':scope > iframe,:scope > video');window.CineMATEContinuity?.enterDesktopFull(screen);}
+  else if(!window.CineMATEContinuity?.phoneBrowser&&screen.querySelector(':scope > iframe:not([data-toky-preview]),:scope > video')&&desktopPlaybackMedia!==screen.querySelector(':scope > iframe,:scope > video')){desktopPlaybackMedia=screen.querySelector(':scope > iframe,:scope > video');window.CineMATEContinuity?.enterDesktopFull(screen);}
  }
  function schedule(){if(!queued){queued=true;queueMicrotask(sync)}}
  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
@@ -1306,7 +1320,7 @@ function sectionPlayback(screen,frame,release){
  function sync(){
   queued=false;
   const next=[...document.querySelectorAll(selector)].find(s=>!s.closest('[hidden]')&&s.querySelector(':scope > iframe,:scope > video'));
-  const item=next?.querySelector(':scope > iframe,:scope > video');
+  const item=next?.querySelector(':scope > iframe:not([data-toky-preview]),:scope > video');
   if(next===screen&&item===media&&banner?.isConnected){initial();return}
   detach();if(!next||!item)return;
   screen=next;media=item;
