@@ -557,3 +557,20 @@ body.cinema{
 }
 .cinema .game-library #grid .game-poster:has(.cm-game-art-ready) .game-cover-fallback{visibility:hidden}
 .cinema .game-library #grid .game-poster:has(.cm-game-art-ready){background:#060709}
+
+/* Marca CineMATE solo para miniaturas procedentes de YouTube; no afecta afiches originales. */
+.cinema .film>div.poster:has(>img:is([src*=".ytimg.com/vi/"],[src*="//img.youtube.com/vi/"]))::before,
+.cinema #grid .film>div.poster:has(>img:is([src*=".ytimg.com/vi/"],[src*="//img.youtube.com/vi/"]))::before{
+ content:"CineMATE";position:absolute;inset:0;z-index:1;pointer-events:none;
+ box-sizing:border-box;padding:15px 0 0 42px;text-align:left;
+ color:#fff;font:700 12px/1.1 system-ui,sans-serif;text-shadow:0 1px 4px #000,0 0 6px #000;
+ background:url("/mate-transparent-icon.webp") left 8px top 8px / 28px 30px no-repeat,
+ radial-gradient(ellipse 100px 45px at 40px 20px,#081d29d9,transparent),
+ linear-gradient(0deg,#090b10fa 0%,#090b10e8 9%,#090b1099 21%,#090b1020 36%,transparent 50%);
+}
+@media(max-width:600px){
+ .cinema .film>div.poster:has(>img:is([src*=".ytimg.com/vi/"],[src*="//img.youtube.com/vi/"]))::before,
+ .cinema #grid .film>div.poster:has(>img:is([src*=".ytimg.com/vi/"],[src*="//img.youtube.com/vi/"]))::before{
+  content:"";padding:0;background-size:30px 32px,100% 100%,100% 100%;
+ }
+}
