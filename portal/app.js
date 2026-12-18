@@ -33,12 +33,20 @@ function nextContinuityFilm(m){
  const current=new Set(tags(m)),similar=candidates.filter(x=>tags(x).some(t=>current.has(t))),pool=similar.length?similar:candidates;
  return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
 }
+function restoreMovieCover(movie,offset=0){
+ if(!movie||detailMovie!==movie)return false;
+ const screen=$('screen'),source=player(movie);
+ if(!source)return false;
+ window.CineMATEContinuity?.reset(screen);
+ screen.replaceChildren(makePlayerCover(movie,source,offset));
+ return true;
+}
 function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const screen=$('screen'),n=el(p.type);n.title=m.title;
  const direct=Boolean(cover&&autoplay&&!m.channel&&!/CineMATE-Mobile\//.test(navigator.userAgent)&&
    (m.provider==='youtube'||m.provider==='okru'));
  const phoneYoutube=direct&&m.provider==='youtube'&&window.CineMATEContinuity?.phoneBrowser===true;
- window.CineMATEBack?.enter('movie-play',()=>{window.CineMATEContinuity?.reset(screen);screen.replaceChildren(makePlayerCover(m,p,offset));});
+ window.CineMATEBack?.enter('movie-play',()=>restoreMovieCover(m,offset));
  let readyTimer,holdTimer,removeTimer,started=false,watcher=null;
  const cancel=()=>{clearTimeout(readyTimer);clearTimeout(holdTimer);clearTimeout(removeTimer);watcher?.disconnect();watcher=null};
  const clickedAt=Date.now();
@@ -62,7 +70,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   if(button){button.disabled=true;button.hidden=true}
   const loading=cover.querySelector('.player-cover-loading');
   if(loading)loading.hidden=false;
-  if(direct&&m.provider==='youtube'){
+  if(direct&&!phoneYoutube&&m.provider==='youtube'){
    // Some browsers require an explicit click inside the YouTube player.
    n.addEventListener('load',()=>{
     if(started||!active())return;
@@ -89,13 +97,9 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const continuation=window.CineMATEContinuity,trackable=Boolean(continuation?.prepare(n));
  // Fullscreen belongs to CineMATE so its overlays remain in the same document.
  if(p.type==='iframe')continuation?.ownFullscreen(n);
- if(cover){screen.prepend(n);if(!started)readyTimer=setTimeout(()=>{
-   if(!direct||m.provider==='youtube'||!continuation?.attachOk)return reveal();
-   if(!active())return;
-   if(screen.querySelector(':scope > .cm-captain-controls'))return reveal();
-   // A blocked autoplay can require interaction in the embedded player.
-   reveal();
-  },direct&&m.provider==='okru'?15000:COVER_READY_TIMEOUT_MS);
+ if(cover){
+  screen.prepend(n);
+  if(!started&&!phoneYoutube)readyTimer=setTimeout(reveal,direct&&m.provider==='okru'?15000:COVER_READY_TIMEOUT_MS);
   watcher=new MutationObserver(()=>{
    if(!active())return cancel();
    if(direct&&screen.querySelector(':scope > .cm-captain-controls'))reveal();
@@ -127,7 +131,7 @@ function prepareTokyCover(m,p,offset,cover){
   timer=setTimeout(()=>{
    if(!frame.isConnected||!cover.isConnected||document.activeElement!==frame)return;
    stop();
-   window.CineMATEBack?.enter('movie-play',()=>{window.CineMATEContinuity?.reset(screen);screen.replaceChildren(makePlayerCover(m,p,offset))});
+   window.CineMATEBack?.enter('movie-play',()=>restoreMovieCover(m,offset));
    delete frame.dataset.tokyPreview;
    cover.remove();
    rememberContinuity(m);
@@ -246,7 +250,7 @@ function syncRoute(event){
  // Returning from playback must keep the open title even during a catalog refresh.
  if(event?.type==='popstate'&&detailMovie&&String(detailMovie.id)===id){
   if(!screenHasMoviePlayback()&&$('screen').querySelector(':scope > .player-cover'))return;
-  play(detailMovie,0,false);return;
+  if(restoreMovieCover(detailMovie))return;
  }
  if(!catalogReady)return;
  const m=pendingCatalog?.movies.find(x=>String(x.id)===id)||
@@ -1293,7 +1297,15 @@ async function init(retry=false){
 }
 $('retry').onclick=()=>init(true);
 function screenHasMoviePlayback(){return Boolean($('screen').querySelector(':scope > iframe:not([data-toky-preview]),:scope > video'))}
-$('close').onclick=()=>{if(screenHasMoviePlayback()){window.CineMATEBack?.leave('movie-play');const m=detailMovie,p=m&&player(m);if(p){window.CineMATEContinuity?.reset($('screen'));$('screen').replaceChildren(makePlayerCover(m,p,0));return}}if(history.state?.cmSearchReturn){history.back();return}restoreCatalog();$('cartelera').scrollIntoView()};
+$('close').onclick=()=>{
+ if(screenHasMoviePlayback()){
+  window.CineMATEBack?.leave('movie-play');
+  if(restoreMovieCover(detailMovie))return;
+ }
+ if(history.state?.cmSearchReturn){history.back();return}
+ restoreCatalog();
+ $('cartelera').scrollIntoView();
+};
 $('shareFilm').onclick=shareCurrentFilm;
 window.addEventListener('popstate',syncRoute);
 // A single sticky shell reserves the full original header height. Its visible

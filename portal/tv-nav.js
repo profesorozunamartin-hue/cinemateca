@@ -95,8 +95,17 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
  let active=[],last=[],lastHref=href(),pending=false,scheduled=false,restoring=false;
  const marker=s=>s?.cmLocalView?.doc===doc?s.cmLocalView.keys:[];
  function enter(key,close){
-   if(restoring||active.some(x=>x.key===key))return;
+   if(restoring)return;
+   // A new title can reuse the same player key while its URL has changed.
    if(lastHref!==href()){active=[];last=[];lastHref=href()}
+   const current=active.find(x=>x.key===key);
+   if(current){current.close=close;return}
+   // Reopening before the queued close runs reuses the existing history entry.
+   const keys=marker(history.state);
+   if(keys.length===active.length+1&&keys[active.length]===key&&
+      active.every((entry,i)=>entry.key===keys[i])&&!pending){
+     active.push({key,close});last=keys;return;
+   }
    active.push({key,close});last=active.map(x=>x.key);
    history.pushState({...history.state,cmLocalView:{doc,keys:last}},'',location.href);
  }

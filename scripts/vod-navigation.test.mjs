@@ -1,0 +1,146 @@
+// Run with node --test scripts/vod-navigation.test.mjs. No network or npm packages.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const read = name => readFileSync(new URL('../portal/'+name, import.meta.url),'utf8');
+const app = read('app.js');
+const nav = read('tv-nav.js');
+const continuity = read('continuity.js');
+function section(source, first, after) {
+  const start = source.indexOf(first);
+  const end = after ? source.indexOf(after,start+1) : source.length;
+  assert.ok(start>=0 && end>start, 'Missing code for '+first);
+  return source.slice(start,end);
+}
+function historyFixture() {
+  const handlers = {};
+  const location = {pathname:'/pelicula/a--one',search:'',hash:''};
+  const entries = [null];
+  const window = {addEventListener(name,fn){handlers[name]=fn}};
+  const history = {
+    get state(){return entries.at(-1)},
+    pushState(state){entries.push(state)},
+    replaceState(state){entries[entries.length-1]=state},
+    go(delta){
+      entries.splice(delta);
+      handlers.popstate({state:this.state,stopImmediatePropagation(){}});
+    }
+  };
+  runInNewContext(section(nav,'/* Real same-document playback history.'),{window,location,history,queueMicrotask});
+  return {back:window.CineMATEBack,history,entries,location};
+}
+
+test('Returning from the next movie restores the new title',()=>{
+  const {back,history,location}=historyFixture();
+  const calls=[];
+  back.enter('movie-play',()=>calls.push('one'));
+  location.pathname='/pelicula/b--two';
+  history.pushState(null);
+  back.enter('movie-play',()=>calls.push('two'));
+  history.go(-1);
+  assert.deepEqual(calls,['two']);
+});
+
+test('Retry updates the close action without stacking extra history',()=>{
+  const {back,history,entries}=historyFixture();
+  const calls=[];
+  back.enter('movie-play',()=>calls.push('original'));
+  back.enter('movie-play',()=>calls.push('retry'));
+  assert.equal(entries.length,2);
+  history.go(-1);
+  assert.deepEqual(calls,['retry']);
+});
+
+test('Close and reopen within one task does not leave a phantom entry',async()=>{
+  const {back,entries,history}=historyFixture();
+  const calls=[];
+  back.enter('episode',()=>calls.push('old'));
+  back.leave('episode');
+  back.enter('episode',()=>calls.push('new'));
+  await Promise.resolve();
+  assert.equal(entries.length,2);
+  history.go(-1);
+  assert.deepEqual(calls,['new']);
+});
+
+test('Desktop theater closes before playback',()=>{
+  const {back,history}=historyFixture();
+  const calls=[];
+  for(const key of ['movie-play','theater'])back.enter(key,()=>calls.push(key));
+  history.go(-1);
+  assert.deepEqual(calls,['theater']);
+  history.go(-1);
+  assert.deepEqual(calls,['theater','movie-play']);
+});
+
+test('History keeps the open film even if a refresh lacks its double-hyphen ID',()=>{
+  const movie={id:'editorial-ytbatch--QhF7DhMHFE',title:'David Vs. Goliat - La Batalla de la Fe'};
+  let restored;
+  const screen={replaceChildren(value){restored=value}};
+  const env={
+    detailMovie:movie, actorDialog:null, pendingCatalog:{movies:[]}, movies:[], catalogReady:true,
+    screenHasMoviePlayback:()=>true, window:{}, $:()=>screen, player:()=>({type:'iframe'}),
+    makePlayerCover:m=>m, location:{}, detailError:msg=>assert.fail(msg)
+  };
+  const source=['normalize','filmPath','routeId'].map(name=>app.split('\n').find(line=>line.startsWith('function '+name+'('))).join('\n');
+  runInNewContext(source+'\n'+section(app,'function restoreMovieCover(','function mountPlayer(')+
+    section(app,'function syncRoute(event)','async function shareCurrentFilm'),env);
+  env.location.pathname=env.filmPath(movie);
+  assert.equal(env.routeId(),movie.id);
+  env.syncRoute({type:'popstate'});
+  assert.equal(restored,movie);
+  assert.equal(env.restoreMovieCover({...movie,id:'older'}),false);
+  assert.equal(restored,movie);
+  env.location.pathname='/pelicula/unknown--broken%';
+  assert.equal(env.routeId(),'');
+});
+
+test('A detached player is disposed once, without destroying a reused frame',async()=>{
+  for(const connected of [true,false]){
+    let count=0;
+    const env={
+      media:{isConnected:true,removeEventListener(){}},yt:{destroy(){count++}},
+      alive:true,options:{},nativePlayers:new WeakMap(),observer:null,poll:null,wait:null,
+      tools:{remove(){}},removeFilmGuard(){},hide(){},clearInterval,clearTimeout,queueMicrotask,
+      time(){},end(){},error(){},waiting(){},playing(){}
+    };
+    runInNewContext(section(continuity,'  function stop(){\n   if(!alive)return;','  states.set(screen,{stop});'),env);
+    env.stop();env.stop();
+    env.media.isConnected=connected;
+    await Promise.resolve();
+    assert.equal(count,connected?0:1);
+  }
+});
+
+test('Mobile YouTube cover lasts six seconds and cancels on navigation',()=>{
+  for(const leave of [true,false]){
+    let now=0,watch,removed=false;
+    const jobs=new Map();
+    const screen={prepend(frame){frame.parentNode=this},querySelector(){return null}};
+    const cover={
+      parentNode:screen,classList:{add(){}},querySelector(){return null},
+      remove(){removed=true;this.parentNode=null}
+    };
+    const api={phoneBrowser:true,prepare:()=>true,ownFullscreen(){},bindVod(){},attach(){},enterDesktopFull(){}};
+    const env={
+      URL,window:{CineMATEContinuity:api,dispatchEvent(){}},navigator:{userAgent:'Android Mobile'},
+      Date:{now:()=>now},CustomEvent:class{},rememberContinuity(){},
+      setTimeout(fn,ms){jobs.set(fn,now+ms);return fn},clearTimeout(fn){jobs.delete(fn)},
+      MutationObserver:class{constructor(fn){watch=fn}observe(){}disconnect(){}},
+      $:id=>id==='screen'?screen:{parentElement:{}},el:()=>({tagName:'IFRAME',setAttribute(){},addEventListener(){}})
+    };
+    runInNewContext(section(app,'function mountPlayer(','// TokyVideo needs'),env);
+    env.mountPlayer({title:'Escuela de vagabundos',provider:'youtube',id:'1'},
+      {type:'iframe',src:'https://www.youtube.com/embed/abcdefghijk'},0,true,cover);
+    assert.deepEqual([...jobs.values()],[6000]);
+    now=5999;
+    assert.equal(removed,false);
+    if(leave){cover.parentNode=null;watch()}
+    now=6000;
+    for(const [fn,time] of jobs)if(time<=now)fn();
+    assert.equal(removed,!leave);
+    assert.equal(jobs.size,0);
+  }
+});
