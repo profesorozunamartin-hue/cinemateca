@@ -69,16 +69,6 @@
    '.cm-phone-browser-view>.cm-mobile-rotate{position:absolute;z-index:14;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 12px;padding:9px 12px;border:1px solid #b89a61;border-radius:10px;background:#141a21eb;color:#fff;font:600 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none}.cm-phone-browser-view>.cm-mobile-rotate button{pointer-events:auto;color:#fff;background:transparent;border:1px solid #b89a61;border-radius:999px;padding:6px 10px;font:600 12px system-ui}.cm-phone-browser-view.cm-pilot-expanded>.cm-mobile-rotate button{display:none}@media(orientation:landscape){.cm-phone-browser-view>.cm-mobile-rotate{display:none}}';
   style.textContent+=`
 
- /* Drive pilot — Entrevista con el vampiro, browser only.
-    Keep the same visible rectangle and the existing bottom touch strip. */
- html:not(.cm-native-mobile) .cinema #player #screen.cm-phone-browser-view.cm-pilot-expanded:has(>iframe[src^="https://drive.google.com/file/d/1QR_8yBJhAuVv0mYWfKfpm9I8qglkOwyr/preview"]){overflow:hidden!important}
- html:not(.cm-native-mobile) .cinema #player #screen.cm-phone-browser-view.cm-pilot-expanded>iframe[src^="https://drive.google.com/file/d/1QR_8yBJhAuVv0mYWfKfpm9I8qglkOwyr/preview"]{
-  width:125%!important;height:calc((100% - var(--cm-mobile-edge)) * 1.25)!important;
-  transform-origin:0 0!important;transform:scale(.8)!important;inset:0 auto auto 0!important
- }
- html:not(.cm-native-mobile) .cinema #player #screen.cm-phone-browser-view:has(>iframe[src^="https://drive.google.com/file/d/1QR_8yBJhAuVv0mYWfKfpm9I8qglkOwyr/preview"]):not(:has(>.player-cover))::after{
-  content:"";position:absolute;top:0;right:0;width:52px;height:52px;z-index:3;pointer-events:auto
- }
  /* Stable viewer geometry, like desktop: no reflow when controls appear. */
  .cinema .cm-phone-browser-view.cm-pilot-expanded{--cm-mobile-edge:24px;padding:0!important;min-height:0!important;height:100%!important}
  .cinema .cm-phone-browser-view.cm-pilot-theater{height:100dvh!important}
@@ -1172,6 +1162,29 @@ function sectionPlayback(screen,frame,release){
  .cinema .cm-pilot-expanded>.cm-vod-brand:not([data-provider="youtube"]){bottom:110px}
  .cinema :has(>.player-cover:not(.player-cover-fading):not(.cm-episode-mask),>.cm-episode-mask:not(.cm-episode-mask-leaving))>.cm-vod-brand{visibility:hidden;opacity:0}
  @media(max-width:700px),(pointer:coarse){.cinema .cm-vod-brand{height:34px;right:8px;bottom:84px;max-width:calc(100% - 16px);gap:7px}.cinema .cm-pilot-expanded>.cm-vod-brand{bottom:126px}.cinema .cm-vod-brand-name{font-size:18px}.cinema .cm-vod-brand-message{font-size:13px}}
+ /* Drive VOD: reuse the timed banner and leave native playback controls accessible. */
+ .cinema :is(#screen,.collection-screen)>.cm-vod-brand.cm-drive-title{
+  inset:0 0 auto!important;width:100%!important;max-width:none!important;height:clamp(48px,10dvh,88px)!important;
+  padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))!important;
+  gap:clamp(9px,2vw,28px)!important;background:#141921;border:0;border-bottom:1px solid #41444a;border-radius:0;box-shadow:none;
+  transition:opacity .18s,visibility .18s
+ }
+ .cinema :is(#screen,.collection-screen)>.cm-drive-title .cm-vod-brand-name{font-size:clamp(19px,3vw,38px)!important}
+ .cinema :is(#screen,.collection-screen)>.cm-drive-title .cm-vod-brand-divider{height:50%}
+ .cinema :is(#screen,.collection-screen)>.cm-drive-title .cm-vod-brand-message{
+  display:block!important;min-width:0;text-align:left!important;font:700 clamp(14px,2vw,28px)/1.3 system-ui,sans-serif!important
+ }
+ .cinema #player.cm-view-panel>.head:not([hidden])~#screen:not(.cm-pilot-expanded)>.cm-drive-title{display:none!important}
+ .cinema :is(#screen,.collection-screen)>.cm-drive-title.is-visible{pointer-events:auto!important}
+ .cinema :is(#screen,.collection-screen):has(>.cm-drive-title):not(:has(>.player-cover,>.cm-episode-mask))::after{
+  content:"";position:absolute;top:0;right:0;width:52px;height:52px;z-index:3;pointer-events:auto
+ }
+ .cinema :is(#screen,.collection-screen).cm-phone-browser-view:has(>.cm-drive-title)>.cm-mobile-rotate{top:calc(clamp(48px,10dvh,88px) + 6px)}
+ .cinema :is(#screen,.collection-screen).cm-phone-browser-view.cm-pilot-expanded:has(>.cm-drive-title){overflow:hidden!important}
+ .cinema :is(#screen,.collection-screen).cm-phone-browser-view.cm-pilot-expanded:has(>.cm-drive-title)>iframe{
+  width:125%!important;height:calc((100% - var(--cm-mobile-edge)) * 1.25)!important;
+  transform-origin:0 0!important;transform:scale(.8)!important;inset:0 auto auto 0!important
+ }
  @media(prefers-reduced-motion:reduce){.cinema .cm-vod-brand{transition:none;transform:none}}
  `;
  document.head.append(style);
@@ -1273,7 +1286,12 @@ function sectionPlayback(screen,frame,release){
   const name=document.createElement('span');name.className='cm-vod-brand-name';name.append('Cine');const gold=document.createElement('b');gold.textContent='MATE';name.append(gold);
   const divider=document.createElement('span');divider.className='cm-vod-brand-divider';
   const message=document.createElement('span');message.className='cm-vod-brand-message';message.textContent='Seguí disfrutando de CineMATE';
-  banner.append(img,name,divider,message);
+  if(!nativeMobile&&media.tagName==='IFRAME'&&/^https:\/\/(?:drive|docs)\.google\.com\//i.test(media.src)){
+   banner.classList.add('cm-drive-title');
+   const movieTitle=screen.closest('#player')?.querySelector('#fixedMovieTitle')?.textContent?.trim();
+   message.textContent=movieTitle?.startsWith(media.title)&&media.title?movieTitle:media.title||document.title;
+   banner.append(name,divider,message);
+  }else banner.append(img,name,divider,message);
   if(!mobile&&provider(media)==='youtube'){const mark=document.createElement('div');mark.className='cm-desktop-share-cover';mark.setAttribute('aria-hidden','true');const icon=document.createElement('img');icon.src='/mate-transparent-icon.webp';icon.alt='';mark.append(icon);mark.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();show()});mark.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});screen.append(mark);}
   if(window.CineMATEContinuity?.phoneBrowser){
    banner.removeAttribute('aria-hidden');
