@@ -83,15 +83,50 @@ async function filterYouTubeMovies(movies,context){
  };
  if(saved&&Date.now()-saved.checkedAt<YT_AUDIT_FRESH)return apply(saved,'verified');
  if(!apiKey)return apply(saved,saved?'stale':'unconfigured');
- // Keep below the free Workers subrequest budget; oversized catalogs require a dedicated audit job.
- if(ids.length>2000)return apply(saved,saved?'stale':'capacity-limit');
+ // Large catalogs advance in bounded batches across visits. Unknown IDs stay visible.
+ if(ids.length>2000){
+  if(!cache||!key)return apply(saved,saved?'stale':'capacity-limit');
+  const cursorKey=new Request(key.url+'-progress');
+  const advance=async()=>{
+   const previous=await cache.match(cursorKey);
+   const progress=previous?await previous.json():null;
+   const start=Number.isInteger(progress?.next)&&progress.next>0&&progress.next<ids.length?progress.next:0;
+   const end=Math.min(start+1800,ids.length);
+   const part=await fetchYouTubeAudit(ids.slice(start,end),apiKey);
+   const checks={...(start?progress.checks:{}),...part.checks};
+   const complete=end===ids.length&&ids.every(id=>Object.hasOwn(checks,id));
+   const result={checkedAt:part.checkedAt,checks,next:end};
+   await cache.put(complete?key:cursorKey,new Response(JSON.stringify(result),{headers:{'Content-Type':'application/json','Cache-Control':'public, max-age='+YT_AUDIT_RETAIN}}));
+   if(complete)await cache.delete(cursorKey);
+   return {result,complete};
+  };
+  const job=advance().catch(()=>null);
+  context.waitUntil(job);
+  if(saved)return apply(saved,'stale');
+  let timer;
+  try{
+   const step=await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),2500)})]);
+   if(!step)return apply(null,'pending');
+   if(step.complete)return apply(step.result,'verified');
+   const moviesChecked=movies.filter(m=>{const id=ytId(m);return !id||!step.result.checks[id]||!ytBlocked(step.result.checks[id],country)});
+   return {movies:moviesChecked,status:'pending',hidden:movies.length-moviesChecked.length};
+  }finally{clearTimeout(timer)}
+ }
  const refresh=async()=>{
   const audit=await fetchYouTubeAudit(ids,apiKey);
   if(cache&&key)try{await cache.put(key,new Response(JSON.stringify(audit),{headers:{'Content-Type':'application/json','Cache-Control':'public, max-age='+YT_AUDIT_RETAIN}}))}catch{}
   return audit;
  };
  if(saved){context.waitUntil(refresh().catch(()=>{}));return apply(saved,'stale')}
- context.waitUntil(refresh().catch(()=>{}));return apply(null,'pending')
+ // Give the first visitor a verified catalog when the audit completes promptly.
+ // On a slow or failed API keep serving the catalog and let the same job finish.
+ const job=refresh().catch(()=>null);
+ context.waitUntil(job);
+ let timer;
+ try{
+  const first=await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),2500)})]);
+  return first?apply(first,'verified'):apply(null,'pending');
+ }finally{clearTimeout(timer)}
 }
 
 // Cache the final public representation separately from the raw source snapshot.

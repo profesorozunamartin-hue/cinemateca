@@ -20,7 +20,34 @@ function player(m){
  return null;
 }
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
-function valid(m){return m&&typeof m.title==='string'&&m.title&&m.id&&player(m)}
+// Quarantine confirmed YouTube embed failures locally until a later retry.
+const unavailableKey='cm-yt-unavailable-v1';
+const unavailableFilms=new Map();
+try{
+ const now=Date.now();
+ for(const [id,until] of JSON.parse(localStorage.getItem(unavailableKey)||'[]'))
+  if(/^[\w-]{11}$/.test(id)&&Number.isFinite(until)&&until>now)unavailableFilms.set(id,until);
+}catch{}
+function availableFilm(m){
+ if(!unavailableFilms.size||m?.provider!=='youtube')return true;
+ const id=player(m)?.src.split('/').pop();
+ return !(unavailableFilms.get(id)>Date.now());
+}
+function unavailableFilm(m,frame){
+ if(frame.parentNode!==$('screen')||m!==detailMovie)return;
+ const id=player(m)?.src.split('/').pop();
+ if(!id||!/^[-\w]{11}$/.test(id))return;
+ unavailableFilms.set(id,Date.now()+6*60*60*1000);
+ try{localStorage.setItem(unavailableKey,JSON.stringify([...unavailableFilms]))}catch{}
+ movies=movies.filter(availableFilm);
+ if(pendingCatalog)pendingCatalog.movies=pendingCatalog.movies.filter(availableFilm);
+ window.CineMATEBack?.leave('movie-play');
+ detailError('Esta película ya no está disponible en CineMATE.');
+ genres();render();
+ if(heroMovies.some(x=>!availableFilm(x))){hero.hidden=true;heroStarted=false;heroSelectionVersion++;stopHero()}
+ window.dispatchEvent(new Event('cinemate:catalog'));
+}
+function valid(m){return m&&typeof m.title==='string'&&m.title&&m.id&&player(m)&&availableFilm(m)}
 const COVER_HOLD_MS=4000,COVER_FADE_MS=800,COVER_READY_TIMEOUT_MS=8000;
 const continuitySeen=new Set();
 try{for(const key of JSON.parse(sessionStorage.getItem('cm-continuity-films')||'[]'))continuitySeen.add(String(key))}catch(_){}
@@ -103,7 +130,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  rememberContinuity(m);
  if(direct)continuation?.bindVod?.(screen,n);
  if(direct&&m.provider==='okru')continuation?.attachOk?.(screen,n,{film:{title:m.title,year:m.year},controls:$('close').parentElement,offset});
- if(trackable)continuation.attach(screen,n,{film:m.provider==='youtube'&&!m.channel?{title:m.title,year:m.year}:null,controls:$('close').parentElement,onRetry:position=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,Math.max(0,Number(position)||0),false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
+ if(trackable)continuation.attach(screen,n,{onUnavailable:m.provider==='youtube'&&!m.channel?()=>unavailableFilm(m,n):null,film:m.provider==='youtube'&&!m.channel?{title:m.title,year:m.year}:null,controls:$('close').parentElement,onRetry:position=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(m,Math.max(0,Number(position)||0),false,true)},next:()=>nextContinuityFilm(m),onNext:next=>{if(detailMovie&&String(detailMovie.id)===String(m.id))play(next,0,true,true)}});
  if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
  if(phoneYoutube)reveal();
  if(autoplay)continuation?.enterDesktopFull(screen);
@@ -1073,7 +1100,7 @@ async function feature(){
  const historyKey='cm-hero-rotation-v3',work=m=>heroAudienceKey(m.original||m.originalTitle||m.original_title||m.title,m.year);
  let recent=[];try{const saved=JSON.parse(localStorage.getItem(historyKey)||'[]');if(Array.isArray(saved))recent=saved.filter(x=>typeof x==='string').slice(-40)}catch{}
  const previous=new Set(recent.slice(-HERO_LIMIT)),seen=new Set(recent),acceptedWorks=new Set();
- const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>heroAudienceMatch(m)&&(hasHeroArt(m)||m.year&&m.synopsis)),movies.length+2);
+ const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>availableFilm(m)&&heroAudienceMatch(m)&&(hasHeroArt(m)||m.year&&m.synopsis)),movies.length+2);
  function hasHeroArt(m){return !!(localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||heroExtraArt(m).length||m.collectionPath)}
  // Mix recognised films and the full eligible catalogue, with genre diversity.
  // Prefer unseen titles; only revisit old titles if the fresh selection cannot fill the carousel.
@@ -1247,6 +1274,18 @@ async function refreshLocalCatalog(previous){
   const fresh=await fetchPublicCatalog();
   if(JSON.stringify(previous.movies)===JSON.stringify(fresh.movies))return;
   pendingCatalog=fresh;
+  // Remove confirmed withdrawals even when a carousel is already in use.
+  if(fresh.catalogVersion.includes('.verified.')){
+   const present=new Set(fresh.movies.map(m=>String(m.id)));
+   const retained=movies.filter(m=>m.provider!=='youtube'||present.has(String(m.id)));
+   if(retained.length!==movies.length){
+    movies=retained;genres();render();
+    if(heroMovies.some(m=>m.provider==='youtube'&&!present.has(String(m.id)))){
+     hero.hidden=true;heroStarted=false;heroSelectionVersion++;stopHero();
+     if(routeId()===null)startHomeHero();
+    }
+   }
+  }
   if(detailMovie)renderFilmCast(detailMovie);
   if(routeId()===null&&(selectedGenre||!$('searchPanel').hidden)){render();return}
   // Keep the active slideshow and gestures intact during a background refresh.

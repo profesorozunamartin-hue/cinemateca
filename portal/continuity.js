@@ -14,6 +14,30 @@
  const webVod=phoneBrowser&&!nativeMobile&&!document.body.classList.contains('cm-tv');
  if(webVod)document.documentElement.classList.add('cm-phone-vod');
  let webPlayback=null;
+ // Fullscreen and rotation can finish in different frames on Android.
+ // Size the VOD surface to the visible viewport, including the rotated fallback.
+ function phoneBounds(){
+  const vv=window.visualViewport;
+  const zoomed=vv&&Math.abs(vv.scale-1)>.02;
+  const width=Math.floor(Math.min(window.innerWidth,!zoomed&&vv?.width||window.innerWidth));
+  const height=Math.floor(Math.min(window.innerHeight,!zoomed&&vv?.height||window.innerHeight));
+  if(width>0&&height>0){
+   const style=document.documentElement.style;
+   style.setProperty('--cm-phone-w',width+'px');
+   style.setProperty('--cm-phone-h',height+'px');
+  }
+ }
+ if(webVod){
+  let frame=0,settle=0;
+  function measure(){
+   if(!frame)frame=requestAnimationFrame(()=>{frame=0;phoneBounds()});
+   clearTimeout(settle);settle=setTimeout(phoneBounds,350);
+  }
+  phoneBounds();
+  for(const name of ['resize','orientationchange','pageshow'])window.addEventListener(name,measure,{passive:true});
+  for(const name of ['fullscreenchange','webkitfullscreenchange','cinemate:viewportchange'])document.addEventListener(name,measure);
+  window.visualViewport?.addEventListener('resize',measure,{passive:true});
+ }
  let mobileScreen=null,mobileHint=null,mobileReveal=null,orientationOwner=null,orientationPending=null;
  function removeMobileDock(){mobileReveal?.remove();mobileReveal=null}
  function syncMobileDock(screen){
@@ -564,6 +588,17 @@
      #screen .cm-film-mate{width:var(--key);height:var(--key)}
     }
     @container (max-width:330px){#screen .cm-film-mate{display:none}}
+    html.cm-phone-vod .cinema #screen>.cm-captain-controls{
+     margin:0!important;box-sizing:border-box!important;bottom:0!important;
+     padding-bottom:max(8px,env(safe-area-inset-bottom))!important;
+     min-height:calc(var(--key) + 16px + env(safe-area-inset-bottom));
+    }
+    @container (max-width:780px){
+     html.cm-phone-vod .cinema #screen>.cm-captain-controls{min-height:calc(104px + env(safe-area-inset-bottom))}
+    }
+    @container (max-width:545px){
+     html.cm-phone-vod .cinema #screen>.cm-captain-controls{padding-bottom:calc(48px + env(safe-area-inset-bottom))!important}
+    }
     #screen:not(:has(>.cm-vod-brand.is-visible,>.cm-captain-controls :is(:focus-visible,:active)))>:is(.cm-captain-controls,.cm-captain-header){opacity:0;pointer-events:none}
     #screen:has(>iframe[data-cm-episode-phase])>:is(.cm-captain-controls,.cm-captain-header){opacity:1!important;transition:none!important}
     #screen:has(>iframe[data-cm-episode-phase])>.cm-captain-controls{pointer-events:auto}
@@ -683,7 +718,11 @@
    function connect(){
     if(!alive||ended||!media.isConnected)return;
     if(!window.YT?.Player){if(Date.now()-started<15000)wait=setTimeout(connect,250);return}
-    try{yt=new window.YT.Player(media.id,{events:{onReady:e=>{if(!alive||ended||!media.isConnected)return;if(nativeMobile)nativePlayers.set(media,e.target);clearInterval(poll);tick(e.target);if(ended)return;poll=setInterval(()=>tick(e.target),500);if(options.playOnReady){try{e.target.playVideo()}catch(_){}}},onStateChange:e=>{if(!alive||ended||!media.isConnected)return;if(e.data===1||e.data===2)activity();if(e.data===0)finish();else tick(e.target)},onPlaybackRateChange:activity,onPlaybackQualityChange:activity,onApiChange:()=>{syncFilmCC?.(yt);if(phoneBrowser||screen.id==='screen')activity()},onError:()=>{if(alive&&media.isConnected)finish(true)}}})}catch(_){}
+    try{yt=new window.YT.Player(media.id,{events:{onReady:e=>{if(!alive||ended||!media.isConnected)return;if(nativeMobile)nativePlayers.set(media,e.target);clearInterval(poll);tick(e.target);if(ended)return;poll=setInterval(()=>tick(e.target),500);if(options.playOnReady){try{e.target.playVideo()}catch(_){}}},onStateChange:e=>{if(!alive||ended||!media.isConnected)return;if(e.data===1||e.data===2)activity();if(e.data===0)finish();else tick(e.target)},onPlaybackRateChange:activity,onPlaybackQualityChange:activity,onApiChange:()=>{syncFilmCC?.(yt);if(phoneBrowser||screen.id==='screen')activity()},onError:e=>{
+     if(!alive||ended||!media.isConnected)return;
+     if(options.onUnavailable&&[100,101,150].includes(e.data)){options.onUnavailable(e.data);return}
+     finish(true)
+    }}})}catch(_){}
    }connect();
   }
   fullSync(screen);
@@ -898,7 +937,8 @@ function sectionPlayback(screen,frame,release){
  html.cm-phone-vod .cinema #player.cm-view-panel .head .cm-pilot-fullscreen{display:none!important}
  html.cm-phone-vod .cinema #player.cm-view-panel #screen.cm-phone-browser-view:has(>iframe:not([data-toky-preview]),>video),
  html.cm-phone-vod .cinema .collection-screen.cm-view-collection:not([hidden]){
-  position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;
+  position:fixed!important;inset:0 auto auto 0!important;width:var(--cm-phone-w,100dvw)!important;height:var(--cm-phone-h,100dvh)!important;
+  box-sizing:border-box!important;margin:0!important;min-height:0!important;
   max-width:none!important;max-height:none!important;z-index:2147483646!important;overflow:hidden!important
  }
  @media (orientation:portrait){
@@ -906,10 +946,10 @@ function sectionPlayback(screen,frame,release){
   html.cm-phone-vod .cinema .collection-screen.cm-view-collection:not([hidden]),
   html.cm-phone-vod:not(.cm-view-lock) body.cinema:is(.cm-title-series,[data-collection]:has(#collectionDetail:not([hidden])>.collection-intro)){
    position:fixed!important;inset:0 auto auto 0!important;box-sizing:border-box;
-   width:100dvh!important;height:100dvw!important;max-height:none!important;max-width:none!important;
-   margin:0!important;transform-origin:top left!important;transform:translateX(100dvw) rotate(90deg)!important
+   width:var(--cm-phone-h,100dvh)!important;height:var(--cm-phone-w,100dvw)!important;max-height:none!important;max-width:none!important;
+   margin:0!important;transform-origin:top left!important;transform:translateX(var(--cm-phone-w,100dvw)) rotate(90deg)!important
   }
-  html.cm-phone-vod .cinema #player.cm-view-panel #screen.cm-phone-browser-view:has(>iframe:not([data-toky-preview]),>video){height:100%!important}
+  html.cm-phone-vod .cinema #player.cm-view-panel #screen.cm-phone-browser-view:has(>iframe:not([data-toky-preview]),>video){width:100%!important;height:100%!important}
   html.cm-phone-vod .cinema #player.cm-view-panel #screen:has(>.cm-detail-cover:not(.player-cover-transition)){overflow:auto!important}
   html.cm-phone-vod .cinema #screen .cm-detail-cover:not(.player-cover-transition){min-height:100%!important}
   html.cm-phone-vod .cinema .cm-detail-intro .cm-title-layout{grid-template-columns:1fr 1fr 1fr;align-items:center;padding:10px}
