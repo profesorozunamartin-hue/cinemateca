@@ -144,3 +144,41 @@ test('Mobile YouTube cover lasts six seconds and cancels on navigation',()=>{
     assert.equal(jobs.size,0);
   }
 });
+
+test('Phone title never requests landscape, Play locks it and Back releases it',async()=>{
+  const calls=[];
+  let media=false;
+  const screen={querySelector:()=>media};
+  const context={mobileScreen:screen,webVod:true,nativeMobile:false,phoneBrowser:true,
+    nativeFull:()=>screen,orientationPending:null,orientationOwner:null,screen,
+    window:{screen:{orientation:{lock:value=>calls.push(value),unlock:()=>calls.push('release')}}}};
+  runInNewContext(section(continuity,'function unlockOrientation','function mobileFullChanged'),context);
+  const tick=()=>new Promise(resolve=>setImmediate(resolve));
+  context.requestLandscape(screen);
+  await tick();
+  assert.deepEqual(calls,[]);
+  media=true;
+  context.requestLandscape(screen);
+  await tick();
+  assert.deepEqual(calls,['landscape']);
+  media=false;
+  context.unlockOrientation(screen);
+  context.requestLandscape(screen);
+  await tick();
+  assert.deepEqual(calls,['landscape','release']);
+  media=true;
+  context.requestLandscape(screen);
+  media=false;
+  await tick();
+  assert.deepEqual(calls,['landscape','release']);
+});
+
+test('Phone portrait fallback rotates only playback and leaves the title scrollable',()=>{
+  const sheet=section(continuity,'// One phone title page.');
+  assert.doesNotMatch(sheet,/rotate\(|setPointerCapture/);
+  assert.match(sheet,/touch-action:pan-y/);
+  const css=section(continuity,'@media (orientation:portrait){','transform-origin:top left');
+  const selectors=css.slice(css.indexOf('\n'),css.lastIndexOf('{')).trim().split('\n');
+  assert.equal(selectors.length,2);
+  for(const selector of selectors)assert.match(selector,/:has\(.*iframe:not\(\[data-toky-preview\]\),>??video/);
+});
