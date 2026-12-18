@@ -1191,20 +1191,20 @@ function sectionPlayback(screen,frame,release){
  .cinema .cm-pilot-expanded>.cm-vod-brand:not([data-provider="youtube"]){bottom:110px}
  .cinema :has(>.player-cover:not(.player-cover-fading):not(.cm-episode-mask),>.cm-episode-mask:not(.cm-episode-mask-leaving))>.cm-vod-brand{visibility:hidden;opacity:0}
  @media(max-width:700px),(pointer:coarse){.cinema .cm-vod-brand{height:34px;right:8px;bottom:84px;max-width:calc(100% - 16px);gap:7px}.cinema .cm-pilot-expanded>.cm-vod-brand{bottom:126px}.cinema .cm-vod-brand-name{font-size:18px}.cinema .cm-vod-brand-message{font-size:13px}}
- /* Drive VOD: reuse the timed banner and leave native playback controls accessible. */
- .cinema :is(#screen,.collection-screen)>.cm-vod-brand.cm-drive-title{
+ /* Drive and TokyVideo VOD: reuse the timed banner and leave native playback controls accessible. */
+ .cinema :is(#screen,.collection-screen)>.cm-vod-brand.cm-vod-top-title{
   inset:0 0 auto!important;width:100%!important;max-width:none!important;height:clamp(48px,10dvh,88px)!important;
   padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))!important;
   gap:clamp(9px,2vw,28px)!important;background:#141921;border:0;border-bottom:1px solid #41444a;border-radius:0;box-shadow:none;
   transition:opacity .18s,visibility .18s
  }
- .cinema :is(#screen,.collection-screen)>.cm-drive-title .cm-vod-brand-name{font-size:clamp(19px,3vw,38px)!important}
- .cinema :is(#screen,.collection-screen)>.cm-drive-title .cm-vod-brand-divider{height:50%}
- .cinema :is(#screen,.collection-screen)>.cm-drive-title .cm-vod-brand-message{
+ .cinema :is(#screen,.collection-screen)>.cm-vod-top-title .cm-vod-brand-name{font-size:clamp(19px,3vw,38px)!important}
+ .cinema :is(#screen,.collection-screen)>.cm-vod-top-title .cm-vod-brand-divider{height:50%}
+ .cinema :is(#screen,.collection-screen)>.cm-vod-top-title .cm-vod-brand-message{
   display:block!important;min-width:0;text-align:left!important;font:700 clamp(14px,2vw,28px)/1.3 system-ui,sans-serif!important
  }
- .cinema #player.cm-view-panel>.head:not([hidden])~#screen:not(.cm-pilot-expanded)>.cm-drive-title{display:none!important}
- .cinema :is(#screen,.collection-screen)>.cm-drive-title.is-visible{pointer-events:auto!important}
+ .cinema #player.cm-view-panel>.head:not([hidden])~#screen:not(.cm-pilot-expanded)>.cm-vod-top-title{display:none!important}
+ .cinema :is(#screen,.collection-screen)>.cm-vod-top-title.is-visible{pointer-events:auto!important}
  .cinema :is(#screen,.collection-screen):has(>.cm-drive-title):not(:has(>.player-cover,>.cm-episode-mask))::after{
   content:"";position:absolute;top:0;right:0;width:52px;height:52px;z-index:3;pointer-events:auto
  }
@@ -1315,8 +1315,12 @@ function sectionPlayback(screen,frame,release){
   const name=document.createElement('span');name.className='cm-vod-brand-name';name.append('Cine');const gold=document.createElement('b');gold.textContent='MATE';name.append(gold);
   const divider=document.createElement('span');divider.className='cm-vod-brand-divider';
   const message=document.createElement('span');message.className='cm-vod-brand-message';message.textContent='Seguí disfrutando de CineMATE';
-  if(!nativeMobile&&media.tagName==='IFRAME'&&/^https:\/\/(?:drive|docs)\.google\.com\//i.test(media.src)){
-   banner.classList.add('cm-drive-title');
+  const webFrame=!nativeMobile&&media.tagName==='IFRAME';
+  const drive=webFrame&&/^https:\/\/(?:drive|docs)\.google\.com\//i.test(media.src);
+  const tokyVideo=webFrame&&/^https:\/\/(?:www\.)?tokyvideo\.com\/embed\/[1-9]\d{0,14}\/?(?:[?#]|$)/i.test(media.src);
+  if(drive||tokyVideo){
+   banner.classList.add('cm-vod-top-title');
+   if(drive)banner.classList.add('cm-drive-title');
    const movieTitle=screen.closest('#player')?.querySelector('#fixedMovieTitle')?.textContent?.trim();
    message.textContent=movieTitle?.startsWith(media.title)&&media.title?movieTitle:media.title||document.title;
    banner.append(name,divider,message);
