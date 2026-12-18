@@ -112,7 +112,11 @@ function actorPortraitAdmin(person){
  return box;
 }
 function setAdminView(view){
- const actors=view==='actors';$('movieAdmin').hidden=actors;$('actorAdmin').hidden=!actors;
+ const actors=view==='actors',access=view==='access';
+ $('accessAdmin').hidden=!access;
+ $('workspace').classList.toggle('access-open',access);
+ $('movieAdmin').hidden=actors||access;
+ if(access)window.cmAccess?.open();else window.cmAccess?.close();$('actorAdmin').hidden=!actors;
  for(const b of $('adminView').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.view===view));
  if(actors){stop();actorPage=0;renderActorAdmin()}
 }

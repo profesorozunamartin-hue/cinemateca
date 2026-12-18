@@ -1,0 +1,50 @@
+#workspace.access-open>section.panel:not(#accessAdmin):not(#actorAdmin),#accessAdmin [hidden],#accessAdmin[hidden]{display:none!important}
+#accessAdmin{--edge:#3b464d;--sea:#14252b;background:linear-gradient(145deg,#182329,#13181e 60%);border-radius:16px}
+#accessAdmin h2{margin:0 0 5px}
+#accessAdmin :is(button,input,select){border-radius:9px;min-height:41px;margin:0;font-size:15px}
+#accessAdmin button:not(.primary){background:#243039;border-color:#43515b}
+#accessAdmin button:hover:not(:disabled),#accessAdmin button:focus-visible{border-color:var(--gold)}
+#accessAdmin button:disabled{opacity:.55;cursor:wait}
+#accessAdmin .muted,#accessAdmin small{font-size:14px;color:#bdc8ca}
+#accessAdmin .ac-line,#accessAdmin .ac-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#accessAdmin .ac-line{justify-content:space-between}
+#acStatus,#acNotice{color:#f1cd94;margin:14px 0;overflow-wrap:anywhere}
+#acStatus:empty,#acNotice:empty{display:none}
+#acStats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}
+#accessAdmin #acStats button{text-align:left;background:#152027;padding:12px;color:#d6dfe5;font-weight:500}
+#accessAdmin #acStats button[aria-pressed=true]{border-color:#edc179;background:#29322f}
+#acStats strong{display:block;font-weight:650;font-size:26px}
+#accessAdmin [data-state="Activas"]{color:#8ce2be}
+#accessAdmin [data-state="Por vencer"]{color:#ffce77}
+#accessAdmin [data-state="Vencidas"],#accessAdmin .ac-danger{color:#ff9e9e}
+#accessAdmin [data-state="Suspendidas"]{color:#c5b6ed}
+#acSearch{flex:1 1 240px;min-width:0}
+#accessAdmin input[type=checkbox]{display:inline-block;width:19px;height:19px;min-height:0;accent-color:var(--gold);vertical-align:middle}
+.ac-pick{min-height:60px;padding:10px 0}
+.ac-row{display:grid;grid-template-columns:25px minmax(120px,1.4fr) 1fr 1fr auto;align-items:center;gap:12px;border-top:1px solid var(--edge);padding:14px 0}
+.ac-row strong,.ac-row small{display:block;overflow-wrap:anywhere}
+#acPages{justify-content:center;margin-top:16px}
+#acDialog{margin:auto;background:#172129;color:#fff;width:min(530px,94vw);border:1px solid #51616b;border-radius:16px;padding:22px;max-height:90dvh;overflow:auto}
+#acDialog::backdrop{background:#03070ada}
+#acDialog label{display:block;margin:12px 0;font-size:15px;color:#e1e6e8}
+#acDialog :is(input,select){margin-top:5px;max-width:100%}
+#acBody{margin:15px 0;overflow-wrap:anywhere}
+#acBody code{font-size:18px;color:#efcb8b;letter-spacing:.03em}
+#acBody details{margin:12px 0;color:#ccd5dc;font-size:14px}
+#acBody summary{cursor:pointer}
+#acBody .ac-line{margin:12px 0}
+#acBody .ac-issued{padding:10px 0;border-bottom:1px solid var(--edge)}
+#acBody .ac-issued small{display:block}
+@media(max-width:760px){
+ #acStats{grid-template-columns:repeat(2,1fr);gap:6px}
+ #accessAdmin #acStats button{padding:8px}
+ #acStats button:first-child{grid-column:1/-1}
+ #acStats strong{display:inline;margin-right:7px;font-size:20px}
+ .ac-row{grid-template-columns:22px 1fr auto;gap:6px}
+ .ac-row>input{grid-row:1/3}
+ .ac-row>button{grid-row:1/3;grid-column:3}
+ .ac-row>div:nth-child(4){grid-column:2/4}
+ #accessAdmin button{padding:8px 10px}
+ #accessAdmin .ac-tools{gap:6px}
+ #acDialog{padding:15px}
+}
