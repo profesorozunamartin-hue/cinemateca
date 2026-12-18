@@ -1205,7 +1205,7 @@ function sectionPlayback(screen,frame,release){
  }
  .cinema #player.cm-view-panel>.head:not([hidden])~#screen:not(.cm-pilot-expanded)>.cm-vod-top-title{display:none!important}
  .cinema :is(#screen,.collection-screen)>.cm-vod-top-title.is-visible{pointer-events:auto!important}
- .cinema :is(#screen,.collection-screen):has(>.cm-drive-title):not(:has(>.player-cover,>.cm-episode-mask))::after{
+ .cinema :is(#screen,.collection-screen):has(>.cm-vod-top-title):not(:has(>.player-cover,>.cm-episode-mask))::after{
   content:"";position:absolute;top:0;right:0;width:52px;height:52px;z-index:3;pointer-events:auto
  }
  .cinema :is(#screen,.collection-screen).cm-phone-browser-view:has(>.cm-drive-title)>.cm-mobile-rotate{top:calc(clamp(48px,10dvh,88px) + 6px)}
@@ -1373,7 +1373,7 @@ function sectionPlayback(screen,frame,release){
    if(native)m.controls=false;
    updateNative();nativeTimer=setInterval(()=>{if(banner?.classList.contains('is-visible'))updateNative?.()},300);
   }
-  if(webPhone&&(media.tagName==="IFRAME"||media.tagName==="VIDEO")&&!/^https?:\/\/(?:drive|docs)\.google\.com\//i.test(media.src))installFilmControls();
+  if(webPhone&&!drive&&!tokyVideo&&(media.tagName==='IFRAME'||media.tagName==='VIDEO'))installFilmControls();
   screen.append(banner);
   screen.addEventListener('pointerenter',show,{passive:true});for(const event of mediaActivityEvents)media.addEventListener(event,show,{passive:true});initial();startBrowserActivation();
  }
