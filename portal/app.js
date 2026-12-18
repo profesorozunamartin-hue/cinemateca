@@ -1,4 +1,5 @@
 'use strict';
+const phoneCatalog=window.CineMATEMobileCatalog;
 const movieCatalogPage=document.body.dataset.page==='peliculas';
 const movieCatalogUrl=(key='')=>'/peliculas.html'+(key?'?genero='+encodeURIComponent(key):'');
 const $=id=>document.getElementById(id);
@@ -243,8 +244,24 @@ function syncRoute(event){
  if(event?.state?.cmLocalView?.keys?.includes('movie-play')&&id===String(detailMovie?.id)&&$('screen').querySelector('.cm-captain-controls'))return;
  if(id===null){
   const wasDetail=restoreCatalog(null);
+  if(wasDetail&&phoneCatalog?.resume()){
+   if(searchRoute()){
+    const params=new URLSearchParams(location.search);
+    searchType=searchTypes.includes(params.get('tipo'))?params.get('tipo'):'todo';
+    $('search').value=params.get('buscar')||'';
+    setSearchOpen(true,false);document.body.classList.add('catalog-filtered');
+    if(seriesSearchState==='ready'&&$('seriesSearchGrid').childElementCount===0)renderSeriesSearch($('search').value.trim());
+    if(homeCollectionState==='ready'&&!document.querySelector('[id^="searchCollectionGrid-"] .film'))renderCollectionSearch($('search').value.trim());
+   }else if(!selectedGenre&&!moviesOnly)insertHomeSeries();
+   return;
+  }
   if(searchRoute())syncSearchRoute();
-  else if(!$('searchPanel').hidden||wasDetail){setSearchOpen(false);$('search').value='';searchType='todo';startHomeHero();render()}
+  else if(!$('searchPanel').hidden||wasDetail){
+   const open=!$('searchPanel').hidden;
+   setSearchOpen(false);$('search').value='';searchType='todo';startHomeHero();
+   if(!phoneCatalog||!open)render();
+   if(phoneCatalog&&event?.state?.cmList)phoneCatalog.restore(event.state.cmList);
+  }
   return;
  }
  // Returning from playback must keep the open title even during a catalog refresh.
@@ -265,7 +282,10 @@ async function shareCurrentFilm(){if(!detailMovie)return;const m=detailMovie,url
 function play(m,offset=0,navigate=true,autoContinue=false){
  const p=player(m);if(!p)return;
  window.CineMATEContinuity?.reset($('screen'),autoContinue);
- if(navigate&&location.pathname!==filmPath(m))history.pushState(searchRoute()?{cmSearchReturn:true}:null,'',filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=4':'?v=2'));
+ if(navigate&&location.pathname!==filmPath(m)){
+  const origin=phoneCatalog&&routeId()===null?phoneCatalog.remember():searchRoute()?{cmSearchReturn:true}:null;
+  history.pushState(origin,'',filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=4':'?v=2'));
+ }
  detailMovie=m;setDetailMode(true);$('screen').hidden=false;$('shareFilm').hidden=false;$('shareStatus').hidden=true;document.title=m.title+(m.year?' ('+m.year+')':'')+' | CineMATE';
  // The CineMATE opening cover is mandatory for every movie, including legacy entries.
  const cover=makePlayerCover(m,p,offset);$('screen').replaceChildren(cover);
@@ -471,7 +491,7 @@ function filmCard(m){
  const card=el('article',null,'film'),poster=el('div',null,'poster'),details=el('div',null,'details');
  const source=https(m.poster)?m.poster:(m.originalPosterOnly?'':window.CineMATEArt?.movieFallback(m));
  if(source){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';const art=https(source);const backups=(Array.isArray(m.posterFallbacks)?m.posterFallbacks:[]).filter(u=>https(u)&&u!==source);poster.append(img);
-  if(art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[500,780].map(w=>source.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.src=source;img.onerror=()=>window.CineMATEArt.set(img,backups.shift(),backups)}
+  if(!phoneCatalog&&art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[500,780].map(w=>source.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.src=source;img.onerror=()=>window.CineMATEArt.set(img,backups.shift(),backups)}
   else window.CineMATEArt.set(img,source,backups);
  }
  poster.tabIndex=0;poster.setAttribute('role','button');poster.setAttribute('aria-label','Ver película: '+m.title);
@@ -527,12 +547,12 @@ function setupShelfObserver(){
    const prepare=shelfPreparation.get(entry.target);
    if(prepare)prepare();
   }
- },{rootMargin:'500px 0px',threshold:0}):null;
+ },{rootMargin:phoneCatalog?.light?'160px 0px':phoneCatalog?'340px 0px':'500px 0px',threshold:0}):null;
  shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(scheduleShelfReveals,{threshold:[0,.15,.35,.65,1]}):null;
 }
 
 let moviesOnly=movieCatalogPage||location.hash==='#cartelera';
-function showGenre(key){location.assign(movieCatalogUrl(key));}
+function showGenre(key){phoneCatalog?.saveList();location.assign(movieCatalogUrl(key));}
 function shelfCatalogHref(key,title){
  if(key===null)return movieCatalogUrl('__recientes');
  if(key==='__series_ar')return '/series.html?grupo=argentinas';
@@ -572,7 +592,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   rail.replaceChildren(fragment);
   // Check only the leading cards as the shelf approaches, not the entire catalog.
   // Preserve the scroll position and never move cards after interaction or visibility.
-  if(prioritize){const entries=[...rail.children].map((card,i)=>({card,m:list[i]}));
+  if(prioritize&&!phoneCatalog){const entries=[...rail.children].map((card,i)=>({card,m:list[i]}));
    Promise.all(list.slice(0,4).map(measureShelfArt)).then(()=>{
     if(!section.isConnected||rail.scrollLeft>2||section.contains(document.activeElement))return;
     const rect=section.getBoundingClientRect();if(rect.top<window.innerHeight&&rect.bottom>0)return;
@@ -662,6 +682,8 @@ function insertHomeSeries(){
  if(!catalogReady||moviesOnly||selectedGenre||!$('searchPanel').hidden||document.body.classList.contains('film-detail')||!grid.classList.contains('catalog-shelves'))return;
  const recent=grid.querySelector('[data-shelf-key="recent"]');
  if(!recent)return;
+ const anchor=phoneCatalog&&scrollY>80?document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('.catalog-shelf'):null;
+ const top=anchor?.getBoundingClientRect().top;
  const extras=eligibleHomeGroups([...homeSeriesGroups(),...collectionHomeGroups()]);
  const initialKeys=homeExtraOrder;
  const fixedKeys=new Set(['recent','navidad']);
@@ -673,6 +695,13 @@ function insertHomeSeries(){
   const rank=homeShelfRank(g.key);
   const before=Array.from(grid.children).find(s=>s===discovery?.marker||discovery?.rows.includes(s)||(s.classList.contains('catalog-shelf')&&!fixedKeys.has(s.dataset.shelfKey)&&homeShelfRank(s.dataset.shelfKey)>rank))||null;
   addShelf(grid,g.label,sample,g.key,before,false,{card:g.card});
+ }
+ if(anchor?.isConnected){
+  const delta=anchor.getBoundingClientRect().top-top;
+  if(Math.abs(delta)>1){
+   window.scrollBy({top:delta,behavior:'instant'});
+   window.dispatchEvent(new Event('cinemate:scroll-adjusted'));
+  }
  }
  if(discovery?.grid===grid){
   discovery.groups=allDiscoveryGroups(discovery.movieGroups);
@@ -866,7 +895,7 @@ function render(){
  startDiscovery(grid,groups,groups.at(-1)?.key);
 }
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=5000,HERO_TRANSITION=1200,HERO_LIMIT=8;
+const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL=5000,HERO_TRANSITION=1200,HERO_LIMIT=phoneCatalog?.save?2:phoneCatalog?.light?4:8;
 const PINNED_HERO=Object.freeze({"id":"featured-filosofia-aqui-y-ahora","title":"Filosofía aquí y ahora","genre":"Documental · Filosofía","director":"José Pablo Feinmann","synopsis":"José Pablo Feinmann recorre la historia de la filosofía y examina las ideas de grandes pensadores en relación con la política, la sociedad, la cultura y la historia argentina y latinoamericana.","poster":"/featured/feinmann.webp","posterFallbacks":["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg/1280px-Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg/3840px-Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/maxresdefault.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/sddefault.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/hqdefault.jpg"],"collectionPath":"/documentales.html?id=filosofia-aqui-y-ahora&v=2"});
 const PIGLIA_HERO=Object.freeze({"id":"featured-borges-por-piglia","title":"Borges por Piglia","year":2013,"genre":"Documental · Literatura","director":"Ricardo Piglia","synopsis":"En cuatro clases abiertas de 2013, Ricardo Piglia propone una lectura de Jorge Luis Borges a partir de su poética, la memoria, la violencia, la biblioteca, la historia y la política. Una coproducción de la Biblioteca Nacional Mariano Moreno y la TV Pública.","poster":"https://www.cadena3.com/admin/playerswf/fotos/ARCHI_896471.jpg","posterFallbacks":["https://i.ytimg.com/vi/yelG-mQKnMc/hqdefault.jpg"],"collectionPath":"/documentales.html?id=borges-por-piglia&v=2"});
 let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
@@ -1028,7 +1057,7 @@ function requestHeroBackdrop(m){
  heroBackdropRequests.set(key,task);return task;
 }
 function preloadNext(){
- if(heroMovies.length<2)return;
+ if(phoneCatalog?.save||heroMovies.length<2)return;
  const upcoming=[heroMovies[(heroIndex+1)%heroMovies.length]];
  upcoming.forEach((m,i)=>{const art=approvedHeroArt.get(String(m.id));if(art)preparePoster(art.url,i===0?'high':'low')});
 }
@@ -1112,7 +1141,7 @@ async function feature(){
   controls.hidden=heroMovies.length<2;syncDots();
  }
  async function worker(){while(version===heroSelectionVersion&&accepted<HERO_LIMIT&&cursor<candidates.length){const m=candidates[cursor++];try{accept(await qualifyHero(m,accepted?'low':'high'));}catch{}}}
- await Promise.all(Array.from({length:3},worker));
+ await Promise.all(Array.from({length:phoneCatalog?.light?1:phoneCatalog?2:3},worker));
  if(version!==heroSelectionVersion)return;
  if(!accepted){heroMovies=[];hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;return;}
  preloadNext();
@@ -1173,14 +1202,15 @@ function setSearchOpen(open,focus=true){
 function browseHome(){if(movieCatalogPage){location.assign('/');return}restoreCatalog();leaveSearch();moviesOnly=false;selectedGenre='';closeGenreMenu();if(!heroMoving)applyPendingCatalog();startHomeHero();render()}
 $('genreToggle').onclick=()=>{const open=$('genreMenu').hidden;if(open){$('genreMenu').hidden=false;$('genreToggle').setAttribute('aria-expanded','true')}else closeGenreMenu()};
 $('searchToggle').onclick=()=>{
- if(movieCatalogPage){location.assign('/?buscar=');return;}
- if(!$('searchPanel').hidden){browseHome();window.scrollTo({top:0,behavior:'instant'});return}
- restoreCatalog(null);history.pushState(null,'',searchUrl());syncSearchRoute(true);window.scrollTo({top:0,behavior:'instant'});
+ if(movieCatalogPage){phoneCatalog?.saveList();location.assign('/?buscar=');return;}
+ if(!$('searchPanel').hidden){if(phoneCatalog&&history.state?.cmSearchPage){history.back();return}browseHome();window.scrollTo({top:0,behavior:'instant'});return}
+ if(phoneCatalog&&routeId()===null)phoneCatalog.saveList();
+ restoreCatalog(null);history.pushState(phoneCatalog?{cmSearchPage:true}:null,'',searchUrl());syncSearchRoute(true);window.scrollTo({top:0,behavior:'instant'});
 };
 function runSearch(){
  clearTimeout(searchInputTimer);
  if($('searchPanel').hidden)return;
- selectedGenre='';history.replaceState(null,'',searchUrl($('search').value,searchType));render();
+ selectedGenre='';history.replaceState(phoneCatalog?history.state:null,'',searchUrl($('search').value,searchType));render();
 }
 let searchInputTimer=0;
 $('search').addEventListener('input',e=>{clearTimeout(searchInputTimer);if(!e.isComposing)searchInputTimer=setTimeout(runSearch,120)});
@@ -1189,7 +1219,7 @@ $('search').addEventListener('search',runSearch);
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch()}});
 $('searchTypes').addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(!b||!searchTypes.includes(b.dataset.type))return;searchType=b.dataset.type;runSearch()});
 $('clearSearch').onclick=()=>{$('search').value='';runSearch();$('search').focus()};
-$('searchBack').onclick=()=>{browseHome();window.scrollTo({top:0,behavior:'instant'});$('searchToggle').focus()};
+$('searchBack').onclick=()=>{if(phoneCatalog&&history.state?.cmSearchPage){history.back();return}browseHome();window.scrollTo({top:0,behavior:'instant'});$('searchToggle').focus()};
 $('backToBrowse').onclick=()=>{if(movieCatalogPage){location.assign(movieCatalogUrl());return}browseHome();$('cartelera').scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth'})};
 for(const link of document.querySelectorAll('[data-browse-home]'))link.addEventListener('click',browseHome);
 for(const link of document.querySelectorAll('[data-browse-catalog]'))link.addEventListener('click',()=>{restoreCatalog();leaveSearch();moviesOnly=true;selectedGenre='';closeGenreMenu();if(!heroMoving)applyPendingCatalog();startHomeHero();render()});
@@ -1246,6 +1276,7 @@ function installCatalog(data){
  if(routeId()!==null){render();syncRoute()}
  else if(searchRoute()){restoreCatalog(null);syncSearchRoute()}
  else{restoreCatalog(null);const rawGenre=new URLSearchParams(location.search).get('genero');const requestedGenre=['__recientes','__sin_genero'].includes(rawGenre)?rawGenre:genreKey(rawGenre);if(requestedGenre&&(requestedGenre==='__recientes'||movies.some(m=>requestedGenre==='__sin_genero'?!movieGenres(m).length:movieGenres(m).some(g=>genreKey(g)===requestedGenre)))){selectedGenre=requestedGenre;moviesOnly=true;if(!movieCatalogPage)history.replaceState(history.state,'','/#cartelera')}heroStarted=true;hero.hidden=false;feature();render();if(requestedGenre&&selectedGenre===requestedGenre)requestAnimationFrame(()=>$('cartelera').scrollIntoView({block:'start',behavior:'instant'}))}
+ phoneCatalog?.restoreList();
  window.dispatchEvent(new Event('cinemate:catalog'));
 }
 function applyPendingCatalog(){
@@ -1258,7 +1289,7 @@ async function refreshLocalCatalog(previous){
   if(JSON.stringify(previous.movies)===JSON.stringify(fresh.movies))return;
   pendingCatalog=fresh;
   if(detailMovie)renderFilmCast(detailMovie);
-  if(routeId()===null&&(selectedGenre||!$('searchPanel').hidden)){render();return}
+  if(routeId()===null&&(selectedGenre||!$('searchPanel').hidden)){if(!phoneCatalog||window.scrollY<80)render();return}
   // Keep the active slideshow and gestures intact during a background refresh.
   // If a featured movie changed or disappeared, reconcile on explicit navigation home.
   const byId=new Map(fresh.movies.map(m=>[String(m.id),m]));
@@ -1286,7 +1317,7 @@ async function init(retry=false){
   // Only dimension-verified catalog art may enter the main carousel; keep the normal startup splash.
   const hasOpening=false;
   const cached=!deep&&!retry?readLocalCatalog():null;
-  if(cached){installCatalog(cached);if(!isCineMobile||!localCatalogFresh())refreshLocalCatalog(cached);return}
+  if(cached){installCatalog(cached);if(!(phoneCatalog||isCineMobile)||!localCatalogFresh())refreshLocalCatalog(cached);return}
   if(deep||movieCatalogPage){showStartup();}else if(!searching&&!hasOpening){showStartup();setTimeout(hideStartup,1200);}
   const data=await fetchPublicCatalog(retry);installCatalog(data);
  }catch(e){
@@ -1302,7 +1333,7 @@ $('close').onclick=()=>{
   window.CineMATEBack?.leave('movie-play');
   if(restoreMovieCover(detailMovie))return;
  }
- if(history.state?.cmSearchReturn){history.back();return}
+ if(history.state?.cmSearchReturn||phoneCatalog&&history.state?.cmFromCatalog&&history.length>1){history.back();return}
  restoreCatalog();
  $('cartelera').scrollIntoView();
 };

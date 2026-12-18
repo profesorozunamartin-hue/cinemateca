@@ -1,5 +1,7 @@
 'use strict';
 (()=>{
+ const mobile=window.CineMATEMobileCatalog;
+ const margin=mobile?.save?30:mobile?.light?130:280;
  const active=new WeakMap();
  const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
  
@@ -42,15 +44,15 @@ function slide(rail,delta){
  function warm(rail,target=rail.scrollLeft,force=false){
   if(!rail.isConnected||!rail.clientWidth||document.hidden)return;
   const rect=rail.getBoundingClientRect();
-  if(!force&&(rect.bottom<-280||rect.top>innerHeight+280))return;
+  if(!force&&(rect.bottom<-margin||rect.top>innerHeight+margin))return;
   if(!force&&active.has(rail))return;
   const children=rail.children,first=children[0],second=children[1];
   if(!first)return;
   const step=second?Math.abs(second.getBoundingClientRect().left-first.getBoundingClientRect().left):first.getBoundingClientRect().width;
   if(!step)return;
   const width=rail.clientWidth;
-  const lo=Math.max(0,Math.floor((target-width*.6)/step));
-  const hi=Math.min(children.length,Math.ceil((target+width*2)/step)+1,lo+24);
+  const lo=Math.max(0,Math.floor((target-width*(mobile?.save?0:mobile?.light ? 0.25 : 0.6))/step));
+  const hi=Math.min(children.length,Math.ceil((target+width*(mobile?.save?1:mobile?.light?1.25:2))/step)+(mobile?.save?0:1),lo+24);
   const key=lo+':'+hi+':'+children.length;
   if(!force&&lastWindow.get(rail)===key)return;
   lastWindow.set(rail,key);
@@ -74,7 +76,7 @@ function slide(rail,delta){
  }
  const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting)schedule(entry.target);
- },{rootMargin:'280px 0px',threshold:0}):null;
+ },{rootMargin:margin+'px 0px',threshold:0}):null;
  function register(rail){
   if(!mounted.has(rail)){
    mounted.add(rail);observer?.observe(rail);
@@ -94,7 +96,10 @@ function slide(rail,delta){
  function init(){
   discover(document.body);
   if(typeof MutationObserver==='function')new MutationObserver(records=>{
-   for(const record of records){for(const node of record.addedNodes)discover(node)}
+   for(const record of records){
+    if(mobile&&record.target.closest?.('.cm-continuity-screen,#cmPhoneTitle'))continue;
+    for(const node of record.addedNodes)discover(node)
+   }
   }).observe(document.body,{childList:true,subtree:true});
   // Keep mouse clicks on side arrows from moving focus/scrolling the rail.
   // Keyboard activation remains fully supported.

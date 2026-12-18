@@ -25,9 +25,12 @@
  }
  function gridList(grid,items,card,options={}){
   stop(grid);
-  const size=24,all=[...new Map(items.map(x=>[keyOf(x),x])).values()];let cursor=0;
+  const mobile=window.CineMATEMobileCatalog;
+  const size=mobile?.light?12:24,all=[...new Map(items.map(x=>[keyOf(x),x])).values()];let cursor=0;
   function append(before){const frag=document.createDocumentFragment();for(const item of all.slice(cursor,cursor+size))frag.append(card(item));cursor=Math.min(cursor+size,all.length);grid.insertBefore(frag,before);return cursor<all.length}
-  if(append(null))mount(grid,(tail)=>append(tail),options);
+  let more=append(null);
+  while(more&&cursor<(mobile?.count||0))more=append(null);
+  if(more)mount(grid,(tail)=>append(tail),options);
  }
  function shelves(grid,groups,add,options={}){
   stop(grid);

@@ -59,7 +59,7 @@
  }
  function setupObservers(){
   shelfObserver?.disconnect();shelfPreloadObserver?.disconnect();rowObserver?.disconnect();
-  shelfPreloadObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);shelfPreparation.get(entry.target)?.();}},{rootMargin:'500px 0px',threshold:0}):null;
+  shelfPreloadObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);shelfPreparation.get(entry.target)?.();}},{rootMargin:window.CineMATEMobileCatalog?.light?'160px 0px':'500px 0px',threshold:0}):null;
   shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting&&entry.intersectionRatio>=.2){observer.unobserve(entry.target);shelfActivation.get(entry.target)?.();}},{threshold:.2}):null;
   rowObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const entry of entries)entry.target.dispatchEvent(new Event('scroll'))}):null;
  }
@@ -122,6 +122,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
 
 
  function openGroup(key){
+  window.CineMATEMobileCatalog?.saveList();
   activeGroup=groups.some(g=>g.key===key)?key:'';
   search.value='';
   const url=new URL(location.href);if(activeGroup)url.searchParams.set('grupo',activeGroup);else url.searchParams.delete('grupo');
@@ -152,9 +153,10 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  search.addEventListener('input',e=>{clearTimeout(inputTimer);if(loaded&&!e.isComposing)inputTimer=setTimeout(render,120)});
  search.addEventListener('compositionend',()=>{clearTimeout(inputTimer);if(loaded)inputTimer=setTimeout(render,120)});
  back.addEventListener('click',()=>openGroup(''));
- window.addEventListener('popstate',()=>{activeGroup=new URLSearchParams(location.search).get('grupo')||'';search.value='';if(loaded)render()});
+ window.addEventListener('popstate',()=>{activeGroup=new URLSearchParams(location.search).get('grupo')||'';const mobile=window.CineMATEMobileCatalog,saved=mobile&&history.state?.cmList;
+  search.value=saved?.query||'';if(loaded)render();if(saved)mobile.restore(saved)});
  async function refresh(){
-  try{let response;try{response=await fetch('/api/series-index?v=2',{signal:AbortSignal.timeout(5000)})}catch{}if(!response?.ok)response=await fetch('/series-data.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(!accept(data.series,data.indexVersion))throw Error();loaded=true;activeGroup=new URLSearchParams(location.search).get('grupo')||'';render();}
+  try{let response;try{response=await fetch('/api/series-index?v=2',{signal:AbortSignal.timeout(5000)})}catch{}if(!response?.ok)response=await fetch('/series-data.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(!accept(data.series,data.indexVersion))throw Error();loaded=true;activeGroup=new URLSearchParams(location.search).get('grupo')||'';render();window.CineMATEMobileCatalog?.restoreList();}
   catch{if(!loaded){status.hidden=false;status.replaceChildren(document.createTextNode('No se pudo cargar el catálogo completo. '));const retry=node('button','shelf-all','Reintentar');retry.type='button';retry.onclick=()=>{status.textContent='Cargando series…';refresh();};status.append(retry);}}finally{window.CineMATEMask?.hide()}
  }
  refresh();

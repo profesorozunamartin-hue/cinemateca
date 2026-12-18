@@ -10,8 +10,22 @@
   if(l)return [{url:'https://www.lacartoons.com/rails/active_storage/blobs/proxy/'+l[1]+'/'+l[2],minW:720,minH:720},{url,minW:1,minH:1}];
   return [{url,minW:1,minH:1}];
  }
+ function thumbnail(raw){
+  const url=safe(raw),y=url.match(yt);
+  if(y){
+   const base='https://i.ytimg.com/vi/'+y[1]+'/';
+   return ['hqdefault.jpg','mqdefault.jpg','sddefault.jpg'].map(name=>({url:base+name,minW:300,minH:170}));
+  }
+  const match=url.match(/^https:\/\/image\.tmdb\.org\/t\/p\/(?:original|w[0-9]+)\/([\w-]+\.(?:jpg|jpeg|webp|png))$/i);
+  if(match){
+   const width=window.CineMATEMobileCatalog.save?342:500;
+   return [{url:'https://image.tmdb.org/t/p/w'+width+'/'+match[1],minW:150,minH:150},{url,minW:1,minH:1}];
+  }
+  return variants(raw);
+ }
  function set(img,raw,backups=[],done=()=>{},failed=()=>img.remove()){
-  const list=[...variants(raw),...backups.flatMap(variants)].filter((x,i,a)=>a.findIndex(v=>v.url===x.url)===i);let i=0;
+  const choose=window.CineMATEMobileCatalog&&img.loading==='lazy'?thumbnail:variants;
+  const list=[...choose(raw),...backups.flatMap(choose)].filter((x,i,a)=>a.findIndex(v=>v.url===x.url)===i);let i=0;
   img.removeAttribute('srcset');img.removeAttribute('sizes');
   const responsive=img.loading==='lazy';
   function next(){const c=list[i++];if(!c){img.onload=img.onerror=null;failed();return}img.onload=()=>{if(img.naturalWidth<c.minW||img.naturalHeight<c.minH){next();return}img.onload=img.onerror=null;done(img)};img.onerror=next;img.removeAttribute('srcset');img.removeAttribute('sizes');const match=responsive&&c.url.match(/^https:\/\/image\.tmdb\.org\/t\/p\/(?:original|w780)\/([\w-]+\.(?:jpg|jpeg|png|webp))$/i);if(match){img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.srcset=[342,500,780].map(w=>'https://image.tmdb.org/t/p/w'+w+'/'+match[1]+' '+w+'w').join(', ');img.onload=()=>{if(img.naturalWidth<150||img.naturalHeight<150){next();return}img.onload=img.onerror=null;done(img)}}img.src=c.url}
