@@ -169,7 +169,7 @@ function makePlayerCover(m,p,offset){
 function filmPath(m){const slug=normalize([m.title,m.year].filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,100).replace(/-+$/,'')||'pelicula';return '/pelicula/'+slug+'--'+encodeURIComponent(String(m.id))}
 function routeId(){const match=location.pathname.match(/^\/pelicula\/([^/]+)\/?$/);if(!match)return null;const part=match[1],cut=part.indexOf('--');if(cut<0)return '';try{return decodeURIComponent(part.slice(cut+2))}catch{return ''}}
 let searchType='todo';
-const searchTypes=['todo','peliculas','series','infantil','documentales','musica','actores'];
+const searchTypes=['todo','peliculas','series','infantil','documentales','musica','biblioteca','actores'];
 const searchPuntero={slug:'el-puntero',title:'El puntero',year:2011,count:39,country:'Argentina',genre:'Drama político',publisher:'eltrece',poster:'https://www.eltrecetv.com.ar/resizer/v2/el-puntero-3NHJTBVVRFAIPOOBQ23DCBZ4ZQ.jpg?auth=12fd87f4b69a94f7fe25f1b928cc9a92f68dabdddb254a3cf6ce6c3d8fb94897&width=767'};
 let searchableSeries=[searchPuntero],seriesSearchState='idle';
 function loadSearchSeries(){
@@ -837,6 +837,57 @@ function renderCollectionSearch(q){
  }
  return total;
 }
+let readingRows,readingPending,lastReading='';
+const readingClean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const readingArt=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){readingArt.unobserve(e.target);window.cmReading.art(e.target,e.target.readingId).catch(()=>{})}
+},{rootMargin:'120px'});
+function renderReading(q){
+ const box=$('readingMatches'),grid=$('readingGrid'),note=$('readingNote');
+ if(!box||!window.cmReading)return 0;
+ if(searchType!=='biblioteca'&&!(q&&searchType==='todo')){box.hidden=true;lastReading='';readingArt.disconnect();grid.replaceChildren();return 0}
+ box.querySelector('h3 a').href='/biblioteca?q='+encodeURIComponent(q);const query=readingClean(q),stamp=searchType+'|'+query;
+ if(!readingRows){
+  box.hidden=false;note.textContent='Buscando en Biblioteca…';
+  if(!readingPending)readingPending=window.cmReading.lookup().then(entries=>{
+   readingRows=entries.map(([name,by,id])=>[name,by,id,readingClean(name),readingClean(by)]);
+   if(!$('searchPanel').hidden)render()
+  }).catch(()=>{readingPending=null;note.replaceChildren();const b=document.createElement('button');b.textContent='Reintentar búsqueda';b.onclick=()=>render();note.append(b)});
+  return 1
+ }
+ if(stamp===lastReading)return grid.childElementCount;
+ lastReading=stamp;readingArt.disconnect();grid.replaceChildren();note.textContent='';
+ const words=query.split(' '),hits=[],seen=new Set();
+ for(const row of readingRows){
+  const [,by,,title,info]=row;
+  if(!words.every(w=>title.includes(w)||info.includes(w)))continue;
+  const tag=title+'|'+info;
+  if(seen.has(tag))continue;
+  seen.add(tag);hits.push([title===query?0:title.startsWith(query+' ')?1:words.every(w=>title.includes(w))?2:3,row])
+ }
+ hits.sort((a,b)=>a[0]-b[0]);
+ box.hidden=!hits.length;
+ if(searchType==="todo"&&hits.length>6)hits.length=6;
+ let n=0;
+ const more=document.createElement('div');
+ const pages=new IntersectionObserver(entries=>{if(!more.isConnected)return pages.disconnect();if(entries[0].isIntersecting)batch()},{rootMargin:'400px'});
+ function batch(){
+  const end=Math.min(n+12,hits.length);
+  for(;n<end;n++){
+   const [name,by,id]=hits[n][1],card=document.createElement('article');card.className='film';
+   card.innerHTML='<a class="poster"><img loading="lazy" decoding="async" src="/mate-transparent-icon.webp"></a><h3></h3><p></p><a class="primary">Leer</a>';
+   const url='/biblioteca#'+(typeof id==='number'?'item-'+id:id);
+   for(const a of card.querySelectorAll('a'))a.href=url;
+   card.querySelector('h3').textContent=name;card.querySelector('p').textContent=by;
+   const img=card.querySelector('img');img.alt=name;img.readingId=id;grid.append(card);readingArt.observe(img)
+  }
+  if(n>=hits.length){more.remove();pages.disconnect()}
+ }
+ batch();
+ if(n<hits.length){more.style.height='2px';note.append(more);pages.observe(more)}
+ return hits.length
+}
+
 function renderSearch(){
  const q=$('search').value.trim(),source=pendingCatalog?.movies||movies,grid=$('grid');
  const filmsHeading=$('searchFilmsHeading');
@@ -857,7 +908,7 @@ function renderSearch(){
  const movieLoading=!catalogReady&&(includeFilms||includeActors)&&$('retry').hidden;
  const seriesLoading=includeSeries&&seriesSearchState==='loading';
  const includeCollections=['todo','infantil','documentales','musica'].includes(searchType),collectionsPending=includeCollections&&homeCollectionState!=='ready';
- const total=list.length+actors+seriesCount+collectionCount;
+ const total=list.length+actors+seriesCount+collectionCount+renderReading(q);
  if(!catalogReady&&(includeFilms||includeActors)){
   $('catalogState').hidden=false;if(movieLoading)$('status').textContent='Cargando películas y repartos…';
  }else{
@@ -871,6 +922,7 @@ function render(){
  stopDiscovery();
  if(rowObserver)rowObserver.disconnect();
  if(!$('searchPanel').hidden){if(shelfObserver)shelfObserver.disconnect();if(shelfPreloadObserver)shelfPreloadObserver.disconnect();renderSearch();return}
+ if($('readingMatches'))$('readingMatches').hidden=true;lastReading='';
  $('searchFilmsHeading').hidden=true;$('seriesMatches').hidden=true;$('seriesSearchGrid').replaceChildren();
  for(const type of ['infantil','documentales','musica']){const section=$('searchCollection-'+type),grid=$('searchCollectionGrid-'+type);if(section)section.hidden=true;if(grid)grid.replaceChildren()}
  setupShelfObserver();
