@@ -1,3 +1,4 @@
+import {isDistributor,manageDistributor,distributorCredential} from '../_distributor.js';
 import {accessPanel} from '../_access.js';
 import { applyReferencePhotos } from '../_data/actor-references.js';
 import { BANK } from '../_data/film-bank.js';
@@ -9,18 +10,25 @@ export async function onRequestPost({request,env}){
  const len=Number(request.headers.get('content-length')||0);if(len>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const raw=await request.text();if(raw.length>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const data=JSON.parse(raw);if(typeof data.key!=='string'||data.key.length>100)return reply({ok:false,error:'Clave incorrecta'},401);
- if(!['access','list','discover','save','delete','tmdbPreview','actorPhoto'].includes(data.action))return reply({ok:false,error:'Acción inválida'},400);
+ if(isDistributor(data.key)){
+  if(!['list','access'].includes(data.action)||!await distributorCredential(env,data.key))
+   return reply({ok:false,error:'Clave inválida o acción no permitida.'},403);
+  if(data.action==='list')return reply({ok:true,role:'distributor'});
+  return accessPanel(env,data,reply);
+ }
+ if(!['distributor','access','list','discover','save','delete','tmdbPreview','actorPhoto'].includes(data.action))return reply({ok:false,error:'Acción inválida'},400);
  const forward=async payload=>{
   const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),redirect:'follow'});
   if(!r.ok)throw Error('Apps Script no disponible');
   return r.json();
  };
- if(data.action==='access'){
+ if(data.action==='access'||data.action==='distributor'){
   if(!data.key.trim())return reply({ok:false,error:'Iniciá sesión en Administración.'},401);
   // Verify the same administrator credential on every request. Never relay
   // access records or requested changes to the catalog's Apps Script.
   const auth=await forward({action:'list',key:data.key});
   if(auth?.ok!==true||!Array.isArray(auth.movies))return reply({ok:false,error:'La sesión administrativa no es válida.'},403);
+  if(data.action==='distributor')return manageDistributor(env,data,reply);
   return accessPanel(env,data,reply);
  }
  let result=await forward(data);

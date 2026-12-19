@@ -1,3 +1,4 @@
+import {isDistributor,distributorCredential} from '../_distributor.js';
 const ACTIONS=new Set(['health','salt','register','verify','login','recover','reset','report','me','logout','library','save','select','adminList','adminCreate','adminReport','adminState','adminReset']);
 const COOKIE='__Host-cinemate_session';
 const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
@@ -45,6 +46,13 @@ export async function onRequestPost({request,env}){
  const input=JSON.parse(raw);
  if(!input||!ACTIONS.has(input.action))return respond({ok:false,error:'Acción inválida'},400);
  if(input.action==='health')return respond({ok:true,ready:true});
+ if(isDistributor(input.key)){
+  if(!['adminList','adminCreate','adminReport','adminState','adminReset'].includes(input.action))
+   return respond({ok:false,error:'Acción no permitida.'},403);
+  const credential=await distributorCredential(env,input.key);
+  if(!credential)return respond({ok:false,error:'Clave de distribuidor inválida.'},403);
+  input.key=credential;
+ }
  const session=(request.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(COOKIE+'='))?.slice(COOKIE.length+1)||'';
  if(input.action==='me'&&!session)return respond({ok:true,user:null,library:[]});
  // Do not forward an IP address or accept a client-supplied session or token.
@@ -55,7 +63,7 @@ export async function onRequestPost({request,env}){
  let result;try{result=await upstream(endpoint,body)}catch(e){return respond({ok:false,error:e.message||'No se pudo conectar con Google.'},502)}let cookie='';
  if(result.ok&&['login','register'].includes(input.action)&&result.session===fresh)cookie=COOKIE+'='+fresh+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000';
  if(input.action==='logout'&&result.ok)cookie=COOKIE+'=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0';
- delete result.session;
+ delete result.key;delete result.session;
  return respond(result,result.ok?200:400,cookie);
  }catch{return respond({ok:false,error:'No se pudo conectar con el servicio de cuentas.'},502)}
 }

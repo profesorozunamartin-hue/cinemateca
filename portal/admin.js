@@ -15,7 +15,7 @@ function collectGenres(){return genreList([...$('genreOptions').querySelectorAll
 function setTab(tab){catalogTab=tab;render()}
 for(const button of $('catalogTabs').querySelectorAll('button'))button.onclick=()=>setTab(button.dataset.state);
 $('catalogSearch').oninput=render;
-async function refresh(){const r=await api('list');movies=r.movies||[];pending=r.pending||[];tmdbAutomation=r.tmdbAutomation||{};coverSupported=r.playerCoverSupported===true;$('playerCover').disabled=!coverSupported;$('coverAvailability').hidden=coverSupported;actorPhotosSupported=r.actorPhotosSupported===true;render();if(!$('actorAdmin').hidden)renderActorAdmin()}
+async function refresh(r=undefined){r=r||await api('list');movies=r.movies||[];pending=r.pending||[];tmdbAutomation=r.tmdbAutomation||{};coverSupported=r.playerCoverSupported===true;$('playerCover').disabled=!coverSupported;$('coverAvailability').hidden=coverSupported;actorPhotosSupported=r.actorPhotosSupported===true;render();if(!$('actorAdmin').hidden)renderActorAdmin()}
 function render(){
  const list=$('list'),available=pending.filter(p=>!movies.some(m=>matchesFilm(p,m))),drafts=movies.filter(m=>m.published!==true),published=movies.filter(m=>m.published===true);
  const sets={pending:available,draft:drafts,published},labels={pending:'Pendientes',draft:'Borradores',published:'Publicadas'};
@@ -58,8 +58,17 @@ if(u.hostname==='archive.org'){if(m=u.pathname.match(/^\/(?:details|embed)\/([\w
 if(u.hostname==='mega.nz'&&/^\/(?:file|embed)\/[\w-]+$/.test(u.pathname)&&/^#[\w-]+$/.test(u.hash))return ['iframe','https://mega.nz'+u.pathname.replace('/file/','/embed/')+u.hash];
 if(['dropbox.com','www.dropbox.com'].includes(u.hostname)&&/^\/(?:s|scl\/fi)\//.test(u.pathname)){u.searchParams.delete('dl');u.searchParams.set('raw','1');return ['video',u.href]}
 }catch{}return null}
-$('login').onsubmit=e=>{e.preventDefault();run(async()=>{key=$('key').value.trim();await refresh();$('key').value='';$('login').hidden=true;$('workspace').hidden=false;status(tmdbAutomation.upgradeRequired?'Sesión iniciada. Actualizá el Apps Script del catálogo para activar TMDB.':!tmdbAutomation.configured?'Sesión iniciada. TMDB todavía no está configurado.':!tmdbAutomation.active?'Sesión iniciada. Ejecutá installTmdbAutomation en Apps Script para autorizar la programación.':'Sesión iniciada.')})};
-$('logout').onclick=()=>{if(busy)return;key='';movies=[];pending=[];actorPhotosSupported=false;closeActorEditor();setAdminView('movies');$('actorRows').replaceChildren();closeEditor();$('list').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;status('Sesión cerrada.')};
+$('login').onsubmit=e=>{e.preventDefault();run(async()=>{key=$('key').value.trim();const session=await api('list');
+ if(session.role==='distributor'){
+  distributorMode=true;
+  $('key').value='';$('login').hidden=true;
+  $('adminView').hidden=true;$('adminView').style.display='none';
+  $('distributor').hidden=true;$('distributor').style.display='none';
+  setAdminView('access');$('workspace').hidden=false;
+  status('Distribuidor · Gestión de cuentas');return;
+ }
+ await refresh(session);$('key').value='';$('login').hidden=true;$('workspace').hidden=false;status(tmdbAutomation.upgradeRequired?'Sesión iniciada. Actualizá el Apps Script del catálogo para activar TMDB.':!tmdbAutomation.configured?'Sesión iniciada. TMDB todavía no está configurado.':!tmdbAutomation.active?'Sesión iniciada. Ejecutá installTmdbAutomation en Apps Script para autorizar la programación.':'Sesión iniciada.')})};
+$('logout').onclick=()=>{if(busy)return;key='';if(distributorMode){$('workspace').hidden=true;location.reload();return}movies=[];pending=[];actorPhotosSupported=false;closeActorEditor();setAdminView('movies');$('actorRows').replaceChildren();closeEditor();$('list').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;status('Sesión cerrada.')};
 $('import').onsubmit=e=>{e.preventDefault();run(async()=>{status('Buscando datos…');const r=await api('discover',{url:$('link').value});const old=movies.find(m=>m.url===r.movie.url);if(old){show(old);status('La película ya está en el catálogo.')}else{show(r.movie,r.warnings||[]);status('Ficha preparada.')} })};
 form.onsubmit=e=>{e.preventDefault();if(posterPending){status('La imagen todavía se está procesando.');return}const published=e.submitter?.id==='publish';run(async()=>{const movie=getMovie(published);if(currentPending&&published&&!movie.poster&&!posterData)throw Error('Agregá una carátula antes de publicar esta ficha.');if(currentPending&&movies.some(m=>matchesFilm(currentPending,m)))throw Error('Esta película ya tiene una ficha guardada. Buscala en Borradores o Publicadas.');if(posterData){const check=await api('list');if(check.posterUploads!==true)throw Error('Primero actualizá la implementación de Apps Script para habilitar la carga de carátulas.')}await api('save',{movie,...(currentPending?{bankId:currentPending.bankId}:{}),...(posterData?{posterData}:{})});const wasPending=!!currentPending;closeEditor();await refresh();if(!wasPending)setTab(published?'published':'draft');status(published?'Película publicada.':'Borrador guardado.')})};
 $('preview').onclick=()=>run(async()=>{let p=previewSource(form.elements.url.value);if(!p&&/^https:\/\/(?:www\.)?tokyvideo\.com\/(?:[a-z]{2}\/)?video\//i.test(form.elements.url.value.trim())){const raw=form.elements.url.value;status('Preparando reproductor Tokyvideo…');const result=await api('discover',{url:raw});if(form.elements.url.value!==raw)return;form.elements.url.value=result.movie.url;p=previewSource(result.movie.url);status('Reproductor preparado.')}if(!p){status('Enlace incompatible.');return}const n=node(p[0]);if(p[0]==='iframe'&&new URL(p[1]).hostname==='www.youtube.com')n.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');n.src=p[1];n.title=form.elements.title.value||'Vista previa';if(p[0]==='iframe'){n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy=new URL(p[1]).hostname==='www.youtube.com'?'strict-origin-when-cross-origin':'no-referrer'}else{n.controls=true;n.playsInline=true}$('previewScreen').replaceChildren(n);$('previewBox').hidden=false;$('previewBox').scrollIntoView({behavior:'smooth'})});
@@ -112,9 +121,10 @@ function actorPortraitAdmin(person){
  return box;
 }
 function setAdminView(view){
+ if(distributorMode&&view!=='access')return;
  const actors=view==='actors',access=view==='access';
  $('accessAdmin').hidden=!access;
- $('workspace').classList.toggle('access-open',access);
+ $('workspace').classList.toggle('access-open',access&&!distributorMode);
  $('movieAdmin').hidden=actors||access;
  if(access)window.cmAccess?.open();else window.cmAccess?.close();$('actorAdmin').hidden=!actors;
  for(const b of $('adminView').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.view===view));
@@ -187,3 +197,43 @@ $('actorFile').onchange=async()=>{
  finally{if(url)URL.revokeObjectURL(url);if(epoch===actorEpoch){actorProcessing=false;$('actorSave').disabled=actorSaving}}
 };
 $('actorForm').onsubmit=e=>{e.preventDefault();saveActorPhoto(actorData?'upload':'url')};$('actorRemove').onclick=()=>saveActorPhoto('remove');
+
+let distributorMode=false;
+const distDialog=$('distDialog');
+function clearDistKey(){
+ $('distKey').value='';
+ $('distLabel').hidden=$('distCopy').hidden=true;
+}
+function distributorAction(op){
+ if(distributorMode||!key)return;
+ if(op==='issue'&&!confirm('¿Generar una clave para el distribuidor? La anterior dejará de funcionar.'))return;
+ if(op==='revoke'&&!confirm('¿Revocar el acceso del distribuidor? Las cuentas se conservarán.'))return;
+ run(async()=>{
+  clearDistKey();
+  if(!distDialog.open)distDialog.showModal();
+  $('distIssue').disabled=$('distRevoke').disabled=true;
+  $('distState').textContent='Consultando…';
+  try{
+   const r=await api('distributor',{op});
+   if(!distDialog.open)return;
+   $('distState').textContent=r.active?'Perfil activo':'Sin clave activa';
+   $('distIssue').textContent=r.active?'Reemplazar clave':'Generar clave';
+   $('distIssue').disabled=false;
+   $('distRevoke').disabled=!r.active;
+   if(r.token){
+    $('distKey').value=r.token;
+    $('distLabel').hidden=$('distCopy').hidden=false;
+   }
+  }catch(e){$('distState').textContent=e.message}
+ });
+}
+$('distributor').onclick=()=>distributorAction('status');
+$('distIssue').onclick=()=>distributorAction('issue');
+$('distRevoke').onclick=()=>distributorAction('revoke');
+$('distClose').onclick=()=>distDialog.close();
+distDialog.onclose=clearDistKey;
+$('distCopy').onclick=async()=>{
+ $('distKey').select();
+ try{await navigator.clipboard.writeText($('distKey').value);$('distState').textContent='Clave copiada.'}
+ catch{$('distState').textContent='Copiá la clave seleccionada.'}
+};
