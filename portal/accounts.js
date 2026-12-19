@@ -170,17 +170,10 @@ function link(text,fn){body.append(button(text,fn,'cm-link'))}
 function form(){const f=node('form');f.className='cm-form';body.append(f);return f}
 function validatePassword(a,b){if(a!==b)throw Error('Las contraseñas no coinciden.');if(a.length<10||a.length>128)throw Error('Elegí una contraseña de entre 10 y 128 caracteres.')}
 function login(){
- open('login');description('Ingresá para guardar tus películas favoritas.');
- const f=form();field(f,'Correo electrónico o usuario','login','text',{autocomplete:'username'});passwordToggle(field(f,'Contraseña','password','password',{autocomplete:'current-password',max:128}));
- submit(f,'Ingresar',async(d,g)=>{const identifier=String(d.get('login')).trim(),s=await api('salt',{login:identifier});const v=await api('login',{login:identifier,proof:await proof(String(d.get('password')),s.salt)});user=v.user;resetLibrary();try{const owner=user;await queueLibrary(owner,async()=>{const r=await api('library');if(user===owner)acceptLibrary(r.library)})}catch{}refreshButtons();if(g===generation)goCatalogue()});
- link('¿Olvidaste tu contraseña?',recover);const c=node('div',undefined,'cm-create-account');c.append(node('p','¿No tenés cuenta?'),button('Registrarme gratis',register,'cm-secondary'));body.append(c);
+ const next=location.pathname+location.search;
+ location.assign('/ingreso.html?next='+encodeURIComponent(next));
 }
-function register(){
- open('register');
- const f=form();field(f,'Nombre','name','text',{max:80,autocomplete:'given-name'});field(f,'Correo electrónico','email','email',{autocomplete:'email'});const pw=field(f,'Contraseña','password','password',{min:10,max:128,autocomplete:'new-password'});passwordToggle(pw);f.append(node('small','Al menos 10 caracteres.','cm-hint'));
- submit(f,'Crear cuenta',async(d,g)=>{const password=String(d.get('password'));validatePassword(password,password);const salt=randomSalt();const result=await api('register',{name:d.get('name'),email:d.get('email'),salt,proof:await proof(password,salt)});if(!result.user)throw Error('El registro todavía no está actualizado. Volvé a intentar más tarde.');user=result.user;resetLibrary();refreshButtons();if(g===generation)myLibrary()});
- link('Ya tengo cuenta',login);link('Privacidad',privacy);
-}
+function register(){login()}
 function recover(){
  open('recover');description('Ingresá tu correo electrónico o usuario. Si existe una cuenta, recibirás un enlace de acceso o recuperación.');
  const f=form();field(f,'Correo electrónico o usuario','login','text',{autocomplete:'username'});submit(f,'Enviar enlace',async(d,g)=>{await api('recover',{login:d.get('login')});if(g!==generation)return;show('recover');description('Si la cuenta existe, recibirás un correo. Revisá también la carpeta de correo no deseado.');link('Volver al inicio de sesión',login)});link('Volver',login);
@@ -191,7 +184,7 @@ function reset(token){
 async function verify(token){
  open('verify');status('Verificando…');const g=generation;try{await api('verify',{token});if(g!==generation)return;login();status('Tu cuenta está verificada. Ya podés ingresar.')}catch(e){if(g===generation){status(e.message,true);link('Solicitar un nuevo enlace',recover)}}
 }
-function privacy(){open('privacy');description('El registro es opcional. Si creás una cuenta, se guarda tu nombre, usuario, correo, credenciales protegidas, películas guardadas, selecciones de reproducción y días de acceso. Usamos estos datos para tu cuenta, recomendaciones y estadísticas del servicio. No se almacena el vídeo ni el minuto de reproducción.');description('Podés solicitar ayuda o la eliminación de tu cuenta escribiendo a martinozuna.autor@gmail.com.');link('Volver',user?accountPage:register)}
+function privacy(){open('privacy');description('Las cuentas son entregadas por la administración o los distribuidores. Si tenés una cuenta, se guardan tu nombre, usuario, correo, credenciales protegidas, películas guardadas, selecciones de reproducción y días de acceso. Usamos estos datos para tu cuenta, recomendaciones y estadísticas del servicio. No se almacena el vídeo ni el minuto de reproducción.');description('Podés solicitar ayuda o la eliminación de tu cuenta escribiendo a martinozuna.autor@gmail.com.');link('Volver',user?accountPage:login)}
 function genres(m){return String(m.genre||'').toLowerCase().split(/[,;|·]+/).map(x=>x.trim()).filter(Boolean)}
 function shelf(title,items,options={},target=body){
  if(!items.length)return;
@@ -232,7 +225,7 @@ function featuredDiscovery(target){
  if(list.length)shelf('Descubrí películas',list,{},target);
 }
 async function logoutAccount(){
- try{await api('logout');user=null;resetLibrary();refreshButtons();goCatalogue()}catch(e){status(e.message,true)}
+ try{await api('logout');user=null;resetLibrary();refreshButtons();location.replace('/ingreso.html')}catch(e){status(e.message,true)}
 }
 function drawLibrary(){
  if(!user||currentPage!=='library')return;
