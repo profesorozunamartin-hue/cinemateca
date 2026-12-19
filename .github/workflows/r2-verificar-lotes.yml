@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 35
     steps:
       - run: python -m pip install -q boto3 && 7z i >/dev/null
-      - name: Validar objetos y respaldos en modo de solo lectura
+      - name: Separar auxiliares de títulos recuperables
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -65,28 +65,15 @@ jobs:
           f369f476334440ba86eec9866cb2be196efd20ca7e50da747c8f95256f90f475
           """.split())
           byhash={Path(g['key']).stem:g['key'] for g in games}
-          from concurrent.futures import ThreadPoolExecutor
-          assert len(games)==len(known)==6266
-          for label,n in groups:
-              if label=='MARIO DNS':continue
-              key='private/retro-recovery/'+Path(label).name+'-v1.zip'
-              with zipfile.ZipFile(io.BytesIO(s3.get_object(Bucket=bucket,Key=key)['Body'].read())) as z:
-                  refs=json.loads(z.read('index.json'))
-                  print('REFS',label,len(refs),len({h for name,h,k in refs if k}))
-                  for name,h,k in refs:
-                      if k:
-                          assert byhash[h]==k
-                          continue
-                      b=z.read('files/'+h)
-                      assert hashlib.sha256(b).hexdigest()==h
-                      if label.endswith('.zip'):
-                          print('EXCLUDED',Path(name).suffix.lower(),len(b),'Sega',b[256:260]==b'SEGA','SNES',len(b)>=32768 and len(b)%1024 in (0,512),'NES',b[:4]==b'NES\x1a')
-          def verify(h):
-              with s3.get_object(Bucket=bucket,Key=byhash[h])['Body'] as body:
-                  return hashlib.sha256(body.read()).hexdigest()==h
-          with ThreadPoolExecutor(max_workers=20) as pool:
-              n=sum(pool.map(verify,known))
-              print('HASH VERIFIED',n,'OF',len(known))
-              assert n==len(known)
-          print('TOTAL',sum(existing.values()),'AFTER',sum(v for k,v in existing.items() if not k.startswith('entrada/')))
+          key='private/retro-recovery/CineMATE_Juegos.zip-v1.zip'
+          with zipfile.ZipFile(io.BytesIO(s3.get_object(Bucket=bucket,Key=key)['Body'].read())) as z:
+              refs=json.loads(z.read('index.json'))
+              for name,h,k in refs:
+                  if k:continue
+                  b=z.read('files/'+h)
+                  assert hashlib.sha256(b).hexdigest()==h
+                  typ=next((s for s in ['klax','star fox','bios','game genie','genesis o','action replay','bomber','castlevania','super mario','x-band','gamegenie'] if s in name.lower()),'other')
+                  print('AUX',typ,len(b),'smd',b[512+128:512+130],b[512+8192+128:512+8192+130], 'SNES',b[0x81dc:0x81e0].hex())
+              for word in ['klax','star fox 2','bomber']:
+                  print('CAT',word,collections.Counter(g['core'] for g in games if word in g['title'].lower()))
           PY
