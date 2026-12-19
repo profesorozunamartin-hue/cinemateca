@@ -48,3 +48,7 @@
  #accessAdmin .ac-tools{gap:6px}
  #acDialog{padding:15px}
 }
+
+#acDialog :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;box-sizing:border-box;font:inherit;padding:10px}
+#acDialog textarea{background:#0d181e;color:#fff;border:1px solid #51616b;border-radius:9px}
+#acBody code{white-space:pre-wrap;display:block}

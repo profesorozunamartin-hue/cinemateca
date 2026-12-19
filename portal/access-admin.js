@@ -18,7 +18,7 @@ function reset(){picked.clear();page=0;render()}
 function render(){
  if(!db)return;
  const q=get('Search').value.trim().toLowerCase();
- visible=db.rows.filter(r=>(filter==='Todas'||state(r)===filter)&&(r.name.toLowerCase().includes(q)||r.code.toLowerCase().includes(q)));
+ visible=db.rows.filter(r=>(filter==='Todas'||state(r)===filter)&&(r.name.toLowerCase().includes(q)||[r.username,r.email,r.code].some(v=>v?.toLowerCase().includes(q))));
  get('Stats').replaceChildren(...['Todas','Activas','Por vencer','Vencidas','Suspendidas'].map(s=>{
   const b=btn(s,()=>{filter=s;reset()});
   b.setAttribute('aria-pressed',s===filter);
@@ -34,7 +34,7 @@ function render(){
   function cell(a,b){const d=el('div');d.append(el('strong',a),el('small',b));return d}
   const s=state(r),status=cell({'Activas':'Activa','Por vencer':'Por vencer','Vencidas':'Vencida','Suspendidas':'Suspendida'}[s],r.devices+' disp.');status.dataset.state=s;
   const delta=days(r);
-  row.append(box,cell(r.name,'•••• '+r.code.slice(-4)),cell(fmt(r.until),(delta<0?'Venció':delta===0?'Vence hoy':'En '+delta+' días')+(r.auto?' · Auto':'')),status,btn('Administrar',()=>manage([r])));
+  row.append(box,cell(r.name,r.username?(r.username+(r.pending?' · Sin primer ingreso':'')):'Sin vincular'),cell(fmt(r.until),(delta<0?'Venció':delta===0?'Vence hoy':'En '+delta+' días')+(r.auto?' · Auto':'')),status,btn('Administrar',()=>manage([r])));
   rows.append(row);
  }
  const p=get('Pages');p.replaceChildren();
@@ -48,7 +48,7 @@ function close(){dialog.close();clearDialog()}
 function modal(title,submit,action){
  clearDialog();get('Title').textContent=title;
  get('Confirm').textContent=submit;get('Confirm').hidden=!action;get('Cancel').textContent=action?'Cancelar':'Listo';
- get('Form').onsubmit=e=>{e.preventDefault();if(action&&!busy)action()};
+ get('Form').onsubmit=e=>{e.preventDefault();if(action&&!busy)try{action()}catch(err){get('Notice').textContent=err.message}};
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
 }
 function lock(v){
@@ -61,17 +61,23 @@ async function save(data){
  const token=epoch;
  lock(true);get('Notice').textContent='';get('Status').textContent='Actualizando…';
  try{
+  const items=data.items||[];
+  delete data.items;
+  if(items.length)data.identities=await prepare(items,token);
+  if(token!==epoch)return;
   const result=await api('access',{revision:db?.revision,date:db?.date,...data});
   if(token!==epoch)return;
+  if(!result.users)result.users=db?.users||[];
   db=result;close();
   if(data.op==='create'){filter='Todas';get('Search').value=''}
   reset();
   const soon=db.rows.filter(r=>state(r)==='Por vencer').length;
   get('Status').textContent=(data.op==='list'?'':'Cambios guardados. ')+soon+' por vencer en los próximos 7 días · Limpieza '+(db.cleanup?'activada':'desactivada');
+  if(result.warning)get('Status').textContent=result.warning;
   if(db.issued.length){
-   const ids=new Set(db.issued),issued=db.rows.filter(r=>ids.has(r.id));
-   modal('Claves guardadas ('+issued.length+')','',null);
-   body.append(el('p','Guardados en el panel. Todavía no habilitan el ingreso.'),btn('Exportar lote',()=>csv(issued)));
+   const issued=db.issued.map((id,i)=>({...db.rows.find(r=>r.id===id),password:items[i]?.password}));
+   modal('Suscripciones guardadas ('+issued.length+')','',null);
+   if(issued.some(r=>r.password))body.append(el('p','Copiá las contraseñas ahora. Solo se muestran esta vez.'),btn('Exportar credenciales',()=>csv(issued)));
    for(const r of issued)code(r);
   }
  }catch(e){if(token===epoch){get('Status').textContent=e.message;get('Notice').textContent=e.message}}
@@ -79,10 +85,14 @@ async function save(data){
 }
 function code(r){
  const div=el('div');div.className='ac-issued';
- div.append(el('strong',r.name),el('small','Hasta el '+fmt(r.until)),el('code',r.code),' ',btn('Copiar',async()=>{
-  try{await navigator.clipboard.writeText(r.code);get('Notice').textContent='Código copiado.'}
-  catch{get('Notice').textContent='Seleccioná el código para copiarlo.'}
- }));
+ div.append(el('strong',r.name),el('small','Hasta el '+fmt(r.until)),el('p',r.username?'Usuario: '+r.username+' · '+r.email:'Acceso anterior sin vincular'));
+ if(r.password||r.code){
+  const value=r.password?'Usuario: '+r.username+'\nContraseña: '+r.password:'Código anterior: '+r.code;
+  div.append(el('code',value),' ',btn('Copiar',async()=>{
+   try{await navigator.clipboard.writeText(value);get('Notice').textContent='Datos copiados.'}
+   catch{get('Notice').textContent='Seleccioná el texto para copiarlo.'}
+  }));
+ }
  body.append(div);
 }
 function field(parent,label,type,value,min,max){
@@ -101,33 +111,86 @@ function period(parent,create){
  p.onchange=()=>{until.parentNode.hidden=until.disabled=p.value!=='date';if(auto)auto.parentNode.hidden=p.value==='date'};
  p.onchange();return ()=>({period:p.value,until:until.value,auto:!!auto.checked&&p.value!=='date'});
 }
-function keyOptions(parent,multiple){
- const mode=field(parent,multiple?'Claves':'Clave',{'auto':'Generar automáticamente','manual':'Escribir a mano'},'auto');
- const label=el('label',multiple?'Una clave por renglón (8 a 80 caracteres cada una)':'Clave de la cuenta (8 a 80 caracteres)');
- const entry=el(multiple?'textarea':'input');
- entry.autocomplete='off';entry.spellcheck=false;entry.setAttribute('autocapitalize','none');
- if(multiple){entry.rows=6;entry.style.width='100%'}
- else{entry.minLength=8;entry.maxLength=80}
- label.append(entry);parent.append(label);
- mode.onchange=()=>{
-  label.hidden=entry.disabled=mode.value!=='manual';entry.required=!entry.disabled;
-  if(!entry.disabled)entry.focus();
- };
- mode.onchange();
- return ()=>entry.disabled?{}:{codes:entry.value.replace(/\n+$/,'').split('\n')};
+const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+const random=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
+const encode=s=>new TextEncoder().encode(s);
+async function prepare(items,token){
+ const out=[];
+ for(const item of items){
+  if(token!==epoch)throw Error('Sesión cerrada.');
+  if(item.userId){out.push(item);continue}
+  const {password,...identity}=item;
+  if(password.length<10||password.length>128)throw Error('Usá contraseñas de 10 a 128 caracteres.');
+  get('Notice').textContent='Preparando cuenta '+(out.length+1)+' de '+items.length+'…';
+  const salt=crypto.getRandomValues(new Uint8Array(32));
+  const key=await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveBits']);
+  const proof=hex(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},key,256)));
+  const verifier=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',encode(proof))));
+  out.push({...identity,salt:hex(salt),verifier});
+ }
+ return out;
 }
-function create(batch){
- modal(batch?'Generar lote':'Nueva cuenta','Guardar',()=>save({op:'create',...keys(),name:name.value,count:batch?+count.value:1,devices:+devices.value,...duration()}));
- const name=field(body,batch?'Nombre del lote (se numerará desde 001)':'Nombre o referencia','text','');name.maxLength=batch?76:80;
+function lines(parent,title){
+ const label=el('label',title),area=el('textarea');area.required=true;area.rows=5;area.style.width='100%';
+ area.autocomplete='off';area.spellcheck=false;area.setAttribute('autocapitalize','none');
+ label.append(area);parent.append(label);return area;
+}
+function passwords(parent,multiple){
+ const mode=field(parent,'Contraseña',{auto:'Generar automáticamente',manual:'Escribir a mano'},'auto');
+ const entry=multiple?lines(parent,'Una contraseña por renglón (10 a 128 caracteres)'):field(parent,'Contraseña (10 a 128 caracteres)','text','');
+ entry.autocomplete='off';entry.spellcheck=false;entry.setAttribute('autocapitalize','none');
+ if(!multiple){entry.minLength=10;entry.maxLength=128}
+ mode.onchange=()=>{entry.parentElement.hidden=entry.disabled=mode.value==='auto';if(!entry.disabled)entry.focus()};
+ mode.onchange();
+ return count=>entry.disabled?Array.from({length:count},()=>random(10)):entry.value.replace(/\n+$/,'').split('\n');
+}
+function identity(parent,batch,selected){
+ const existing=(db.users||[]).filter(u=>!db.rows.some(r=>r.userId===u.id));
+ const type=!batch&&field(parent,'Cuenta',{new:'Crear usuario',existing:'Usar cuenta existente'},selected?'existing':'new');
+ const list=el('div'),fresh=el('div');parent.append(list,fresh);
+ const user=field(list,'Usuario registrado',{'':'Elegí una cuenta'},'');
+ for(const u of existing)user.add(new Option(u.username+' · '+u.email+' · '+u.state,u.id));
+ if(selected)user.value=selected;
+ list.append(el('p','Conserva su contraseña y sus películas guardadas.'));
+ const username=field(fresh,batch?'Prefijo de usuario (se agregará 001, 002…)':'Usuario','text','');
+ username.pattern=batch?'[A-Za-z0-9_.]{3,29}':'[A-Za-z0-9_.]{3,32}';username.autocomplete='off';username.setAttribute('autocapitalize','none');
+ fresh.append(el('small','El usuario debe tener entre 3 y 32 caracteres. Usá letras sin tilde, números, punto o guion bajo.'));
+ const email=batch?lines(fresh,'Un correo por renglón, en orden'):field(fresh,'Correo para recuperación','email','');
+ fresh.append(el('small','La cuenta se activa en el primer ingreso. El plazo se cuenta desde el alta.'));
+ const keys=passwords(fresh,batch);
+ function sync(){
+  const known=!!type&&type.value==='existing';
+  list.hidden=user.disabled=!known;fresh.hidden=known;
+  for(const n of fresh.querySelectorAll('input,textarea,select'))n.disabled=known;
+  if(!known)fresh.querySelector('select').onchange();
+ }
+ if(type)type.onchange=sync;sync();
+ return count=>{
+  if(type&&type.value==='existing')return [{userId:user.value}];
+  const mail=email.value.trim().split('\n'),pw=keys(count);
+  if(mail.length!==count||pw.length!==count)throw Error('La cantidad de correos y contraseñas debe coincidir con las cuentas.');
+  return pw.map((password,i)=>({username:username.value+(batch?String(i+1).padStart(3,'0'):''),email:mail[i].trim(),password}));
+ };
+}
+function create(batch,selected){
+ const existing=db.users?.find(u=>u.id===selected);
+ const linked=selected&&db.rows.find(r=>r.userId===selected);
+ if(linked)return manage([linked]);
+ modal(batch?'Generar lote':'Nueva suscripción','Guardar',()=>{
+  const size=batch?+count.value:1;
+  save({op:'create',items:credentials(size),name:name.value,count:size,devices:+devices.value,...duration()});
+ });
+ const name=field(body,batch?'Nombre del lote':'Nombre o referencia','text',existing?.name||'');name.maxLength=batch?76:80;
  const count=batch&&field(body,'Cantidad','number',10,1,500);
- const keys=keyOptions(body,batch);
+ const credentials=identity(body,batch,selected);
+ if(!batch)body.append(el('small','Para mantener la contraseña de un cliente registrado, elegí Usar cuenta existente.'));
  const devices=field(body,'Dispositivos por cuenta','number',2,1,20);
  const duration=period(body,true);name.focus();
 }
 function manage(rows){
  const single=rows.length===1,r=rows[0];
  modal(single?'Administrar cuenta':rows.length+' cuentas','Aplicar',()=>{
-  if(['delete','rotate','suspend'].includes(op.value)&&!confirm(op.selectedOptions[0].text+' · '+rows.length+' cuenta(s). ¿Confirmás?'))return;
+  if(['delete','rotate','suspend','release'].includes(op.value)&&!confirm(op.selectedOptions[0].text+' · '+rows.length+' cuenta(s). ¿Confirmás?'))return;
   save({op:op.value,ids:rows.map(r=>r.id),confirm:true,...values()});
  });
  if(single){
@@ -135,13 +198,16 @@ function manage(rows){
   const h=el('details');h.append(el('summary','Historial de cambios'));
   for(const item of r.history)h.append(el('p',fmt(item.date)+' · '+item.detail));body.append(h);
  }
- const op=field(body,'Acción',{'':'Elegí una acción',extend:'Extender vigencia',suspend:'Suspender y detener renovación',resume:'Reactivar',auto:'Configurar renovación',devices:'Cambiar dispositivos',...(single?{rename:'Cambiar nombre'}:{}),rotate:'Reemplazar clave',delete:'Eliminar definitivamente'},'');
+ const op=field(body,'Acción',{'':'Elegí una acción',extend:'Extender vigencia',suspend:'Suspender y detener renovación',resume:'Reactivar',auto:'Configurar renovación',devices:'Cambiar dispositivos',...(single?{rename:'Cambiar nombre'}:{}),...(single&&!r.username?{link:'Vincular usuario'}:{}),...(rows.every(x=>x.pending)?{rotate:'Reemplazar contraseña inicial'}:{}),release:'Cerrar todas las sesiones',delete:'Dar de baja la suscripción'},'');
  const extra=el('div');body.append(extra);let values;
  op.onchange=()=>{
   extra.replaceChildren();values=()=>({});
   if(op.value==='rotate'){
    if(!single)extra.append(el('p','Orden de las claves: '+rows.map((r,i)=>(i+1)+'. '+r.name).join(' · ')));
-   values=keyOptions(extra,!single);
+   const keys=passwords(extra,!single);
+   values=()=>{const pw=keys(rows.length);if(pw.length!==rows.length)throw Error('Ingresá una contraseña por cuenta.');return {items:pw.map(password=>({password}))}};
+  }else if(op.value==='link'){
+   const credentials=identity(extra,false);values=()=>({items:credentials(1)});
   }else if(op.value==='extend'){
    extra.append(el('p','Se suma desde el vencimiento o desde hoy si ya venció. Una fecha exacta desactiva la renovación. Las suspendidas siguen suspendidas.'));
    values=period(extra,false);
@@ -151,16 +217,16 @@ function manage(rows){
   }else if(op.value==='rename'){
    const n=field(extra,'Nombre','text',r.name);n.maxLength=80;values=()=>({name:n.value});
   }else if(op.value==='devices'){
-   const n=field(extra,'Dispositivos','number',r.devices,1,20);values=()=>({devices:+n.value});
+   extra.append(el('p','Al reducir el límite se cerrarán las sesiones anteriores.'));const n=field(extra,'Dispositivos','number',r.devices,1,20);values=()=>({devices:+n.value});
   }
  };
 }
 function csv(rows){
- if(!rows.length||!confirm('El archivo incluirá '+rows.length+' códigos privados. ¿Exportar?'))return;
+ if(!rows.length||!confirm('¿Exportar '+rows.length+' cuentas con sus datos privados?'))return;
  const quote=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
- const lines=rows.map(r=>[r.name,r.code,r.until,state(r),r.devices,r.auto?'Sí':'No'].map(quote).join(';'));
+ const lines=rows.map(r=>[r.name,r.username||"",r.email||"",r.password||r.code||"",r.until,state(r),r.devices,r.auto?'Sí':'No'].map(quote).join(';'));
  const a=el('a');a.download='CineMATE-'+db.date+'.csv';
- a.href=URL.createObjectURL(new Blob(['\uFEFFNombre;Código;Vencimiento;Estado;Dispositivos;Renovación\r\n'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.href=URL.createObjectURL(new Blob(['\uFEFFNombre;Usuario;Correo;Contraseña inicial o código anterior;Vencimiento;Estado;Dispositivos;Renovación\r\n'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 get('Rules').onclick=()=>{
@@ -179,7 +245,12 @@ get('New').onclick=()=>create(false);get('Batch').onclick=()=>create(true);
 get('Search').oninput=reset;get('Refresh').onclick=()=>save({op:'list'});
 get('Close').onclick=get('Cancel').onclick=close;
 dialog.oncancel=e=>{if(busy)e.preventDefault();else clearDialog()};
-window.cmAccess={open:get('Refresh').onclick,close(){
+window.cmAccess={async account(id){
+ if(busy)return;
+ if(!distributorMode)await setAdminView('access');
+ else await save({op:'list'});
+ if(db&&!busy)create(false,id);
+},open:get('Refresh').onclick,close(){
  epoch++;db=null;visible=[];picked.clear();filter='Todas';page=0;close();
  get('Search').value='';for(const id of ['Rows','Stats','Pages','Status'])get(id).replaceChildren();
  selectAll();lock(false);

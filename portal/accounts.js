@@ -263,6 +263,10 @@ function drawLibrary(){
  if(libraryTab==='account'){
   const panel=node('section',undefined,'cm-account-details'),name=node('div',undefined,'cm-account-detail');
   name.append(node('span','Nombre','cm-muted'),node('strong',user.name||''));panel.append(name);
+  const detail=(title,value)=>{const row=node('div',undefined,'cm-account-detail');row.append(node('span',title,'cm-muted'),node('strong',value));panel.append(row)};
+  detail('Usuario',user.username);
+  const sub=user.subscription;
+  if(sub){detail('Vigencia',sub.until.split('-').reverse().join('/'));detail('Sesiones en uso',sub.connected+' de '+sub.devices);detail('Renovación automática',sub.auto?'Sí':'No')}
   panel.append(libraryNav('Cambiar o recuperar contraseña','lock',recover,'cm-account-setting'),libraryNav('Privacidad','account',privacy,'cm-account-setting'));main.append(panel);
  }else if(typeof catalogReady!=='undefined'&&!catalogReady){
   const loading=node('p','Cargando películas…','cm-muted');loading.setAttribute('role','status');main.append(loading);

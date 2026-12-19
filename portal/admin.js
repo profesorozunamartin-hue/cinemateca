@@ -128,9 +128,10 @@ function setAdminView(view){
  $('accessAdmin').hidden=!access;
  $('workspace').classList.toggle('access-open',access&&!distributorMode);
  $('movieAdmin').hidden=actors||access;
- if(access)window.cmAccess?.open();else window.cmAccess?.close();$('actorAdmin').hidden=!actors;
+ const opening=access?window.cmAccess?.open():window.cmAccess?.close();$('actorAdmin').hidden=!actors;
  for(const b of $('adminView').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.view===view));
  if(actors){stop();actorPage=0;renderActorAdmin()}
+ return opening;
 }
 function actorAdminStatus(message){$('actorNotice').textContent=message}
 function renderActorAdmin(){

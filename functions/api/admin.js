@@ -11,10 +11,11 @@ export async function onRequestPost({request,env}){
  const raw=await request.text();if(raw.length>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const data=JSON.parse(raw);if(typeof data.key!=='string'||data.key.length>100)return reply({ok:false,error:'Clave incorrecta'},401);
  if(isDistributor(data.key)){
-  if(!['list','access'].includes(data.action)||!await distributorCredential(env,data.key))
+  const owner=await distributorCredential(env,data.key);
+  if(!['list','access'].includes(data.action)||!owner)
    return reply({ok:false,error:'Clave inválida o acción no permitida.'},403);
   if(data.action==='list')return reply({ok:true,role:'distributor'});
-  return accessPanel(env,data,reply);
+  return accessPanel(env,data,reply,owner);
  }
  if(!['distributor','access','list','discover','save','delete','tmdbPreview','actorPhoto'].includes(data.action))return reply({ok:false,error:'Acción inválida'},400);
  const forward=async payload=>{
