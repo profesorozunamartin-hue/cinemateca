@@ -35,7 +35,17 @@
 .library .expanded .tools button{padding:6px 9px;font-size:15px}
 .library .expanded #voiceTools button{font-size:13px}
 }
-.library .downloadBook{display:inline-block;padding:10px 0;color:var(--muted,#b7c7cc);font-size:14px}</style></head><body class="cinema"><header class="masthead"><div class="wrap nav"><a class="logo" href="/"><img class="brand-mark" src="/mate-transparent-icon.webp" width="64" height="70" alt=""><span>Cine<b>MATE</b></span></a><nav class="header-menu" aria-label="Explorar CineMATE"><a href="/#cartelera">Películas</a><a href="/series.html">Series</a><div class="genre-menu cm-movie-menu collection-menu" data-retro-menu><a href="/juegos.html">Juegos</a><button type="button" class="header-link" aria-label="Elegir categoría de Juegos" aria-expanded="false" aria-controls="cmMenu-juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="cmMenu-juegos" class="genre-menu-panel collection-menu-panel" hidden aria-label="Categorías de Juegos"><a class="genre-choice" href="/juegos.html">Todos los juegos</a><a class="genre-choice" href="/juegos.html?grupo=Juegos%20cl%C3%A1sicos">Juegos clásicos</a><a class="genre-choice" href="/juegos.html?grupo=Luchas">Luchas</a><a class="genre-choice" href="/juegos.html?grupo=Carreras">Carreras</a><a class="genre-choice" href="/juegos.html?grupo=Acci%C3%B3n">Acción</a><a class="genre-choice" href="/juegos.html?grupo=Plataformas">Plataformas</a><a class="genre-choice" href="/juegos.html?grupo=Deportes">Deportes</a><a class="genre-choice" href="/juegos.html?grupo=Aventuras">Aventuras</a><a class="genre-choice" href="/juegos.html?grupo=Rol%20y%20estrategia">Rol y estrategia</a><a class="genre-choice" href="/juegos.html?grupo=Puzles%20y%20juegos%20de%20mesa">Puzles y juegos de mesa</a><a class="genre-choice" href="/juegos.html?grupo=M%C3%A1s%20juegos">Más juegos</a></div></div><a class="header-search" href="/?buscar=" aria-label="Buscar películas, series y actores" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a class="cm-account-link" href="/#ingresar" aria-label="Ingresar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21v-2a9 9 0 0 1 18 0v2"/></svg><span>Ingresar</span></a><a href="/biblioteca.html" aria-current="page" style="color:var(--gold)">Biblioteca</a></nav></div></header><main class="wrap content series-catalog library"><h1>Biblioteca</h1><section id="libraryCatalog"><div class="search-shell"><input id="librarySearch" type="search" placeholder="Buscar por título o autor"></div><div class="library-shelves"><section data-entry><h2>Libros</h2><div class="films"><article class="film"><a class="poster library-cover" href="#book" data-open="book"><img src="/lecturas/tapa.webp" alt="El Sepulto, novela de Martín Ozuna"></a><h3>El Sepulto</h3><p>Martín Ozuna · Novela</p><button class="primary" data-open="book">Leer</button><br><a class="downloadBook" href="/lecturas/novela.pdf" download="El Sepulto - Novela.pdf">Descargar PDF</a></article></div></section><section data-entry><h2>Cómics y mangas</h2><div class="films"><article class="film"><a class="poster library-cover" href="#comic" data-open="comic"><img src="/lecturas/pagina-01.webp" alt="El Sepulto, novela gráfica"></a><h3>El Sepulto</h3><p>Martín Ozuna · Cómic</p><button class="primary" data-open="comic">Leer</button><br><a class="downloadBook" href="/lecturas/comic.pdf" download="El Sepulto - Novela grafica.pdf">Descargar PDF</a></article></div></section></div><button id="personal" class="secondary-action">Abrir documento personal</button></section><section id="work" hidden aria-label="Lector">
+.library .downloadBook{display:inline-block;padding:10px 0;color:var(--muted,#b7c7cc);font-size:14px}@media(max-width:600px){
+.cinema .library .library-shelves .films{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;overflow:visible!important}
+.cinema .library .library-shelves .film{min-width:0!important;width:100%!important;max-width:100%!important}
+.cinema .library .film h3,.cinema .library .film p{white-space:normal;overflow-wrap:anywhere}
+.cinema .library .film button{min-height:44px}
+.cinema .library .library-cover img{inset:0}
+.library #work.expanded .controls{display:flex;flex-wrap:wrap;justify-content:center}
+.library #work.expanded .tools{max-width:100%;box-sizing:border-box}
+.library #work.expanded .tools button{min-width:40px}
+}
+</style></head><body class="cinema"><header class="masthead"><div class="wrap nav"><a class="logo" href="/"><img class="brand-mark" src="/mate-transparent-icon.webp" width="64" height="70" alt=""><span>Cine<b>MATE</b></span></a><nav class="header-menu" aria-label="Explorar CineMATE"><a href="/#cartelera">Películas</a><a href="/series.html">Series</a><div class="genre-menu cm-movie-menu collection-menu" data-retro-menu><a href="/juegos.html">Juegos</a><button type="button" class="header-link" aria-label="Elegir categoría de Juegos" aria-expanded="false" aria-controls="cmMenu-juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="cmMenu-juegos" class="genre-menu-panel collection-menu-panel" hidden aria-label="Categorías de Juegos"><a class="genre-choice" href="/juegos.html">Todos los juegos</a><a class="genre-choice" href="/juegos.html?grupo=Juegos%20cl%C3%A1sicos">Juegos clásicos</a><a class="genre-choice" href="/juegos.html?grupo=Luchas">Luchas</a><a class="genre-choice" href="/juegos.html?grupo=Carreras">Carreras</a><a class="genre-choice" href="/juegos.html?grupo=Acci%C3%B3n">Acción</a><a class="genre-choice" href="/juegos.html?grupo=Plataformas">Plataformas</a><a class="genre-choice" href="/juegos.html?grupo=Deportes">Deportes</a><a class="genre-choice" href="/juegos.html?grupo=Aventuras">Aventuras</a><a class="genre-choice" href="/juegos.html?grupo=Rol%20y%20estrategia">Rol y estrategia</a><a class="genre-choice" href="/juegos.html?grupo=Puzles%20y%20juegos%20de%20mesa">Puzles y juegos de mesa</a><a class="genre-choice" href="/juegos.html?grupo=M%C3%A1s%20juegos">Más juegos</a></div></div><a class="header-search" href="/?buscar=" aria-label="Buscar películas, series y actores" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a class="cm-account-link" href="/#ingresar" aria-label="Ingresar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21v-2a9 9 0 0 1 18 0v2"/></svg><span>Ingresar</span></a><a href="/biblioteca.html" aria-current="page" style="color:var(--gold)">Biblioteca</a></nav></div></header><main class="wrap content series-catalog library"><h1>Biblioteca</h1><section id="libraryCatalog"><div class="search-shell"><input id="librarySearch" type="search" placeholder="Buscar por título o autor"></div><div class="library-shelves"><section data-entry><h2>Libros</h2><div class="films"><article class="film"><a class="poster library-cover" href="#book" data-open="book"><img src="/lecturas/tapa.webp" alt="El Sepulto, novela de Martín Ozuna"></a><h3>El Sepulto</h3><p>Martín Ozuna · Novela</p><button class="primary" data-open="book">Leer</button><br><a class="downloadBook" href="/lecturas/novela.pdf" download="El Sepulto - Novela.pdf">Descargar PDF</a></article></div></section><section data-entry><h2>Cómics y mangas</h2><div class="films"><article class="film"><a class="poster library-cover" href="#comic" data-open="comic"><img src="/lecturas/pagina-01.webp" alt="El Sepulto, novela gráfica"></a><h3>El Sepulto</h3><p>Martín Ozuna · Cómic</p><button class="primary" data-open="comic">Leer</button><br><a class="downloadBook" href="/lecturas/comic.pdf" download="El Sepulto - Novela grafica.pdf">Descargar PDF</a></article></div></section></div><button id="personal" class="secondary-action">Abrir documento personal</button></section><section id="work" hidden aria-label="Lector">
 <div class="tools"><button id="backLibrary">‹ Biblioteca</button><strong id="workTitle"></strong><button id="screen" class="toggleScreen">Pantalla completa</button></div>
 <div class="tools controls">
 <button id="before" aria-label="Página anterior">‹</button>
@@ -120,7 +130,67 @@ function size(){
  if(scale>1)img.style.height='auto';
  }
 }
+const encodedCatalog='2Xy0VoajV7ISET4k2060y/quH6cy+nZRjpB0J5XLkqvKD2CyyBteZduGdA1//sU4xvNLYYJuY6gplWcm3B3V5oBopF0cxeOsRyeBvskuzKJ/dywmrv9+6M+lNpoi5Li7lUqbfUohC5RPoqXR63TSbcaSWFoMos5uBzdsJSrq4D3cfnULo8o+D4juzr921Eth8Wcw1EKE0pWWHIDHSZ7h/kYALzRiDQ99qQ/Vziho3jcmM+UVPbppSloE9IyWEAikgf6v1g6xNe5MQJh4G6yf4erZgnptSQzPe5EEPri7cn0nTWahvruXOVf/dh/2+j4igxY/YYMRn5ZBpK0eovxF8/d/gnO5qu6YOOX5FjyjdAFeGSWdY9EHlgVrJZNJlQH9iSdOvriccEb+u2qOfMw5U/PRJrlv717BfBq/jlXPHIZEaw2UjZj78Obmi48qW3OMc7oTImVMTvLJMlZ1+hOPVcSBvBqNLosX9ZQbXKFEG7cDWFatjaw1/FbVEt31A9gBo7Cagu7vZjMH1Ubw+HMfSht+ByYGafU7D5mmw8rEolQ8udtKzg/OXOIeAbe/voiTgg+VS9663PI+5HmFDtOPCq5GvWfsanT2auYsENKW65vZwK4grTk49WLW+LSpF/ev68oK+YS6WVhqSGYvUWmSFie59A1a73pKxl/jvelfb49DxvzE5xDVsWFVDXAMx9Z+BeTwoy5UrsS/fww3WrJEwwQmH2U1+l5fuDO/axyQjbxwr3rvCGF8o1WZfGN51y+euA2/OJojOwV5m6St9MGDtKffS0GAsrMC18NVSgsY/I2vm23QX2EKL0c4Ucb6YogzQBnVfNEy4yhw6qEQtsTHQxy7id9D8X7AfOOLWCf7g0Lwvjzmnc5QKGRP/OGLamuJjSa47NTCL889hTAl9csEsU2LAxVpO+45uOyYJITfcXU+drdQbWCnjnBsUsZC1tc+8sew27SqTzSufZeorI1c8nwDR/L4w2vd6RHs+QZBO2fnxknajRmM/5irWYFcH1NxJysQ4iOYX7fpF7RI9LxcwvZ0ByBnroZWyXU9OyJEkvDLJdnyMc/WhMFSgd6Y2WkeLWAXABQUJRoVtBpeQaPbHbLpZB5WSr7GwS4xp9bqM1jReCGt2YCx';
+let personalKey,readingGroup,readingData;
+const decode64=value=>Uint8Array.from(atob(value.replaceAll('-','+').replaceAll('_','/')),ch=>ch.charCodeAt(0));
+async function unlock(name,raw){
+ const bytes=new Uint8Array(raw);
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode(name)},personalKey,bytes.slice(12));
+}
+async function loadPart(name){
+ const r=await fetch('/lecturas/muestra/'+name+'.bin');
+ if(!r.ok)throw Error('Lectura no disponible');
+ return unlock(name,await r.arrayBuffer());
+}
+function coverFor(img,i){
+ loadPart('c'+i).then(b=>{img.src=URL.createObjectURL(new Blob([b],{type:'image/webp'}))}).catch(()=>{img.alt=works['obra'+i].name})
+}
+async function privatePage(entry,i){
+ const g=entry.ends.findIndex(end=>i<=end);
+ const name='t'+entry.index+'-'+g;
+ if(readingGroup!==name){
+ readingGroup=name;
+ readingData=loadPart(name).then(bytes=>JSON.parse(new TextDecoder().decode(bytes)));
+ }
+ const [picture,words]=(await readingData)[i-1-(entry.ends[g-1]||0)];
+ return ['data:image/webp;base64,'+picture,words];
+}
+function insertTestTitles(list){
+ const shelves=catalog.querySelector('.library-shelves');
+ const [books,comics]=shelves.querySelectorAll('.films');
+ comics.parentElement.querySelector('h2').textContent='Cómics';
+ const manga=document.createElement('section');manga.dataset.entry='';
+ manga.innerHTML='<h2>Mangas</h2><div class="films"></div>';shelves.append(manga);
+ const destinations={book:books,comic:comics,manga:manga.querySelector('.films')};
+ list.forEach((entry,index)=>{
+ const id='obra'+index;
+ works[id]={...entry,count:entry.ends[entry.ends.length-1],index};
+ const card=document.createElement('article');card.className='film';
+ card.innerHTML='<a class="poster library-cover"><img></a><h3></h3><p></p><button class="primary">Leer</button>';
+ const link=card.querySelector('a');link.href='#'+id;link.dataset.open=id;
+ const img=link.querySelector('img');img.alt=entry.name;
+ card.querySelector('h3').textContent=entry.name;card.querySelector('p').textContent=entry.by;
+ card.querySelector('button').dataset.open=id;
+ destinations[entry.type].append(card);coverFor(img,index);
+ });
+}
+async function prepare(){
+ const fragment=location.hash.slice(1);
+ let token=fragment.startsWith('vista=')?fragment.slice(6):'';
+ if(!token)try{token=sessionStorage.getItem('cm-muestra-v1')}catch{}
+ if(token){
+ const loading=document.createElement('p');loading.role='status';loading.textContent='Abriendo biblioteca…';catalog.prepend(loading);
+ try{
+ personalKey=await crypto.subtle.importKey('raw',decode64(token),'AES-GCM',false,['decrypt']);
+ const list=JSON.parse(new TextDecoder().decode(await unlock('catalog',decode64(encodedCatalog))));
+ insertTestTitles(list);loading.remove();
+ try{sessionStorage.setItem('cm-muestra-v1',token)}catch{}
+ }catch{loading.textContent='No se pudo abrir la colección de prueba. Volvé a abrir el enlace completo.'}
+ }
+ route();
+}
 async function getPage(i){
+ if(works[kind].ends)return privatePage(works[kind],i);
  if(kind==='comic')return ['/lecturas/pagina-'+String(i).padStart(2,'0')+'.webp',''];
  const group=Math.floor((i-1)/10);
  if(block!==group){
@@ -151,7 +221,7 @@ async function show(i){
  el('listen').disabled=!spoken;
  el('notice').textContent='';
  try{localStorage.setItem('cm:sepulto:'+kind,page)}catch{}
- }catch{if(token===version){block=null;el('notice').textContent='No se pudo cargar la página. ';const retry=document.createElement('button');retry.textContent='Reintentar';retry.onclick=()=>show(page);el('notice').append(retry)}}
+ }catch{if(token===version){block=null;readingGroup=null;el('notice').textContent='No se pudo cargar la página. ';const retry=document.createElement('button');retry.textContent='Reintentar';retry.onclick=()=>show(page);el('notice').append(retry)}}
 }
 function route(){
  const id=location.hash.slice(1);
@@ -165,12 +235,13 @@ function route(){
  window.speechSynthesis?.cancel();catalog.hidden=true;el('personalReader').hidden=true;work.hidden=false;
  el('workTitle').textContent=works[id].name;
  el('total').textContent=el('number').max=works[id].count;
- el('listen').hidden=id!=='book'||!voice;
- el('pair').hidden=id!=='comic';el('pair').textContent='Página doble';
+ el('listen').hidden=!(id==='book'||works[id].type==='book')||!voice;
+ sheet.style.flexDirection=works[id].type==='manga'?'row-reverse':'row';
+ el('pair').hidden=id==='book'||works[id].type==='book';el('pair').textContent='Página doble';
  let first=1;try{first=localStorage.getItem('cm:sepulto:'+id)||1}catch{}
  if(expanded.phone())expanded.enter(work,!!history.state?.library);else work.scrollIntoView();show(first);
 }
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=e=>{e.preventDefault();history.pushState({library:true},'','#'+b.dataset.open);route()});
+catalog.addEventListener('click',e=>{const item=e.target.closest('[data-open]');if(!item)return;e.preventDefault();history.pushState({library:true},'','#'+item.dataset.open);route()});
 window.addEventListener('popstate',route);
 el('backLibrary').onclick=()=>{expanded.leave();if(history.state?.library)history.back();else{history.replaceState(null,'',location.pathname+location.search);route()}};
 el('before').onclick=()=>show(page-(pair?2:1));
@@ -197,10 +268,10 @@ el('listen').onclick=()=>{
 };
 let touch;
 sheet.ontouchstart=e=>touch=e.touches.length===1?e.touches[0]:null;
-sheet.ontouchend=e=>{if(!touch||scale>1)return;const t=e.changedTouches[0],dx=t.clientX-touch.clientX;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(t.clientY-touch.clientY))el(dx<0?'after':'before').click();touch=null};
+sheet.ontouchend=e=>{if(!touch||scale>1)return;const t=e.changedTouches[0],dx=t.clientX-touch.clientX;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(t.clientY-touch.clientY))el((dx<0)!==(works[kind].type==='manga')?'after':'before').click();touch=null};
 document.addEventListener('keydown',e=>{if(work.hidden||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')el('after').click();if(e.key==='ArrowLeft')el('before').click();if(e.key==='Escape'&&!document.fullscreenElement)el('backLibrary').click()});
 document.querySelector('[data-retro-menu] button').onclick=e=>{const menu=el('cmMenu-juegos');menu.hidden=!menu.hidden;e.currentTarget.setAttribute('aria-expanded',String(!menu.hidden))};el('personal').onclick=()=>{el('personalReader').hidden=false;el('personalReader').scrollIntoView()};
 el('librarySearch').oninput=e=>document.querySelectorAll('[data-entry]').forEach(s=>{const q=e.target.value.toLowerCase();for(const card of s.querySelectorAll('article'))card.hidden=!(s.querySelector('h2').textContent+' '+card.textContent).toLowerCase().includes(q);s.hidden=!s.querySelector('article:not([hidden])')});
-window.addEventListener('pagehide',silence);route();
+window.addEventListener('pagehide',silence);prepare();
 })();
 </script></body></html>
