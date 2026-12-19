@@ -6,80 +6,43 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
-      - name: Instalar navegador de prueba
+      - run: python -m pip install -q boto3 && 7z i >/dev/null
+      - name: Inventario final de solo lectura
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          AWS_DEFAULT_REGION: auto
         run: |
-          mkdir -p "$RUNNER_TEMP/cinemate-retro-smoke"
-          cd "$RUNNER_TEMP/cinemate-retro-smoke"
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
-      - name: Abrir Klax y comprobar arranque del emulador
-        shell: bash
-        run: |
-          cd "$RUNNER_TEMP/cinemate-retro-smoke"
-          cat > smoke.cjs <<'JS'
-          const { chromium } = require('playwright');
-          const assert = require('node:assert/strict');
-          const base = 'https://cinemateca.pages.dev';
-          const sleep = ms => new Promise(r => setTimeout(r,ms));
-          async function main(){
-            let games;
-            for(let i=0;i<3;i++){
-              try{
-                const r=await fetch(base+'/api/retro?browsercheck='+i,{cache:'no-store'});
-                const html=await (await fetch(base+'/juegos.html',{cache:'no-store'})).text();
-                const data=await r.json();
-                if(data.games.some(g=>g.core==='segaMD'&&g.title==='Klax (Japón)')){console.log('CATALOG',data.games.length);games=data.games;break}
-              }catch(e){console.log('Esperando despliegue:',e.message)}
-              await sleep(15000);
-            }
-            assert(games,'Catalogo Klax no disponible en produccion');
-            const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--autoplay-policy=no-user-gesture-required']});
-            const failures=[];
-            try{
-              for(const [core,preferred] of [['segaMD',/^Klax/]]){
-                const group=games.filter(g=>g.core===core);
-                const g=group.find(g=>preferred.test(g.title)&&!/\b(beta|proto|hack|demo)\b/i.test(g.title));
-                const context=await browser.newContext({viewport:{width:1280,height:800}});
-                const page=await context.newPage();
-                try{
-                  assert(g,'Consola ausente: '+core);
-                  await page.addInitScript(()=>{
-                    if(window===window.top){
-                      window.__cmSmokeEvents=[];
-                      window.addEventListener('message',e=>{
-                        const f=document.querySelector('#gameScreen iframe');
-                        if(f&&e.source===f.contentWindow&&e.data?.cmGame)window.__cmSmokeEvents.push(e.data.cmGame)
-                      })
-                    }
-                  });
-                  await page.goto(base+'/juegos.html',{waitUntil:'domcontentloaded',timeout:60000});
-                  await page.locator('#gameSearch').fill(g.title);
-                  const card=page.locator('#grid .game-poster[role="button"]').first();
-                  await card.waitFor({state:'visible',timeout:60000});
-                  console.log('CARD',(await card.innerText()).slice(0,80));await card.click({timeout:45000});
-                  await page.waitForFunction(()=>window.__cmSmokeEvents.includes('start')||window.__cmSmokeEvents.includes('error'),{},{timeout:120000});
-                  const events=await page.evaluate(()=>window.__cmSmokeEvents);
-                  assert(events.includes('start'),'El emulador no emitio inicio: '+events.join(','));
-                  const crypto=require('crypto');
-                  const bytes=Buffer.from(await (await fetch(base+g.url)).arrayBuffer());
-                  assert(crypto.createHash('sha256').update(bytes).digest('hex')===g.id);
-                  const frames=new Set();
-                  for(let j=0;j<7;j++){await sleep(1500);frames.add(crypto.createHash('sha256').update(await page.screenshot({clip:{x:360,y:210,width:560,height:380}})).digest('hex'))}
-                  console.log('FRAMES',frames.size);
-                  assert(frames.size>1);
-                  console.log('ARRANQUE CONFIRMADO:',core,g.title);
-                }catch(e){
-                  failures.push(core+': '+e.message);
-                  console.log('FALLO:',core,e.message);
-                }finally{await context.close()}
-              }
-            }finally{await browser.close()}
-            assert(!failures.length,failures.join('\n'));
-          }
-          main().catch(e=>{console.error(e.message);process.exitCode=1});
-          JS
-          node smoke.cjs
+          python -u - <<'PY'
+          import os,re,json,hashlib,tempfile,subprocess,collections,shutil,zipfile,stat
+          from pathlib import Path
+          import boto3
+          from botocore.config import Config
+          endpoint=re.sub(r'\s+','',os.environ['R2_ENDPOINT']).rstrip('/')
+          endpoint=re.sub(r'/cinemateretro$','',endpoint)
+          if re.fullmatch(r'[a-fA-F0-9]{32}',endpoint): endpoint='https://'+endpoint+'.r2.cloudflarestorage.com'
+          elif not endpoint.startswith('https://'): endpoint='https://'+endpoint
+          if not re.fullmatch(r'https://[a-fA-F0-9]{32}(?:\.(?:eu|fedramp|us))?\.r2\.cloudflarestorage\.com',endpoint): raise SystemExit('Endpoint R2 no valido')
+          s3=boto3.client('s3',endpoint_url=endpoint,region_name='auto',config=Config(signature_version='s3v4',s3={'addressing_style':'path'}))
+          bucket='cinemateretro'
+          existing={}
+          for page in s3.get_paginator('list_objects_v2').paginate(Bucket=bucket):
+              existing.update({o['Key']:o['Size'] for o in page.get('Contents',[])})
+          
+          import tempfile,hashlib,collections,subprocess
+          games=json.loads(s3.get_object(Bucket=bucket,Key='catalog/games.json')['Body'].read())['games']
+          known={Path(g['key']).stem:existing[g['key']] for g in games if g['key'] in existing}
+          print('INDEX',len(games),len(known),'BYTES',sum(existing.values()))
+          print('REMAINING',sum(k.startswith('entrada/') for k in existing),'ROMs',sum(k.startswith('roms/') for k in existing),'BACKUPS',sum(k.startswith('private/retro-recovery/') for k in existing))
+          assert len(known)==len(games)==6267
+          assert not any(k.startswith('entrada/') for k in existing)
+          assert all(g['key'] in existing for g in games)
+          klax=next(g for g in games if g['title']=='Klax (Japón)' and g['core']=='segaMD')
+          assert hashlib.sha256(s3.get_object(Bucket=bucket,Key=klax['key'])['Body'].read()).hexdigest()==klax['id']
+          print('VERIFIED',sum(existing.values()),'RECLAIMED',9202290642-sum(existing.values()))
+          PY
