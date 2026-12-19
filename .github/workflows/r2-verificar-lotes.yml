@@ -83,31 +83,7 @@ jobs:
                   if label=='MARIO DNS':
                       if ext=='.exe':
                           a=subprocess.run(['7z','l','-slt',str(p)],capture_output=True,env={'PATH':'/usr/bin:/bin'},timeout=60)
-                          print('EXE',size,a.returncode,collections.Counter(re.findall(rb'^Type = ([A-Za-z0-9]+)',a.stdout,re.M)),len(re.findall(rb'(?im)^Path = .*\.(?:nds|nes|gba|zip|n64|sfc|smc) re.fullmatch(r'\.[a-z0-9]{1,8}',ext) else 'other']+=1
-          for label,n in groups:
-              parts=sorted(k for k in existing if re.fullmatch(re.escape(label)+r'\.part\d+\.rar',k))
-              assert [int(re.search(r'part(\d+)',k)[1]) for k in parts]==list(range(1,n+1))
-              with tempfile.TemporaryDirectory() as d:
-                  counts=collections.Counter()
-                  refs=[];added=set();buf=io.BytesIO()
-                  backup=zipfile.ZipFile(buf,'w',compression=zipfile.ZIP_DEFLATED)
-                  try:
-                      for k in parts:s3.download_file(bucket,k,str(Path(d)/Path(k).name))
-                      scan(Path(d)/Path(parts[0]).name,counts)
-                      backup.writestr('index.json',json.dumps(refs))
-                      backup.close()
-                      if label!='MARIO DNS':
-                          data=buf.getvalue()
-                          assert 0<len(data)<350000000 and refs
-                          key='private/retro-recovery/'+Path(label).name+'-v1.zip'
-                          if key not in existing:s3.put_object(Bucket=bucket,Key=key,Body=data,IfNoneMatch='*',ContentType='application/zip')
-                          retrieved=s3.get_object(Bucket=bucket,Key=key)['Body'].read()
-                          with zipfile.ZipFile(io.BytesIO(retrieved)) as z:
-                              assert json.loads(z.read('index.json'))==refs
-                              for h in added:assert hashlib.sha256(z.read('files/'+h)).hexdigest()==h
-                          print('BACKUP',label,len(retrieved),len(added))
-                      print('AUDIT',label,sum(existing[k] for k in parts),dict(counts))
-                  except Exception as e:print('INCOMPLETE',label,type(e).__name__),a.stdout)))
+                          print('EXE',size,a.returncode,collections.Counter(re.findall(rb'^Type = ([A-Za-z0-9]+)',a.stdout,re.M)),len(re.findall(rb'(?im)^Path = .*\.(?:nds|nes|gba|zip|n64|sfc|smc)$',a.stdout)))
                   else:
                       refs.append([prefix,digest,None])
                       if digest not in added:
