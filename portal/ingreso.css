@@ -39,3 +39,26 @@ body{background:radial-gradient(ellipse at 50% 48%,#193b37 0,#10191b 45%,#101114
 @media(max-height:500px) and (min-width:601px){.entry-stage{width:min(96vw,420px);margin-top:8px}.entry-brand{top:20px;font-size:32px;left:calc(50% - 217px)}.entry-main{min-height:480px}}
 @media(max-width:330px){.entry-form{width:64cqw;gap:5px;top:44%}.entry-remember{font-size:11px}.entry-remember input{width:15px;height:15px}.entry-form input:not([type=checkbox]){height:35px}.entry-submit{min-height:36px}}
 [hidden]{display:none!important}
+
+/* CineMATE Fade: one viewport-wide layer; the mate, background and controls
+   share the same depth rather than shading a rectangular part of the logo. */
+.entry-main{--mate-size:min(96vw,calc(100svh - 90px),720px);isolation:isolate;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));background:none}
+.entry-main::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#000d 0%,#0006 32%,transparent 66%);pointer-events:none}
+.entry-stage{width:var(--mate-size);container-type:normal;isolation:auto}
+.entry-mate{z-index:0}
+.entry-fade{display:none}
+.entry-brand{top:max(15px,4vh)}
+.entry-form{width:clamp(190px,calc(var(--mate-size)*.46),315px);gap:clamp(7px,calc(var(--mate-size)*.017),12px)}
+.entry-form input:not([type=checkbox]){height:clamp(39px,calc(var(--mate-size)*.07),48px)}
+.entry-remember{font-size:clamp(12px,calc(var(--mate-size)*.024),14px)}
+.entry-submit{min-height:clamp(40px,calc(var(--mate-size)*.07),48px);font-size:clamp(16px,calc(var(--mate-size)*.03),19px)}
+@media(max-width:600px){
+ .entry-main{--mate-size:min(calc(100vw - 12px),440px)}
+ .entry-brand{top:auto}
+ .entry-form{width:clamp(188px,calc(var(--mate-size)*.60),264px);gap:7px}
+ .entry-form input:not([type=checkbox]){height:39px}
+ .entry-remember{font-size:clamp(11.5px,calc(var(--mate-size)*.034),13px)}
+ .entry-submit{min-height:40px}
+}
+@media(max-height:500px) and (min-width:601px){.entry-main{--mate-size:min(96vw,420px)}.entry-brand{top:20px}}
+@media(max-width:330px){.entry-form{width:calc(var(--mate-size)*.64);gap:5px}.entry-remember{font-size:11px}.entry-form input:not([type=checkbox]){height:35px}.entry-submit{min-height:36px}}

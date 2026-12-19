@@ -11,8 +11,9 @@ export const clearCookie=name=>setCookie(name,'',0);
 const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 const fromHex=value=>Uint8Array.from(value.match(/../g)||[],v=>parseInt(v,16));
 const hash=async value=>hex(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(value))));
-const hmacKey=env=>crypto.subtle.importKey('raw',encoder.encode(env.CINEMATE_ACCOUNTS_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
-const validSecret=env=>typeof env.CINEMATE_ACCOUNTS_SECRET==='string'&&env.CINEMATE_ACCOUNTS_SECRET.length>=32;
+const signingSecret=env=>env.CM_PREVIEW_SECRET||env.CINEMATE_ACCOUNTS_SECRET;
+const hmacKey=env=>crypto.subtle.importKey('raw',encoder.encode(signingSecret(env)),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
+const validSecret=env=>typeof signingSecret(env)==='string'&&signingSecret(env).length>=32;
 async function sign(env,request,payload){
  if(!validSecret(env))throw Error('Falta configurar la clave de cuentas del entorno de prueba.');
  const data=hex(encoder.encode(JSON.stringify({...payload,host:new URL(request.url).hostname})));
@@ -38,7 +39,7 @@ export async function sharedSession(env,request){
 export async function authenticateEntry(env,request){
  if(await sharedSession(env,request))return {ok:true};
  const session=cookie(request,REAL);
- if(!/^[a-f0-9]{64}$/.test(session)||!validSecret(env))return {ok:false};
+ if(!/^[a-f0-9]{64}$/.test(session)||!validSecret(env)||!env.CINEMATE_ACCOUNTS_SECRET||!env.CINEMATE_ACCOUNTS_URL)return {ok:false};
  const fingerprint=await hash(session),grant=await read(env,request,GRANT,'account');
  if(grant?.fingerprint===fingerprint)return {ok:true};
  try{
