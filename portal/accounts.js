@@ -90,11 +90,10 @@ async function setSaved(id,saved){
 }
 function refreshButtons(){
  renderProfile();
- const label=user?'Mis pelis':'Ingresar';
- mobileAccount.replaceChildren(libraryIcon(user?'saved':'account'),node('span',label));
- mobileAccount.setAttribute('aria-label',user?'Abrir Mis pelis':'Iniciar sesión');
- if(mobileAccount.tagName==='A')mobileAccount.href=user?'#mis-pelis':'#ingresar';
- mobileAccount.hidden=false;
+ mobileAccount.hidden=!user;
+ mobileAccount.replaceChildren(libraryIcon('saved'),node('span','Mis pelis'));
+ mobileAccount.setAttribute('aria-label','Abrir Mis pelis');
+ if(mobileAccount.tagName==='A')mobileAccount.href='#mis-pelis';
  const m=current(),saved=m&&library.some(x=>String(x.id)===String(m.id)&&x.saved);
  hidden(saveButton,!m||!ready);saveButton.textContent=saved?'✓ Guardada en Mis pelis':'+ Guardar en Mis pelis';saveButton.setAttribute('aria-pressed',String(!!saved));
  const syncing=!!m&&pendingSaves.has(String(m.id));saveButton.disabled=syncing;saveButton.setAttribute('aria-busy',String(syncing));saveButton.title=syncing?'Sincronizando con tu cuenta':'';
@@ -302,12 +301,13 @@ function openProfile(){
 }
 function renderProfile(){
  const wasOpen=!profilePanel.hidden;
+ profileWrap.hidden=!user;
  account.replaceChildren();profilePanel.replaceChildren();
  const avatar=node('span',undefined,'cm-header-avatar');
  if(user){avatar.textContent=String(user.name||'C').trim().charAt(0).toUpperCase()||'C'}else avatar.append(libraryIcon('account'));
  account.append(avatar);
  account.classList.toggle('cm-guest',!user);
- if(!user){account.append(node('span','Ingresar','cm-header-guest-label'));account.setAttribute('aria-label','Iniciar sesión');account.title='Iniciar sesión';account.removeAttribute('aria-controls');account.removeAttribute('aria-expanded');profilePanel.hidden=true;return}
+ if(!user){profilePanel.hidden=true;return}
  const arrow=libraryIcon('chevron');arrow.classList.add('cm-profile-chevron');account.append(arrow);
  account.setAttribute('aria-label','Menú de perfil de '+user.name);account.title='Mi cuenta';account.setAttribute('aria-controls','cm-profile-panel');account.setAttribute('aria-expanded',String(wasOpen));
  const identity=node('div',undefined,'cm-profile-identity'),mark=node('span',avatar.textContent,'cm-header-avatar');const copy=node('div',undefined,'cm-profile-name');
@@ -318,7 +318,7 @@ function renderProfile(){
  profilePanel.hidden=!wasOpen;
 }
 function setupProfile(nav){
- profileWrap=node('div',undefined,'cm-header-profile');
+ profileWrap=node('div',undefined,'cm-header-profile');profileWrap.hidden=true;
  account=button('',()=>{if(!user)return login();if(profilePanel.hidden)openProfile();else closeProfile()},'cm-profile-trigger');
  profilePanel=node('div',undefined,'cm-profile-panel');profilePanel.id='cm-profile-panel';profilePanel.hidden=true;
  profileWrap.append(account,profilePanel);nav.append(profileWrap);
