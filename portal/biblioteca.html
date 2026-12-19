@@ -46,14 +46,18 @@
 .library #work.expanded .tools button{min-width:40px}
 }
 .cmfilters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.cmfilters select,.cmfilters button,.library-shelves select{font:inherit;min-height:44px;color:white;background:#102529;border:1px solid #456367;border-radius:12px;padding:8px;max-width:100%}.cmfilters select{flex:1 1 222px;min-width:0}.cmfilters #cmpath{flex:2 1 320px}.library-shelves .film h3,.library-shelves h2,.library-shelves p{overflow-wrap:anywhere}.library-shelves .film h3{font-size:1.05rem;margin:10px 0}.cmtextcover{display:grid;place-items:center;position:absolute;inset:0;padding:14px;text-align:center;overflow:hidden;font:600 clamp(16px,1.6vw,24px)/1.25 Georgia,serif;overflow-wrap:anywhere;background:linear-gradient(145deg,#1a5354,#0c2023 75%);color:#f6e8cc}.cmcollection p{font-size:15px;color:#a9c7c7}.library-shelves .film p{margin:6px 0 12px}.library-shelves .film select{margin-bottom:10px}.library-shelves .film .primary{margin-top:auto}.library .library-shelves .poster img{inset:0}.library-shelves .film{min-width:0}.library .tools button{touch-action:manipulation}</style><style>
-#libraryCatalog .cmgroup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 20px}
-#libraryCatalog .cmgroup button,.cmopen{min-width:0;cursor:pointer;border:1px solid #48706c;background:linear-gradient(135deg,#154848,#0b2226);padding:15px;border-radius:14px;color:#fff;text-align:left;font:600 18px/1.3 system-ui;white-space:normal;overflow-wrap:anywhere}
-#libraryCatalog .cmgroup small{display:block;color:#b4dcd4;font:400 14px/1.45 system-ui;margin-top:5px}
-#libraryCatalog .cmgroup button:hover,.cmopen:hover{border-color:#98efc9}
-#libraryCatalog .cmgroup[hidden],#libraryCatalog .library-shelves[hidden]{display:none!important}
-#libraryCatalog .cmopen{font-size:15px;padding:10px 15px;margin:8px 0 18px}
-#libraryCatalog .cmgroup.collections button{font-size:16px;background:#102a2d}
-@media(max-width:760px){#libraryCatalog .cmgroup{grid-template-columns:repeat(2,minmax(0,1fr))}#libraryCatalog .cmgroup button{padding:12px;font-size:16px}}
+.library .library-shelves .film{display:flex;flex-direction:column}
+.library .library-shelves .films{align-items:stretch}
+.library .library-shelves .film h3{font:700 16px/1.3 system-ui;margin:10px 0 6px;white-space:normal;overflow-wrap:anywhere}
+.library .library-shelves .film p{font-size:15px;margin:6px 0 14px}
+.library .library-shelves .film .primary{margin-top:auto;width:100%}
+.library .library-shelves .poster{flex:none}
+.library .library-shelves .poster img:not([src]){visibility:hidden}
+.library .library-shelves .film .downloadBook,.library .library-shelves .film br{display:none}
+.library .bookplate{position:absolute;inset:0;display:grid;place-items:center;padding:14%;text-align:center;font:700 clamp(16px,1.45vw,23px)/1.15 Georgia,serif;background:linear-gradient(115deg,hsl(var(--tone) 36% 32%),hsl(var(--tone) 40% 13%));color:#fff2cf;outline:1px solid #ebcc8b99;outline-offset:-10px;overflow-wrap:anywhere}
+.library .bookplate[hidden],.library .moreBooks[hidden],.library .library-shelves section[hidden]{display:none!important}
+.library .moreBooks{display:block;margin:16px auto 30px;border:1px solid #dcb87670;color:#e6c283;background:transparent;padding:11px 28px;border-radius:26px;font:600 15px system-ui;cursor:pointer}
+.library .moreBooks:hover{background:#dcb87620}
 </style></head><body class="cinema"><header class="masthead"><div class="wrap nav"><a class="logo" href="/"><img class="brand-mark" src="/mate-transparent-icon.webp" width="64" height="70" alt=""><span>Cine<b>MATE</b></span></a><nav class="header-menu" aria-label="Explorar CineMATE"><a href="/#cartelera">Películas</a><a href="/series.html">Series</a><div class="genre-menu cm-movie-menu collection-menu" data-retro-menu><a href="/juegos.html">Juegos</a><button type="button" class="header-link" aria-label="Elegir categoría de Juegos" aria-expanded="false" aria-controls="cmMenu-juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="cmMenu-juegos" class="genre-menu-panel collection-menu-panel" hidden aria-label="Categorías de Juegos"><a class="genre-choice" href="/juegos.html">Todos los juegos</a><a class="genre-choice" href="/juegos.html?grupo=Juegos%20cl%C3%A1sicos">Juegos clásicos</a><a class="genre-choice" href="/juegos.html?grupo=Luchas">Luchas</a><a class="genre-choice" href="/juegos.html?grupo=Carreras">Carreras</a><a class="genre-choice" href="/juegos.html?grupo=Acci%C3%B3n">Acción</a><a class="genre-choice" href="/juegos.html?grupo=Plataformas">Plataformas</a><a class="genre-choice" href="/juegos.html?grupo=Deportes">Deportes</a><a class="genre-choice" href="/juegos.html?grupo=Aventuras">Aventuras</a><a class="genre-choice" href="/juegos.html?grupo=Rol%20y%20estrategia">Rol y estrategia</a><a class="genre-choice" href="/juegos.html?grupo=Puzles%20y%20juegos%20de%20mesa">Puzles y juegos de mesa</a><a class="genre-choice" href="/juegos.html?grupo=M%C3%A1s%20juegos">Más juegos</a></div></div><a class="header-search" href="/?buscar=" aria-label="Buscar películas, series y actores" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a class="cm-account-link" href="/#ingresar" aria-label="Ingresar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21v-2a9 9 0 0 1 18 0v2"/></svg><span>Ingresar</span></a><a href="/biblioteca.html" aria-current="page" style="color:var(--gold)">Biblioteca</a></nav></div></header><main class="wrap content series-catalog library"><h1>Biblioteca</h1><section id="libraryCatalog"><div class="search-shell"><input id="librarySearch" type="search" placeholder="Buscar por título o autor"></div><div class="library-shelves"><section data-entry><h2>Libros</h2><div class="films"><article class="film"><a class="poster library-cover" href="#book" data-open="book"><img src="/lecturas/tapa.webp" alt="El Sepulto, novela de Martín Ozuna"></a><h3>El Sepulto</h3><p>Martín Ozuna · Novela</p><button class="primary" data-open="book">Leer</button><br><a class="downloadBook" href="/lecturas/novela.pdf" download="El Sepulto - Novela.pdf">Descargar PDF</a></article></div></section><section data-entry><h2>Cómics y mangas</h2><div class="films"><article class="film"><a class="poster library-cover" href="#comic" data-open="comic"><img src="/lecturas/pagina-01.webp" alt="El Sepulto, novela gráfica"></a><h3>El Sepulto</h3><p>Martín Ozuna · Cómic</p><button class="primary" data-open="comic">Leer</button><br><a class="downloadBook" href="/lecturas/comic.pdf" download="El Sepulto - Novela grafica.pdf">Descargar PDF</a></article></div></section></div><button id="personal" class="secondary-action">Abrir documento personal</button></section><section id="work" hidden aria-label="Lector">
 <div class="tools"><button id="backLibrary">‹ Biblioteca</button><strong id="workTitle"></strong><button id="screen" class="toggleScreen">Pantalla completa</button></div>
 <div class="tools controls">
@@ -358,105 +362,92 @@ function installIndex(data){
  return id;
  });
  }
- const bar=document.createElement('div');bar.className='cmcollection';
- bar.innerHTML='<div class="cmfilters"><select id="cmcat" aria-label="Categoría"><option value="">Todas las categorías</option></select><select id="cmpath" aria-label="Colección"></select><button id="cmhome">Inicio</button></div><p id="cmcount" aria-live="polite"></p>';
- home.before(bar);
- const quick=document.createElement('div');quick.className='cmgroup';bar.prepend(quick);
- const browse=document.createElement('div');bar.after(browse);
- const totals=new Map(),sets=new Map();
- for(const f of data)totals.set(f[4],(totals.get(f[4])||0)+1);
- for(const r of all){if(!sets.has(r.dir))sets.set(r.dir,[]);sets.get(r.dir).push(r)}
- function tile(root,label,detail,fn){
- const b=document.createElement('button'),sub=document.createElement('small');b.type='button';b.textContent=label;sub.textContent=detail;b.append(sub);b.onclick=fn;root.append(b)
+ const search=el('librarySearch');
+ search.placeholder='Buscar por título o autor';
+ const packs=new Map();
+ async function cover(img,f){
+   const id=f[2],bucket=id.charCodeAt(id.length-1)%6;
+   if(extended&&covered.has(id)){
+    try{
+     if(!packs.has(bucket))packs.set(bucket,volume('tapas'+bucket).then(raw=>new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json()));
+     const bytes=(await packs.get(bucket))[id];
+     if(bytes){img.src='data:image/webp;base64,'+bytes;return}
+    }catch{}
+   }
+   if(!f[5])return;
+   img.referrerPolicy='no-referrer';
+   img.onerror=()=>{img.remove()};
+   img.src='https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w400'
  }
- function choose(c,p=''){
- search.value='';cat.value=c;options();dir.value=p;render();bar.scrollIntoView({block:'start'})
- }
- const categories=['Libros','Cómics','Mangas','Revistas'].filter(c=>types.has(c));
- for(const c of categories)tile(quick,c,totals.get(c).toLocaleString('es-AR')+' archivos',()=>choose(c));
- function drawCollections(){
- browse.replaceChildren();
- const preferred={'Libros':['serie wilt','novelas western','novela negra polenta','biblioteca epub'],'Cómics':['acceso ilimitado 1-4 · dc','colección mujer maravilla','colección supercomic','colección wolverine'],'Mangas':['nana','orange','dragon ball la infancia','jujutsu kaisen'],'Revistas':['revista heroi','revista club nintendo','revista street fighter','colección videorisa']};
- for(const c of cat.value?[cat.value]:categories){
- const names=[...sets.keys()].filter(p=>paths.get(p)===c).sort(numeric.compare);
- const top=preferred[c].map(q=>names.find(p=>p.toLowerCase().includes(q))).filter(Boolean);
- const sorted=[...new Set([...top,...names])],heading=document.createElement('h2'),grid=document.createElement('div'),more=document.createElement('button');
- heading.textContent=c;grid.className='cmgroup collections';more.className='cmopen';browse.append(heading,grid,more);
- let n=0;
- function next(){
- const stop=Math.min(sorted.length,n+(cat.value?24:4));
- while(n<stop){const p=sorted[n++],rows=sets.get(p);tile(grid,p,rows.length===1?'1 título':rows.length+' títulos',()=>choose(c,p))}
- more.hidden=n>=sorted.length;more.textContent=cat.value?'Mostrar más colecciones':'Ver todas las colecciones de '+c.toLowerCase();
- }
- more.onclick=()=>cat.value?next():choose(c);next()
- }
- }
- 
- const results=document.createElement('div');results.className='library-shelves';home.after(results);
- const cat=el('cmcat'),dir=el('cmpath'),search=el('librarySearch');
- search.placeholder='Buscar título, autor o colección';
- let limit=24,visible=all;
- for(const t of [...types].sort(numeric.compare))cat.add(new Option(t,t));
- function options(){
- dir.replaceChildren(new Option('Todas las colecciones',''));
- const a=[...paths].filter(([p,t])=>!cat.value||cat.value===t).sort((a,b)=>numeric.compare(a[0],b[0]));
- for(const [p] of a)dir.add(new Option(p,p))
+ const covered=new Set(data.filter(f=>f[6]||/revista heroi|revista street fighter|gran aventura de la historia|videorisa|dragon ball la infancia|jovenes castores/i.test(f[0])).map(f=>f[2]));
+ const obs=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){obs.unobserve(e.target);cover(e.target,e.target.sourceFile)}},{rootMargin:'280px'});
+ const original=[...home.querySelectorAll('article')];for(const node of [...original,...home.querySelectorAll('section')])node.hidden=false;
+ const layout=[];
+ const mags=document.createElement('section');mags.innerHTML='<h2>Revistas</h2><div class="films"></div>';home.append(mags);
+ const labels=['Libros','Cómics','Mangas','Revistas'];
+ const featured=[
+ ['la historia de mi vida lucy','el mundo es un panuelo','wilt tom sharpe','brokeback mountain','warlock oakley','el arte de la ficcion','shane y otras','la herencia de wilt'],
+ ['acceso ilimitado 2de4','acceso ilimitado 3de4','acceso ilimitado 4de4','biblioteca de los jovenes castores 22'],
+ ['dragon ball volumen 01','dragon ball volumen 02','dragon ball volumen 03'],
+ ['heroi001','revistastreetfighter001','la gran aventura historia 01','heroi002','revistastreetfighter002','heroi003','heroi004','heroi005','heroi006']
+ ];
+ function details(row){
+  let name=row.label.replace(/\s+\(\d+\)$/,'').replace(/\s+/g,' ').trim(),by='';
+  const m=name.match(/^Acceso Ilimitado (\d+)de4/i);
+  if(m)return ['Acceso Ilimitado','N.º '+m[1]+' de 4'];
+  if(/^HEROI\d{3}/i.test(name))return ['Herói','N.º '+Number(name.slice(5,8))];
+  if(/^REVISTASTREETFIGHTER/i.test(name))return ['Street Fighter','N.º '+Number(name.slice(-3))];
+  if(/^La Gran Aventura Historia /i.test(name))return ['La gran aventura de la historia','N.º '+Number(name.split(' ').pop())];
+  if(row.category==='Libros'&&name.includes(' - ')){const a=name.split(' - ');by=a.pop();name=a.join(' - ')}
+  if(!by&&row.category!=='Libros'){
+   const parts=row.dir.split(' · ');by=parts.find(x=>!clean(name).includes(clean(x))&&!/diversas|coleccion|carpeta|pack|com1cs|^pdf$/i.test(clean(x)))||''
+  }
+  return [name.replace("El mundo es un panuelo","El mundo es un pañuelo").replace("El arte de la ficcion","El arte de la ficción"),by]
  }
  function cardFor(row){
- const card=document.createElement('article');card.className='film';
- card.innerHTML='<a class="poster library-cover"><span></span></a><h3></h3><p></p><select aria-label="Elegir edición"></select><button class="primary">Leer</button>';
- const link=card.querySelector('a'),btn=card.querySelector('button'),select=card.querySelector('select');
- card.querySelector('h3').textContent=row.label;card.querySelector('p').textContent=row.dir.split(' / ').slice(-2).join(' · ');
- const cover=link.querySelector('span');cover.className='cmtextcover';cover.textContent=row.label;
- row.files.forEach((f,j)=>select.add(new Option(ext(f[1]).toUpperCase()+' · '+(f[3]/1048576).toFixed(1)+' MB',j)));
- select.hidden=row.files.length===1;
- function update(){
- const j=+select.value,f=row.files[j],id=row.ids[j];
- link.dataset.open=btn.dataset.open=id;link.href='#'+id;
- const easy=f[6]||!works[id].file||f[5]&&rank(f)<100;
- btn.textContent=easy?'Leer':'Abrir en Drive'; if(!easy){link.href=driveURL(f);link.target='_blank';link.rel='noopener noreferrer';delete link.dataset.open;delete btn.dataset.open;btn.onclick=()=>link.click()}else{link.removeAttribute('target');btn.onclick=null}
- if(select.hidden)card.querySelector('p').textContent+=' · '+ext(f[1]).toUpperCase();
- link.querySelector('img')?.remove();
- if(works[id].index!=null||works[id].manga!=null){
- const source=home.querySelector('a[data-open="'+id+'"] img');if(source?.src)link.append(source.cloneNode())
- }else if(!f[6]&&f[5]&&ext(f[1])==='pdf'){
- const img=new Image();img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src='https://drive.google.com/thumbnail?id='+f[2]+'&sz=w360';link.append(img)
+  const idx=Math.max(0,row.files.findIndex(f=>f[6]&&rank(f)<100)),file=row.files[idx],id=row.ids[idx];
+  const card=document.createElement('article');card.className='film';
+  card.innerHTML='<a class="poster library-cover"><span class="bookplate"></span><img></a><h3></h3><p></p><button class="primary">Leer</button>';
+  const link=card.querySelector('a'),btn=card.querySelector('button'),img=card.querySelector('img');
+  const [name,by]=details(row);card.querySelector('h3').textContent=name;card.querySelector('p').textContent=by;
+  const plate=link.querySelector('span');plate.textContent=name;plate.style.setProperty('--tone',String((file[2].charCodeAt(5)*31)%360));
+  img.alt=name;img.sourceFile=file;img.onload=()=>{plate.hidden=true};obs.observe(img);
+  if(file[6]||file[5]&&rank(file)<100){link.dataset.open=btn.dataset.open=id;link.href='#'+id}
+  else{link.href=driveURL(file);link.target='_blank';link.rel='noopener noreferrer';btn.onclick=()=>link.click()}
+  return card
  }
+ const shown=new Map();
+ for(const card of original){
+  const id=card.querySelector('[data-open]').dataset.open;
+  shown.set(id,card)
  }
- select.onchange=update;update();return card;
+ for(const [k,section] of [...home.querySelectorAll(':scope > section')].entries()){
+  const grid=section.querySelector('.films'),fixed=[...grid.querySelectorAll('article')];
+  const more=document.createElement('button');more.textContent='Ver más';more.className='moreBooks';more.setAttribute('aria-label','Ver más '+labels[k].toLowerCase());section.append(more);
+  const pool=all.filter(r=>r.category===labels[k]);
+  for(const r of pool)for(const id of r.ids)if(shown.has(id))shown.get(id).dataset.search=r.query;
+  const rows=pool.filter(r=>!r.ids.some(id=>shown.has(id)));
+  const front=featured[k].map(q=>rows.find(r=>clean(r.label).startsWith(q)&&r.files.some(f=>f[6]||k>1))).filter(Boolean);
+  const chosen=new Set(front);
+  const ordered=[...chosen,...rows.filter(r=>!chosen.has(r))];
+  let visible=[],cursor=0;
+  function append(n){
+   for(const r of visible.slice(cursor,cursor+n))grid.append(cardFor(r));
+   cursor+=n;more.hidden=cursor>=visible.length
+  }
+  more.onclick=()=>append(24);
+  layout.push(words=>{
+   const match=s=>words.every(w=>s.includes(w));
+   const base=fixed.filter(card=>match(clean([...card.querySelectorAll('h3,p')].map(n=>n.textContent).join(' ')+' '+labels[k]+' '+(card.dataset.search||''))));
+   grid.replaceChildren(...base);visible=words.length?ordered.filter(r=>match(r.query)):ordered;
+   cursor=0;section.hidden=!base.length&&!visible.length;
+   append(words.length?24:Math.max(0,6-base.length));
+  })
  }
- function render(reset=true){
- if(reset)limit=24;
- const words=clean(search.value).split(' ').filter(Boolean);
- const start=!cat.value&&!dir.value&&!words.length;
- home.hidden=!start;results.replaceChildren();browse.replaceChildren();
- if(!dir.value&&!words.length){drawCollections();if(cat.value){el('cmcount').textContent=totals.get(cat.value).toLocaleString('es-AR')+' archivos · Elegí una colección';return}}
- if(start){
- el('cmcount').textContent=data.length.toLocaleString('es-AR')+' archivos · '+paths.size.toLocaleString('es-AR')+' colecciones y carpetas';
- return
- }
- visible=all.filter(row=>(!cat.value||row.category===cat.value)&&(!dir.value||row.dir===dir.value)&&words.every(w=>row.query.includes(w)));
- el('cmcount').textContent=visible.length.toLocaleString('es-AR')+(visible.length===1?' resultado':' resultados');
- let current,grid;
- for(const row of visible.slice(0,limit)){
- if(current!==row.dir){
- current=row.dir;
- const s=document.createElement('section'),h=document.createElement('h2');h.textContent=row.dir;
- grid=document.createElement('div');grid.className='films';s.append(h,grid);results.append(s)
- }
- grid.append(cardFor(row))
- }
- if(limit<visible.length){
- const more=document.createElement('button');more.className='primary';more.textContent='Mostrar más';more.onclick=()=>{limit+=24;render(false)};results.append(more)
- }
- }
- let timer;
- search.oninput=()=>{clearTimeout(timer);timer=setTimeout(render,180)};
- cat.onchange=()=>{options();render()};dir.onchange=()=>render();
- el('cmhome').onclick=()=>{cat.value='';search.value='';options();render()};
- options();render();
+ const empty=document.createElement('p');empty.textContent='No se encontraron títulos.';home.append(empty);
+ function paint(){obs.disconnect();const words=clean(search.value).split(' ').filter(Boolean);for(const fn of layout)fn(words);empty.hidden=!!home.querySelector('section:not([hidden])')}
+ let timer;search.oninput=()=>{clearTimeout(timer);timer=setTimeout(paint,160)};paint();
 }
-
 async function prepare(){
  const fragment=location.hash.slice(1);
  extended=fragment.startsWith('total=');try{if(!/^(vista|fondo)=/.test(fragment)&&sessionStorage.getItem('cm-total'))extended=true}catch{}
@@ -468,7 +459,7 @@ async function prepare(){
  }
  if(!token)help();
  if(token){
- const loading=document.createElement('p');loading.role='status';loading.textContent='Cargando las colecciones de Drive…';catalog.prepend(loading);
+ const loading=document.createElement('p');loading.role='status';loading.textContent='Cargando portadas…';catalog.prepend(loading);
  try{
  let collection;
  if(extended||fragment.startsWith('fondo=')||!fragment.startsWith('vista=')&&sessionStorage.getItem('cm-fondo')===token){
