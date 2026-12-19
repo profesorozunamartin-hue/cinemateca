@@ -623,6 +623,22 @@ async function installIndex(data){
  const m=r.label.match(/^HEROI00([1-6])(?:v1)?$/i);
  if(extended&&m){delete w.file;w.name='Herói · N.º '+m[1];w.manga='h'+m[1];w.count=m[1]==='1'?31:32}
 }
+// Las tres fichas de la novela comparten la edición PDF y el progreso.
+ const kingIds=['1KiAu2Ej2CKB3d1SVB9nhuUpNVY4Wzam1','1smfHaLC3BQ56QbzNyrQPJb_UMsVwPczv','1YCJk0jub5GZlJ_D_dmSJBGS-8Y7OnNI9'];
+ const kingKey='lib-'+kingIds[0],kingBook=works[kingKey];
+ if(kingBook?.file){
+  const pdf=kingBook.file;
+  pdf[6]='kingca314';
+  kingBook.name='Cementerio de animales · Stephen King';
+  kingBook.editions=[pdf,works['lib-'+kingIds[1]]?.file].filter(Boolean);
+  for(const id of kingIds)works['lib-'+id]=kingBook;
+  for(const row of all)if(row.files.some(f=>kingIds.includes(f[2]))){
+   row.artwork=row.files[0];
+   row.files=[...row.files,pdf].filter((f,i,list)=>list.indexOf(f)===i);row.ids=row.files.map(()=>kingKey);
+   row.label='Cementerio de animales - Stephen King'
+  }
+  itemLinks=itemLinks.map(id=>works[id]===kingBook?kingKey:id)
+ }
 catalog.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.removeAttribute('src')},true);
 const search=el('librarySearch');
  search.placeholder='Buscar por título o autor';
@@ -953,6 +969,7 @@ async function prepare(){
 }
 function route(){
  let id=location.hash.slice(1);
+ if(['lib-1YCJk0jub5GZlJ_D_dmSJBGS-8Y7OnNI9','lib-1smfHaLC3BQ56QbzNyrQPJb_UMsVwPczv'].includes(id))id='lib-1KiAu2Ej2CKB3d1SVB9nhuUpNVY4Wzam1';
  if(/^item-\d+$/.test(id)&&itemLinks.length){
   id=itemLinks[Number(id.slice(5))];if(id)history.replaceState(history.state,'','#'+id)
  }
