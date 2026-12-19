@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T06:59:54.714861+00:00",
+  "checkedAt": "2026-12-19T13:15:30.921722+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -64,8 +64,8 @@
     {
       "id": "luzu",
       "name": "Luzu TV",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "dw",
@@ -250,8 +250,8 @@
     {
       "id": "hiox-gelatina",
       "name": "Gelatina",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-vorterix",
@@ -262,8 +262,8 @@
     {
       "id": "hiox-urbana",
       "name": "Urbana Play",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-futurock",
@@ -280,14 +280,14 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCxDteokWBemJvLI_I0VUGdA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-somos",
@@ -298,8 +298,8 @@
     {
       "id": "hiox-radio-nacional",
       "name": "Radio Nacional AM 870",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCgcUYL6ODQniPuwD4N-Tlvg: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-deportv",
@@ -358,8 +358,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-abc-tv-paraguay",
