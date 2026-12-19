@@ -121,7 +121,16 @@
 .library #work.expanded:-webkit-full-screen{height:100%!important;width:100%!important}
 #work.expanded #sheet{border:0!important;border-radius:0!important;max-width:none!important}
 #work.expanded #sheet::-webkit-scrollbar{display:none}
-</style></head><body class="cinema"><header class="masthead"><div class="wrap nav"><a class="logo" href="/"><img class="brand-mark" src="/mate-transparent-icon.webp" width="64" height="70" alt=""><span>Cine<b>MATE</b></span></a><nav class="header-menu" aria-label="Explorar CineMATE"><a href="/#cartelera">Películas</a><a href="/series.html">Series</a><a href="/biblioteca" aria-current="page">Biblioteca</a><div class="genre-menu cm-movie-menu collection-menu" data-retro-menu><a href="/juegos.html">Juegos</a><button type="button" class="header-link" aria-label="Elegir categoría de Juegos" aria-expanded="false" aria-controls="cmMenu-juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="cmMenu-juegos" class="genre-menu-panel collection-menu-panel" hidden aria-label="Categorías de Juegos"><a class="genre-choice" href="/juegos.html">Todos los juegos</a><a class="genre-choice" href="/juegos.html?grupo=Juegos%20cl%C3%A1sicos">Juegos clásicos</a><a class="genre-choice" href="/juegos.html?grupo=Luchas">Luchas</a><a class="genre-choice" href="/juegos.html?grupo=Carreras">Carreras</a><a class="genre-choice" href="/juegos.html?grupo=Acci%C3%B3n">Acción</a><a class="genre-choice" href="/juegos.html?grupo=Plataformas">Plataformas</a><a class="genre-choice" href="/juegos.html?grupo=Deportes">Deportes</a><a class="genre-choice" href="/juegos.html?grupo=Aventuras">Aventuras</a><a class="genre-choice" href="/juegos.html?grupo=Rol%20y%20estrategia">Rol y estrategia</a><a class="genre-choice" href="/juegos.html?grupo=Puzles%20y%20juegos%20de%20mesa">Puzles y juegos de mesa</a><a class="genre-choice" href="/juegos.html?grupo=M%C3%A1s%20juegos">Más juegos</a></div></div><a class="header-search" href="/?buscar=" aria-label="Buscar películas, series y actores" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a class="cm-account-link" href="/#ingresar" aria-label="Ingresar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21v-2a9 9 0 0 1 18 0v2"/></svg><span>Ingresar</span></a></nav></div></header><main class="wrap content series-catalog library"><h1><a id="libraryHome" style="color:inherit;text-decoration:none" href="/biblioteca">Biblioteca</a></h1><section id="libraryCatalog"><div class="search-shell"><input id="librarySearch" type="search" placeholder="Buscar por título o autor"></div><div class="library-shelves"><section data-entry><h2>Libros</h2><div class="films"><article class="film"><a class="poster library-cover" href="#book" data-open="book"><img src="/lecturas/tapa.webp" alt="El Sepulto, novela de Martín Ozuna"></a><h3>El Sepulto</h3><p>Martín Ozuna · Novela</p><button class="primary" data-open="book">Leer</button><br><a class="downloadBook" href="/lecturas/novela.pdf" download="El Sepulto - Novela.pdf">Descargar PDF</a></article></div></section><section data-entry><h2>Cómics y mangas</h2><div class="films"><article class="film"><a class="poster library-cover" href="#comic" data-open="comic"><img src="/lecturas/pagina-01.webp" alt="El Sepulto, novela gráfica"></a><h3>El Sepulto</h3><p>Martín Ozuna · Cómic</p><button class="primary" data-open="comic">Leer</button><br><a class="downloadBook" href="/lecturas/comic.pdf" download="El Sepulto - Novela grafica.pdf">Descargar PDF</a></article></div></section></div></section><section id="work" hidden aria-label="Lector">
+</style><style>#work .reading-options{box-sizing:border-box;width:min(92vw,440px);max-height:calc(100dvh - 114px);overflow:auto;margin:auto;padding:clamp(14px,4vw,26px);display:grid;gap:10px;text-align:center;color:#faf7ef;border-radius:22px;background:linear-gradient(145deg,#183437f5,#0b181dfa);border:1px solid #e1cf9d40;box-shadow:0 14px 54px #0006;animation:reader-in .2s ease-out}
+#work .reading-options h2{font:600 clamp(19px,5vw,26px)/1.18 Georgia,serif;overflow-wrap:anywhere;margin:0}
+#work .reading-options p{font:15px/1.4 system-ui;color:#d1dcdd;margin:0 0 5px}
+#work .reading-options :is(button,a){display:block;width:100%;box-sizing:border-box;border-radius:24px;border:1px solid #ffffff32;color:#fff;background:#ffffff09;font:600 15px/1.3 system-ui;padding:12px 10px;cursor:pointer;text-decoration:none}
+#work .reading-options .primary{background:#dbbb7c;color:#141b1c}
+#work .reading-options .outside{border-color:transparent;color:#dbc496;background:transparent}
+#openSavedReading{background:none;color:#dfc28b;font:600 14px system-ui;border:0;padding:10px 0;cursor:pointer}
+#openSavedReading[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){@keyframes reader-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style></head><body class="cinema"><header class="masthead"><div class="wrap nav"><a class="logo" href="/"><img class="brand-mark" src="/mate-transparent-icon.webp" width="64" height="70" alt=""><span>Cine<b>MATE</b></span></a><nav class="header-menu" aria-label="Explorar CineMATE"><a href="/#cartelera">Películas</a><a href="/series.html">Series</a><a href="/biblioteca" aria-current="page">Biblioteca</a><div class="genre-menu cm-movie-menu collection-menu" data-retro-menu><a href="/juegos.html">Juegos</a><button type="button" class="header-link" aria-label="Elegir categoría de Juegos" aria-expanded="false" aria-controls="cmMenu-juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="cmMenu-juegos" class="genre-menu-panel collection-menu-panel" hidden aria-label="Categorías de Juegos"><a class="genre-choice" href="/juegos.html">Todos los juegos</a><a class="genre-choice" href="/juegos.html?grupo=Juegos%20cl%C3%A1sicos">Juegos clásicos</a><a class="genre-choice" href="/juegos.html?grupo=Luchas">Luchas</a><a class="genre-choice" href="/juegos.html?grupo=Carreras">Carreras</a><a class="genre-choice" href="/juegos.html?grupo=Acci%C3%B3n">Acción</a><a class="genre-choice" href="/juegos.html?grupo=Plataformas">Plataformas</a><a class="genre-choice" href="/juegos.html?grupo=Deportes">Deportes</a><a class="genre-choice" href="/juegos.html?grupo=Aventuras">Aventuras</a><a class="genre-choice" href="/juegos.html?grupo=Rol%20y%20estrategia">Rol y estrategia</a><a class="genre-choice" href="/juegos.html?grupo=Puzles%20y%20juegos%20de%20mesa">Puzles y juegos de mesa</a><a class="genre-choice" href="/juegos.html?grupo=M%C3%A1s%20juegos">Más juegos</a></div></div><a class="header-search" href="/?buscar=" aria-label="Buscar películas, series y actores" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a class="cm-account-link" href="/#ingresar" aria-label="Ingresar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21v-2a9 9 0 0 1 18 0v2"/></svg><span>Ingresar</span></a></nav></div></header><main class="wrap content series-catalog library"><h1><a id="libraryHome" style="color:inherit;text-decoration:none" href="/biblioteca">Biblioteca</a></h1><section id="libraryCatalog"><div class="search-shell"><input id="librarySearch" type="search" placeholder="Buscar por título o autor"></div><button hidden id="openSavedReading" type="button">Abrir desde el dispositivo</button><div class="library-shelves"><section data-entry><h2>Libros</h2><div class="films"><article class="film"><a class="poster library-cover" href="#book" data-open="book"><img src="/lecturas/tapa.webp" alt="El Sepulto, novela de Martín Ozuna"></a><h3>El Sepulto</h3><p>Martín Ozuna · Novela</p><button class="primary" data-open="book">Leer</button><br><a class="downloadBook" href="/lecturas/novela.pdf" download="El Sepulto - Novela.pdf">Descargar PDF</a></article></div></section><section data-entry><h2>Cómics y mangas</h2><div class="films"><article class="film"><a class="poster library-cover" href="#comic" data-open="comic"><img src="/lecturas/pagina-01.webp" alt="El Sepulto, novela gráfica"></a><h3>El Sepulto</h3><p>Martín Ozuna · Cómic</p><button class="primary" data-open="comic">Leer</button><br><a class="downloadBook" href="/lecturas/comic.pdf" download="El Sepulto - Novela grafica.pdf">Descargar PDF</a></article></div></section></div></section><section id="work" hidden aria-label="Lector">
 <div class="tools cmhead"><button id="returnShelf" aria-label="Volver" title="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span class="brandRead"><img alt="" src="/mate-transparent-icon.webp">Cine<b>MATE</b></span><strong id="workTitle"></strong><button id="leafSound" type="button" aria-label="Silenciar sonido de hoja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path/></svg></button><button class="toggleScreen" id="screen" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div><div class="tools controls"><button id="before" aria-label="Página anterior" title="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="readPosition"><input id="number" type="number" aria-label="Página" min="1" inputmode="numeric"> / <span id="total"></span></label><button id="after" aria-label="Página siguiente" title="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><input id="readSeek" type="range" min="1" max="100" value="1" aria-label="Ir a la página"><button id="less" aria-label="Reducir" title="Reducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button id="more" aria-label="Ampliar" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button id="pair" aria-label="Alternar una o dos páginas" title="Alternar una o dos páginas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></button><button id="listen">Escuchar</button></div><div id="sheet" tabindex="0"></div><div id="notice" role="status"></div>
 </section><div id="personalReader" hidden><div class="tools"><button data-mode="comic">Cómics</button><button data-mode="manga">Mangas</button><button data-mode="book">Libros</button><button data-mode="document">Documentos personales</button></div><p id="modeLabel">Documentos personales</p><label>Abrir PDF desde tu dispositivo <input id="file" type="file" accept=".pdf,application/pdf"></label><p>El archivo permanece en tu dispositivo.</p><section id="reader" hidden><h2 id="title"></h2><div class="tools"><button id="prev">Anterior</button><span id="counter"></span><button id="next">Siguiente</button><button id="minus">−</button><button id="plus">+</button><button id="spread">Página doble</button><button id="full" class="toggleScreen">Pantalla completa</button></div><div id="pages"></div><div class="tools" id="voiceTools"><button id="play">Leer en voz alta</button><button id="pause">Pausa</button><button id="stop">Detener</button><select id="voices"></select><label>Velocidad <input id="rate" type="range" min=".6" max="2" step=".1" value="1"></label><button id="ocr">Reconocer texto</button></div><p id="status" role="status"></p><div id="transcript"></div></section></div></main><nav class="mobile-nav" aria-label="Navegación principal"><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Inicio</a><a href="/#cartelera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3 9-1-5 18-3 1 5"/></svg>Películas</a><a href="/series.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Series</a><a href="/biblioteca" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>Biblioteca</a></nav><script src="/lecturas/jszip.min.js"></script><script>
 const $=x=>document.getElementById(x);
@@ -169,6 +178,7 @@ for(const root of [$('reader'),$('work')]){
  root.addEventListener('pointermove',e=>{if(active===root&&e.pointerType==='mouse')reveal()});
  root.addEventListener('click',e=>{
  if(active!==root)return;
+ if(e.target.closest('.reading-options'))return;
  if(e.target.closest('#sheet,#pages')&&!e.target.closest('button,a')){
  if(root.classList.contains('quiet'))reveal();else root.classList.add('quiet')
  }else reveal()
@@ -269,7 +279,7 @@ const ext=s=>s.split('.').pop().toLowerCase();
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[_\W]+/g,' ').trim();
 const nice=s=>s.replace(/\.[^.]+$/,'').replaceAll('_',' ').trim();
 const numeric=new Intl.Collator('es',{numeric:true,sensitivity:'base'});
-const formats=['pdf','epub','cbz','cbr','txt','html','htm','docx','zip','rar'];
+const formats=['pdf','epub','cbz','cbr','txt','html','htm','docx','zip','rar','doc','rtf'];
 const rank=x=>formats.includes(ext(x[1]))?formats.indexOf(ext(x[1])):100;
 const driveURL=f=>'https://drive.google.com/file/d/'+f[2]+'/view';
 async function pdfBook(raw){
@@ -466,7 +476,107 @@ async function restoreProtected(key,signal){
  }
  return new Blob(parts)
 }
+function convertLegacy(raw,signal){
+ if(raw.byteLength>32*1024*1024)throw Error();
+ requireActive(signal);
+ return new Promise((resolve,reject)=>{
+  const worker=new Worker('/lecturas/convert-worker-v1.js');
+  const stop=()=>finish(null),timer=setTimeout(stop,18000);
+  function finish(text){
+   clearTimeout(timer);signal.removeEventListener('abort',stop);worker.terminate();
+   if(text)resolve(text);else reject(Error())
+  }
+  signal.addEventListener('abort',stop,{once:true});
+  worker.onerror=stop;worker.onmessage=e=>finish(e.data.text);
+  worker.postMessage(raw,[raw])
+ })
+}
+async function readableBook(blob,format,signal,label){
+ requireActive(signal);
+ const raw=await blob.arrayBuffer();requireActive(signal);
+ const startBytes=new Uint8Array(raw,0,Math.min(10,raw.byteLength));
+ if((startBytes[0]===208&&startBytes[1]===207)||new TextDecoder().decode(startBytes).startsWith('{\\rtf')){
+  label.textContent='Preparando el texto…';
+  const text=await convertLegacy(raw,signal);requireActive(signal);return txtBook(text)
+ }
+ if(format==='doc'&&/^\s*<(?:!doctype html|html|head)/i.test(new TextDecoder().decode(raw.slice(0,128))))format='html';
+ return archiveBook(raw,format)
+}
+let progressKey='';
+function localPicker(onSelect){
+ const input=document.createElement('input');input.type='file';
+ input.accept='.pdf,.epub,.doc,.docx,.rtf,.txt,.htm,.html,.cbz,.cbr,.rar,.zip,application/pdf,application/epub+zip';
+ input.onchange=()=>{const f=input.files?.[0];if(f)onSelect(f)};
+ input.click()
+}
+function enableLocal(){
+ const button=el('openSavedReading');
+ button.hidden=false;
+ try{localStorage.setItem('cm:reader:local','1')}catch{}
+}
+function readingOptions({files,copy,entry,first,signal,loader,openLocal}){
+ requireActive(signal);
+ downloadBusy=false;work.classList.remove('quiet');work.classList.add('downloading');
+ loader.replaceChildren();loader.className='reading-options';
+ const label=document.createElement('h2'),note=document.createElement('p');
+ label.textContent=el('workTitle').textContent;note.setAttribute('role','status');
+ note.textContent=copy?'Esta edición no se puede mostrar en el lector.':'No se pudo abrir esta edición.';
+ loader.append(label,note);
+ function option(title,action,primary=false){
+  const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=action;
+  if(primary)b.className='primary';loader.append(b);return b
+ }
+ const file=copy?.file||files[0];
+ let busy=false;
+ function save(){
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([copy.blob],{type:'application/octet-stream'}));
+  a.href=url;a.download=copy.file[1].replace(/[\\/]/g,'_');a.hidden=true;
+  loader.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  enableLocal();note.textContent='Si el archivo es compatible, podés abrirlo desde Descargas.';
+ }
+ if(file&&(copy||file[5])){
+  const download=option('Descargar en el dispositivo',async()=>{
+   if(busy||signal.aborted)return;
+   if(copy){save();return}
+   busy=true;download.disabled=true;note.textContent='Preparando descarga…';
+   try{
+    const blob=await driveDownload(file,0,signal,()=>{});requireActive(signal);
+    copy={blob,file};note.textContent='Archivo listo. Tocá Descargar para guardarlo.';download.textContent='Descargar'
+   }catch{note.textContent='No se pudo obtener el archivo. Podés reintentar o acceder al contenido.'}
+   finally{busy=false;download.disabled=false}
+  },true)
+ }
+ const local=option('Abrir desde el dispositivo',()=>localPicker(async f=>{
+  if(signal.aborted||busy)return;
+  local.disabled=true;busy=true;note.textContent='Abriendo…';
+  try{await openLocal(f)}
+  catch{note.textContent='Este archivo no se pudo leer. Probá con otra edición.'}
+  finally{local.disabled=false;busy=false}
+ }));
+ enableLocal();
+ option('Reintentar lectura',()=>{if(!busy&&!signal.aborted)openWhole(entry,first)});
+ if(file){
+  const external=option('Acceder al contenido',()=>{
+   if(busy)return;
+   const children=[...loader.children];loader.replaceChildren(label,note);
+   note.textContent='El archivo se abrirá en Google Drive. Podés volver a CineMATE cuando quieras.';
+   const go=document.createElement('a');go.className='primary';go.textContent='Continuar a Google Drive';
+   go.href=driveURL(file);go.target='_blank';go.rel='noopener noreferrer';loader.append(go);
+   option('Volver',()=>{loader.replaceChildren(...children);note.textContent='Elegí cómo continuar.'})
+  });external.className='outside'
+ }
+}
+
+try{if(localStorage.getItem('cm:reader:local'))enableLocal()}catch{}
+el('openSavedReading').onclick=()=>localPicker(file=>{
+ if(!work.hidden)return;
+ works.localReading={name:file.name,count:1,type:'book',localFile:file};
+ coverURL='';history.pushState({library:true},'','#localReading');route()
+});
 async function openWhole(entry,first){
+ progressKey=kind;
+
  const token=++version;clearFile();request=new AbortController();
  const signal=request.signal;
  downloadBusy=true;work.classList.add('downloading');
@@ -481,12 +591,12 @@ async function openWhole(entry,first){
   if(pct===last)return;last=pct;meter.value=pct;
   wait.textContent=pct===100?'Preparando lectura…':'Cargando obra… '+(total?pct+' %':'')
  }
- async function start(book){
+ async function start(book,localFile=null){
   try{
    requireActive(signal);if(!book.count)throw Error();
    const i=Math.min(book.count,Math.max(1,Math.floor(Number(first)||1)));
    const pageData=await decodePage(book,i);requireActive(signal);
-   if(entry.file&&!entry.file[7]&&!['txt','docx','htm','html'].includes(ext(entry.file[1]))){
+   if(!localFile&&entry.file&&!entry.file[7]&&!['txt','docx','htm','html','rtf','doc'].includes(ext(entry.file[1]))){
     const artFile=entry.file;
     const saveArt=async()=>{
      const {img}=i===1?pageData:await decodePage(book,1);
@@ -499,13 +609,29 @@ async function openWhole(entry,first){
      for(const node of catalog.querySelectorAll('.library-cover img'))if(node.sourceFile?.[2]===artFile[2])node.src=src
     };setTimeout(()=>saveArt().catch(()=>{}),100)
    }
+   if(localFile){
+    progressKey='device:'+localFile.size+'-'+localFile.lastModified;
+    el('workTitle').textContent=localFile.name;
+    coverURL='';enableLocal()
+   }
+   loader.replaceChildren();
    activeFile=book;rendered.set(i,Promise.resolve(pageData));entry.count=book.count;
    if(!manualLayout)setSpread(wide()&&book.count>1&&pageData.img.naturalWidth<pageData.img.naturalHeight);expanded.reveal();
    el('total').textContent=el('number').max=entry.count;
    el('number').disabled=false;downloadBusy=false;work.classList.remove('downloading');work.classList.add('quiet');show(i)
   }catch(e){book.close?.();throw e}
  }
- if(!entry.file){
+ async function openLocal(f){
+  requireActive(signal);
+  const book=await readableBook(f,ext(f.name),signal,wait);
+  requireActive(signal);first=1;
+  try{first=Number(localStorage.getItem('cm:sepulto:device:'+f.size+'-'+f.lastModified))||1}catch{}
+  await start(book,f)
+ }
+ let copy=null;
+ if(entry.localFile){
+  try{await openLocal(entry.localFile);return}catch{if(signal.aborted)return}
+ }else if(!entry.file){
   try{await start(await completeBook(entry,signal,progress));return}catch{if(signal.aborted)return}
  }
  const files=[...new Set([entry.file,...(entry.editions||[]),entry.original].filter(Boolean))];
@@ -515,7 +641,7 @@ async function openWhole(entry,first){
   for(const source of ['cache','packed','drive','alternate']){
    if(signal.aborted)return;
    if(source==='packed'&&!file[6])continue;
-   if((source==='drive'||source==='alternate')&&(!file[5]||rank(file)===100))continue;
+   if((source==='drive'||source==='alternate')&&!file[5])continue;
    try{
     let blob;
     if(source==='cache'){blob=await restoreProtected(key,signal);if(!blob)continue}
@@ -525,7 +651,17 @@ async function openWhole(entry,first){
      blob=new Blob(chunks)
     }else blob=await driveDownload(file,source==='alternate'?1:0,signal,progress);
     requireActive(signal);if(!blob.size||file[3]&&file[3]!==blob.size)throw Error();
-    const book=await archiveBook(await blob.arrayBuffer(),ext(file[1]));
+    if(!copy||copy.file===file)copy={blob,file};
+    if(rank(file)===100){
+     const h=new Uint8Array(await blob.slice(0,8).arrayBuffer());
+     if(![37,80,82,123,208].includes(h[0]))break
+    }
+    let book;
+    try{book=await readableBook(blob,ext(file[1]),signal,wait)}
+    catch(error){
+     if(source!=='cache'&&['doc','rtf'].includes(ext(file[1])))break;
+     throw error
+    }
     await start(book);
     if(source!=='cache')saveProtected(key,blob);
     return
@@ -533,9 +669,7 @@ async function openWhole(entry,first){
   }
  }
  if(token!==version)return;
- downloadBusy=false;meter.remove();wait.textContent='No se pudo descargar la obra. ';
- const retry=document.createElement('button');retry.textContent='Reintentar';retry.onclick=()=>openWhole(entry,first);wait.append(retry);
- if(files.length){const link=document.createElement('a');link.href=driveURL(files[0]);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Abrir original';link.style.color='var(--gold)';wait.append(' ',link)}
+ readingOptions({files,copy,entry,first,signal,loader,openLocal});
 }
 async function decodePage(book,i){
  const [url,text]=await book.get(i),img=new Image();img.alt='Página '+i;img.src=url;await img.decode();
@@ -566,7 +700,7 @@ async function show(i,direction=0,drag=null){
   const ahead=page+pages.length;
   setTimeout(async()=>{for(let i=ahead;i<=Math.min(limit,ahead+1)&&token===version&&activeFile;i++){try{await cachedPage(i)}catch{break}}},90);
   spoken=pages.map(p=>p.text).join(' ').trim();el('listen').disabled=!spoken;el('notice').textContent='';
-  try{localStorage.setItem('cm:sepulto:'+kind,page)}catch{}
+  try{localStorage.setItem('cm:sepulto:'+(progressKey||kind),page)}catch{}
  }catch{if(token===version){stopTurn();el('notice').textContent='No se pudo mostrar la página. ';const retry=document.createElement('button');retry.textContent='Reintentar';retry.onclick=()=>show(page);el('notice').append(retry)}}
 }
 
@@ -786,8 +920,7 @@ const search=el('librarySearch');
   const [name,by]=details(row);card.querySelector('h3').textContent=name;card.querySelector('p').textContent=by;
   
   img.alt=name;img.decoding='async';img.sourceFile=file;img.alternates=[file,...row.files.filter(x=>x!==file)];obs.observe(img);
-  if(file[6]||row.files.some(f=>f[6]||f[5]&&rank(f)<100)){link.dataset.open=btn.dataset.open=id;link.href='#'+id}
-  else{link.href=driveURL(file);link.target='_blank';link.rel='noopener noreferrer';btn.onclick=()=>link.click()}
+  link.dataset.open=btn.dataset.open=id;link.href='#'+id;
   return card
  }
  const shown=new Map();
@@ -975,7 +1108,7 @@ function route(){
  }
  if(!Object.hasOwn(works,id)){
  if(work.hidden)return;
- ++version;silence();clearFile();sheet.replaceChildren();work.hidden=true;catalog.hidden=false;
+ ++version;silence();clearFile();delete works.localReading;sheet.replaceChildren();work.hidden=true;catalog.hidden=false;
  expanded.leave();
  window.scrollTo(0,position);return;
  }
@@ -1181,7 +1314,7 @@ function cancelDrag(){
 }
 sheet.addEventListener('touchstart',e=>{
  cancelDrag();
- if(!activeFile||downloadBusy||scale>1||e.touches.length!==1||e.target.closest('button,a,input'))return;
+ if(!activeFile||downloadBusy||scale>1||e.touches.length!==1||e.target.closest('button,a,input,.reading-options'))return;
  stopTurn();
  const p=e.touches[0];
  touch={x:p.clientX,y:p.clientY,id:p.identifier,token:version,peak:0,width:sheet.clientWidth}
