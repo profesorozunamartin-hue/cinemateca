@@ -1,4 +1,4 @@
-<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Biblioteca · CineMATE</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/cinema.css?v=46-mobile-fit"><link rel="icon" href="/mate-transparent-icon.webp"><style>.library{padding:24px 0}.tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.tools button,.tools select,.tools input{font:inherit;padding:10px;border:1px solid var(--muted);border-radius:10px;background:#191c22;color:var(--text,#fff)}#pages{display:flex;justify-content:center;gap:4px;overflow:auto}#pages canvas{max-width:100%;height:auto;object-fit:contain;align-self:flex-start}#pages.double canvas{max-width:49%}#transcript{white-space:pre-wrap;max-width:850px;margin:auto;padding:20px}#transcript span{cursor:pointer}#transcript .active{background:var(--gold);color:#101114}#reader[hidden]{display:none}#reader:fullscreen{background:#101114;overflow:auto;padding:12px}.library input[type=file]{max-width:100%}.library-shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}.library-shelves article{max-width:230px}.library-cover{display:block;aspect-ratio:2/3;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(145deg,#183b3d,#101114);color:#eee;text-decoration:none;border:1px solid #ffffff30}.library-cover img{position:absolute;width:100%;height:100%;object-fit:cover;z-index:1}.cover-title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;text-align:center;font:700 clamp(18px,3vw,32px) Georgia,serif;padding:10px}.cover-title small{font-size:14px;margin-top:16px}.library [hidden]{display:none!important}.cinema .library h1{font:600 clamp(28px,4vw,46px)/1.15 Georgia,serif;margin:0 0 20px}.library-shelves{display:block}.library-shelves>section{margin:28px 0}.library-shelves .films{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.library-shelves article{max-width:none}.library-shelves h2{margin-bottom:16px}.library-shelves .poster{width:100%}@media(max-width:900px){.library-shelves .films{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.library-shelves .films{grid-template-columns:repeat(2,minmax(0,1fr))}}#work{background:var(--bg,#0c1518);padding:8px;border-radius:12px;scroll-margin-top:85px}
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Biblioteca · CineMATE</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/cinema.css?v=46-mobile-fit"><link rel="icon" href="/mate-transparent-icon.webp"><style>.library{padding:24px 0}.tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.tools button,.tools select,.tools input{font:inherit;padding:10px;border:1px solid var(--muted);border-radius:10px;background:#191c22;color:var(--text,#fff)}#pages{display:flex;justify-content:center;gap:4px;overflow:auto}#pages canvas{max-width:100%;height:auto;object-fit:contain;align-self:flex-start}#pages.double canvas{max-width:49%}#transcript{white-space:pre-wrap;max-width:850px;margin:auto;padding:20px}#transcript span{cursor:pointer}#transcript .active{background:var(--gold);color:#101114}#reader[hidden]{display:none}#reader:fullscreen{background:#101114;overflow:auto;padding:12px}.library input[type=file]{max-width:100%}.library-shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}.library-shelves article{max-width:230px}.library-cover{display:block;aspect-ratio:2/3;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(145deg,#183b3d,#101114);color:#eee;text-decoration:none;border:1px solid #ffffff30}.library-cover img{position:absolute;width:100%;height:100%;object-fit:cover;z-index:1}.cover-title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;text-align:center;font:700 clamp(18px,3vw,32px) Georgia,serif;padding:10px}.cover-title small{font-size:14px;margin-top:16px}.library [hidden]{display:none!important}.cinema .library h1{font:600 clamp(28px,4vw,46px)/1.15 Georgia,serif;margin:0 0 20px}.library-shelves{display:block}.library-shelves>section{margin:28px 0}.library-shelves .films:not(.shelf-rail){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.library-shelves article{max-width:none}.library-shelves h2{margin-bottom:16px}.library-shelves .poster{width:100%}@media(max-width:900px){.library-shelves .films:not(.shelf-rail){grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.library-shelves .films:not(.shelf-rail){grid-template-columns:repeat(2,minmax(0,1fr))}}#work{background:var(--bg,#0c1518);padding:8px;border-radius:12px;scroll-margin-top:85px}
 #work:fullscreen{overflow:auto;background:#081215}
 #work .tools{align-items:center;justify-content:center;margin:6px 0;gap:6px}
 #work button{cursor:pointer;min-width:42px;border-color:#ffffff38}
@@ -36,7 +36,7 @@
 .library .expanded #voiceTools button{font-size:13px}
 }
 .library .downloadBook{display:inline-block;padding:10px 0;color:var(--muted,#b7c7cc);font-size:14px}@media(max-width:600px){
-.cinema .library .library-shelves .films{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;overflow:visible!important}
+.cinema .library .library-shelves .films:not(.shelf-rail){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;overflow:visible!important}
 .cinema .library .library-shelves .film{min-width:0!important;width:100%!important;max-width:100%!important}
 .cinema .library .film h3,.cinema .library .film p{white-space:normal;overflow-wrap:anywhere}
 .cinema .library .film button{min-height:44px}
@@ -47,7 +47,7 @@
 }
 .cmfilters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.cmfilters select,.cmfilters button,.library-shelves select{font:inherit;min-height:44px;color:white;background:#102529;border:1px solid #456367;border-radius:12px;padding:8px;max-width:100%}.cmfilters select{flex:1 1 222px;min-width:0}.cmfilters #cmpath{flex:2 1 320px}.library-shelves .film h3,.library-shelves h2,.library-shelves p{overflow-wrap:anywhere}.library-shelves .film h3{font-size:1.05rem;margin:10px 0}.cmtextcover{display:grid;place-items:center;position:absolute;inset:0;padding:14px;text-align:center;overflow:hidden;font:600 clamp(16px,1.6vw,24px)/1.25 Georgia,serif;overflow-wrap:anywhere;background:linear-gradient(145deg,#1a5354,#0c2023 75%);color:#f6e8cc}.cmcollection p{font-size:15px;color:#a9c7c7}.library-shelves .film p{margin:6px 0 12px}.library-shelves .film select{margin-bottom:10px}.library-shelves .film .primary{margin-top:auto}.library .library-shelves .poster img{inset:0}.library-shelves .film{min-width:0}.library .tools button{touch-action:manipulation}</style><style>
 .library .library-shelves .film{display:flex;flex-direction:column}
-.library .library-shelves .films{align-items:stretch}
+.library .library-shelves .films:not(.shelf-rail){align-items:stretch}
 .library .library-shelves .film h3{font:700 16px/1.3 system-ui;margin:10px 0 6px;white-space:normal;overflow-wrap:anywhere}
 .library .library-shelves .film p{font-size:15px;margin:6px 0 14px}
 .library .library-shelves .film .primary{margin-top:auto;width:100%}
@@ -55,10 +55,16 @@
 .library .library-shelves .poster img:not([src]){visibility:hidden}
 .library .library-shelves .film .downloadBook,.library .library-shelves .film br{display:none}
 .library .bookplate{position:absolute;inset:0;display:grid;place-items:center;padding:14%;text-align:center;font:700 clamp(16px,1.45vw,23px)/1.15 Georgia,serif;background:linear-gradient(115deg,hsl(var(--tone) 36% 32%),hsl(var(--tone) 40% 13%));color:#fff2cf;outline:1px solid #ebcc8b99;outline-offset:-10px;overflow-wrap:anywhere}
-.library .bookplate[hidden],.library .moreBooks[hidden],.library .library-shelves section[hidden]{display:none!important}
-.library .moreBooks{display:block;margin:16px auto 30px;border:1px solid #dcb87670;color:#e6c283;background:transparent;padding:11px 28px;border-radius:26px;font:600 15px system-ui;cursor:pointer}
-.library .moreBooks:hover{background:#dcb87620}
-</style></head><body class="cinema"><header class="masthead"><div class="wrap nav"><a class="logo" href="/"><img class="brand-mark" src="/mate-transparent-icon.webp" width="64" height="70" alt=""><span>Cine<b>MATE</b></span></a><nav class="header-menu" aria-label="Explorar CineMATE"><a href="/#cartelera">Películas</a><a href="/series.html">Series</a><div class="genre-menu cm-movie-menu collection-menu" data-retro-menu><a href="/juegos.html">Juegos</a><button type="button" class="header-link" aria-label="Elegir categoría de Juegos" aria-expanded="false" aria-controls="cmMenu-juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="cmMenu-juegos" class="genre-menu-panel collection-menu-panel" hidden aria-label="Categorías de Juegos"><a class="genre-choice" href="/juegos.html">Todos los juegos</a><a class="genre-choice" href="/juegos.html?grupo=Juegos%20cl%C3%A1sicos">Juegos clásicos</a><a class="genre-choice" href="/juegos.html?grupo=Luchas">Luchas</a><a class="genre-choice" href="/juegos.html?grupo=Carreras">Carreras</a><a class="genre-choice" href="/juegos.html?grupo=Acci%C3%B3n">Acción</a><a class="genre-choice" href="/juegos.html?grupo=Plataformas">Plataformas</a><a class="genre-choice" href="/juegos.html?grupo=Deportes">Deportes</a><a class="genre-choice" href="/juegos.html?grupo=Aventuras">Aventuras</a><a class="genre-choice" href="/juegos.html?grupo=Rol%20y%20estrategia">Rol y estrategia</a><a class="genre-choice" href="/juegos.html?grupo=Puzles%20y%20juegos%20de%20mesa">Puzles y juegos de mesa</a><a class="genre-choice" href="/juegos.html?grupo=M%C3%A1s%20juegos">Más juegos</a></div></div><a class="header-search" href="/?buscar=" aria-label="Buscar películas, series y actores" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a class="cm-account-link" href="/#ingresar" aria-label="Ingresar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21v-2a9 9 0 0 1 18 0v2"/></svg><span>Ingresar</span></a><a href="/biblioteca.html" aria-current="page" style="color:var(--gold)">Biblioteca</a></nav></div></header><main class="wrap content series-catalog library"><h1>Biblioteca</h1><section id="libraryCatalog"><div class="search-shell"><input id="librarySearch" type="search" placeholder="Buscar por título o autor"></div><div class="library-shelves"><section data-entry><h2>Libros</h2><div class="films"><article class="film"><a class="poster library-cover" href="#book" data-open="book"><img src="/lecturas/tapa.webp" alt="El Sepulto, novela de Martín Ozuna"></a><h3>El Sepulto</h3><p>Martín Ozuna · Novela</p><button class="primary" data-open="book">Leer</button><br><a class="downloadBook" href="/lecturas/novela.pdf" download="El Sepulto - Novela.pdf">Descargar PDF</a></article></div></section><section data-entry><h2>Cómics y mangas</h2><div class="films"><article class="film"><a class="poster library-cover" href="#comic" data-open="comic"><img src="/lecturas/pagina-01.webp" alt="El Sepulto, novela gráfica"></a><h3>El Sepulto</h3><p>Martín Ozuna · Cómic</p><button class="primary" data-open="comic">Leer</button><br><a class="downloadBook" href="/lecturas/comic.pdf" download="El Sepulto - Novela grafica.pdf">Descargar PDF</a></article></div></section></div><button id="personal" class="secondary-action">Abrir documento personal</button></section><section id="work" hidden aria-label="Lector">
+.library .bookplate[hidden],.library .library-shelves section[hidden]{display:none!important}
+</style><style>
+.library .shelf-frame>.shelf-rail{grid-template-columns:none!important;overflow-x:auto!important;overflow-y:hidden!important;gap:var(--rail-gap)!important}
+.library .shelf-frame>.shelf-arrow[hidden],.library .shelf-arrow[hidden]{display:none!important}
+.library .shelf-head .shelf-title{margin:0}
+.library .shelf-frame,.library .catalog-shelf{min-width:0;max-width:100%}
+.library .cmBack{color:var(--gold);text-decoration:none;display:inline-block;margin-top:14px;font-size:16px}
+.library .cmBack[hidden],.library .shelf-frame>.shelf-arrow[hidden]{display:none!important}
+.library .library-shelves .film .primary{min-height:44px}
+</style><script src="/shelf-motion.js?v=20261218-nav-8" defer></script></head><body class="cinema"><header class="masthead"><div class="wrap nav"><a class="logo" href="/"><img class="brand-mark" src="/mate-transparent-icon.webp" width="64" height="70" alt=""><span>Cine<b>MATE</b></span></a><nav class="header-menu" aria-label="Explorar CineMATE"><a href="/#cartelera">Películas</a><a href="/series.html">Series</a><div class="genre-menu cm-movie-menu collection-menu" data-retro-menu><a href="/juegos.html">Juegos</a><button type="button" class="header-link" aria-label="Elegir categoría de Juegos" aria-expanded="false" aria-controls="cmMenu-juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="cmMenu-juegos" class="genre-menu-panel collection-menu-panel" hidden aria-label="Categorías de Juegos"><a class="genre-choice" href="/juegos.html">Todos los juegos</a><a class="genre-choice" href="/juegos.html?grupo=Juegos%20cl%C3%A1sicos">Juegos clásicos</a><a class="genre-choice" href="/juegos.html?grupo=Luchas">Luchas</a><a class="genre-choice" href="/juegos.html?grupo=Carreras">Carreras</a><a class="genre-choice" href="/juegos.html?grupo=Acci%C3%B3n">Acción</a><a class="genre-choice" href="/juegos.html?grupo=Plataformas">Plataformas</a><a class="genre-choice" href="/juegos.html?grupo=Deportes">Deportes</a><a class="genre-choice" href="/juegos.html?grupo=Aventuras">Aventuras</a><a class="genre-choice" href="/juegos.html?grupo=Rol%20y%20estrategia">Rol y estrategia</a><a class="genre-choice" href="/juegos.html?grupo=Puzles%20y%20juegos%20de%20mesa">Puzles y juegos de mesa</a><a class="genre-choice" href="/juegos.html?grupo=M%C3%A1s%20juegos">Más juegos</a></div></div><a class="header-search" href="/?buscar=" aria-label="Buscar películas, series y actores" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a class="cm-account-link" href="/#ingresar" aria-label="Ingresar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21v-2a9 9 0 0 1 18 0v2"/></svg><span>Ingresar</span></a><a href="/biblioteca.html" aria-current="page" style="color:var(--gold)">Biblioteca</a></nav></div></header><main class="wrap content series-catalog library"><h1>Biblioteca</h1><section id="libraryCatalog"><div class="search-shell"><input id="librarySearch" type="search" placeholder="Buscar por título o autor"></div><div class="library-shelves"><section data-entry><h2>Libros</h2><div class="films"><article class="film"><a class="poster library-cover" href="#book" data-open="book"><img src="/lecturas/tapa.webp" alt="El Sepulto, novela de Martín Ozuna"></a><h3>El Sepulto</h3><p>Martín Ozuna · Novela</p><button class="primary" data-open="book">Leer</button><br><a class="downloadBook" href="/lecturas/novela.pdf" download="El Sepulto - Novela.pdf">Descargar PDF</a></article></div></section><section data-entry><h2>Cómics y mangas</h2><div class="films"><article class="film"><a class="poster library-cover" href="#comic" data-open="comic"><img src="/lecturas/pagina-01.webp" alt="El Sepulto, novela gráfica"></a><h3>El Sepulto</h3><p>Martín Ozuna · Cómic</p><button class="primary" data-open="comic">Leer</button><br><a class="downloadBook" href="/lecturas/comic.pdf" download="El Sepulto - Novela grafica.pdf">Descargar PDF</a></article></div></section></div><button id="personal" class="secondary-action">Abrir documento personal</button></section><section id="work" hidden aria-label="Lector">
 <div class="tools"><button id="backLibrary">‹ Biblioteca</button><strong id="workTitle"></strong><button id="screen" class="toggleScreen">Pantalla completa</button></div>
 <div class="tools controls">
 <button id="before" aria-label="Página anterior">‹</button>
@@ -383,6 +389,19 @@ function installIndex(data){
  const obs=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){obs.unobserve(e.target);cover(e.target,e.target.sourceFile)}},{rootMargin:'280px'});
  const original=[...home.querySelectorAll('article')];for(const node of [...original,...home.querySelectorAll('section')])node.hidden=false;
  const layout=[];
+ const back=document.createElement('a');back.className='cmBack';back.textContent='‹ Biblioteca';back.hidden=true;home.before(back);
+ const groupKey=()=>new URL(location.href).searchParams.get('grupo')||'';
+ const address=c=>{const u=new URL(location.href);if(c)u.searchParams.set('grupo',c);else u.searchParams.delete('grupo');return u.pathname+u.search+u.hash};
+ let current=groupKey(),originY=0;
+ back.href=address('');
+ back.onclick=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();if(history.state?.readingGroup)history.back();else{history.pushState({},'',back.href);sync()}};
+ function sync(){
+  if(current===groupKey())return;
+  current=groupKey();search.value=history.state?.readingQuery||'';paint();
+  requestAnimationFrame(()=>window.scrollTo(0,current?0:originY))
+ }
+ window.addEventListener('popstate',sync);
+ 
  const mags=document.createElement('section');mags.innerHTML='<h2>Revistas</h2><div class="films"></div>';home.append(mags);
  const labels=['Libros','Cómics','Mangas','Revistas'];
  const featured=[
@@ -423,7 +442,30 @@ function installIndex(data){
  }
  for(const [k,section] of [...home.querySelectorAll(':scope > section')].entries()){
   const grid=section.querySelector('.films'),fixed=[...grid.querySelectorAll('article')];
-  const more=document.createElement('button');more.textContent='Ver más';more.className='moreBooks';more.setAttribute('aria-label','Ver más '+labels[k].toLowerCase());section.append(more);
+  const title=labels[k],key=clean(title);
+  section.className='catalog-shelf';section.dataset.shelfKey=key;
+  const head=document.createElement('div'),heading=document.createElement('h3'),link=document.createElement('a'),frame=document.createElement('div');
+  head.className='shelf-head';heading.className='shelf-title';link.className='shelf-category-link';link.textContent=title;link.href=address(key);
+  link.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+   e.preventDefault();originY=scrollY;history.replaceState({...history.state,readingQuery:search.value},'',location.href);
+   history.pushState({readingGroup:true},'',link.href);sync()
+  };
+  head.append(heading);frame.className='shelf-frame';grid.setAttribute('aria-label',title);
+  const prev=document.createElement('button'),next=document.createElement('button');
+  prev.className='shelf-arrow shelf-prev';next.className='shelf-arrow shelf-next';prev.textContent='‹';next.textContent='›';
+  prev.setAttribute('aria-label','Anterior: '+title);next.setAttribute('aria-label','Siguiente: '+title);
+  frame.append(grid,prev,next);section.replaceChildren(head,frame);
+  function shift(dir){
+   const step=grid.firstElementChild.getBoundingClientRect().width+(parseFloat(getComputedStyle(grid).columnGap)||0);
+   const dx=dir*step*Math.max(1,Math.floor(grid.clientWidth/step));
+   if(window.CineMATESlideShelf)window.CineMATESlideShelf(grid,dx);else grid.scrollBy({left:dx,behavior:'smooth'})
+  }
+  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);
+  function update(){prev.hidden=!!current||grid.scrollLeft<=2;next.hidden=!!current||grid.scrollLeft>=grid.scrollWidth-grid.clientWidth-2}
+  grid.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
+  const bottom=document.createElement('div');bottom.style.height='1px';section.append(bottom);
+  const pages=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&current===key&&!bottom.hidden)append(36)},{rootMargin:'650px'});
   const pool=all.filter(r=>r.category===labels[k]);
   for(const r of pool)for(const id of r.ids)if(shown.has(id))shown.get(id).dataset.search=r.query;
   const rows=pool.filter(r=>!r.ids.some(id=>shown.has(id)));
@@ -432,20 +474,34 @@ function installIndex(data){
   const ordered=[...chosen,...rows.filter(r=>!chosen.has(r))];
   let visible=[],cursor=0;
   function append(n){
-   for(const r of visible.slice(cursor,cursor+n))grid.append(cardFor(r));
-   cursor+=n;more.hidden=cursor>=visible.length
+   const frag=document.createDocumentFragment();
+   for(const r of visible.slice(cursor,cursor+n))frag.append(cardFor(r));grid.append(frag);
+   cursor+=n;bottom.hidden=!current||cursor>=visible.length;requestAnimationFrame(update)
   }
-  more.onclick=()=>append(24);
+
   layout.push(words=>{
+   pages.disconnect();prev.hidden=next.hidden=true;
+   if(current&&current!==key){section.hidden=true;return}
+   heading.replaceChildren(current?document.createTextNode(title):link);
+   frame.className=current?'':'shelf-frame';grid.className=current?'films':'films shelf-rail';grid.tabIndex=current?-1:0;
+   
+   if(!current&&section.dataset.lastQuery===words.join(' ')&&section.dataset.mode==='rail'){
+    section.hidden=!grid.children.length;requestAnimationFrame(update);return
+   }
+   section.dataset.mode=current?'full':'rail';section.dataset.lastQuery=words.join(' ');
+
    const match=s=>words.every(w=>s.includes(w));
    const base=fixed.filter(card=>match(clean([...card.querySelectorAll('h3,p')].map(n=>n.textContent).join(' ')+' '+labels[k]+' '+(card.dataset.search||''))));
-   grid.replaceChildren(...base);visible=words.length?ordered.filter(r=>match(r.query)):ordered;
+   for(const im of grid.querySelectorAll('img'))obs.unobserve(im);grid.replaceChildren(...base);visible=words.length?rows.filter(r=>match(r.query)):ordered;
    cursor=0;section.hidden=!base.length&&!visible.length;
-   append(words.length?24:Math.max(0,6-base.length));
+   append(current?36:18);
+   grid.scrollLeft=0;
+   if(current&&!bottom.hidden)pages.observe(bottom);
+
   })
  }
  const empty=document.createElement('p');empty.textContent='No se encontraron títulos.';home.append(empty);
- function paint(){obs.disconnect();const words=clean(search.value).split(' ').filter(Boolean);for(const fn of layout)fn(words);empty.hidden=!!home.querySelector('section:not([hidden])')}
+ function paint(){back.hidden=!current;const words=clean(search.value).split(' ').filter(Boolean);for(const fn of layout)fn(words);empty.hidden=!!home.querySelector('section:not([hidden])')}
  let timer;search.oninput=()=>{clearTimeout(timer);timer=setTimeout(paint,160)};paint();
 }
 async function prepare(){
