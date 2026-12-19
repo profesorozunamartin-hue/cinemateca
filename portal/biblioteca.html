@@ -547,7 +547,7 @@ function cachedPage(i){
  if(rendered.size>6)rendered.delete(rendered.keys().next().value);
  p.catch(()=>{if(rendered.get(i)===p)rendered.delete(i)});return p
 }
-async function show(i,direction=0){
+async function show(i,direction=0,drag=null){
  if(downloadBusy||!activeFile)return;
  silence();const token=++version,limit=activeFile.count;
  page=Math.max(1,Math.min(limit,Math.round(Number(i)||1)));
@@ -556,13 +556,18 @@ async function show(i,direction=0){
  try{
   const pages=await Promise.all((pair&&page<limit?[page,page+1]:[page]).map(cachedPage));
   if(token!==version)return;
-  if(direction){try{curl(direction)}catch{stopTurn()}}else stopTurn();
+  if(direction){
+   try{
+    const leaf=drag||curl(direction);
+    if(leaf?.active()){leaf.release();leaf.finish(1)}
+   }catch{stopTurn()}
+  }else stopTurn();
   sheet.replaceChildren(...pages.map(p=>p.img));size();sheet.scrollTo(0,0);if(direction)paperSound();
   const ahead=page+pages.length;
   setTimeout(async()=>{for(let i=ahead;i<=Math.min(limit,ahead+1)&&token===version&&activeFile;i++){try{await cachedPage(i)}catch{break}}},90);
   spoken=pages.map(p=>p.text).join(' ').trim();el('listen').disabled=!spoken;el('notice').textContent='';
   try{localStorage.setItem('cm:sepulto:'+kind,page)}catch{}
- }catch{if(token===version){el('notice').textContent='No se pudo mostrar la página. ';const retry=document.createElement('button');retry.textContent='Reintentar';retry.onclick=()=>show(page);el('notice').append(retry)}}
+ }catch{if(token===version){stopTurn();el('notice').textContent='No se pudo mostrar la página. ';const retry=document.createElement('button');retry.textContent='Reintentar';retry.onclick=()=>show(page);el('notice').append(retry)}}
 }
 
 let itemLinks=[];
@@ -1065,7 +1070,7 @@ function paperSound(){
 }
 soundButton.onclick=()=>{muted=!muted;soundIcon();try{localStorage.setItem('cm:leaf-muted',muted?'1':'0')}catch{}if(!muted){unlockPaper();audioCtx?.resume().then(paperSound).catch(()=>{})}};
 function stopTurn(){
- cancelAnimationFrame(turnFrame);overlay?.remove();overlay=null
+ cancelAnimationFrame(turnFrame);overlay?.remove();overlay=null;sheet.style.removeProperty("opacity")
 }
 function curl(direction){
  stopTurn();
@@ -1086,14 +1091,22 @@ function curl(direction){
  layer.setAttribute('aria-hidden','true');
  const ctx=layer.getContext('2d');ctx.scale(ratio,ratio);
  overlay=layer;work.append(layer);
- const start=performance.now();
- function draw(now){
-  if(overlay!==layer)return;
-  const t=Math.min(1,(now-start)/340);
-  if(t>=1){stopTurn();return}
-  const p=t*t*(3-2*t),lift=Math.sin(Math.PI*p),span=right-left;
-  const x=left+span*(1-p),bow=lift*Math.min(20,span*.055),fold=lift*Math.min(115,span*.32);
-  ctx.clearRect(0,0,w,h);ctx.save();
+ let progress=0,preview=null,dragging=false;
+ const active=()=>overlay===layer;
+ function draw(p){
+  if(!active())return;
+  const lift=Math.sin(Math.PI*p),span=right-left;
+   const x=left+span*(1-p),bow=lift*Math.min(20,span*.055),fold=lift*Math.min(115,span*.32);
+  ctx.clearRect(0,0,w,h);
+  if(dragging){
+   if(preview){
+    const widths=preview.map(im=>im.naturalWidth/im.naturalHeight);
+    const total=widths.reduce((a,b)=>a+b,0),ph=Math.min(h,w/total)*scale;
+    let pos=(w-total*ph)/2;
+    preview.forEach((im,i)=>{const pw=ph*widths[i];ctx.drawImage(im,pos,(h-ph)/2,pw,ph);pos+=pw})
+   }else{ctx.fillStyle='#142327';ctx.fillRect(left,top,span,height)}
+  }
+  ctx.save();
   if(direction>0){ctx.translate(w,0);ctx.scale(-1,1)}
   ctx.save();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(x+bow,top);ctx.quadraticCurveTo(x-bow,top+height*.52,x,top+height);ctx.lineTo(0,h);ctx.closePath();ctx.clip();
   if(direction>0){ctx.translate(w,0);ctx.scale(-1,1)}
@@ -1109,35 +1122,85 @@ function curl(direction){
    ['#998e7c','#eee6d7','#fffaf1','#d9d0bf','#978f83'].forEach((c,i)=>shade.addColorStop(i/4,c));
    ctx.shadowColor='#0006';ctx.shadowBlur=9;ctx.fillStyle=shade;ctx.fill()
   }
-  ctx.restore();turnFrame=requestAnimationFrame(draw)
+  ctx.restore()
  }
- draw(start)
+ function move(value){
+  if(!active())return;
+  progress=value;cancelAnimationFrame(turnFrame);
+  turnFrame=requestAnimationFrame(()=>draw(progress))
+ }
+ function reveal(target){
+  dragging=true;sheet.style.opacity='0';draw(0);
+  const ids=pair&&target<activeFile.count?[target,target+1]:[target];
+  Promise.all(ids.map(cachedPage)).then(pages=>{
+   if(!active()||!dragging)return;
+   preview=pages.map(p=>p.img);
+   if(works[kind].type==='manga')preview.reverse();
+   move(progress)
+  }).catch(()=>{})
+ }
+ function finish(end){
+  if(!active())return;
+  cancelAnimationFrame(turnFrame);
+  const from=progress,start=performance.now(),duration=130+Math.abs(end-from)*360;
+  function tick(now){
+   if(!active())return;
+   const t=Math.min(1,Math.max(0,(now-start)/duration));
+   if(t>=1){stopTurn();return}
+   draw(from+(end-from)*(1-(1-t)**2));
+   turnFrame=requestAnimationFrame(tick)
+  }
+  tick(start)
+ }
+ return {move,finish,active,reveal,release(){dragging=false;preview=null;sheet.style.removeProperty('opacity')}}
 }
 function turn(step){
  if(!activeFile||downloadBusy||el(step>0?'after':'before').disabled)return;
  unlockPaper();show(page+step*(pair?2:1),works[kind].type==='manga'?step:-step)
 }
+function cancelDrag(){
+ const drag=touch;touch=null;
+ if(drag?.leaf?.active())drag.leaf.finish(0)
+}
 sheet.addEventListener('touchstart',e=>{
- touch=null;
+ cancelDrag();
  if(!activeFile||downloadBusy||scale>1||e.touches.length!==1||e.target.closest('button,a,input'))return;
- const p=e.touches[0];touch={x:p.clientX,y:p.clientY,id:p.identifier}
+ stopTurn();
+ const p=e.touches[0];
+ touch={x:p.clientX,y:p.clientY,id:p.identifier,token:version,peak:0,width:sheet.clientWidth}
 },{passive:true});
-sheet.addEventListener('touchcancel',()=>touch=null);
+sheet.addEventListener('touchcancel',cancelDrag);
+function follow(e,p){
+ const d=touch;
+ if(!p||p.identifier!==d.id||scale>1||d.token!==version){cancelDrag();return}
+ const dx=p.clientX-d.x,dy=Math.abs(p.clientY-d.y);
+ if(!d.dir){
+  if(dy>12&&dy>Math.abs(dx)){cancelDrag();return}
+  if(Math.abs(dx)<7||Math.abs(dx)<dy*1.25)return;
+  d.dir=Math.sign(dx);d.step=works[kind].type==='manga'?d.dir:-d.dir;
+  if(el(d.step>0?'after':'before').disabled){cancelDrag();return}
+  d.target=Math.max(1,page+d.step*(pair?2:1));
+  try{d.leaf=curl(d.dir);d.leaf?.reveal(d.target)}catch{stopTurn();d.leaf=null}
+ }
+ if(e.cancelable)e.preventDefault();
+ d.distance=Math.max(0,dx*d.dir);d.peak=Math.max(d.peak,d.distance);
+ d.leaf?.move(Math.min(1,d.distance/d.width))
+}
 sheet.addEventListener('touchmove',e=>{
  if(!touch)return;
- if(e.touches.length!==1||scale>1){touch=null;return}
- const p=e.touches[0],dx=Math.abs(p.clientX-touch.x),dy=Math.abs(p.clientY-touch.y);
- if(dy>12&&dy>dx){touch=null;return}
- if(dx>10&&dx>dy*1.25&&e.cancelable)e.preventDefault()
+ if(e.touches.length!==1){cancelDrag();return}
+ follow(e,e.touches[0])
 },{passive:false});
 sheet.addEventListener('touchend',e=>{
- const start=touch;touch=null;
- if(!start||scale>1||e.touches.length)return;
- const p=e.changedTouches[0];if(!p||p.identifier!==start.id)return;
- const dx=p.clientX-start.x,dy=p.clientY-start.y;
- if(Math.abs(dx)<Math.min(58,Math.max(30,sheet.clientWidth*.1))||Math.abs(dx)<Math.abs(dy)*1.3)return;
- if(e.cancelable)e.preventDefault();
- turn((dx<0)!==(works[kind].type==='manga')?1:-1)
+ if(!touch)return;
+ if(e.touches.length){cancelDrag();return}
+ follow(e,e.changedTouches[0]);
+ const d=touch;touch=null;
+ if(!d?.dir)return;
+ if(d.distance<Math.min(100,Math.max(36,d.width*.19))||d.distance<d.peak*.6){
+  d.leaf?.finish(0);return
+ }
+ unlockPaper();show(d.target,d.dir,d.leaf)
 },{passive:false});
 document.addEventListener('keydown',e=>{if(work.hidden||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')el('after').click();if(e.key==='ArrowLeft')el('before').click();if(e.key==='Escape'&&!document.fullscreenElement)history.back()});
 el('librarySearch').oninput=e=>document.querySelectorAll('[data-entry]').forEach(s=>{const q=e.target.value.toLowerCase();for(const card of s.querySelectorAll('article'))card.hidden=!(s.querySelector('h2').textContent+' '+card.textContent).toLowerCase().includes(q);s.hidden=!s.querySelector('article:not([hidden])')});
