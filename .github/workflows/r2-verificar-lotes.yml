@@ -40,7 +40,7 @@ jobs:
           print('INDEX',len(games),len(known),'BYTES',sum(existing.values()))
           print('REMAINING',sum(k.startswith('entrada/') for k in existing),'ROMs',sum(k.startswith('roms/') for k in existing),'BACKUPS',sum(k.startswith('private/retro-recovery/') for k in existing))
           assert len(known)==len(games)==6267
-          assert not any(k.startswith('entrada/') for k in existing)
+          assert {k:v for k,v in existing.items() if k.startswith('entrada/')}=={'entrada/':0}
           assert all(g['key'] in existing for g in games)
           klax=next(g for g in games if g['title']=='Klax (Japón)' and g['core']=='segaMD')
           assert hashlib.sha256(s3.get_object(Bucket=bucket,Key=klax['key'])['Body'].read()).hexdigest()==klax['id']
