@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T13:15:30.921722+00:00",
+  "checkedAt": "2026-12-19T17:43:15.351554+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -64,8 +64,8 @@
     {
       "id": "luzu",
       "name": "Luzu TV",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCTHaNTsP7hsVgBxARZTuajw: The channel is not currently live"
     },
     {
       "id": "dw",
@@ -262,8 +262,8 @@
     {
       "id": "hiox-urbana",
       "name": "Urbana Play",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-futurock",
@@ -280,8 +280,8 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-convos",
@@ -298,8 +298,8 @@
     {
       "id": "hiox-radio-nacional",
       "name": "Radio Nacional AM 870",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-deportv",
