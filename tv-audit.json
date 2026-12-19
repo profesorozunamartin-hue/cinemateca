@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T17:43:15.351554+00:00",
+  "checkedAt": "2026-12-19T20:35:44.609141+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -364,14 +364,14 @@
     {
       "id": "hiox-abc-tv-paraguay",
       "name": "ABC TV (Paraguay)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCEklbFbPoMaV1ciEb-0mAxg: The channel is not currently live"
     },
     {
       "id": "hiox-teleamazonas",
       "name": "Teleamazonas (Ecuador)",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-vpitv",
