@@ -1,0 +1,66 @@
+name: R2 verificar lotes por contenido
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/r2-verificar-lotes.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - run: python -m pip install -q boto3 && 7z i >/dev/null
+      - name: Comparar con el catálogo sin modificar R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          python -u - <<'PY'
+          import os,re,json,hashlib,tempfile,subprocess,collections,shutil,zipfile,stat
+          from pathlib import Path
+          import boto3
+          from botocore.config import Config
+          endpoint=re.sub(r'\s+','',os.environ['R2_ENDPOINT']).rstrip('/')
+          endpoint=re.sub(r'/cinemateretro$','',endpoint)
+          if re.fullmatch(r'[a-fA-F0-9]{32}',endpoint): endpoint='https://'+endpoint+'.r2.cloudflarestorage.com'
+          elif not endpoint.startswith('https://'): endpoint='https://'+endpoint
+          if not re.fullmatch(r'https://[a-fA-F0-9]{32}(?:\.(?:eu|fedramp|us))?\.r2\.cloudflarestorage\.com',endpoint): raise SystemExit('Endpoint R2 no valido')
+          s3=boto3.client('s3',endpoint_url=endpoint,region_name='auto',config=Config(signature_version='s3v4',s3={'addressing_style':'path'}))
+          bucket='cinemateretro'
+          existing={}
+          for page in s3.get_paginator('list_objects_v2').paginate(Bucket=bucket):
+              existing.update({o['Key']:o['Size'] for o in page.get('Contents',[])})
+          
+          import tempfile,hashlib,collections,subprocess
+          games=json.loads(s3.get_object(Bucket=bucket,Key='catalog/games.json')['Body'].read())['games']
+          known={Path(g['key']).stem:existing[g['key']] for g in games if g['key'] in existing}
+          print('INDEX',len(games),len(known),'BYTES',sum(existing.values()))
+          groups=[('entrada/CineMATE_Juegos.zip',10),('MARIO DNS',2),('entrada/CineMATE-Juegos',3),('entrada/Super Nintendo',8)]
+          def scan(p,counts,depth=0):
+              if p.is_symlink(): raise ValueError('link')
+              if not p.is_file():return
+              size=p.stat().st_size
+              if depth and size<=536870912 and known.get(hashlib.file_digest(p.open('rb'),'sha256').hexdigest())==size:
+                  counts['verified']+=1
+                  return
+              if p.suffix.lower() in ('.zip','.7z','.rar') and depth<3:
+                  with tempfile.TemporaryDirectory() as d:
+                      subprocess.run(['7z','x','-y','-bd','-bso0','-o'+d,str(p)],check=True,env={'PATH':'/usr/bin:/bin'},stderr=subprocess.DEVNULL,timeout=600)
+                      for q in Path(d).rglob('*'):scan(q,counts,depth+1)
+              else:
+                  ext=p.suffix.lower()
+                  counts[ext if re.fullmatch(r'\.[a-z0-9]{1,8}',ext) else 'other']+=1
+          for label,n in groups:
+              parts=sorted(k for k in existing if re.fullmatch(re.escape(label)+r'\.part\d+\.rar',k))
+              assert [int(re.search(r'part(\d+)',k)[1]) for k in parts]==list(range(1,n+1))
+              with tempfile.TemporaryDirectory() as d:
+                  counts=collections.Counter()
+                  try:
+                      for k in parts:s3.download_file(bucket,k,str(Path(d)/Path(k).name))
+                      scan(Path(d)/Path(parts[0]).name,counts)
+                      print('AUDIT',label,sum(existing[k] for k in parts),dict(counts))
+                  except Exception as e:print('INCOMPLETE',label,type(e).__name__)
+          PY
