@@ -52,14 +52,32 @@ function reconcile(db,date){
  });
  return changed;
 }
+function assignCodes(db,input,count){
+ const used=new Set(db.rows.map(r=>r.code));
+ const manual=input.codes!==undefined;
+ if(manual&&(!Array.isArray(input.codes)||input.codes.length!==count))
+  fail('Ingresá una clave por cuenta. Se necesitan '+count+'.');
+ return Array.from({length:count},(_,i)=>{
+  let code;
+  if(manual){
+   code=input.codes[i];
+   if(typeof code!=='string'||code.length<8||code.length>80||code.trim()!==code||/[\x00-\x1f\x7f]/.test(code))
+    fail('Clave '+(i+1)+': usá entre 8 y 80 caracteres, sin espacios al principio ni al final.');
+   if(used.has(code))fail('La clave '+(i+1)+' está repetida o ya está en uso.');
+  }else{
+   do{code=randomCode()}while(used.has(code));
+  }
+  used.add(code);return code;
+ });
+}
 function apply(db,input,date){
  const {op}=input;
  if(op==='create'){
   const count=check(input.count,1,500),name=text(input.name);
-  const codes=new Set(db.rows.map(r=>r.code));
+  const codes=assignCodes(db,input,count);
   const added=[];
   for(let i=1;i<=count;i++){
-   let code;do{code=randomCode()}while(codes.has(code));codes.add(code);
+   const code=codes[i-1];
    const r={id:crypto.randomUUID(),name:text(count===1?name:name+' '+String(i).padStart(3,'0')),code,created:date,devices:check(input.devices,1,20),auto:input.auto===true,suspended:false,history:[]};
    lifetime(r,input,date,true);log(r,date,'Alta hasta '+r.until);added.push(r);
   }
@@ -76,6 +94,8 @@ function apply(db,input,date){
   if(input.confirm!==true)fail('Confirmá la eliminación.');
   db.rows=db.rows.filter(r=>!ids.has(r.id));return [];
  }
+ const replacements=op==='rotate'?new Map(input.ids.map((id,i)=>[id,i])):null;
+ const codes=replacements?assignCodes(db,input,rows.length):null;
  for(const r of rows){
   let detail;
   switch(op){
@@ -88,7 +108,7 @@ function apply(db,input,date){
     r.auto=input.enabled;detail=r.auto?'Renovación automática activada':'No renovar';break;
    case 'suspend':r.suspended=true;r.auto=false;detail='Suspendida, sin renovación automática';break;
    case 'resume':if(r.until<date)fail('Extendé las cuentas vencidas antes de reactivarlas.');r.suspended=false;detail='Reactivada';break;
-   case 'rotate':r.code=randomCode();detail='Código reemplazado';break;
+   case 'rotate':r.code=codes[replacements.get(r.id)];detail='Código reemplazado';break;
    default:fail('Acción desconocida.');
   }
   log(r,date,detail);

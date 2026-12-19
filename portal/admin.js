@@ -58,7 +58,9 @@ if(u.hostname==='archive.org'){if(m=u.pathname.match(/^\/(?:details|embed)\/([\w
 if(u.hostname==='mega.nz'&&/^\/(?:file|embed)\/[\w-]+$/.test(u.pathname)&&/^#[\w-]+$/.test(u.hash))return ['iframe','https://mega.nz'+u.pathname.replace('/file/','/embed/')+u.hash];
 if(['dropbox.com','www.dropbox.com'].includes(u.hostname)&&/^\/(?:s|scl\/fi)\//.test(u.pathname)){u.searchParams.delete('dl');u.searchParams.set('raw','1');return ['video',u.href]}
 }catch{}return null}
-$('login').onsubmit=e=>{e.preventDefault();run(async()=>{key=$('key').value.trim();const session=await api('list');
+$('login').onsubmit=e=>{e.preventDefault();run(async()=>{key=$('key').value.trim();
+ if($('loginRole').value==='dist'&&!key.startsWith('CM-D1-'))key='CM-D2-'+key;
+ const session=await api('list');
  if(session.role==='distributor'){
   distributorMode=true;
   $('key').value='';$('login').hidden=true;
@@ -206,7 +208,8 @@ function clearDistKey(){
 }
 function distributorAction(op){
  if(distributorMode||!key)return;
- if(op==='issue'&&!confirm('¿Generar una clave para el distribuidor? La anterior dejará de funcionar.'))return;
+ const manual=op==='issue'&&$('distMode').value==='manual'?$('distManual').value:undefined;
+ if(op==='issue'&&!confirm('¿Guardar la clave del distribuidor? La anterior dejará de funcionar.'))return;
  if(op==='revoke'&&!confirm('¿Revocar el acceso del distribuidor? Las cuentas se conservarán.'))return;
  run(async()=>{
   clearDistKey();
@@ -214,24 +217,32 @@ function distributorAction(op){
   $('distIssue').disabled=$('distRevoke').disabled=true;
   $('distState').textContent='Consultando…';
   try{
-   const r=await api('distributor',{op});
+   const r=await api('distributor',{op,manual});
    if(!distDialog.open)return;
    $('distState').textContent=r.active?'Perfil activo':'Sin clave activa';
-   $('distIssue').textContent=r.active?'Reemplazar clave':'Generar clave';
+   $('distIssue').textContent=r.active?'Reemplazar clave':'Guardar clave';
    $('distIssue').disabled=false;
    $('distRevoke').disabled=!r.active;
    if(r.token){
+    $('distManual').value='';
     $('distKey').value=r.token;
     $('distLabel').hidden=$('distCopy').hidden=false;
    }
-  }catch(e){$('distState').textContent=e.message}
+  }catch(e){$('distState').textContent=e.message;if(op!=='status')$('distIssue').disabled=$('distRevoke').disabled=false}
  });
 }
 $('distributor').onclick=()=>distributorAction('status');
 $('distIssue').onclick=()=>distributorAction('issue');
 $('distRevoke').onclick=()=>distributorAction('revoke');
 $('distClose').onclick=()=>distDialog.close();
-distDialog.onclose=clearDistKey;
+$('distMode').onchange=()=>{
+ clearDistKey();
+ $('distManualLabel').hidden=$('distMode').value!=='manual';
+ if(!$('distManualLabel').hidden)$('distManual').focus();
+};
+distDialog.onclose=()=>{
+ clearDistKey();$('distManual').value='';$('distMode').value='auto';$('distManualLabel').hidden=true;
+};
 $('distCopy').onclick=async()=>{
  $('distKey').select();
  try{await navigator.clipboard.writeText($('distKey').value);$('distState').textContent='Clave copiada.'}

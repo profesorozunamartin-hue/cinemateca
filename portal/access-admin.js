@@ -70,7 +70,7 @@ async function save(data){
   get('Status').textContent=(data.op==='list'?'':'Cambios guardados. ')+soon+' por vencer en los próximos 7 días · Limpieza '+(db.cleanup?'activada':'desactivada');
   if(db.issued.length){
    const ids=new Set(db.issued),issued=db.rows.filter(r=>ids.has(r.id));
-   modal('Códigos generados ('+issued.length+')','',null);
+   modal('Claves guardadas ('+issued.length+')','',null);
    body.append(el('p','Guardados en el panel. Todavía no habilitan el ingreso.'),btn('Exportar lote',()=>csv(issued)));
    for(const r of issued)code(r);
   }
@@ -101,10 +101,26 @@ function period(parent,create){
  p.onchange=()=>{until.parentNode.hidden=until.disabled=p.value!=='date';if(auto)auto.parentNode.hidden=p.value==='date'};
  p.onchange();return ()=>({period:p.value,until:until.value,auto:!!auto.checked&&p.value!=='date'});
 }
+function keyOptions(parent,multiple){
+ const mode=field(parent,multiple?'Claves':'Clave',{'auto':'Generar automáticamente','manual':'Escribir a mano'},'auto');
+ const label=el('label',multiple?'Una clave por renglón (8 a 80 caracteres cada una)':'Clave de la cuenta (8 a 80 caracteres)');
+ const entry=el(multiple?'textarea':'input');
+ entry.autocomplete='off';entry.spellcheck=false;entry.setAttribute('autocapitalize','none');
+ if(multiple){entry.rows=6;entry.style.width='100%'}
+ else{entry.minLength=8;entry.maxLength=80}
+ label.append(entry);parent.append(label);
+ mode.onchange=()=>{
+  label.hidden=entry.disabled=mode.value!=='manual';entry.required=!entry.disabled;
+  if(!entry.disabled)entry.focus();
+ };
+ mode.onchange();
+ return ()=>entry.disabled?{}:{codes:entry.value.replace(/\n+$/,'').split('\n')};
+}
 function create(batch){
- modal(batch?'Generar lote':'Nueva cuenta','Generar',()=>save({op:'create',name:name.value,count:batch?+count.value:1,devices:+devices.value,...duration()}));
+ modal(batch?'Generar lote':'Nueva cuenta','Guardar',()=>save({op:'create',...keys(),name:name.value,count:batch?+count.value:1,devices:+devices.value,...duration()}));
  const name=field(body,batch?'Nombre del lote (se numerará desde 001)':'Nombre o referencia','text','');name.maxLength=batch?76:80;
  const count=batch&&field(body,'Cantidad','number',10,1,500);
+ const keys=keyOptions(body,batch);
  const devices=field(body,'Dispositivos por cuenta','number',2,1,20);
  const duration=period(body,true);name.focus();
 }
@@ -119,11 +135,14 @@ function manage(rows){
   const h=el('details');h.append(el('summary','Historial de cambios'));
   for(const item of r.history)h.append(el('p',fmt(item.date)+' · '+item.detail));body.append(h);
  }
- const op=field(body,'Acción',{'':'Elegí una acción',extend:'Extender vigencia',suspend:'Suspender y detener renovación',resume:'Reactivar',auto:'Configurar renovación',devices:'Cambiar dispositivos',...(single?{rename:'Cambiar nombre'}:{}),rotate:'Reemplazar código',delete:'Eliminar definitivamente'},'');
+ const op=field(body,'Acción',{'':'Elegí una acción',extend:'Extender vigencia',suspend:'Suspender y detener renovación',resume:'Reactivar',auto:'Configurar renovación',devices:'Cambiar dispositivos',...(single?{rename:'Cambiar nombre'}:{}),rotate:'Reemplazar clave',delete:'Eliminar definitivamente'},'');
  const extra=el('div');body.append(extra);let values;
  op.onchange=()=>{
   extra.replaceChildren();values=()=>({});
-  if(op.value==='extend'){
+  if(op.value==='rotate'){
+   if(!single)extra.append(el('p','Orden de las claves: '+rows.map((r,i)=>(i+1)+'. '+r.name).join(' · ')));
+   values=keyOptions(extra,!single);
+  }else if(op.value==='extend'){
    extra.append(el('p','Se suma desde el vencimiento o desde hoy si ya venció. Una fecha exacta desactiva la renovación. Las suspendidas siguen suspendidas.'));
    values=period(extra,false);
   }else if(op.value==='auto'){
