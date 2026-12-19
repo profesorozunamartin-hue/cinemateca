@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 35
     steps:
       - run: python -m pip install -q boto3 && 7z i >/dev/null
-      - name: Separar auxiliares de títulos recuperables
+      - name: Incorporar Klax si la conversión SMD es válida y no existe en Mega Drive
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -68,12 +68,50 @@ jobs:
           key='private/retro-recovery/CineMATE_Juegos.zip-v1.zip'
           with zipfile.ZipFile(io.BytesIO(s3.get_object(Bucket=bucket,Key=key)['Body'].read())) as z:
               refs=json.loads(z.read('index.json'))
-              for name,h,k in refs:
-                  if k:continue
-                  b=z.read('files/'+h)
-                  assert hashlib.sha256(b).hexdigest()==h
-                  typ=next((s for s in ['klax','star fox','bios','game genie','genesis o','action replay','bomber','castlevania','super mario','x-band','gamegenie'] if s in name.lower()),'other')
-                  print('AUX',typ,len(b),'smd',b[512+128:512+130],b[512+8192+128:512+8192+130], 'SNES',b[0x81dc:0x81e0].hex())
-              for word in ['klax','star fox 2','bomber']:
-                  print('CAT',word,collections.Counter(g['core'] for g in games if word in g['title'].lower()))
+              [h]=[h for name,h,k in refs if not k and 'klax' in name.lower()]
+              raw=z.read('files/'+h)
+              assert hashlib.sha256(raw).hexdigest()==h and len(raw)==262656
+              data=bytearray()
+              for i in range(512,len(raw),16384):
+                  block=raw[i:i+16384]
+                  out=bytearray(16384)
+                  out[::2]=block[8192:]
+                  out[1::2]=block[:8192]
+                  data+=out
+              data=bytes(data)
+              pc=int.from_bytes(data[4:8],'big')
+              checksum=sum(int.from_bytes(data[i:i+2],'big') for i in range(512,len(data),2))&65535
+              print('KLAX',pc,'title',b'KLAX' in data[:512].upper(),'header',b'SEGA' in data[256:272],'checksum',checksum==int.from_bytes(data[398:400],'big'))
+              assert pc%2==0 and 0<pc<len(data) and b'KLAX' in data[:512].upper() and b'SEGA' in data[256:272]
+          digest=hashlib.sha256(data).hexdigest()
+          assert digest not in known
+          cat='catalog/games.json'
+          obj=s3.get_object(Bucket=bucket,Key=cat)
+          before=obj['Body'].read()
+          doc=json.loads(before)
+          assert doc['games']==games and len(games)==6266
+          assert not any(g['core']=='segaMD' and 'klax' in g['title'].lower() for g in games)
+          key='roms/segaMD/'+digest+'.bin'
+          def save(k,b,mime):
+              if k not in existing:s3.put_object(Bucket=bucket,Key=k,Body=b,ContentType=mime,IfNoneMatch='*')
+              assert s3.get_object(Bucket=bucket,Key=k)['Body'].read()==b
+          save('private/retro-recovery/catalog-6266.json',before,'application/json')
+          save(key,data,'application/octet-stream')
+          doc['games'].append(dict(id=digest,title='Klax (Japón)',filename='Klax (J).bin',core='segaMD',key=key,size=len(data)))
+          payload=json.dumps(doc,ensure_ascii=False).encode()
+          s3.put_object(Bucket=bucket,Key=cat,Body=payload,ContentType='application/json',IfMatch=obj['ETag'])
+          assert s3.get_object(Bucket=bucket,Key=cat)['Body'].read()==payload
+          print('IMPORT OK',len(doc['games']))
+          import urllib.request,time
+          for i in range(5):
+              url='https://cinemateca.pages.dev/api/retro?confirm='+str(time.time_ns())
+              live=json.load(urllib.request.urlopen(url,timeout=30))['games']
+              matches=[g for g in live if g['id']==digest]
+              if matches:
+                  assert matches[0]['url'].startswith('/api/retro?rom=')
+                  assert urllib.request.urlopen('https://cinemateca.pages.dev'+matches[0]['url'],timeout=30).read()==data
+                  print('LIVE',len(live),'Klax verified')
+                  break
+              time.sleep(10)
+          else:raise SystemExit('pending public verification')
           PY
