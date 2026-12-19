@@ -146,3 +146,30 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
  window.addEventListener('pageshow',()=>{lastHref=href();last=marker(history.state);pending=false});
  window.CineMATEBack={enter,leave};
 })();
+
+;(()=>{
+ const privateView=location.hash.match(/^#total=([A-Za-z0-9_-]{43})$/);
+ if(privateView&&location.pathname==='/')try{sessionStorage.setItem('cm-total',privateView[1])}catch{}
+ const mount=()=>{
+  for(const nav of document.querySelectorAll('.masthead .header-menu,.mobile-nav')){
+   if(nav.querySelector('a[href^="/biblioteca"]')){
+    if(nav.classList.contains('mobile-nav')){nav.classList.add('cm-with-library');nav.style.setProperty('--slots',nav.children.length)}
+    continue
+   }
+   const games=nav.querySelector('a[href="/juegos.html"]');
+   if(!games)continue;
+   const mobile=nav.classList.contains('mobile-nav');
+   const a=document.createElement('a');a.href='/biblioteca';a.className='cm-library-link';a.setAttribute('aria-label','Biblioteca');
+   if(mobile){
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span>Biblioteca</span>';
+   }else a.textContent='Biblioteca';
+   const anchor=games.closest('.genre-menu')||games;
+   anchor.after(a);
+   if(mobile){nav.classList.add("cm-with-library");nav.style.setProperty("--slots",nav.children.length)}
+  }
+ };
+ const css=document.createElement('style');
+ css.textContent='@media(max-width:600px) and (orientation:portrait){.cinema .mobile-nav.cm-with-library{grid-template-columns:repeat(var(--slots,7),minmax(0,1fr))!important}.cinema .mobile-nav.cm-with-library>a{flex:1 1 0!important;min-width:0!important;padding-inline:0!important;font-size:clamp(8px,2.4vw,11px)!important;letter-spacing:-.2px}.cinema .mobile-nav.cm-with-library>a span{font-size:inherit!important}.cinema .mobile-nav.cm-with-library .cm-library-link svg{width:22px;height:22px}.cinema .masthead:has(~ .mobile-nav) .header-menu>.cm-library-link{display:none!important}}';
+ document.head.append(css);
+ mount();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true})
+})();
