@@ -281,10 +281,15 @@ async function openDrive(entry,first,local){
  try{
  let raw;
  if(local)raw=await local.arrayBuffer();
- else if(file[6])raw=await volume(file[6]);
+ else if(Array.isArray(file[6])){
+ const chunks=[];
+ for(const tag of file[6]){if(token!==version)return;chunks.push(await volume(tag))}
+ raw=await new Blob(chunks).arrayBuffer();
+ }else if(file[6])raw=await volume(file[6]);
  else{
  if(!file[5]||rank(file)===100)throw Error();
- const r=await fetch(extended?'/api/lecturas':'/api/lectura',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(file.slice(2,3).concat(file[5]))});
+ let r;for(let attempt=0;attempt<2;attempt++){r=await fetch(extended?'/api/lecturas':'/api/lectura',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(file.slice(2,3).concat(file[5]))});
+ if(r.ok||![424,502,503,504].includes(r.status))break;}
  if(!r.ok)throw Error();
  raw=await r.arrayBuffer();
  }
@@ -390,7 +395,7 @@ function installIndex(data){
  return
  }
  visible=all.filter(row=>(!cat.value||row.category===cat.value)&&(!dir.value||row.dir===dir.value)&&words.every(w=>row.query.includes(w)));
- el('cmcount').textContent=visible.length.toLocaleString('es-AR')+' resultados';
+ el('cmcount').textContent=visible.length.toLocaleString('es-AR')+(visible.length===1?' resultado':' resultados');
  let current,grid;
  for(const row of visible.slice(0,limit)){
  if(current!==row.dir){
