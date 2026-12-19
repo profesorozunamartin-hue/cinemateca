@@ -148,8 +148,6 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
 })();
 
 ;(()=>{
- const privateView=location.hash.match(/^#total=([A-Za-z0-9_-]{43})$/);
- if(privateView&&location.pathname==='/')try{sessionStorage.setItem('cm-total',privateView[1])}catch{}
  const mount=()=>{
   for(const nav of document.querySelectorAll('.masthead .header-menu,.mobile-nav')){
    if(nav.querySelector('a[href^="/biblioteca"]')){
@@ -164,12 +162,37 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
     a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span>Biblioteca</span>';
    }else a.textContent='Biblioteca';
    const anchor=games.closest('.genre-menu')||games;
-   anchor.after(a);
+   anchor.before(a);
    if(mobile){nav.classList.add("cm-with-library");nav.style.setProperty("--slots",nav.children.length)}
   }
  };
  const css=document.createElement('style');
- css.textContent='@media(max-width:600px) and (orientation:portrait){.cinema .mobile-nav.cm-with-library{grid-template-columns:repeat(var(--slots,7),minmax(0,1fr))!important}.cinema .mobile-nav.cm-with-library>a{flex:1 1 0!important;min-width:0!important;padding-inline:0!important;font-size:clamp(8px,2.4vw,11px)!important;letter-spacing:-.2px}.cinema .mobile-nav.cm-with-library>a span{font-size:inherit!important}.cinema .mobile-nav.cm-with-library .cm-library-link svg{width:22px;height:22px}.cinema .masthead:has(~ .mobile-nav) .header-menu>.cm-library-link{display:none!important}}';
+ css.textContent='.cinema .masthead{position:sticky;top:0}.cm-book-popup{position:fixed;z-index:99999;left:4vw;right:4vw;background:#112127;border:1px solid #476064;border-radius:14px;padding:8px}.cm-book-popup a{display:block;padding:13px;color:#fff}.cm-library-menu [hidden],.cm-book-popup[hidden]{display:none!important}@media(max-width:600px) and (orientation:portrait){.cinema .mobile-nav.cm-with-library{grid-template-columns:repeat(var(--slots,7),minmax(0,1fr))!important}.cinema .mobile-nav.cm-with-library>a{flex:1 1 0!important;min-width:0!important;padding-inline:0!important;font-size:clamp(8px,2.4vw,11px)!important;letter-spacing:-.2px}.cinema .mobile-nav.cm-with-library>a span{font-size:inherit!important}.cinema .mobile-nav.cm-with-library .cm-library-link svg{width:22px;height:22px}.cinema .masthead:has(~ .mobile-nav) .header-menu>.cm-library-link{display:none!important}}';
  document.head.append(css);
- mount();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true})
+ function init(){
+ mount();
+ const links=['Libros','Cómics','Mangas','Revistas'].map((label,i)=>'<a class="genre-choice" href="/biblioteca?grupo='+['libros','comics','mangas','revistas'][i]+'">'+label+'</a>').join('');
+ for(const a of document.querySelectorAll('.header-menu a[href^="/biblioteca"],.mobile-nav a[href^="/biblioteca"]')){
+ const mobile=!!a.closest('.mobile-nav'),panel=document.createElement('div');
+ let trigger=a,box=a;
+ panel.hidden=true;
+ panel.id=mobile?'cmBooksMobile':'cmBooks';
+ panel.innerHTML=(mobile?'<a href="/biblioteca">Biblioteca</a>':'')+links;
+ if(mobile){panel.className='cm-book-popup';document.body.append(panel)}
+ else{
+ box=document.createElement('div');box.className='genre-menu cm-movie-menu collection-menu cm-library-menu';
+ a.before(box);trigger=document.createElement('button');trigger.type='button';trigger.className='header-link';
+ trigger.setAttribute('aria-label','Categorías de Biblioteca');
+ trigger.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ panel.className='genre-menu-panel collection-menu-panel';box.append(a,trigger,panel);
+ }
+ trigger.setAttribute('aria-controls',panel.id);
+ function show(on){panel.hidden=!on;trigger.setAttribute('aria-expanded',String(on));if(mobile&&on)panel.style.bottom=(innerHeight-a.closest('nav').getBoundingClientRect().top+6)+'px'}
+ show(false);
+ trigger.addEventListener('click',e=>{e.preventDefault();show(panel.hidden)});
+ document.addEventListener('click',e=>{if(!box.contains(e.target))show(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){show(false);trigger.focus()}});
+ }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
