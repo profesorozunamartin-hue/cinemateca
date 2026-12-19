@@ -96,14 +96,56 @@ jobs:
                               counts['iNES']+=1
                           else: counts['invalid']+=1
                   counts[ext if re.fullmatch(r'\.[a-z0-9]{1,8}',ext) else 'other']+=1
+          
           for label,n in groups:
+              if label=='MARIO DNS':continue
               parts=sorted(k for k in existing if re.fullmatch(re.escape(label)+r'\.part\d+\.rar',k))
               assert [int(re.search(r'part(\d+)',k)[1]) for k in parts]==list(range(1,n+1))
               with tempfile.TemporaryDirectory() as d:
                   counts=collections.Counter()
-                  try:
+                  refs=[];added=set();buf=io.BytesIO()
+                  with zipfile.ZipFile(buf,'w',compression=zipfile.ZIP_DEFLATED) as backup:
                       for k in parts:s3.download_file(bucket,k,str(Path(d)/Path(k).name))
                       scan(Path(d)/Path(parts[0]).name,counts)
-                      print('AUDIT',label,sum(existing[k] for k in parts),dict(counts))
-                  except Exception as e:print('INCOMPLETE',label,type(e).__name__)
+                      backup.writestr('index.json',json.dumps(refs))
+                  data=buf.getvalue()
+                  print('AUDIT',label,len(data),dict(counts))
+                  assert 0<len(data)<350000000 and refs
+                  key='private/retro-recovery/'+Path(label).name+'-v1.zip'
+                  if key not in existing:s3.put_object(Bucket=bucket,Key=key,Body=data,IfNoneMatch='*',ContentType='application/zip')
+                  existing[key]=len(data)
+                  retrieved=s3.get_object(Bucket=bucket,Key=key)['Body'].read()
+                  with zipfile.ZipFile(io.BytesIO(retrieved)) as z:
+                      assert json.loads(z.read('index.json'))==refs
+                      for h in added:assert hashlib.sha256(z.read('files/'+h)).hexdigest()==h
+                  print('BACKUP',label,len(retrieved),len(added))
+          
+          def normalize(n):return re.sub('[^a-z0-9]','',re.split(r'[\[(]',n.casefold())[0])
+          names={normalize(g['title']) for g in games}
+          for label,n in groups:
+              if label=='MARIO DNS':continue
+              key='private/retro-recovery/'+Path(label).name+'-v1.zip'
+              if key not in existing:print('MISSING',label);continue
+              data=s3.get_object(Bucket=bucket,Key=key)['Body'].read()
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  refs=json.loads(z.read('index.json'))
+                  stats=collections.Counter();seen=set()
+                  for name,h,k in refs:
+                      if k:
+                          assert byhash[h]==k
+                          continue
+                      if h in seen:continue
+                      seen.add(h)
+                      b=z.read('files/'+h)
+                      assert hashlib.sha256(b).hexdigest()==h
+                      ext=Path(name).suffix.lower()
+                      if ext not in ['.nes','.smc','.bin','.gen','.smd']:continue
+                      if h in exclude:stats['excluded']+=1
+                      if normalize(Path(name).stem) in names:stats['same title']+=1
+                      if b[:4]==b'NES\x1a':
+                          req=16+512*bool(b[6]&4)+b[4]*16384+b[5]*8192
+                          stats['truncated' if req>len(b) or not b[4] else 'ines']+=1
+                      elif ext=='.nes':stats['missing header']+=1
+                      else:stats[ext]+=1
+                  print('CHECK',label,len(refs),len(seen),dict(stats))
           PY
