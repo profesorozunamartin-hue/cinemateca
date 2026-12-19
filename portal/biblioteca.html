@@ -175,9 +175,9 @@ function insertTestTitles(list){
  });
 }
 
-let fullKey,chunkID,chunkPromise,activeFile,request,selectedSet=[];
+let extended=false,fullKey,chunkID,chunkPromise,activeFile,request,selectedSet=[];
 async function volume(name){
- const r=await fetch('/lecturas/fondo/'+name+'.bin');if(!r.ok)throw Error();
+ const r=await fetch((extended?'/lecturas/ampliada/':'/lecturas/fondo/')+name+'.bin');if(!r.ok)throw Error();
  const b=new Uint8Array(await r.arrayBuffer());
  return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(name)},fullKey,b.slice(12));
 }
@@ -281,9 +281,10 @@ async function openDrive(entry,first,local){
  try{
  let raw;
  if(local)raw=await local.arrayBuffer();
+ else if(file[6])raw=await volume(file[6]);
  else{
  if(!file[5]||rank(file)===100)throw Error();
- const r=await fetch('/api/lectura',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(file.slice(2,3).concat(file[5]))});
+ const r=await fetch(extended?'/api/lecturas':'/api/lectura',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(file.slice(2,3).concat(file[5]))});
  if(!r.ok)throw Error();
  raw=await r.arrayBuffer();
  }
@@ -307,7 +308,7 @@ function installIndex(data){
  const group=new Map(),paths=new Map(),types=new Set();
  for(const file of data){
  const [dir,title,id,bytes,category]=file;
- const label=nice(title),key=dir+'\n'+title.slice(0,title.lastIndexOf('.')).toLowerCase();
+ const label=nice(title),key=category+'|'+dir+'\n'+title.slice(0,title.lastIndexOf('.')).toLowerCase();
  let row=group.get(key);
  if(!row){
  row={dir,label,category,query:clean(dir+' '+label+' '+category),files:[]};
@@ -315,7 +316,7 @@ function installIndex(data){
  }
  row.files.push(file)
  }
- const all=[...group.values()];
+ const all=[...group.values()].sort((a,b)=>numeric.compare(a.dir,b.dir)||numeric.compare(a.label,b.label));
  const aliases=['1ZXCJdalr9u0Vgh2HKm1zfRAfOpQJ2c1B','1mP1ZNzbC8u4llfXtepWrTj6qpmHAaxdM','1NADk8GEDbsmmPb0IReOX2Q_T64NeIKUu','1ujLY0NNDKYLWFSjAFk_nCAjKpdxXGfGD','1nFgyAeNc-g59JDoy18naF4zNSab68UFG','1z8lHm9AKb2SAgiUFTIbvCidMbp6JyT5E'];
  const mangas=home.querySelectorAll('.films')[2];
  const byName=new Map();
@@ -367,13 +368,13 @@ function installIndex(data){
  function update(){
  const j=+select.value,f=row.files[j],id=row.ids[j];
  link.dataset.open=btn.dataset.open=id;link.href='#'+id;
- const easy=!works[id].file||f[5]&&rank(f)<100;
- btn.textContent=easy?'Leer':'Opciones';
+ const easy=f[6]||!works[id].file||f[5]&&rank(f)<100;
+ btn.textContent=easy?'Leer':'Abrir en Drive'; if(!easy){link.href=driveURL(f);link.target='_blank';link.rel='noopener noreferrer';delete link.dataset.open;delete btn.dataset.open;btn.onclick=()=>link.click()}else{link.removeAttribute('target');btn.onclick=null}
  if(select.hidden)card.querySelector('p').textContent+=' · '+ext(f[1]).toUpperCase();
  link.querySelector('img')?.remove();
  if(works[id].index!=null||works[id].manga!=null){
  const source=home.querySelector('a[data-open="'+id+'"] img');if(source?.src)link.append(source.cloneNode())
- }else if(f[5]&&ext(f[1])==='pdf'){
+ }else if(!f[6]&&f[5]&&ext(f[1])==='pdf'){
  const img=new Image();img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src='https://drive.google.com/thumbnail?id='+f[2]+'&sz=w360';link.append(img)
  }
  }
@@ -412,18 +413,19 @@ function installIndex(data){
 
 async function prepare(){
  const fragment=location.hash.slice(1);
- let token=fragment.startsWith('vista=')||fragment.startsWith('fondo=')?fragment.slice(6):'';
- if(!token)try{token=sessionStorage.getItem('cm-fondo')||sessionStorage.getItem('cm-muestra-v1')}catch{}
+ extended=fragment.startsWith('total=')||(!/^(vista|fondo)=/.test(fragment)&&!!sessionStorage.getItem('cm-total'));
+ let token=fragment.startsWith('total=')||fragment.startsWith('vista=')||fragment.startsWith('fondo=')?fragment.slice(6):'';
+ if(!token)try{token=sessionStorage.getItem('cm-total')||sessionStorage.getItem('cm-fondo')||sessionStorage.getItem('cm-muestra-v1')}catch{}
  if(token){
  const loading=document.createElement('p');loading.role='status';loading.textContent='Abriendo biblioteca…';catalog.prepend(loading);
  try{
  let collection;
- if(fragment.startsWith('fondo=')||!fragment.startsWith('vista=')&&sessionStorage.getItem('cm-fondo')===token){
+ if(extended||fragment.startsWith('fondo=')||!fragment.startsWith('vista=')&&sessionStorage.getItem('cm-fondo')===token){
  fullKey=await crypto.subtle.importKey('raw',decode64(token),'AES-GCM',false,['decrypt']);
  const packed=await volume('colecciones');
  const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
  collection=await new Response(stream).json();
- try{sessionStorage.setItem('cm-fondo',token)}catch{}
+ try{sessionStorage.setItem(extended?'cm-total':'cm-fondo',token)}catch{}
  token=collection.sample;
  }
  personalKey=await crypto.subtle.importKey('raw',decode64(token),'AES-GCM',false,['decrypt']);
