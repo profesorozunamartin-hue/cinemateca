@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T20:35:44.609141+00:00",
+  "checkedAt": "2026-12-19T23:36:59.938584+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -190,8 +190,8 @@
     {
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-senado",
@@ -358,8 +358,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-abc-tv-paraguay",
