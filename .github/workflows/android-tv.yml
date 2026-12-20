@@ -1,4 +1,4 @@
-name: Build CineMATE Android TV beta
+name: Build CineMATE Android TV
 on:
   workflow_dispatch:
   push:
@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Verify TV remote navigation
+        run: node android-tv/tests/remote.test.cjs
       - name: Install Android build tools
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
@@ -75,12 +77,12 @@ jobs:
           path: |
             build-tv/CineMATE-TV-beta.apk
             build-tv/CineMATE-TV-beta.apk.sha256
-      - name: Publish first installation beta
+      - name: Publish installation beta
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view tv-v0.1.0-beta >/dev/null 2>&1; then
+          if gh release view tv-v0.2.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create tv-v0.1.0-beta build-tv/CineMATE-TV-beta.apk build-tv/CineMATE-TV-beta.apk.sha256 --prerelease --title "CineMATE TV 0.1.0 beta" --notes "First Android TV test build. Online catalog and channel updates do not require reinstalling. Native-player compatibility has not yet been validated on a physical TV. Test signature if production signing secrets are not configured." --target "$GITHUB_SHA"
+            gh release create tv-v0.2.0-beta build-tv/CineMATE-TV-beta.apk build-tv/CineMATE-TV-beta.apk.sha256 --prerelease --title "CineMATE TV 0.2.0 beta" --notes "Complete CineMATE catalog and existing sign-in, with Android TV / Google TV remote navigation. Online catalog and channel updates do not require reinstalling. Physical-TV compatibility still requires testing. If the previous beta was signed with a different test key, Android requires uninstalling that beta before installation." --target "$GITHUB_SHA"
           fi
