@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><meta name="robots" content="noindex,nofollow"><title>Ingresar · CineMATE</title><link rel="icon" href="/mate-transparent-icon.webp"><link rel="stylesheet" href="/ingreso.css?v=2"><script src="/intro.js?v=entrada-1" defer></script><script src="/ingreso.js?v=2" defer></script></head>
+<body class="cm-entry"><main class="entry-main">
+<h1 class="entry-brand" aria-label="CineMATE">Cine<b>MATE</b></h1>
+<div class="entry-stage">
+<img class="entry-mate" src="/mate-transparent-hd.webp" alt="Mate original de CineMATE con cinta cinematográfica dorada" width="1254" height="1254">
+<div class="entry-fade" aria-hidden="true"></div>
+<form id="entryForm" class="entry-form" aria-label="Ingreso a CineMATE">
+<label class="entry-label"><span class="sr-only">Usuario</span><input name="login" type="text" placeholder="Usuario" autocomplete="username" required maxlength="254" autocapitalize="none" spellcheck="false"></label>
+<label class="entry-label"><span class="sr-only">Contraseña</span><input name="password" type="password" placeholder="Contraseña" autocomplete="current-password" required maxlength="128"></label>
+<label class="entry-remember"><input name="remember" type="checkbox"><span>Recordar este dispositivo</span></label>
+<button class="entry-submit" type="submit">Ingresar</button>
+</form>
+</div>
+<p id="entryStatus" class="entry-status" role="status" aria-live="polite"></p>
+<button id="entryRecover" type="button" class="entry-link">¿Olvidaste tu contraseña?</button>
+<section id="recoveryPanel" class="entry-recovery" hidden aria-labelledby="recoveryTitle"><h2 id="recoveryTitle">Recuperar contraseña</h2><form id="recoveryForm"><label>Usuario o correo electrónico<input name="login" autocomplete="username" required maxlength="254"></label><button class="entry-submit" type="submit">Enviar enlace</button></form><form id="resetForm" hidden><label>Nueva contraseña<input type="password" name="password" autocomplete="new-password" required minlength="10" maxlength="128"></label><label>Repetir contraseña<input type="password" name="confirm" autocomplete="new-password" required minlength="10" maxlength="128"></label><button class="entry-submit" type="submit">Guardar contraseña</button></form><button id="recoveryBack" class="entry-link" type="button">Volver al ingreso</button><p id="recoveryStatus" role="status" aria-live="polite"></p></section>
+</main></body></html>

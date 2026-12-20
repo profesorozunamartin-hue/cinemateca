@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id),form=$('movieForm');let key='',movies=[],editing='',busy=false,posterData='',posterPending=false,posterEpoch=0;
 function status(t){$('message').textContent=t}
-async function api(action,data={}){const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,key,...data}),cache:'no-store'});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'Error de conexión');return j}
+async function api(action,data={}){const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,key,...data}),cache:'no-store'});let j;try{j=await r.json()}catch{throw Error('El servicio no respondió correctamente. Volvé a intentar.')}if(!r.ok||!j.ok)throw Error(j.error||'Error de conexión');return j}
 function node(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n}
 async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){status(e.message)}finally{busy=false}}
 let coverSupported=false,pending=[],catalogTab='pending',currentPending=null,tmdbAutomation={},editorEpoch=0;

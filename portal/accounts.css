@@ -256,3 +256,6 @@
 .cinema .cm-login-dialog .cm-notice.cm-error{background:#8b30301c;border:1px solid #a653534f;border-radius:8px;padding:10px}
 @media(max-width:600px){.cinema .cm-login-dialog .cm-page[data-page=login]{padding:23px 22px 24px}.cinema .cm-login-dialog .cm-brand-name{font-size:30px}.cinema .cm-login-dialog .cm-page-heading h2{font-size:25px}}
 @media(max-height:530px){.cinema .cm-login-dialog .cm-page[data-page=login]{padding-top:20px}.cinema .cm-login-dialog .cm-brand img{width:41px;height:46px}}
+
+/* Never expose a guest sign-in button inside the protected preview. */
+.cinema .cm-header-profile[hidden],.cinema .mobile-nav .cm-mobile-account[hidden]{display:none!important}

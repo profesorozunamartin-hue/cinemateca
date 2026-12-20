@@ -1,14 +1,15 @@
-import {useDevice,forgetDevice} from './_devices.js';
+import {useDevice,forgetDevice,hasDevice} from './_devices.js';
 import {transaction} from './_access.js';
 const error=(message,status=403)=>{throw Object.assign(new Error(message),{status})};
 const normalize=value=>String(value||'').trim().toLowerCase();
 const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),b=>b.toString(16).padStart(2,'0')).join('');
 const matches=(r,v)=>v&&(r.username===v||r.email===v);
 function ensureActive(r,date){
+ if(r.accountDisabled)error('La cuenta no está habilitada.');
  if(r.suspended)error('Tu suscripción está suspendida.');
  if(r.until<date)error('Tu suscripción venció. Solicitá la renovación.');
 }
-async function checkSession(env,user,token,previous,activation){
+async function checkSession(env,user,token,previous,activation,requireSubscription=false){
  if(!user?.id||!token)error('Sesión inválida.',401);
  let row;
  for(let attempt=0;attempt<5;attempt++){
@@ -28,12 +29,68 @@ async function checkSession(env,user,token,previous,activation){
    break;
   }catch(e){if(e.status!==409||attempt===4)throw e}
  }
- if(!row)return;
+ if(!row){if(requireSubscription)error('Solicitá una suscripción activa al administrador o distribuidor.');return;}
  const connected=await useDevice(env,row,token,previous);
  return {until:row.until,devices:row.devices,auto:row.auto,connected};
 }
-export async function accountRequest(env,b,send){
+// Signed page grants still have to reflect the current subscription and device generation.
+export async function entryGrantState(env,userId,token){
+ const row=await transaction(env,(db,date)=>{
+  if(db.retired?.includes(userId))error('Esta suscripción fue dada de baja.');
+  const r=db.rows.find(row=>row.userId===userId);
+  if(!r)error('Solicitá una suscripción activa al administrador o distribuidor.');
+  ensureActive(r,date);
+  return {result:r};
+ });
+ if(!await hasDevice(env,row,token))error('Volvé a iniciar sesión.',401);
+ return {id:row.id,generation:row.generation||''};
+}
+// Keep one hashed recovery reference per subscription. This also supports the
+// currently deployed Apps Script, which may not yet return resetUserId.
+async function rememberRecovery(env,b){
+ if(!/^[a-f0-9]{64}$/.test(b.fresh||''))return;
+ const tag=await digest('recovery:'+b.fresh);
+ for(let i=0;i<5;i++){
+  try{return await transaction(env,db=>{
+   const row=b.action==='adminReset'?db.rows.find(r=>r.userId===b.id):db.rows.find(r=>r.userId&&matches(r,normalize(b.login)));
+   if(!row)return {};
+   row.recovery={tag,until:Date.now()+24*60*60000};
+   return {write:true};
+  })}catch(e){if(e.status!==409||i===4)throw e}
+ }
+}
+async function invalidateDevices(env,userId,disabled,token){
+ const tag=token&&/^[a-f0-9]{64}$/.test(token)?await digest('recovery:'+token):null;
+ for(let i=0;i<5;i++){
+  try{return await transaction(env,db=>{
+   const r=userId?db.rows.find(row=>row.userId===userId):db.rows.find(row=>tag&&row.recovery?.tag===tag&&row.recovery.until>Date.now());
+   if(!r)return {};
+   r.generation=crypto.randomUUID();
+   delete r.recovery;
+   if(disabled!==undefined)r.accountDisabled=disabled;
+   return {write:'admin'};
+  })}catch(e){if(e.status!==409||i===4)throw e}
+ }
+}
+export async function accountRequest(env,b,send,{requireSubscription=false}={}){
  const a=b.action;
+ if(a==='recover'||a==='adminReset'){
+  const result=await send(b);
+  if(result.ok){
+   try{await rememberRecovery(env,b)}catch{/* The mail service remains authoritative, even when R2 is temporarily unavailable. */}
+  }
+  return result;
+ }
+ if(a==='reset'||a==='adminState'){
+  const result=await send(b);
+  if(result.ok){
+   const id=a==='reset'?result.resetUserId:b.id;
+   try{await invalidateDevices(env,id,a==='adminState'?b.enabled!==true:undefined,a==='reset'?b.token:undefined)}
+   catch{result.warning='El cambio se guardó; si quedan dispositivos anteriores, el administrador puede liberarlos desde Cuentas.'}
+   delete result.resetUserId;
+  }
+  return result;
+ }
  if(!['salt','login','register','adminCreate','me','library','save','select','logout'].includes(a))return send(b);
  if(a==='logout'){
   const me=b.session&&await send({action:'me',client:b.client,secret:b.secret,session:b.session}).catch(()=>null);
@@ -50,7 +107,7 @@ export async function accountRequest(env,b,send){
   if(!b.session)error('Ingresá a tu cuenta.',401);
   const me=await send({action:'me',session:b.session,secret:b.secret,client:b.client});
   if(!me.ok||!me.user)error('Volvé a iniciar sesión.',401);
-  await checkSession(env,me.user,b.session);
+  await checkSession(env,me.user,b.session,undefined,undefined,requireSubscription);
   return send(b);
  }
  if(a==='register'||a==='adminCreate'){
@@ -89,7 +146,8 @@ export async function accountRequest(env,b,send){
   const signingIn=a==='login'||a==='register';
   if(signingIn&&result.session!==b.fresh)error('No se pudo confirmar el ingreso.',503);
   try{
-   result.user.subscription=await checkSession(env,result.user,signingIn?b.fresh:b.session,signingIn?b.session:undefined,activation);
+   result.user.subscription=await checkSession(env,result.user,signingIn?b.fresh:b.session,signingIn?b.session:undefined,activation,requireSubscription);
+   if(signingIn&&b.session&&b.session!==b.fresh)await send({action:'logout',session:b.session,client:b.client,secret:b.secret}).catch(()=>{});
   }catch(e){
    if(signingIn)await send({action:'logout',session:b.fresh,client:b.client,secret:b.secret}).catch(()=>{});
    throw e;

@@ -15,7 +15,7 @@ async function proof(password,salt){
 }
 async function api(action,data={}){
  const r=await fetch('/api/accounts',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action,...data})});
- const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'No se pudo completar la operación.');return j;
+ let j;try{j=await r.json()}catch{throw Error('El servicio no respondió correctamente. Volvé a intentar.')}if(!r.ok||!j.ok)throw Error(j.error||'No se pudo completar la operación.');return j;
 }
 function current(){return typeof detailMovie==='undefined'?null:detailMovie}
 function catalogue(){return typeof movies==='undefined'?[]:movies}
@@ -90,11 +90,10 @@ async function setSaved(id,saved){
 }
 function refreshButtons(){
  renderProfile();
- const label=user?'Mis pelis':'Ingresar';
- mobileAccount.replaceChildren(libraryIcon(user?'saved':'account'),node('span',label));
- mobileAccount.setAttribute('aria-label',user?'Abrir Mis pelis':'Iniciar sesión');
- if(mobileAccount.tagName==='A')mobileAccount.href=user?'#mis-pelis':'#ingresar';
- mobileAccount.hidden=false;
+ mobileAccount.hidden=!user;
+ mobileAccount.replaceChildren(libraryIcon('saved'),node('span','Mis pelis'));
+ mobileAccount.setAttribute('aria-label','Abrir Mis pelis');
+ if(mobileAccount.tagName==='A')mobileAccount.href='#mis-pelis';
  const m=current(),saved=m&&library.some(x=>String(x.id)===String(m.id)&&x.saved);
  hidden(saveButton,!m||!ready);saveButton.textContent=saved?'✓ Guardada en Mis pelis':'+ Guardar en Mis pelis';saveButton.setAttribute('aria-pressed',String(!!saved));
  const syncing=!!m&&pendingSaves.has(String(m.id));saveButton.disabled=syncing;saveButton.setAttribute('aria-busy',String(syncing));saveButton.title=syncing?'Sincronizando con tu cuenta':'';
@@ -170,17 +169,10 @@ function link(text,fn){body.append(button(text,fn,'cm-link'))}
 function form(){const f=node('form');f.className='cm-form';body.append(f);return f}
 function validatePassword(a,b){if(a!==b)throw Error('Las contraseñas no coinciden.');if(a.length<10||a.length>128)throw Error('Elegí una contraseña de entre 10 y 128 caracteres.')}
 function login(){
- open('login');description('Ingresá para guardar tus películas favoritas.');
- const f=form();field(f,'Correo electrónico o usuario','login','text',{autocomplete:'username'});passwordToggle(field(f,'Contraseña','password','password',{autocomplete:'current-password',max:128}));
- submit(f,'Ingresar',async(d,g)=>{const identifier=String(d.get('login')).trim(),s=await api('salt',{login:identifier});const v=await api('login',{login:identifier,proof:await proof(String(d.get('password')),s.salt)});user=v.user;resetLibrary();try{const owner=user;await queueLibrary(owner,async()=>{const r=await api('library');if(user===owner)acceptLibrary(r.library)})}catch{}refreshButtons();if(g===generation)goCatalogue()});
- link('¿Olvidaste tu contraseña?',recover);const c=node('div',undefined,'cm-create-account');c.append(node('p','¿No tenés cuenta?'),button('Registrarme gratis',register,'cm-secondary'));body.append(c);
+ const next=location.pathname+location.search;
+ location.assign('/ingreso.html?next='+encodeURIComponent(next));
 }
-function register(){
- open('register');
- const f=form();field(f,'Nombre','name','text',{max:80,autocomplete:'given-name'});field(f,'Correo electrónico','email','email',{autocomplete:'email'});const pw=field(f,'Contraseña','password','password',{min:10,max:128,autocomplete:'new-password'});passwordToggle(pw);f.append(node('small','Al menos 10 caracteres.','cm-hint'));
- submit(f,'Crear cuenta',async(d,g)=>{const password=String(d.get('password'));validatePassword(password,password);const salt=randomSalt();const result=await api('register',{name:d.get('name'),email:d.get('email'),salt,proof:await proof(password,salt)});if(!result.user)throw Error('El registro todavía no está actualizado. Volvé a intentar más tarde.');user=result.user;resetLibrary();refreshButtons();if(g===generation)myLibrary()});
- link('Ya tengo cuenta',login);link('Privacidad',privacy);
-}
+function register(){login()}
 function recover(){
  open('recover');description('Ingresá tu correo electrónico o usuario. Si existe una cuenta, recibirás un enlace de acceso o recuperación.');
  const f=form();field(f,'Correo electrónico o usuario','login','text',{autocomplete:'username'});submit(f,'Enviar enlace',async(d,g)=>{await api('recover',{login:d.get('login')});if(g!==generation)return;show('recover');description('Si la cuenta existe, recibirás un correo. Revisá también la carpeta de correo no deseado.');link('Volver al inicio de sesión',login)});link('Volver',login);
@@ -191,7 +183,7 @@ function reset(token){
 async function verify(token){
  open('verify');status('Verificando…');const g=generation;try{await api('verify',{token});if(g!==generation)return;login();status('Tu cuenta está verificada. Ya podés ingresar.')}catch(e){if(g===generation){status(e.message,true);link('Solicitar un nuevo enlace',recover)}}
 }
-function privacy(){open('privacy');description('El registro es opcional. Si creás una cuenta, se guarda tu nombre, usuario, correo, credenciales protegidas, películas guardadas, selecciones de reproducción y días de acceso. Usamos estos datos para tu cuenta, recomendaciones y estadísticas del servicio. No se almacena el vídeo ni el minuto de reproducción.');description('Podés solicitar ayuda o la eliminación de tu cuenta escribiendo a martinozuna.autor@gmail.com.');link('Volver',user?accountPage:register)}
+function privacy(){open('privacy');description('Las cuentas son entregadas por la administración o los distribuidores. Si tenés una cuenta, se guardan tu nombre, usuario, correo, credenciales protegidas, películas guardadas, selecciones de reproducción y días de acceso. Usamos estos datos para tu cuenta, recomendaciones y estadísticas del servicio. No se almacena el vídeo ni el minuto de reproducción.');description('Podés solicitar ayuda o la eliminación de tu cuenta escribiendo a martinozuna.autor@gmail.com.');link('Volver',user?accountPage:login)}
 function genres(m){return String(m.genre||'').toLowerCase().split(/[,;|·]+/).map(x=>x.trim()).filter(Boolean)}
 function shelf(title,items,options={},target=body){
  if(!items.length)return;
@@ -232,7 +224,7 @@ function featuredDiscovery(target){
  if(list.length)shelf('Descubrí películas',list,{},target);
 }
 async function logoutAccount(){
- try{await api('logout');user=null;resetLibrary();refreshButtons();goCatalogue()}catch(e){status(e.message,true)}
+ try{await api('logout');user=null;resetLibrary();refreshButtons();location.replace('/ingreso.html')}catch(e){status(e.message,true)}
 }
 function drawLibrary(){
  if(!user||currentPage!=='library')return;
@@ -309,12 +301,13 @@ function openProfile(){
 }
 function renderProfile(){
  const wasOpen=!profilePanel.hidden;
+ profileWrap.hidden=!user;
  account.replaceChildren();profilePanel.replaceChildren();
  const avatar=node('span',undefined,'cm-header-avatar');
  if(user){avatar.textContent=String(user.name||'C').trim().charAt(0).toUpperCase()||'C'}else avatar.append(libraryIcon('account'));
  account.append(avatar);
  account.classList.toggle('cm-guest',!user);
- if(!user){account.append(node('span','Ingresar','cm-header-guest-label'));account.setAttribute('aria-label','Iniciar sesión');account.title='Iniciar sesión';account.removeAttribute('aria-controls');account.removeAttribute('aria-expanded');profilePanel.hidden=true;return}
+ if(!user){profilePanel.hidden=true;return}
  const arrow=libraryIcon('chevron');arrow.classList.add('cm-profile-chevron');account.append(arrow);
  account.setAttribute('aria-label','Menú de perfil de '+user.name);account.title='Mi cuenta';account.setAttribute('aria-controls','cm-profile-panel');account.setAttribute('aria-expanded',String(wasOpen));
  const identity=node('div',undefined,'cm-profile-identity'),mark=node('span',avatar.textContent,'cm-header-avatar');const copy=node('div',undefined,'cm-profile-name');
@@ -325,7 +318,7 @@ function renderProfile(){
  profilePanel.hidden=!wasOpen;
 }
 function setupProfile(nav){
- profileWrap=node('div',undefined,'cm-header-profile');
+ profileWrap=node('div',undefined,'cm-header-profile');profileWrap.hidden=true;
  account=button('',()=>{if(!user)return login();if(profilePanel.hidden)openProfile();else closeProfile()},'cm-profile-trigger');
  profilePanel=node('div',undefined,'cm-profile-panel');profilePanel.id='cm-profile-panel';profilePanel.hidden=true;
  profileWrap.append(account,profilePanel);nav.append(profileWrap);

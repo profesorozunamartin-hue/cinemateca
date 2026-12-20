@@ -58,6 +58,7 @@ function assignIdentity(db,row,item,users){
  const username=existing?.username??String(item.username||'').trim().toLowerCase();
  const email=existing?.email??String(item.email||'').trim().toLowerCase();
  if(!existing){
+  if(username==='acceso')fail('El usuario acceso está reservado.');
   if(!/^[a-z0-9_.]{3,32}$/.test(username)||email.length>254||!/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email))fail('Revisá el usuario y el correo de '+username+'.');
   if(users.some(u=>u.username===username||u.email===email))fail('El usuario o correo ya existe. Elegí la cuenta existente.');
   if(![item.salt,item.verifier].every(s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)))fail('Falta la contraseña.');
@@ -109,7 +110,7 @@ function apply(db,input,date,users){
     if(input.enabled&&(!r.period||r.until<date||r.suspended))fail('Para renovar automáticamente, primero extendé o reactivá las cuentas con una duración periódica.');
     r.auto=input.enabled;detail=r.auto?'Renovación automática activada':'No renovar';break;
    case 'suspend':r.generation=crypto.randomUUID();r.suspended=true;r.auto=false;detail='Suspendida, sin renovación automática';break;
-   case 'resume':if(r.until<date)fail('Extendé las cuentas vencidas antes de reactivarlas.');r.suspended=false;detail='Reactivada';break;
+   case 'resume':if(r.accountDisabled)fail('Primero activá la cuenta desde Comunidad.');if(r.until<date)fail('Extendé las cuentas vencidas antes de reactivarlas.');r.suspended=false;detail='Reactivada';break;
    case 'rotate':{
     const item=input.identities?.[input.ids.indexOf(r.id)];
     if(!r.pending||![item?.salt,item?.verifier].every(s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)))fail('Solo se reemplazan claves antes del primer ingreso.');
@@ -163,7 +164,7 @@ export async function accessPanel(env,input,reply,owner=input.key){
    if(write&&(input.revision!==db.revision||input.date!==date||changed))fail('Los datos cambiaron. Actualizá el panel antes de continuar.',409);
    const issued=write?apply(db,input,date,users):[];
    return {write:write&&'admin',result:()=>{
-    const rows=db.rows.map(({pending,generation,...r})=>({...r,pending:!!pending}));
+    const rows=db.rows.map(({pending,generation,recovery,...r})=>({...r,pending:!!pending}));
     return reply({ok:true,rows,revision:db.revision,cleanup:db.cleanup,date,issued,users:needUsers?users:undefined,warning});
    }};
   });

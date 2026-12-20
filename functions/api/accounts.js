@@ -1,25 +1,29 @@
 import {upstream} from '../_account-service.js';
 import {accountRequest} from '../_subscriptions.js';
 import {isDistributor,distributorCredential} from '../_distributor.js';
+import {previewAccount,entryEnabled,clearCookie,SHARED,GRANT} from '../_entry.js';
 const ACTIONS=new Set(['health','salt','register','verify','login','recover','reset','report','me','logout','library','save','select','adminList','adminCreate','adminReport','adminState','adminReset']);
 const COOKIE='__Host-cinemate_session';
 const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
 function respond(data,status=200,cookie=''){
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
- if(cookie)headers['Set-Cookie']=cookie;
- return new Response(JSON.stringify(data),{status,headers});
+ const response=new Response(JSON.stringify(data),{status,headers});
+ for(const value of (Array.isArray(cookie)?cookie:[cookie]))if(value)response.headers.append('Set-Cookie',value);
+ return response;
 }
 export async function onRequestPost({request,env}){
  try{
  const origin=new URL(request.url).origin;
  if(request.headers.get('Origin')!==origin)return respond({ok:false,error:'Origen no permitido'},403);
- if(!env.CINEMATE_ACCOUNTS_URL||!env.CINEMATE_ACCOUNTS_SECRET)return respond({ok:false,error:'Cuentas todavía no habilitadas.'},503);
- const endpoint=new URL(env.CINEMATE_ACCOUNTS_URL);
- if(endpoint.origin!=='https://script.google.com'||!/^\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(endpoint.pathname))return respond({ok:false,error:'Configuración pendiente'},503);
  if(Number(request.headers.get('content-length')||0)>12000)return respond({ok:false,error:'Solicitud demasiado grande'},413);
  const raw=await request.text();if(raw.length>12000)return respond({ok:false,error:'Solicitud demasiado grande'},413);
  const input=JSON.parse(raw);
  if(!input||!ACTIONS.has(input.action))return respond({ok:false,error:'Acción inválida'},400);
+ const preview=await previewAccount(env,request,input);if(preview)return respond(preview.data,preview.status,preview.cookies||[]);
+ if(entryEnabled(env,request.url)&&input.action==='adminCreate'&&String(input.username||'').trim().toLowerCase()==='acceso')return respond({ok:false,error:'El usuario acceso está reservado.'},400);
+ if(!env.CINEMATE_ACCOUNTS_URL||!env.CINEMATE_ACCOUNTS_SECRET)return respond({ok:false,error:'Cuentas todavía no habilitadas.'},503);
+ const endpoint=new URL(env.CINEMATE_ACCOUNTS_URL);
+ if(endpoint.origin!=='https://script.google.com'||!/^\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(endpoint.pathname))return respond({ok:false,error:'Configuración pendiente'},503);
  if(input.action==='health')return respond({ok:true,ready:true});
  if(isDistributor(input.key)){
   if(!['adminList','adminCreate','adminReport','adminState','adminReset'].includes(input.action))
@@ -36,12 +40,13 @@ export async function onRequestPost({request,env}){
  const fresh=hex(crypto.getRandomValues(new Uint8Array(32)));
  const body={...input,client,fresh,secret:env.CINEMATE_ACCOUNTS_SECRET,session};
  let result;
- try{result=await accountRequest(env,body,payload=>upstream(endpoint,payload))}
+ try{result=await accountRequest(env,body,payload=>upstream(endpoint,payload),{requireSubscription:entryEnabled(env,request.url)})}
  catch(e){return respond({ok:false,error:e.status?e.message:'No se pudo verificar la cuenta. Volvé a intentar.'},e.status||503)}let cookie='';
- if(result.ok&&['login','register'].includes(input.action)&&result.session===fresh)cookie=COOKIE+'='+fresh+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000';
+ if(result.ok&&['login','register'].includes(input.action)&&result.session===fresh)cookie=COOKIE+'='+fresh+'; Path=/; Secure; HttpOnly; SameSite=Lax'+(input.remember===false?'':'; Max-Age=2592000');
  if(input.action==='logout'&&result.ok)cookie=COOKIE+'=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0';
  delete result.key;delete result.session;
- return respond(result,result.ok?200:400,cookie);
+ const cookies=cookie?[cookie]:[];if(entryEnabled(env,request.url)&&cookie&&['login','logout'].includes(input.action))cookies.push(clearCookie(SHARED),clearCookie(GRANT));
+ return respond(result,result.ok?200:400,cookies);
  }catch{return respond({ok:false,error:'No se pudo conectar con el servicio de cuentas.'},502)}
 }
 export async function onRequestGet({request,env}){
