@@ -1,6 +1,7 @@
 import {authenticateEntry,entryEnabled} from './_entry.js';
 export async function onRequest(context){
  const {request,env,next}=context,url=new URL(request.url),path=url.pathname;
+ if(path==='/api/sala'&&request.method==='GET')return next();
  if(!entryEnabled(env,request.url))return next();
  // Administration has its own independent credentials; keep public art endpoints available to it.
  if(path==='/descargas/cinemate-tv.apk')return next();
