@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T02:27:23.795987+00:00",
+  "checkedAt": "2026-12-20T08:48:33.429599+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -82,14 +82,14 @@
     {
       "id": "nmas",
       "name": "N+ FORO",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "ntn24",
       "name": "NTN24",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "rcn",
@@ -250,8 +250,8 @@
     {
       "id": "hiox-gelatina",
       "name": "Gelatina",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCWSfXECGo1qK_H7SXRaUSMg: The channel is not currently live"
     },
     {
       "id": "hiox-vorterix",
@@ -346,8 +346,8 @@
     {
       "id": "hiox-telediario",
       "name": "Telediario (México)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-imagen-noticias",
@@ -359,7 +359,7 @@
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-abc-tv-paraguay",
@@ -370,8 +370,8 @@
     {
       "id": "hiox-teleamazonas",
       "name": "Teleamazonas (Ecuador)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCCwRtme3lumNRQXMO2EvCvw: The channel is not currently live"
     },
     {
       "id": "hiox-vpitv",
