@@ -203,6 +203,7 @@ window.cmAndroidTVKey=function(key,action='down',repeat=false){
  if(key==='menu'){if(live)$('tvMobileChannels')?.click();schedule();return true}
  if(document.activeElement===activeMedia&&activeMedia?.tagName==='IFRAME'&&!asleep)return 'native';
  let items=list(),a=focused;
+ if(!asleep&&items.includes(document.activeElement)&&document.activeElement!==a){a=document.activeElement;mark(a,false)}
  if(asleep||!items.includes(a)||document.activeElement!==a){mark(initial(items));return true}
  if(key==='ok')return click(a);
  if(a.matches('input[type=range],select')&&(key==='left'||key==='right'))return 'native';
@@ -225,7 +226,7 @@ window.cmAndroidTVBack=function(){
  const back=document.querySelector('.cm-surface-back,.cm-library-back');if(shown(back)){back.click();return true}
  return false;
 };
-function restore(){queued=false;syncPlayer();if(activePlayer?.classList.contains('cm-tv-asleep')||document.activeElement===activeMedia)return;const items=list();if(items.includes(focused)&&document.activeElement===focused)return;if(!items.length)return;mark(initial(items),false)}
+function restore(){queued=false;syncPlayer();if(activePlayer?.classList.contains('cm-tv-asleep')||document.activeElement===activeMedia)return;const items=list();if(items.includes(focused)&&document.activeElement===focused)return;if(!items.length)return;mark(items.includes(document.activeElement)?document.activeElement:initial(items),false)}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(restore)}}
 for(const event of ['popstate','pageshow','cinemate:detail','cinemate:catalog','fullscreenchange'])window.addEventListener(event,schedule);
 document.addEventListener('click',schedule,true);
