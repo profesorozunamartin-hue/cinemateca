@@ -6,7 +6,7 @@ const remote=read('android-tv/assets/remote.js'),drive=read('android-tv/assets/d
 const fixture='<!doctype html><html><head><meta name="viewport" content="width=device-width"><style>'+css+'</style><style>body{margin:0}.catalog-shelf{margin:10px}.shelf-rail{display:flex!important;height:168px!important;gap:12px!important;overflow:auto!important}.film{flex:0 0 160px!important;height:154px!important;position:relative}.poster{display:block!important;width:100%;height:120px!important}.episode-card{width:160px;height:150px;flex:none}#screen{width:600px;height:300px;position:relative}.cm-captain-controls{position:absolute;bottom:0;display:flex}dialog{width:300px}</style></head><body><main><section class="catalog-shelf shelf-pending"><div class="shelf-rail" tabindex="0" aria-label="Películas"><article class="film"><div id="a" class="poster" role="button" tabindex="0" aria-label="Título A">A</div></article><article class="film" aria-hidden="true"><button id="ghost">Fantasma</button></article><article class="film"><div id="b" class="poster" role="button" tabindex="0" aria-label="Título B">B</div></article></div><button class="shelf-arrow" id="arrow">Siguiente</button></section><section class="catalog-shelf shelf-pending"><div class="shelf-rail" tabindex="0" aria-label="Series"><button id="c" class="episode-card">Episodio 1</button><button id="d" class="episode-card">Episodio 2</button></div></section><section class="catalog-shelf" id="lazy"><div class="shelf-rail" aria-label="Documentales"><div class="shelf-reserve" aria-hidden="true"></div></div></section><section id="player" hidden><button id="close">Atrás</button><div id="screen"></div></section></main></body></html>';
 (async()=>{const browser=await chromium.launch({headless:true});
 try{
- const ctx=await browser.newContext({viewport:{width:1280,height:720},userAgent:'Mozilla/5.0 CineMATE-TV/0.3'});
+ const ctx=await browser.newContext({viewport:{width:1280,height:720},userAgent:'Mozilla/5.0 CineMATE-TV/0.4'});
  await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname==='drive.google.com')return r.fulfill({contentType:'text/html',body:'<!doctype html><body><video></video><div class="ytp-chrome-bottom">Controles</div><div class="ytp-caption-window">Subtítulos</div></body>'});if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:fixture});return r.fulfill({status:200,body:''})});
  const p=await ctx.newPage();await p.goto('https://cinemateca.pages.dev/');
  await p.evaluate(remote);
@@ -33,8 +33,21 @@ try{
  await p.waitForFunction(()=>document.querySelector('#screen').classList.contains('cm-tv-asleep'),{},{timeout:8000});
  await df.locator('.ytp-chrome-bottom').waitFor({state:'hidden',timeout:2000});assert(await df.locator('.ytp-caption-window').isVisible());
  await key('down');assert.equal(await p.locator('.cm-tv-asleep').count(),0);await df.locator('.ytp-chrome-bottom').waitFor({state:'visible'});
- await p.getByRole('button',{name:'Bloquear',exact:true}).click();assert.equal(await p.evaluate(()=>window.cmAndroidTVBack()),true);assert.equal(await p.locator('#player').isVisible(),true);
- await p.getByRole('button',{name:'Desbloquear',exact:true}).click();assert.equal(await p.evaluate(()=>window.cmAndroidTVBack()),true);await p.waitForSelector('#player',{state:'hidden'});
- console.log('PASS: 6-second loading cover, 6-second controls, Drive controls restored and captions preserved, lock and return');
+ assert.equal(await p.getByRole('button',{name:/Bloquear|Desbloquear|^Volver$/}).count(),0);
+ assert.equal(await p.evaluate(()=>window.cmAndroidTVBack()),true);await p.waitForSelector('#player',{state:'hidden'});
+ console.log('PASS: 6-second loading cover, 6-second controls, Drive controls restored and captions preserved, no redundant lock/back controls and physical return');
+ await p.evaluate(()=>{
+ document.body.classList.add('cinema');
+ const header=document.createElement('header');header.className='masthead';header.innerHTML='<div class="wrap nav"><a class="logo" id="homelink" href="/"><img class="brand-mark"><span>Cine<b>MATE</b></span></a><nav class="header-menu"><div class="genre-menu"><a id="movies" href="/peliculas.html">Películas</a><button aria-expanded="false">›</button><div class="genre-menu-panel" hidden><a id="genre1" href="/peliculas.html?genre=accion" class="genre-choice">Acción</a><a class="genre-choice" href="/peliculas.html?genre=drama">Drama</a></div></div><a id="series" href="/series.html">Series</a><a href="/infantil.html">Infantil</a><a href="/documentales.html">Documentales</a><a href="/musica.html">Música</a><a href="/biblioteca.html">Biblioteca</a><a href="/juegos.html">Juegos</a><a href="/tv.html">TV en vivo</a><button class="header-search">🔍</button><div class="cm-header-profile"><button class="cm-profile-trigger">A</button><div class="cm-profile-panel" hidden></div></div></nav></div>';
+ document.body.prepend(header);const b=header.querySelector('.genre-menu>button');b.onclick=()=>{const p=b.nextElementSibling;p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))};
+ });
+ await p.waitForSelector('html.cm-tv-sidebar-layout');
+ await p.locator('#movies').focus();await p.evaluate(()=>window.dispatchEvent(new Event('cinemate:catalog')));await p.waitForSelector('#movies.cm-tv-remote-focus');await key('right');assert.equal(await active(),'genre1');
+ assert.equal(await p.evaluate(()=>window.cmAndroidTVBack()),true);assert.equal(await active(),'movies');
+ await key('down');assert.equal(await active(),'series');
+ const layout=await p.evaluate(()=>{const a=document.querySelector('#movies'),b=document.querySelector('#series'),r=a.getBoundingClientRect(),q=b.getBoundingClientRect(),profile=document.querySelector('.cm-profile-trigger').getBoundingClientRect(),main=document.querySelector('main').getBoundingClientRect(),style=getComputedStyle(b);return {vertical:q.top>r.bottom-1,font:parseFloat(style.fontSize),outline:style.outlineStyle,background:style.backgroundColor,profileVisible:profile.bottom<=innerHeight,mainLeft:main.left,navWidth:document.querySelector('.masthead').getBoundingClientRect().width}});
+ assert(layout.vertical&&layout.font>=21&&layout.outline==='none'&&layout.background!=='rgba(0, 0, 0, 0)'&&layout.profileVisible&&layout.mainLeft>=layout.navWidth-1,JSON.stringify(layout));
+ console.log('PASS: TV side navigation, large text, rounded filled focus, submenu and back');
+ 
  await ctx.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
