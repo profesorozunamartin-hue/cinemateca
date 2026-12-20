@@ -1,10 +1,22 @@
 (()=>{
 'use strict';
 if(window!==top||location.origin!=='https://cinemateca.pages.dev'||window.cmAndroidTVKey)return;
+// The TV catalog owns its focus and only mounts the current rows.
+if(/^\/sala-tv(?:\.html)?\/?$/.test(location.pathname))return;
 if(!document.body){document.addEventListener('DOMContentLoaded',()=>{if(!window.cmAndroidTVKey)boot()},{once:true});return}
 boot();
 function boot(){
 if(window.cmAndroidTVKey)return;
+if(location.hash==='#tvplay'){
+ history.replaceState(history.state,'',location.pathname+location.search);
+ let tries=0;
+ const resume=setInterval(()=>{
+  const trigger=document.querySelector('.player-cover-play:not([disabled]),#playSeries:not([disabled]),.cm-title-play-button:not([disabled])');
+  if(trigger&&trigger.getClientRects().length){clearInterval(resume);trigger.click()}
+  else if(++tries>120)clearInterval(resume);
+ },150);
+}
+
 const $=id=>document.getElementById(id),html=document.documentElement;
 const viewport=document.querySelector('meta[name=viewport]');if(viewport)viewport.content='width=1280';
 html.classList.add('cm-android-tv');
@@ -387,7 +399,7 @@ function adjacentRow(a,key){
  const retry=()=>{if(token!==moveToken)return;n=find();if(n)mark(n);else if(++tries<20)setTimeout(retry,30);};setTimeout(retry,30);return true;
 }
 function gameActive(){return html.classList.contains('cm-game-open')&&!document.querySelector('.cm-config-open')}
-function click(x){if(!actionable(x))return false;if(x.matches('input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit]),textarea,[contenteditable=true]'))return 'keyboard';if(x.matches('select'))return 'native';x.click();syncPlayer();schedule();return true}
+function click(x){if(!actionable(x))return false;if(x.matches('input[type=checkbox]')){x.click();return true;}if(x.matches('input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit]),textarea,[contenteditable=true]'))return 'keyboard';if(x.matches('select'))return 'native';x.click();syncPlayer();schedule();return true}
 window.cmAndroidTVKey=function(key,action='down',repeat=false){
  if(gameActive()&&['left','right','up','down','ok'].includes(key))return 'native';
  if(action!=='down')return false;
@@ -419,6 +431,8 @@ window.cmAndroidTVKey=function(key,action='down',repeat=false){
 };
 window.cmAndroidTVLocked=()=>false;
 window.cmAndroidTVBack=function(){
+ if(!document.querySelector('dialog[open],.cm-intro-overlay')&&/^\/(?:index\.html)?$/.test(location.pathname)&&/CineMATE-TV\/0\.6/.test(navigator.userAgent)){location.replace('/sala-tv');return true}
+
  moveToken++;syncPlayer();
  if(pageLock(activePlayer)){wake();return true}
  const panel=menuPanel();if(!activePlayer&&panel&&closeMenu(panel))return true;
