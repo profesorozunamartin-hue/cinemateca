@@ -10,16 +10,43 @@
  const field=()=>document.querySelector('#seriesSearch,#collectionSearch,#search');
  const snapshot=()=>({url:route(),y:scrollY,x:rails().map(r=>r.scrollLeft),query:field()?.value||'',
   count:document.querySelectorAll('#grid>.film,#collectionGrid>.film').length});
- let generation=0;
+ let generation=0,stopRestore=null;
  function restore(state){
+  stopRestore?.();
   const id=++generation;
+  let frame=0,settle=0,first=true;
+  const viewport=window.visualViewport;
   const apply=()=>{
-   if(generation!==id||state.url!==route())return;
-   rails().forEach((rail,i)=>{if(state.x[i]!=null&&rail.scrollLeft!==state.x[i])rail.scrollTo({left:state.x[i],behavior:'instant'})});
-   if(Math.abs(scrollY-state.y)>1)window.scrollTo({top:state.y,behavior:'instant'});
-   window.dispatchEvent(new Event('cinemate:scroll-adjusted'));
+   frame=0;
+   if(stopRestore!==cleanup||generation!==id||state.url!==route()){cleanup();return}
+   let adjusted=false;
+   rails().forEach((rail,i)=>{
+    if(state.x[i]!=null&&Math.abs(rail.scrollLeft-state.x[i])>1){rail.scrollTo({left:state.x[i],behavior:'instant'});adjusted=true}
+   });
+   if(Math.abs(scrollY-state.y)>1){window.scrollTo({top:state.y,behavior:'instant'});adjusted=true}
+   if(adjusted||first)window.dispatchEvent(new Event('cinemate:scroll-adjusted'));
+   first=false;
   };
-  requestAnimationFrame(()=>{apply();requestAnimationFrame(apply)});
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(apply)};
+  function cleanup(){
+   if(frame)cancelAnimationFrame(frame);frame=0;clearTimeout(settle);
+   window.removeEventListener('resize',schedule);
+   window.removeEventListener('orientationchange',schedule);
+   document.removeEventListener('fullscreenchange',schedule);
+   document.removeEventListener('webkitfullscreenchange',schedule);
+   viewport?.removeEventListener('resize',schedule);
+   if(stopRestore===cleanup)stopRestore=null;
+  }
+  // Exiting fullscreen may restore the portrait viewport several frames later.
+  // Retry only during this bounded transition, and cancel on intentional input.
+  stopRestore=cleanup;
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('orientationchange',schedule,{passive:true});
+  document.addEventListener('fullscreenchange',schedule);
+  document.addEventListener('webkitfullscreenchange',schedule);
+  viewport?.addEventListener('resize',schedule,{passive:true});
+  schedule();
+  settle=setTimeout(()=>{if(frame)cancelAnimationFrame(frame);apply();cleanup()},1400);
  }
  // Keep the live grid when a movie is a same-document history entry.
  let previous=null;
@@ -45,7 +72,7 @@
   const state=pending;pending=null;
   restore(state);
  }
- function cancel(){generation++;pending=null}
+ function cancel(){generation++;stopRestore?.();pending=null}
  window.addEventListener('pageshow',e=>{if(e.persisted&&history.state?.cmList?.url===route())restore(history.state.cmList)});
  window.addEventListener('wheel',cancel,{passive:true});
  document.addEventListener('input',cancel,true);
