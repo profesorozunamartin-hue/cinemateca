@@ -501,10 +501,19 @@
 
 /* Mobile portrait: preserve the catalogue layout while keeping every label and action within its box. */
 @media(max-width:600px) and (orientation:portrait){
- .cinema .masthead .nav{min-height:0;padding:8px 10px!important;gap:7px!important}
- .cinema .masthead .brand-mark{width:clamp(46px,16vw,62px)!important;height:clamp(50px,17vw,68px)!important}
+ .cinema .masthead:not(.cm-smart-header) .nav{min-height:0;padding:8px 10px!important;gap:7px!important}
+ .cinema .masthead:not(.cm-smart-header) .brand-mark{width:clamp(46px,16vw,62px)!important;height:clamp(50px,17vw,68px)!important}
  .cinema .masthead .logo{gap:6px!important;max-width:100%;min-width:0}
- .cinema .masthead .logo span{font-size:clamp(28px,9vw,39px)!important;letter-spacing:-1px}
+ .cinema .masthead:not(.cm-smart-header) .logo span{font-size:clamp(28px,9vw,39px)!important;letter-spacing:-1px}
+ /* Preserve the portrait fit while the shared scroll animation interpolates the logo. */
+ .cinema .masthead.cm-smart-header{
+  --cm-mate-large-w:clamp(46px,16vw,62px);--cm-mate-large-h:clamp(50px,17vw,68px);
+  --cm-mate-small-w:clamp(34px,12vw,46px);--cm-mate-small-h:clamp(37px,12.75vw,51px);
+  --cm-word-large:clamp(28px,9vw,39px);--cm-word-small:clamp(23px,7vw,31px);
+  --cm-pad-large:8px;--cm-pad-small:5px;
+ }
+ .cinema .masthead.cm-smart-header .nav{padding-inline:10px!important;gap:calc(7px - 3px * var(--cm-header-progress))!important}
+ .cinema .masthead.cm-smart-header .logo span{letter-spacing:-1px}
  .cinema .masthead .header-menu{gap:5px 12px!important;max-width:100%;justify-content:center!important}
  .cinema .masthead .header-menu>a:not(.header-search),.cinema .masthead .cm-movie-menu>a,.cinema .masthead .cm-header-guest-label,.cinema .masthead .genre-menu>a{font-size:clamp(12px,3.7vw,15px)!important;line-height:1.25}
  .cinema #hero.showcase{height:clamp(360px,105vw,420px);min-height:0;margin-inline:auto;overflow:hidden}

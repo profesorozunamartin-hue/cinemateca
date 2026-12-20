@@ -1697,9 +1697,7 @@ function sectionPlayback(screen,frame,release){
  #cmPhoneTitle .pt-sheet p{font-size:16px;line-height:1.45}
  #cmPhoneTitle .pt-seasons{display:flex;flex-wrap:wrap;gap:6px}
  #cmPhoneTitle .pt-stage:has(.pt-sheet:not([hidden])):before{background:#090e15ed}
- #cmPhoneTitle .pt-rotation{display:none}
  @media(orientation:portrait){
-  #cmPhoneTitle .pt-rotation{display:block;flex:0 0 100%;text-align:center;text-wrap:balance;font:500 14px/1.35 system-ui;color:#e4d9c7;margin-bottom:2px}
   #cmPhoneTitle .pt-stage{padding:max(16px,env(safe-area-inset-top)) 5vw max(20px,env(safe-area-inset-bottom));gap:clamp(12px,3vh,28px)}
   #cmPhoneTitle .pt-stage:before{background:linear-gradient(#080c14aa,transparent 24%,#090e1580 44%,#090e15 80%)}
   #cmPhoneTitle .pt-main{justify-content:flex-end;gap:10px}
@@ -1770,10 +1768,7 @@ function sectionPlayback(screen,frame,release){
   sheet.scrollTop=0
  }
  const launch=button('▶︎ Reproducir',null,'pt-play'),list=button('Episodios',()=>display('Episodios')),related=button('Similares',()=>display('Similares')),details=button('Ficha',()=>display('Ficha'));
- const hint=make('span','pt-rotation','Al tocar Reproducir, CineMATE intentará abrir la pantalla horizontal.');
- hint.id='cmRotationHint';
- launch.setAttribute('aria-describedby',hint.id);
- actions.append(hint,launch,list,related,details);
+ actions.append(launch,list,related,details);
  function set(node,value){if(node.textContent!==value)node.textContent=value}
  function sync(){
   const source=document.querySelector('#player:not([hidden]) #screen>.cm-detail-cover:not(.player-cover-transition,.cm-toky-cover),#hero.cm-detail-intro:not([hidden]),#collectionDetail:not([hidden])>.cm-detail-intro');
@@ -1793,7 +1788,6 @@ function sectionPlayback(screen,frame,release){
   const waiting=notice?.textContent.includes('Cargando episodio…');
   set(summary,notice?.textContent|| (description==='Sinopsis no disponible.'?'':description));
   summary.hidden=!summary.textContent;meta.hidden=!meta.textContent;
-  hint.hidden=!!(retry||waiting||play().disabled);
   launch.disabled=!retry&&(play().disabled||waiting);
   const resume=play().dataset.cmResume;
   set(launch,retry?'Reintentar':waiting?'Cargando…':resume?'▶︎ '+resume:'▶︎ Reproducir');
