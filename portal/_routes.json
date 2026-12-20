@@ -45,7 +45,21 @@
     "/central-plan.json",
     "/central-pool.json",
     "/central-music.json",
-    "/retro-catalog-backup.json"
+    "/retro-catalog-backup.json",
+    "/catalogo-lectura-v1.js",
+    "/angel-24-7.json",
+    "/el-fugitivo-24-7.json",
+    "/el-hombre-nuclear-1974-24-7.json",
+    "/el-increible-hulk-1977-24-7.json",
+    "/el-zorro-1957-24-7.json",
+    "/er-24-7.json",
+    "/escalofrios-24-7.json",
+    "/friends-24-7.json",
+    "/movie-central-23.json",
+    "/series-synopses.json",
+    "/theme-pool.json",
+    "/tv-supervisor.json",
+    "/xena-24-7.json"
   ],
   "exclude": []
 }

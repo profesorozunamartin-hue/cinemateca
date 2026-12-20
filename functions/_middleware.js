@@ -1,7 +1,7 @@
-import {authenticateEntry,previewHost} from './_entry.js';
+import {authenticateEntry,entryEnabled} from './_entry.js';
 export async function onRequest(context){
  const {request,env,next}=context,url=new URL(request.url),path=url.pathname;
- if(!previewHost(request.url))return next();
+ if(!entryEnabled(env,request.url))return next();
  // Administration has its own independent credentials; keep public art endpoints available to it.
  if(/^\/api\/(?:accounts|admin|poster|backdrop)(?:\/|$)/.test(path)||/^\/(?:admin|ingreso)(?:\.html|\/|$)/.test(path)||path==='/creditos.html'||path==='/creditos')return next();
  const gate=await authenticateEntry(env,request);

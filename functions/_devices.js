@@ -30,3 +30,11 @@ export async function forgetDevice(env,row,token){
  const id=await hash(token);
  return devices(env,row,sessions=>sessions.some(s=>s.id===id)?sessions.filter(s=>s.id!==id):null);
 }
+
+// A signed page grant is valid only while its session remains registered.
+export async function hasDevice(env,row,token){
+ const id=await hash(token),object=await env.RETRO_BUCKET.get(path(row));
+ if(!object)return false;
+ const state=JSON.parse(new TextDecoder().decode(await object.arrayBuffer()));
+ return state.generation===row.generation&&(state.sessions||[]).some(s=>s.id===id&&s.until>Date.now());
+}

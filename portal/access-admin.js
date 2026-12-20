@@ -7,7 +7,7 @@ const fmt=d=>d.split('-').reverse().join('/');
 const dialog=get('Dialog'),body=get('Body'),picked=new Set();
 let db,visible=[],page=0,filter='Todas',epoch=0,busy=false;
 const days=r=>Math.round((Date.parse(r.until)-Date.parse(db.date))/86400000);
-const state=r=>r.suspended?'Suspendidas':days(r)<0?'Vencidas':days(r)<=7?'Por vencer':'Activas';
+const state=r=>r.suspended||r.accountDisabled?'Suspendidas':days(r)<0?'Vencidas':days(r)<=7?'Por vencer':'Activas';
 function selectAll(){
  get('All').checked=!!visible.length&&picked.size===visible.length;
  get('All').indeterminate=picked.size>0&&picked.size<visible.length;
@@ -32,7 +32,7 @@ function render(){
   const box=el('input');box.type='checkbox';box.checked=picked.has(r.id);box.setAttribute('aria-label',r.name);
   box.onchange=()=>{if(box.checked)picked.add(r.id);else picked.delete(r.id);selectAll()};
   function cell(a,b){const d=el('div');d.append(el('strong',a),el('small',b));return d}
-  const s=state(r),status=cell({'Activas':'Activa','Por vencer':'Por vencer','Vencidas':'Vencida','Suspendidas':'Suspendida'}[s],r.devices+' disp.');status.dataset.state=s;
+  const s=state(r),status=cell({'Activas':'Activa','Por vencer':'Por vencer','Vencidas':'Vencida','Suspendidas':'Suspendida'}[s],r.devices+' disp.');status.dataset.state=s;if(r.accountDisabled)status.title='Cuenta desactivada desde Comunidad';
   const delta=days(r);
   row.append(box,cell(r.name,r.username?(r.username+(r.pending?' · Sin primer ingreso':'')):'Sin vincular'),cell(fmt(r.until),(delta<0?'Venció':delta===0?'Vence hoy':'En '+delta+' días')+(r.auto?' · Auto':'')),status,btn('Administrar',()=>manage([r])));
   rows.append(row);

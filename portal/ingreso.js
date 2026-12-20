@@ -10,11 +10,11 @@ async function proof(password,salt){
 }
 async function api(action,data={}){
  const r=await fetch('/api/accounts',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action,...data})});
- const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'No se pudo completar el ingreso.');return j;
+ let j;try{j=await r.json()}catch{throw Error('El servicio no respondió correctamente. Volvé a intentar.')}if(!r.ok||!j.ok)throw Error(j.error||'No se pudo completar el ingreso.');return j;
 }
 function target(){
  const raw=new URLSearchParams(location.search).get('next')||'/';
- try{const u=new URL(raw,location.origin);if(u.origin!==location.origin||!raw.startsWith('/')||raw.startsWith('//')||/^\/(?:ingreso(?:\.html)?|api|admin)(?:\/|$)/i.test(u.pathname))return '/';return u.pathname+u.search+(!u.hash&&location.hash&&!/^#(?:verificar|recuperar)=/.test(location.hash)?location.hash:u.hash)}catch{return '/'}
+ try{const u=new URL(raw,location.origin);if(u.origin!==location.origin||!raw.startsWith('/')||raw.startsWith('//')||/^\/(?:ingreso(?:\.html)?|api|admin(?:\.html)?)(?:\/|$)/i.test(u.pathname))return '/';return u.pathname+u.search+(!u.hash&&location.hash&&!/^#(?:verificar|recuperar)=/.test(location.hash)?location.hash:u.hash)}catch{return '/'}
 }
 function message(s,error=false){status.textContent=s;status.classList.toggle('error',error)}
 function enter(){
@@ -37,7 +37,7 @@ function openRecovery(reset=false){
 document.getElementById('entryRecover').onclick=()=>openRecovery();
 document.getElementById('recoveryBack').onclick=()=>{recovery.hidden=true;resetToken='';history.replaceState(null,'',location.pathname+location.search);form.elements.login.focus()};
 recoverForm.onsubmit=async e=>{e.preventDefault();const b=recoverForm.querySelector('button');b.disabled=true;recoverStatus.textContent='Enviando…';try{await api('recover',{login:recoverForm.elements.login.value.trim()});recoverStatus.textContent='Si la cuenta existe, recibirás un correo.'}catch(err){recoverStatus.textContent=err.message}finally{b.disabled=false}};
-resetForm.onsubmit=async e=>{e.preventDefault();const b=resetForm.querySelector('button'),pw=resetForm.elements.password.value;if(pw!==resetForm.elements.confirm.value){recoverStatus.textContent='Las contraseñas no coinciden.';return}b.disabled=true;try{const salt=toHex(crypto.getRandomValues(new Uint8Array(32)));await api('reset',{token:resetToken,salt,proof:await proof(pw,salt)});recovery.hidden=true;history.replaceState(null,'',location.pathname+location.search);message('Contraseña actualizada. Ingresá con tu nueva clave.')}catch(err){recoverStatus.textContent=err.message}finally{b.disabled=false}};
+resetForm.onsubmit=async e=>{e.preventDefault();const b=resetForm.querySelector('button'),pw=resetForm.elements.password.value;if(pw!==resetForm.elements.confirm.value){recoverStatus.textContent='Las contraseñas no coinciden.';return}b.disabled=true;try{const salt=toHex(crypto.getRandomValues(new Uint8Array(32)));const result=await api('reset',{token:resetToken,salt,proof:await proof(pw,salt)});recovery.hidden=true;history.replaceState(null,'',location.pathname+location.search);message(result.warning?'Contraseña actualizada. '+result.warning:'Contraseña actualizada. Ingresá con tu nueva clave.')}catch(err){recoverStatus.textContent=err.message}finally{b.disabled=false}};
 (async()=>{const action=location.hash.match(/^#(verificar|recuperar)=([a-f0-9]{64})$/);if(action){if(action[1]==='recuperar'){resetToken=action[2];openRecovery(true);return}try{await api('verify',{token:action[2]});message('Tu cuenta está verificada. Ya podés ingresar.')}catch(err){message(err.message,true)}history.replaceState(null,'',location.pathname+location.search);return}
  try{const me=await api('me');if(me.user&&!busy&&!finished)enter()}catch{/* una cuenta vencida puede iniciar sesión nuevamente */}})();
 })();

@@ -57,7 +57,7 @@ function cmAction(b){
   return cmLogin(u,b.fresh);
  }
  if(a==='recover'){const login=cmText(b.login,254).toLowerCase();cmRate('recover:'+client,5,3600);cmRate('recover-user:'+login,3,3600);const u=cmFind(login);if(u&&u.v[6]!=='desactivado'){try{cmMail(u,'reset',b.fresh)}catch(e){console.warn('No se pudo enviar correo de cuenta')}}return {}}
- if(a==='reset'){const {r,u}=cmLink(b.token,'reset');if(!cmHex(b.salt)||!cmHex(b.proof))throw Error('Solicitud inválida');u.v[4]=b.salt;u.v[5]=cmDigest('password:'+b.proof);u.v[6]='activo';cmSet('Usuarios',u.row,u.v);cmRemove('Enlaces',[r]);cmRemove('Sesiones',cmRows('Sesiones').filter(x=>x.v[1]===u.v[0]));return {}}
+ if(a==='reset'){const {r,u}=cmLink(b.token,'reset');if(!cmHex(b.salt)||!cmHex(b.proof))throw Error('Solicitud inválida');u.v[4]=b.salt;u.v[5]=cmDigest('password:'+b.proof);u.v[6]='activo';cmSet('Usuarios',u.row,u.v);cmRemove('Enlaces',[r]);cmRemove('Sesiones',cmRows('Sesiones').filter(x=>x.v[1]===u.v[0]));return {resetUserId:u.v[0]}}
  if(a==='report'){
   cmRate('report:'+client,5,3600);const movie=cmMovie(b.id),reason=cmText(b.reason,30),note=cmText(b.note,500);if(!['reproduccion','audio','imagen','titulo','otro'].includes(reason))throw Error('Elegí un motivo.');
   const existing=cmRows('Incidencias').find(r=>r.v[1]===movie.id&&r.v[4]===reason&&r.v[7]==='pendiente'&&(!note||r.v[5]===note));

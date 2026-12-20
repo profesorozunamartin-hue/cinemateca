@@ -1,31 +1,33 @@
-/* Preview admission only. The production branch and account directory are never changed. */
+/* Entry is active on preview hosts; production requires explicit deployment configuration. */
 import {upstream} from './_account-service.js';
-import {accountRequest} from './_subscriptions.js';
+import {accountRequest,entryGrantState} from './_subscriptions.js';
 const encoder=new TextEncoder(),decoder=new TextDecoder(),day=86400000;
 export const REAL='__Host-cinemate_session',SHARED='__Host-cm_preview_shared',GRANT='__Host-cm_preview_grant';
 const SALT='fca2340b8ccf91e8dd341195068f52d589368984d0985ba4000091fe86a7e918',VERIFIER='f07afadfe676d9f10d370b6a7c1a8cc1012d7a878f62a353b9fe8623c91ab3ee';
 export const previewHost=url=>/^[a-z0-9-]+\.cinemateca\.pages\.dev$/i.test(new URL(url).hostname);
+export const entryEnabled=(env,url)=>previewHost(url)||(new URL(url).hostname==='cinemateca.pages.dev'&&env.CINEMATE_ENTRY_ENABLED==='1');
+const sharedEnabled=(env,url)=>entryEnabled(env,url)&&(previewHost(url)||env.CINEMATE_SHARED_ACCESS_ENABLED==='1');
 export const cookie=(request,name)=>(request.headers.get('cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||'';
 export const setCookie=(name,value,maxAge)=>name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax'+(maxAge===undefined?'':'; Max-Age='+maxAge);
 export const clearCookie=name=>setCookie(name,'',0);
 const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 const fromHex=value=>Uint8Array.from(value.match(/../g)||[],v=>parseInt(v,16));
 const hash=async value=>hex(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(value))));
-const signingSecret=env=>env.CM_PREVIEW_SECRET||env.CINEMATE_ACCOUNTS_SECRET;
-const hmacKey=env=>crypto.subtle.importKey('raw',encoder.encode(signingSecret(env)),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
-const validSecret=env=>typeof signingSecret(env)==='string'&&signingSecret(env).length>=32;
+const signingSecret=(env,url)=>previewHost(url)?env.CM_PREVIEW_SECRET||env.CINEMATE_ACCOUNTS_SECRET:env.CINEMATE_ENTRY_SECRET||env.CINEMATE_ACCOUNTS_SECRET;
+const hmacKey=(env,url)=>crypto.subtle.importKey('raw',encoder.encode(signingSecret(env,url)),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
+const validSecret=(env,url)=>typeof signingSecret(env,url)==='string'&&signingSecret(env,url).length>=32;
 async function sign(env,request,payload){
- if(!validSecret(env))throw Error('Falta configurar la clave de cuentas del entorno de prueba.');
+ if(!validSecret(env,request.url))throw Error('El acceso todavía no está configurado.');
  const data=hex(encoder.encode(JSON.stringify({...payload,host:new URL(request.url).hostname})));
- const signature=hex(new Uint8Array(await crypto.subtle.sign('HMAC',await hmacKey(env),encoder.encode('cinemate-preview-v1:'+data))));
+ const signature=hex(new Uint8Array(await crypto.subtle.sign('HMAC',await hmacKey(env,request.url),encoder.encode('cinemate-preview-v1:'+data))));
  return data+'.'+signature;
 }
 async function read(env,request,name,kind){
- if(!previewHost(request.url)||!validSecret(env))return null;
+ if(!entryEnabled(env,request.url)||!validSecret(env,request.url))return null;
  const token=cookie(request,name),[data,sig,...other]=token.split('.');
  if(other.length||!data||data.length>1024||data.length%2||!/^[a-f0-9]+$/.test(data)||!/^[a-f0-9]{64}$/.test(sig||''))return null;
  try{
-  if(!await crypto.subtle.verify('HMAC',await hmacKey(env),fromHex(sig),encoder.encode('cinemate-preview-v1:'+data)))return null;
+  if(!await crypto.subtle.verify('HMAC',await hmacKey(env,request.url),fromHex(sig),encoder.encode('cinemate-preview-v1:'+data)))return null;
   const p=JSON.parse(decoder.decode(fromHex(data)));
   if(p.kind!==kind||p.host!==new URL(request.url).hostname||!Number.isFinite(p.exp)||p.exp<=Date.now())return null;
   return p;
@@ -33,23 +35,28 @@ async function read(env,request,name,kind){
 }
 const sharedUser=s=>({id:'preview-'+s.id,name:'Acceso',username:'acceso',previewShared:true});
 export async function sharedSession(env,request){
+ if(!sharedEnabled(env,request.url))return null;
  const p=await read(env,request,SHARED,'shared');
  return p&&/^[a-f0-9]{64}$/.test(p.id||'')?p:null;
 }
 export async function authenticateEntry(env,request){
  if(await sharedSession(env,request))return {ok:true};
  const session=cookie(request,REAL);
- if(!/^[a-f0-9]{64}$/.test(session)||!validSecret(env)||!env.CINEMATE_ACCOUNTS_SECRET||!env.CINEMATE_ACCOUNTS_URL)return {ok:false};
+ if(!/^[a-f0-9]{64}$/.test(session)||!validSecret(env,request.url)||!env.CINEMATE_ACCOUNTS_SECRET||!env.CINEMATE_ACCOUNTS_URL)return {ok:false};
  const fingerprint=await hash(session),grant=await read(env,request,GRANT,'account');
- if(grant?.fingerprint===fingerprint)return {ok:true};
  try{
+  if(grant?.fingerprint===fingerprint&&grant.userId){
+   const state=await entryGrantState(env,grant.userId,session);
+   if(state.id===grant.subscriptionId&&state.generation===grant.generation)return {ok:true};
+  }
   const endpoint=new URL(env.CINEMATE_ACCOUNTS_URL);
   if(endpoint.origin!=='https://script.google.com'||!/^\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(endpoint.pathname))return {ok:false};
-  const client=hex(new Uint8Array(await crypto.subtle.sign('HMAC',await hmacKey(env),encoder.encode(request.headers.get('CF-Connecting-IP')||'unknown'))));
+  const client=hex(new Uint8Array(await crypto.subtle.sign('HMAC',await hmacKey(env,request.url),encoder.encode(request.headers.get('CF-Connecting-IP')||'unknown'))));
   const b={action:'me',client,secret:env.CINEMATE_ACCOUNTS_SECRET,session};
-  const result=await accountRequest(env,b,payload=>upstream(endpoint,payload));
+  const result=await accountRequest(env,b,payload=>upstream(endpoint,payload),{requireSubscription:true});
   if(!result?.ok||!result.user)return {ok:false};
-  const token=await sign(env,request,{kind:'account',fingerprint,exp:Date.now()+2*60000});
+  const state=await entryGrantState(env,result.user.id,session);
+  const token=await sign(env,request,{kind:'account',fingerprint,userId:result.user.id,subscriptionId:state.id,generation:state.generation,exp:Date.now()+2*60000});
   return {ok:true,cookie:setCookie(GRANT,token,120)};
  }catch{return {ok:false}}
 }
@@ -70,12 +77,12 @@ async function sharedLibrary(env,s,change){
  throw Error('No se pudieron guardar los cambios de prueba.');
 }
 export async function previewAccount(env,request,input){
- if(!previewHost(request.url))return null;
+ if(!entryEnabled(env,request.url))return null;
  const action=input.action,login=String(input.login||'').trim().toLowerCase();
  if(action==='register')return failure('Las cuentas las entrega el administrador o distribuidor.',403);
- if(action==='health'&&validSecret(env))return success({ready:true});
- if((action==='salt'||action==='login')&&login==='acceso'){
-  if(!validSecret(env))return failure('Falta configurar la clave de cuentas del entorno de prueba.',503);
+ if(action==='health'&&previewHost(request.url)&&validSecret(env,request.url)&&!env.CINEMATE_ACCOUNTS_URL)return success({ready:true,sharedOnly:true});
+ if(sharedEnabled(env,request.url)&&(action==='salt'||action==='login')&&login==='acceso'){
+  if(!validSecret(env,request.url))return failure('El acceso todavía no está configurado.',503);
   if(action==='salt')return success({salt:SALT,previewShared:true});
   if(typeof input.proof!=='string'||!/^[a-f0-9]{64}$/.test(input.proof)||await hash(input.proof)!==VERIFIER)return failure('Usuario o contraseña incorrectos.',401);
   const id=hex(crypto.getRandomValues(new Uint8Array(32))),exp=Date.now()+30*day,p={kind:'shared',id,exp};
