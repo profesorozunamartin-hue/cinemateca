@@ -12,6 +12,28 @@
  const phoneBrowser=nativeMobile||isPhoneBrowser(navigator.userAgent||'',navigator.standalone===true||matchMedia('(display-mode: standalone)').matches);
  if(nativeMobile)document.documentElement.classList.add('cm-native-mobile');
  const webVod=phoneBrowser&&!nativeMobile&&!document.body.classList.contains('cm-tv');
+ // Device-local progress. The existing login identifies the active profile; never send minutes to the API.
+ const progressScope='cm-progress-profile-v1';
+ function progressStore(){
+  try{
+   const profile=localStorage.getItem(progressScope);
+   if(!profile)return null;
+   const key='cm-progress-v1:'+profile;
+   const rows=JSON.parse(localStorage.getItem(key)||'[]');
+   return {key,rows:Array.isArray(rows)?rows.filter(x=>x&&typeof x.key==='string'):[]};
+  }catch(_){return null}
+ }
+ const progress={
+  get(key){const row=progressStore()?.rows.find(x=>x.key===key);return row&&Number.isFinite(row.time)&&row.time>=0?row:null},
+  put(key,time,episode=null){
+   if(!key||!Number.isFinite(time)||time<0)return;
+   const data=progressStore();if(!data)return;
+   try{const rows=data.rows.filter(x=>x.key!==key);rows.push({key,time:Math.floor(time),episode});localStorage.setItem(data.key,JSON.stringify(rows.slice(-250)))}catch(_){}
+  },
+  remove(key){const data=progressStore();if(data)try{localStorage.setItem(data.key,JSON.stringify(data.rows.filter(x=>x.key!==key)))}catch(_){}},
+  scope(){try{return localStorage.getItem(progressScope)}catch(_){return null}}
+ };
+ if(!nativeMobile)window.CineMATEProgress=progress;
  if(webVod)document.documentElement.classList.add('cm-phone-vod');
  let webPlayback=null;
  // Fullscreen and rotation can finish in different frames on Android.
@@ -634,6 +656,20 @@
   }
   let alive=true,ended=false,dismissed=false,panel=null,status=null,chosen=null,poll=null,wait=null,yt=null,observer=null;
   let position=0,stallDismissed=false,nativeBuffering=false;const stalled=recoveryClock();
+  const progressKey=!nativeMobile&&options.progressKey,profile=progress.scope();
+  let checkpoint=null,lastSaved=0,previousState=null;
+  function flushProgress(){
+   if(progressKey&&profile&&profile===progress.scope()&&checkpoint!==null){progress.put(progressKey,checkpoint);lastSaved=Date.now()}
+  }
+  function saveProgress(state,time,duration){
+   if(!progressKey||!profile||profile!==progress.scope()||!Number.isFinite(time)||!Number.isFinite(duration)||duration<=0)return;
+   if(checkpoint===null&&(state!==1||time<Math.max(1,(options.offset||0)-3)))return;
+   if(![1,2].includes(state))return;
+   checkpoint=Math.max(0,Math.floor(time));
+   if(Date.now()-lastSaved>=10000||state===2&&previousState!==2)flushProgress();
+   previousState=state;
+  }
+  if(progressKey){window.addEventListener('pagehide',flushProgress);document.addEventListener('visibilitychange',flushProgress)}
   function rememberPosition(time,duration){if(Number.isFinite(time)&&time>=0&&(!Number.isFinite(duration)||duration<=0||time<duration-2))position=Math.floor(time)}
   let auto=true;try{auto=localStorage.getItem('cm-next-episode')!=='off'}catch(_){}
   const tools=create('div','cm-pilot-tools'),autoButton=create('button','cm-pilot-auto',''),manual=create('button','cm-pilot-next','Siguiente ›');
@@ -665,6 +701,7 @@
    if(!alive||ended)return;
    if(!timedEpisode)removeFilmGuard();
    ended=true;clearInterval(poll);clearTimeout(wait);
+   if(progressKey){if(failed)flushProgress();else if(profile&&profile===progress.scope()){checkpoint=null;progress.remove(progressKey)}}
    if(!failed&&auto&&!dismissed&&!document.hidden&&candidate()){go();return}
    if(timedEpisode)removeFilmGuard();
    if(failed||!dismissed)show(failed?'error':'ended',0);
@@ -709,7 +746,7 @@
     syncFilmProgress?.(time,duration);
     syncFilmAudio?.(target);
     syncFilmCC?.(target);
-    rememberPosition(Number(time),Number(duration));sampleActivity(target,state,Number(time));
+    rememberPosition(Number(time),Number(duration));saveProgress(state,Number(time),Number(duration));sampleActivity(target,state,Number(time));
     if(state!==3){stallDismissed=false;if(panel?.dataset.mode==='stalled')hide()}
     if(stalled(state===3,!document.hidden,Date.now())){if(!stallDismissed)show('stalled',0);return}
     if(Number.isFinite(duration)&&duration>0&&remaining>0&&remaining<=20&&[1,2].includes(state)&&auto&&!dismissed)show('preview',Math.ceil(remaining));
@@ -721,6 +758,7 @@
   const time=()=>tick(media),end=()=>finish(),error=()=>{if(media.tagName==='VIDEO')rememberPosition(media.currentTime,media.duration);finish(true)},waiting=()=>{nativeBuffering=true;tick(media)},playing=()=>{nativeBuffering=false;tick(media)};
   function stop(){
    if(!alive)return;
+   flushProgress();window.removeEventListener('pagehide',flushProgress);document.removeEventListener('visibilitychange',flushProgress);
    alive=false;
    clearInterval(poll);clearTimeout(wait);observer?.disconnect();
    removeFilmGuard();nativePlayers.delete(media);hide();tools.remove();
@@ -1732,7 +1770,7 @@ function sectionPlayback(screen,frame,release){
   sheet.scrollTop=0
  }
  const launch=button('▶︎ Reproducir',null,'pt-play'),list=button('Episodios',()=>display('Episodios')),related=button('Similares',()=>display('Similares')),details=button('Ficha',()=>display('Ficha'));
- const hint=make('span','pt-rotation','Al tocar Reproducir, la pantalla pasará al modo horizontal.');
+ const hint=make('span','pt-rotation','Al tocar Reproducir, CineMATE intentará abrir la pantalla horizontal.');
  hint.id='cmRotationHint';
  launch.setAttribute('aria-describedby',hint.id);
  actions.append(hint,launch,list,related,details);
@@ -1757,7 +1795,8 @@ function sectionPlayback(screen,frame,release){
   summary.hidden=!summary.textContent;meta.hidden=!meta.textContent;
   hint.hidden=!!(retry||waiting||play().disabled);
   launch.disabled=!retry&&(play().disabled||waiting);
-  set(launch,retry?'Reintentar':waiting?'Cargando…':'▶︎ Reproducir');
+  const resume=play().dataset.cmResume;
+  set(launch,retry?'Reintentar':waiting?'Cargando…':resume?'▶︎ '+resume:'▶︎ Reproducir');
   launch.onclick=()=>start(source.querySelector('.cm-title-layout > .hero-meta button')||play());
   if(waiting&&mode)display('');
   list.hidden=movie()||(!document.querySelector('#episodeGrid .episode-card:not(:disabled),#collectionDetail .collection-episode-card:not(:disabled)')&&!seasons().length);

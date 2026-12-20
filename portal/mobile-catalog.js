@@ -7,7 +7,7 @@
  const light=save||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=4;
  const route=()=>location.pathname+location.search+location.hash;
  const rails=()=>Array.from(document.querySelectorAll('.shelf-rail'));
- const field=()=>document.querySelector('#seriesSearch,#collectionSearch');
+ const field=()=>document.querySelector('#seriesSearch,#collectionSearch,#search');
  const snapshot=()=>({url:route(),y:scrollY,x:rails().map(r=>r.scrollLeft),query:field()?.value||'',
   count:document.querySelectorAll('#grid>.film,#collectionGrid>.film').length});
  let generation=0;
@@ -24,7 +24,7 @@
  // Keep the live grid when a movie is a same-document history entry.
  let previous=null;
  function remember(){
-  previous=snapshot();
+  previous=snapshot();saveList();
   return {cmFromCatalog:true};
  }
  function resume(){

@@ -3,8 +3,12 @@
   const series = Object.freeze({title:'El puntero',year:2011,genre:'Drama político',episodeCount:39,playlistId:'PL-4I35YERBxJyxPiusQ-cyhJiJtCRQY6w'});
   const el = id => document.getElementById(id);
   try{const root=el('hero'),copy=root.querySelector('.hero-content');const current={...series,slug:'el-puntero',castNames:['Julio Chávez','Rodrigo de la Serna']};const detail=window.CineMATETitleDetail?.layout(root,current,[],{copy,button:el('playSeries'),href:x=>'/serie.html?id='+encodeURIComponent(x.slug)+'&v=2'});if(detail)fetch('/api/series-index?v=2').then(r=>r.ok?r:fetch('/series-data.json')).catch(()=>fetch('/series-data.json')).then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d?.series))detail.refresh(d.series)}).catch(()=>{});}catch(e){console.warn('Ficha de serie',e)}
-  let player=null, ready=false, selected=0, generation=0, ids=[];
+  const progress=window.CineMATEProgress,seriesKey='series:el-puntero',last=progress?.get(seriesKey)?.episode;
+  const initial=Number.isInteger(last)&&last>=0&&last<series.episodeCount?last:0;
+  let player=null, ready=false, selected=initial, generation=0, ids=[];
   const list=el('episodeGrid'), buttons=[];
+  const updateResume=()=>{const b=el('playSeries');if(Number.isInteger(progress?.get(seriesKey)?.episode))b.dataset.cmResume='Continuar episodio '+(selected+1);else delete b.dataset.cmResume};
+  updateResume();
   const verifiedThumbs=["S6KQkxnvglw","uab-uPAQQSI","Y1Tla_Bdjks","hZWeQYPXww4","OOhFojrrrag","8OG15Rf2L3M","w2Y1zM72JoM","B_2AULlPiPw","raOqjc2JBqE","nXXI38yvzGY","JauyG9xY1Lk","yuK3_tlUfU0","C6F83dyZXQQ","v9YF3QHhUzk","ZqM29fep7A8","EqWT0bxzEpw","3Knj347fEwU","hBaAXNweRwU","_m-UIeceBrQ","3leEHWNM4hA","OQNhBzsFC8g","dJD7JJeCbJQ","F_JcZIX8rzQ","HYjT4T-N1eg",null,"ujcrtK1tEGI","tJA7rt_0DFA",null,"fMTTVmKU8ds",null,null,"OlnHBclr4r4",null,"FNyVxjD42Zk","WPX2S2kkJO0",null,"4pbotQkUz14",null,"SjVJ8FADurk"];
   const seriesPoster="https://www.eltrecetv.com.ar/resizer/v2/el-puntero-3NHJTBVVRFAIPOOBQ23DCBZ4ZQ.jpg?auth=12fd87f4b69a94f7fe25f1b928cc9a92f68dabdddb254a3cf6ce6c3d8fb94897&width=767";
   function addThumb(art,id){
@@ -39,7 +43,7 @@
   window.addEventListener('resize',updateRail);
   for(let i=0;i<series.episodeCount;i++){
     const button=document.createElement('button');
-    button.type='button'; button.className='episode-card'; button.setAttribute('aria-pressed',String(i===0));
+    button.type='button'; button.className='episode-card'; button.setAttribute('aria-pressed',String(i===initial));
     const art=document.createElement('span'); art.className='episode-art';art.dataset.priority=i<8?'1':'0';
     const number=document.createElement('span'); number.className='episode-number'; number.textContent=String(i+1).padStart(2,'0');
     const play=document.createElement('span');play.className='episode-play';play.textContent='▶';play.setAttribute('aria-hidden','true');
@@ -57,7 +61,7 @@
   requestAnimationFrame(updateRail);window.CineMATEMask?.hide();
   function mark(i){
     if(i<0||i>=buttons.length)return;
-    selected=i; buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+    selected=i; updateResume(); buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
     el('watchTitle').textContent=series.title+' · Episodio '+(i+1);
   }
   function sync(){
@@ -139,9 +143,12 @@
       thumbProbeTimer=setTimeout(()=>{if(thumbProbe){check(thumbProbe);stopThumbProbe();}},12000);
     }catch(_){stopThumbProbe();}
   }
-  preloadThumbnails();
-  function openEpisode(i,offset=0){
+  if(!window.CineMATEMobileCatalog?.save&&!window.CineMATEMobileCatalog?.light)preloadThumbnails();
+  function openEpisode(i,offset){
     if(!Number.isInteger(i)||i<0||i>=buttons.length)return;
+    const progressKey=seriesKey+':episode:'+i;
+    if(offset===undefined)offset=progress?.get(progressKey)?.time||0;
+    progress?.put(seriesKey,0,i);
     window.CineMATEBack?.enter('episode',()=>el('close').click());
     stopThumbProbe();mark(i);el('hero').hidden=true;el('player').hidden=false;
     const screen=el('screen'),continuity=window.CineMATEContinuity,id=ids[i]||verifiedThumbs[i],individual=/^[\w-]{11}$/.test(id||'');
@@ -153,8 +160,8 @@
     frame.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     const trackable=individual&&Boolean(continuity?.prepare(frame));if(!individual&&continuity)continuity.prepareList(frame);
     continuity?.ownFullscreen(frame);if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,seriesPoster,()=>openEpisode(i,offset));else screen.replaceChildren(frame);
-    if(trackable)continuity.attach(screen,frame,{controls:el('close').parentElement,orderedQueue:true,playOnReady:true,onRetry:position=>openEpisode(i,position),next:()=>i+1<buttons.length&&!buttons[i+1].disabled?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)});
-    else if(!individual&&continuity){const options={controls:el('close').parentElement,orderedQueue:true,onRetry:()=>openEpisode(i),next:()=>i+1<buttons.length&&!buttons[i+1].disabled?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)};const message=continuity.attachUntracked(screen,options);message('Identificando episodios…');continuity.resolveList(screen,frame,series.playlistId,i,values=>{if(!frame.isConnected)return;ids=values;applyThumbnailIds(values);openEpisode(i)},()=>message('No se pudo identificar la lista. Usá Siguiente para continuar.'))}
+    if(trackable)continuity.attach(screen,frame,{controls:el('close').parentElement,orderedQueue:true,playOnReady:true,offset,progressKey,onRetry:position=>openEpisode(i,position),next:()=>i+1<buttons.length&&!buttons[i+1].disabled?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)});
+    else if(!individual&&continuity){const options={controls:el('close').parentElement,orderedQueue:true,onRetry:()=>openEpisode(i),next:()=>i+1<buttons.length&&!buttons[i+1].disabled?{title:series.title+' · Episodio '+(i+2),index:i+1}:null,onNext:n=>openEpisode(n.index)};const message=continuity.attachUntracked(screen,options);message('Identificando episodios…');continuity.resolveList(screen,frame,series.playlistId,i,values=>{if(!frame.isConnected)return;ids=values;applyThumbnailIds(values);openEpisode(i,offset)},()=>message('No se pudo identificar la lista. Usá Siguiente para continuar.'))}
     if(!continuity?.expanded(screen))el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
   }
   el('playSeries').addEventListener('click',()=>openEpisode(selected));

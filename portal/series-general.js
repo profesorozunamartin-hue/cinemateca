@@ -16,6 +16,10 @@
   const drive=direct&&data.provider==='drive';
   const countLabel=drive&&Number.isInteger(data.totalEpisodes)?data.count+' de '+data.totalEpisodes+' episodios disponibles':data.count+' episodios';
   const episodeLabel=i=>direct?(data.episodes[i].title||'Episodio '+(i+1)):'Episodio '+(i+1);
+  const progress=window.CineMATEProgress,seriesKey='series:'+slug;
+  const episodeKey=i=>seriesKey+':episode:'+String(direct?data.episodes[i]?.id:i);
+  const last=progress?.get(seriesKey)?.episode;
+  const initial=Number.isInteger(last)&&last>=0&&last<data.count?last:0;
   const series=Object.freeze({title:family?.title||data.title,episodeCount:data.count,playlistId:data.playlist});
   summary.textContent=data.synopsis||'';summary.hidden=!summary.textContent;title.textContent=series.title;document.title=series.title+' | CineMATE';
   // A local editorial synopsis takes priority. TMDB is queried only if needed.
@@ -47,8 +51,10 @@
   document.getElementById('playSeries').disabled=false;
   try{const root=document.getElementById('hero');window.CineMATETitleDetail?.layout(root,{...data,title:series.title},catalog.series,{copy:root.querySelector('.hero-content'),button:document.getElementById('playSeries'),summary,href:x=>'/serie.html?id='+encodeURIComponent(x.slug)+'&v=2'});}catch(e){console.warn('Ficha de serie',e)}
   const el = id => document.getElementById(id);
-  let player=null, ready=false, selected=0, generation=0, ids=[];
+  let player=null, ready=false, selected=initial, generation=0, ids=[];
   const list=el('episodeGrid'), buttons=[];
+  const updateResume=()=>{const b=el('playSeries');if(Number.isInteger(progress?.get(seriesKey)?.episode))b.dataset.cmResume='Continuar episodio '+(selected+1);else delete b.dataset.cmResume};
+  updateResume();
   function addThumb(art,id){
     if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return;
     const previous=art.querySelector('.episode-thumb');
@@ -56,9 +62,9 @@
     if(previous)previous.remove();
     art.classList.remove('has-thumb');
     const img=document.createElement('img');img.className='episode-thumb';img.dataset.videoId=id;img.alt='';img.loading=art.dataset.priority==='1'?'eager':'lazy';img.fetchPriority=art.dataset.priority==='1'?'high':'auto';img.decoding='async';img.draggable=false;
-    const variants=['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg'];let attempt=0;
+    const variants=window.CineMATEMobileCatalog?['hqdefault.jpg']:['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg'];let attempt=0;
     const loadNext=()=>{if(!img.isConnected)return;if(++attempt>=variants.length){img.remove();art.classList.remove('has-thumb');return;}img.src='https://i.ytimg.com/vi/'+id+'/'+variants[attempt];};
-    img.addEventListener('load',()=>{if(img.naturalWidth<(attempt===0?1280:attempt===1?640:300)||img.naturalHeight<(attempt===0?720:attempt===1?360:180)){loadNext();return;}art.classList.add('has-thumb');});
+    img.addEventListener('load',()=>{if(img.naturalWidth<(variants[attempt]==='maxresdefault.jpg'?1280:variants[attempt]==='sddefault.jpg'?640:300)||img.naturalHeight<(variants[attempt]==='maxresdefault.jpg'?720:variants[attempt]==='sddefault.jpg'?360:180)){loadNext();return;}art.classList.add('has-thumb');});
     img.addEventListener('error',loadNext);
     art.prepend(img);img.src='https://i.ytimg.com/vi/'+id+'/'+variants[0];
   }
@@ -80,7 +86,7 @@
   window.addEventListener('resize',updateRail);
   for(let i=0;i<series.episodeCount;i++){
     const button=document.createElement('button');
-    button.type='button'; button.className='episode-card'; button.setAttribute('aria-pressed',String(i===0));
+    button.type='button'; button.className='episode-card'; button.setAttribute('aria-pressed',String(i===initial));
     const art=document.createElement('span'); art.className='episode-art';art.dataset.priority=i<8?'1':'0';
     const number=document.createElement('span'); number.className='episode-number'; number.textContent=String(direct?(data.episodes[i].number||i+1):i+1).padStart(2,'0');
     const play=document.createElement('span');play.className='episode-play';play.textContent='▶';play.setAttribute('aria-hidden','true');
@@ -95,7 +101,7 @@
   requestAnimationFrame(updateRail);window.CineMATEMask?.hide();
   function mark(i){
     if(i<0||i>=buttons.length)return;
-    selected=i; buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+    selected=i; updateResume(); buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
     el('watchTitle').textContent=series.title+(family?' · '+family.entries.find(e=>e.item.slug===slug).label:'')+' · '+episodeLabel(i);
   }
   function sync(){
@@ -115,7 +121,7 @@
     } catch (_) {}
   }
   const apiReady=new Promise(resolve=>{
-    if(drive){resolve(false);return;}
+    if(drive||okru||direct){resolve(false);return;}
     if(window.YT&&window.YT.Player){resolve(true);return;}
     window.onYouTubeIframeAPIReady=()=>resolve(true);
     const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
@@ -178,15 +184,18 @@
       thumbProbeTimer=setTimeout(()=>{if(thumbProbe){check(thumbProbe);stopThumbProbe();}},12000);
     }catch(_){stopThumbProbe();}
   }
-  if(!direct)preloadThumbnails();
+  if(!direct&&!window.CineMATEMobileCatalog?.save&&!window.CineMATEMobileCatalog?.light)preloadThumbnails();
 
   // All episodic collections use the shared CineMATE ordered-queue player.
   const continuity=window.CineMATEContinuity,screen=el('screen'),controls=el('close').parentElement;
   let stopList=()=>{};
   function resolvedEpisode(i){const id=direct?data.episodes[i]?.id:ids[i]||data.episodes?.[i]?.id;return /^[\w-]{11}$/.test(id||'')?id:null;}
   function nextEpisode(i){const next=i+1;return next<buttons.length&&!buttons[next].disabled?{title:episodeLabel(next),index:next}:null;}
-  function openEpisode(i,offset=0){
+  function openEpisode(i,offset){
     if(!Number.isInteger(i)||i<0||i>=buttons.length||buttons[i].disabled)return;
+    const progressKey=episodeKey(i);
+    if(offset===undefined)offset=progress?.get(progressKey)?.time||0;
+    progress?.put(seriesKey,0,i);
     window.CineMATEBack?.enter('episode',()=>el('close').click());
     stopThumbProbe();stopList();stopList=()=>{};
     continuity?.reset(screen,true);generation++;const token=generation;
@@ -200,7 +209,7 @@
       frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.referrerPolicy='no-referrer';
       continuity?.ownFullscreen(frame);
       if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,coverArt,()=>openEpisode(i,offset));else screen.replaceChildren(frame);
-      const options={controls,orderedQueue:true,offset,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:position=>openEpisode(i,position)};
+      const options={controls,orderedQueue:true,offset,progressKey,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:position=>openEpisode(i,position)};
       if(!continuity?.attachOk?.(screen,frame,options))continuity?.attachUntracked(screen,options);
       return;
     }
@@ -226,7 +235,7 @@
     if(!id&&continuity)continuity.prepareList(frame);
     continuity?.ownFullscreen(frame);if(window.CineMATEMask)window.CineMATEMask.playback(screen,frame,frame.title,coverArt,()=>openEpisode(i,offset));
     else screen.replaceChildren(frame);
-    const options={controls,orderedQueue:true,playOnReady:true,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:position=>openEpisode(i,position)};
+    const options={controls,orderedQueue:true,playOnReady:true,offset,progressKey,next:()=>nextEpisode(i),onNext:n=>openEpisode(n.index),onRetry:position=>openEpisode(i,position)};
     if(trackable)continuity.attach(screen,frame,options);
     else if(!id&&continuity){
       const message=continuity.attachUntracked(screen,options);
@@ -235,7 +244,7 @@
         if(token!==generation||!frame.isConnected)return;
         ids=values.slice(0,buttons.length);applyThumbnailIds(values);
         buttons.forEach((b,j)=>{b.disabled=j>=ids.length});
-        if(resolvedEpisode(i))openEpisode(i);
+        if(resolvedEpisode(i))openEpisode(i,offset);
       },()=>message('No se pudo identificar la lista. Usá Siguiente para continuar.'));
     }
     if(!continuity?.expanded(screen))el('player').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});

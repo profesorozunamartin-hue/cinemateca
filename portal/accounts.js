@@ -183,7 +183,7 @@ function reset(token){
 async function verify(token){
  open('verify');status('Verificando…');const g=generation;try{await api('verify',{token});if(g!==generation)return;login();status('Tu cuenta está verificada. Ya podés ingresar.')}catch(e){if(g===generation){status(e.message,true);link('Solicitar un nuevo enlace',recover)}}
 }
-function privacy(){open('privacy');description('Las cuentas son entregadas por la administración o los distribuidores. Si tenés una cuenta, se guardan tu nombre, usuario, correo, credenciales protegidas, películas guardadas, selecciones de reproducción y días de acceso. Usamos estos datos para tu cuenta, recomendaciones y estadísticas del servicio. No se almacena el vídeo ni el minuto de reproducción.');description('Podés solicitar ayuda o la eliminación de tu cuenta escribiendo a martinozuna.autor@gmail.com.');link('Volver',user?accountPage:login)}
+function privacy(){open('privacy');description('Las cuentas son entregadas por la administración o los distribuidores. Si tenés una cuenta, se guardan tu nombre, usuario, correo, credenciales protegidas, películas guardadas, selecciones de reproducción y días de acceso. Usamos estos datos para tu cuenta, recomendaciones y estadísticas del servicio. No se almacena el vídeo ni el minuto de reproducción en el servidor. En este navegador se guarda el progreso y el último episodio para tu cuenta; podés eliminar esos datos borrando los datos del sitio.');description('Podés solicitar ayuda o la eliminación de tu cuenta escribiendo a martinozuna.autor@gmail.com.');link('Volver',user?accountPage:login)}
 function genres(m){return String(m.genre||'').toLowerCase().split(/[,;|·]+/).map(x=>x.trim()).filter(Boolean)}
 function shelf(title,items,options={},target=body){
  if(!items.length)return;
@@ -224,7 +224,7 @@ function featuredDiscovery(target){
  if(list.length)shelf('Descubrí películas',list,{},target);
 }
 async function logoutAccount(){
- try{await api('logout');user=null;resetLibrary();refreshButtons();location.replace('/ingreso.html')}catch(e){status(e.message,true)}
+ try{await api('logout');try{localStorage.removeItem('cm-progress-profile-v1')}catch(_){}user=null;resetLibrary();refreshButtons();location.replace('/ingreso.html')}catch(e){status(e.message,true)}
 }
 function drawLibrary(){
  if(!user||currentPage!=='library')return;
@@ -359,7 +359,7 @@ function syncAccountRoute(){
 }
 async function init(){
  setup();
- try{const h=await api('health');ready=!!h.ready;refreshButtons();if(ready){const me=await api('me');if(!user){user=me.user;resetLibrary(me.library)}refreshButtons()}}catch{/* El acceso permanece visible incluso si falla la consulta de sesión. */}
+ try{const h=await api('health');ready=!!h.ready;refreshButtons();if(ready){const me=await api('me');if(!user){user=me.user;try{if(user?.username)localStorage.setItem('cm-progress-profile-v1',String(user.username).toLowerCase());else localStorage.removeItem('cm-progress-profile-v1')}catch(_){}resetLibrary(me.library)}refreshButtons()}}catch{/* El acceso permanece visible incluso si falla la consulta de sesión. */}
  const match=location.hash.match(/^#(verificar|recuperar)=([a-f0-9]{64})$/);if(match){history.replaceState(null,'',location.pathname+location.search);if(match[1]==='verificar')verify(match[2]);else reset(match[2])}else syncAccountRoute()
 }
 init();
