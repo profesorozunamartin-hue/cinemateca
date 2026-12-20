@@ -33,3 +33,43 @@
  }
  window.CineMATETitleDetail=Object.freeze({movie,layout});
 })();
+// The installed TV WebView injects its remote after the page has loaded.
+;(()=>{
+ if(!/CineMATE-TV\//.test(navigator.userAgent)||window!==top)return;
+ const root=document.documentElement;
+ function install(){
+  const remote=window.cmAndroidTVKey;
+  if(!root.classList.contains('cm-android-tv')||typeof remote!=='function')return;
+  observer.disconnect();
+  window.cmAndroidTVKey=function(key,action='down',repeat=false){
+   const a=document.activeElement;
+   const bar=a?.closest('.cm-captain-controls,.cm-vod-brand');
+   if(action!=='down'||!bar||!a.matches('input[type=range]:enabled')||
+      !bar.closest('.cm-tv-playing:not(.cm-tv-asleep)')||!['left','right','up','down'].includes(key))
+    return remote(key,action,repeat);
+   // Let the APK handle lock screens, wake timers and modal focus first.
+   const result=remote(key==='up'||key==='down'?'right':key,action,repeat);
+   if(result!=='native'||document.activeElement!==a)return result;
+   if(key==='left'||key==='right'){
+    const row=[...bar.querySelectorAll('button,input[type=range],select')].filter(x=>{
+     const style=getComputedStyle(x);
+     return !x.disabled&&x.tabIndex>=0&&x.offsetWidth&&x.offsetHeight&&style.visibility==='visible'&&style.pointerEvents!=='none'&&Number(style.opacity)>0;
+    }).sort((x,y)=>x.getBoundingClientRect().left-y.getBoundingClientRect().left);
+    const i=row.indexOf(a),next=row[i+(key==='right'?1:-1)];
+    if(i>=0&&next){
+     next.focus({preventScroll:true});
+     remote('syncFocus','down',false);
+    }
+   }else{
+    const step=a.matches('.cm-captain-volume,.cm-native-vol')?5:10;
+    const old=a.value;
+    a.valueAsNumber+=(key==='up'?step:-step);
+    if(a.value!==old)for(const event of ['input','change'])a.dispatchEvent(new Event(event,{bubbles:true}));
+   }
+   return true;
+  };
+ }
+ const observer=new MutationObserver(install);
+ observer.observe(root,{attributes:true,attributeFilter:['class']});
+ install();
+})();

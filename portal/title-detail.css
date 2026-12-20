@@ -66,3 +66,15 @@
  html.cm-native-mobile .cinema .cm-detail-cover:not(.player-cover-transition) .player-cover-mate{height:150px!important}
  html.cm-native-mobile .cinema .cm-detail-cover:not(.player-cover-transition) .player-cover-play{top:100px!important}
 }
+
+/* The TV layout puts recommendations below the synopsis, in a full-width row. */
+html.cm-android-tv .cinema :is(.cm-detail-cover:not(.player-cover-transition),.cm-title-layout)>.cm-title-similar:not([hidden]){
+ max-height:none!important;height:auto!important;overflow:visible!important;align-self:start!important;
+ padding:1.2vh 1.3vw!important;gap:1vh 1.2vw!important;opacity:1;margin-bottom:5vh
+}
+html.cm-android-tv .cinema .cm-title-similar .cm-title-heading{margin:0;font-size:clamp(20px,2vw,34px)}
+html.cm-android-tv .cinema .cm-title-similar .cm-title-related{padding:.7vh .5vw;scroll-margin-block:6vh}
+html.cm-android-tv .cinema .cm-title-similar .cm-title-related-art{height:9vh;flex-basis:4vw}
+html.cm-android-tv .cinema .cm-title-similar .cm-title-related-copy strong{overflow:visible;white-space:normal;display:block}
+html.cm-android-tv .cinema #screen:not(.cm-tv-playing):has(>.cm-detail-cover:not(.player-cover-transition,.cm-toky-cover)){max-height:none!important}
+html.cm-android-tv .cm-tv-playing:has(>.cm-vod-brand .cm-native-seek:not([hidden])) .cm-tv-transport{display:none!important}
