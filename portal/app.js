@@ -512,7 +512,7 @@ const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap(),shelfReset=ne
 const trackedShelves=new Set();let shelfRevealFrame=0;
 function updateShelfReveals(){
  shelfRevealFrame=0;if(document.hidden||document.body.classList.contains('film-detail'))return;
- const height=window.innerHeight;const revealAt=height*.83;
+ const height=window.innerHeight;const revealAt=phoneCatalog?height:height*.83;
  for(const section of trackedShelves){
   if(!section.isConnected){trackedShelves.delete(section);continue}
   if(section.closest('[hidden]'))continue;
@@ -596,6 +596,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   rail.replaceChildren(fragment);
   // Check only the leading cards as the shelf approaches, not the entire catalog.
   // Preserve the scroll position and never move cards after interaction or visibility.
+  if(phoneCatalog&&section.isConnected&&!section.closest('[hidden]'))window.CineMATEArt?.prime?.(rail);
   if(prioritize&&!phoneCatalog){const entries=[...rail.children].map((card,i)=>({card,m:list[i]}));
    Promise.all(list.slice(0,4).map(measureShelfArt)).then(()=>{
     if(!section.isConnected||rail.scrollLeft>2||section.contains(document.activeElement))return;
@@ -611,6 +612,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   rail.append(placeholder);
  }else prepare();
  frame.append(rail,prev,next);section.append(head,frame);container.insertBefore(section,before);
+ if(!defer&&phoneCatalog&&!section.closest('[hidden]'))window.CineMATEArt?.prime?.(rail);
  if(defer){shelfPreparation.set(section,prepare);shelfPreloadObserver.observe(section)}
 
  prev.hidden=next.hidden=true;
@@ -618,18 +620,18 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  const activate=(allowAnimation=true)=>{
   if(!section.isConnected||visible)return;visible=true;
   prepare();
-  const animate=allowAnimation!==false&&section.classList.contains('shelf-pending')&&!section.contains(document.activeElement);
+  const animate=!phoneCatalog&&allowAnimation!==false&&section.classList.contains('shelf-pending')&&!section.contains(document.activeElement);
   section.classList.remove('shelf-pending');
   if(animate)section.classList.add('shelf-enter');
   if(!activated){activated=true;update();requestAnimationFrame(()=>{if(section.isConnected)update()});if(rowObserver)rowObserver.observe(rail);}
  };
  const reset=()=>{
   if(!visible||section.contains(document.activeElement))return;
-  visible=false;section.classList.remove('shelf-enter');section.classList.add('shelf-pending');
+  visible=false;section.classList.remove('shelf-enter');if(!phoneCatalog)section.classList.add('shelf-pending');
  };
  if(key!==null)section.classList.add('shelf-progressive');
  // Every offscreen row is armed before scrolling; visible initial content stays immediate.
- if(section.getBoundingClientRect().top>window.innerHeight*.83)section.classList.add('shelf-pending');
+ if(!phoneCatalog&&section.getBoundingClientRect().top>window.innerHeight*.83)section.classList.add('shelf-pending');
  shelfActivation.set(section,activate);shelfReset.set(section,reset);trackedShelves.add(section);
  shelfObserver?.observe(section);
  section.addEventListener('focusin',()=>activate(false));
@@ -997,7 +999,7 @@ const heroQualityCache=new Map();
 function qualityHeroImage(raw,priority='low'){
  let url;try{url=new URL(raw,location.origin);if(url.protocol!=='https:'||url.username||url.password)return Promise.resolve(null)}catch{return Promise.resolve(null)}
  const key=url.href;if(heroQualityCache.has(key))return heroQualityCache.get(key);
- const task=new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;resolve(ok?{url:key,width:image.naturalWidth,height:image.naturalHeight}:null)};const timer=setTimeout(()=>finish(false),4500);image.onload=()=>{const w=image.naturalWidth,h=image.naturalHeight;finish(w>=HERO_MIN_WIDTH&&h>=HERO_MIN_HEIGHT&&w/h>=1.4&&w/h<=2.5)};image.onerror=()=>finish(false);image.decoding='async';image.fetchPriority=priority;image.src=key;if(image.complete&&image.naturalWidth)image.onload()});
+ const task=new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;resolve(ok?{url:key,width:image.naturalWidth,height:image.naturalHeight}:null)};const timer=setTimeout(()=>{finish(false);image.removeAttribute('src')},4500);image.onload=()=>{const w=image.naturalWidth,h=image.naturalHeight;finish(w>=HERO_MIN_WIDTH&&h>=HERO_MIN_HEIGHT&&w/h>=1.4&&w/h<=2.5)};image.onerror=()=>finish(false);image.decoding='async';image.fetchPriority=priority;image.src=key;if(image.complete&&image.naturalWidth)image.onload()});
  heroQualityCache.set(key,task);return task;
 }
 async function qualifyHero(m,priority='low'){
@@ -1050,8 +1052,9 @@ function preparePoster(url,priority='auto'){
  if(posterCache.has(url))return posterCache.get(url);
  const image=new Image();image.fetchPriority=priority;image.decoding='async';
  const ready=new Promise(resolve=>{
-  let done=false;
-  const finish=ok=>{if(done)return;done=true;if(ok)readyHeroImages.add(url);resolve(ok)};
+  let done=false,timer=0;
+  const finish=ok=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;if(ok)readyHeroImages.add(url);resolve(ok)};
+  timer=setTimeout(()=>{finish(false);image.removeAttribute('src')},6000);
   const loaded=()=>{if(typeof image.decode==='function')image.decode().then(()=>finish(true),()=>finish(image.naturalWidth>0));else finish(true)};
   image.onload=loaded;image.onerror=()=>finish(false);image.src=url;if(image.complete){if(image.naturalWidth)loaded();else finish(false)}
  });
@@ -1183,6 +1186,12 @@ async function feature(){
  const fresh=pool.filter(m=>!seen.has(work(m))),older=pool.filter(m=>seen.has(work(m))&&!previous.has(work(m))),last=pool.filter(m=>previous.has(work(m)));
  const candidates=[],queued=new Set();
  function enqueue(list){for(const m of spread(list)){const key=work(m);if(queued.has(key))continue;queued.add(key);candidates.push(m)}}
+ // On phones, start with one locally hosted, verified panorama already present in the live catalog.
+ // The remaining slides are still sampled from the entire catalog and keep their quality checks.
+ if(phoneCatalog){
+  const local=fresh.filter(m=>localOpeningArt(m)?.wide);
+  if(local.length)enqueue(randomSample(local,1));
+ }
  enqueue(fresh.filter(hasHeroArt));enqueue(fresh.filter(m=>!hasHeroArt(m)));enqueue(older);enqueue(last);
  function remember(m){const key=work(m);recent=recent.filter(x=>x!==key);recent.push(key);recent=recent.slice(-40);try{localStorage.setItem(historyKey,JSON.stringify(recent))}catch{}}
 
@@ -1197,7 +1206,7 @@ async function feature(){
   controls.hidden=heroMovies.length<2;syncDots();
  }
  async function worker(){while(version===heroSelectionVersion&&accepted<HERO_LIMIT&&cursor<candidates.length){const m=candidates[cursor++];try{accept(await qualifyHero(m,accepted?'low':'high'));}catch{}}}
- await Promise.all(Array.from({length:phoneCatalog?.light?1:phoneCatalog?2:3},worker));
+ await Promise.all(Array.from({length:phoneCatalog?1:3},worker));
  if(version!==heroSelectionVersion)return;
  if(!accepted){heroMovies=[];hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;return;}
  preloadNext();

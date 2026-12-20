@@ -14,7 +14,7 @@
   const url=safe(raw),y=url.match(yt);
   if(y){
    const base='https://i.ytimg.com/vi/'+y[1]+'/';
-   return ['hqdefault.jpg','mqdefault.jpg','sddefault.jpg'].map(name=>({url:base+name,minW:300,minH:170}));
+   return [...['hqdefault.jpg','mqdefault.jpg','sddefault.jpg'].map(name=>({url:base+name,minW:300,minH:170})),{url,minW:300,minH:170}];
   }
   const match=url.match(/^https:\/\/image\.tmdb\.org\/t\/p\/(?:original|w[0-9]+)\/([\w-]+\.(?:jpg|jpeg|webp|png))$/i);
   if(match){
@@ -32,5 +32,20 @@
   next();
  }
  function movieFallback(m){if(m.provider!=='youtube')return '';try{const u=new URL(m.url),id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];return /^[\w-]{11}$/.test(id||'')?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''}catch{return ''}}
- window.CineMATEArt={set,variants,movieFallback};
+ // Prioritise only a few nearby cards after their thumbnail sources have been chosen.
+ // Do not upgrade lightweight catalog thumbnails to full-resolution title art.
+ function prime(container){
+  const phone=window.CineMATEMobileCatalog;
+  if(!phone||!container?.isConnected||container.closest('[hidden]')||document.body.classList.contains('film-detail'))return;
+  const rect=container.getBoundingClientRect();
+  if(rect.top>innerHeight+350||rect.bottom<0)return;
+  const cards=Array.from(container.children).filter(node=>node.matches('.film,.series-card')).slice(0,phone.save?1:2);
+  for(const card of cards){
+   const poster=card.querySelector('.poster');
+   poster?.cmLoadPoster?.();
+   const img=poster?.querySelector('img')||card.querySelector('img.series-art');
+   if(img?.hasAttribute('src')){img.fetchPriority='high';img.loading='eager'}
+  }
+ }
+ window.CineMATEArt={set,variants,movieFallback,prime};
 })();

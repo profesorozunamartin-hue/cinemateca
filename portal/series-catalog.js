@@ -60,7 +60,7 @@
  function setupObservers(){
   shelfObserver?.disconnect();shelfPreloadObserver?.disconnect();rowObserver?.disconnect();
   shelfPreloadObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);shelfPreparation.get(entry.target)?.();}},{rootMargin:window.CineMATEMobileCatalog?.light?'160px 0px':'500px 0px',threshold:0}):null;
-  shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting&&entry.intersectionRatio>=.2){observer.unobserve(entry.target);shelfActivation.get(entry.target)?.();}},{threshold:.2}):null;
+  shelfObserver=typeof IntersectionObserver==='function'?new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting&&(window.CineMATEMobileCatalog||entry.intersectionRatio>=.2)){observer.unobserve(entry.target);shelfActivation.get(entry.target)?.();}},{threshold:window.CineMATEMobileCatalog?0:.2}):null;
   rowObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const entry of entries)entry.target.dispatchEvent(new Event('scroll'))}):null;
  }
 function addShelf(container,title,list,key=null,before=null,repeat=false,options={}){
@@ -85,6 +85,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   const fragment=document.createDocumentFragment();
   for(const m of list)fragment.append(card(m));
   rail.replaceChildren(fragment);
+  if(section.isConnected)window.CineMATEArt?.prime?.(rail);
  }
  if(defer){
   const placeholder=el('div',null,'shelf-reserve');placeholder.setAttribute('aria-hidden','true');
@@ -92,6 +93,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   rail.append(placeholder);
  }else prepare();
  frame.append(rail,prev,next);section.append(head,frame);container.insertBefore(section,before);
+ if(!defer)window.CineMATEArt?.prime?.(rail);
  if(defer){shelfPreparation.set(section,prepare);shelfPreloadObserver.observe(section)}
 
  prev.hidden=next.hidden=true;
@@ -102,13 +104,13 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   section.classList.remove('shelf-pending');
   if(key!==null&&(repeat||!revealedShelves.has(key))){
    if(!repeat)revealedShelves.add(key);
-   if(!reducedMotion.matches)section.classList.add('shelf-enter');
+   if(!window.CineMATEMobileCatalog&&!reducedMotion.matches)section.classList.add('shelf-enter');
   }
   update();requestAnimationFrame(()=>{if(section.isConnected)update()});if(rowObserver)rowObserver.observe(rail);
  };
  if(key!==null&&shelfObserver){
   section.classList.add('shelf-progressive');
-  if((repeat||!revealedShelves.has(key))&&!reducedMotion.matches)section.classList.add('shelf-pending');
+  if(!window.CineMATEMobileCatalog&&(repeat||!revealedShelves.has(key))&&!reducedMotion.matches)section.classList.add('shelf-pending');
   shelfActivation.set(section,activate);
   shelfObserver.observe(section);
   section.addEventListener('focusin',()=>{if(shelfObserver)shelfObserver.unobserve(section);activate()},{once:true});

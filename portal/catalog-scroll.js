@@ -30,6 +30,7 @@
   function append(before){const frag=document.createDocumentFragment();for(const item of all.slice(cursor,cursor+size))frag.append(card(item));cursor=Math.min(cursor+size,all.length);grid.insertBefore(frag,before);return cursor<all.length}
   let more=append(null);
   while(more&&cursor<(mobile?.count||0))more=append(null);
+  if(mobile)window.CineMATEArt?.prime?.(grid);
   if(more)mount(grid,(tail)=>append(tail),options);
  }
  function shelves(grid,groups,add,options={}){
