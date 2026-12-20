@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T19:23:21.025982+00:00",
+  "checkedAt": "2026-12-20T22:54:44.121947+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -149,7 +149,7 @@
       "id": "hiox-telefe",
       "name": "Telefe",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCHc3el42hXKKhjs_1vzWk9A: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-eltrece",
@@ -418,14 +418,14 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-abc-tv-paraguay",
       "name": "ABC TV (Paraguay)",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCEklbFbPoMaV1ciEb-0mAxg: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-teleamazonas",
