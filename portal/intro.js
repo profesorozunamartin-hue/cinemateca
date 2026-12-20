@@ -19,6 +19,7 @@
  .cm-intro-overlay .cm-intro-sound[hidden]{display:none!important}
  .cm-intro-overlay.cm-collapse .cm-intro-skip{opacity:0;pointer-events:none}
  body.cm-intro-active{overflow:hidden!important}
+ body.cm-entry.cm-intro-active>.entry-main{visibility:hidden}
  body.cm-intro-shown #startupSplash{display:none!important}
  @keyframes cm-intro-flash{0%{transform:scaleX(1);opacity:0}30%{transform:scaleX(.85);opacity:1}100%{transform:scaleX(0);opacity:0}}
  @media(prefers-reduced-motion:reduce){.cm-intro-overlay:not(.cm-intro-desktop),.cm-intro-overlay:not(.cm-intro-desktop) video{transition:none}.cm-intro-overlay:not(.cm-intro-desktop).cm-collapse .cm-intro-line{animation:none}}
@@ -33,7 +34,7 @@
  function play(manual=false,onDone=null){
   if(active||(!home()&&!document.body.classList.contains('cm-entry')))return;
   active=true;
-  const isDesktop=desktop();
+  const isDesktop=desktop(),entryTransition=document.body.classList.contains('cm-entry')&&typeof onDone==='function';
   const overlay=document.createElement('div');overlay.className='cm-intro-overlay'+(isDesktop?' cm-intro-desktop':'');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Presentación de CineMATE');
   const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.defaultMuted=false;v.muted=false;v.setAttribute('playsinline','');v.setAttribute('disablepictureinpicture','');v.tabIndex=-1;
   const line=document.createElement('div');line.className='cm-intro-line';line.setAttribute('aria-hidden','true');
@@ -44,8 +45,8 @@
   document.documentElement.classList.remove('cm-intro-pending');
   let ended=false,started=false,hardTimer;
   const focus=document.activeElement;
-  const end=animate=>{if(ended)return;ended=true;clearTimeout(startTimer);clearTimeout(hardTimer);v.pause();document.removeEventListener('keydown',escape,true);if(animate&&(isDesktop||!reduced())){overlay.classList.add('cm-collapse');const fadeAt=isDesktop?740:450;setTimeout(()=>overlay.classList.add('cm-out'),fadeAt);setTimeout(remove,isDesktop?1080:800)}else remove()};
-  function remove(){overlay.remove();v.removeAttribute('src');v.load();document.body.classList.remove('cm-intro-active');active=false;if(manual&&focus?.isConnected)focus.focus({preventScroll:true});if(typeof onDone==='function')onDone()}
+  const end=animate=>{if(ended)return;ended=true;clearTimeout(startTimer);clearTimeout(hardTimer);v.pause();document.removeEventListener('keydown',escape,true);if(animate&&(isDesktop||!reduced())){overlay.classList.add('cm-collapse');const fadeAt=isDesktop?740:450;if(!entryTransition)setTimeout(()=>overlay.classList.add('cm-out'),fadeAt);setTimeout(remove,isDesktop?1080:800)}else remove()};
+  function remove(){if(entryTransition){overlay.classList.add('cm-collapse');overlay.replaceChildren();v.removeAttribute('src');v.load();onDone();return}overlay.remove();v.removeAttribute('src');v.load();document.body.classList.remove('cm-intro-active');active=false;if(manual&&focus?.isConnected)focus.focus({preventScroll:true});if(typeof onDone==='function')onDone()}
   const escape=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();end(false)}};
   document.addEventListener('keydown',escape,true);
   skip.onclick=()=>end(false);

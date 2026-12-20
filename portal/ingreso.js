@@ -21,7 +21,7 @@ function profile(user){try{if(user?.username)localStorage.setItem('cm-progress-p
 function enter(){
  if(finished)return;finished=true;message('');
  const destination=target();
- const navigate=()=>{try{if(new URL(destination,location.origin).pathname==='/')sessionStorage.setItem('cm-entry-intro-completed','1')}catch{}location.replace(destination)};
+ const navigate=()=>{try{if(['/','/index.html'].includes(new URL(destination,location.origin).pathname))sessionStorage.setItem('cm-entry-intro-completed','1')}catch{}location.replace(destination)};
  if(typeof window.CMPlayEntryIntro==='function')window.CMPlayEntryIntro(navigate);else navigate();
 }
 form.addEventListener('submit',async e=>{
