@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T23:36:59.938584+00:00",
+  "checkedAt": "2026-12-20T02:27:23.795987+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -190,8 +190,8 @@
     {
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
     },
     {
       "id": "hiox-senado",
@@ -286,8 +286,8 @@
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCxDteokWBemJvLI_I0VUGdA: The channel is not currently live"
     },
     {
       "id": "hiox-somos",
@@ -359,7 +359,7 @@
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
       "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
     },
     {
       "id": "hiox-abc-tv-paraguay",
