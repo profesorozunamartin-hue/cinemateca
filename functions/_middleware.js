@@ -3,6 +3,7 @@ export async function onRequest(context){
  const {request,env,next}=context,url=new URL(request.url),path=url.pathname;
  if(!entryEnabled(env,request.url))return next();
  // Administration has its own independent credentials; keep public art endpoints available to it.
+ if(path==='/descargas/cinemate-tv.apk')return next();
  if(/^\/api\/(?:accounts|admin|poster|backdrop)(?:\/|$)/.test(path)||/^\/(?:admin|ingreso)(?:\.html|\/|$)/.test(path)||path==='/creditos.html'||path==='/creditos')return next();
  const gate=await authenticateEntry(env,request);
  if(!gate.ok){
