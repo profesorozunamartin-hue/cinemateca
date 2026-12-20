@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=1280">
 <title>CineMATE TV</title>
-<link rel="stylesheet" href="/sala-tv.css?v=6">
-<script defer src="/sala-tv.js?v=6"></script>
+<link rel="stylesheet" href="/sala-tv.css?v=7">
+<script defer src="/sala-tv.js?v=7"></script>
 </head>
 <body>
-<header><strong>Cine<b>MATE</b></strong><span id="account"></span><time id="clock"></time></header>
+<header><strong><img src="/mate-transparent-icon.webp" alt="">Cine<b>MATE</b></strong><span id="account"></span><time id="clock"></time></header>
 <main>
 <section id="top"><div id="photo"></div><div id="copy"><small id="label"></small><h1 id="name">CineMATE</h1><p id="meta"></p><p id="story"></p><button id="play" hidden>▶　Reproducir</button></div></section>
 <div id="bar"><h2 id="group">Destacados</h2><span id="counter"></span></div>
@@ -17,12 +17,12 @@
 <nav id="rail" aria-label="Secciones"></nav>
 <div id="shade" hidden>
 <form id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-<strong>Cine<b>MATE</b></strong><h2 id="gateTitle">Ingresá para continuar</h2>
+<strong><img src="/mate-transparent-icon.webp" alt="">Cine<b>MATE</b></strong><h2 id="gateTitle">Ingresá para continuar</h2>
 <p id="chosen"></p>
-<input id="login" name="login" placeholder="Usuario" aria-label="Usuario" autocomplete="username" maxlength="254" required>
-<input id="password" name="password" type="password" aria-label="Contraseña" placeholder="Contraseña" autocomplete="current-password" maxlength="128" required>
+<input id="login" inputmode="none" name="login" placeholder="Usuario" aria-label="Usuario" autocomplete="username" maxlength="254" required>
+<input id="password" inputmode="none" name="password" type="password" aria-label="Contraseña" placeholder="Contraseña" autocomplete="current-password" maxlength="128" required>
 <label id="rememberRow"><input id="remember" name="remember" type="checkbox">Recordar este dispositivo</label>
 <p role="status" id="msg"></p>
 <button type="submit" id="submit">Ingresar y reproducir</button><button type="button" id="cancel">Volver al catálogo</button>
-</form></div>
+</form><section hidden id="pad" aria-labelledby="padTitle"><h2 id="padTitle"></h2><div id="keys"></div></section></div>
 </body></html>
