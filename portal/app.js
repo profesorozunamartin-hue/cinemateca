@@ -1400,11 +1400,9 @@ async function init(retry=false){
   }
   const embedded=$('filmCatalog');
   if(embedded&&!retry){const data=validatePublicCatalog(JSON.parse(embedded.textContent));embedded.remove();saveLocalCatalog(data);installCatalog(data);return}
-  // Only dimension-verified catalog art may enter the main carousel; keep the normal startup splash.
-  const hasOpening=false;
   const cached=!deep&&!retry?readLocalCatalog():null;
   if(cached){installCatalog(cached);if(!(phoneCatalog||isCineMobile)||!localCatalogFresh())refreshLocalCatalog(cached);return}
-  if(deep||movieCatalogPage){showStartup();}else if(!searching&&!hasOpening){showStartup();setTimeout(hideStartup,1200);}
+  if(movieCatalogPage&&!deep)showStartup();
   const data=await fetchPublicCatalog(retry);installCatalog(data);
  }catch(e){
   if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');

@@ -45,7 +45,16 @@
   document.documentElement.classList.remove('cm-intro-pending');
   let ended=false,started=false,hardTimer;
   const focus=document.activeElement;
-  const end=animate=>{if(ended)return;ended=true;clearTimeout(startTimer);clearTimeout(hardTimer);v.pause();document.removeEventListener('keydown',escape,true);if(animate&&(isDesktop||!reduced())){overlay.classList.add('cm-collapse');const fadeAt=isDesktop?740:450;if(!entryTransition)setTimeout(()=>overlay.classList.add('cm-out'),fadeAt);setTimeout(remove,isDesktop?1080:800)}else remove()};
+  function revealHome(){
+   const hero=document.getElementById('hero');
+   if(manual||!hero||hero.hidden||hero.getAttribute('aria-busy')!=='true')return remove();
+   // Allow a slow first cover to settle, but never trap a network error behind the intro.
+   const finish=()=>{observer.disconnect();clearTimeout(limit);remove()};
+   const observer=new MutationObserver(()=>{if(hero.hidden||hero.getAttribute('aria-busy')!=='true')finish()});
+   const limit=setTimeout(finish,1200);
+   observer.observe(hero,{attributes:true,attributeFilter:['aria-busy','hidden']});
+  }
+  const end=animate=>{if(ended)return;ended=true;clearTimeout(startTimer);clearTimeout(hardTimer);v.pause();document.removeEventListener('keydown',escape,true);if(animate&&(isDesktop||!reduced())){overlay.classList.add('cm-collapse');const fadeAt=isDesktop?740:450;if(manual&&!entryTransition)setTimeout(()=>overlay.classList.add('cm-out'),fadeAt);setTimeout(revealHome,isDesktop?1080:800)}else remove()};
   function remove(){if(entryTransition){overlay.classList.add('cm-collapse');overlay.replaceChildren();v.removeAttribute('src');v.load();onDone();return}overlay.remove();v.removeAttribute('src');v.load();document.body.classList.remove('cm-intro-active');active=false;if(manual&&focus?.isConnected)focus.focus({preventScroll:true});if(typeof onDone==='function')onDone()}
   const escape=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();end(false)}};
   document.addEventListener('keydown',escape,true);
@@ -57,17 +66,10 @@
   v.src=src;v.volume=1;v.play().catch(()=>{if(ended)return;v.muted=true;v.play().then(()=>{if(!ended&&v.muted)sound.hidden=false}).catch(()=>end(false))});
  }
  if(document.body.classList.contains('cm-entry')){window.CMPlayEntryIntro=done=>play(true,done);return}
- let entryPlayed=false;try{entryPlayed=sessionStorage.getItem('cm-entry-intro-completed')==='1';if(entryPlayed)sessionStorage.removeItem('cm-entry-intro-completed')}catch(_){}
  const logo=document.querySelector('.masthead .logo');if(logo){logo.title='Reproducir presentación de CineMATE';logo.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!home())return;e.preventDefault();if(active)return;window.scrollTo({top:0,behavior:'instant'});play(true)})}
- // Start directly, without a preliminary HEAD request or a stored session flag.
- // Returning from another CineMATE section should not interrupt navigation.
- const nav=performance.getEntriesByType('navigation')[0];
- let internal=false;try{const ref=new URL(document.referrer);internal=ref.origin===location.origin&& !['/','/index.html'].includes(ref.pathname)}catch{}
- if(entryPlayed){document.documentElement.classList.remove('cm-intro-pending');if(nativeMobile)try{sessionStorage.setItem('cm-mobile-intro-seen','1')}catch(_){};return}
- if(nativeMobile){
-  let shown=false,manual=false;try{shown=sessionStorage.getItem('cm-mobile-intro-seen')==='1';manual=sessionStorage.getItem('cm-mobile-intro-manual')==='1'}catch(_){}
-  if(home()&&(manual||(!shown&&nav?.type!=='back_forward'))){try{sessionStorage.setItem('cm-mobile-intro-seen','1');sessionStorage.removeItem('cm-mobile-intro-manual')}catch(_){}play(manual)}
-  else document.documentElement.classList.remove('cm-intro-pending');
- }else if(home()&&nav?.type!=='back_forward'&&(!internal||nav?.type==='reload'))play(false);
- else document.documentElement.classList.remove('cm-intro-pending');
+ // The first-paint decision belongs to the home document only.
+ if(home()&&document.documentElement.classList.contains('cm-intro-pending')){
+  if(nativeMobile)try{sessionStorage.setItem('cm-mobile-intro-seen','1');sessionStorage.removeItem('cm-mobile-intro-manual')}catch{}
+  play(false);
+ }else document.documentElement.classList.remove('cm-intro-pending');
 })();

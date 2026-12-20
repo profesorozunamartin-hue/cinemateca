@@ -21,7 +21,17 @@ function profile(user){try{if(user?.username)localStorage.setItem('cm-progress-p
 function enter(){
  if(finished)return;finished=true;message('');
  const destination=target();
- const navigate=()=>{try{if(['/','/index.html'].includes(new URL(destination,location.origin).pathname))sessionStorage.setItem('cm-entry-intro-completed','1')}catch{}location.replace(destination)};
+ const root=document.documentElement;
+ root.classList.add('leaving');
+ root.classList.remove('checking');
+ form.elements.password.value='';
+ const dest=new URL(destination,location.origin);
+ // The home document plays the intro while it loads the catalog.
+ if(['/','/index.html'].includes(dest.pathname)&&!dest.search&&(!dest.hash||dest.hash==='#hero')){
+  location.replace('/#cm-entrada');
+  return;
+ }
+ const navigate=()=>location.replace(destination);
  if(typeof window.CMPlayEntryIntro==='function')window.CMPlayEntryIntro(navigate);else navigate();
 }
 form.addEventListener('submit',async e=>{
@@ -30,7 +40,7 @@ form.addEventListener('submit',async e=>{
  const s=await api('salt',{login});const p=await proof(s.previewShared?password.toLowerCase():password,s.salt);
  const result=await api('login',{login,proof:p,remember:d.get('remember')==='on'});if(!result.user)throw Error('No se pudo confirmar la cuenta.');profile(result.user);enter();
  }catch(err){message(err.message||'No se pudo ingresar.',true)}
- finally{busy=false;submit.disabled=false;form.removeAttribute('aria-busy')}
+ finally{busy=false;if(!finished){submit.disabled=false;form.removeAttribute('aria-busy')}}
 });
 function openRecovery(reset=false){
  recovery.hidden=false;document.getElementById('recoveryTitle').textContent=reset?'Nueva contraseña':'Recuperar contraseña';recoverForm.hidden=reset;resetForm.hidden=!reset;recoverStatus.textContent='';(reset?resetForm:recoverForm).querySelector('input').focus();
@@ -40,5 +50,5 @@ document.getElementById('recoveryBack').onclick=()=>{recovery.hidden=true;resetT
 recoverForm.onsubmit=async e=>{e.preventDefault();const b=recoverForm.querySelector('button');b.disabled=true;recoverStatus.textContent='Enviando…';try{await api('recover',{login:recoverForm.elements.login.value.trim()});recoverStatus.textContent='Si la cuenta existe, recibirás un correo.'}catch(err){recoverStatus.textContent=err.message}finally{b.disabled=false}};
 resetForm.onsubmit=async e=>{e.preventDefault();const b=resetForm.querySelector('button'),pw=resetForm.elements.password.value;if(pw!==resetForm.elements.confirm.value){recoverStatus.textContent='Las contraseñas no coinciden.';return}b.disabled=true;try{const salt=toHex(crypto.getRandomValues(new Uint8Array(32)));const result=await api('reset',{token:resetToken,salt,proof:await proof(pw,salt)});recovery.hidden=true;history.replaceState(null,'',location.pathname+location.search);message(result.warning?'Contraseña actualizada. '+result.warning:'Contraseña actualizada. Ingresá con tu nueva clave.')}catch(err){recoverStatus.textContent=err.message}finally{b.disabled=false}};
 (async()=>{const action=location.hash.match(/^#(verificar|recuperar)=([a-f0-9]{64})$/);if(action){if(action[1]==='recuperar'){resetToken=action[2];openRecovery(true);return}try{await api('verify',{token:action[2]});message('Tu cuenta está verificada. Ya podés ingresar.')}catch(err){message(err.message,true)}history.replaceState(null,'',location.pathname+location.search);return}
- try{const me=await api('me');if(!busy&&!finished){profile(me.user);if(me.user)enter()}}catch{/* una cuenta vencida puede iniciar sesión nuevamente */}})();
+ try{const me=await api('me');if(!busy&&!finished&&recovery.hidden&&(document.documentElement.classList.contains('checking')||(!form.elements.login.value&&!form.elements.password.value))){profile(me.user);if(me.user)enter()}}catch{/* La sesión vencida permite reintentar. */}finally{document.documentElement.classList.remove('checking')}})();
 })();
