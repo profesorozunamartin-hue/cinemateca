@@ -1,36 +1,40 @@
 'use strict';
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
-const source=fs.readFileSync(path.join(__dirname,'../assets/remote.js'),'utf8');
-function fixture(){
- const scheduled=[],nodes=[],mem=new Map(),ids=new Map();let dialog=null,screen=null;
- function make(id,x=20,y=20,tag='BUTTON',attrs={}){
-  const klass=new Set();const item={id,tagName:tag,isConnected:true,disabled:false,tabIndex:0,clicked:0,style:{},attrs,classList:{contains:k=>klass.has(k),add:k=>klass.add(k),remove:k=>klass.delete(k)},getBoundingClientRect:()=>({left:x,top:y,width:120,height:50,right:x+120,bottom:y+50}),getAttribute:k=>attrs[k]||null,closest:()=>null,matches:q=>{
-   if(tag==='INPUT'&&q.includes('input:not('))return attrs.type!=='checkbox';
-   if(tag==='IFRAME'&&q.includes('iframe'))return true;
-   if(tag==='BUTTON'&&q.includes('.player-cover-play'))return id==='play';
-   return false;
-  },focus:()=>{doc.activeElement=item},scrollIntoView:()=>{},click:()=>{item.clicked++},querySelector:()=>null,querySelectorAll:()=>[],contains:()=>false,dispatchEvent:()=>true};
-  ids.set(id,item);return item;
- }
- const body=make('body',0,0,'BODY'),html=make('html',0,0,'HTML');
- const doc={body,documentElement:html,head:{append(){}},activeElement:body,createElement:()=>({}),querySelector:q=>q==='meta[name=viewport]'?{}:null,
- querySelectorAll:q=>q.startsWith('#player:not')?(screen?[screen]:[]):q.startsWith('dialog[open]')?(dialog?[dialog]:[]):q==='.cm-tv-remote-focus'?nodes.filter(n=>n.classList.contains('cm-tv-remote-focus')):nodes,
- getElementById:k=>ids.get(k)||null,addEventListener(){}};
- const win={addEventListener(){},scrollBy(){}},ctx={window:win,document:doc,location:{origin:'https://cinemateca.pages.dev',pathname:'/',search:'',hash:''},history:{state:null,back(){}},innerHeight:720,innerWidth:1280,getComputedStyle:()=>({display:'block',visibility:'visible',pointerEvents:'auto'}),sessionStorage:{getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v)},requestAnimationFrame:f=>scheduled.push(f),Event:class{},PointerEvent:class{},CustomEvent:class{}};
- vm.runInNewContext(source,ctx);return {win,doc,nodes,make,html,setDialog:d=>dialog=d,setScreen:s=>screen=s,flush:()=>{while(scheduled.length)scheduled.shift()()}};
-}
-const f=fixture(),a=f.make('first',20,20),b=f.make('second',200,20),c=f.make('third',20,120);
-f.nodes.push(a,b,c);f.flush();assert.equal(f.doc.activeElement,a);
-f.win.cmAndroidTVKey('right');assert.equal(f.doc.activeElement,b);
-f.win.cmAndroidTVKey('left');assert.equal(f.doc.activeElement,a);
-f.win.cmAndroidTVKey('down');assert.equal(f.doc.activeElement,c);
-f.win.cmAndroidTVKey('ok');assert.equal(c.clicked,1);f.win.cmAndroidTVKey('ok','down',true);assert.equal(c.clicked,1);
-const dialog=f.make('modal',20,20,'DIALOG'),field=f.make('username',50,50,'INPUT',{type:'text'}),submit=f.make('submit',50,150);
-dialog.querySelectorAll=()=>[field,submit];f.setDialog(dialog);
-f.win.cmAndroidTVKey('right');assert.equal(f.doc.activeElement,field);assert.equal(f.win.cmAndroidTVKey('ok'),'keyboard');
-f.win.cmAndroidTVKey('down');assert.equal(f.doc.activeElement,submit);f.win.cmAndroidTVKey('ok');assert.equal(submit.clicked,1);
-f.setDialog(null);
-const screen=f.make('screen'),close=f.make('close');screen.querySelector=q=>q.startsWith(':scope>iframe')?{}:null;screen.closest=q=>q==='#player'?{querySelector:()=>close}:null;f.setScreen(screen);
-assert.equal(f.win.cmAndroidTVBack(),true);assert.equal(close.clicked,1);
-f.setScreen(null);f.html.classList.add('cm-game-open');assert.equal(f.win.cmAndroidTVKey('right','down'),'native');assert.equal(f.win.cmAndroidTVKey('right','up'),'native');
-console.log('TV remote: direction, activation, form input, modal isolation, playback back, game keyup/down OK.');
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=process.env.GITHUB_WORKSPACE||path.resolve(__dirname,'../..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const remote=read('android-tv/assets/remote.js'),drive=read('android-tv/assets/drive.js'),css=read('portal/cinema.css');
+const fixture='<!doctype html><html><head><meta name="viewport" content="width=device-width"><style>'+css+'</style><style>body{margin:0}.catalog-shelf{margin:10px}.shelf-rail{display:flex!important;height:168px!important;gap:12px!important;overflow:auto!important}.film{flex:0 0 160px!important;height:154px!important;position:relative}.poster{display:block!important;width:100%;height:120px!important}.episode-card{width:160px;height:150px;flex:none}#screen{width:600px;height:300px;position:relative}.cm-captain-controls{position:absolute;bottom:0;display:flex}dialog{width:300px}</style></head><body><main><section class="catalog-shelf shelf-pending"><div class="shelf-rail" tabindex="0" aria-label="Películas"><article class="film"><div id="a" class="poster" role="button" tabindex="0" aria-label="Título A">A</div></article><article class="film" aria-hidden="true"><button id="ghost">Fantasma</button></article><article class="film"><div id="b" class="poster" role="button" tabindex="0" aria-label="Título B">B</div></article></div><button class="shelf-arrow" id="arrow">Siguiente</button></section><section class="catalog-shelf shelf-pending"><div class="shelf-rail" tabindex="0" aria-label="Series"><button id="c" class="episode-card">Episodio 1</button><button id="d" class="episode-card">Episodio 2</button></div></section><section class="catalog-shelf" id="lazy"><div class="shelf-rail" aria-label="Documentales"><div class="shelf-reserve" aria-hidden="true"></div></div></section><section id="player" hidden><button id="close">Atrás</button><div id="screen"></div></section></main></body></html>';
+(async()=>{const browser=await chromium.launch({headless:true});
+try{
+ const ctx=await browser.newContext({viewport:{width:1280,height:720},userAgent:'Mozilla/5.0 CineMATE-TV/0.3'});
+ await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname==='drive.google.com')return r.fulfill({contentType:'text/html',body:'<!doctype html><body><video></video><div class="ytp-chrome-bottom">Controles</div><div class="ytp-caption-window">Subtítulos</div></body>'});if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:fixture});return r.fulfill({status:200,body:''})});
+ const p=await ctx.newPage();await p.goto('https://cinemateca.pages.dev/');
+ await p.evaluate(remote);
+ const active=()=>p.evaluate(()=>document.activeElement.id);
+ const key=k=>p.evaluate(k=>window.cmAndroidTVKey(k),k);
+ await p.waitForFunction(()=>document.activeElement.id==='a');
+ assert.equal(await p.locator('.shelf-pending').first().evaluate(e=>getComputedStyle(e).opacity),'1');
+ await key('right');assert.equal(await active(),'b');await key('left');assert.equal(await active(),'a');
+ await key('down');assert.equal(await active(),'c');await key('right');assert.equal(await active(),'d');
+ await p.evaluate(()=>setTimeout(()=>{document.querySelector('#lazy .shelf-rail').innerHTML='<button class="episode-card" id="e">Doc 1</button><button class="episode-card" id="f">Doc 2</button>'},120));
+ await key('down');await p.waitForFunction(()=>document.activeElement.id==='f');
+ assert.equal(await p.locator('.cm-tv-remote-focus').count(),1);
+ await p.evaluate(()=>{const dlg=document.createElement('dialog');dlg.innerHTML='<input id="username"><button id="submit">Ingresar</button>';document.body.append(dlg);dlg.showModal()});
+ await p.waitForFunction(()=>document.activeElement.id==='username');assert.equal(await key('ok'),'keyboard');
+ await p.evaluate(()=>document.querySelector('dialog').remove());
+ console.log('PASS: card/row navigation, hidden targets, lazy row, unique focus and modal keyboard');
+ await p.evaluate(()=>{document.getElementById('player').hidden=false;document.getElementById('screen').innerHTML='<iframe title="Serie de prueba" src="https://drive.google.com/file/d/example/preview"></iframe>';document.getElementById('close').onclick=()=>{document.getElementById('screen').replaceChildren();document.getElementById('player').hidden=true}});
+ await p.waitForSelector('.cm-tv-hold');
+ const frame=await p.locator('#screen iframe').elementHandle();const df=await frame.contentFrame();await df.evaluate(drive);
+ await df.evaluate(()=>{const v=document.querySelector('video');Object.defineProperty(v,'paused',{get:()=>!!window.pausedFlag});Object.defineProperty(v,'readyState',{get:()=>4});v.dispatchEvent(new Event('playing'))});
+ await p.waitForTimeout(4000);assert.equal(await p.locator('.cm-tv-hold').count(),1);
+ await p.waitForSelector('.cm-tv-hold',{state:'detached',timeout:5000});
+ await p.waitForTimeout(3000);assert.equal(await p.locator('.cm-tv-asleep').count(),0);
+ await p.waitForFunction(()=>document.querySelector('#screen').classList.contains('cm-tv-asleep'),{},{timeout:8000});
+ await df.locator('.ytp-chrome-bottom').waitFor({state:'hidden',timeout:2000});assert(await df.locator('.ytp-caption-window').isVisible());
+ await key('down');assert.equal(await p.locator('.cm-tv-asleep').count(),0);await df.locator('.ytp-chrome-bottom').waitFor({state:'visible'});
+ await p.getByRole('button',{name:'Bloquear',exact:true}).click();assert.equal(await p.evaluate(()=>window.cmAndroidTVBack()),true);assert.equal(await p.locator('#player').isVisible(),true);
+ await p.getByRole('button',{name:'Desbloquear',exact:true}).click();assert.equal(await p.evaluate(()=>window.cmAndroidTVBack()),true);await p.waitForSelector('#player',{state:'hidden'});
+ console.log('PASS: 6-second loading cover, 6-second controls, Drive controls restored and captions preserved, lock and return');
+ await ctx.close();
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

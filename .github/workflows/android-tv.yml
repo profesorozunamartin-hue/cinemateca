@@ -17,8 +17,28 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Verify TV remote navigation
-        run: node android-tv/tests/remote.test.cjs
+        with:
+          sparse-checkout: |
+            android-tv
+            portal/mate-transparent-hd.webp
+            portal/cinema.css
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Verify TV remote navigation and timing in Chromium
+        run: |
+          node --check android-tv/assets/remote.js
+          node --check android-tv/assets/drive.js
+          cd "$RUNNER_TEMP"
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          cp "$GITHUB_WORKSPACE/android-tv/tests/remote.test.cjs" ./remote.test.cjs
+          node remote.test.cjs
       - name: Install Android build tools
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
@@ -53,13 +73,8 @@ jobs:
           set -euo pipefail
           SDK="$ANDROID_HOME"
           BT="$SDK/build-tools/35.0.0"
-          PLATFORM="$SDK/platforms/android-35/android.jar"
-          "$BT/aapt2" compile --dir build-tv/res -o build-tv/res.zip
-          "$BT/aapt2" link -I "$PLATFORM" --manifest android-tv/AndroidManifest.xml -A android-tv/assets -o build-tv/unsigned.apk build-tv/res.zip
-          javac -source 8 -target 8 -encoding UTF-8 -classpath "$PLATFORM" -d build-tv/classes $(find android-tv/src -name '*.java')
-          jar cf build-tv/classes.jar -C build-tv/classes .
-          "$BT/d8" --release --min-api 23 --lib "$PLATFORM" --output build-tv/dex build-tv/classes.jar
-          zip -j build-tv/unsigned.apk build-tv/dex/classes.dex
+          gradle -p android-tv assembleRelease --no-daemon --stacktrace
+          cp "$(find android-tv/build/outputs/apk/release -name '*-unsigned.apk' -print -quit)" build-tv/unsigned.apk
           "$BT/zipalign" -p -f 4 build-tv/unsigned.apk build-tv/aligned.apk
           if [ -n "$TV_KEYSTORE_B64" ]; then
             printf '%s' "$TV_KEYSTORE_B64" | base64 -d > build-tv/signing.jks
@@ -81,8 +96,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view tv-v0.2.0-beta >/dev/null 2>&1; then
+          if gh release view tv-v0.3.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create tv-v0.2.0-beta build-tv/CineMATE-TV-beta.apk build-tv/CineMATE-TV-beta.apk.sha256 --prerelease --title "CineMATE TV 0.2.0 beta" --notes "Complete CineMATE catalog and existing sign-in, with Android TV / Google TV remote navigation. Online catalog and channel updates do not require reinstalling. Physical-TV compatibility still requires testing. If the previous beta was signed with a different test key, Android requires uninstalling that beta before installation." --target "$GITHUB_SHA"
+            gh release create tv-v0.3.0-beta build-tv/CineMATE-TV-beta.apk build-tv/CineMATE-TV-beta.apk.sha256 --prerelease --title "CineMATE TV 0.3.0 beta" --notes "TV-only row/card navigation, playback controls, six-second overlays and Drive control synchronization on compatible WebViews. Online catalog remains shared. Physical-TV and provider compatibility require testing. If the previous beta was signed with a different test key, Android requires uninstalling that beta before installation." --target "$GITHUB_SHA"
           fi
