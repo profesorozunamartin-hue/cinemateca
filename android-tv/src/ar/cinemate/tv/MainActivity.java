@@ -37,7 +37,7 @@ public class MainActivity extends Activity {
   super.onCreate(state);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);immersive();
   remoteScript=readAsset("remote.js");driveScript=readAsset("drive.js");
   root=new FrameLayout(this);root.setBackgroundColor(Color.BLACK);web=new WebView(this);web.setBackgroundColor(Color.BLACK);root.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(root);
-  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setTextZoom(100);s.setUserAgentString(s.getUserAgentString()+" CineMATE-TV/0.4");s.setCacheMode(WebSettings.LOAD_DEFAULT);
+  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setTextZoom(100);s.setUserAgentString(s.getUserAgentString()+" CineMATE-TV/0.5");s.setCacheMode(WebSettings.LOAD_DEFAULT);
   if(WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)){
    WebViewCompat.addDocumentStartJavaScript(web,remoteScript,Collections.singleton("https://cinemateca.pages.dev"));
    WebViewCompat.addDocumentStartJavaScript(web,driveScript,Collections.singleton("https://drive.google.com"));
@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
   });
   web.loadUrl(HOME);
  }
- private boolean allowed(Uri u){return "https".equals(u.getScheme())&&"cinemateca.pages.dev".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443)&&u.getUserInfo()==null;}
+ private boolean allowed(Uri u){return u.getPath()!=null&&!u.getPath().matches("(?i)^/(juegos|games|retro)([.]html|/.*)?$")&&"https".equals(u.getScheme())&&"cinemateca.pages.dev".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443)&&u.getUserInfo()==null;}
  private void closeFull(){if(full==null)return;root.removeView(full);full=null;web.setVisibility(View.VISIBLE);web.requestFocus();WebChromeClient.CustomViewCallback cb=fullCallback;fullCallback=null;if(cb!=null)cb.onCustomViewHidden();immersive();}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus)immersive();}
  @Override public boolean dispatchKeyEvent(KeyEvent e){

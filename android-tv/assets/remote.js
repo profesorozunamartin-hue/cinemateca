@@ -85,21 +85,158 @@ html.cm-android-tv .cm-tv-branded-head{left:var(--tv-safe)!important;top:26px!im
 html.cm-android-tv #cmHomeShortcut{display:none!important}
 @media(max-height:680px){html.cm-android-tv .masthead .nav{padding-block:14px!important;gap:8px!important}html.cm-android-tv .masthead .header-menu{gap:1px!important}html.cm-android-tv .masthead .header-menu>a,html.cm-android-tv .masthead .genre-menu>a,html.cm-android-tv .masthead .header-search,html.cm-android-tv .masthead .cm-profile-trigger{min-height:40px!important;font-size:21px!important;padding-block:5px!important}}
 @media(max-height:560px){html.cm-android-tv .masthead .nav{padding-block:8px!important;gap:4px!important}html.cm-android-tv .masthead .brand-mark{width:35px!important;height:38px!important}html.cm-android-tv .masthead .header-menu>a,html.cm-android-tv .masthead .genre-menu>a,html.cm-android-tv .masthead .header-search,html.cm-android-tv .masthead .cm-profile-trigger{min-height:36px!important;font-size:20px!important}}
+html.cm-android-tv.cm-tv-sidebar-layout{--tv-nav:96px}
+html.cm-android-tv.cm-tv-sidebar-layout body{background:radial-gradient(ellipse at 70% 0,#153942,#081419 70%) fixed!important}
+html.cm-android-tv.cm-tv-sidebar-layout .masthead{background:linear-gradient(90deg,#071518,transparent)!important;border:none!important;pointer-events:auto!important}
+html.cm-android-tv.cm-tv-sidebar-layout .masthead.open-rail{width:370px!important;background:linear-gradient(90deg,#061217 20%,#061217f2 62%,transparent)!important}
+html.cm-android-tv.cm-tv-sidebar-layout .masthead .nav,html.cm-android-tv.cm-tv-sidebar-layout .masthead .header-menu{position:static!important;justify-content:center!important;align-items:flex-start!important;padding:0!important;gap:5px!important;transform:none!important;flex-wrap:nowrap!important}
+html.cm-android-tv .masthead .logo{position:absolute!important;top:3vh!important;left:27px!important}
+html.cm-android-tv .masthead .logo span,html.cm-android-tv [data-retro-menu],html.cm-android-tv a[href*="juegos"],html.cm-android-tv .masthead .genre-menu>button,html.cm-android-tv .masthead .cm-profile-chevron,html.cm-android-tv .masthead [hidden],html.cm-android-tv .shelf-arrow,html.cm-android-tv .masthead .header-search:after,html.cm-android-tv .masthead .cm-profile-trigger:after{display:none!important;content:none!important}
+html.cm-android-tv .masthead .header-menu .tv-link{box-sizing:border-box!important;display:flex!important;overflow:hidden!important;white-space:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:15px!important;padding:0 15px!important;margin:0 0 0 22px!important;width:58px!important;height:min(7.5vh,58px)!important;min-height:0!important;border:0!important;border-radius:14px!important;font:600 22px/1.1 system-ui!important;color:#e3eeef!important;flex:none!important;background:transparent!important}
+html.cm-android-tv .masthead .header-menu .tv-link>svg{flex:none!important;width:28px!important;height:28px!important;color:inherit!important}
+html.cm-android-tv .masthead.open-rail .header-menu .tv-link{width:246px!important}
+html.cm-android-tv .masthead .header-menu .tv-link[aria-current=page]{color:#ffcc83!important;background:#25404a!important}
+html.cm-android-tv .masthead .header-menu .tv-link.cm-tv-remote-focus{background:linear-gradient(110deg,#115266,#118478)!important;color:white!important;box-shadow:inset 5px 0 #ffcc83!important}
+html.cm-android-tv .masthead .genre-menu-panel:not([hidden]),html.cm-android-tv .masthead .cm-profile-panel:not([hidden]){display:flex!important;flex-direction:column!important;position:fixed!important;inset:12vh auto auto 275px!important;transform:none!important;width:330px!important;max-height:74vh!important;overflow:auto!important;background:#102832!important;padding:12px!important;border-radius:18px!important;z-index:110!important}
+html.cm-android-tv .masthead .cm-profile-panel:not([hidden]){inset:85px 40px auto auto!important}
+html.cm-android-tv .masthead :is(.genre-choice,.cm-profile-item){flex:none!important;font-size:21px!important;padding:12px!important}
+html.cm-android-tv .masthead .header-menu :is(.header-search,.cm-header-profile,.cm-account-link,.tv-time):not([hidden]){position:fixed!important;top:20px!important;right:196px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;width:48px!important;height:48px!important;border-radius:50%!important;background:#19313b!important;color:white!important}
+html.cm-android-tv .masthead .header-menu :is(.cm-header-profile,.cm-account-link):not([hidden]){right:132px!important}
+html.cm-android-tv .masthead .header-menu .tv-time:not([hidden]){right:32px!important;font:600 22px system-ui!important;width:86px!important;background:transparent!important}
+html.cm-android-tv .masthead .header-menu :is(.header-search,.cm-profile-trigger,.cm-account-link).cm-tv-remote-focus{box-shadow:0 0 0 4px #ffcc83!important;border-radius:50%!important}
+html.cm-android-tv.cm-tv-sidebar-layout body:not(.film-detail)>main{box-sizing:border-box!important;padding-top:84px!important;max-width:100%!important;min-width:0!important}
+html.cm-android-tv .tv-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 36px 23px 20px}
+html.cm-android-tv .tv-board button{position:relative;border:0;padding:0;overflow:hidden;background:#17313c;color:white;border-radius:15px;aspect-ratio:1.94;width:100%;text-align:left}
+html.cm-android-tv .tv-board button:nth-child(-n+2){grid-column:span 2;aspect-ratio:1.85}
+html.cm-android-tv .tv-board img[hidden]{display:none!important}
+html.cm-android-tv .tv-board img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 30%}
+html.cm-android-tv .tv-board strong{position:absolute;inset:auto 0 0;padding:22% 6% 6%;font:600 20px/1.1 system-ui;background:linear-gradient(transparent,#031017f5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.cm-android-tv .tv-board button:nth-child(-n+2) strong{font:700 32px/1.1 Georgia}
+html.cm-android-tv .tv-board button.cm-tv-remote-focus{transform:scale(1.023)!important;z-index:2;box-shadow:0 0 0 4px #ffcc83!important;color:white!important}
+html.cm-android-tv body:is(.catalog-filtered,.film-detail,.cm-auth-view,.cm-page-open) .tv-board,html.cm-android-tv body:has(.tv-board) :is(#hero,#heroControls),html.cm-android-tv body:is(.film-detail,.tv-theater-open) .masthead,html.cm-android-tv body:has(.cm-tv-playing) .masthead{display:none!important}
+html.cm-android-tv .cinema .shelf-rail:not(.collection-episode-rail){grid-auto-columns:calc((100% - 4 * var(--rail-gap,16px))/5)!important}
+html.cm-android-tv body.cm-tv:not(.tv-theater-open) .tv-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 300px!important;gap:20px!important;height:calc(100vh - 112px)!important}
+html.cm-android-tv body.cm-tv:not(.tv-theater-open) .tv-layout>.tv-stage{grid-column:1!important;grid-row:1!important;min-width:0!important}
+html.cm-android-tv body.cm-tv:not(.tv-theater-open) .tv-layout>.tv-sidebar{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;position:static!important;transform:none!important;min-height:0!important;width:auto!important}
+html.cm-android-tv .tv-channel-name{font-size:19px!important}
+html.cm-android-tv .tv-heading{display:none!important}
+html.cm-android-tv body.cm-tv #tvChannels{overflow:auto!important;max-height:100%!important;min-height:0!important}
+html.cm-android-tv .tv-tune.cm-tv-remote-focus *{color:#09161c!important}
+html.cm-android-tv.cm-tv-sidebar-layout body.film-detail{padding-left:0!important}
+html.cm-android-tv .cinema #screen:has(>.cm-detail-cover:not(.player-cover-transition,.cm-toky-cover)):not(.cm-tv-playing){height:auto!important;min-height:74vh!important;aspect-ratio:auto!important;overflow:visible!important}
+html.cm-android-tv .cinema #screen:not(.cm-tv-playing)>.cm-detail-cover:not(.player-cover-transition,.cm-toky-cover),html.cm-android-tv .cinema .cm-detail-intro .cm-title-layout{display:grid!important;position:relative!important;inset:auto!important;grid-template-columns:53% 45%!important;grid-template-rows:auto minmax(175px,auto) auto!important;gap:14px 2%!important;width:100%!important;box-sizing:border-box!important;padding:24px 30px!important;height:auto!important;max-height:none!important;min-height:490px!important;align-items:start!important;background:#0b1b23!important}
+html.cm-android-tv .cinema #screen .cm-detail-cover:not(.player-cover-transition,.cm-toky-cover)>:is(.player-cover-mate,.player-cover-brand){display:none!important}
+html.cm-android-tv .cinema #screen:not(.cm-tv-playing) .cm-detail-cover:not(.player-cover-transition,.cm-toky-cover)>.player-cover-art{position:absolute!important;inset:24px 30px auto auto!important;width:42%!important;height:260px!important;object-fit:cover!important;border-radius:18px!important;opacity:.82!important}
+html.cm-android-tv .cinema #screen:not(.cm-tv-playing) .cm-detail-cover:not(.player-cover-transition,.cm-toky-cover)>.player-cover-play{position:relative!important;inset:auto!important;transform:none!important;grid-area:1/2/3/3!important;place-self:center!important;z-index:4!important}
+html.cm-android-tv .cinema #screen:not(.cm-tv-playing) .cm-detail-cover:not(.player-cover-transition,.cm-toky-cover)>.player-cover-details{display:block!important;position:static!important;grid-area:1/1!important;text-align:left!important;transform:none!important;width:100%!important}
+html.cm-android-tv .cinema #screen .player-cover-details h3{font:700 32px/1.08 Georgia!important}
+html.cm-android-tv .cinema .cm-title-layout>.cm-title-center{grid-area:1/2/3/3!important}
+html.cm-android-tv .cinema :is(#screen .cm-detail-cover:not(.player-cover-transition),.cm-title-layout)>.cm-title-info{position:static!important;grid-area:2/1!important;max-height:240px!important;overflow:auto!important;width:auto!important;text-align:left!important;transform:none!important}
+html.cm-android-tv .cinema .cm-title-layout>.cm-title-info{grid-row:1/3!important}
+html.cm-android-tv .cinema :is(#screen .cm-detail-cover:not(.player-cover-transition),.cm-title-layout)>.cm-title-similar:not([hidden]){grid-area:3/1/4/3!important;position:static!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;width:100%!important;max-width:none!important;transform:none!important}
+html.cm-android-tv .cm-title-similar h2{grid-column:1/-1!important}
+html.cm-android-tv .cm-title-info p,html.cm-android-tv .cm-title-related strong{font-size:18px!important;line-height:1.35!important}
 `;document.head.append(style);
 const controls='button,a[href],input:not([type=hidden]),select,textarea,[role="button"][tabindex], [contenteditable=true]';
+const icons={
+ inicio:'M3 11L12 3L21 11V21H15V14H9V21H3Z',
+ peliculas:'M3 9H21V21H3ZM3 9L2 5L20 2L21 6ZM7 5L10 8M14 4L17 7',
+ series:'M3 6H21V20H3ZM6 3H18M10 10L15 13L10 16Z',
+ infantil:'M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12M8 10H9M15 10H16M8 15Q12 19 16 15',
+ documentales:'M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12M3 12H21M12 3Q4 12 12 21Q20 12 12 3',
+ musica:'M9 17V5L20 3V15M9 17A3 3 0 1 1 6 14H9M20 15A3 3 0 1 1 17 12H20',
+ biblioteca:'M3 4H7V20H3ZM10 4V20M14 5L18 4L22 19L18 20Z',
+ tv:'M2 5H22V18H2ZM8 21H16M10 9L15 12L10 15Z'
+};
+let savedCard=null,lastNav=null,boardSource=null;
+const gamePath=p=>/^\/(?:juegos|retro|games)(?:\.html|\/|$)/i.test(p);
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a&&gamePath(a.pathname)){e.preventDefault();e.stopImmediatePropagation()}},true);
+function setupRail(h){
+ if(!h)return;
+ h.querySelectorAll('[data-retro-menu],a[href*="juegos"],a[href*="/retro"]').forEach(a=>(a.closest('.genre-menu')||a).remove());
+ if(!h.querySelector('[data-tv-home]')){const a=document.createElement('a');a.href='/';a.textContent='Destacados';a.dataset.tvHome='1';h.prepend(a)}
+ if(!h.querySelector('.tv-time')){
+  const t=document.createElement('time');t.className='tv-time';h.append(t);
+  const tick=()=>{if(!t.isConnected)return;const d=new Date();t.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setTimeout(tick,60000-d.getSeconds()*1000)};tick()
+ }
+ for(const a of h.querySelectorAll(':scope>a:not(.header-search,.cm-account-link),:scope>.genre-menu>a')){
+  if(a.classList.contains('tv-link'))continue;
+  const key=a.pathname.split('/')[1].split('.')[0]||'inicio';
+  a.classList.add('tv-link');a.setAttribute('aria-label',a.textContent.trim());
+  if(a.pathname===location.pathname)a.setAttribute('aria-current','page');
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+  path.setAttribute('d',icons[key]||icons.series);svg.append(path);a.prepend(svg);
+ }
+}
+function makeBoard(){
+ if(document.body.matches('.film-detail,.catalog-filtered,.cm-auth-view,.cm-tv,.cm-title-series')||!/^\/(?:index|series|peliculas|musica|infantil|documentales)?(?:\.html)?\/?$/.test(location.pathname))return;
+ const main=document.querySelector('main'),first=main?.querySelector('.film .poster');
+ if(!first||first===boardSource&&main.querySelector('.tv-board'))return;
+ const picks=[],seen=new Set();
+ for(const el of main.querySelectorAll('.film .poster')){
+  if(el.closest('[hidden],[aria-hidden=true],.shelf-reserve')||!el.matches('a[href],button,[role=button]'))continue;
+  const img=el.querySelector('img'),name=el.closest('.film').querySelector('h3')?.textContent||el.getAttribute('aria-label')?.replace(/^Ver película: /,'')||img?.alt;
+  if(!name||seen.has(name)||!img?.getAttribute('src')||gamePath(el.pathname||''))continue;
+  seen.add(name);picks.push({el,name,img});if(picks.length===6)break
+ }
+ if(picks.length<6)return;
+ boardSource=first;const board=document.createElement('section');board.className='tv-board';board.setAttribute('aria-label','Destacados');
+ for(const [i,{el,name,img}] of picks.entries()){
+  const b=document.createElement('button'),art=new Image(),caption=document.createElement('strong');
+  b.type='button';b.setAttribute('aria-label',name);caption.textContent=name;art.alt='';art.decoding='async';art.fetchPriority=i<2?'high':'auto';
+  let wide='';try{if(typeof movies!=='undefined'&&Array.isArray(movies))wide=movies.find(m=>m.title===name)?.backdrop||''}catch{}
+  art.onerror=()=>{art.onerror=()=>{art.hidden=true};art.src=img.currentSrc||img.src};art.src=/^https:\/\//.test(wide)?wide:img.currentSrc||img.src;
+  b.append(art,caption);b.onclick=()=>{savedCard=b;el.click()};board.append(b)
+ }
+ const old=main.querySelector('.tv-board');if(old)old.replaceWith(board);else main.prepend(board);
+}
+function railKey(a,key){
+ if(activePlayer||scope()!==document||menuPanel())return false;
+ const nav=navItems(),idx=nav.indexOf(a),tiles=[...document.querySelectorAll('.tv-board button')],i=tiles.indexOf(a);
+ const tools=[...document.querySelectorAll('.masthead .header-search,.masthead .cm-profile-trigger,.masthead .cm-account-link')].filter(actionable);
+ const toContent=()=>{const n=[savedCard,tiles[0],document.querySelector('.tv-channel.active .tv-tune'),document.querySelector('.tv-tune'),document.querySelector('.film .poster')].find(actionable)||list().find(x=>!x.closest('.masthead')&&inViewport(x));if(n)mark(n)};
+ const toNav=()=>{const n=[lastNav,...nav.filter(x=>x.hasAttribute('aria-current')),...nav].find(actionable);if(n)mark(n,false)};
+ if(idx>=0){
+  lastNav=a;
+  if(key==='up'||key==='down'){const n=nav[idx+(key==='up'?-1:1)]||(key==='up'?tools[0]:null);if(n)mark(n,false);return true}
+  if(key==='right'){if(a.pathname!==location.pathname)a.click();else toContent();return true}
+  if(key==='ok'){const b=a.closest('.genre-menu')?.querySelector(':scope>button');if(b){b.click();const p=menuPanel(),n=p&&list(p)[0];if(n)mark(n);else if(!p)a.click()}else if(a.pathname===location.pathname)toContent();else a.click();return true}
+  return key==='left'
+ }
+ if(tools.includes(a)&&direction[key]){const j=tools.indexOf(a);if(key==='down')toContent();else if(key==='left'&&!j)toNav();else if(key!=='up')mark(tools[j+(key==='left'?-1:1)],false);return true}
+ if(i>=0&&direction[key]){
+  savedCard=a;
+  if(key==='left'&&(i===0||i===2))toNav();
+  else if(key==='up'&&i<2){if(tools.length)mark(tools[0],false);else toNav()}
+  else if(key==='down'&&i>=2){const row=[...document.querySelectorAll(rowSelector)].find(r=>shown(r)&&rowCards(r).length);const opts=row?rowCards(row):list().filter(x=>x.matches('.film .poster'));mark(geometric(a,opts,'down')||opts[0])}
+  else if(!(key==='right'&&(i===1||i===5)))mark(tiles[key==='up'?Math.floor((i-2)/2):key==='down'?2+i*2:i+(key==='left'?-1:1)]);
+  return true
+ }
+ if(a.id==='tvFullscreen'&&key==='right'){mark(document.querySelector('.tv-channel.active .tv-tune')||document.querySelector('.tv-tune'));return true}
+ if(a.matches('.tv-tune')){
+  if(key==='ok'){if(a.getAttribute('aria-pressed')==='true'&&$('tvCover')?.hidden)$('tvFullscreen')?.click();else{a.click();mark(document.querySelector('.tv-channel.active .tv-tune'))}return true}
+  if(key==='left'){mark($('tvFullscreen'));return true}
+  if(key==='down'||key==='up'){const x=a.parentElement[key==='up'?'previousElementSibling':'nextElementSibling']?.querySelector('.tv-tune')||(key==='up'?$('tvSearch'):null);if(x)mark(x);return true}
+ }
+ if(key==='up'&&rowOf(a)&&tiles.length&&shown(tiles[0])&&rowOf(a)===document.querySelector(rowSelector)){mark(geometric(a,tiles.slice(2),'up')||tiles[2]);return true}
+ return false
+}
+
 function syncSidebar(){
  const h=document.querySelector('.masthead .header-menu');
  html.classList.toggle('cm-tv-sidebar-layout',!!h&&!document.body.classList.contains('cm-auth-view'));
+ if(h){setupRail(h);makeBoard()}
  if(h)for(const b of h.querySelectorAll('.genre-menu>button'))if(b.tabIndex!==-1)b.tabIndex=-1;
  const pause=$('heroPause');if(pause&&pause.getAttribute('aria-label')==='Pausar carrusel'&&!pause.dataset.cmTvPaused){pause.dataset.cmTvPaused='1';pause.click()}
 }
-const navSelector='.masthead .logo,.masthead .header-menu>a,.masthead .genre-menu>a,.masthead .header-search,.masthead .cm-profile-trigger';
+const navSelector='.masthead .tv-link';
 function navItems(){return [...document.querySelectorAll(navSelector)].filter(actionable)}
 function menuPanel(){return [...document.querySelectorAll('.masthead .genre-menu-panel:not([hidden]),.masthead .cm-profile-panel:not([hidden])')].find(shown)}
 function closeMenu(p){const b=p?.parentElement?.querySelector(':scope > button');if(b){b.click();mark(p.parentElement.querySelector(':scope > a')||b,false);return true}return false}
 const rowSelector='.shelf-rail,.episode-grid';
 const direction={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
-const profileKey='cm-tv-focus-v3';let memory={};try{memory=JSON.parse(sessionStorage.getItem(profileKey)||'{}')||{}}catch(_){}
+const profileKey='cm-tv-focus-v5';let memory={};try{memory=JSON.parse(sessionStorage.getItem(profileKey)||'{}')||{}}catch(_){}
 const route=()=>location.pathname+location.search+location.hash;
 let saveTimer=0,focused=null,moveToken=0,queued=false,activePlayer=null,activeMedia=null,holdTimer=0,sleepTimer=0,lastActivity=0,wasCover=false,live=false,driveReady=false,drivePaused=false;
 function rect(x){return x.getBoundingClientRect()}
@@ -196,7 +333,7 @@ function scope(){
  return document;
 }
 function actionable(x){
- if(!shown(x)||x.tabIndex<0||x.matches('.shelf-arrow,#tvReveal,.cm-pilot-exit,.cm-pilot-fullscreen')||x.closest('.shelf-reserve,.cm-tv-hold'))return false;
+ if(!shown(x)||x.tabIndex<0||x.matches('.masthead .logo,#heroPause,#heroDots button')||x.matches('.shelf-arrow,#tvReveal,.cm-pilot-exit,.cm-pilot-fullscreen')||x.closest('.shelf-reserve,.cm-tv-hold'))return false;
  if(x.closest('.cm-tv-lock-shield[hidden]')||x.closest('.cm-tv-asleep'))return false;
  if(activePlayer&&!live&&(activePlayer.querySelector(':scope > .cm-tv-hold')||coverPresent(activePlayer)))return false;
  return true;
@@ -211,7 +348,7 @@ function rowOf(x){return x?.closest(rowSelector)}
 function rowCards(row){return [...row.querySelectorAll(controls)].filter(x=>actionable(x)&&rowOf(x)===row)}
 function keyFor(x){const r=rowOf(x),row=r?.closest('.catalog-shelf')?.dataset.shelfKey||r?.getAttribute('aria-label')||'';const ident=x.id||x.getAttribute('href')||x.dataset.episode||x.getAttribute('aria-label')||x.textContent?.trim();return ident?row+'|'+ident:null}
 function mark(x,scroll=true){
- if(!shown(x))return false;if(focused!==x)removeFocus();focused=x;x.classList.add('cm-tv-remote-focus');
+ if(!shown(x))return false;if(x.closest('.tv-board'))savedCard=x;if(focused!==x)removeFocus();focused=x;document.querySelector('.masthead')?.classList.toggle('open-rail',!!x.closest('.tv-link,.genre-menu-panel'));if(x.matches('.tv-tune,.genre-choice,.cm-profile-item')){x.scrollIntoView({block:'nearest'});scroll=false}x.classList.add('cm-tv-remote-focus');
  try{x.focus({preventScroll:true})}catch(_){x.focus()}
  if(scroll&&x.closest('.masthead')){if(!inViewport(x))x.scrollIntoView({block:'nearest',inline:'nearest'});}
  else if(scroll){const row=rowOf(x),r=rect(x);if(row){const rr=rect(row);if(r.left<rr.left+5)row.scrollLeft+=r.left-rr.left-8;else if(r.right>rr.right-5)row.scrollLeft+=r.right-rr.right+8}
@@ -224,7 +361,8 @@ function mark(x,scroll=true){
 function saveMemory(){try{sessionStorage.setItem(profileKey,JSON.stringify(Object.fromEntries(Object.entries(memory).slice(-30))))}catch(_){}}
 window.addEventListener('pagehide',saveMemory);
 function initial(items){
- const remembered=memory[route()];return items.find(x=>inViewport(x)&&remembered&&keyFor(x)===remembered)
+ if(items.includes(savedCard)&&inViewport(savedCard)&&focused?.matches('.player-cover-play,#close'))return savedCard;if(document.body.classList.contains('film-detail')&&items.some(x=>x.matches('.player-cover-play')))return items.find(x=>x.matches('.player-cover-play'));const remembered=memory[route()];return items.find(x=>inViewport(x)&&remembered&&keyFor(x)===remembered)
+ ||items.find(x=>inViewport(x)&&x.matches('.tv-board button,.tv-channel.active .tv-tune'))
  ||items.find(x=>inViewport(x)&&x.matches('#entryForm input:not([type=checkbox]),#heroPlay,.cm-title-play-button,.player-cover-play,.cm-captain-toggle,#tvMobileChannels,.cm-tv-play-toggle'))
  ||items.find(x=>inViewport(x)&&rowOf(x))||items.find(inViewport)||items[0];
 }
@@ -258,18 +396,16 @@ window.cmAndroidTVKey=function(key,action='down',repeat=false){
  if(pageLock(activePlayer)){const items=list();if(!items.includes(focused))mark(initial(items));else if(key==='ok'&&!asleep)return click(focused);return true}
  if(['playPause','play','pause','rewind','forward'].includes(key))return mediaCommand(key);
  if(key==='channelUp'||key==='channelDown'){if(live)$(key==='channelUp'?'tvNext':'tvPrevious')?.click();return true}
+ if(key==='menu'&&!activePlayer&&scope()===document&&navItems().length){mark(navItems()[0],false);return true}
  if(key==='menu'){if(live)$('tvMobileChannels')?.click();schedule();return true}
  if(document.activeElement===activeMedia&&activeMedia?.tagName==='IFRAME'&&!asleep)return 'native';
  let a=focused;
  if(!asleep&&a&&document.activeElement===a&&actionable(a)&&scope().contains(a)){
+  if(railKey(a,key))return true;
   if(key==='ok'){const result=click(a);if(a.matches('.cm-profile-trigger')){const p=menuPanel();if(p){const n=list(p)[0];if(n)mark(n)}}return result}
   if(a.matches('input[type=range],select')&&(key==='left'||key==='right'))return 'native';
   const panel=menuPanel(),nav=navItems(),idx=nav.indexOf(a);
   if(panel&&panel.contains(a)){if(key==='left')return closeMenu(panel);if(key==='up'||key==='down'){const opts=list(panel),n=opts[opts.indexOf(a)+(key==='down'?1:-1)];if(n)mark(n);return true}}
-  if(idx>=0){if(key==='up'||key==='down'){const n=nav[idx+(key==='down'?1:-1)];if(n)mark(n);return true}
-   if(key==='right'){const b=a.parentElement?.matches('.genre-menu')?a.parentElement.querySelector(':scope > button'):null;if(b){if(b.getAttribute('aria-expanded')!=='true')b.click();const p=menuPanel();if(p){const n=list(p)[0];if(n)mark(n);return true}}
-    const n=geometric(a,list().filter(x=>!x.closest('.masthead')&&inViewport(x)),'right');if(n)mark(n);return true}
-   if(key==='left')return true}
   if(direction[key]){moveToken++;if(adjacentRow(a,key))return true}
  }
  let items=list();
@@ -286,6 +422,7 @@ window.cmAndroidTVBack=function(){
  moveToken++;syncPlayer();
  if(pageLock(activePlayer)){wake();return true}
  const panel=menuPanel();if(!activePlayer&&panel&&closeMenu(panel))return true;
+ if(!activePlayer&&focused?.matches('.tv-link')&&scope()===document){const n=[savedCard,document.querySelector('.tv-board button'),document.querySelector('.tv-tune'),document.querySelector('.film .poster')].find(actionable);if(n){mark(n);return true}}
  if(shown($('centralGuide'))){$('cmGuideClose')?.click();return true}
  if(shown(document.querySelector('.tv-sidebar.is-open'))){$('tvMobileClose')?.click();return true}
  const d=modal();if(d){if(d.classList.contains('cm-intro-overlay'))d.querySelector('.cm-intro-skip')?.click();else{const close=d.querySelector('button[aria-label="Cerrar"],button[aria-label="Volver"],[data-close]');if(shown(close))close.click();else if(d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close?.()}return true}
@@ -306,3 +443,4 @@ syncSidebar();
 schedule();
 }
 })();
+

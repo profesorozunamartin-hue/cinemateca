@@ -96,8 +96,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view tv-v0.4.0-beta >/dev/null 2>&1; then
+          if gh release view tv-v0.5.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create tv-v0.4.0-beta build-tv/CineMATE-TV-beta.apk build-tv/CineMATE-TV-beta.apk.sha256 --prerelease --title "CineMATE TV 0.4.0 beta" --notes "TV-only large sidebar, rounded focus, faster local row navigation, no redundant manual playback lock, six-second overlays and Drive control synchronization. Online catalog remains shared. Physical-TV and provider compatibility require testing. If the previous beta was signed with a different test key, Android requires uninstalling that beta before installation." --target "$GITHUB_SHA"
+            gh release create tv-v0.5.0-beta build-tv/CineMATE-TV-beta.apk build-tv/CineMATE-TV-beta.apk.sha256 --prerelease --title "CineMATE TV 0.5.0 beta" --notes "Floating TV navigation, featured mosaic, games disabled on TV, rounded focus, faster local row navigation, no redundant manual playback lock, six-second overlays and Drive control synchronization. Online catalog remains shared. Physical-TV and provider compatibility require testing. If the previous beta was signed with a different test key, Android requires uninstalling that beta before installation." --target "$GITHUB_SHA"
           fi
+
