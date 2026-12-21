@@ -290,7 +290,31 @@ rail.addEventListener('focusout',()=>document.body.classList.remove('navOpen'));
 const inLive=()=>current()==='tv'&&visible.length>0&&!failed;
 const preview=$('livePreview'),statusLine=$('liveStatus');
 let tuneDelay,previewTimeout,previewFrame,previewId;
+let previewBadge,previewBadgeTimer;
+function clearPreviewBadge(){
+ clearTimeout(previewBadgeTimer);
+ previewBadge?.remove();previewBadge=null
+}
+function showPreviewBadge(m){
+ const badge=document.createElement('div');
+ badge.id='previewBadge';badge.setAttribute('aria-hidden','true');
+ badge.style.cssText='position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between';
+ const bar='display:flex;align-items:center;box-sizing:border-box;padding:0 4%;background:#0b1321;color:white;font:600 1.35vw Arial,sans-serif';
+ const top=document.createElement('div'),bottom=document.createElement('div');
+ top.style.cssText=bar+';height:20%';
+ const label=document.createElement('span');
+ label.style.cssText='overflow:hidden;white-space:nowrap;text-overflow:ellipsis';
+ label.textContent='Estás viendo: '+m.title;top.append(label);
+ bottom.style.cssText=bar+';height:18%;justify-content:space-between;color:#edcf92';
+ const live=document.createElement('span');
+ live.style.cssText='color:white;font-size:1.05vw;letter-spacing:.08em';
+ live.textContent='● EN VIVO';
+ bottom.append('CineMATE  ·  '+String(m.number).padStart(3,'0'),live);
+ badge.append(top,bottom);previewBadge=badge;preview.append(badge);
+ previewBadgeTimer=setTimeout(clearPreviewBadge,6000)
+}
 function stopPreview(){
+ clearPreviewBadge();
  clearTimeout(tuneDelay);clearTimeout(previewTimeout);
  previewFrame?.remove();previewFrame=null;previewId=null;
  statusLine.hidden=false;statusLine.textContent=''
@@ -316,6 +340,8 @@ window.addEventListener('message',e=>{
  if(!previewFrame||e.origin!==origin||e.source!==previewFrame.contentWindow||e.data?.channel!==previewId)return;
  if(e.data.state!=='playing'&&e.data.state!=='unavailable')return;
  clearTimeout(previewTimeout);
+ if(e.data.state==='unavailable')clearPreviewBadge();
+ else if(!statusLine.hidden)showPreviewBadge(item());
  statusLine.hidden=e.data.state==='playing';
  statusLine.textContent=statusLine.hidden?'':'Vista previa no disponible'
 });
