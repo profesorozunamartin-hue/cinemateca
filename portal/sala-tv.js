@@ -101,7 +101,7 @@ async function api(action,data={}){
 function data(key){
  if(cache[key])return cache[key];
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);
- const task=fetch('/api/sala?seccion='+key,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
+ const task=fetch('/api/sala?v=12&seccion='+key,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
   if(!list.length)throw Error();
   return list.map((m,i)=>{
    if(key==='biblioteca')m={id:m[0],title:m[1],genre:m[2]};
