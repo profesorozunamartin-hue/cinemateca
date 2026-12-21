@@ -140,7 +140,14 @@
   }
   if(!host)return;
   const open=!!menu();
-  if(open!==menuOpen){menuOpen=open;activity()}
+  if(open!==menuOpen){
+   menuOpen=open;activity();
+   if(live){
+    const list=channelList();
+    if(list)focusChannel(list.querySelector('.active .tv-tune')||list.querySelector('.tv-tune'));
+    else find('#tvChannels .cm-tv-remote-focus')?.classList.remove('cm-tv-remote-focus')
+   }
+  }
   updateCover();
   if((state!=='playing'||covered||until>now()||menu())&&(host.classList.contains('cm-tv-asleep')||host.classList.contains('tv-controls-hidden')))show()
  }
@@ -182,10 +189,36 @@
   return true;
  }
  window.addEventListener('popstate',()=>{if(leaving)history.back()});
+ // Keep the remote inside the open live channel list, even over an iframe.
+ const channelList=()=>live&&find('.tv-sidebar.is-open #tvChannels');
+ function focusChannel(button){
+  if(!button)return;
+  const previous=find('#tvChannels .cm-tv-remote-focus');
+  if(previous!==button)previous?.classList.remove('cm-tv-remote-focus');
+  button.classList.add('cm-tv-remote-focus');
+  button.focus({preventScroll:true});
+  button.scrollIntoView({block:'nearest',inline:'nearest'});
+ }
+ function channelKey(k,repeat){
+  if(!['up','down','ok'].includes(k))return false;
+  const list=channelList();
+  if(!list||find('dialog[open],#centralGuide:not([hidden]),.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden])'))return false;
+  const current=list.querySelector('.tv-tune:focus,.tv-tune.cm-tv-remote-focus')||list.querySelector('.active .tv-tune')||list.querySelector('.tv-tune');
+  if(!current)return false;
+  if(k==='ok'){
+   if(!repeat)current.click();
+  }else{
+   const row=current.parentElement;
+   const next=k==='up'?row.previousElementSibling:row.nextElementSibling;
+   focusChannel(next?.querySelector('.tv-tune')||current)
+  }
+  activity();return true
+ }
  function install(){
   if(installed||typeof window.cmAndroidTVBack!=='function')return;
   const key=window.cmAndroidTVKey;
   if(typeof key==='function')window.cmAndroidTVKey=function(k,action='down',repeat=false){
+   if(live&&action==='down'&&channelKey(k,repeat))return true;
    if(action==='down'&&host?.classList.contains('cm-stage-manual')&&k==='ok'&&!host.querySelector('.cm-tv-remote-focus')){
     media?.focus({preventScroll:true});return 'native'
    }

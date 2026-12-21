@@ -9,7 +9,6 @@ const sections=[
  ['infantil','Infantil','M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0M8 9v1m8-1v1M8 15q4 5 8 0'],
  ['documentales','Documentales','M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20'],
  ['musica','Música','M9 17V5l12-3v13M9 17a3 3 0 1 0-6 0 3 3 0 0 0 6 0m12-2a3 3 0 1 0-6 0 3 3 0 0 0 6 0'],
- ['biblioteca','Biblioteca','M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14']
 ];
 const rail=$('rail'),wall=$('wall'),play=$('play'),shade=$('shade');
 const cache={},buttons=[],fields=['login','password','remember','submit','cancel'].map($);
@@ -68,7 +67,7 @@ play.onfocus=rotate;play.onblur=()=>clearTimeout(rotation);
 document.addEventListener('visibilitychange',rotate);
 function choose(m){
  if(!m)return;
- if(m.section==='tv'||m.section==='biblioteca'){title(m);focus(play);return}
+ if(m.section==='tv'){title(m);focus(play);return}
  if(!detail){returnPos=pos;catalogColumns=columns}
  detail=m;hero=false;columns=new Map();
  const tag=m.tag;
@@ -104,13 +103,12 @@ function data(key){
  const task=fetch('/api/sala?v=12&seccion='+key,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
   if(!list.length)throw Error();
   return list.map((m,i)=>{
-   if(key==='biblioteca')m={id:m[0],title:m[1],genre:m[2]};
    m.section=key;m.number=i+1;
    m.tag=key==='tv'?m.country:(m.genre||'').split(/[,;·|/]/)[0].trim();
    return m
   })
  }).catch(e=>{delete cache[key];throw e}).finally(()=>clearTimeout(timer));
- if(key!=='biblioteca')cache[key]=task;
+ cache[key]=task;
  return task
 }
 function remember(){
@@ -166,7 +164,7 @@ function title(m){
   const next=hero&&slides[(slide+1)%slides.length];
   if(next?.wide){const preload=new Image();preload.src=next.wide.replace(/\/original\//,'/w1280/')}
  }
- play.textContent=m.section==='biblioteca'?'Leer':m.section==='tv'?'▶　Ver en vivo':'▶　Reproducir';
+ play.textContent=m.section==='tv'?'▶　Ver en vivo':'▶　Reproducir';
  play.hidden=false;
 }
 function showPage(move=true,direction=0){
@@ -231,7 +229,6 @@ async function load(n,saved){
 function destination(m){
  const id=encodeURIComponent(m.id);
  if(m.section==='tv')return '/canal/'+id;
- if(m.section==='biblioteca')return '/biblioteca#'+id;
  if(m.section==='peliculas')return '/pelicula/'+slug([m.title,m.year].filter(Boolean).join(' '))+'--'+id;
  if(m.section==='series')return '/serie.html?id='+id;
  return '/'+m.section+'.html?id='+id+'&continuar=1'
@@ -239,7 +236,7 @@ function destination(m){
 function proceed(){
  const m=item();if(!m)return;
  const url=new URL(destination(m),origin);
- if(m.section!=='biblioteca')url.searchParams.set('cmSala','1');
+ url.searchParams.set('cmSala','1');
  remember();clearTimeout(rotation);location.assign(url.href)
 }
 function closeGate(){
@@ -255,7 +252,7 @@ async function watch(){
  checking=false;if(chosen!==item())return;title(chosen);
  if(session){proceed();return}
  $('chosen').textContent=chosen.title;
- $('submit').textContent=chosen.section==='biblioteca'?'Ingresar y leer':'Ingresar y reproducir';
+ $('submit').textContent='Ingresar y reproducir';
  shade.hidden=false;lastField=0;focus($('login'))
 }
 $('gate').onsubmit=async e=>{
@@ -563,7 +560,7 @@ document.addEventListener('keydown',e=>{
 let saved;
 try{saved=JSON.parse(sessionStorage.getItem('sala-v6'));sessionStorage.removeItem('sala-v6')}catch{}
 if(!saved||!sections[saved.section])saved=null;
-if(saved?.finder){({term,restoreId,originView}=saved.finder);fromResults=true}
+if(saved?.finder&&sections[saved.finder.originView?.section]){({term,restoreId,originView}=saved.finder);fromResults=true}
 load(saved?saved.section:0,saved);setUser(null);
 api('me').then(r=>{if(shade.hidden&&!busy)setUser(r.user)}).catch(()=>{});
 window.addEventListener('pageshow',e=>{if(e.persisted){busy=false;closeGate();focus(hero||detail?play:wall.children[pos%5]);rotate();api('me').then(r=>setUser(r.user)).catch(()=>setUser(null))}});
