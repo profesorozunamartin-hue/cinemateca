@@ -1,4 +1,4 @@
-name: Prueba ExoPlayer TV
+name: Simulación de ExoPlayer en Android TV
 on:
   push:
     branches: [prueba-tv-rambo-iii]
@@ -48,13 +48,58 @@ jobs:
           d.text((120,93),'TV',font=f,fill='#ffffff')
           banner.save('build-tv/res/drawable-nodpi/banner.png')
           PY
-      - name: Build isolated TV test APK
+      - name: Generate test media and instrument temporary workspace
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          ffmpeg -loglevel error -f lavfi -i testsrc2=size=640x360:rate=24 -f lavfi -i sine=frequency=440 -t 60 -c:v libx264 -preset ultrafast -g 24 -c:a aac -metadata:s:a:0 language=spa android-tv/assets/sample.mkv
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("android-tv/src/ar/cinemate/tv/MainActivity.java")
+          src=p.read_text()
+          src=src.replace('  web.loadUrl(HOME);','  web.loadData("<html>Test</html>","text/html","UTF-8"); root.postDelayed(()->startPilot("sample"),1800);')
+          src=src.replace('"https://drive.usercontent.google.com/download?export=download&id="+id','"asset:///"+id+".mkv"')
+          src=src.replace('player.prepare();player.play();','''player.addListener(new androidx.media3.common.Player.Listener(){
+           @Override public void onRenderedFirstFrame(){android.util.Log.i("PilotTest","FIRST_FRAME");}
+           @Override public void onPlayerError(androidx.media3.common.PlaybackException e){android.util.Log.e("PilotTest","ERROR",e);}
+          });
+          root.postDelayed(new Runnable(){public void run(){
+           if(pilot!=player){android.util.Log.i("PilotTest","RELEASED");return;}
+           android.util.Log.i("PilotTest","pos="+player.getCurrentPosition()+" playing="+player.isPlaying()+" controls="+video.isControllerFullyVisible()+" audio="+(player.getAudioFormat()!=null));
+           root.postDelayed(this,500);
+          }},500);
+          player.prepare();player.play();''')
+          p.write_text(src)
+          PY
           gradle -p android-tv assembleDebug --no-daemon
-          cp android-tv/build/outputs/apk/debug/*.apk CineMATE-TV-Rambo-III.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify CineMATE-TV-Rambo-III.apk
-      - uses: actions/upload-artifact@v4
+      - name: Prepare emulator
+        run: |
+          sudo chmod 666 /dev/kvm
+          cat > "$RUNNER_TEMP/check.sh" <<'EOF'
+          set -eu
+          adb install android-tv/build/outputs/apk/debug/*.apk
+          adb logcat -c
+          adb shell am start -W -n ar.cinemate.tv.rambotest/ar.cinemate.tv.MainActivity
+          sleep 14
+          for key in MEDIA_PAUSE MEDIA_PLAY MEDIA_FAST_FORWARD MEDIA_REWIND; do
+            adb shell input keyevent KEYCODE_$key
+            sleep 2
+          done
+          sleep 6
+          adb shell input keyevent KEYCODE_BACK
+          sleep 1
+          adb shell input keyevent KEYCODE_BACK
+          sleep 2
+          adb logcat -d -s PilotTest:I AndroidRuntime:E | tee output.log
+          grep FIRST_FRAME output.log
+          grep 'playing=true.*audio=true' output.log
+          grep RELEASED output.log
+          EOF
+      - uses: reactivecircus/android-emulator-runner@v2
         with:
-          name: CineMATE-TV-Rambo-III
-          path: CineMATE-TV-Rambo-III.apk
-          retention-days: 7
+          api-level: 30
+          target: android-tv
+          arch: x86
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: true
+          script: bash "$RUNNER_TEMP/check.sh"
