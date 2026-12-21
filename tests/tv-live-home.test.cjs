@@ -51,7 +51,7 @@ const read=file=>fs.readFileSync(file,'utf8');
   }
   const playing=()=>p.waitForFunction(()=>document.querySelector('#liveStatus').hidden&&document.querySelector('#livePreview iframe')?.contentDocument?.querySelector('video')?.currentTime>0.15);
   await enter();await playing();
-  assert(await p.evaluate(()=>document.querySelector('#livePreview iframe').contentDocument.querySelector('video').muted));
+  assert.equal(await p.evaluate(()=>document.querySelector('#livePreview iframe').contentDocument.querySelector('video').muted),false);
   assert.equal(await p.locator('#name').textContent(),external[0].title);
   assert.equal(await p.locator('#wall .live[aria-current=true]').count(),1);
   for(const width of [1280,1920]){

@@ -152,7 +152,7 @@ function installTvGuard(){
 }
 
 let power=!nativeMobile, muted=false, audioTouched=false,audioBlocked=false,volume=Math.max(0,Math.min(100,Number(read('cm-tv-volume',75))||0));
-function soundIsOff(){return preview||muted||audioBlocked||!volume}
+function soundIsOff(){return muted||audioBlocked||!volume}
 function syncControls(){const p=$('tvPower'),s=$('tvSound');p.setAttribute('aria-pressed',String(power));p.setAttribute('aria-label',power?'Apagar televisión':'Encender televisión');p.title=p.getAttribute('aria-label');s.setAttribute('aria-pressed',String(!soundIsOff()));s.setAttribute('aria-label',soundIsOff()?'Activar sonido':'Silenciar');s.title=s.getAttribute('aria-label');$('tvChannelName').textContent=selected.name;$('tvChannelName').title=selected.name;const badge=$('centralLive');if(badge)badge.hidden=!(power&&playing);}
 function applyAudio(){if(selected.okVideo){const frame=media.querySelector('iframe[data-ok-channel]');if(frame){const off=soundIsOff()?'1':'0';if(frame.dataset.muted!==off){frame.dataset.muted=off;frame.src=okChannelURL(selected,off)}}}if(centralFrame)centralCommand('audio',{muted:soundIsOff()});try{if(yt){yt.setVolume(volume);if(soundIsOff())yt.mute();else yt.unMute()}}catch(_){}for(const v of media.querySelectorAll('video')){v.volume=volume/100;v.muted=soundIsOff()}syncControls()}
 function setSound(on){audioTouched=true;audioBlocked=false;muted=!on;if(on&&volume===0){volume=75;write('cm-tv-volume',volume)}applyAudio();if(on&&power){try{yt?.playVideo()}catch(_){}for(const v of media.querySelectorAll('video'))v.play().catch(()=>{})}}
