@@ -53,7 +53,52 @@ export async function onRequest(context){
     html.tvReady .cm-toky-cover{display:none!important}
     html.tvReady #screen>iframe[data-toky-preview]{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483001!important}
     html.tvFailed:not(.tvReady)::after{content:"No se pudo iniciar. Presioná Atrás para volver.";font:2vw Arial}
-   </style><script defer src="/tv-stage.js?v=10"></script>`,{html:true});
+    /* Only the TV shell injects this style. Preserve the original button and OK handler. */
+    html body #tvTheater #tvMobileChannels svg,
+    html body #tvTheater #tvMobileChannels::before,
+    html body .cm-tv-provider-entry,html body .cm-native-fallback{display:none!important}
+    html body .cm-tv-actions:empty,
+    html body .cm-tv-actions:not(:has(>.cm-tv-transport)){display:none!important}
+    html.cm-android-tv body #tvTheater button#tvMobileChannels:not([hidden]){
+     width:auto!important;min-width:max-content!important;gap:0!important;padding:0!important;
+     background:transparent!important;box-shadow:none!important;border:0!important;outline:none!important;color:#f7faf9!important
+    }
+    html body #tvTheater #tvMobileChannels span{
+     display:grid!important;place-items:center;padding:0 1.2vw!important;height:100%;box-sizing:border-box;
+     border:1px solid #4a515c!important;border-radius:12px!important;background:#292f39!important;color:#f7faf9!important
+    }
+    html body #tvTheater #tvMobileChannels:is(:focus-visible,.cm-tv-remote-focus) span{
+     box-shadow:0 0 0 2px #e6bd7b!important;border-color:#e6bd7b!important
+    }
+    html body .cm-tv-playing:has(>.cm-web-title,>.cm-captain-header,>.cm-native-player-title)>.cm-tv-branded-head{display:none!important}
+    html body .cm-tv-playing:has(>.cm-captain-controls)>.cm-tv-actions{display:none!important}
+    html body .cm-tv-playing.cm-stage-loading>.cm-tv-branded-head{display:none!important}
+    html.cm-android-tv body .cm-tv-playing>.cm-tv-actions{top:auto!important;bottom:0!important;right:0!important;left:0!important;justify-content:center;padding:14px;background:#141921}
+    html.cm-android-tv body .cm-tv-playing>.cm-tv-branded-head{top:0;left:0;right:0;max-width:none;border-radius:0;background:#141921;border:0;padding:16px}
+    html body #tvTheater.cm-stage-loading #tvMedia:not(:empty)::after,
+    html body .cm-tv-playing.cm-stage-loading:not(.cm-stage-manual)::after{
+     content:"";position:absolute;inset:0;pointer-events:none;background:#101620 url('/mate-transparent-icon.webp') center/8vw auto no-repeat;z-index:2
+    }
+    html body .cm-tv-playing.cm-stage-loading:not(.cm-stage-manual)::after{
+     z-index:45;background-image:url('/mate-transparent-icon.webp'),linear-gradient(#10162099,#101620dd),var(--cm-stage-art,none);
+     background-size:8vw auto,cover,cover
+    }
+    html body .cm-tv-playing.cm-stage-loading>:is(.cm-tv-hold,.player-cover,.cm-episode-mask){z-index:90!important}
+
+    html body #tvTheater.cm-stage-slow #tvMedia:not(:empty)::after,
+    html body .cm-tv-playing.cm-stage-slow:not(.cm-stage-manual)::after{
+     content:"La reproducción está demorando…";display:grid;place-items:center;color:#f7faf9;font:500 1.6vw Arial;background-position:center 32%
+    }
+    html body #tvTheater:not(.cm-tv-asleep):not(.tv-controls-hidden) .tv-remote-wrap,
+    html body #tvTheater:not(.cm-tv-asleep):not(.tv-controls-hidden) #tvScreen>.cm-tv-topbar{
+     opacity:1!important;visibility:visible!important
+    }
+    html body .cm-tv-playing.cm-stage-manual::before,
+    html body .cm-tv-playing.cm-stage-manual::after{
+     content:"";position:absolute;inset:0 0 auto;height:12%;background:#141921;pointer-events:none;z-index:44
+    }
+    html body .cm-tv-playing.cm-stage-manual::after{inset:auto 0 0}
+   </style><script defer src="/tv-stage.js?v=14"></script>`,{html:true});
   }}).transform(response);
  }
  const out=new Response(response.body,response);
