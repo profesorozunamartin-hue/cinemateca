@@ -1718,7 +1718,7 @@ function sectionPlayback(screen,frame,release){
  const stage=make('div','pt-stage'),art=make('img','pt-art'),bar=make('div','pt-bar'),logo=make('span','pt-logo','Cine'),main=make('div','pt-main'),actions=make('div','pt-actions'),sheet=make('div','pt-sheet');
  const title=make('h1',''),meta=make('p','pt-meta'),summary=make('p','pt-summary');
  const button=(label,fn,cls='')=>{const b=make('button',cls,label);b.type='button';b.onclick=fn;return b};
- const back=button('‹ Volver',goBack);
+ const back=button('‹ Portada',goBack);back.hidden=true;
  stage.tabIndex=-1;stage.autofocus=true;
  logo.append(make('b','','MATE'));bar.append(back,logo);art.alt='';art.onerror=()=>art.hidden=true;
  main.append(title,meta,summary);stage.append(art,bar,main,actions,sheet);dialog.append(stage);document.body.append(dialog);
@@ -1742,7 +1742,7 @@ function sectionPlayback(screen,frame,release){
  dialog.oncancel=e=>{e.preventDefault();goBack()};
  function display(kind){
   mode=kind;sheet.hidden=!kind;main.hidden=actions.hidden=!!kind;
-  back.textContent=kind?'‹ Portada':'‹ Volver';
+  back.hidden=!kind;
   sheet.replaceChildren();
   if(!kind)return;
   sheet.append(make('h2','',kind));
