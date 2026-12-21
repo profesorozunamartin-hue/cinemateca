@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=1280">
 <title>CineMATE TV</title>
-<link rel="stylesheet" href="/sala-tv.css?v=17">
-<script defer src="/sala-tv.js?v=17"></script>
+<link rel="stylesheet" href="/sala-tv.css?v=18">
+<script defer src="/sala-tv.js?v=18"></script>
 </head>
 <body>
-<header><strong><img src="/mate-transparent-icon.webp" alt="">Cine<b>MATE</b></strong><button id="search" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>Buscar</button><span id="account"></span><time id="clock"></time></header>
+<header><strong><img src="/mate-transparent-icon.webp" alt="">Cine<b>MATE</b></strong><button id="search" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>Buscar</button><span id="account"></span><button id="logout" hidden>Cerrar sesión</button><time id="clock"></time></header>
 <main>
 <section id="top"><div id="photo"></div><div id="copy"><small id="label"></small><h1 id="name"></h1><p id="meta"></p><p id="story"></p><button id="play" hidden>▶　Reproducir</button><button id="saveTV" hidden>+ Mi lista</button><span id="dots"></span></div></section>
 <div id="bar"><h2 id="group">Destacados</h2><span id="counter"></span></div>
@@ -29,4 +29,9 @@
 <p role="status" id="msg"></p>
 <button type="submit" id="submit">Ingresar y reproducir</button><button type="button" id="cancel">Volver al catálogo</button>
 </form><section hidden id="pad" aria-labelledby="padTitle"><h2 id="padTitle"></h2><div id="keys"></div></section></div>
+<div id="signOut" role="dialog" aria-modal="true" aria-labelledby="exitTitle" hidden>
+ <section><h2 id="exitTitle">¿Cerrar sesión en este televisor?</h2>
+ <p id="exitInfo" role="status">Vas a liberar un lugar para otro dispositivo.</p>
+ <button id="stay">Cancelar</button><button id="confirmExit">Cerrar sesión</button></section>
+</div>
 </body></html>

@@ -127,3 +127,9 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 #wall .folder img{opacity:.65;object-fit:cover}
 #wall .folder .caption{background:linear-gradient(transparent,#101620);color:#ffe2ae}
 #wall .folder:focus .caption span{color:#ffdfa7}
+
+#logout{font-size:1.25vw;margin-left:1.2vw;padding:.65vw 1vw;white-space:nowrap}
+#signOut{position:fixed;inset:0;z-index:12;background:#080e19ce;display:grid;place-items:center}
+#signOut section{width:45vw;background:#192334;border:1px solid #51607a;border-radius:2vw;text-align:center;padding:3vw}
+#exitInfo{margin:2vw 0;color:#e0e6ef}
+#signOut button{margin:0 .6vw}

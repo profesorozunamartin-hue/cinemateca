@@ -5,6 +5,7 @@
  const movie=location.pathname.startsWith('/pelicula/');
  const series=/^\/serie(?:\.html)?$/.test(location.pathname);
  const live=location.pathname.startsWith('/canal/');
+ let channelNumber='',highlight=null;
  let started=false,leaving=false,installed=false;
  const startedAt=Date.now();
  // This file is injected only for cmSala playback in the TV WebView.
@@ -178,10 +179,16 @@
   const open=!!menu();
   if(open!==menuOpen){
    menuOpen=open;activity();
-   if(live){
-    const list=channelList();
-    if(list)focusChannel(list.querySelector('.active .tv-tune')||list.querySelector('.tv-tune'));
-    else find('#tvChannels .cm-tv-remote-focus')?.classList.remove('cm-tv-remote-focus')
+  }
+  if(live){
+   const list=channelList();
+   if(!list){
+    highlight?.classList.remove('cm-tv-remote-focus');
+    highlight=null;channelNumber=''
+   }else if(!highlight?.isConnected){
+    // Metadata refresh can rebuild every row while the viewer is scrolling.
+    const previous=!!channelNumber?Array.from(list.querySelectorAll('.tv-number')).find(n=>n.textContent===channelNumber):null;
+    focusChannel(previous?.closest('.tv-tune')||list.querySelector('.active .tv-tune')||list.querySelector('.tv-tune'))
    }
   }
   updateCover();
@@ -225,24 +232,47 @@
   return true;
  }
  window.addEventListener('popstate',()=>{if(leaving)history.back()});
+ // The installed APK wakes the bars by clicking tvReveal every six seconds.
+ // Let its target handler run, but do not let the document treat it as an outside click.
+ if(live){
+  find('#tvReveal')?.addEventListener('click',e=>{
+   if(!e.isTrusted&&channelList())e.stopPropagation()
+  });
+  const full=find('#tvFullscreen');
+  if(full){full.hidden=true;full.tabIndex=-1}
+  const next=find('#tvNext'),prev=find('#tvPrevious');
+  if(next&&prev&&next.closest('.tv-remote')){
+   const stack=document.createElement('div');
+   stack.id='cmChannelStep';
+   next.before(stack);stack.append(next,prev);
+   next.querySelector('path')?.setAttribute('d','M5 16l7-8 7 8');
+   prev.querySelector('path')?.setAttribute('d','M5 8l7 8 7-8');
+  }
+ }
  // Keep the remote inside the open live channel list, even over an iframe.
  function channelList(){return live&&find('.tv-sidebar.is-open #tvChannels')}
  function focusChannel(button){
   if(!button)return;
-  const previous=find('#tvChannels .cm-tv-remote-focus');
+  const previous=highlight;highlight=button;
+  channelNumber=button.querySelector('.tv-number')?.textContent||'';
   if(previous!==button)previous?.classList.remove('cm-tv-remote-focus');
   button.classList.add('cm-tv-remote-focus');
   button.focus({preventScroll:true});
   button.scrollIntoView({block:'nearest',inline:'nearest'});
  }
  function channelKey(k,repeat){
-  if(!['up','down','ok'].includes(k))return false;
+  if(k==='channelUp')k='up';
+  if(k==='channelDown')k='down';
   const list=channelList();
   if(!list||find('dialog[open],#centralGuide:not([hidden]),.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden])'))return false;
-  const current=list.querySelector('.tv-tune:focus,.tv-tune.cm-tv-remote-focus')||list.querySelector('.active .tv-tune')||list.querySelector('.tv-tune');
-  if(!current)return false;
+  if(!['up','down','ok'].includes(k))return true;
+  const current=highlight?.isConnected?highlight:list.querySelector('.active .tv-tune')||list.querySelector('.tv-tune');
+  if(!current)return true;
   if(k==='ok'){
-   if(!repeat)current.click();
+   if(!repeat){
+    current.click();
+    if(channelList())find('#tvMobileClose')?.click()
+   }
   }else{
    const row=current.parentElement;
    const next=k==='up'?row.previousElementSibling:row.nextElementSibling;
@@ -272,6 +302,9 @@
   };
   const back=window.cmAndroidTVBack;
   window.cmAndroidTVBack=()=>{
+   if(channelList()&&find('#tvMobileClose')&&!find('dialog[open],#centralGuide:not([hidden]),.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden])')){
+    find('#tvMobileClose').click();activity();return true
+   }
    if(find('dialog[open],.tv-sidebar.is-open,#centralGuide:not([hidden]),.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden])')){const result=back();activity();return result}
    if(movie&&state==='playing'&&!covered&&host?.classList.contains('cm-tv-asleep')){
     // Reveal only CineMATE's controls. Leave the provider and playback untouched.

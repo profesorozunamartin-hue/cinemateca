@@ -54,6 +54,10 @@ export async function onRequest(context){
     html.tvReady #screen>iframe[data-toky-preview]{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483001!important}
     html.tvFailed:not(.tvReady)::after{content:"No se pudo iniciar. Presioná Atrás para volver.";font:2vw Arial}
     /* Only the TV shell injects this style. Preserve the original button and OK handler. */
+    html body #tvTheater #tvFullscreen{display:none!important}
+    html body #tvTheater #cmChannelStep{display:grid;grid-template-rows:1fr 1fr;gap:3px;flex:none;height:clamp(48px,8vh,72px);width:clamp(46px,5vw,76px)}
+    html body #tvTheater #cmChannelStep button{width:100%!important;height:100%!important;min-height:0!important;padding:0!important;border-radius:9px!important}
+    html body #tvTheater #cmChannelStep svg{width:clamp(18px,2.7vh,27px)!important;height:clamp(18px,2.7vh,27px)!important}
     html body #tvTheater #tvMobileChannels svg,
     html body #tvTheater #tvMobileChannels::before,
     html body .cm-tv-provider-entry,html body .cm-native-fallback{display:none!important}
@@ -98,7 +102,7 @@ export async function onRequest(context){
      content:"";position:absolute;inset:0 0 auto;height:12%;background:#141921;pointer-events:none;z-index:44
     }
     html body .cm-tv-playing.cm-stage-manual::after{inset:auto 0 0}
-   </style><script defer src="/tv-stage.js?v=17"></script>`,{html:true});
+   </style><script defer src="/tv-stage.js?v=18"></script>`,{html:true});
   }}).transform(response);
  }
  const out=new Response(response.body,response);

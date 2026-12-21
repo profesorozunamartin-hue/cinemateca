@@ -241,7 +241,7 @@ function setUser(u){
  profile=String(u?.username||u?.id||'').toLowerCase();
  favorites=profile?readRows('cm-tv-list:'+profile).filter(x=>typeof x==='string'):[];
  if(item())updateSave(item());
- session=u;$('account').textContent=u?(u.name||u.username||'Mi cuenta'):'Invitado'}
+ $('logout').hidden=!u;session=u;$('account').textContent=u?(u.name||u.username||'Mi cuenta'):'Invitado'}
 const toHex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 async function proof(password,salt){
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
@@ -251,7 +251,7 @@ async function proof(password,salt){
 async function api(action,data={},controller=new AbortController()){
  const limit=setTimeout(()=>controller.abort(),18000);
  let r;try{r=await fetch('/api/accounts',{signal:controller.signal,method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action,...data})})}catch{throw Error('Revisá la conexión y volvé a intentar.')}finally{clearTimeout(limit)}
- let j;try{j=await r.json()}catch{throw Error('El servicio no respondió correctamente. Volvé a intentar.')}if(!r.ok||!j.ok)throw Error(j.error||'No se pudo completar el ingreso.');return j;
+ let j;try{j=await r.json()}catch{throw Error('El servicio no respondió correctamente. Volvé a intentar.')}if(!r.ok||!j.ok)throw Object.assign(Error(j.error||'No se pudo completar el ingreso.'),{status:r.status});return j;
 }
 function data(key){
  if(cache[key])return cache[key];
@@ -437,6 +437,29 @@ function proceed(){
  }catch{}
  remember();clearTimeout(rotation);location.assign(url.href)
 }
+const logout=$('logout'),signOut=$('signOut'),stay=$('stay'),confirmExit=$('confirmExit');
+let signingOut=false;
+logout.onclick=()=>{
+ if(!session||checking||busy||!shade.hidden||!finder.hidden)return;
+ clearTimeout(rotation);
+ $('exitInfo').textContent='Vas a liberar un lugar para otro dispositivo.';
+ signOut.hidden=false;focus(stay)
+};
+stay.onclick=()=>{if(!signingOut){signOut.hidden=true;focus(logout)}};
+confirmExit.onclick=async()=>{
+ if(signingOut||signOut.hidden)return;
+ signingOut=true;$('exitInfo').textContent='Cerrando sesión…';
+ try{
+  await api('logout');
+  try{
+   localStorage.removeItem('cm-progress-profile-v1');
+   sessionStorage.removeItem('cm-tv-play');sessionStorage.removeItem('sala-v6')
+  }catch{}
+  setUser(null);location.replace('/sala-tv')
+ }catch(e){
+  signingOut=false;$('exitInfo').textContent=e.message;focus(confirmExit)
+ }
+};
 function closeGate(){
  if(busy)return;
  saveAfterLogin=false;closeKeys();shade.hidden=true;$('password').value='';$('msg').textContent='';focus(focusBefore||play)
@@ -451,9 +474,16 @@ async function watch(){
  play.textContent='Verificando…';
  let result;
  try{result=await api('me',{},request)}
- catch{
+ catch(error){
   if(checking!==request)return;
   checking=null;
+  if(error.status===401||error.status===403){
+   setUser(null);title(chosen);
+   $('chosen').textContent=chosen.title;
+   $('submit').textContent='Ingresar y reproducir';
+   $('msg').textContent=error.message;
+   shade.hidden=false;lastField=0;focus($('login'));return
+  }
   play.textContent='Reintentar verificación';
   focus(play);clearTimeout(rotation);
   return
@@ -722,6 +752,7 @@ document.addEventListener('focusin',e=>{
  else if(!editing&&!shade.contains(e.target))focus(fields[lastField])
 });
 function back(){
+ if(!signOut.hidden){stay.click();return true}
  if(checking){
   checking.abort();checking=null;
   if(item())title(item());
@@ -745,6 +776,14 @@ window.cmAndroidTVBack=back;
 window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
  if(action!=='down'||(repeat&&['ok','play','playPause'].includes(k)))return true;
  const a=document.activeElement,up=k==='up',down=k==='down',left=k==='left',right=k==='right';
+ if(!signOut.hidden){
+  if(!signingOut){
+   if(left||up)focus(stay);
+   else if(right||down)focus(confirmExit);
+   else if(k==='ok'&&(a===stay||a===confirmExit))a.click()
+  }
+  return true
+ }
  if(!shade.hidden){
   if(busy)return true;
   if(k==='play'||k==='playPause')k='ok';
@@ -776,7 +815,14 @@ window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
   return true
  }
  if(a===play&&right&&!hero&&!saveTV.hidden&&(section||detail)){focus(saveTV);return true}
- if(a===search){if(right&&!saveTV.hidden)focus(saveTV);else if(k==='ok')search.click();else if(left)focus(buttons[section]);else if(down)focus(play.hidden?search:play);return true}
+ if(a===logout){
+  if(left)focus(search);
+  else if(right&&!saveTV.hidden)focus(saveTV);
+  else if(down)focus(play.hidden?buttons[section]:play);
+  else if(k==='ok')logout.click();
+  return true
+ }
+ if(a===search){if(right&&!logout.hidden)focus(logout);else if(right&&!saveTV.hidden)focus(saveTV);else if(k==='ok')search.click();else if(left)focus(buttons[section]);else if(down)focus(play.hidden?search:play);return true}
  if(a===play&&up){if(!repeat)focus(search);return true}
  if(a===play&&hero&&left){
   if(slide>0)stepSlide(-1);
