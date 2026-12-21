@@ -77,15 +77,24 @@
    }
    playback.path=path;playback.id='peliculas:'+id;
    sessionStorage.setItem('cm-tv-play',JSON.stringify(playback));
-   leaving=true;location.replace(path+'?cmSala=1')
+   leaving=true;root.classList.remove('tvReady','tvFailed');location.replace(path+'?cmSala=1')
   }catch{}
+ }
+ // Keep playback events and the six-second controls timer independent of the cover.
+ let coverTimer=0;
+ function paintCover(next){
+  clearTimeout(coverTimer);
+  const loading=next==='loading';
+  const paint=()=>host.classList.toggle('cm-stage-loading',loading);
+  if(live||state==='idle'||next==='paused'||host.classList.contains('cm-stage-manual'))return paint();
+  if(host.classList.contains('cm-stage-loading')===loading)return;
+  // Let the first frame settle and ignore short buffering pulses.
+  coverTimer=setTimeout(paint,loading?250:160)
  }
  function transition(next){
   if(!host||state===next||leaving||stopped)return;
-  state=next;clearTimeout(watchdog);
+  paintCover(next);state=next;clearTimeout(watchdog);
   if(next==='playing')recordView();
-  host.classList.toggle('cm-stage-loading',next==='loading');
-
   if(next==='loading'){
    // A timeout is not evidence of playback. Leave the cover and the Back action available.
    watchdog=setTimeout(()=>{if(state==='loading')host.classList.add('cm-stage-slow')},30000)
@@ -150,18 +159,30 @@
  }
  function nativeEvent(e){if(e.target===media&&media.tagName==='VIDEO')videoEvent(e.type)}
  function reset(){
+  clearTimeout(coverTimer);
   stopNested();stopNested=()=>{};clearTimeout(sleep);clearTimeout(watchdog);
   if(art)host?.style.removeProperty('--cm-stage-art');
   art='';menuOpen=false;
   host?.classList.remove('cm-stage-loading','cm-stage-slow','cm-stage-manual');
   host=media=null;source='';state='idle';covered=false;until=0
  }
+ let gapTimer=0;
+ function endGap(){
+  clearTimeout(gapTimer);gapTimer=0;
+  if(!leaving&&!stopped)root.classList.add('tvReady')
+ }
  function sync(){
   if(leaving||stopped)return;
   const p=find(live?'#tvTheater.tv-expanded':'.cm-tv-playing');
   const m=p?.querySelector(live?'#tvMedia > iframe,#tvMedia > video':':scope > iframe:not([data-toky-preview]),:scope > video');
   const src=m?.tagName==='IFRAME'?m.src:'';
+  if(gapTimer&&(p||find('#screen>iframe[data-toky-preview]')))endGap();
   if(host!==p||media!==(m||null)||src!==source){
+   if(!live&&host&&!p&&root.classList.contains('tvReady')&&!find('#screen>iframe[data-toky-preview]')){
+    // Bound the mask so a stopped player can still show its error or end screen.
+    gapTimer=setTimeout(endGap,500);
+    root.classList.remove('tvReady')
+   }
    reset();
    if(!p)return;
    host=p;media=m||null;source=src;

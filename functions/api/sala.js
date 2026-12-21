@@ -6,6 +6,8 @@ function names(...fields){
  return [...new Set(fields.flat(2).map(x=>clean(typeof x==='string'?x:x?.name,100)).filter(x=>x&&!/https?:|www\./i.test(x)))];
 }
 function card(m){
+ // Filter before grouping copies so automatic retries cannot select Drive.
+ if(/^drive$/i.test(clean(m.provider))||[m.url,m.embed,m.video,m.src].some(value=>/^https?:\/\/drive\.google\.com(?:\/|$)/i.test(value)))return [];
  const title=clean(m.title||m.name),id=clean(m.slug||m.id);
  if(!id||!title||m.hidden||m.adult||Number(m.minAge)>=18||/(?:18\+|\+18|\badultos?\b|\bxxx\b)/i.test([m.rating,m.genre,m.category,m.ageRating].join(' ')))return [];
  const poster=picture(m.poster)||picture(m.logo)||picture(m.image)||(/^[\w-]{11}$/.test(m.image)?'https://i.ytimg.com/vi/'+m.image+'/hqdefault.jpg':'');

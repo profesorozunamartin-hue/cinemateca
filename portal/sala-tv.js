@@ -957,7 +957,7 @@ window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
   else if(down)focus(selectedButton()||play)
  }else if(wall.contains(a)){
   if(up||down)moveRow(down?1:-1,repeat);
-  else if(left&&pos>0)moveTo(pos-1);
+  else if(left&&pos%5!==0)moveTo(pos-1);
   else if(left&&!repeat)focus(buttons[section]);
   else if(right&&pos+1<visible.length)moveTo(pos+1)
  }else enterContent();
