@@ -1,0 +1,29 @@
+name: Enlace de instalación CineMATE TV Prueba
+on:
+  push:
+    branches: [entrega-tv-rambo-iii]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verificar y publicar el APK original de la prueba
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17462577340/zip" > prueba.zip
+          echo 'ba9c2261250c3b3d27f4421a4efd8417a9797398dfd81ad23b9e3d3b7f7ce9f3  prueba.zip' | sha256sum -c -
+          apk=CineMATE-TV-Rambo-III.apk
+          unzip prueba.zip "$apk"
+          bt="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)"
+          "$bt" verify "$apk"
+          "$(dirname "$bt")/aapt" dump badging "$apk" > details
+          grep "^package: name='ar.cinemate.tv.rambotest'" details
+          gh release create tv-prueba-rambo-iii "$apk" --prerelease --latest=false --target 6c2899618067664cfe6053a3d634fc20ca3ce280 --title 'CineMATE TV Prueba · Rambo III' --notes 'Prueba independiente para Android TV. ExoPlayer se activa únicamente para Rambo III (1988).'
+          curl --retry 4 --retry-all-errors -fsSL "https://github.com/$GH_REPO/releases/download/tv-prueba-rambo-iii/$apk" -o descargado.apk
+          cmp "$apk" descargado.apk
