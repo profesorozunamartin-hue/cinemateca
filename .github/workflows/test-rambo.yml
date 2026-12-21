@@ -1,0 +1,60 @@
+name: Prueba ExoPlayer TV
+on:
+  push:
+    branches: [prueba-tv-rambo-iii]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            android-tv
+            portal/mate-transparent-hd.webp
+            portal/cinema.css
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android build tools
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+          python3 -m pip install --user --break-system-packages Pillow
+      - name: Prepare branded Android TV assets
+        run: |
+          mkdir -p build-tv/res/drawable-nodpi build-tv/classes build-tv/dex
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          logo=Image.open('portal/mate-transparent-hd.webp').convert('RGBA')
+          logo.thumbnail((144,144),Image.Resampling.LANCZOS)
+          icon=Image.new('RGBA',(192,192),'#13161b')
+          icon.alpha_composite(logo,((192-logo.width)//2,(192-logo.height)//2))
+          icon.save('build-tv/res/drawable-nodpi/icon.png')
+          banner=Image.new('RGBA',(320,180),'#13161b')
+          logo.thumbnail((104,104),Image.Resampling.LANCZOS)
+          banner.alpha_composite(logo,(14,(180-logo.height)//2))
+          d=ImageDraw.Draw(banner)
+          f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',27)
+          d.text((120,57),'CineMATE',font=f,fill='#e2c18a')
+          d.text((120,93),'TV',font=f,fill='#ffffff')
+          banner.save('build-tv/res/drawable-nodpi/banner.png')
+          PY
+      - name: Build isolated TV test APK
+        run: |
+          gradle -p android-tv assembleDebug --no-daemon
+          cp android-tv/build/outputs/apk/debug/*.apk CineMATE-TV-Rambo-III.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify CineMATE-TV-Rambo-III.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CineMATE-TV-Rambo-III
+          path: CineMATE-TV-Rambo-III.apk
+          retention-days: 7

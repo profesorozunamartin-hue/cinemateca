@@ -2,9 +2,13 @@ plugins { id 'com.android.application' version '8.7.3' }
 android {
  namespace 'ar.cinemate.tv'
  compileSdk 35
- defaultConfig { applicationId 'ar.cinemate.tv'; minSdk 23; targetSdk 34; versionCode 6; versionName '0.6.0-beta' }
+ defaultConfig { applicationId 'ar.cinemate.tv.rambotest'; minSdk 23; targetSdk 34; versionCode 6; versionName '0.6.0-beta' }
  sourceSets { main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs = ['src']; assets.srcDirs = ['assets']; res.srcDirs = ['../build-tv/res'] } }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
 
+dependencies {
+ implementation 'androidx.media3:media3-exoplayer:1.5.1'
+ implementation 'androidx.media3:media3-ui:1.5.1'
+}

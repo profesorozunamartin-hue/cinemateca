@@ -51,7 +51,84 @@ public class MainActivity extends Activity {
   if(isFinishing()||isDestroyed())return;
   new AlertDialog.Builder(this).setTitle("CineMATE TV").setMessage(reason).setPositiveButton("Reintentar",(d,w)->startBrowser()).setNegativeButton("Salir",(d,w)->finish()).setOnCancelListener(d->finish()).show();
  }
+ private androidx.media3.exoplayer.ExoPlayer pilot;
+ private androidx.media3.ui.PlayerView video;
+ private boolean resumePilot;
+ private static boolean targetId(String id){
+  try{
+   byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(id.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+   return "e89e8b55b2e038ac28650229e39cad6304ea44837be0c6d42e5bcd4fd57c1248".equals(new java.math.BigInteger(1,digest).toString(16));
+  }catch(Exception e){return false;}
+ }
+ private void checkPilot(int generation,int tries){
+  if(web==null||generation!=navigationGeneration||pilot!=null||tries<=0||web.getUrl()==null)return;
+  Uri page=Uri.parse(web.getUrl());
+  if(!allowed(page)||!"1".equals(page.getQueryParameter("cmSala"))||!page.getPath().startsWith("/pelicula/"))return;
+  String[] parts=page.getPath().split("--drive-",2);
+  if(parts.length!=2||!targetId(parts[1]))return;
+  String id=parts[1];
+  // Only after the authenticated movie page mounts its own Drive player.
+  web.evaluateJavascript("Array.from(document.querySelectorAll('#screen>iframe')).some(f=>f.src.split('?')[0]==='https://drive.google.com/file/d/"+id+"/preview')",result->{
+   if(web==null||generation!=navigationGeneration||pilot!=null)return;
+   if(!"true".equals(result)){web.postDelayed(()->checkPilot(generation,tries-1),300);return;}
+   if(isFinishing()||isDestroyed()||!hasWindowFocus())return;
+   try{startPilot(id);}catch(RuntimeException e){pilotFailed();}
+  });
+ }
+ private void startPilot(String id){
+  video=new androidx.media3.ui.PlayerView(this);
+  video.setBackgroundColor(Color.BLACK);
+  video.setControllerShowTimeoutMs(6000);
+  video.setShowBuffering(androidx.media3.ui.PlayerView.SHOW_BUFFERING_ALWAYS);
+  final androidx.media3.exoplayer.ExoPlayer player=new androidx.media3.exoplayer.ExoPlayer.Builder(this)
+    .setSeekBackIncrementMs(10000).setSeekForwardIncrementMs(10000).build();
+  pilot=player;
+  player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon().setPreferredAudioLanguage("es").build());
+  video.setPlayer(player);
+  root.addView(video,new FrameLayout.LayoutParams(-1,-1));
+  video.requestFocus();
+  player.addListener(new androidx.media3.common.Player.Listener(){
+   @Override public void onPlayerError(androidx.media3.common.PlaybackException error){
+    if(pilot==player)pilotFailed();
+   }
+   @Override public void onPlaybackStateChanged(int state){
+    if(pilot==player&&state==androidx.media3.common.Player.STATE_ENDED)exitPilot();
+   }
+  });
+  player.setMediaItem(androidx.media3.common.MediaItem.fromUri("https://drive.usercontent.google.com/download?export=download&id="+id));
+  player.prepare();player.play();
+  root.postDelayed(()->{if(pilot==player&&player.getPlaybackState()==androidx.media3.common.Player.STATE_BUFFERING)pilotFailed();},20000);
+ }
+ private void pilotFailed(){
+  stopPilot();
+  android.widget.Toast.makeText(this,"ExoPlayer no pudo iniciar Rambo III. Volvemos al reproductor habitual.",android.widget.Toast.LENGTH_LONG).show();
+ }
+ private void stopPilot(){
+  resumePilot=false;
+  if(video!=null){video.setPlayer(null);root.removeView(video);video=null;}
+  if(pilot!=null){androidx.media3.exoplayer.ExoPlayer old=pilot;pilot=null;old.release();if(web!=null)web.requestFocus();}
+ }
+ private void exitPilot(){
+  stopPilot();
+  if(web!=null&&web.canGoBack())web.goBack();else if(web!=null)web.loadUrl(HOME);
+ }
+ private boolean pilotKey(KeyEvent e){
+  int k=e.getKeyCode();
+  if(k==KeyEvent.KEYCODE_VOLUME_UP||k==KeyEvent.KEYCODE_VOLUME_DOWN||k==KeyEvent.KEYCODE_VOLUME_MUTE)return super.dispatchKeyEvent(e);
+  if(k==KeyEvent.KEYCODE_BACK){
+   if(e.getAction()==KeyEvent.ACTION_UP&&!e.isCanceled()){
+    if(video.isControllerFullyVisible())exitPilot();else video.showController();
+   }
+   return true;
+  }
+  if((k==KeyEvent.KEYCODE_DPAD_CENTER||k==KeyEvent.KEYCODE_ENTER)&&!video.isControllerFullyVisible()){
+   if(e.getAction()==KeyEvent.ACTION_DOWN){if(pilot.isPlaying())pilot.pause();else pilot.play();video.showController();}
+   return true;
+  }
+  return super.dispatchKeyEvent(e);
+ }
  private void dropBrowser(){
+  stopPilot();
   ready=false;navigationGeneration++;forwardedKeys.clear();
   if(full!=null){root.removeView(full);full=null;fullCallback=null;}
   WebView old=web;web=null;
@@ -79,8 +156,8 @@ public class MainActivity extends Activity {
    }
    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){if(!req.isForMainFrame())return false;return !allowed(req.getUrl());}
    @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return !allowed(Uri.parse(url));}
-   @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){ready=false;navigationGeneration++;forwardedKeys.clear();}
-   @Override public void onPageFinished(WebView v,String url){if(v==web&&url!=null&&allowed(Uri.parse(url))){final int generation=navigationGeneration;web.evaluateJavascript(remoteScript+"\n;typeof window.cmAndroidTVKey==='function'",r->{if(generation==navigationGeneration&&web!=null)ready="true".equals(r);});}}
+   @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){stopPilot();ready=false;navigationGeneration++;forwardedKeys.clear();}
+   @Override public void onPageFinished(WebView v,String url){if(v==web&&url!=null&&allowed(Uri.parse(url))){final int generation=navigationGeneration;checkPilot(generation,100);web.evaluateJavascript(remoteScript+"\n;typeof window.cmAndroidTVKey==='function'",r->{if(generation==navigationGeneration&&web!=null)ready="true".equals(r);});}}
    @Override public void onReceivedError(WebView v,WebResourceRequest req,WebResourceError error){if(v==web&&req.isForMainFrame()&&!errorShown&&!isFinishing()){errorShown=true;ready=false;new AlertDialog.Builder(MainActivity.this).setTitle("CineMATE TV").setMessage("No se pudo conectar. Verificá Internet.").setPositiveButton("Reintentar",(d,w)->{errorShown=false;if(web!=null)web.loadUrl(HOME);}).setNegativeButton("Salir",(d,w)->finish()).setOnDismissListener(d->errorShown=false).show();}}
   });
   web.setWebChromeClient(new WebChromeClient(){
@@ -93,6 +170,7 @@ public class MainActivity extends Activity {
  private void closeFull(){if(full==null)return;root.removeView(full);full=null;web.setVisibility(View.VISIBLE);web.requestFocus();WebChromeClient.CustomViewCallback cb=fullCallback;fullCallback=null;if(cb!=null)cb.onCustomViewHidden();immersive();}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus)immersive();}
  @Override public boolean dispatchKeyEvent(KeyEvent e){
+  if(pilot!=null)return pilotKey(e);
   String k=null;switch(e.getKeyCode()){
    case KeyEvent.KEYCODE_DPAD_LEFT:k="left";break;case KeyEvent.KEYCODE_DPAD_RIGHT:k="right";break;case KeyEvent.KEYCODE_DPAD_UP:k="up";break;case KeyEvent.KEYCODE_DPAD_DOWN:k="down";break;case KeyEvent.KEYCODE_DPAD_CENTER:case KeyEvent.KEYCODE_ENTER:k="ok";break;
    case KeyEvent.KEYCODE_CHANNEL_UP:k="channelUp";break;case KeyEvent.KEYCODE_CHANNEL_DOWN:k="channelDown";break;case KeyEvent.KEYCODE_MENU:k="menu";break;
@@ -115,9 +193,9 @@ public class MainActivity extends Activity {
   }
   return super.dispatchKeyEvent(e);
  }
- @Override public void onBackPressed(){if(full!=null){closeFull();if(web!=null&&ready)web.postDelayed(()->{if(ready&&web!=null)dispatchBack();},100);return;}dispatchBack();}
+ @Override public void onBackPressed(){if(pilot!=null){exitPilot();return;}if(full!=null){closeFull();if(web!=null&&ready)web.postDelayed(()->{if(ready&&web!=null)dispatchBack();},100);return;}dispatchBack();}
  private void dispatchBack(){if(!ready){if(web!=null&&web.canGoBack())web.goBack();else finish();return;}web.evaluateJavascript("window.cmAndroidTVBack?window.cmAndroidTVBack():false",r->{if(web==null||isFinishing())return;if(!"true".equals(r)){if(web.canGoBack())web.goBack();else new AlertDialog.Builder(this).setTitle("Salir de CineMATE TV").setPositiveButton("Salir",(d,w)->finish()).setNegativeButton("Cancelar",null).show();}});}
- @Override protected void onPause(){super.onPause();if(web!=null){web.onPause();CookieManager.getInstance().flush();}}
- @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();immersive();}
+ @Override protected void onPause(){super.onPause();if(pilot!=null){resumePilot=pilot.getPlayWhenReady();pilot.pause();}if(web!=null){web.onPause();CookieManager.getInstance().flush();}}
+ @Override protected void onResume(){super.onResume();if(pilot!=null&&resumePilot)pilot.play();if(web!=null)web.onResume();immersive();}
  @Override protected void onDestroy(){dropBrowser();super.onDestroy();}
 }
