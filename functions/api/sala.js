@@ -2,11 +2,14 @@
 import {onRequestGet as films} from './catalog.js';
 const clean=(v,n=140)=>String(v??'').trim().slice(0,n);
 const picture=v=>typeof v==='string'&&/^(?:https:\/\/|\/(?!\/))/.test(v)&&!/(?:\.m3u8|\.mp4|\/videoembed\/|\/file\/d\/|\/watch\?)/i.test(v)?v:'';
+function names(...fields){
+ return [...new Set(fields.flat(2).map(x=>clean(typeof x==='string'?x:x?.name,100)).filter(x=>x&&!/https?:|www\./i.test(x)))];
+}
 function card(m){
  const title=clean(m.title||m.name),id=clean(m.slug||m.id);
  if(!id||!title||m.hidden||m.adult||Number(m.minAge)>=18||/(?:18\+|\+18|\badultos?\b|\bxxx\b)/i.test([m.rating,m.genre,m.category,m.ageRating].join(' ')))return [];
  const poster=picture(m.poster)||picture(m.logo)||picture(m.image)||(/^[\w-]{11}$/.test(m.image)?'https://i.ytimg.com/vi/'+m.image+'/hqdefault.jpg':'');
- return [{id,title,poster,wide:picture(m.backdrop),year:clean(m.year,8),genre:clean(m.genre||m.network||m.category),country:clean(m.country),summary:clean(m.synopsis||m.description,360)}];
+ return [{id,title,poster,cast:names(m.cast,m.castNames,m.actors),credits:names(m.director,m.directors,m.genres,m.category,m.original,m.author,m.artist),wide:picture(m.backdrop),year:clean(m.year,8),genre:clean(m.genre||m.network||m.category),country:clean(m.country),summary:clean(m.synopsis||m.description,360)}];
 }
 const own=['central','music','kids','classics','retro','noir','western','action','terror','comedy','argentino','series','docs','select'];
 async function load(ctx,section){

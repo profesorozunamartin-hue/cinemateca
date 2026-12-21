@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=1280">
 <title>CineMATE TV</title>
-<link rel="stylesheet" href="/sala-tv.css?v=10">
-<script defer src="/sala-tv.js?v=11"></script>
+<link rel="stylesheet" href="/sala-tv.css?v=12">
+<script defer src="/sala-tv.js?v=12"></script>
 </head>
 <body>
 <header><strong><img src="/mate-transparent-icon.webp" alt="">Cine<b>MATE</b></strong><button id="search" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>Buscar</button><span id="account"></span><time id="clock"></time></header>
@@ -12,7 +12,11 @@
 <section id="top"><div id="photo"></div><div id="copy"><small id="label"></small><h1 id="name"></h1><p id="meta"></p><p id="story"></p><button id="play" hidden>▶　Reproducir</button><span id="dots"></span></div></section>
 <div id="bar"><h2 id="group">Destacados</h2><span id="counter"></span></div>
 <div id="wall"></div>
-<div id="tools"><input type="search" id="query" inputmode="none" placeholder="Buscar en esta sección" maxlength="72" aria-label="Buscar"><button id="filter">Todos</button></div>
+<section id="finder" hidden aria-label="Búsqueda">
+ <div id="letters" aria-label="Teclado"></div>
+ <div id="matches"><div id="phrase" role="searchbox" aria-readonly="true" aria-label="Buscar"></div>
+ <h2 id="resultTitle"></h2><div id="covers"></div></div>
+</section>
 </main>
 <nav id="rail" aria-label="Secciones"></nav>
 <div id="shade" hidden>
