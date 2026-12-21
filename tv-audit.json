@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T02:10:15.279693+00:00",
+  "checkedAt": "2026-12-21T08:58:06.602334+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -197,7 +197,7 @@
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-senado",
@@ -281,7 +281,7 @@
       "id": "hiox-destape",
       "name": "El Destape",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UC5wAqJ9NF0fpGH9dVf3h6HA: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-neura",
@@ -322,8 +322,8 @@
     {
       "id": "hiox-urbana",
       "name": "Urbana Play",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-futurock",
@@ -340,14 +340,14 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCxDteokWBemJvLI_I0VUGdA: The channel is not currently live"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-somos",
@@ -419,13 +419,13 @@
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-abc-tv-paraguay",
       "name": "ABC TV (Paraguay)",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-teleamazonas",
