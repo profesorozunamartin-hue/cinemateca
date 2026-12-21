@@ -14,13 +14,14 @@ const rail=$('rail'),wall=$('wall'),play=$('play'),shade=$('shade');
 const cache={},buttons=[],fields=['login','password','remember','submit','cancel'].map($);
 const fmt=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const slug=s=>fmt(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100).replace(/-+$/,'')||'pelicula';
-let section=0,pos=0,rows=[],visible=[],epoch=0,checking=false,busy=false,failed=false,focusBefore,session=null;
+let section=0,pos=0,rows=[],visible=[],epoch=0,checking=null,busy=false,failed=false,focusBefore,session=null;
 const search=$('search'), dots=$('dots');
 let slides=[],slide=0,hero=false,rotation,detail=null,returnPos=0,photoToken=0;
 const positions=new Map();
 let columns=new Map(),catalogColumns;
+let homeOrder=[];
 function snapshot(){
- return {section,pos:detail?returnPos:pos,heroId:hero?item()?.id:null,
+ return {section,homeOrder,pos:detail?returnPos:pos,heroId:hero?item()?.id:null,
   columns:[...(detail?catalogColumns:columns)]}
 }
 function moveTo(next,vertical=0){
@@ -46,9 +47,15 @@ function carousel(saved){
   [pool[i],pool[j]]=[pool[j],pool[i]];
  }
  slides=pool.slice(0,8);
- const prior=rows.find(m=>m.id===saved?.heroId);
- if(prior)slides=[prior,...slides.filter(m=>m!==prior)].slice(0,8);
- slide=0;hero=!!slides.length&&(!saved||!!prior);
+ if(homeOrder.length){
+  const wanted=new Set(homeOrder),found=new Map();
+  for(const m of rows)if(wanted.has(m.id))found.set(m.id,m);
+  slides=homeOrder.map(id=>found.get(id)).filter(Boolean)
+   .concat(slides.filter(m=>!wanted.has(m.id))).slice(0,8)
+ }
+ homeOrder=slides.map(m=>m.id);
+ const prior=homeOrder.indexOf(saved?.heroId);
+ slide=Math.max(0,prior);hero=!!slides.length&&(!saved||prior>=0);
 }
 function rotate(){
  clearTimeout(rotation);
@@ -92,8 +99,8 @@ async function proof(password,salt){
  const bytes=Uint8Array.from(salt.match(/../g),x=>parseInt(x,16));
  return toHex(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes,iterations:600000},key,256)));
 }
-async function api(action,data={}){
- const controller=new AbortController(),limit=setTimeout(()=>controller.abort(),18000);
+async function api(action,data={},controller=new AbortController()){
+ const limit=setTimeout(()=>controller.abort(),18000);
  let r;try{r=await fetch('/api/accounts',{signal:controller.signal,method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action,...data})})}catch{throw Error('Revisá la conexión y volvé a intentar.')}finally{clearTimeout(limit)}
  let j;try{j=await r.json()}catch{throw Error('El servicio no respondió correctamente. Volvé a intentar.')}if(!r.ok||!j.ok)throw Error(j.error||'No se pudo completar el ingreso.');return j;
 }
@@ -139,6 +146,7 @@ function title(m){
  const id=m.section+':'+m.id;
  if(photo.dataset.id!==id){
   photo.dataset.id=id;
+  if(!hero&&m.section==='tv')photo.replaceChildren();
   const token=++photoToken;
   const img=new Image();
   img.alt='';img.referrerPolicy='no-referrer';
@@ -168,9 +176,9 @@ function title(m){
  play.hidden=false;
 }
 function showPage(move=true,direction=0){
+ wall.motion?.cancel();
  if(direction&&wall.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  if(wall.motion)wall.motion.cancel();
-  wall.motion=wall.animate([{transform:'translateY('+(direction*24)+'px)',opacity:.48},{transform:'translateY(0)',opacity:1}],{duration:240,easing:'cubic-bezier(.22,.72,.22,1)'});
+  wall.motion=wall.animate([{transform:'translateY('+(direction*12)+'px)',opacity:.78},{transform:'translateY(0)',opacity:1}],{duration:170,easing:'cubic-bezier(.22,.72,.22,1)'});
  }
  wall.replaceChildren();
  const start=Math.floor(pos/5)*5;
@@ -191,8 +199,18 @@ function showPage(move=true,direction=0){
    img.src=(m.wide||m.poster).replace(/\/(?:original|w1280)\//,'/w500/');button.append(img)
   }else fallback(button,m)
   caption.textContent=(m.section==='tv'?String(m.number).padStart(3,'0')+' · ':'')+m.title;
-  button.append(caption);
-  button.onfocus=()=>{hero=false;pos=start+i;if(!detail)title(m)};
+  const frame=document.createElement('div');
+  frame.className='caption';frame.append(caption);button.append(frame);
+  button.setAttribute('aria-label',caption.textContent);
+  button.onfocus=()=>{
+   hero=false;pos=start+i;if(!detail)title(m);
+   const extra=caption.scrollHeight-frame.clientHeight;
+   if(extra>1&&caption.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    button.scrollTitle=caption.animate([{transform:'translateY(0)',offset:0},{transform:'translateY(0)',offset:.2},{transform:'translateY(-'+extra+'px)',offset:.8},{transform:'translateY(-'+extra+'px)',offset:1}],
+     {duration:Math.max(4600,extra*85),iterations:Infinity,direction:'alternate',easing:'linear'})
+   }
+  };
+  button.onblur=()=>button.scrollTitle?.cancel();
   button.onclick=()=>{if(visible[start+i]!==m)return;pos=start+i;hero=false;choose(m)};
   wall.append(button)
  });
@@ -211,6 +229,9 @@ async function load(n,saved){
  buttons.forEach((b,i)=>b.classList.toggle('current',i===n));
  failed=false;rows=visible=[];pos=0;play.hidden=true;
 
+ ++photoToken;delete $('photo').dataset.id;$('photo').replaceChildren();
+ wall.motion?.cancel();wall.replaceChildren();
+ for(const id of ['name','label','story','meta','group','counter'])$(id).textContent='';
  wall.style.pointerEvents='none';
  const waiting=setTimeout(()=>{if(token===epoch)$('group').textContent='Cargando '+sections[n][1]+'…'},350);
 
@@ -221,6 +242,8 @@ async function load(n,saved){
   if(!n)carousel(saved);
 
   apply(!rail.contains(document.activeElement)&&finder.hidden,saved?saved.pos:0);
+  if(wall.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   wall.motion=wall.animate([{opacity:.65},{opacity:1}],{duration:150});
   columns=new Map(saved?.columns||[]);
   if(saved?.detailId&&finder.hidden)choose(rows.find(m=>m.id===saved.detailId))
  }catch{if(token===epoch){failed=true;showPage(finder.hidden&&!rail.contains(document.activeElement))}}
@@ -247,9 +270,22 @@ async function watch(){
  if(failed){load(section);return}
  if(!item()||checking||busy||!shade.hidden)return;
  focusBefore=document.activeElement;
- checking=true;const chosen=item();play.textContent='Verificando…';
- try{setUser((await api('me')).user)}catch{setUser(null)}
- checking=false;if(chosen!==item())return;title(chosen);
+ clearTimeout(rotation);
+ const chosen=item(),request=checking=new AbortController();
+ play.textContent='Verificando…';
+ let result;
+ try{result=await api('me',{},request)}
+ catch{
+  if(checking!==request)return;
+  checking=null;
+  play.textContent='Reintentar verificación';
+  focus(play);clearTimeout(rotation);
+  return
+ }
+ if(checking!==request)return;
+ checking=null;
+ if(chosen!==item())return;
+ setUser(result.user);title(chosen);
  if(session){proceed();return}
  $('chosen').textContent=chosen.title;
  $('submit').textContent='Ingresar y reproducir';
@@ -273,6 +309,7 @@ sections.forEach(([key,name,path],n)=>{
  const b=document.createElement('button');b.setAttribute('aria-label',name);
  b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="'+path+'"/></svg>';
  const label=document.createElement('span');label.textContent=name;b.append(label);buttons.push(b);rail.append(b);
+ if(key==='tv')b.onfocus=()=>{if(!cache.tv)data('tv').catch(()=>{})};
  b.onclick=()=>{
   fromResults=false;  if(n===section&&!failed){enterContent();return}
   if(rows.length)positions.set(section,snapshot());
@@ -291,9 +328,13 @@ let term='',matches=[],cursor=0,keyPos=2,generation=0,pending=0,missed=false,del
 let originView=null,fromResults=false,restoreId='';
 const identity=m=>m.section+':'+m.id;
 function matchScore(m,words,q){
- const missing=words.filter(w=>!m.base.includes(w));
- if(missing.length&&!m.people.some(name=>missing.every(w=>name.includes(w))))return -1;
- return m.title===q?0:m.title.startsWith(q)?1:m.title.includes(q)?2:missing.length?3:4
+ let missing;
+ for(const word of words)if(!m.base.includes(word)){
+  if(!m.people.length)return -1;
+  (missing||(missing=[])).push(word)
+ }
+ if(missing&&!m.people.some(name=>missing.every(w=>name.includes(w))))return -1;
+ return m.title===q?0:m.title.startsWith(q)?1:m.title.includes(q)?2:missing?3:4
 }
 function renderMatches(){
  const q=cleanText(term),words=q.split(' ');
@@ -337,7 +378,7 @@ function editPhrase(c){
  restoreId='';
  term=(c==='Borrar'?term.slice(0,-1):term+(c==='Espacio'?' ':c)).slice(0,72);
  phrase.textContent=term;phrase.scrollLeft=phrase.scrollWidth;
- clearTimeout(delay);delay=setTimeout(renderMatches,110)
+ clearTimeout(delay);delay=setTimeout(renderMatches,65)
 }
 for(const [i,c] of ['Borrar','Espacio',...'abcdefghijklmnñopqrstuvwxyz1234567890'].entries()){
  const b=document.createElement('button');b.textContent=c;
@@ -346,6 +387,9 @@ for(const [i,c] of ['Borrar','Espacio',...'abcdefghijklmnñopqrstuvwxyz123456789
 }
 function hideFinder(){
  ++generation;clearTimeout(delay);finder.hidden=true;
+ covers.replaceChildren();matches=[];cursor=0;
+ // Only retain the active index and movies between searches.
+ for(const key of indexes.keys())if(key!==current()&&key!=='peliculas')indexes.delete(key);
 }
 function openFinder(resume=false){
  if(!resume){
@@ -359,25 +403,32 @@ function openFinder(resume=false){
  const todo=sections.slice(1).filter(([k])=>!indexes.has(k));
  pending=todo.length;missed=false;renderMatches();
  for(const [k,name] of todo){
-  data(k).then(list=>{
-   if(token!==generation)return;
-   indexes.set(k,list.map(card=>({
-    card,title:cleanText(card.title),
-    base:cleanText([card.title,card.genre,card.year,card.country,name,card.credits,k==='tv'?card.number:''].join(' ')),
-    people:(card.cast||[]).map(cleanText)
-   })))
+  data(k).then(async list=>{
+   const entries=[];
+   for(let i=0;i<list.length;i++){
+    if(i&&i%180===0)await new Promise(resolve=>setTimeout(resolve,0));
+    if(token!==generation)return;
+    const card=list[i];
+    entries.push({
+     card,title:cleanText(card.title),
+     base:cleanText([card.title,card.genre,card.year,card.country,name,card.credits,k==='tv'?card.number:''].join(' ')),
+     people:(card.cast||[]).map(cleanText)
+    })
+   }
+   indexes.set(k,entries)
   }).catch(()=>{if(token===generation)missed=true}).finally(()=>{
    if(token===generation){pending--;clearTimeout(delay);delay=setTimeout(renderMatches,55)}
   })
  }
 }
 function pick(m){
+ const results=indexes.get(m.section);
  hideFinder();fromResults=true;restoreId=identity(m);
  positions.set(originView.section,originView);
  section=sections.findIndex(s=>s[0]===m.section);
  ++epoch;hero=false;slides=[];failed=false;wall.style.pointerEvents='';
  buttons.forEach((b,i)=>b.classList.toggle('current',i===section));
- rows=indexes.get(m.section).map(x=>x.card);
+ rows=results.map(x=>x.card);
  apply(false,rows.indexOf(m));choose(m)
 }
 function exitFinder(){
@@ -476,6 +527,11 @@ document.addEventListener('focusin',e=>{
  else if(!editing&&!shade.contains(e.target))focus(fields[lastField])
 });
 function back(){
+ if(checking){
+  checking.abort();checking=null;
+  if(item())title(item());
+  return true
+ }
  if(editing){closeKeys();return true}
  if(!shade.hidden){closeGate();return true}
  if(!finder.hidden){exitFinder();return true}
@@ -561,7 +617,8 @@ let saved;
 try{saved=JSON.parse(sessionStorage.getItem('sala-v6'));sessionStorage.removeItem('sala-v6')}catch{}
 if(!saved||!sections[saved.section])saved=null;
 if(saved?.finder&&sections[saved.finder.originView?.section]){({term,restoreId,originView}=saved.finder);fromResults=true}
+if(Array.isArray(saved?.homeOrder))homeOrder=saved.homeOrder.slice(0,8);
 load(saved?saved.section:0,saved);setUser(null);
 api('me').then(r=>{if(shade.hidden&&!busy)setUser(r.user)}).catch(()=>{});
-window.addEventListener('pageshow',e=>{if(e.persisted){busy=false;closeGate();focus(hero||detail?play:wall.children[pos%5]);rotate();api('me').then(r=>setUser(r.user)).catch(()=>setUser(null))}});
+window.addEventListener('pageshow',e=>{if(e.persisted){busy=false;closeGate();focus(hero||detail?play:wall.children[pos%5]);rotate();api('me').then(r=>setUser(r.user)).catch(()=>{})}});
 })();
