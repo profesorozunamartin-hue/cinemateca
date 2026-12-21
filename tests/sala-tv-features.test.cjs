@@ -43,7 +43,7 @@ const root=process.env.TV_PORTAL||path.resolve(__dirname,'../portal');
   assert.match(await p.locator('#play').innerText(),/2:05/);
   await key('right','ok');
   assert.equal(await p.locator('#saveTV').getAttribute('aria-pressed'),'true');
-  await open('TV en vivo');await key('ok','right','ok');
+  await open('TV en vivo');await key('right','right','ok');
   await p.reload();await p.waitForSelector('#play:visible');
   await open('Mi lista');assert.equal(await p.locator('.tile').count(),2);
   await key('ok','right','ok');assert.equal(await title(),'Fuego contra fuego');

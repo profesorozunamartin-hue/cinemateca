@@ -133,3 +133,30 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 #signOut section{width:45vw;background:#192334;border:1px solid #51607a;border-radius:2vw;text-align:center;padding:3vw}
 #exitInfo{margin:2vw 0;color:#e0e6ef}
 #signOut button{margin:0 .6vw}
+
+/* TV en vivo */
+#livePreview{display:none}
+.liveGuide #top{height:100vh;pointer-events:none}
+.liveGuide #photo,.liveGuide #story,.liveGuide #label,.liveGuide #dots{display:none}
+.liveGuide #bar,.liveGuide #wall{left:11vw;right:auto;width:29vw}
+.liveGuide #bar{top:15vh}
+.liveGuide #wall{top:22vh;display:flex;flex-direction:column;gap:.85vh}
+.liveGuide #wall .live{
+ width:100%;height:9.2vh;display:grid;grid-template-columns:3.4vw 3.6vw minmax(0,1fr);align-items:center;
+ gap:.8vw;padding:0 1vw;border-radius:.9vw;box-shadow:none;transform:none;background:#202b40
+}
+.liveGuide #wall .live[aria-current=true]{background:#34435c}
+.liveGuide #wall .live:focus{background:#edcf92;color:#101620}
+.liveGuide #wall .live small{font-size:1.23vw;letter-spacing:.04em;color:#c2d1e8}
+.liveGuide #wall .live span{color:inherit;font-size:1.46vw;line-height:1.16;padding:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.liveGuide #wall .live:focus small{color:#37415a}
+.liveGuide #wall .live div{display:grid;place-items:center;width:3.6vw;height:3.6vw;background:#111b2c;color:#edcf92;border-radius:.55vw;font-size:1.1vw}
+.liveGuide #wall .live img{position:static;object-fit:contain;object-position:center;padding:.2vw;width:3.6vw;height:3.6vw}
+.liveGuide #livePreview{display:grid;place-items:center;position:absolute;left:43vw;top:16vh;width:52vw;aspect-ratio:16/9;background:#080f1a;border-radius:1.2vw;overflow:hidden;box-shadow:0 0 0 1px #ffffff1c}
+#livePreview iframe,#liveStatus{position:absolute;inset:0;border:none;width:100%;height:100%;pointer-events:none}
+#liveStatus{z-index:1;display:grid;place-items:center;color:#ccdaec;background:#0b1321}
+.liveGuide #copy{pointer-events:auto;left:43vw;top:calc(17vh + 29.25vw);width:52vw}
+.liveGuide #copy h1{font:600 2vw/1.15 Arial,sans-serif!important;white-space:nowrap;display:block;text-overflow:ellipsis}
+.liveGuide #meta{margin-bottom:1.5vh}
+.liveGuide.navOpen #wall,.liveGuide.navOpen #bar{opacity:.35}
+@media(min-aspect-ratio:19/10){.liveGuide #livePreview{width:88vh}.liveGuide #copy{top:67vh}}

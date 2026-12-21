@@ -43,6 +43,11 @@ export async function onRequest(context){
   return new Response(null,{status:302,headers:{Location:dest.href,'Cache-Control':'no-store'}});
  }
  let response=await next();
+ if(path.startsWith('/canal/')&&(tv||url.searchParams.get('cmPreview')==='1'||url.searchParams.get('cmSala')==='1')&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
+  response=new HTMLRewriter().on('script[src^="/tv.js?"]',{element(script){
+   script.setAttribute('src','/tv.js?v=19-live')
+  }}).transform(response)
+ }
  if(tv&&url.searchParams.get('cmSala')==='1'&&/^\/(?:pelicula\/|canal\/|(?:serie|infantil|documentales|musica)(?:\.html)?$)/.test(path)
     &&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
   response=new HTMLRewriter().on('head',{element(head){

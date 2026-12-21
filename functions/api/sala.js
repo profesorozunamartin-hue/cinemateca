@@ -44,6 +44,9 @@ async function load(ctx,section){
  if(section==='series')return (await json('series-data.json')).series.flatMap(card);
  if(section==='tv'){
   const data=await json('tv-channels.json');
+  if(new URL(ctx.request.url).searchParams.get('external')==='1'){
+   return data.channels.filter(c=>!c.central&&!c.linear&&!c.driveLoop&&!c.id.startsWith('cm-')&&!/^cinemate\b/i.test(c.name)).flatMap(card)
+  }
   const items=own.map((k,i)=>({id:'cm-'+k,name:'CineMATE '+['Central','Music','Infantil','Classics','Retro','Cine negro','Western','Acción','Terror','Comedia','Argentino','Series','Documentales','Selección'][i],logo:'/mate-transparent-icon.webp',country:'Argentina'}));
   return items.concat(data.channels).flatMap(card);
  }

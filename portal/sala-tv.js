@@ -170,7 +170,7 @@ function moveTo(next,vertical=0){
  const page=Math.floor(pos/5),target=Math.floor(next/5);
  columns.set(page,pos%5);
  pos=next;
- if(page===target)focus(wall.children[pos%5]);
+ if(page===target)focus(selectedButton());
  else showPage(true,vertical)
 }
 function moveRow(d,repeat){
@@ -241,7 +241,7 @@ function setUser(u){
  profile=String(u?.username||u?.id||'').toLowerCase();
  favorites=profile?readRows('cm-tv-list:'+profile).filter(x=>typeof x==='string'):[];
  if(item())updateSave(item());
- $('logout').hidden=!u;session=u;$('account').textContent=u?(u.name||u.username||'Mi cuenta'):'Invitado'}
+ $('logout').hidden=!u;session=u;if(inLive())cuePreview();$('account').textContent=u?(u.name||u.username||'Mi cuenta'):'Invitado'}
 const toHex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 async function proof(password,salt){
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
@@ -256,7 +256,7 @@ async function api(action,data={},controller=new AbortController()){
 function data(key){
  if(cache[key])return cache[key];
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);
- const task=fetch('/api/sala?v=17&seccion='+key,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
+ const task=fetch('/api/sala?v=17&seccion='+key+(key==='tv'?'&external=1':''),{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
   if(!list.length)throw Error();
   return list.map((m,i)=>{
    m.section=key;m.number=i+1;
@@ -286,6 +286,73 @@ function fallback(host,m){
 }
 rail.addEventListener('focusin',()=>document.body.classList.add('navOpen'));
 rail.addEventListener('focusout',()=>document.body.classList.remove('navOpen'));
+// Only the live TV section uses a vertical, windowed list.
+const inLive=()=>current()==='tv'&&visible.length>0&&!failed;
+const preview=$('livePreview'),statusLine=$('liveStatus');
+let tuneDelay,previewTimeout,previewFrame,previewId;
+function stopPreview(){
+ clearTimeout(tuneDelay);clearTimeout(previewTimeout);
+ previewFrame?.remove();previewFrame=null;previewId=null;
+ statusLine.hidden=false;statusLine.textContent=''
+}
+function cuePreview(){
+ if(!inLive()||!finder.hidden||!shade.hidden||document.hidden){stopPreview();return}
+ const m=item();
+ if(previewId===m.id&&session)return;
+ stopPreview();
+ if(!session){statusLine.textContent='Ingresá para ver la señal en vivo';return}
+ previewId=m.id;
+ statusLine.textContent='Sintonizando…';
+ // Pressing and holding the remote should not start a decoder for every row.
+ tuneDelay=setTimeout(()=>{
+  const frame=document.createElement('iframe');
+  frame.title=m.title+' en vivo';frame.tabIndex=-1;frame.allow='autoplay; encrypted-media';
+  frame.src=destination(m)+'?cmPreview=1';
+  previewFrame=frame;preview.append(frame);
+  previewTimeout=setTimeout(()=>{statusLine.textContent='Vista previa no disponible'},18000)
+ },320)
+}
+window.addEventListener('message',e=>{
+ if(!previewFrame||e.origin!==origin||e.source!==previewFrame.contentWindow||e.data?.channel!==previewId)return;
+ if(e.data.state!=='playing'&&e.data.state!=='unavailable')return;
+ clearTimeout(previewTimeout);
+ statusLine.hidden=e.data.state==='playing';
+ statusLine.textContent=statusLine.hidden?'':'Vista previa no disponible'
+});
+window.addEventListener('pagehide',stopPreview);
+document.addEventListener('visibilitychange',()=>{if(inLive())cuePreview()});
+function selectedButton(){
+ return inLive()?wall.querySelector('[aria-current="true"]'):wall.children[pos%5]
+}
+function liveRows(move){
+ const first=Math.max(0,Math.min(pos-3,visible.length-7));
+ const nodes=[];
+ const prior=new Map([...wall.children].map(b=>[b.dataset.channel,b]));
+ $('group').textContent='TV en vivo';
+ $('counter').textContent=(pos+1)+' / '+visible.length;
+ for(let i=first;i<Math.min(first+7,visible.length);i++){
+  const m=visible[i],old=prior.get(m.id);
+  if(old&&old.dataset.index===String(i)){
+   old.setAttribute('aria-current',String(i===pos));nodes.push(old);continue
+  }
+  const button=document.createElement('button');
+  button.dataset.channel=m.id;button.dataset.index=String(i);
+  button.className='tile live';button.setAttribute('aria-current',String(i===pos));
+  const number=document.createElement('small'),logo=document.createElement('div'),name=document.createElement('span');
+  number.textContent=String(m.number).padStart(3,'0');
+  name.textContent=m.title;logo.textContent=m.title.slice(0,2).toUpperCase();
+  if(m.poster){
+   const image=new Image();image.alt='';image.referrerPolicy='no-referrer';
+   image.onload=()=>logo.replaceChildren(image);image.src=m.poster
+  }
+  button.append(number,logo,name);
+  button.onclick=()=>{if(i===pos)watch();else{pos=i;liveRows(true)}};
+  nodes.push(button)
+ }
+ wall.replaceChildren(...nodes);title(item());
+ if(move)focus(selectedButton())
+}
+
 function title(m){
  if(!m)return;
  $('label').textContent=(sections.find(x=>x[0]===m.section)||[])[1];
@@ -295,6 +362,9 @@ function title(m){
  $('name').title=m.title;
  $('meta').textContent=[m.year,m.genre,m.country].filter(Boolean).join('   ·   ');
  $('story').textContent=m.summary||'';
+ if(inLive()){
+  play.textContent='▶　Ver en vivo';play.hidden=false;cuePreview();return
+ }
  const photo=$('photo');
  dots.replaceChildren();
  if(hero)slides.forEach((x,i)=>{const dot=document.createElement('i');if(i===slide)dot.className='on';dots.append(dot)});
@@ -333,6 +403,8 @@ function title(m){
  play.hidden=false;
 }
 function showPage(move=true,direction=0){
+ document.body.classList.toggle('liveGuide',inLive());
+ if(inLive()){liveRows(move);return}
  wall.motion?.cancel();
  if(direction&&wall.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   wall.motion=wall.animate([{transform:'translateY('+(direction*12)+'px)',opacity:.78},{transform:'translateY(0)',opacity:1}],{duration:170,easing:'cubic-bezier(.22,.72,.22,1)'});
@@ -377,7 +449,7 @@ function showPage(move=true,direction=0){
   button.onclick=()=>{if(visible[start+i]!==m)return;pos=start+i;hero=false;choose(m)};
   wall.append(button)
  });
- title(item());if(move)focus(hero?play:wall.children[pos%5])
+ title(item());if(move)focus(hero?play:selectedButton())
 }
 function apply(move=false,keep=0){
  columns=new Map();detail=null;visible=rows;
@@ -387,6 +459,7 @@ function apply(move=false,keep=0){
  showPage(move)
 }
 async function load(n,saved){
+ stopPreview();document.body.classList.remove('liveGuide');
  clearTimeout(rotation);hero=false;detail=null;slides=[];dots.replaceChildren();
  folders=[];partial=false;saveTV.hidden=true;section=n;const token=++epoch;
  buttons.forEach((b,i)=>b.classList.toggle('current',i===n));
@@ -426,6 +499,7 @@ function destination(m){
  return '/'+m.section+'.html?id='+id+'&continuar=1'
 }
 function proceed(){
+ stopPreview();
  const m=item();if(!m)return;
  const url=new URL(destination(m),origin);
  url.searchParams.set('cmSala','1');
@@ -462,7 +536,7 @@ confirmExit.onclick=async()=>{
 };
 function closeGate(){
  if(busy)return;
- saveAfterLogin=false;closeKeys();shade.hidden=true;$('password').value='';$('msg').textContent='';focus(focusBefore||play)
+ saveAfterLogin=false;closeKeys();shade.hidden=true;$('password').value='';$('msg').textContent='';focus(focusBefore||play);if(inLive())cuePreview()
 }
 async function watch(){
  if(failed){load(section);return}
@@ -526,7 +600,7 @@ sections.forEach(([key,name,path],n)=>{
   load(n,positions.get(n)).then(()=>{if(section===n&&document.activeElement===b)enterContent()})
  }
 });
-function enterContent(){focus(hero||detail||failed?play:wall.children[pos%5]||buttons[section])}
+function enterContent(){if(inLive())cuePreview();focus(hero||detail||failed?play:selectedButton()||buttons[section])}
 const finder=$('finder'),letters=$('letters'),covers=$('covers'),phrase=$('phrase');
 const lens=document.createElement('button');
 lens.setAttribute('aria-label','Búsqueda');
@@ -619,6 +693,7 @@ function hideFinder(){
  for(const key of indexes.keys())if(key!==current()&&key!=='peliculas')indexes.delete(key);
 }
 function openFinder(resume=false){
+ stopPreview();
  if(!resume){
   originView={...snapshot(),detailId:detail?.id};
   term='';keyPos=2;restoreId=''
@@ -810,10 +885,20 @@ window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
   if(k==='menu'){focus(buttons[section]);return true}
   if(k==='ok')saveTV.click();
   else if(up)focus(search);
-  else if(down)focus(wall.children[pos%5]||play);
+  else if(down)focus(selectedButton()||play);
   else if(left)focus(play);
   return true
  }
+ if(inLive()&&wall.contains(a)){
+  if(up||down||k==='channelUp'||k==='channelDown'){
+   const delta=up||k==='channelUp'?-1:1;
+   pos=(pos+delta+visible.length)%visible.length;liveRows(true)
+  }else if(left||k==='menu')focus(buttons[section]);
+  else if(right)focus(play);
+  else if(k==='ok')watch();
+  return true
+ }
+ if(inLive()&&a===play&&(left||down)){focus(selectedButton());return true}
  if(a===play&&right&&!hero&&!saveTV.hidden&&(section||detail)){focus(saveTV);return true}
  if(a===logout){
   if(left)focus(search);
@@ -843,7 +928,7 @@ window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
 
  }else if(a===play){
   if(left&&!repeat)focus(buttons[section]);
-  else if(down)focus(wall.children[pos%5]||play)
+  else if(down)focus(selectedButton()||play)
  }else if(wall.contains(a)){
   if(up||down)moveRow(down?1:-1,repeat);
   else if(left&&pos>0)moveTo(pos-1);
@@ -872,5 +957,5 @@ if(Array.isArray(saved?.homeOrder))homeOrder=saved.homeOrder.slice(0,8);
 setUser(null);
 profileReady=api('me').then(r=>{if(shade.hidden&&!busy)setUser(r.user)}).catch(()=>{});
 load(saved?saved.section:0,saved);
-window.addEventListener('pageshow',e=>{if(e.persisted){busy=false;closeGate();focus(hero||detail?play:wall.children[pos%5]);rotate();profileReady=api('me').then(r=>setUser(r.user)).catch(()=>setUser(null));if(personal()||current()==='explore')load(section,snapshot())}});
+window.addEventListener('pageshow',e=>{if(e.persisted){busy=false;closeGate();focus(hero||detail?play:selectedButton());rotate();profileReady=api('me').then(r=>setUser(r.user)).catch(()=>setUser(null));if(personal()||current()==='explore')load(section,snapshot())}});
 })();
