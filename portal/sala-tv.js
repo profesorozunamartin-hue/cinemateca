@@ -520,6 +520,11 @@ window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
  if(k==='play'||k==='playPause'){if(a===search)search.click();else if(detail&&wall.contains(a))choose(visible[pos]);else watch();return true}
  if(a===search){if(k==='ok')search.click();else if(left)focus(buttons[section]);else if(down)focus(play.hidden?search:play);return true}
  if(a===play&&up){if(!repeat)focus(search);return true}
+ if(a===play&&hero&&left){
+  if(slide>0)stepSlide(-1);
+  else if(!repeat)focus(buttons[section]);
+  return true
+ }
  if(a===play&&hero&&(right||k==='rewind')&&slides.length>1){stepSlide(right?1:-1);return true}
  if(a===play&&right&&!section&&!detail&&featured())return true;
  if(k==='menu'){focus(buttons[section]);return true}

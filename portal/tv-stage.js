@@ -196,6 +196,14 @@
   const back=window.cmAndroidTVBack;
   window.cmAndroidTVBack=()=>{
    if(find('dialog[open],.tv-sidebar.is-open,#centralGuide:not([hidden]),.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden])')){const result=back();activity();return result}
+   if(movie&&state==='playing'&&!covered&&host?.classList.contains('cm-tv-asleep')){
+    // Reveal only CineMATE's controls. Leave the provider and playback untouched.
+    host.classList.remove('cm-tv-asleep');
+    until=now()+HOLD;
+    enforce();
+    host.dispatchEvent(new CustomEvent('cinemate:playeractivity',{bubbles:true,detail:{media}}));
+    return true
+   }
    return leave();
   };
   installed=true;
