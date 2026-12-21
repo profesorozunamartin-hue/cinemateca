@@ -1,35 +1,35 @@
 {
-  "checkedAt": "2026-12-20T22:54:44.121947+00:00",
+  "checkedAt": "2026-12-21T02:10:15.279693+00:00",
   "channels": [
     {
       "id": "c5n",
       "name": "C5N",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "tn",
       "name": "TN",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "a24",
       "name": "A24",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "lnmas",
       "name": "LN+",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "cronica",
       "name": "Crónica TV",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "canal26",
@@ -40,8 +40,8 @@
     {
       "id": "argentina12",
       "name": "Argentina 12",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "tvpublica",
@@ -52,14 +52,14 @@
     {
       "id": "elnueve",
       "name": "El Nueve",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "diputados",
       "name": "Diputados TV",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "luzu",
@@ -70,14 +70,14 @@
     {
       "id": "dw",
       "name": "DW Español",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "france24",
       "name": "France 24 Español",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "nmas",
@@ -94,20 +94,20 @@
     {
       "id": "rcn",
       "name": "Noticias RCN",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "chv",
       "name": "CHV Noticias",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "univision",
       "name": "N+ Univision",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "telefuturo",
@@ -118,8 +118,8 @@
     {
       "id": "euronews",
       "name": "Euronews Español",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "peppa",
@@ -160,14 +160,14 @@
     {
       "id": "hiox-america",
       "name": "América TV",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-ciudad",
       "name": "Canal de la Ciudad",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-net",
@@ -178,20 +178,20 @@
     {
       "id": "hiox-eldoce",
       "name": "El Doce (Córdoba)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-canal10",
       "name": "Canal 10 Córdoba",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-siete-mendoza",
       "name": "Canal 7 Mendoza",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-eltres-rosario",
@@ -214,8 +214,8 @@
     {
       "id": "hiox-canale",
       "name": "Canal E",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "angel-24-7",
@@ -274,8 +274,8 @@
     {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-destape",
@@ -311,7 +311,7 @@
       "id": "hiox-gelatina",
       "name": "Gelatina",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCWSfXECGo1qK_H7SXRaUSMg: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-vorterix",
@@ -346,14 +346,14 @@
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCxDteokWBemJvLI_I0VUGdA: The channel is not currently live"
     },
     {
       "id": "hiox-somos",
       "name": "Somos Radio AM 530",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-radio-nacional",
@@ -382,26 +382,26 @@
     {
       "id": "hiox-t13",
       "name": "T13 (Chile)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-24-horas-tvn",
       "name": "24 Horas (Chile)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-meganoticias",
       "name": "Meganoticias (Chile)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-milenio",
       "name": "Milenio (México)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-telediario",
@@ -418,14 +418,14 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
     },
     {
       "id": "hiox-abc-tv-paraguay",
       "name": "ABC TV (Paraguay)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-teleamazonas",
@@ -436,50 +436,50 @@
     {
       "id": "hiox-vpitv",
       "name": "VPItv (Venezuela)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-rtve-24h",
       "name": "Canal 24 horas (RTVE)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-al-jazeera",
       "name": "Al Jazeera English",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-dw-news",
       "name": "DW News",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-nhk-world",
       "name": "NHK World-Japan",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-abc-news-australia",
       "name": "ABC News (Australia)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "danilo-gloriana-montero",
       "name": "Danilo y Gloriana Montero",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "caso-cerrado",
       "name": "Caso Cerrado",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "iron-man-anime",
