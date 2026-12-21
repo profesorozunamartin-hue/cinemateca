@@ -1,0 +1,18 @@
+name: Verificar descarga de prueba TV
+on:
+  push:
+    branches: [verificar-enlace-r3]
+permissions: {}
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          url=https://cinemateca.pages.dev/r3.apk
+          for i in {1..20}; do
+            if curl -fsS --max-time 15 -D headers "$url" -o prueba.apk && echo "ea5eb6cf03ad265c73cb462ae2e90a8b44e55b9428b28d6671440595d8fbb0fb  prueba.apk" | sha256sum -c - && grep -i 'content-type: application/vnd.android.package-archive' headers && curl -fsSI "$url" | grep -i 'content-type: application/vnd.android.package-archive'; then exit 0; fi
+            head -1 headers
+            sleep 10
+          done
+          exit 1
