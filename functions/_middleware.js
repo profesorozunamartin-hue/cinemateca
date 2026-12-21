@@ -98,7 +98,7 @@ export async function onRequest(context){
      content:"";position:absolute;inset:0 0 auto;height:12%;background:#141921;pointer-events:none;z-index:44
     }
     html body .cm-tv-playing.cm-stage-manual::after{inset:auto 0 0}
-   </style><script defer src="/tv-stage.js?v=16"></script>`,{html:true});
+   </style><script defer src="/tv-stage.js?v=17"></script>`,{html:true});
   }}).transform(response);
  }
  const out=new Response(response.body,response);

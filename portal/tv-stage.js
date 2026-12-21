@@ -48,9 +48,41 @@
   const next=!!host&&!live&&!!host.querySelector(':scope > .cm-tv-hold,:scope > .player-cover,:scope > .cm-episode-mask');
   if(covered!==next){covered=next;activity()}
  }
+ // Only a confirmed playback event counts toward recommendations.
+ let playback=null;
+ try{
+  const saved=JSON.parse(sessionStorage.getItem('cm-tv-play'));
+  if(saved?.path===location.pathname)playback=saved
+ }catch{}
+ function recordView(){
+  if(!playback?.profile||!(movie||series))return;
+  try{
+   if(localStorage.getItem('cm-progress-profile-v1')!==playback.profile)return;
+   const key='cm-tv-seen:'+playback.profile;
+   const rows=JSON.parse(localStorage.getItem(key)||'[]');
+   localStorage.setItem(key,JSON.stringify([playback.id,...rows.filter(id=>id!==playback.id)].slice(0,50)))
+  }catch{}
+ }
+ function nextCopy(){
+  if(!movie||leaving||stopped||menu()||!playback?.copies?.length)return;
+  const path=playback.copies.shift();
+  if(!/^\/pelicula\/[a-z0-9-]+--[a-z0-9_%.-]+$/i.test(path)||path===location.pathname)return;
+  try{
+   const id=decodeURIComponent(path.split('--').pop());
+   const progress=window.CineMATEProgress;
+   if(playback.profile&&progress?.scope()===playback.profile){
+    const time=progress.get('movie:'+playback.id.slice(10))?.time;
+    if(time>=10)progress.put('movie:'+id,time)
+   }
+   playback.path=path;playback.id='peliculas:'+id;
+   sessionStorage.setItem('cm-tv-play',JSON.stringify(playback));
+   leaving=true;location.replace(path+'?cmSala=1')
+  }catch{}
+ }
  function transition(next){
   if(!host||state===next||leaving||stopped)return;
   state=next;clearTimeout(watchdog);
+  if(next==='playing')recordView();
   host.classList.toggle('cm-stage-loading',next==='loading');
 
   if(next==='loading'){
@@ -71,11 +103,13 @@
    if(d?.cmDrivePaused===false)transition('playing');
    else if(d?.cmDrivePaused===true&&state==='playing')transition('paused');
   }else if(e.origin==='https://ok.ru'||e.origin==='https://www.ok.ru'){
+   if(d?.event==='error')nextCopy();
    if(['started','playing','resumed'].includes(d?.event))transition('playing');
    else if(['buffering','waiting','ended'].includes(d?.event))transition('loading');
    else if(d?.event==='paused'&&state==='playing')transition('paused')
   }else if(/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(e.origin)){
    if(typeof d==='string'){try{d=JSON.parse(d)}catch{return}}
+   if(d?.event==='onError'&&[2,5,100,101,150].includes(Number(d.info)))nextCopy();
    youtube(d?.event==='onStateChange'?d.info:d?.info?.playerState)
   }
  }
@@ -108,6 +142,7 @@
  }
  const videoEvents=['playing','waiting','seeking','emptied','pause','ended','error'];
  function videoEvent(type){
+  if(type==='error')nextCopy();
   if(type==='playing')transition('playing');
   else if(type==='pause'){if(state==='playing')transition('paused')}
   else transition('loading')
@@ -139,6 +174,7 @@
    }
   }
   if(!host)return;
+  if(movie&&host.querySelector('.cm-next-episode[data-mode="error"]'))nextCopy();
   const open=!!menu();
   if(open!==menuOpen){
    menuOpen=open;activity();
@@ -190,7 +226,7 @@
  }
  window.addEventListener('popstate',()=>{if(leaving)history.back()});
  // Keep the remote inside the open live channel list, even over an iframe.
- const channelList=()=>live&&find('.tv-sidebar.is-open #tvChannels');
+ function channelList(){return live&&find('.tv-sidebar.is-open #tvChannels')}
  function focusChannel(button){
   if(!button)return;
   const previous=find('#tvChannels .cm-tv-remote-focus');
@@ -219,6 +255,14 @@
   const key=window.cmAndroidTVKey;
   if(typeof key==='function')window.cmAndroidTVKey=function(k,action='down',repeat=false){
    if(live&&action==='down'&&channelKey(k,repeat))return true;
+   if(live&&host&&action==='down'&&(k==='up'||k==='down')&&!menu()&&
+      !find('.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden]),input:focus,select:focus')){
+    const tune=find(k==='up'?'#tvNext':'#tvPrevious');
+    if(tune&&!tune.disabled){
+     if(!repeat){tune.click();sync();activity()}
+     return true
+    }
+   }
    if(action==='down'&&host?.classList.contains('cm-stage-manual')&&k==='ok'&&!host.querySelector('.cm-tv-remote-focus')){
     media?.focus({preventScroll:true});return 'native'
    }

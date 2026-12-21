@@ -9,7 +9,13 @@ function card(m){
  const title=clean(m.title||m.name),id=clean(m.slug||m.id);
  if(!id||!title||m.hidden||m.adult||Number(m.minAge)>=18||/(?:18\+|\+18|\badultos?\b|\bxxx\b)/i.test([m.rating,m.genre,m.category,m.ageRating].join(' ')))return [];
  const poster=picture(m.poster)||picture(m.logo)||picture(m.image)||(/^[\w-]{11}$/.test(m.image)?'https://i.ytimg.com/vi/'+m.image+'/hqdefault.jpg':'');
- return [{id,title,poster,cast:names(m.cast,m.castNames,m.actors),credits:names(m.director,m.directors,m.genres,m.category,m.original,m.author,m.artist),wide:picture(m.backdrop),year:clean(m.year,8),genre:clean(m.genre||m.network||m.category),country:clean(m.country),summary:clean(m.synopsis||m.description,360)}];
+ const date=v=>/^\d{4}-\d{2}-\d{2}/.test(String(v))?clean(v,10):'';
+ return [{id,title,poster,
+  aliases:names(m.original,m.originalTitle,m.original_title,m.alternativeTitles,m.titleEs,m.titleLatino,m.aliases),
+  directors:names(m.director,m.directors),
+  groups:names(m.saga,m.franchise,m.collection,m.belongs_to_collection,m.universe),
+  added:date(m.addedAt||m.createdAt||m.dateAdded),release:date(m.releaseDate||m.release_date),
+  cast:names(m.cast,m.castNames,m.actors),credits:names(m.director,m.directors,m.genres,m.category,m.original,m.author,m.artist),wide:picture(m.backdrop),year:clean(m.year,8),genre:clean(m.genre||m.network||m.category),country:clean(m.country),summary:clean(m.synopsis||m.description,360)}];
 }
 const own=['central','music','kids','classics','retro','noir','western','action','terror','comedy','argentino','series','docs','select'];
 async function load(ctx,section){
@@ -17,7 +23,23 @@ async function load(ctx,section){
  const json=async path=>(await asset(path)).json();
  if(section==='peliculas'){
   const response=await films(ctx);if(!response.ok)throw Error('catalog');
-  return (await response.json()).movies.flatMap(card);
+  // Only match eligible copies of the same work. Keep provider details out of public cards.
+  const works=new Map(),cards=[];
+  for(const film of (await response.json()).movies){
+   const [entry]=card(film);
+   if(!entry)continue;
+   cards.push(entry);
+   const ref=film.tmdbId||film.tmdb_id;
+   const name=String(film.originalTitle||film.original||entry.title).toLowerCase().trim();
+   const key=ref&&/^\d+$/.test(ref)?'tmdb:'+ref:
+    entry.directors.length&&/^\d{4}$/.test(entry.year)?JSON.stringify([name,entry.year,entry.directors.join(',').toLowerCase()]):null;
+   if(!key)continue;
+   if(!works.has(key))works.set(key,[]);
+   works.get(key).push(entry)
+  }
+  for(const copies of works.values())if(copies.length>1)
+   for(const entry of copies)entry.copies=copies.filter(x=>x.id!==entry.id).slice(0,4).map(x=>x.id);
+  return cards;
  }
  if(section==='series')return (await json('series-data.json')).series.flatMap(card);
  if(section==='tv'){
@@ -43,6 +65,10 @@ export async function onRequestGet(ctx){
  if(!['peliculas','series','infantil','documentales','musica','biblioteca','tv'].includes(section))return new Response(null,{status:400});
  try{
   const data=await load(ctx,section);
+  // Preserve the previous response for other clients and cached TV builds.
+  if(new URL(ctx.request.url).searchParams.get('v')!=='17'&&section!=='biblioteca'){
+   for(const entry of data)for(const key of ['aliases','directors','groups','added','release','copies'])delete entry[key]
+  }
   return new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public,max-age=120','X-Content-Type-Options':'nosniff'}});
  }catch{return new Response('[]',{status:503,headers:{'Cache-Control':'no-store'}})}
 }

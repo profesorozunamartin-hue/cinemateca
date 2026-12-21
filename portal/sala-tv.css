@@ -117,3 +117,13 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 #covers span,#covers small{display:block;margin:.38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.22vw}
 #covers small{font-size:1.03vw;font-weight:400}
 #covers :focus small{color:inherit}
+
+/* Keep the full rail within the TV safe area. */
+#rail button{height:6.55vh;font-size:1.38vw}
+#saveTV{vertical-align:middle;font-size:1.35vw;margin-left:1vw;border-radius:2vw}
+#saveTV[aria-pressed=true]:not(:focus){color:#edcf92}
+#meta,#group{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#copy #story{-webkit-line-clamp:2}
+#wall .folder img{opacity:.65;object-fit:cover}
+#wall .folder .caption{background:linear-gradient(transparent,#101620);color:#ffe2ae}
+#wall .folder:focus .caption span{color:#ffdfa7}
