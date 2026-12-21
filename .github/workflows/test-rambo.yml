@@ -65,7 +65,7 @@ jobs:
           });
           root.postDelayed(new Runnable(){public void run(){
            if(pilot!=player){android.util.Log.i("PilotTest","RELEASED");return;}
-           android.util.Log.i("PilotTest","pos="+player.getCurrentPosition()+" playing="+player.isPlaying()+" controls="+video.isControllerFullyVisible()+" audio="+(player.getAudioFormat()!=null));
+           android.util.Log.i("PilotTest","pos="+player.getCurrentPosition()+" playing="+player.isPlaying()+" controls="+video.isControllerFullyVisible()+" focus="+(getCurrentFocus()==null||getCurrentFocus().getId()<0?"none":getResources().getResourceEntryName(getCurrentFocus().getId()))+" audio="+(player.getAudioFormat()!=null));
            root.postDelayed(this,500);
           }},500);
           player.prepare();player.play();''')
@@ -81,11 +81,11 @@ jobs:
           adb logcat -c
           adb shell am start -W -n ar.cinemate.tv.rambotest/ar.cinemate.tv.MainActivity
           sleep 14
-          for key in MEDIA_PAUSE MEDIA_PLAY MEDIA_FAST_FORWARD MEDIA_REWIND; do
+          for key in DPAD_CENTER DPAD_CENTER DPAD_RIGHT DPAD_CENTER DPAD_LEFT DPAD_LEFT DPAD_CENTER; do
             adb shell input keyevent KEYCODE_$key
             sleep 2
           done
-          sleep 6
+          sleep 7
           adb shell input keyevent KEYCODE_BACK
           sleep 1
           adb shell input keyevent KEYCODE_BACK
