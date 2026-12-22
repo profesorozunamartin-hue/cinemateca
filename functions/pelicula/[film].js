@@ -1,3 +1,4 @@
+import {tvData,onTV} from '../_tv.js';
 import {shareMeta,previewImage} from '../_data/share-preview.js';
 import { onRequestGet as catalog } from '../api/catalog.js';
 const SITE='https://cinemateca.pages.dev';
@@ -34,6 +35,13 @@ export async function onRequestGet(context){
  if(!asset.ok)return new Response('No se pudo cargar CineMATE.',{status:503});
  const template=await asset.text();
  let data=null,m=null,status=503,compact=false;
- try{const response=await catalog(context);if(response.ok){const version=response.headers.get('X-CineMATE-Catalog-Version')||'';const result=await response.json();if(Array.isArray(result.movies)){m=result.movies.find(x=>String(x.id)===id)||null;status=m?200:404;compact=!!m&&snapshotMatches(context.request,version);data=compact?{movie:m,catalogVersion:version}:{...result,catalogVersion:version}}}}catch{}
+ if(onTV(context.request)){
+  try{
+   const result=await (await tvData(context,'api/catalog')).json();
+   m=result.movies.find(x=>String(x.id)===id)||null;
+   status=m?200:404;
+   data={movies:m?[m]:[],catalogVersion:'tv-single'};
+  }catch{data={movies:[],catalogVersion:'tv-single'}}
+ }else try{const response=await catalog(context);if(response.ok){const version=response.headers.get('X-CineMATE-Catalog-Version')||'';const result=await response.json();if(Array.isArray(result.movies)){m=result.movies.find(x=>String(x.id)===id)||null;status=m?200:404;compact=!!m&&snapshotMatches(context.request,version);data=compact?{movie:m,catalogVersion:version}:{...result,catalogVersion:version}}}}catch{}
  return new Response(makePage(template,data,m,new URL(context.request.url).searchParams.get('v')==='2',compact),{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 }

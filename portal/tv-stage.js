@@ -16,11 +16,9 @@
  let stopNested=()=>{},stopped=false,art='',menuOpen=false;
  const now=()=>performance.now();
  const menu=()=>find('#centralGuide:not([hidden]),.tv-sidebar.is-open,.tv-mobile-grid.is-open,dialog[open]');
- const drive=()=>media?.tagName==='IFRAME'&&media.src.startsWith('https://drive.google.com/');
  function show(){
   if(!host)return;
   host.classList.remove('cm-tv-asleep','tv-controls-hidden');
-  if(drive())media.contentWindow?.postMessage({cmQuiet:false},'https://drive.google.com');
  }
  function enforce(){
   if(!host||stopped||leaving)return;
@@ -33,7 +31,6 @@
   }
   host.classList.add('cm-tv-asleep');
   if(live)host.classList.add('tv-controls-hidden');
-  if(drive())media.contentWindow?.postMessage({cmQuiet:true},'https://drive.google.com');
  }
  function activity(){
   if(!host||stopped||leaving)return;
@@ -109,10 +106,7 @@
  function providerMessage(e,frame){
   if(!frame||e.source!==frame.contentWindow)return;
   let d=e.data;
-  if(e.origin==='https://drive.google.com'&&drive()){
-   if(d?.cmDrivePaused===false)transition('playing');
-   else if(d?.cmDrivePaused===true&&state==='playing')transition('paused');
-  }else if(e.origin==='https://ok.ru'||e.origin==='https://www.ok.ru'){
+  if(e.origin==='https://ok.ru'||e.origin==='https://www.ok.ru'){
    if(d?.event==='error')nextCopy();
    if(['started','playing','resumed'].includes(d?.event))transition('playing');
    else if(['buffering','waiting','ended'].includes(d?.event))transition('loading');
@@ -189,8 +183,7 @@
    transition('loading');
    if(media?.tagName==='VIDEO'&&!media.paused&&!media.seeking&&media.readyState>=3)transition('playing');
    if(src.startsWith(location.origin+'/central.html'))bindCentral(media);
-   if(drive())media.contentWindow?.postMessage({cmQuiet:false},'https://drive.google.com');
-   if(src&&!/^https:\/\/(?:www\.)?(?:youtube(?:-nocookie)?\.com|ok\.ru|drive\.google\.com)\//.test(src)&&!src.startsWith(location.origin+'/')){
+   if(src&&!/^https:\/\/(?:www\.)?(?:youtube(?:-nocookie)?\.com|ok\.ru)\//.test(src)&&!src.startsWith(location.origin+'/')){
     // Providers without a playback API need direct interaction. Retain both edge masks.
     host.classList.add('cm-stage-manual')
    }

@@ -65,7 +65,13 @@ async function publicResponse(stored,state,context){
  }
  return response;
 }
-async function upstream(){
+// The TV feed has a separate cache. Exclude Drive before merging and enriching records.
+export async function tvFilms(allowed){
+ const result=await upstream(allowed);
+ if(!Array.isArray(result))throw Error('TV catalog unavailable');
+ return result;
+}
+async function upstream(tvFilter){
  const started=Date.now();
  try{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
@@ -73,6 +79,7 @@ async function upstream(){
   try{r=await fetch(ENDPOINT,{redirect:'follow',headers:{Accept:'application/json'},signal:controller.signal});if(r.ok)data=await r.json()}finally{clearTimeout(timer)}
   if(!r.ok)return reply({error:'Apps Script respondió HTTP '+r.status},502);
   if(!Array.isArray(data?.movies))return reply({error:'Apps Script no devolvió un catálogo válido'},502);
+  if(tvFilter)return prepareBase(data.movies.filter(tvFilter)).filter(tvFilter);
   // Normalize and enrich once, when the source snapshot is refreshed, not on each read.
   const response=reply({movies:prepareBase(data.movies)});
   response.headers.set('X-CineMATE-Base-Version',BASE_VERSION);

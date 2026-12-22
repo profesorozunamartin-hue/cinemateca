@@ -1,13 +1,21 @@
 // Public TV browsing. Never serialize complete source records, playback URLs or episode lists.
-import {onRequestGet as films} from './catalog.js';
+import {allowed,cards,tvData} from '../_tv.js';
 const clean=(v,n=140)=>String(v??'').trim().slice(0,n);
 const picture=v=>typeof v==='string'&&/^(?:https:\/\/|\/(?!\/))/.test(v)&&!/(?:\.m3u8|\.mp4|\/videoembed\/|\/file\/d\/|\/watch\?)/i.test(v)?v:'';
 function names(...fields){
- return [...new Set(fields.flat(2).map(x=>clean(typeof x==='string'?x:x?.name,100)).filter(x=>x&&!/https?:|www\./i.test(x)))];
+ const values=new Set();
+ function add(x,depth){
+  if(x==null||x==='')return;
+  if(Array.isArray(x)&&depth<2){for(const v of x)add(v,depth+1);return}
+  const value=clean(typeof x==='string'?x:x?.name,100);
+  if(value&&!/https?:|www\./i.test(value))values.add(value);
+ }
+ for(const field of fields)add(field,0);
+ return [...values];
 }
 function card(m){
  // Filter before grouping copies so automatic retries cannot select Drive.
- if(/^drive$/i.test(clean(m.provider))||[m.url,m.embed,m.video,m.src].some(value=>/^https?:\/\/drive\.google\.com(?:\/|$)/i.test(value)))return [];
+ if(!allowed(m))return [];
  const title=clean(m.title||m.name),id=clean(m.slug||m.id);
  if(!id||!title||m.hidden||m.adult||Number(m.minAge)>=18||/(?:18\+|\+18|\badultos?\b|\bxxx\b)/i.test([m.rating,m.genre,m.category,m.ageRating].join(' ')))return [];
  const poster=picture(m.poster)||picture(m.logo)||picture(m.image)||(/^[\w-]{11}$/.test(m.image)?'https://i.ytimg.com/vi/'+m.image+'/hqdefault.jpg':'');
@@ -19,12 +27,11 @@ function card(m){
   added:date(m.addedAt||m.createdAt||m.dateAdded),release:date(m.releaseDate||m.release_date),
   cast:names(m.cast,m.castNames,m.actors),credits:names(m.director,m.directors,m.genres,m.category,m.original,m.author,m.artist),wide:picture(m.backdrop),year:clean(m.year,8),genre:clean(m.genre||m.network||m.category),country:clean(m.country),summary:clean(m.synopsis||m.description,360)}];
 }
-const own=['central','music','kids','classics','retro','noir','western','action','terror','comedy','argentino','series','docs','select'];
 async function load(ctx,section){
  const asset=async path=>{const r=await ctx.env.ASSETS.fetch(new Request(new URL('/'+path,ctx.request.url)));if(!r.ok)throw Error('asset');return r};
  const json=async path=>(await asset(path)).json();
  if(section==='peliculas'){
-  const response=await films(ctx);if(!response.ok)throw Error('catalog');
+  const response=await tvData(ctx,'api/catalog');if(!response.ok)throw Error('catalog');
   // Only match eligible copies of the same work. Keep provider details out of public cards.
   const works=new Map(),cards=[];
   for(const film of (await response.json()).movies){
@@ -43,15 +50,8 @@ async function load(ctx,section){
    for(const entry of copies)entry.copies=copies.filter(x=>x.id!==entry.id).slice(0,4).map(x=>x.id);
   return cards;
  }
- if(section==='series')return (await json('series-data.json')).series.flatMap(card);
- if(section==='tv'){
-  const data=await json('tv-channels.json');
-  if(new URL(ctx.request.url).searchParams.get('external')==='1'){
-   return data.channels.filter(c=>!c.central&&!c.linear&&!c.driveLoop&&!c.id.startsWith('cm-')&&!/^cinemate\b/i.test(c.name)).flatMap(card)
-  }
-  const items=own.map((k,i)=>({id:'cm-'+k,name:'CineMATE '+['Central','Music','Infantil','Classics','Retro','Cine negro','Western','Acción','Terror','Comedia','Argentino','Series','Documentales','Selección'][i],logo:'/mate-transparent-icon.webp',country:'Argentina'}));
-  return items.concat(data.channels).flatMap(card);
- }
+ if(section==='series')return (await (await tvData(ctx,'series-data.json')).json()).series.flatMap(card);
+ if(section==='tv')return (await (await tvData(ctx,'tv-channels.json')).json()).channels.flatMap(card);
  if(section==='biblioteca'){
   const encoded=await (await asset('lectores-34752.txt')).text();
   const stream=new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -69,6 +69,9 @@ export async function onRequestGet(ctx){
  const section=new URL(ctx.request.url).searchParams.get('seccion');
  if(!['peliculas','series','infantil','documentales','musica','biblioteca','tv'].includes(section))return new Response(null,{status:400});
  try{
+  if(section!=='biblioteca'&&new URL(ctx.request.url).searchParams.get('v')==='17'){
+   return await cards(ctx,section,()=>load(ctx,section));
+  }
   const data=await load(ctx,section);
   // Preserve the previous response for other clients and cached TV builds.
   if(new URL(ctx.request.url).searchParams.get('v')!=='17'&&section!=='biblioteca'){

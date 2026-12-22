@@ -1,0 +1,65 @@
+import {tvFilms} from './api/catalog.js';
+
+const driveURL=/^(?:https?:)?\/\/(?:[\w-]+\.)?(?:drive\.google\.com|drive\.usercontent\.google\.com|docs\.google\.com|drive\.googleusercontent\.com)(?:[/:?#]|$)/i;
+export function allowed(m){
+ if(!m || m.driveLoop || m.driveId || /^(?:(?:google|g)[ _-]?)?drive$/i.test(String(m.provider||'').trim()))return false;
+ for(const key of ['url','embed','video','src','link','playlist','hls','file']){
+  if(typeof m[key]==='string'&&driveURL.test(m[key].trim()))return false;
+ }
+ return !(m.id==='366d68d0-f05a-439e-b14a-698282cc7229'&&m.provider==='tokyvideo');
+}
+export function external(c){
+ return allowed(c)&&!c.central&&!c.linear&&!c.id.startsWith('cm-')&&!/^cinemate\b/i.test(c.name);
+}
+export function onTV(request){
+ return /CineMATE-TV\//.test(request.headers.get('User-Agent')||'');
+}
+
+// Cache only JSON from the public source. Never share a session, cookie or an I/O stream.
+const pending=new Map();
+async function cached(ctx,name,build,ttl=120){
+ const key=new URL('/__tv_v2/'+name,ctx.request.url).href;
+ let cache,hit;
+ try{
+  cache=await caches.open('cm-tv-only-v2');
+  hit=await cache.match(key);
+  if(hit?.ok&&Date.now()-Number(hit.headers.get('X-TV-Time'))<ttl*1000)return hit;
+ }catch{}
+ function refresh(){
+  if(pending.has(key))return pending.get(key);
+  const task=(async()=>{
+   const text=JSON.stringify(await build());
+   if(cache){
+    const copy=new Response(text,{headers:{'Cache-Control':'public,max-age=900','X-TV-Time':String(Date.now()),'Content-Type':'application/json'}});
+    try{await cache.put(key,copy)}catch{}
+   }
+   return text;
+  })().finally(()=>pending.delete(key));
+  pending.set(key,task);
+  return task;
+ }
+ if(hit?.ok&&(!name.startsWith('data/')||onTV(ctx.request)&&new URL(ctx.request.url).pathname.startsWith('/pelicula/'))){
+  ctx.waitUntil(refresh().catch(()=>{}));
+  return hit;
+ }
+ try{return new Response(await refresh(),{headers:{'Content-Type':'application/json'}})}
+ catch(error){if(hit?.ok)return hit;throw error}
+}
+export async function cards(ctx,name,build){
+ const response=await cached(ctx,'cards/'+name,build,90);
+ return new Response(response.body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public,max-age=30','X-Content-Type-Options':'nosniff'}});
+}
+export async function tvData(ctx,path){
+ const response=await cached(ctx,'data/'+path,async()=>{
+  if(path==='api/catalog')return {movies:await tvFilms(allowed)};
+  const r=await ctx.env.ASSETS.fetch(new Request(new URL('/'+path,ctx.request.url)));
+  if(!r.ok)throw Error('asset');
+  const data=await r.json();
+  if(path==='series-data.json'){
+   data.series=data.series.filter(allowed).filter(s=>!s.episodes?.some(e=>!allowed(e)));
+  }else if(path==='tv-channels.json')data.channels=data.channels.filter(external);
+  else throw Error('unknown TV dataset');
+  return data;
+ },60);
+ return new Response(response.body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+}

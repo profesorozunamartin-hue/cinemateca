@@ -1,3 +1,4 @@
+import {tvData} from './_tv.js';
 import {authenticateEntry,entryEnabled} from './_entry.js';
 import {shareMeta} from './_data/share-preview.js';
 import {onRequestGet as readCatalog} from './api/catalog.js';
@@ -42,7 +43,12 @@ export async function onRequest(context){
   const dest=new URL('/ingreso.html',url.origin);dest.searchParams.set('next',path+url.search);
   return new Response(null,{status:302,headers:{Location:dest.href,'Cache-Control':'no-store'}});
  }
- let response=await next();
+ // Apply the TV data selection only after normal access checks.
+ let response;
+ if(tv&&['/api/catalog','/series-data.json','/tv-channels.json'].includes(path)){
+  try{response=await tvData(context,path.slice(1))}
+  catch{return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}})}
+ }else response=await next();
  if(path.startsWith('/canal/')&&(tv||url.searchParams.get('cmPreview')==='1'||url.searchParams.get('cmSala')==='1')&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
   response=new HTMLRewriter().on('script[src^="/tv.js?"]',{element(script){
    script.setAttribute('src','/tv.js?v=19-live')
@@ -107,7 +113,7 @@ export async function onRequest(context){
      content:"";position:absolute;inset:0 0 auto;height:12%;background:#141921;pointer-events:none;z-index:44
     }
     html body .cm-tv-playing.cm-stage-manual::after{inset:auto 0 0}
-   </style><script defer src="/tv-stage.js?v=18"></script>`,{html:true});
+   </style><script defer src="/tv-stage.js?v=19"></script>`,{html:true});
   }}).transform(response);
  }
  const out=new Response(response.body,response);

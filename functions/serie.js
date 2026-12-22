@@ -1,3 +1,4 @@
+import {tvData,onTV} from './_tv.js';
 import {shareMeta} from './_data/share-preview.js';
 const SITE='https://cinemateca.pages.dev';
 async function asset(env,path,origin){return env.ASSETS.fetch(new Request(new URL(path,origin)))}
@@ -8,7 +9,7 @@ export async function onRequestGet(context){
  if(!page.ok)return page;
  if(!/^[a-z0-9-]{1,150}$/.test(slug))return page;
  try{
-  const catalog=await asset(env,'/series-data.json',u.origin);
+  const catalog=onTV(request)?await tvData(context,'series-data.json'):await asset(env,'/series-data.json',u.origin);
   if(!catalog.ok)return page;
   const data=await catalog.json(),row=data.series?.find(s=>s.slug===slug);
   if(row?.hidden===true&&/^[a-z0-9-]{1,100}$/.test(row.channel||''))return Response.redirect(new URL('/canal/'+row.channel,u.origin).href,302);
