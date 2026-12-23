@@ -53,6 +53,47 @@ const path=require('node:path');
    assert.deepEqual(await p.evaluate(()=>JSON.parse(sessionStorage.getItem('cm-tv-play')).copies),['/pelicula/cine--c']);
    console.log('PASS zapping, dialog priority and bounded fallback')
   }
+  if(!process.env.BASELINE){
+   const film=await browser.newContext({userAgent:'CineMATE-TV/0.6'});
+   await film.route('**/*',r=>r.fulfill({contentType:'text/html',body:r.request().isNavigationRequest()&&r.request().frame().parentFrame()===null?
+   '<body><section id="player"><div id="screen"><iframe id="yt" src="https://www.youtube.com/embed/abcdefghijk"></iframe><div class="cm-captain-controls"><button class="cm-captain-toggle">Pause</button><input type="range" min="0" max="100" class="cm-captain-seek" value="40"><button class="cm-captain-mute">Mute</button><input type="range" min="0" max="100" class="cm-captain-volume" value="60"></div></div></section></body>':''}));
+   const movie=await film.newPage();
+   await movie.goto('https://cinemateca.pages.dev/pelicula/example?cmSala=1');
+   await movie.addScriptTag({path:path.resolve(__dirname,'../android-tv/assets/remote.js')});
+   await movie.addScriptTag({path:stage});
+   await movie.waitForSelector('.cm-tv-hold');
+   await movie.waitForSelector('.cm-tv-hold',{state:'detached',timeout:9000});
+   await movie.evaluate(()=>{
+   const frame=document.querySelector('iframe');
+   window.player={state:3,time:40,volume:60,getIframe:()=>frame,getPlayerState(){return this.state},pauseVideo(){this.state=2},playVideo(){this.state=1}};
+   window.YT={get:()=>player};
+   document.querySelector('.cm-captain-seek').onchange=e=>player.time=e.target.valueAsNumber;
+   document.querySelector('.cm-captain-volume').oninput=e=>player.volume=e.target.valueAsNumber;
+
+   frame.focus();
+   });
+   const press=k=>movie.evaluate(k=>k==='back'?window.cmAndroidTVBack():window.cmAndroidTVKey(k),k);
+   const readPlayer=()=>movie.evaluate(()=>[player.state,player.time,player.volume,location.pathname!=="/pelicula/example"]);
+   await press('ok');assert.deepEqual(await readPlayer(),[2,40,60,false]);
+   await press('ok');assert.equal((await readPlayer())[0],1);
+   await press('ok');assert.equal((await readPlayer())[0],2);
+   await press('ok');assert.equal((await readPlayer())[0],1);
+   await press('right');await press('ok');await press('right');
+   assert.deepEqual(await readPlayer(),[1,50,60,false]);
+   await press('back');assert(await movie.locator('.cm-captain-seek:focus').count());
+   await press('right');await press('ok');await press('left');
+   assert.deepEqual(await readPlayer(),[1,50,55,false]);
+   await movie.waitForTimeout(6200);
+   assert.equal(await movie.locator('.cm-tv-asleep').count(),0);
+   await press('back');assert.equal((await readPlayer())[3],false);
+   await movie.waitForTimeout(6300);
+   assert.equal(await movie.locator('.cm-tv-asleep').count(),1);
+   await press('back');assert.equal(await movie.locator('.cm-tv-asleep').count(),0);
+   await press('back');await movie.waitForURL('**/sala-tv');
+   await film.close();
+   console.log('PASS: movie pause/resume, seek, volume, adjustment focus and Back');
+
+  }
   assert.deepEqual(errors,[])
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

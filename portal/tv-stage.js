@@ -12,6 +12,7 @@
  // The installed remote and the web player each have their own older hide timer.
  // Keep the actual controls interactive until this playback window expires.
  const HOLD=6000;
+ let editing=null;
  let host=null,media=null,source='',state='idle',until=0,sleep=0,watchdog=0,covered=false;
  let stopNested=()=>{},stopped=false,art='',menuOpen=false;
  const now=()=>performance.now();
@@ -153,6 +154,7 @@
  }
  function nativeEvent(e){if(e.target===media&&media.tagName==='VIDEO')videoEvent(e.type)}
  function reset(){
+  stopEditing();
   clearTimeout(coverTimer);
   stopNested();stopNested=()=>{};clearTimeout(sleep);clearTimeout(watchdog);
   if(art)host?.style.removeProperty('--cm-stage-art');
@@ -206,6 +208,10 @@
    }
   }
   updateCover();
+  if(editing){
+   if(!host.contains(editing)||editing.disabled)stopEditing();
+   else if(!menu()&&host.classList.contains('cm-tv-asleep')){show();focusMovie(editing)}
+  }
   if((state!=='playing'||covered||until>now()||menu())&&(host.classList.contains('cm-tv-asleep')||host.classList.contains('tv-controls-hidden')))show()
  }
  // A player can be ready before the WebView injects its remote (older Android TVs).
@@ -294,6 +300,75 @@
   }
   activity();return true
  }
+ // TV movie toolbar only. Keep the installed APK's handlers for other players.
+
+ if(movie){
+  const style=document.createElement('style');
+  style.textContent=`
+   #screen .cm-captain-controls input.cm-tv-adjusting{outline:3px solid #e6bd7b!important;outline-offset:2px}
+   #screen .cm-captain-controls button.cm-tv-remote-focus{background-image:var(--glyph,none)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:50%!important}
+  `;
+  document.head.append(style)
+ }
+ function focusMovie(control){
+  host.querySelectorAll('.cm-tv-remote-focus').forEach(x=>x.classList.remove('cm-tv-remote-focus'));
+  control.focus({preventScroll:true});
+  control.classList.add('cm-tv-remote-focus')
+ }
+ function stopEditing(){
+  editing?.classList.remove('cm-tv-adjusting');
+  editing=null
+ }
+ function movieKey(k,repeat){
+  if(!movie||!host||covered||menu()||leaving||stopped||
+     find('.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden]),.cm-intro-overlay'))return false;
+  const bar=host.querySelector(':scope > .cm-captain-controls');
+  if(!bar)return false;
+  const toggle=bar.querySelector('.cm-captain-toggle');
+  const volume=bar.querySelector('.cm-captain-volume:enabled');
+  const controls=[...bar.querySelectorAll('button:enabled,input[type=range]:enabled')]
+   .filter(el=>el.getClientRects().length&&!el.closest('[hidden],[inert],[aria-hidden=true]')&&
+    !(el.matches('.cm-captain-mute')&&volume?.getClientRects().length));
+  if(!controls.includes(toggle))return false;
+  if(editing&&!controls.includes(editing))stopEditing();
+  if(editing&&['left','right','up','down','ok'].includes(k)){
+   if(k==='left'||k==='right'){
+    const range=editing,step=range===volume?5:10;
+    // Range clamps at both ends. The portal commits seeks on change and volume on input.
+    range.valueAsNumber+=k==='left'?-step:step;
+    range.dispatchEvent(new Event('input',{bubbles:true}));
+    range.dispatchEvent(new Event('change',{bubbles:true}))
+   }
+   return true
+  }
+  if(!['left','right','ok','playPause','play','pause'].includes(k))return false;
+  if(repeat&&!['left','right'].includes(k))return true;
+  const asleep=host.classList.contains('cm-tv-asleep');
+  show();
+  if(asleep&&['left','right','ok'].includes(k)){focusMovie(toggle);return true}
+  const active=document.activeElement;
+  const selected=active?.matches('.cm-captain-mute')&&volume?volume:controls.includes(active)?active:toggle;
+  if(k==='left'||k==='right'){
+   focusMovie(controls[controls.indexOf(selected)+(k==='left'?-1:1)]||selected);
+   return true
+  }
+  if(k==='ok'){
+   focusMovie(selected);
+   if(selected.matches('.cm-captain-volume,.cm-captain-seek')){
+    editing=selected;editing.classList.add('cm-tv-adjusting');return true
+   }
+   if(selected!==toggle){selected.click();return true}
+  }
+  // Read the provider's actual state, including buffering. Its events update the icon.
+  const player=media?.id&&window.YT?.get?.(media.id);
+  if(player&&player.getIframe?.()===media){
+   const status=player.getPlayerState();
+   if(status===1||status===3){if(k!=='play')player.pauseVideo();return true}
+   if(status===2){if(k!=='pause')player.playVideo();return true}
+  }
+  if(k==='play'||k==='pause')return false;
+  toggle.click();return true
+ }
  function install(){
   if(installed||typeof window.cmAndroidTVBack!=='function')return;
   const key=window.cmAndroidTVKey;
@@ -310,6 +385,11 @@
    if(action==='down'&&host?.classList.contains('cm-stage-manual')&&k==='ok'&&!host.querySelector('.cm-tv-remote-focus')){
     media?.focus({preventScroll:true});return 'native'
    }
+   if(movie&&action==='down'&&movieKey(k,repeat)){
+    activity();
+    host.dispatchEvent(new CustomEvent('cinemate:playeractivity',{bubbles:true,detail:{media}}));
+    return true
+   }
    const result=key.call(this,k,action,repeat);
    if(action==='down'){sync();activity()}
    return result
@@ -320,6 +400,11 @@
     find('#tvMobileClose').click();activity();return true
    }
    if(find('dialog[open],.tv-sidebar.is-open,#centralGuide:not([hidden]),.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden])')){const result=back();activity();return result}
+   if(editing){
+    const range=editing;stopEditing();activity();
+    if(host?.contains(range))focusMovie(range);
+    return true
+   }
    if(movie&&state==='playing'&&!covered&&host?.classList.contains('cm-tv-asleep')){
     // Reveal only CineMATE's controls. Leave the provider and playback untouched.
     host.classList.remove('cm-tv-asleep');
