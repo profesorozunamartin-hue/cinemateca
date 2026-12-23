@@ -201,8 +201,7 @@ function seriesSearchCard(s){
  const card=el('article',null,'film'),poster=el('a',null,'poster cm-series-search-poster'),details=el('div',null,'details');
  poster.href=s.slug==='el-puntero'?'/el-puntero.html':'/serie.html?id='+encodeURIComponent(s.slug)+'&v=2';
  poster.setAttribute('aria-label','Ver serie: '+s.title);
- const fallback=el('span',s.title,'cm-series-search-fallback');fallback.setAttribute('aria-hidden','true');poster.append(fallback);
- if(https(s.poster)){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';poster.append(img);window.CineMATEArt.set(img,s.poster)}
+ window.CineMATEArt.poster(poster,s.title,https(s.poster)?s.poster:'');
  details.append(el('h3',s.title),el('p',[s.year,s.country,s.genre,s.seasonCount?s.seasonCount+' temporadas':s.count+' episodios'].filter(Boolean).join(' · ')));
  card.append(poster,details);return card;
 }
@@ -545,23 +544,26 @@ const okVisible=typeof IntersectionObserver==='function'?new IntersectionObserve
   if(!m)continue;
   okInfo(m).then(()=>{
    if(!poster.isConnected||!m.poster)return;
-   const image=el('img');image.alt='';image.decoding='async';
-   window.CineMATEArt.set(image,m.poster,[],()=>{if(poster.isConnected)poster.replaceChildren(image)});
+   window.CineMATEArt.recover(poster,m.poster);
   });
  }
 }):null;
 function filmCard(m){
  const card=el('article',null,'film'),poster=el('div',null,'poster'),details=el('div',null,'details');
+ const missing=()=>window.CineMATEArt.missing(poster,m.title);
  const source=https(m.poster)?m.poster:(m.originalPosterOnly?'':window.CineMATEArt?.movieFallback(m));
  if(source){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';const art=https(source);const backups=(Array.isArray(m.posterFallbacks)?m.posterFallbacks:[]).filter(u=>https(u)&&u!==source);poster.append(img);
-  if(!phoneCatalog&&art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[500,780].map(w=>source.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.src=source;img.onerror=()=>window.CineMATEArt.set(img,backups.shift(),backups)}
-  else window.CineMATEArt.set(img,source,backups);
- }
+  const failed=()=>{img.remove();missing()};
+  if(!phoneCatalog&&art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[500,780].map(w=>source.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.src=source;img.onerror=()=>window.CineMATEArt.set(img,backups.shift(),backups,undefined,failed)}
+  else window.CineMATEArt.set(img,source,backups,undefined,failed);
+ }else missing();
  if(okVideoKey(m)){
   if(!m.poster){okCards.set(poster,m);okVisible?.observe(poster)}
-  else if(m.imdbId)poster.querySelector('img')?.addEventListener('error',event=>{
-   const image=event.target;
-   okInfo(m,true).then(data=>{if(https(data.poster)&&poster.isConnected){m.poster=data.poster;image.hidden=false;image.style.display='';poster.replaceChildren(image);image.src=data.poster}});
+  else if(m.imdbId)poster.querySelector('img')?.addEventListener('error',()=>{
+   okInfo(m,true).then(data=>{
+    if(https(data.poster)&&poster.isConnected&&poster.querySelector('.cm-missing-art'))
+     window.CineMATEArt.recover(poster,data.poster,()=>{m.poster=data.poster});
+   });
   },{once:true});
  }
  poster.tabIndex=0;poster.setAttribute('role','button');poster.setAttribute('aria-label','Ver película: '+m.title);

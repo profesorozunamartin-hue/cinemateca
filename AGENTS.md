@@ -38,6 +38,8 @@ Incluí título localizado y original, alias útiles, año, géneros, sinopsis c
 
 Comprobá que cada imagen responda y se decodifique, sus dimensiones, correspondencia y encuadre. Validá tarjeta, búsqueda, carrusel, detalle y portada del reproductor. Guardá las referencias estables en los datos. functions/api/ok-info.js es un respaldo para faltantes históricos. Una inicial, un fotograma de emergencia o una búsqueda pendiente no equivalen a una ficha terminada. No sobreescribas una portada válida con una inferior. Cargá solo lo que se ve y precargá lo inmediato, sin bloquear el catálogo.
 
+Cuando falte el arte de una película o serie, o fallen las imágenes de respaldo, usá la misma imagen que en actores (/actor-placeholder.webp) sobre verde petróleo con el título completo. Conservá el foco y reemplazá el logo al cargar la imagen real. Nunca guardes el logo como portada en el catálogo. Verificá el comportamiento en inicio, búsquedas, secciones y sala de TV.
+
 ## Preservar la experiencia
 
 - Mantené CineMATE Glass, verde petróleo, transparencias, logo, tipografía grande, foco claro y navegación simple. Conservá carrusel, «Agregadas recientemente» primero entre las filas y criterios existentes de géneros. Evitá barras de desplazamiento visibles, saltos y rediseños no pedidos.

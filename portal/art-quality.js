@@ -47,5 +47,28 @@
    if(img?.hasAttribute('src')){img.fetchPriority='high';img.loading='eager'}
   }
  }
- window.CineMATEArt={set,variants,movieFallback,prime};
+ function missing(host,title){
+  const mark=document.createElement('span');
+  mark.className='cm-missing-art';
+  mark.setAttribute('aria-hidden','true');
+  mark.textContent=title;
+  host.classList.add('cm-no-art');host.replaceChildren(mark);
+ }
+ function poster(host,title,source){
+  if(!source){missing(host,title);return}
+  const image=document.createElement('img');
+  image.className='series-art';image.alt='';image.loading='lazy';image.decoding='async';
+  host.append(image);
+  set(image,source,[],undefined,()=>missing(host,title));
+ }
+ function recover(host,source,done=()=>{}){
+  const mark=host.querySelector('.cm-missing-art');
+  if(!mark)return;
+  const image=document.createElement('img');image.alt='';image.decoding='async';
+  set(image,source,[],()=>{
+   if(mark.parentNode!==host)return;
+   host.classList.remove('cm-no-art');mark.replaceWith(image);done();
+  });
+ }
+ window.CineMATEArt={missing,poster,recover,set,variants,movieFallback,prime};
 })();

@@ -319,10 +319,18 @@ const artObserver=typeof IntersectionObserver==='function'?new IntersectionObser
  drainArt();
 }):null;
 function fallback(host,m){
+ const branded=m.section==='peliculas'||m.section==='series';
  const mark=document.createElement('em');
+ if(branded){
+  mark.className='cm-missing-art';
+  mark.textContent=m.title;
+  mark.setAttribute('aria-hidden','true');
+  host.style.backgroundImage='none';
+ }else{
  mark.textContent=m.title.split(/\s+/).slice(0,4).filter(w=>/[a-z0-9]/i.test(fmt(w))).map(w=>w[0]).join('').toUpperCase();
  if(mark.textContent.length<2)mark.textContent=m.title.slice(0,4);
  host.style.backgroundImage='radial-gradient(ellipse at 80% 40%,'+colors[m.number%colors.length]+',#101620 80%)';
+ }
  host.prepend(mark);
  const id=String(m.id).match(/^editorial-ok-(\d+)$/)?.[1]||m.artKey;
  if(id&&artObserver){
