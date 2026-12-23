@@ -1,8 +1,9 @@
+import { mergeOkFilms } from '../_data/ok-films-20261223.js';
 import {mergeEditorialFilms} from '../_data/editorial-films.js';
 import { applyReferencePhotos } from '../_data/actor-references.js';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivhhn_DGhixQmlWnVYExT2BSjaO_3UVVOEtOWdS0VPEkQ/exec';
 const FRESH_TTL=60,RETAIN_TTL=900;
-const BASE_VERSION='1';
+const BASE_VERSION='2';
 function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
 function ageOf(response){const stamp=Number(response.headers.get('X-CineMATE-Cached-At'));return stamp>0?Math.max(0,Math.floor((Date.now()-stamp)/1000)):RETAIN_TTL}
 // Editorial collection: films released through 1999; explicit classic tags are kept at any date.
@@ -24,7 +25,7 @@ function classifyClassicFilms(movies){
 // Preserve country-specific snapshot identifiers.
 // Admin invalidation of the raw snapshot automatically makes old prepared keys unreachable.
 const PREPARED_TTL=30;
-function prepareBase(movies){return classifyClassicFilms(applyReferencePhotos(mergeEditorialFilms(movies)))}
+function prepareBase(movies){return classifyClassicFilms(applyReferencePhotos(mergeOkFilms(mergeEditorialFilms(movies))))}
 function publicHeaders(response,stored,state,prepared){
  const headers=new Headers(response.headers);
  headers.delete('Content-Length');
@@ -41,7 +42,7 @@ async function publicResponse(stored,state,context){
  try{
   if(stamp&&Number(stamp)>0){
    cache=caches.default;
-   key=new Request(new URL('/__cm-prepared-catalog-v3/'+stamp+'/'+country,context.request.url).href);
+   key=new Request(new URL('/__cm-prepared-catalog-v4/'+stamp+'/'+country,context.request.url).href);
    const hit=await cache.match(key);
    if(hit&&hit.ok)return new Response(hit.body,{status:hit.status,headers:publicHeaders(hit,stored,state,'HIT')});
   }
@@ -65,7 +66,7 @@ async function publicResponse(stored,state,context){
  }
  return response;
 }
-// The TV feed has a separate cache. Exclude Drive before merging and enriching records.
+// The TV feed has a separate cache. Resolve source replacements before applying the existing TV exclusions.
 export async function tvFilms(allowed){
  const result=await upstream(allowed);
  if(!Array.isArray(result))throw Error('TV catalog unavailable');
@@ -79,7 +80,7 @@ async function upstream(tvFilter){
   try{r=await fetch(ENDPOINT,{redirect:'follow',headers:{Accept:'application/json'},signal:controller.signal});if(r.ok)data=await r.json()}finally{clearTimeout(timer)}
   if(!r.ok)return reply({error:'Apps Script respondió HTTP '+r.status},502);
   if(!Array.isArray(data?.movies))return reply({error:'Apps Script no devolvió un catálogo válido'},502);
-  if(tvFilter)return prepareBase(data.movies.filter(tvFilter)).filter(tvFilter);
+  if(tvFilter)return prepareBase(data.movies).filter(tvFilter);
   // Normalize and enrich once, when the source snapshot is refreshed, not on each read.
   const response=reply({movies:prepareBase(data.movies)});
   response.headers.set('X-CineMATE-Base-Version',BASE_VERSION);
