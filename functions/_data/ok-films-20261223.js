@@ -21,15 +21,29 @@ export function mergeOkFilms(movies) {
       else index.set(key, i);
     }
   }
-  for (const [video, title, year, duration, genre = ''] of rows) {
+  for (const [video, title, year, duration, genre = '', info] of rows) {
     const id = 'editorial-ok-' + video;
-    if (videos.has(video) || ids.has(id)) continue;
+    if (!info && (videos.has(video) || ids.has(id))) continue;
     const name = fold(title), key = year + '/' + name;
-    const i = index.get(key);
+    let i = index.get(key);
+    if (info) {
+      const exact = result.findIndex(m => m.id === id || videoId(m.url) === video || (info.alternateUrl && m.url === info.alternateUrl));
+      if (exact >= 0) i = exact;
+      else for (const alias of [info.original, ...info.aliases]) i ??= index.get(year + '/' + fold(alias));
+    }
     const url = 'https://ok.ru/video/' + video;
+    const details = info ? {...info, poster: 'https://images.metahub.space/poster/medium/' + info.imdbId + '/img'} : {};
     if (i !== undefined) {
       if (i < 0) continue;
-      const current = result[i];
+      const current = {...result[i]};
+      if (info) {
+        for (const [field,value] of Object.entries({...details,genre,duration})) {
+          if (!current[field] || current[field].length === 0) current[field] = value;
+        }
+        current.aliases = [...new Set([...(Array.isArray(current.aliases)?current.aliases:[]), title, ...info.aliases])];
+        if (current.url !== url && !current.alternateUrl) current.alternateUrl = url;
+        result[i] = current;
+      }
       if (!['drive', 'tokyvideo'].includes(current.provider)) continue;
       const film = {...current, provider: 'okru', url};
       for (const field of ['driveId','driveLoop','embed','video','src','link','playlist','hls','file']) delete film[field];
@@ -40,7 +54,7 @@ export function mergeOkFilms(movies) {
       result.push({id, title, year, duration, genre, provider: 'okru', url,
         original: '', director: '', synopsis: '', poster: '', cast: [],
         license: '', rightsSource: '', featured: false, channel: false, order: 0,
-        playerCover: true, published: true});
+        playerCover: true, published: true, ...details});
     }
     videos.add(video);
     ids.add(id);
@@ -48,7 +62,8 @@ export function mergeOkFilms(movies) {
   return result;
 }
 
-const rows = [
+export const rows = [
+
   ["10000117271220","Rey Arturo","2004",126],
   ["10000923560628","EL CUERVO 2: Ciudad De Angeles","1996",91],
   ["10004783172276","La Sombra","1994",108],
@@ -126,7 +141,6 @@ const rows = [
   ["10075132005044","Tren De Medio Dia","2000",93],
   ["10077872851636","El Anillo De Los Nibelungos","2004",91],
   ["10078023256756","Antz","1988",83],
-  ["10080052972212","Bajo Fuego","1983",128],
   ["10080153766580","Madigan","1968",101],
   ["10080294800052","Una Voz En La Sombra","1963",95],
   ["10080295914164","BERSERKER: El Guerrero Del Infierno","2004",88],
@@ -193,7 +207,6 @@ const rows = [
   ["10129932225204","Furia Ciega","1989",86],
   ["10132735199795","Matar a traición","1977",107],
   ["10133373979201","Rut y Booz","2025",93],
-  ["10140016380467","Sin perdón","1992",131],
   ["10140856814260","El Vengador Anónimo 2","1982",89],
   ["10140942076596","Accion Jackson","1988",96],
   ["10143201823283","Los colores del incendio","2022",134],
@@ -1567,7 +1580,6 @@ const rows = [
   ["2416359508680","El Remanente","2014",88],
   ["2444168596168","Exodo Dioses Y Reyes","2014",150],
   ["2456656939686","Superman 3","1983",125],
-  ["2458803047112","Manos milagrosas","2009",90],
   ["2459066698406","Superman 4 En busca de la paz","1987",90],
   ["2459321436872","Que sea la luz","2017",101],
   ["2461106703048","Inesperado","2019",109],
@@ -1725,7 +1737,6 @@ const rows = [
   ["3161211603636","He Man y Shera-El Secreto De La Espada","1985",87],
   ["3166529718964","Los Supersonicos-La Pelicula","1990",82],
   ["3168756501172","Linea Mortal","1990",114],
-  ["3176966851252","Marea Roja","1995",116,"Bélico"],
   ["3178697984692","Babe El Puerquito Valiente 1","1995",92],
   ["3180927126196","SANTANA - Americano Yo","1992",126],
   ["3182358432422","Mi abuela es un peligro","2000",99],
@@ -1869,7 +1880,6 @@ const rows = [
   ["3707406715558","La hija del rey","2022",95],
   ["3726622919348","El Hombre Sin Sombra","2000",119],
   ["3726625016500","El Vuelo Del Fenix","2004",113],
-  ["3739760069300","Poder Absoluto","1997",121],
   ["3739953203892","La Leyenda Del Indomable","1967",127],
   ["3747785214644","San Antonio","1946",104],
   ["3751382747828","Corazón Franco","1997",93],
@@ -1892,7 +1902,6 @@ const rows = [
   ["3810843232948","Acorazados Del Aire","1955",114,"Bélico"],
   ["3811583265460","Camino Desesperado","2010",97],
   ["3815165528742","Mi mascota es un león","2018",99],
-  ["9745216178868","Mississippi En LLamas","1988",127],
   ["3818095512244","Alvarez Kelly","1966",110],
   ["3818453928628","Los 7 Magnificos","1998",90],
   ["3818573400756","La Venganza De Wyatt Earp's","2012",93],
@@ -1926,7 +1935,6 @@ const rows = [
   ["3905186695846","El rescate de Ruby","2022",93],
   ["3905758038708","Desierto De La Muerte","2002",88],
   ["3906474412724","Seis Dias Siete Noches","1998",102],
-  ["3906611579572","Un Novato En La Mafia","1990",103],
   ["3907952839334","Un Gran Mentiroso","2002",88],
   ["3908285041332","Infierno En San Francisco","1955",98],
   ["3908960651956","Al Ritmo De Medio Tiempo","2002",122],
@@ -2037,8 +2045,6 @@ const rows = [
   ["4308239125172","Solo Ante La Ley","1989",108],
   ["9880943135412","King Kong","2005",200],
   ["4316536900276","La Colonia","2013",94],
-  ["4320364333748","Muerde La Bala","1975",131],
-  ["4321800817332","Caceria Humana","1971",111],
   ["4322699774644","Conspiracion","1997",103],
   ["4323029027508","Ivanhoe","1952",107],
   ["4323842001588","Mas Alla Del Poseidon","1979",115],
@@ -2105,7 +2111,6 @@ const rows = [
   ["4844449958580","He Man Y She-Ra -Especial De Navavidad","1985",44,"Navidad"],
   ["4848234990260","Cautivos Del Mal","1952",118],
   ["4884628245172","Especial De Navidad De ALF","1987",48,"Navidad"],
-  ["4927985027764","Bonnie Y Clyde","1967",111],
   ["4935415171764","Adiós A Las Armas","1957",152,"Bélico"],
   ["4945811737268","Butch Y Sundance","1979",111],
   ["4949214366388","Conspiracion","2001",96,"Bélico"],
@@ -2190,7 +2195,6 @@ const rows = [
   ["5806290700980","Cantando Bajo La LLuvia","1952",103],
   ["5808282471092","Casablanca","1942",103,"Bélico"],
   ["5842442521268","La Noche Del Vampiro","1979",183],
-  ["5861917985460","Rapida Y Mortal","1995",108],
   ["5867219651252","En La Laguna Dorada","1981",109],
   ["5877294762676","Pacto De Lobo","2001",151],
   ["5882647284404","Conspiracion De Silencio","1955",82],
@@ -2335,7 +2339,6 @@ const rows = [
   ["9489276078715","Casper y La Mágica Wendy","1998",93],
   ["7348217121403","Patito Feo La Historia Mas Linda En El Teatro","2007",92],
   ["7348980943540","The Jungle Book 2","2003",72],
-  ["7350588869300","La Aventura Del Poseidon","1972",117],
   ["7361159563942","Air bud 5 Buddy: El gran remate","2003",87],
   ["9489275947643","Casper, la primera aventura","1997",94],
   ["7367328402100","Quien Soy Yo","1998",108],
@@ -3680,4 +3683,35 @@ const rows = [
   ["9140278266548","Casi un cuento navideño","2024",25,"Navidad"],
   ["3312661498548","El fantástico señor Zorro","2009",87,"Animación"],
   ["4958979099316","Bichos: Una aventura en miniatura","1998",95,"Animación"],
+  // Diciembre 2026. Conservar los identificadores de fichas previas.
+  ["3777579190873","El jurado","2003",127,"Suspenso",{"original":"Runaway Jury","director":"Gary Fleder","imdbId":"tt0313542","synopsis":"Durante un juicio contra una fábrica de armas, un jurado y una mujer que opera desde afuera ponen en jaque a los dos bandos.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["4097688275551","La tapadera","1993",154,"Suspenso",{"original":"The Firm","director":"Sydney Pollack","imdbId":"tt0106918","synopsis":"Un abogado recién graduado acepta una oferta irresistible y descubre por qué nadie abandona el bufete con vida.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["7844175088175","Cámara sellada","1996",113,"Drama",{"original":"The Chamber","director":"James Foley","imdbId":"tt0115862","synopsis":"Un joven abogado intenta detener la ejecución de su abuelo, condenado por un atentado racista en Mississippi.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["4996475521714","Testigo accidental","1990",97,"Suspenso",{"original":"Narrow Margin","director":"Peter Hyams","imdbId":"tt0100224","synopsis":"Un fiscal escolta en tren a la única testigo de un asesinato. Dos sicarios viajan en el mismo convoy.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["4927985027764","Bonnie y Clyde","1967",111,"Crimen",{"original":"Bonnie and Clyde","director":"Arthur Penn","imdbId":"tt0061418","synopsis":"Bonnie Parker y Clyde Barrow recorren Estados Unidos asaltando bancos en plena Gran Depresión.","aliases":["Bonnie Y Clyde"],"language":"Español latino","cast":[{"name":"Gene Hackman"}]}],
+  ["2093163088575","Nunca canté para mi padre","1970",108,"Drama",{"original":"I Never Sang for My Father","director":"Gilbert Cates","imdbId":"tt0065872","synopsis":"Un profesor quiere mudarse a California, pero una crisis familiar lo obliga a reconsiderar la relación con su padre. Imagen de baja calidad.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["2712508172982","French Connection: Contra el imperio de la droga","1971",104,"Policial",{"original":"The French Connection","director":"William Friedkin","imdbId":"tt0067116","synopsis":"Dos policías de Nueva York siguen la pista de un cargamento de heroína que llega desde Marsella.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["1788566178493","La noche se mueve","1975",100,"Policial",{"original":"Night Moves","director":"Arthur Penn","imdbId":"tt0073453","synopsis":"Un detective privado viaja a Florida en busca de una adolescente y descubre un secreto bajo el agua.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["9745216178868","Arde Mississippi","1988",127,"Drama",{"original":"Mississippi Burning","director":"Alan Parker","imdbId":"tt0095647","synopsis":"Dos agentes del FBI investigan la desaparición de tres militantes por los derechos civiles en el sur de Estados Unidos.","aliases":["Mississippi En LLamas"],"language":"Español","alternateUrl":"https://ok.ru/video/7036473772712","cast":[{"name":"Gene Hackman"}]}],
+  ["7350588869300","La aventura del Poseidón","1972",117,"Aventura",{"original":"The Poseidon Adventure","director":"Ronald Neame","imdbId":"tt0069113","synopsis":"Una ola vuelca un transatlántico en Año Nuevo. Un grupo de pasajeros busca una salida por el casco.","aliases":["La Aventura Del Poseidon"],"language":"Español","alternateUrl":"https://ok.ru/video/2643364547254","cast":[{"name":"Gene Hackman"}]}],
+  ["4035419703897","Enemigo público","1998",132,"Suspenso",{"original":"Enemy of the State","director":"Tony Scott","imdbId":"tt0120660","synopsis":"Una grabación comprometedora llega a manos de un abogado que pasa a ser el blanco de una operación de vigilancia.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["4217975671484","Superman","1978",143,"Ciencia ficción",{"original":"Superman","director":"Richard Donner","imdbId":"tt0078346","synopsis":"Criado por una familia de Kansas, Clark Kent llega a Metrópolis y enfrenta el plan de Lex Luthor.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["4647260064438","El jovencito Frankenstein","1974",106,"Comedia",{"original":"Young Frankenstein","director":"Mel Brooks","imdbId":"tt0072431","synopsis":"El nieto del doctor Frankenstein hereda un castillo y cae en la tentación de repetir el experimento familiar. En blanco y negro.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["9170005854767","Una jaula de grillos","1996",114,"Comedia",{"original":"The Birdcage","director":"Mike Nichols","imdbId":"tt0115685","synopsis":"Una pareja de Miami prepara una cena para conocer a los conservadores padres de la prometida de su hijo. Imagen de baja calidad.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["7213728795314","Los Tenenbaums. Una familia de genios","2001",110,"Comedia",{"original":"The Royal Tenenbaums","director":"Wes Anderson","imdbId":"tt0265666","synopsis":"Tres hermanos que fueron niños prodigio vuelven a casa cuando su padre anuncia que le queda poco tiempo de vida.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["7347072272943","Marchar o morir","1977",107,"Bélico",{"original":"March or Die","director":"Dick Richards","imdbId":"tt0076175","synopsis":"Un oficial de la Legión Extranjera recibe la misión de proteger una excavación arqueológica en Marruecos.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["7505235479087","Tras la línea enemiga","2001",102,"Bélico",{"original":"Behind Enemy Lines","director":"John Moore","imdbId":"tt0159273","synopsis":"Derribado sobre Bosnia, un aviador intenta llegar al punto de rescate mientras su comandante busca cómo sacarlo de allí.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["10140016380467","Sin perdón","1992",131,"Western",{"original":"Unforgiven","director":"Clint Eastwood","imdbId":"tt0105695","synopsis":"Un pistolero retirado vuelve a cabalgar por la recompensa que ofrecen las mujeres de un burdel para vengar a una compañera.","aliases":["Sin perdón"],"language":"Español","alternateUrl":"https://ok.ru/video/3646371662496","cast":[{"name":"Gene Hackman"}]}],
+  ["4321800817332","Caza implacable","1971",111,"Western",{"original":"The Hunting Party","director":"Don Medford","imdbId":"tt0067224","synopsis":"Un ganadero reúne a sus amigos para perseguir a la banda que secuestró a su esposa.","aliases":["Caceria Humana"],"language":"Español","alternateUrl":"https://ok.ru/video/5543945570998","cast":[{"name":"Gene Hackman"}]}],
+  ["4320364333748","Muerde la bala","1975",131,"Western",{"original":"Bite the Bullet","director":"Richard Brooks","imdbId":"tt0072705","synopsis":"Una carrera de resistencia por el Oeste pone a prueba a un grupo de jinetes y a sus caballos.","aliases":["Muerde La Bala"],"language":"Español","alternateUrl":"https://ok.ru/video/1297444702781","cast":[{"name":"Gene Hackman"}]}],
+  ["5861917985460","Rápida y mortal","1995",108,"Western",{"original":"The Quick and the Dead","director":"Sam Raimi","imdbId":"tt0114214","synopsis":"Una pistolera llega a un pueblo para participar en el torneo de duelos organizado por el hombre que mató a su padre.","aliases":["Rapida Y Mortal"],"language":"Español","alternateUrl":"https://ok.ru/video/4246274444030","cast":[{"name":"Gene Hackman"}]}],
+  ["3739760069300","Poder absoluto","1997",121,"Suspenso",{"original":"Absolute Power","director":"Clint Eastwood","imdbId":"tt0118548","synopsis":"Desde su escondite, un ladrón presencia un crimen que involucra al presidente de Estados Unidos.","aliases":["Poder Absoluto"],"language":"Español","alternateUrl":"https://ok.ru/video/7160888822440","cast":[{"name":"Gene Hackman"}]}],
+  ["5166127450806","Bienvenido a Mooseport","2004",110,"Comedia",{"original":"Welcome to Mooseport","director":"Donald Petrie","imdbId":"tt0361925","synopsis":"Un expresidente se retira a un pequeño pueblo y termina disputándole la intendencia al dueño de la ferretería.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["90028509880","Hoosiers: Más que ídolos","1986",115,"Drama",{"original":"Hoosiers","director":"David Anspaugh","imdbId":"tt0091217","synopsis":"Un entrenador con un pasado difícil prepara al equipo de básquet de una pequeña escuela de Indiana para el campeonato estatal.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["1467762346557","El espantapájaros","1973",112,"Drama",{"original":"Scarecrow","director":"Jerry Schatzberg","imdbId":"tt0070643","synopsis":"Un exconvicto y un marinero se conocen en la ruta y deciden viajar juntos para abrir un lavadero de autos.","aliases":[],"language":"Español","cast":[{"name":"Gene Hackman"}]}],
+  ["6713566366348","Otra mujer","1988",81,"Drama",{"original":"Another Woman","director":"Woody Allen","imdbId":"tt0094663","synopsis":"Una profesora escucha por accidente las sesiones de terapia del consultorio vecino y empieza a cuestionar su propia vida.","aliases":[],"language":"Español latino","cast":[{"name":"Gene Hackman"}]}],
+  ["3176966851252","Marea roja","1995",111,"Suspenso",{"original":"Crimson Tide","director":"Tony Scott","imdbId":"tt0112740","synopsis":"Una orden incompleta divide al capitán de un submarino nuclear y a su segundo al mando sobre si deben lanzar los misiles.","aliases":["Marea Roja"],"language":"Español","alternateUrl":"https://ok.ru/video/8003087108655","cast":[{"name":"Gene Hackman"}]}],
+  ["10080052972212","Bajo el fuego","1983",128,"Drama",{"original":"Under Fire","director":"Roger Spottiswoode","imdbId":"tt0086510","synopsis":"Tres periodistas cubren la revolución nicaragüense de 1979 y se enfrentan a una decisión que compromete su imparcialidad.","aliases":["Bajo Fuego"],"language":"Español","alternateUrl":"https://ok.ru/video/8687613381302","cast":[{"name":"Gene Hackman"}]}],
+  ["2458803047112","Manos milagrosas","2009",90,"Drama",{"original":"Gifted Hands: The Ben Carson Story","director":"Thomas Carter","imdbId":"tt1295085","synopsis":"Con el apoyo de su madre, Ben Carson supera sus dificultades escolares y llega a dirigir un equipo de neurocirugía pediátrica.","aliases":["Manos milagrosas"],"language":"Español latino"}],
+  ["3906611579572","Un novato en la mafia","1990",103,"Comedia",{"original":"The Freshman","director":"Andrew Bergman","imdbId":"tt0099615","synopsis":"Un estudiante de cine acepta un trabajo en Nueva York y acaba transportando un dragón de Komodo para un misterioso empresario.","aliases":["Un Novato En La Mafia"],"language":"Español"}],
 ];

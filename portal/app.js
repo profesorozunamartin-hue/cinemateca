@@ -148,6 +148,16 @@ function prepareTokyCover(m,p,offset,cover){
 }
 function makePlayerCover(m,p,offset){
  const cover=el('div',null,'player-cover');
+ if(String(m.id).startsWith('editorial-ok-')&&(!m.synopsis||!m.poster)){
+  okInfo(m,true).then(()=>{
+   if(!cover.isConnected)return;
+   const summary=cover.querySelector('.cm-title-summary');
+   if(summary&&m.synopsis)summary.textContent=m.synopsis;
+   if(https(m.poster)&&!cover.querySelector('.player-cover-art')){
+    const pic=el('img',null,'player-cover-art');pic.alt='';pic.src=m.poster;cover.prepend(pic);
+   }
+  });
+ }
  const coverArt=customWideArt(m)||m.poster;
  if(https(coverArt)){const background=el('img',null,'player-cover-art');background.alt='';background.src=coverArt;background.onerror=()=>{if(background.src!==m.poster&&https(m.poster)){background.src=m.poster}else background.remove()};cover.append(background)}
  const mark=el('img',null,'player-cover-mate');mark.src='/mate-transparent-hd.webp';mark.onerror=()=>{mark.onerror=null;mark.src='/mate.svg'};mark.alt='';mark.setAttribute('aria-hidden','true');cover.append(mark);
@@ -492,12 +502,62 @@ function measureShelfArt(m){
 }
 function eligibleHomeGroups(groups){return groups.map(g=>({...g,movies:distinctShelf(g.movies)})).filter(g=>g.movies.length>=HOME_SHELF_MIN)}
 function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
+// Load missing artwork only for visible OK.ru cards. Share requests across shelves.
+const okTasks=new Map(),okQueue=[],okCards=new WeakMap();
+let okActive=0;
+function runOkQueue(){
+ while(okActive<3 && okQueue.length){
+  const task=okQueue.shift();
+  okActive++;
+  task().finally(()=>{okActive--;runOkQueue()});
+ }
+}
+function okInfo(m,priority=false){
+ const id=String(m.id).match(/^editorial-ok-(\d+)$/)?.[1];
+ if(!id)return Promise.resolve({});
+ if(!okTasks.has(id)){
+  const pending=new Promise(resolve=>{
+   okQueue[priority?'unshift':'push'](async()=>{
+    try{
+     const res=await fetch('/api/ok-info?id='+id,{signal:AbortSignal.timeout(15000)});
+     if(!res.ok)throw Error();
+     resolve(await res.json());
+    }catch{okTasks.delete(id);resolve({})}
+   });
+  });
+  okTasks.set(id,pending);runOkQueue();
+ }
+ return okTasks.get(id).then(data=>{
+  if(!m.poster&&https(data.poster))m.poster=data.poster;
+  if(!m.synopsis&&data.synopsis)m.synopsis=data.synopsis;
+  return data;
+ });
+}
+const okVisible=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  const poster=entry.target,m=okCards.get(poster);
+  okVisible.unobserve(poster);
+  if(!m)continue;
+  okInfo(m).then(()=>{
+   if(!poster.isConnected||!m.poster)return;
+   const image=el('img');image.alt='';image.decoding='async';
+   poster.replaceChildren(image);window.CineMATEArt.set(image,m.poster,[]);
+  });
+ }
+}):null;
 function filmCard(m){
  const card=el('article',null,'film'),poster=el('div',null,'poster'),details=el('div',null,'details');
  const source=https(m.poster)?m.poster:(m.originalPosterOnly?'':window.CineMATEArt?.movieFallback(m));
  if(source){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';const art=https(source);const backups=(Array.isArray(m.posterFallbacks)?m.posterFallbacks:[]).filter(u=>https(u)&&u!==source);poster.append(img);
   if(!phoneCatalog&&art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[500,780].map(w=>source.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.src=source;img.onerror=()=>window.CineMATEArt.set(img,backups.shift(),backups)}
   else window.CineMATEArt.set(img,source,backups);
+ }
+ if(String(m.id).startsWith('editorial-ok-')){
+  if(!m.poster){okCards.set(poster,m);okVisible?.observe(poster)}
+  else if(m.imdbId)poster.querySelector('img')?.addEventListener('error',event=>{
+   const image=event.target;
+   okInfo(m,true).then(data=>{if(https(data.poster)&&poster.isConnected){m.poster=data.poster;image.hidden=false;image.style.display='';poster.replaceChildren(image);image.src=data.poster}});
+  },{once:true});
  }
  poster.tabIndex=0;poster.setAttribute('role','button');poster.setAttribute('aria-label','Ver película: '+m.title);
  poster.onclick=()=>play(m);poster.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(m)}};
