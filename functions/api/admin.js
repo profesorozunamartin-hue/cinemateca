@@ -2,8 +2,27 @@ import {isDistributor,manageDistributor,distributorCredential} from '../_distrib
 import {accessPanel} from '../_access.js';
 import { applyReferencePhotos } from '../_data/actor-references.js';
 import { BANK } from '../_data/film-bank.js';
+import {prepareBase,catalogCacheKey} from './catalog.js';
+import {readCorrections,applyCorrections,saveCorrection,normalizeSource} from '../_catalog-corrections.js';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivhhn_DGhixQmlWnVYExT2BSjaO_3UVVOEtOWdS0VPEkQ/exec';
 function reply(obj,status=200){return new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
+// Use the same editorial merge as web and TV. Drafts/expired native rows remain editable separately.
+export function adminBase(rows){return prepareBase(rows.filter(m=>m.published===true&&(!m.expiresAt||Date.parse(m.expiresAt)>Date.now())));}
+function manager(rows,db){
+ const native=new Map(rows.map(m=>[String(m.id),m])),edited=new Set((db?.records||[]).map(r=>r.id));
+ // Existing Apps Script films keep their existing save path. Only repository additions,
+ // effective source replacements and already-corrected records use the overlay.
+ return m=>{const raw=native.get(String(m.id));return !raw||edited.has(String(m.id))||m.provider!==raw.provider||m.url!==raw.url};
+}
+export function adminMovies(rows,db){
+ const base=adminBase(rows),ids=new Set(base.map(m=>String(m.id))),managed=manager(rows,db);
+ const merged=applyCorrections(base,db,{admin:true}).map(m=>({...m,catalogManaged:managed(m)}));
+ return [...merged,...applyReferencePhotos(rows.filter(m=>!ids.has(String(m.id))))];
+}
+async function invalidate(request){
+ try{await caches.default.delete(catalogCacheKey(request.url));await caches.default.delete(new Request(new URL('/api/catalog',request.url).href))}catch{}
+ try{const cache=await caches.open('cm-tv-only-v2');await Promise.all(['cards/peliculas','data/api/catalog'].map(path=>cache.delete(new URL('/__tv_v2/'+path,request.url).href)))}catch{}
+}
 export async function onRequestPost({request,env}){
  try{
  if(request.headers.get('origin')!==new URL(request.url).origin)return reply({ok:false,error:'Origen no permitido'},403);
@@ -32,7 +51,26 @@ export async function onRequestPost({request,env}){
   if(data.action==='distributor')return manageDistributor(env,data,reply);
   return accessPanel(env,data,reply);
  }
- let result=await forward(data);
+ let result;
+ if(data.action==='save'||data.action==='delete'){
+  const auth=await forward({action:'list',key:data.key});
+  if(auth?.ok!==true||!Array.isArray(auth.movies))return reply({ok:false,error:'La sesión administrativa no es válida.'},403);
+  const base=adminBase(auth.movies),{db}=await readCorrections(env),id=String(data.action==='save'?data.movie?.id||'':data.id||'');
+  const current=base.find(m=>String(m.id)===id);
+  if(current&&manager(auth.movies,db)(current)){
+   let input=data.movie;
+   if(data.action==='save'&&typeof input?.url==='string'&&!normalizeSource(input.url)&&/^https:\/\/(?:www\.)?tokyvideo\.com\/(?:[a-z]{2}\/)?video\//i.test(input.url)){
+    const resolved=await forward({action:'discover',key:data.key,url:input.url});
+    if(!resolved.ok)return reply(resolved,400);input={...input,url:resolved.movie.url};
+   }
+   result=await saveCorrection(env,{id,revision:data.revision,input,posterData:data.action==='save'?data.posterData:undefined,base,otherRows:auth.movies,del:data.action==='delete'});
+  }else{
+   // Keep the existing Apps Script flow for new films and native drafts.
+   const source=data.action==='save'&&normalizeSource(data.movie?.url);
+   if(source&&adminMovies(auth.movies,db).some(m=>String(m.id)!==id&&normalizeSource(m.url)?.url===source.url))return reply({ok:false,error:'Este enlace ya está en el catálogo. Editá la ficha existente.'},400);
+   result=await forward(data);
+  }
+ }else result=await forward(data);
  if(result.ok&&data.action==='list'){
   // Only an authenticated list can initialize the existing script. The token
   // stays between Cloudflare and Apps Script and never appears in the response.
@@ -43,15 +81,17 @@ export async function onRequestPost({request,env}){
     if(configured.ok)result=configured;
    }catch{/* Preserve admin access even when initialization needs attention. */}
   }
-  result.movies=applyReferencePhotos(result.movies);
+  const raw=result.movies,{db,available}=await readCorrections(env);
+  result.actorMovies=applyReferencePhotos(raw);
+  result.movies=adminMovies(raw,db);result.catalogEditsAvailable=available;
   const persisted=new Map((Array.isArray(result.pending)?result.pending:[]).map(m=>[m.bankId,m]));
   result.pending=[...BANK.map(m=>persisted.get(m.bankId)||m),...[...persisted.values()].filter(m=>!BANK.some(b=>b.bankId===m.bankId))];
   result.tmdbAutomation=result.tmdbAutomation||{configured:false,active:false,upgradeRequired:true};
  }
  if(result.ok&&['save','delete','actorPhoto'].includes(data.action)){
-  try{await caches.default.delete(new Request(new URL('/api/catalog',request.url).href,{method:'GET'}))}catch{}
+  await invalidate(request);
  }
  return reply(result,result.ok?200:400);
- }catch{return reply({ok:false,error:'No se pudo conectar con Apps Script. Revisá la implementación.'},502)}
+ }catch(error){return reply({ok:false,error:error?.status?error.message:'No se pudo actualizar el catálogo. Revisá la conexión.'},error?.status||502)}
 }
 export function onRequestGet(){return reply({ok:false,error:'Método no permitido'},405)}

@@ -51,7 +51,7 @@ export async function cards(ctx,name,build){
 }
 export async function tvData(ctx,path){
  const response=await cached(ctx,'data/'+path,async()=>{
-  if(path==='api/catalog')return {movies:await tvFilms(allowed)};
+  if(path==='api/catalog')return {movies:await tvFilms(allowed,ctx.env)};
   const r=await ctx.env.ASSETS.fetch(new Request(new URL('/'+path,ctx.request.url)));
   if(!r.ok)throw Error('asset');
   const data=await r.json();

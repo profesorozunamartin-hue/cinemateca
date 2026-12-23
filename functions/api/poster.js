@@ -1,3 +1,4 @@
+import {correctionPoster} from '../_catalog-corrections.js';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivhhn_DGhixQmlWnVYExT2BSjaO_3UVVOEtOWdS0VPEkQ/exec';
 export async function onRequestGet(context){
  const {request}=context;
@@ -8,6 +9,11 @@ export async function onRequestGet(context){
  let cache;
  try{cache=caches.default;const hit=await cache.match(key);if(hit)return hit}catch{}
  try{
+ if(id.startsWith('cm-')){
+  const bytes=await correctionPoster(context.env,id);if(!bytes)return missing();
+  const response=new Response(bytes,{headers:{'Content-Type':'image/jpeg','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}});
+  if(cache)context.waitUntil(cache.put(key,response.clone()).catch(()=>{}));return response;
+ }
  const url=new URL(ENDPOINT);url.searchParams.set('poster',id);
  const r=await fetch(url,{redirect:'follow',headers:{Accept:'application/json'}});if(!r.ok)return missing();
  const j=await r.json();if(!j.ok||j.mime!=='image/jpeg'||typeof j.data!=='string'||j.data.length>1300000)return missing();
