@@ -22,6 +22,76 @@ try {
 <link rel="stylesheet" href="/missing-art.css?v=1">
 </head>
 <body>
+<script>
+(()=>{
+ // Keep the home feed and TV shell running underneath the opening film.
+ try {
+  if(sessionStorage.getItem('sala-v6') || sessionStorage.getItem('cm-tv-intro-seen'))return;
+  sessionStorage.setItem('cm-tv-intro-seen','1');
+ } catch { return }
+ const video=document.createElement('video');
+ video.playsInline=true;
+ video.disablePictureInPicture=true;
+ video.setAttribute('aria-label','Presentación de CineMATE. OK para omitir');
+ video.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#101114;z-index:2147483646;transition:opacity .3s';
+ const restore=[];
+ let finished=false, timer=setTimeout(close,4000);
+ function close(){
+  if(finished)return;
+  finished=true;
+  clearTimeout(timer);
+  window.removeEventListener('keydown',key,true);
+  window.removeEventListener('pagehide',close);
+  restore.forEach(reset=>reset());
+  video.pause();
+  video.remove();
+  video.removeAttribute('src');
+  video.load();
+ }
+ function key(e){
+  if(!['Enter','Escape','Backspace','ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if(!e.repeat)close();
+ }
+ window.addEventListener('keydown',key,true);
+ window.addEventListener('pagehide',close);
+ // Native Android TV sends remote commands directly to the shell.
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(finished)return;
+  for(const name of ['cmAndroidTVKey','cmAndroidTVBack']){
+   const original=window[name];
+   if(typeof original!=='function')continue;
+   const skip=(_key,action='down',repeat=false)=>{
+    if(action==='down'&&!repeat)close();
+    return true;
+   };
+   window[name]=skip;
+   restore.push(()=>{
+    if(window[name]===skip)window[name]=original;
+   });
+  }
+ },{once:true});
+ video.onclick=video.onerror=close;
+ video.onplaying=()=>{
+  clearTimeout(timer);
+  timer=setTimeout(close,8500);
+  video.onplaying=null;
+ };
+ video.onended=()=>{
+  video.style.opacity='0';
+  clearTimeout(timer);
+  timer=setTimeout(close,310);
+ };
+ document.body.appendChild(video);
+ video.src='/cinemate-intro.mp4?v=2';
+ video.play().catch(()=>{
+  if(finished)return;
+  video.muted=true;
+  video.play().catch(close);
+ });
+})();
+</script>
 <header><strong><img src="/mate-transparent-icon.webp" alt="">Cine<b>MATE</b></strong><button id="search" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>Buscar</button><span id="account"></span><button id="logout" hidden>Cerrar sesión</button><time id="clock"></time></header>
 <main>
 <section id="top"><div id="livePreview"><span id="liveStatus" role="status"></span></div><div id="photo"></div><div id="copy"><small id="label"></small><h1 id="name"></h1><p id="meta"></p><p id="story"></p><button id="play" hidden>▶　Reproducir</button><button id="saveTV" hidden>+ Mi lista</button><span id="dots"></span></div></section>
