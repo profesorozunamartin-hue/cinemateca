@@ -38,6 +38,13 @@
   until=state==='playing'&&!covered?now()+HOLD:0;
   show();enforce()
  }
+ // The APK hold and the web cover run underneath the same TV launch card.
+ function reveal(){
+  if(!root.classList.contains('cm-launching')||!root.classList.contains('tvReady'))return;
+  if(host?.classList.contains('cm-stage-manual')||
+     (!covered&&(state==='playing'||state==='paused')&&!host?.classList.contains('cm-stage-loading'))||
+     host?.querySelector('.cm-next-episode[data-mode="error"]'))window.cmLaunch?.clear()
+ }
  function updateCover(){
   const image=!live&&host?.querySelector('.cm-tv-cover-art,.player-cover-art,.cm-episode-mask-art');
   if(image?.src&&art!==image.src&&/^https?:/.test(image.src)){
@@ -46,6 +53,7 @@
   }
   const next=!!host&&!live&&!!host.querySelector(':scope > .cm-tv-hold,:scope > .player-cover,:scope > .cm-episode-mask');
   if(covered!==next){covered=next;activity()}
+  reveal();
  }
  // Only a confirmed playback event counts toward recommendations.
  let playback=null;
@@ -95,7 +103,7 @@
   if(next==='playing')recordView();
   if(next==='loading'){
    // A timeout is not evidence of playback. Leave the cover and the Back action available.
-   watchdog=setTimeout(()=>{if(state==='loading')host.classList.add('cm-stage-slow')},30000)
+   watchdog=setTimeout(()=>{if(state==='loading'){host.classList.add('cm-stage-slow');window.cmLaunch?.clear()}},30000)
   }else host.classList.remove('cm-stage-slow');
   updateCover();activity()
  }
@@ -165,7 +173,7 @@
  let gapTimer=0;
  function endGap(){
   clearTimeout(gapTimer);gapTimer=0;
-  if(!leaving&&!stopped)root.classList.add('tvReady')
+  if(!leaving&&!stopped){window.cmLaunch?.clear();root.classList.add('tvReady')}
  }
  function sync(){
   if(leaving||stopped)return;
@@ -424,17 +432,20 @@
   const manual=movie&&find('#screen>iframe[data-toky-preview]');
   if((player||manual)&&installed){
    root.classList.add('tvReady');
-   if(manual)manual.focus();
+   if(manual){window.cmLaunch?.clear();manual.focus()}else reveal();
    root.classList.remove('tvFailed');
    clearInterval(timer);
    return;
   }
   if(!started&&(movie||series)){
    const go=find(movie?'.player-cover-play:enabled':'#playSeries:enabled');
-   if(go&&go.getClientRects().length){started=true;go.click()}
+   if(go&&go.getClientRects().length){
+    window.cmLaunch?.complete(go.closest('.player-cover'));
+    started=true;go.click()
+   }
   }
   if(Date.now()-startedAt>22000&&!root.classList.contains('tvFailed')){
-   root.classList.add('tvFailed');
+   window.cmLaunch?.clear();root.classList.add('tvFailed');
    if(!installed)window.cmAndroidTVBack=leave;
   }
  }

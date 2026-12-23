@@ -551,8 +551,8 @@ function apply(move=false,keep=0){
 const homeKey='cm-tv-home-v1';
 function cacheHome(list,featured){
  try{
-  const compact=({id,title,routeTitle,section,poster,wide,year,genre,country,tag,summary,copies,artKey,number})=>
-   ({id,title,routeTitle,section,poster,wide,year,genre,country,tag,summary,copies,artKey,number});
+  const compact=({directors,director,duration,id,title,routeTitle,section,poster,wide,year,genre,country,tag,summary,copies,artKey,number})=>
+   ({directors,director,duration,id,title,routeTitle,section,poster,wide,year,genre,country,tag,summary,copies,artKey,number});
   const sample=JSON.stringify({time:Date.now(),cards:list.slice(0,50).map(compact),featured:featured.map(compact)});
   if(sample.length<128000)localStorage.setItem(homeKey,sample);
  }catch{}
@@ -662,16 +662,28 @@ function destination(m){
  if(m.section==='series')return '/serie.html?id='+id;
  return '/'+m.section+'.html?id='+id+'&continuar=1'
 }
+function launchInfo(m){
+ if(m.section==='tv')return null;
+ const director=m.director||(Array.isArray(m.directors)?m.directors.join(', '):m.directors);
+ const meta=[m.year,director,m.genre,m.country,m.duration?m.duration+' min':''].filter(Boolean).join(' · ');
+ const art=(m.wide||m.poster||'').replace('/original/','/w1280/');
+ return {title:m.title,meta,summary:tidy(m.summary||m.synopsis),art}
+}
 function proceed(){
  stopPreview();
  const m=item();if(!m)return;
  const url=new URL(destination(m),origin);
  url.searchParams.set('cmSala','1');
+ const cover=launchInfo(m);
+ if(cover){
+  cover.itemId=url.searchParams.get('id');
+  window.cmLaunch?.show(cover)
+ }
  try{
   if(profile)localStorage.setItem('cm-progress-profile-v1',profile);
   else localStorage.removeItem('cm-progress-profile-v1');
   const copies=m.section==='peliculas'?(m.copies||[]).map(id=>({...m,id})).map(destination):[];
-  sessionStorage.setItem('cm-tv-play',JSON.stringify({path:url.pathname,id:identity(m),profile,copies}))
+  sessionStorage.setItem('cm-tv-play',JSON.stringify({path:url.pathname,id:identity(m),profile,copies,cover}))
  }catch{}
  remember();clearTimeout(rotation);location.assign(url.href)
 }
@@ -709,12 +721,12 @@ async function watch(){
  focusBefore=document.activeElement;
  clearTimeout(rotation);
  const chosen=item(),request=checking=new AbortController();
- play.textContent='Verificando…';
+ window.cmLaunch?.show(launchInfo(chosen));
  let result;
  try{result=await api('me',{},request)}
  catch(error){
   if(checking!==request)return;
-  checking=null;
+  checking=null;window.cmLaunch?.clear();
   if(error.status===401||error.status===403){
    setUser(null);title(chosen);
    $('chosen').textContent=chosen.title;
@@ -728,9 +740,10 @@ async function watch(){
  }
  if(checking!==request)return;
  checking=null;
- if(chosen!==item())return;
+ if(chosen!==item()){window.cmLaunch?.clear();return}
  setUser(result.user);title(chosen);
  if(session){proceed();return}
+ window.cmLaunch?.clear();
  $('chosen').textContent=chosen.title;
  $('submit').textContent='Ingresar y reproducir';
  shade.hidden=false;lastField=0;focus($('login'))
@@ -993,7 +1006,7 @@ document.addEventListener('focusin',e=>{
 function back(){
  if(!signOut.hidden){stay.click();return true}
  if(checking){
-  checking.abort();checking=null;
+  checking.abort();checking=null;window.cmLaunch?.clear();
   if(item())title(item());
   return true
  }
@@ -1121,5 +1134,5 @@ if(Array.isArray(saved?.homeOrder))homeOrder=saved.homeOrder.slice(0,8);
 setUser(null);
 profileReady=api('me').then(r=>{if(shade.hidden&&!busy)setUser(r.user)}).catch(()=>{});
 load(saved?saved.section:0,saved,true);
-window.addEventListener('pageshow',e=>{if(e.persisted){busy=false;closeGate();focus(hero||detail?play:selectedButton());rotate();profileReady=api('me').then(r=>setUser(r.user)).catch(()=>setUser(null));if(personal()||current()==='explore')load(section,snapshot())}});
+window.addEventListener('pageshow',e=>{if(e.persisted){window.cmLaunch?.clear();busy=false;closeGate();focus(hero||detail?play:selectedButton());rotate();profileReady=api('me').then(r=>setUser(r.user)).catch(()=>setUser(null));if(personal()||current()==='explore')load(section,snapshot())}});
 })();

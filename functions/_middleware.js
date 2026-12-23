@@ -58,6 +58,8 @@ export async function onRequest(context){
     &&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
   response=new HTMLRewriter().on('head',{element(head){
    head.prepend(`<style>
+    html.cm-launching:not(.tvReady)::after{display:none!important}
+    html.cm-launching body .cm-tv-playing>.cm-tv-hold{display:none!important}
     html:not(.tvReady){background:#101620!important}
     html:not(.tvReady) body{opacity:0!important}
     html:not(.tvReady)::after{content:"CineMATE";position:fixed;inset:0;display:grid;place-items:center;background:#101620;color:#edcf92;font:bold 4vw Georgia;z-index:2147483647}
@@ -113,7 +115,7 @@ export async function onRequest(context){
      content:"";position:absolute;inset:0 0 auto;height:12%;background:#141921;pointer-events:none;z-index:44
     }
     html body .cm-tv-playing.cm-stage-manual::after{inset:auto 0 0}
-   </style><script defer src="/tv-stage.js?v=19"></script>`,{html:true});
+   </style>${path.startsWith('/canal/')?'':'<script src="/tv-launch.js?v=1"></script>'}<script defer src="/tv-stage.js?v=20"></script>`,{html:true});
   }}).transform(response);
  }
  const out=new Response(response.body,response);
