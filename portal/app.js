@@ -148,7 +148,7 @@ function prepareTokyCover(m,p,offset,cover){
 }
 function makePlayerCover(m,p,offset){
  const cover=el('div',null,'player-cover');
- if(String(m.id).startsWith('editorial-ok-')&&(!m.synopsis||!m.poster)){
+ if(okVideoKey(m)&&(!m.synopsis||!m.poster)){
   okInfo(m,true).then(()=>{
    if(!cover.isConnected)return;
    const summary=cover.querySelector('.cm-title-summary');
@@ -512,8 +512,13 @@ function runOkQueue(){
   task().finally(()=>{okActive--;runOkQueue()});
  }
 }
+function okVideoKey(m){
+ // Replaced Drive films keep their original catalog IDs.
+ return (m.provider==='okru'&&String(m.url).match(/^https:\/\/(?:www\.)?ok\.ru\/video(?:embed)?\/(\d+)\/?$/)?.[1])||
+   String(m.id).match(/^editorial-ok-(\d+)$/)?.[1];
+}
 function okInfo(m,priority=false){
- const id=String(m.id).match(/^editorial-ok-(\d+)$/)?.[1];
+ const id=okVideoKey(m);
  if(!id)return Promise.resolve({});
  if(!okTasks.has(id)){
   const pending=new Promise(resolve=>{
@@ -541,7 +546,7 @@ const okVisible=typeof IntersectionObserver==='function'?new IntersectionObserve
   okInfo(m).then(()=>{
    if(!poster.isConnected||!m.poster)return;
    const image=el('img');image.alt='';image.decoding='async';
-   poster.replaceChildren(image);window.CineMATEArt.set(image,m.poster,[]);
+   window.CineMATEArt.set(image,m.poster,[],()=>{if(poster.isConnected)poster.replaceChildren(image)});
   });
  }
 }):null;
@@ -552,7 +557,7 @@ function filmCard(m){
   if(!phoneCatalog&&art?.hostname==='image.tmdb.org'&&/^\/t\/p\/w780\//.test(art.pathname)){img.srcset=[500,780].map(w=>source.replace('/w780/','/w'+w+'/')+' '+w+'w').join(', ');img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.src=source;img.onerror=()=>window.CineMATEArt.set(img,backups.shift(),backups)}
   else window.CineMATEArt.set(img,source,backups);
  }
- if(String(m.id).startsWith('editorial-ok-')){
+ if(okVideoKey(m)){
   if(!m.poster){okCards.set(poster,m);okVisible?.observe(poster)}
   else if(m.imdbId)poster.querySelector('img')?.addEventListener('error',event=>{
    const image=event.target;

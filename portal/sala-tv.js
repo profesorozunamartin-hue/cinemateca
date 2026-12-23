@@ -277,12 +277,58 @@ function remember(){
  try{sessionStorage.setItem('sala-v6',JSON.stringify({...snapshot(),detailId:detail?.id,finder:fromResults?{term,restoreId,originView}:null}))}catch{}
 }
 const colors=['#354e76','#583c77','#843d59','#8d502d','#325483','#334264'];
+// Fetch missing art only for visible TV cards. Never block navigation or
+// overwrite a different selection after a slow response.
+const artPending=new Map(), artQueue=[];
+let artBusy=0;
+function drainArt(){
+ while(artBusy<3&&artQueue.length){
+  const {mark,m,id}=artQueue.shift();
+  if(!mark.isConnected)continue;
+  let task=artPending.get(id);
+  if(!task){
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+   task=fetch('/api/ok-info?id='+id,{signal:ctrl.signal})
+    .then(r=>r.ok?r.json():{}).catch(()=>({})).finally(()=>{
+     clearTimeout(timer);artPending.delete(id);
+    });
+   artPending.set(id,task);
+  }
+  artBusy++;
+  task.then(data=>{
+   if(!mark.isConnected||!/^https:\/\//.test(data.poster||''))return;
+   const img=document.createElement('img');img.alt='';img.referrerPolicy='no-referrer';
+   if(mark.parentElement?.id==='photo')img.className='portrait';
+   img.onload=()=>{
+    if(!mark.isConnected||img.naturalWidth<100)return;
+    if(!m.summary&&data.synopsis)m.summary=data.synopsis;
+    m.poster=data.poster;
+    mark.replaceWith(img);
+   };
+   img.src=data.poster;
+  }).finally(()=>{artBusy--;drainArt()});
+ }
+}
+const missingArt=new WeakMap();
+const artObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries)if(isIntersecting){
+  artObserver.unobserve(target);
+  const job=missingArt.get(target);
+  if(job)artQueue.push(job);
+ }
+ drainArt();
+}):null;
 function fallback(host,m){
  const mark=document.createElement('em');
  mark.textContent=m.title.split(/\s+/).slice(0,4).filter(w=>/[a-z0-9]/i.test(fmt(w))).map(w=>w[0]).join('').toUpperCase();
  if(mark.textContent.length<2)mark.textContent=m.title.slice(0,4);
  host.style.backgroundImage='radial-gradient(ellipse at 80% 40%,'+colors[m.number%colors.length]+',#101620 80%)';
  host.prepend(mark);
+ const id=String(m.id).match(/^editorial-ok-(\d+)$/)?.[1]||m.artKey;
+ if(id&&artObserver){
+  missingArt.set(mark,{mark,m,id});
+  artObserver.observe(mark);
+ }
 }
 rail.addEventListener('focusin',()=>document.body.classList.add('navOpen'));
 rail.addEventListener('focusout',()=>document.body.classList.remove('navOpen'));

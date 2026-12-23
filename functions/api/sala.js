@@ -37,6 +37,10 @@ async function load(ctx,section){
   for(const film of (await response.json()).movies){
    const [entry]=card(film);
    if(!entry)continue;
+   if(!entry.poster && film.provider==='okru' && !entry.id.startsWith('editorial-ok-')){
+    const key=String(film.url).match(/^https:\/\/ok\.ru\/video\/(\d+)$/)?.[1];
+    if(key)entry.artKey=key;
+   }
    cards.push(entry);
    const ref=film.tmdbId||film.tmdb_id;
    const name=String(film.originalTitle||film.original||entry.title).toLowerCase().trim();
