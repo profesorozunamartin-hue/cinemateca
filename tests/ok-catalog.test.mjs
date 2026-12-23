@@ -11,7 +11,7 @@ test('El lote no duplica videos ni incrementa la deuda histórica de fichas',()=
   const films=mergeOkFilms([]);
   assert.equal(films.length,rows.length);
   const pending=films.filter(m=>!m.poster||!m.synopsis);
-  assert.ok(pending.length<=3619);
+  assert.ok(pending.length<=3605);
   for(const m of films.slice(3649)){
     assert.ok(m.genre&&m.duration&&m.synopsis&&/^https:\/\//.test(m.poster));
   }
@@ -22,6 +22,8 @@ test('Drive pasa a OK antes del filtro TV, conserva identidad y respeta otro añ
   const remake={...old,id:'remake',year:'2025'};
   const [film,other]=mergeOkFilms([old,remake]);
   assert.equal(film.id,old.id);
+  assert.ok(film.synopsis);
+  assert.equal(film.imdbId,'tt0349683');
   assert.equal(film.poster,old.poster);
   assert.equal(film.url,url);
   assert.equal(film.provider,'okru');

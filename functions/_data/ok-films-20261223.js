@@ -59,8 +59,34 @@ export function mergeOkFilms(movies) {
     videos.add(video);
     ids.add(id);
   }
+  // Metadata-only corrections must not change matching, aliases or playback URLs.
+  for (const [i,film] of result.entries()) {
+    if (film.provider !== 'okru') continue;
+    const data = supplements.get(videoId(film.url));
+    if (!data || String(film.year) !== data.year || (film.imdbId && film.imdbId !== data.imdbId)) continue;
+    result[i] = {...film, imdbId: data.imdbId,
+      poster: film.poster || 'https://images.metahub.space/poster/medium/' + data.imdbId + '/img',
+      synopsis: film.synopsis || data.synopsis};
+  }
   return result;
 }
+
+const supplements = new Map([
+  ['10000117271220',{"year":"2004","imdbId":"tt0349683","synopsis":"Arturo y sus caballeros tienen una última misión antes de recuperar la libertad. Al norte del muro de Adriano, el avance sajón les obliga a decidir a quién deben lealtad."}],
+  ['10000923560628',{"year":"1996","imdbId":"tt0115986","synopsis":"Un cuervo devuelve a la vida a Ashe Corven, asesinado junto a su hijo. Con la ayuda de Sarah, recorre Los Ángeles en busca de los responsables."}],
+  ['10004783172276',{"year":"1994","imdbId":"tt0111143","synopsis":"En el Nueva York de los años treinta, un hombre capaz de alterar lo que otros ven debe frenar a un rival que domina los mismos poderes."}],
+  ['7106412546740',{"year":"1965","imdbId":"tt0059076","synopsis":"Tras huir de una institución psiquiátrica, Patricia se casa con un desconocido. En la casa familiar descubre el costo de sus experimentos con la teletransportación."}],
+  ['7000418618036',{"year":"1959","imdbId":"tt0053219","synopsis":"Philippe reconstruye el aparato de teletransportación que condenó a su padre. La traición de un colaborador vuelve a unir el destino de un hombre con el de una mosca."}],
+  ['10007249750708',{"year":"1991","imdbId":"tt0101293","synopsis":"Un preso célebre por sus fugas regresa a la cárcel peruana de El Frontón para rescatar a un compañero en medio de un motín."}],
+  ['10007718660788',{"year":"1993","imdbId":"tt0107819","synopsis":"Un experimento militar cambia el desenlace de la Segunda Guerra Mundial. David Herdeg conserva el recuerdo de la historia anterior e intenta recuperarla."}],
+  ['10008447945396',{"year":"1987","imdbId":"tt0092752","synopsis":"Alvin y sus hermanos compiten contra las Chipettes en una carrera en globo alrededor del mundo. Los organizadores ocultan un negocio de contrabando."}],
+  ['10009925585588',{"year":"1989","imdbId":"tt0098471","synopsis":"Un exconvicto intenta llevar una vida honrada, pero un padre desesperado lo toma como rehén en un banco. La policía da por sentado que él organizó el asalto."}],
+  ['10010160401076',{"year":"1989","imdbId":"tt0096794","synopsis":"Un piloto de aviones contra incendios muere durante un rescate y vuelve como guía de un joven aviador que empieza a enamorarse de su pareja."}],
+  ['10010379553345',{"year":"2025","imdbId":"tt30253473","synopsis":"Una casamentera de Nueva York conoce a un hombre que cumple todos sus requisitos. El regreso de un antiguo amor la obliga a revisar cómo elige pareja."}],
+  ['10010476481089',{"year":"2025","imdbId":"tt31567422","synopsis":"Para evitar que su familia pierda la casa en la que vive, Lynette recorre Portland durante una noche en busca del dinero que necesita para comprarla."}],
+  ['10010477333057',{"year":"2025","imdbId":"tt9603208","synopsis":"Ethan Hunt y su equipo buscan en los restos de un submarino la clave para detener a una inteligencia artificial que amenaza los arsenales nucleares del mundo."}],
+  ['10010479561281',{"year":"2021","imdbId":"tt11658120","synopsis":"Tras perder a su padre y a su hijo en una traición familiar, un sicario retirado prepara su venganza con la ayuda de su hermana y un adolescente."}],
+]);
 
 export const rows = [
 
