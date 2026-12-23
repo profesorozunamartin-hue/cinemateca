@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=1280">
 <title>CineMATE TV</title>
+<script>
+// Only a fresh home visit needs the movie feed before the UI script is ready.
+try {
+ if (!sessionStorage.getItem('sala-v6')) {
+  const link=document.createElement('link');
+  link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';
+  link.href='/api/sala?v=17&seccion=peliculas';
+  document.head.append(link);
+ }
+} catch {}
+</script>
 <link rel="stylesheet" href="/sala-tv.css?v=19">
-<script defer src="/sala-tv.js?v=mate-art-1"></script>
+<script defer src="/sala-tv.js?v=home-fast-1"></script>
 <link rel="stylesheet" href="/missing-art.css?v=1">
 </head>
 <body>
