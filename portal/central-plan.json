@@ -1,1003 +1,9 @@
 {
   "version": 2,
   "channel": "cinemate-central",
-  "from": 1797908400000,
-  "to": 1799118000000,
+  "from": 1797994800000,
+  "to": 1799204400000,
   "rows": [
-    {
-      "id": "cinemate-central:1797908400000",
-      "start": 1797908400000,
-      "end": 1797913620000,
-      "label": "Trasnoche Central",
-      "ruleId": "trasnoche",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-fff-western-s_aWwUFLhLI",
-        "title": "La dama de Dodge City",
-        "kind": "film",
-        "seconds": 5220,
-        "genre": "Western, Romance",
-        "tags": [
-          "cine clasico",
-          "western",
-          "romance"
-        ],
-        "video": "s_aWwUFLhLI",
-        "source": "https://www.youtube.com/watch?v=s_aWwUFLhLI",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "the woman of the town-1943",
-        "familySafe": false,
-        "year": "1943"
-      },
-      "reserves": [
-        {
-          "id": "editorial-fff-terror-ObyyDjIDYhg",
-          "title": "El castillo misterioso",
-          "kind": "film",
-          "seconds": 4560,
-          "genre": "Terror, Misterio",
-          "tags": [
-            "terror",
-            "misterio"
-          ],
-          "video": "ObyyDjIDYhg",
-          "source": "https://www.youtube.com/watch?v=ObyyDjIDYhg",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "el castillo misterioso-",
-          "familySafe": false
-        },
-        {
-          "id": "editorial-fff-terror-9qvdXxWl7J4",
-          "title": "El monstruo fatal",
-          "kind": "film",
-          "seconds": 4800,
-          "genre": "Ciencia ficción, Terror",
-          "tags": [
-            "cine clasico",
-            "ciencia ficcion",
-            "terror"
-          ],
-          "video": "9qvdXxWl7J4",
-          "source": "https://www.youtube.com/watch?v=9qvdXxWl7J4",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "el monstruo fatal-1939",
-          "familySafe": false,
-          "year": "1939"
-        },
-        {
-          "id": "editorial-fff-crimen-tmt78LUkius",
-          "title": "Sherlock Holmes: vestida para matar",
-          "kind": "film",
-          "seconds": 4320,
-          "genre": "Misterio, Crimen",
-          "tags": [
-            "cine clasico",
-            "misterio",
-            "crimen"
-          ],
-          "video": "tmt78LUkius",
-          "source": "https://www.youtube.com/watch?v=tmt78LUkius",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "dressed to kill-1946",
-          "familySafe": false,
-          "year": "1946"
-        },
-        {
-          "id": "editorial-fff-western-THtBfzyad-w",
-          "title": "Jinetes del destino",
-          "kind": "film",
-          "seconds": 3180,
-          "genre": "Western",
-          "tags": [
-            "cine clasico",
-            "western"
-          ],
-          "video": "THtBfzyad-w",
-          "source": "https://www.youtube.com/watch?v=THtBfzyad-w",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "riders of destiny-1933",
-          "familySafe": false,
-          "year": "1933"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797913620000",
-      "start": 1797913620000,
-      "end": 1797918960000,
-      "label": "Trasnoche Central",
-      "ruleId": "trasnoche",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-fff-algun-dia-volveras-a-serme-fiel-1939",
-        "title": "Algún día volverás a serme fiel",
-        "kind": "film",
-        "seconds": 5340,
-        "genre": "Romance",
-        "tags": [
-          "cine clasico",
-          "romance"
-        ],
-        "video": "DfX7vQapIA8",
-        "source": "https://www.youtube.com/watch?v=DfX7vQapIA8",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "algún día volverás a serme fiel-1939",
-        "familySafe": false,
-        "year": "1939"
-      },
-      "reserves": [
-        {
-          "id": "editorial-fff-terror-ObyyDjIDYhg",
-          "title": "El castillo misterioso",
-          "kind": "film",
-          "seconds": 4560,
-          "genre": "Terror, Misterio",
-          "tags": [
-            "terror",
-            "misterio"
-          ],
-          "video": "ObyyDjIDYhg",
-          "source": "https://www.youtube.com/watch?v=ObyyDjIDYhg",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "el castillo misterioso-",
-          "familySafe": false
-        },
-        {
-          "id": "editorial-fff-los-riesgos-de-enamorarse-1951",
-          "title": "Los riesgos de enamorarse",
-          "kind": "film",
-          "seconds": 4800,
-          "genre": "Comedia, Romance",
-          "tags": [
-            "cine clasico",
-            "comedia",
-            "romance"
-          ],
-          "video": "vDuxKwoyX10",
-          "source": "https://www.youtube.com/watch?v=vDuxKwoyX10",
-          "license": "Distribución declarada por FFF Colección: Shoreline Entertainment, publicada bajo licencia.",
-          "workId": "the lady says no-1951",
-          "familySafe": false,
-          "year": "1951"
-        },
-        {
-          "id": "editorial-fff-terror-9qvdXxWl7J4",
-          "title": "El monstruo fatal",
-          "kind": "film",
-          "seconds": 4800,
-          "genre": "Ciencia ficción, Terror",
-          "tags": [
-            "cine clasico",
-            "ciencia ficcion",
-            "terror"
-          ],
-          "video": "9qvdXxWl7J4",
-          "source": "https://www.youtube.com/watch?v=9qvdXxWl7J4",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "el monstruo fatal-1939",
-          "familySafe": false,
-          "year": "1939"
-        },
-        {
-          "id": "editorial-fff-crimen-tmt78LUkius",
-          "title": "Sherlock Holmes: vestida para matar",
-          "kind": "film",
-          "seconds": 4320,
-          "genre": "Misterio, Crimen",
-          "tags": [
-            "cine clasico",
-            "misterio",
-            "crimen"
-          ],
-          "video": "tmt78LUkius",
-          "source": "https://www.youtube.com/watch?v=tmt78LUkius",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "dressed to kill-1946",
-          "familySafe": false,
-          "year": "1946"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797918960000",
-      "start": 1797918960000,
-      "end": 1797922620000,
-      "label": "Trasnoche Central",
-      "ruleId": "trasnoche",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-fff-crimen-OLncX7lhPV8",
-        "title": "Mr. Wong: el detective de Chinatown",
-        "kind": "film",
-        "seconds": 3660,
-        "genre": "Misterio, Crimen",
-        "tags": [
-          "cine clasico",
-          "misterio",
-          "crimen"
-        ],
-        "video": "OLncX7lhPV8",
-        "source": "https://www.youtube.com/watch?v=OLncX7lhPV8",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "mr. wong: el detective de chinatown-1940",
-        "familySafe": false,
-        "year": "1940"
-      },
-      "reserves": [
-        {
-          "id": "editorial-fff-western-THtBfzyad-w",
-          "title": "Jinetes del destino",
-          "kind": "film",
-          "seconds": 3180,
-          "genre": "Western",
-          "tags": [
-            "cine clasico",
-            "western"
-          ],
-          "video": "THtBfzyad-w",
-          "source": "https://www.youtube.com/watch?v=THtBfzyad-w",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "riders of destiny-1933",
-          "familySafe": false,
-          "year": "1933"
-        },
-        {
-          "id": "editorial-fff-crimen-Azxt34AnvPE",
-          "title": "Dick Tracy, el detective de la mandíbula cuadrada",
-          "kind": "film",
-          "seconds": 3660,
-          "genre": "Crimen, Misterio",
-          "tags": [
-            "cine clasico",
-            "crimen",
-            "misterio"
-          ],
-          "video": "Azxt34AnvPE",
-          "source": "https://www.youtube.com/watch?v=Azxt34AnvPE",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "dick tracy-1945",
-          "familySafe": false,
-          "year": "1945"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797922620000",
-      "start": 1797922620000,
-      "end": 1797927720000,
-      "label": "Trasnoche Central",
-      "ruleId": "trasnoche",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-fff-western-tRQjQhsmJ9E",
-        "title": "Atraco al amanecer",
-        "kind": "film",
-        "seconds": 5100,
-        "genre": "Western",
-        "tags": [
-          "cine clasico",
-          "western"
-        ],
-        "video": "tRQjQhsmJ9E",
-        "source": "https://www.youtube.com/watch?v=tRQjQhsmJ9E",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "rage at dawn-1955",
-        "familySafe": false,
-        "year": "1955"
-      },
-      "reserves": [
-        {
-          "id": "editorial-fff-terror-ObyyDjIDYhg",
-          "title": "El castillo misterioso",
-          "kind": "film",
-          "seconds": 4560,
-          "genre": "Terror, Misterio",
-          "tags": [
-            "terror",
-            "misterio"
-          ],
-          "video": "ObyyDjIDYhg",
-          "source": "https://www.youtube.com/watch?v=ObyyDjIDYhg",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "el castillo misterioso-",
-          "familySafe": false
-        },
-        {
-          "id": "editorial-fff-crimen-BPCvqVYsZYM",
-          "title": "Matando en la sombra",
-          "kind": "film",
-          "seconds": 4380,
-          "genre": "Misterio, Crimen",
-          "tags": [
-            "cine clasico",
-            "misterio",
-            "crimen"
-          ],
-          "video": "BPCvqVYsZYM",
-          "source": "https://www.youtube.com/watch?v=BPCvqVYsZYM",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "matando en la sombra-1933",
-          "familySafe": false,
-          "year": "1933"
-        },
-        {
-          "id": "editorial-fff-terror-6cGN6WjReCc",
-          "title": "El cazador de mujeres",
-          "kind": "film",
-          "seconds": 4200,
-          "genre": "Suspenso, Misterio",
-          "tags": [
-            "suspenso",
-            "misterio"
-          ],
-          "video": "6cGN6WjReCc",
-          "source": "https://www.youtube.com/watch?v=6cGN6WjReCc",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "el cazador de mujeres-",
-          "familySafe": false
-        },
-        {
-          "id": "editorial-fff-crimen-Azxt34AnvPE",
-          "title": "Dick Tracy, el detective de la mandíbula cuadrada",
-          "kind": "film",
-          "seconds": 3660,
-          "genre": "Crimen, Misterio",
-          "tags": [
-            "cine clasico",
-            "crimen",
-            "misterio"
-          ],
-          "video": "Azxt34AnvPE",
-          "source": "https://www.youtube.com/watch?v=Azxt34AnvPE",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "dick tracy-1945",
-          "familySafe": false,
-          "year": "1945"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797927720000",
-      "start": 1797927720000,
-      "end": 1797930000000,
-      "label": "Trasnoche Central",
-      "ruleId": "trasnoche",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797930000000",
-      "start": 1797930000000,
-      "end": 1797934020000,
-      "label": "Despertar musical",
-      "ruleId": "musica",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "music-QLoeJ1MVneE",
-        "title": "La Ley — Viña del Mar (2005)",
-        "kind": "music",
-        "seconds": 4020,
-        "genre": "Música, Conciertos y recitales",
-        "tags": [
-          "musica",
-          "conciertos y recitales"
-        ],
-        "video": "QLoeJ1MVneE",
-        "source": "https://www.youtube.com/watch?v=QLoeJ1MVneE",
-        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-        "publisher": "La Ley · Festival de Viña del Mar",
-        "year": "2005"
-      },
-      "reserves": [
-        {
-          "id": "music-dNz4os3FkeM",
-          "title": "Camilo Sesto — Viña del Mar (2004)",
-          "kind": "music",
-          "seconds": 3900,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "dNz4os3FkeM",
-          "source": "https://www.youtube.com/watch?v=dNz4os3FkeM",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Camilo Sesto · Festival de Viña del Mar",
-          "year": "2004"
-        },
-        {
-          "id": "music-TSWJdwAyri8",
-          "title": "Daddy Yankee — Viña del Mar (2006)",
-          "kind": "music",
-          "seconds": 3300,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "TSWJdwAyri8",
-          "source": "https://www.youtube.com/watch?v=TSWJdwAyri8",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Daddy Yankee · Festival de Viña del Mar",
-          "year": "2006"
-        },
-        {
-          "id": "music-NgW5ZvDWHEQ",
-          "title": "Ricardo Arjona — Viña del Mar (2004)",
-          "kind": "music",
-          "seconds": 2820,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "NgW5ZvDWHEQ",
-          "source": "https://www.youtube.com/watch?v=NgW5ZvDWHEQ",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Ricardo Arjona · Festival de Viña del Mar",
-          "year": "2004"
-        },
-        {
-          "id": "music-_3g5dfWHNYY",
-          "title": "Cristian Castro — Viña del Mar (2000)",
-          "kind": "music",
-          "seconds": 2400,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "_3g5dfWHNYY",
-          "source": "https://www.youtube.com/watch?v=_3g5dfWHNYY",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Cristian Castro · Festival de Viña del Mar",
-          "year": "2000"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797934020000",
-      "start": 1797934020000,
-      "end": 1797936900000,
-      "label": "Despertar musical",
-      "ruleId": "musica",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "music-DeXxIDjH_D8",
-        "title": "Los Nocheros — Viña del Mar (2003)",
-        "kind": "music",
-        "seconds": 2880,
-        "genre": "Música, Conciertos y recitales",
-        "tags": [
-          "musica",
-          "conciertos y recitales"
-        ],
-        "video": "DeXxIDjH_D8",
-        "source": "https://www.youtube.com/watch?v=DeXxIDjH_D8",
-        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-        "publisher": "Los Nocheros · Festival de Viña del Mar",
-        "year": "2003"
-      },
-      "reserves": [
-        {
-          "id": "music-_3g5dfWHNYY",
-          "title": "Cristian Castro — Viña del Mar (2000)",
-          "kind": "music",
-          "seconds": 2400,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "_3g5dfWHNYY",
-          "source": "https://www.youtube.com/watch?v=_3g5dfWHNYY",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Cristian Castro · Festival de Viña del Mar",
-          "year": "2000"
-        },
-        {
-          "id": "music-NgW5ZvDWHEQ",
-          "title": "Ricardo Arjona — Viña del Mar (2004)",
-          "kind": "music",
-          "seconds": 2820,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "NgW5ZvDWHEQ",
-          "source": "https://www.youtube.com/watch?v=NgW5ZvDWHEQ",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Ricardo Arjona · Festival de Viña del Mar",
-          "year": "2004"
-        },
-        {
-          "id": "music-0RCERENGoJc",
-          "title": "Sandro — Viña del Mar (1975)",
-          "kind": "music",
-          "seconds": 2520,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "0RCERENGoJc",
-          "source": "https://www.youtube.com/watch?v=0RCERENGoJc",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Sandro · Festival de Viña del Mar",
-          "year": "1975"
-        },
-        {
-          "id": "music-uyqtvBUqSkM",
-          "title": "Pablo Alborán — Viña del Mar (2013)",
-          "kind": "music",
-          "seconds": 2760,
-          "genre": "Música, Conciertos y recitales",
-          "tags": [
-            "musica",
-            "conciertos y recitales"
-          ],
-          "video": "uyqtvBUqSkM",
-          "source": "https://www.youtube.com/watch?v=uyqtvBUqSkM",
-          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
-          "publisher": "Pablo Alborán · Festival de Viña del Mar",
-          "year": "2013"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797936900000",
-      "start": 1797936900000,
-      "end": 1797937200000,
-      "label": "Despertar musical",
-      "ruleId": "musica",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797937200000",
-      "start": 1797937200000,
-      "end": 1797943980000,
-      "label": "Mañanas infantiles",
-      "ruleId": "infantil",
-      "mode": "random",
-      "familyOnly": true,
-      "program": {
-        "id": "editorial-fff-familiar-BrlwR34i7jU",
-        "title": "Vivir con papá",
-        "kind": "film",
-        "seconds": 6780,
-        "genre": "Comedia, Familiar",
-        "tags": [
-          "cine clasico",
-          "comedia",
-          "familiar"
-        ],
-        "video": "BrlwR34i7jU",
-        "source": "https://www.youtube.com/watch?v=BrlwR34i7jU",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "life with father-1947",
-        "familySafe": true,
-        "year": "1947"
-      },
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797943980000",
-      "start": 1797943980000,
-      "end": 1797944130000,
-      "label": "Mañanas infantiles",
-      "ruleId": "infantil",
-      "mode": "random",
-      "familyOnly": true,
-      "program": {
-        "id": "kids-llamigos",
-        "title": "Caminandes: Llamigos · Blender",
-        "kind": "short",
-        "seconds": 150,
-        "genre": "Infantil",
-        "tags": [
-          "infantil",
-          "animacion"
-        ],
-        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
-        "source": "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
-        "license": "CC BY 3.0 — Blender; https://creativecommons.org/licenses/by/3.0/",
-        "familySafe": true
-      },
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797944130000",
-      "start": 1797944130000,
-      "end": 1797944400000,
-      "label": "Mañanas infantiles",
-      "ruleId": "infantil",
-      "mode": "random",
-      "familyOnly": true,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797944400000",
-      "start": 1797944400000,
-      "end": 1797951600000,
-      "label": "Series animadas y aventuras",
-      "ruleId": "animadas",
-      "mode": "series",
-      "familyOnly": true,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797951600000",
-      "start": 1797951600000,
-      "end": 1797956820000,
-      "label": "Cine en familia",
-      "ruleId": "familia",
-      "mode": "random",
-      "familyOnly": true,
-      "program": {
-        "id": "editorial-fff-familiar-oiglRqArovc",
-        "title": "El flautista de Hamelín",
-        "kind": "film",
-        "seconds": 5220,
-        "genre": "Fantasía, Musical, Familiar",
-        "tags": [
-          "cine clasico",
-          "fantasia",
-          "musical",
-          "familiar"
-        ],
-        "video": "oiglRqArovc",
-        "source": "https://www.youtube.com/watch?v=oiglRqArovc",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "the pied piper of hamelin-1957",
-        "familySafe": true,
-        "year": "1957"
-      },
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797956820000",
-      "start": 1797956820000,
-      "end": 1797958800000,
-      "label": "Cine en familia",
-      "ruleId": "familia",
-      "mode": "random",
-      "familyOnly": true,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797958800000",
-      "start": 1797958800000,
-      "end": 1797961980000,
-      "label": "Tardes de western",
-      "ruleId": "western",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-fff-western-THtBfzyad-w",
-        "title": "Jinetes del destino",
-        "kind": "film",
-        "seconds": 3180,
-        "genre": "Western",
-        "tags": [
-          "cine clasico",
-          "western"
-        ],
-        "video": "THtBfzyad-w",
-        "source": "https://www.youtube.com/watch?v=THtBfzyad-w",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "riders of destiny-1933",
-        "familySafe": false,
-        "year": "1933"
-      },
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797961980000",
-      "start": 1797961980000,
-      "end": 1797966000000,
-      "label": "Tardes de western",
-      "ruleId": "western",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797966000000",
-      "start": 1797966000000,
-      "end": 1797969240000,
-      "label": "La hora del mate",
-      "ruleId": "mate",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "doc-R5rmEyQ5mDM",
-        "title": "Los recursos de Afganistán",
-        "kind": "documentary",
-        "seconds": 3240,
-        "genre": "Documental",
-        "tags": [
-          "documental"
-        ],
-        "video": "R5rmEyQ5mDM",
-        "source": "https://www.youtube.com/watch?v=R5rmEyQ5mDM",
-        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-        "publisher": "DW Documental",
-        "familySafe": false
-      },
-      "reserves": [
-        {
-          "id": "doc-YB_rETOO20I",
-          "title": "El lujoso mundo de la belleza",
-          "kind": "documentary",
-          "seconds": 2580,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "YB_rETOO20I",
-          "source": "https://www.youtube.com/watch?v=YB_rETOO20I",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-EjFB0AOlXEg",
-          "title": "Racismo en la Iglesia: Personas afrodescendientes luchan por sus derechos",
-          "kind": "documentary",
-          "seconds": 2520,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "EjFB0AOlXEg",
-          "source": "https://www.youtube.com/watch?v=EjFB0AOlXEg",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-XJlSIs0ablU",
-          "title": "Familias con hijos con discapacidad grave luchan para obtener apoyo",
-          "kind": "documentary",
-          "seconds": 3120,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "XJlSIs0ablU",
-          "source": "https://www.youtube.com/watch?v=XJlSIs0ablU",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-WT0vovuvJaw",
-          "title": "Piamonte, tierra de placeres: entre los Alpes, las trufas y la dolce vita",
-          "kind": "documentary",
-          "seconds": 2520,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "WT0vovuvJaw",
-          "source": "https://www.youtube.com/watch?v=WT0vovuvJaw",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797969240000",
-      "start": 1797969240000,
-      "end": 1797971820000,
-      "label": "La hora del mate",
-      "ruleId": "mate",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "doc-YB_rETOO20I",
-        "title": "El lujoso mundo de la belleza",
-        "kind": "documentary",
-        "seconds": 2580,
-        "genre": "Documental",
-        "tags": [
-          "documental"
-        ],
-        "video": "YB_rETOO20I",
-        "source": "https://www.youtube.com/watch?v=YB_rETOO20I",
-        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-        "publisher": "DW Documental",
-        "familySafe": false
-      },
-      "reserves": [
-        {
-          "id": "doc-WT0vovuvJaw",
-          "title": "Piamonte, tierra de placeres: entre los Alpes, las trufas y la dolce vita",
-          "kind": "documentary",
-          "seconds": 2520,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "WT0vovuvJaw",
-          "source": "https://www.youtube.com/watch?v=WT0vovuvJaw",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-OGJkmLwyD6s",
-          "title": "Inteligencia artificial y psicoterapia",
-          "kind": "documentary",
-          "seconds": 2580,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "OGJkmLwyD6s",
-          "source": "https://www.youtube.com/watch?v=OGJkmLwyD6s",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc-BuZuETgppkc",
-          "title": "Confesiones de un lavador de dinero",
-          "kind": "documentary",
-          "seconds": 2580,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "BuZuETgppkc",
-          "source": "https://www.youtube.com/watch?v=BuZuETgppkc",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "DW Documental",
-          "familySafe": false
-        },
-        {
-          "id": "doc--pPLLh1xTmI",
-          "title": "Aviones de una Nación",
-          "kind": "documentary",
-          "seconds": 1560,
-          "genre": "Documental",
-          "tags": [
-            "documental"
-          ],
-          "video": "-pPLLh1xTmI",
-          "source": "https://www.youtube.com/watch?v=-pPLLh1xTmI",
-          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
-          "publisher": "Canal Encuentro",
-          "familySafe": false
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797971820000",
-      "start": 1797971820000,
-      "end": 1797973200000,
-      "label": "La hora del mate",
-      "ruleId": "mate",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797973200000",
-      "start": 1797973200000,
-      "end": 1797980400000,
-      "label": "Series inolvidables",
-      "ruleId": "series-pendientes",
-      "mode": "series",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797980400000",
-      "start": 1797980400000,
-      "end": 1797985500000,
-      "label": "Gran Cine Central",
-      "ruleId": "central-0-2",
-      "mode": "random",
-      "familyOnly": false,
-      "program": {
-        "id": "editorial-fff-crimen-xZmqbLsiUB0",
-        "title": "Las Vegas gángsters",
-        "kind": "film",
-        "seconds": 5100,
-        "genre": "Acción, Comedia, Crimen",
-        "tags": [
-          "cine clasico",
-          "accion",
-          "comedia",
-          "crimen"
-        ],
-        "video": "xZmqbLsiUB0",
-        "source": "https://www.youtube.com/watch?v=xZmqbLsiUB0",
-        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-        "workId": "las vegas gángsters-1982",
-        "familySafe": false,
-        "year": "1982"
-      },
-      "reserves": [
-        {
-          "id": "editorial-fff-los-riesgos-de-enamorarse-1951",
-          "title": "Los riesgos de enamorarse",
-          "kind": "film",
-          "seconds": 4800,
-          "genre": "Comedia, Romance",
-          "tags": [
-            "cine clasico",
-            "comedia",
-            "romance"
-          ],
-          "video": "vDuxKwoyX10",
-          "source": "https://www.youtube.com/watch?v=vDuxKwoyX10",
-          "license": "Distribución declarada por FFF Colección: Shoreline Entertainment, publicada bajo licencia.",
-          "workId": "the lady says no-1951",
-          "familySafe": false,
-          "year": "1951"
-        },
-        {
-          "id": "editorial-fff-comedia-Tp3KC58fdR8",
-          "title": "El profesor",
-          "kind": "film",
-          "seconds": 4860,
-          "genre": "Comedia",
-          "tags": [
-            "cine clasico",
-            "comedia"
-          ],
-          "video": "Tp3KC58fdR8",
-          "source": "https://www.youtube.com/watch?v=Tp3KC58fdR8",
-          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
-          "workId": "speak easily-1932",
-          "familySafe": false,
-          "year": "1932"
-        }
-      ]
-    },
-    {
-      "id": "cinemate-central:1797985500000",
-      "start": 1797985500000,
-      "end": 1797987600000,
-      "label": "Gran Cine Central",
-      "ruleId": "central-0-2",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
-    {
-      "id": "cinemate-central:1797987600000",
-      "start": 1797987600000,
-      "end": 1797994800000,
-      "label": "Cine de culto",
-      "ruleId": "noche-2",
-      "mode": "random",
-      "familyOnly": false,
-      "program": null,
-      "reserves": []
-    },
     {
       "id": "cinemate-central:1797994800000",
       "start": 1797994800000,
@@ -14096,6 +13102,810 @@
       "end": 1799118000000,
       "label": "Cine negro",
       "ruleId": "noche-1",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799118000000",
+      "start": 1799118000000,
+      "end": 1799124000000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-fff-terror-ezWKgaQ4hnM",
+        "title": "La casa roja",
+        "kind": "film",
+        "seconds": 6000,
+        "genre": "Suspenso, Misterio, Cine negro",
+        "tags": [
+          "cine clasico",
+          "suspenso",
+          "misterio",
+          "cine negro"
+        ],
+        "video": "ezWKgaQ4hnM",
+        "source": "https://www.youtube.com/watch?v=ezWKgaQ4hnM",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "the red house-1947",
+        "familySafe": false,
+        "year": "1947"
+      },
+      "reserves": [
+        {
+          "id": "editorial-fff-western-3BmUihH7Mm8",
+          "title": "Kid Wichita: la sangre llama",
+          "kind": "film",
+          "seconds": 4980,
+          "genre": "Western",
+          "tags": [
+            "western"
+          ],
+          "video": "3BmUihH7Mm8",
+          "source": "https://www.youtube.com/watch?v=3BmUihH7Mm8",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "kid wichita: la sangre llama-",
+          "familySafe": false
+        },
+        {
+          "id": "editorial-filmisnow-no-soy-lorena",
+          "title": "No soy Lorena",
+          "kind": "film",
+          "seconds": 5040,
+          "genre": "Suspenso, Drama",
+          "tags": [
+            "suspenso",
+            "drama"
+          ],
+          "video": "v0fM1lfwuZc",
+          "source": "https://www.youtube.com/watch?v=v0fM1lfwuZc",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "i am not lorena-2014",
+          "familySafe": false,
+          "year": "2014"
+        },
+        {
+          "id": "editorial-fff-crimen-tmt78LUkius",
+          "title": "Sherlock Holmes: vestida para matar",
+          "kind": "film",
+          "seconds": 4320,
+          "genre": "Misterio, Crimen",
+          "tags": [
+            "cine clasico",
+            "misterio",
+            "crimen"
+          ],
+          "video": "tmt78LUkius",
+          "source": "https://www.youtube.com/watch?v=tmt78LUkius",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "dressed to kill-1946",
+          "familySafe": false,
+          "year": "1946"
+        },
+        {
+          "id": "editorial-filmisnow-tan-solo-otro-sueno",
+          "title": "Tan solo otro sueño",
+          "kind": "film",
+          "seconds": 5520,
+          "genre": "Suspenso",
+          "tags": [
+            "suspenso"
+          ],
+          "video": "pUHrW1mdw4g",
+          "source": "https://www.youtube.com/watch?v=pUHrW1mdw4g",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "just another dream-2021",
+          "familySafe": false,
+          "year": "2021"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1799124000000",
+      "start": 1799124000000,
+      "end": 1799129760000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-filmisnow-fuera-del-menu",
+        "title": "Fuera del menú",
+        "kind": "film",
+        "seconds": 5760,
+        "genre": "Comedia, Romance",
+        "tags": [
+          "comedia",
+          "romance"
+        ],
+        "video": "zN16dIlWUSA",
+        "source": "https://www.youtube.com/watch?v=zN16dIlWUSA",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "off the menu-2018",
+        "familySafe": false,
+        "year": "2018"
+      },
+      "reserves": [
+        {
+          "id": "editorial-fff-terror-ZAPtsjD0Ar4",
+          "title": "Hasta la extinción",
+          "kind": "film",
+          "seconds": 5640,
+          "genre": "Ciencia ficción, Acción",
+          "tags": [
+            "ciencia ficcion",
+            "accion"
+          ],
+          "video": "ZAPtsjD0Ar4",
+          "source": "https://www.youtube.com/watch?v=ZAPtsjD0Ar4",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "hasta la extinción-",
+          "familySafe": false
+        },
+        {
+          "id": "editorial-fff-crimen-Z-KHVDaZmfY",
+          "title": "Sentencia de muerte",
+          "kind": "film",
+          "seconds": 4920,
+          "genre": "Crimen, Suspenso",
+          "tags": [
+            "cine clasico",
+            "crimen",
+            "suspenso"
+          ],
+          "video": "Z-KHVDaZmfY",
+          "source": "https://www.youtube.com/watch?v=Z-KHVDaZmfY",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "sentencia de muerte-1969",
+          "familySafe": false,
+          "year": "1969"
+        },
+        {
+          "id": "editorial-filmisnow-la-noche-del-raton",
+          "title": "La noche del ratón",
+          "kind": "film",
+          "seconds": 5040,
+          "genre": "Suspenso, Terror",
+          "tags": [
+            "suspenso",
+            "terror"
+          ],
+          "video": "uhOyrD9YPcU",
+          "source": "https://www.youtube.com/watch?v=uhOyrD9YPcU",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "night of the rat-2015",
+          "familySafe": false,
+          "year": "2015"
+        },
+        {
+          "id": "editorial-fff-algun-dia-volveras-a-serme-fiel-1939",
+          "title": "Algún día volverás a serme fiel",
+          "kind": "film",
+          "seconds": 5340,
+          "genre": "Romance",
+          "tags": [
+            "cine clasico",
+            "romance"
+          ],
+          "video": "DfX7vQapIA8",
+          "source": "https://www.youtube.com/watch?v=DfX7vQapIA8",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "algún día volverás a serme fiel-1939",
+          "familySafe": false,
+          "year": "1939"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1799129760000",
+      "start": 1799129760000,
+      "end": 1799135280000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-filmisnow-tan-solo-otro-sueno",
+        "title": "Tan solo otro sueño",
+        "kind": "film",
+        "seconds": 5520,
+        "genre": "Suspenso",
+        "tags": [
+          "suspenso"
+        ],
+        "video": "pUHrW1mdw4g",
+        "source": "https://www.youtube.com/watch?v=pUHrW1mdw4g",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "just another dream-2021",
+        "familySafe": false,
+        "year": "2021"
+      },
+      "reserves": [
+        {
+          "id": "editorial-filmisnow-masacre-familia-manson",
+          "title": "La masacre de la familia Manson",
+          "kind": "film",
+          "seconds": 4860,
+          "genre": "Terror, Suspenso",
+          "tags": [
+            "terror",
+            "suspenso"
+          ],
+          "video": "RBRh4rtaB9I",
+          "source": "https://www.youtube.com/watch?v=RBRh4rtaB9I",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "la masacre de la familia manson-",
+          "familySafe": false
+        },
+        {
+          "id": "editorial-fff-crimen-vi8rTRiHgmg",
+          "title": "La policía llama a la puerta",
+          "kind": "film",
+          "seconds": 5220,
+          "genre": "Crimen, Cine negro",
+          "tags": [
+            "cine clasico",
+            "crimen",
+            "cine negro"
+          ],
+          "video": "vi8rTRiHgmg",
+          "source": "https://www.youtube.com/watch?v=vi8rTRiHgmg",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "la policía llama a la puerta-1955",
+          "familySafe": false,
+          "year": "1955"
+        },
+        {
+          "id": "editorial-fff-crimen-OLncX7lhPV8",
+          "title": "Mr. Wong: el detective de Chinatown",
+          "kind": "film",
+          "seconds": 3660,
+          "genre": "Misterio, Crimen",
+          "tags": [
+            "cine clasico",
+            "misterio",
+            "crimen"
+          ],
+          "video": "OLncX7lhPV8",
+          "source": "https://www.youtube.com/watch?v=OLncX7lhPV8",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "mr. wong: el detective de chinatown-1940",
+          "familySafe": false,
+          "year": "1940"
+        },
+        {
+          "id": "editorial-fff-western-s_aWwUFLhLI",
+          "title": "La dama de Dodge City",
+          "kind": "film",
+          "seconds": 5220,
+          "genre": "Western, Romance",
+          "tags": [
+            "cine clasico",
+            "western",
+            "romance"
+          ],
+          "video": "s_aWwUFLhLI",
+          "source": "https://www.youtube.com/watch?v=s_aWwUFLhLI",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "the woman of the town-1943",
+          "familySafe": false,
+          "year": "1943"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1799135280000",
+      "start": 1799135280000,
+      "end": 1799138940000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-fff-crimen-OLncX7lhPV8",
+        "title": "Mr. Wong: el detective de Chinatown",
+        "kind": "film",
+        "seconds": 3660,
+        "genre": "Misterio, Crimen",
+        "tags": [
+          "cine clasico",
+          "misterio",
+          "crimen"
+        ],
+        "video": "OLncX7lhPV8",
+        "source": "https://www.youtube.com/watch?v=OLncX7lhPV8",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "mr. wong: el detective de chinatown-1940",
+        "familySafe": false,
+        "year": "1940"
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799138940000",
+      "start": 1799138940000,
+      "end": 1799139600000,
+      "label": "Trasnoche Central",
+      "ruleId": "trasnoche",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799139600000",
+      "start": 1799139600000,
+      "end": 1799143500000,
+      "label": "Despertar musical",
+      "ruleId": "musica",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "music-dNz4os3FkeM",
+        "title": "Camilo Sesto — Viña del Mar (2004)",
+        "kind": "music",
+        "seconds": 3900,
+        "genre": "Música, Conciertos y recitales",
+        "tags": [
+          "musica",
+          "conciertos y recitales"
+        ],
+        "video": "dNz4os3FkeM",
+        "source": "https://www.youtube.com/watch?v=dNz4os3FkeM",
+        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+        "publisher": "Camilo Sesto · Festival de Viña del Mar",
+        "year": "2004"
+      },
+      "reserves": [
+        {
+          "id": "music-0RCERENGoJc",
+          "title": "Sandro — Viña del Mar (1975)",
+          "kind": "music",
+          "seconds": 2520,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "0RCERENGoJc",
+          "source": "https://www.youtube.com/watch?v=0RCERENGoJc",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Sandro · Festival de Viña del Mar",
+          "year": "1975"
+        },
+        {
+          "id": "music-NgW5ZvDWHEQ",
+          "title": "Ricardo Arjona — Viña del Mar (2004)",
+          "kind": "music",
+          "seconds": 2820,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "NgW5ZvDWHEQ",
+          "source": "https://www.youtube.com/watch?v=NgW5ZvDWHEQ",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Ricardo Arjona · Festival de Viña del Mar",
+          "year": "2004"
+        },
+        {
+          "id": "music-tYJHD3Gynh4",
+          "title": "Enrique Iglesias — Viña del Mar (2000)",
+          "kind": "music",
+          "seconds": 2760,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "tYJHD3Gynh4",
+          "source": "https://www.youtube.com/watch?v=tYJHD3Gynh4",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Enrique Iglesias · Festival de Viña del Mar",
+          "year": "2000"
+        },
+        {
+          "id": "music-fiPheYin3UU",
+          "title": "Myriam Hernández — Viña del Mar (2002)",
+          "kind": "music",
+          "seconds": 2580,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "fiPheYin3UU",
+          "source": "https://www.youtube.com/watch?v=fiPheYin3UU",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Myriam Hernández · Festival de Viña del Mar",
+          "year": "2002"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1799143500000",
+      "start": 1799143500000,
+      "end": 1799146020000,
+      "label": "Despertar musical",
+      "ruleId": "musica",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "music-0RCERENGoJc",
+        "title": "Sandro — Viña del Mar (1975)",
+        "kind": "music",
+        "seconds": 2520,
+        "genre": "Música, Conciertos y recitales",
+        "tags": [
+          "musica",
+          "conciertos y recitales"
+        ],
+        "video": "0RCERENGoJc",
+        "source": "https://www.youtube.com/watch?v=0RCERENGoJc",
+        "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+        "publisher": "Sandro · Festival de Viña del Mar",
+        "year": "1975"
+      },
+      "reserves": [
+        {
+          "id": "music-qNfDg_LzHoE",
+          "title": "Ráfaga — Viña del Mar (2012)",
+          "kind": "music",
+          "seconds": 1920,
+          "genre": "Música, Conciertos y recitales",
+          "tags": [
+            "musica",
+            "conciertos y recitales"
+          ],
+          "video": "qNfDg_LzHoE",
+          "source": "https://www.youtube.com/watch?v=qNfDg_LzHoE",
+          "license": "Reproducción integrada del video publicado; disponibilidad y derechos sujetos al editor.",
+          "publisher": "Ráfaga · Festival de Viña del Mar",
+          "year": "2012"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1799146020000",
+      "start": 1799146020000,
+      "end": 1799146800000,
+      "label": "Despertar musical",
+      "ruleId": "musica",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799146800000",
+      "start": 1799146800000,
+      "end": 1799153580000,
+      "label": "Mañanas infantiles",
+      "ruleId": "infantil",
+      "mode": "random",
+      "familyOnly": true,
+      "program": {
+        "id": "editorial-fff-familiar-BrlwR34i7jU",
+        "title": "Vivir con papá",
+        "kind": "film",
+        "seconds": 6780,
+        "genre": "Comedia, Familiar",
+        "tags": [
+          "cine clasico",
+          "comedia",
+          "familiar"
+        ],
+        "video": "BrlwR34i7jU",
+        "source": "https://www.youtube.com/watch?v=BrlwR34i7jU",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "life with father-1947",
+        "familySafe": true,
+        "year": "1947"
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799153580000",
+      "start": 1799153580000,
+      "end": 1799153730000,
+      "label": "Mañanas infantiles",
+      "ruleId": "infantil",
+      "mode": "random",
+      "familyOnly": true,
+      "program": {
+        "id": "kids-llamigos",
+        "title": "Caminandes: Llamigos · Blender",
+        "kind": "short",
+        "seconds": 150,
+        "genre": "Infantil",
+        "tags": [
+          "infantil",
+          "animacion"
+        ],
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+        "license": "CC BY 3.0 — Blender; https://creativecommons.org/licenses/by/3.0/",
+        "familySafe": true
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799153730000",
+      "start": 1799153730000,
+      "end": 1799154000000,
+      "label": "Mañanas infantiles",
+      "ruleId": "infantil",
+      "mode": "random",
+      "familyOnly": true,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799154000000",
+      "start": 1799154000000,
+      "end": 1799161200000,
+      "label": "Series animadas y aventuras",
+      "ruleId": "animadas",
+      "mode": "series",
+      "familyOnly": true,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799161200000",
+      "start": 1799161200000,
+      "end": 1799165280000,
+      "label": "Cine en familia",
+      "ruleId": "familia",
+      "mode": "random",
+      "familyOnly": true,
+      "program": {
+        "id": "editorial-fff-familiar-WROp1g_MSzQ",
+        "title": "Lassie: corazón de oro",
+        "kind": "film",
+        "seconds": 4080,
+        "genre": "Aventuras, Familiar",
+        "tags": [
+          "aventuras",
+          "familiar"
+        ],
+        "video": "WROp1g_MSzQ",
+        "source": "https://www.youtube.com/watch?v=WROp1g_MSzQ",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "lassie: corazón de oro-",
+        "familySafe": true
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799165280000",
+      "start": 1799165280000,
+      "end": 1799168400000,
+      "label": "Cine en familia",
+      "ruleId": "familia",
+      "mode": "random",
+      "familyOnly": true,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799168400000",
+      "start": 1799168400000,
+      "end": 1799173380000,
+      "label": "Tardes de western",
+      "ruleId": "western",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-fff-western-3BmUihH7Mm8",
+        "title": "Kid Wichita: la sangre llama",
+        "kind": "film",
+        "seconds": 4980,
+        "genre": "Western",
+        "tags": [
+          "western"
+        ],
+        "video": "3BmUihH7Mm8",
+        "source": "https://www.youtube.com/watch?v=3BmUihH7Mm8",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "kid wichita: la sangre llama-",
+        "familySafe": false
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799173380000",
+      "start": 1799173380000,
+      "end": 1799175600000,
+      "label": "Tardes de western",
+      "ruleId": "western",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799175600000",
+      "start": 1799175600000,
+      "end": 1799178120000,
+      "label": "La hora del mate",
+      "ruleId": "mate",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "doc-MzGu7JauM70",
+        "title": "Entre el Capitolio y Black Broadway",
+        "kind": "documentary",
+        "seconds": 2520,
+        "genre": "Documental",
+        "tags": [
+          "documental"
+        ],
+        "video": "MzGu7JauM70",
+        "source": "https://www.youtube.com/watch?v=MzGu7JauM70",
+        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+        "publisher": "DW Documental",
+        "familySafe": false
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799178120000",
+      "start": 1799178120000,
+      "end": 1799180700000,
+      "label": "La hora del mate",
+      "ruleId": "mate",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "doc-xnlg0l5daQ8",
+        "title": "Mansiones y fortunas: la vida de los súper ricos",
+        "kind": "documentary",
+        "seconds": 2580,
+        "genre": "Documental",
+        "tags": [
+          "documental"
+        ],
+        "video": "xnlg0l5daQ8",
+        "source": "https://www.youtube.com/watch?v=xnlg0l5daQ8",
+        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+        "publisher": "DW Documental",
+        "familySafe": false
+      },
+      "reserves": [
+        {
+          "id": "doc-4VyCbM089jg",
+          "title": "Mi cuerpo. Mi embarazo. Entre la preocupación y la ilusión",
+          "kind": "documentary",
+          "seconds": 2580,
+          "genre": "Documental",
+          "tags": [
+            "documental"
+          ],
+          "video": "4VyCbM089jg",
+          "source": "https://www.youtube.com/watch?v=4VyCbM089jg",
+          "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+          "publisher": "DW Documental",
+          "familySafe": false
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1799180700000",
+      "start": 1799180700000,
+      "end": 1799182380000,
+      "label": "La hora del mate",
+      "ruleId": "mate",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "doc-ioB0UUQkO50",
+        "title": "A Noruega en camión eléctrico",
+        "kind": "documentary",
+        "seconds": 1680,
+        "genre": "Documental",
+        "tags": [
+          "documental"
+        ],
+        "video": "ioB0UUQkO50",
+        "source": "https://www.youtube.com/watch?v=ioB0UUQkO50",
+        "license": "Integración del reproductor del editor oficial; verificar condiciones de uso.",
+        "publisher": "DW Documental",
+        "familySafe": false
+      },
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799182380000",
+      "start": 1799182380000,
+      "end": 1799182800000,
+      "label": "La hora del mate",
+      "ruleId": "mate",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799182800000",
+      "start": 1799182800000,
+      "end": 1799190000000,
+      "label": "Series inolvidables",
+      "ruleId": "series-pendientes",
+      "mode": "series",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799190000000",
+      "start": 1799190000000,
+      "end": 1799195220000,
+      "label": "Gran Cine Central",
+      "ruleId": "central-0-2",
+      "mode": "random",
+      "familyOnly": false,
+      "program": {
+        "id": "editorial-fff-comedia-d1DSgMeZwOg",
+        "title": "La señal del amor",
+        "kind": "film",
+        "seconds": 5220,
+        "genre": "Comedia, Musical, Romance",
+        "tags": [
+          "cine clasico",
+          "comedia",
+          "musical",
+          "romance"
+        ],
+        "video": "d1DSgMeZwOg",
+        "source": "https://www.youtube.com/watch?v=d1DSgMeZwOg",
+        "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+        "workId": "la señal del amor-1941",
+        "familySafe": false,
+        "year": "1941"
+      },
+      "reserves": [
+        {
+          "id": "editorial-fff-comedia-oeuDWRt7APo",
+          "title": "Huelga de espectros",
+          "kind": "film",
+          "seconds": 3900,
+          "genre": "Comedia, Misterio",
+          "tags": [
+            "cine clasico",
+            "comedia",
+            "misterio"
+          ],
+          "video": "oeuDWRt7APo",
+          "source": "https://www.youtube.com/watch?v=oeuDWRt7APo",
+          "license": "Reproductor integrado de la colección editorial del distribuidor; autorización de emisión comercial no verificada.",
+          "workId": "ghosts on the loose-1943",
+          "familySafe": false,
+          "year": "1943"
+        }
+      ]
+    },
+    {
+      "id": "cinemate-central:1799195220000",
+      "start": 1799195220000,
+      "end": 1799197200000,
+      "label": "Gran Cine Central",
+      "ruleId": "central-0-2",
+      "mode": "random",
+      "familyOnly": false,
+      "program": null,
+      "reserves": []
+    },
+    {
+      "id": "cinemate-central:1799197200000",
+      "start": 1799197200000,
+      "end": 1799204400000,
+      "label": "Cine de culto",
+      "ruleId": "noche-2",
       "mode": "random",
       "familyOnly": false,
       "program": null,
