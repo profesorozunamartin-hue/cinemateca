@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T21:30:11.199856+00:00",
+  "checkedAt": "2026-12-23T01:47:12.518868+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -82,8 +82,8 @@
     {
       "id": "nmas",
       "name": "N+ FORO",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCUsm-fannqOY02PNN67C0KA: The channel is not currently live"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "ntn24",
@@ -148,14 +148,14 @@
     {
       "id": "hiox-telefe",
       "name": "Telefe",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-eltrece",
       "name": "eltrece",
       "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "detail": "ERROR: [youtube:tab] UC0DM_mHV2u6dj8ig51GkQwg: The channel is not currently live"
     },
     {
       "id": "hiox-america",
@@ -196,8 +196,8 @@
     {
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
     },
     {
       "id": "hiox-senado",
@@ -209,7 +209,7 @@
       "id": "hiox-infobae",
       "name": "Infobae",
       "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "detail": "ERROR: [youtube:tab] UCvsU0EGXN7Su7MfNqcTGNHg: The channel is not currently live"
     },
     {
       "id": "hiox-canale",
@@ -280,8 +280,8 @@
     {
       "id": "hiox-destape",
       "name": "El Destape",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC5wAqJ9NF0fpGH9dVf3h6HA: The channel is not currently live"
     },
     {
       "id": "hiox-neura",
@@ -311,19 +311,19 @@
       "id": "hiox-gelatina",
       "name": "Gelatina",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCWSfXECGo1qK_H7SXRaUSMg: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-vorterix",
       "name": "Vorterix",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCvCTWHCbBC0b9UIeLeNs8ug: The channel is not currently live"
     },
     {
       "id": "hiox-urbana",
       "name": "Urbana Play",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-futurock",
@@ -346,8 +346,8 @@
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-somos",
