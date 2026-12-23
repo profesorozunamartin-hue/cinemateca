@@ -36,7 +36,7 @@ export async function onRequestGet({request,waitUntil}){
  const results=await Promise.all([
   inspect('https://www.youtube.com/channel/'+channel+'/live'),
   inspect('https://www.youtube.com/@SomosGelatina/live'),
-  inspect('https://www.youtube.com/watch?v=Kz-ADWJH9ek')
+  inspect('https://www.youtube.com/watch?v=lRtb_E_ve3k')
  ]);
  const result=results.find(x=>x.status==='live')||results.find(x=>x.status==='embedding_disabled')||
   (results.slice(0,2).every(x=>x.status==='offline')?{status:'offline'}:{status:'unknown'});
