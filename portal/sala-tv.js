@@ -258,8 +258,12 @@ async function api(action,data={},controller=new AbortController()){
 }
 function data(key){
  if(cache[key])return cache[key];
- const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);
- const task=fetch('/api/sala?v=17&seccion='+key+(key==='tv'?'&external=1':''),{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
+ // Reuse the head request exactly once; no duplicate download on TV WebView.
+ const early=key==='peliculas'&&window.cmTVHomeFeed;
+ if(early)delete window.cmTVHomeFeed;
+ const abort=early?null:new AbortController(),timer=early?null:setTimeout(()=>abort.abort(),20000);
+ const feed=early||fetch('/api/sala?v=17&seccion='+key+(key==='tv'?'&external=1':''),{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()});
+ const task=feed.then(list=>{
   if(!list.length)throw Error();
   return list.map((m,i)=>{
    m.section=key;m.number=i+1;
@@ -458,6 +462,8 @@ function title(m){
   if(!hero&&m.section==='tv')photo.replaceChildren();
   const token=++photoToken;
   const img=new Image();
+  const firstHero=hero&&!photo.lastElementChild;
+  if(firstHero)img.fetchPriority='high';
   img.alt='';img.referrerPolicy='no-referrer';
   const missing=()=>{if(token===photoToken){photo.replaceChildren();fallback(photo,m)}};
   img.onerror=()=>{
@@ -470,7 +476,7 @@ function title(m){
    const prior=photo.lastElementChild;
    photo.style.backgroundImage='none';
    photo.replaceChildren(img);
-   if(img.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   if(!firstHero&&img.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     if(prior&&hero&&!img.className){photo.prepend(prior);setTimeout(()=>prior.remove(),1200)}
     img.animate([{opacity:0},{opacity:1}],{duration:hero?1200:220});
    }
@@ -479,7 +485,7 @@ function title(m){
   if(m.wide||m.poster)img.src=(m.wide||m.poster).replace(/\/original\//,'/w1280/');
   else missing();
   const next=hero&&slides[(slide+1)%slides.length];
-  if(next?.wide){const preload=new Image();preload.src=next.wide.replace(/\/original\//,'/w1280/')}
+  if(next?.wide){const preload=new Image();preload.fetchPriority='low';preload.src=next.wide.replace(/\/original\//,'/w1280/')}
  }
  const resume=current()==='resume'&&watching().get(identity(m));
  play.textContent=m.children?'Ver selección':m.section==='tv'?'▶　Ver en vivo':resume?'▶　Continuar '+(m.section==='series'?'E'+(resume.episode+1):Math.floor(resume.time/60)+':'+String(resume.time%60).padStart(2,'0')):'▶　Reproducir';
@@ -608,7 +614,9 @@ async function load(n,saved,startup=false){
   homeOrder=slides.map(m=>m.id);
   apply(true);wall.style.pointerEvents='';
  }
- const waiting=preview?null:setTimeout(()=>{if(token===epoch)$('group').textContent='Cargando '+sections[n][1]+'…'},350);
+ const openingHome=startup&&!n;
+ if(openingHome&&!preview)$('group').textContent='Cargando '+sections[n][1]+'…';
+ const waiting=preview||openingHome?null:setTimeout(()=>{if(token===epoch)$('group').textContent='Cargando '+sections[n][1]+'…'},350);
 
  try{
   const key=current(),items=personal()||key==='explore'?await loadShelf(key):await data(n?key:'peliculas');
@@ -624,10 +632,11 @@ async function load(n,saved,startup=false){
    if(index<0)break;
    folders.push({rows,pos:index,name});rows=rows[index].children
   }
-  if(!n){carousel(saved);cacheHome(rows,slides)}
+  if(!n)carousel(saved);
 
   const restored=saved?.selectedId?rows.findIndex(m=>m.id===saved.selectedId):-1;
   apply(!rail.contains(document.activeElement)&&finder.hidden&&shade.hidden,restored>=0?restored:saved?saved.pos:0);
+  if(!n)cacheHome(rows,slides);
   if(wall.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
    wall.motion=wall.animate([{opacity:.65},{opacity:1}],{duration:150});
   columns=new Map(saved?.columns||[]);

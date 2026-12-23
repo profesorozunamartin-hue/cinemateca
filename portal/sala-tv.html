@@ -4,25 +4,28 @@
 <meta charset="utf-8"><meta name="viewport" content="width=1280">
 <title>CineMATE TV</title>
 <script>
-// Only a fresh home visit needs the movie feed before the UI script is ready.
+// Start the public home feed while the TV shell and styles are downloading.
 try {
  if (!sessionStorage.getItem('sala-v6')) {
-  const link=document.createElement('link');
-  link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';
-  link.href='/api/sala?v=17&seccion=peliculas';
-  document.head.append(link);
+  const abort=new AbortController();
+  const timer=setTimeout(()=>abort.abort(),20000);
+  const feed=fetch('/api/sala?v=17&seccion=peliculas',{signal:abort.signal})
+   .then(r=>{if(!r.ok)throw Error();return r.json()})
+   .finally(()=>clearTimeout(timer));
+  feed.catch(()=>{}); // The UI handles failures when it consumes the same request.
+  window.cmTVHomeFeed=feed;
  }
 } catch {}
 </script>
 <link rel="stylesheet" href="/sala-tv.css?v=19">
-<script defer src="/sala-tv.js?v=home-fast-1"></script>
+<script defer src="/sala-tv.js?v=home-fast-2"></script>
 <link rel="stylesheet" href="/missing-art.css?v=1">
 </head>
 <body>
 <header><strong><img src="/mate-transparent-icon.webp" alt="">Cine<b>MATE</b></strong><button id="search" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>Buscar</button><span id="account"></span><button id="logout" hidden>Cerrar sesión</button><time id="clock"></time></header>
 <main>
 <section id="top"><div id="livePreview"><span id="liveStatus" role="status"></span></div><div id="photo"></div><div id="copy"><small id="label"></small><h1 id="name"></h1><p id="meta"></p><p id="story"></p><button id="play" hidden>▶　Reproducir</button><button id="saveTV" hidden>+ Mi lista</button><span id="dots"></span></div></section>
-<div id="bar"><h2 id="group">Destacados</h2><span id="counter"></span></div>
+<div id="bar"><h2 id="group">Cargando Destacados…</h2><span id="counter"></span></div>
 <div id="wall"></div>
 <section id="finder" hidden aria-label="Búsqueda">
  <div id="letters" aria-label="Teclado"></div>
