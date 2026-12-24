@@ -1,7 +1,7 @@
-import {upstream} from '../_account-service.js';
+import {accountUpstream,upstream} from '../_account-service.js';
 import {accountRequest} from '../_subscriptions.js';
 import {isDistributor,distributorCredential} from '../_distributor.js';
-import {previewAccount,entryEnabled,clearCookie,SHARED,GRANT} from '../_entry.js';
+import {tvGrant,previewAccount,entryEnabled,clearCookie,SHARED,GRANT} from '../_entry.js';
 const ACTIONS=new Set(['health','salt','register','verify','login','recover','reset','report','me','logout','library','save','select','adminList','adminCreate','adminReport','adminState','adminReset']);
 const COOKIE='__Host-cinemate_session';
 const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
@@ -38,14 +38,21 @@ export async function onRequestPost({request,env}){
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.CINEMATE_ACCOUNTS_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
  const client=hex(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(request.headers.get('CF-Connecting-IP')||'unknown'))));
  const fresh=hex(crypto.getRandomValues(new Uint8Array(32)));
- const body={...input,client,fresh,secret:env.CINEMATE_ACCOUNTS_SECRET,session};
+ const tvProfile=input.profileOnly===true&&input.action==='me';
+ const body={...input,profileOnly:tvProfile,client,fresh,secret:env.CINEMATE_ACCOUNTS_SECRET,session};
  let result;
- try{result=await accountRequest(env,body,payload=>upstream(endpoint,payload),{requireSubscription:entryEnabled(env,request.url)})}
+ try{result=await accountRequest(env,body,payload=>accountUpstream(env,endpoint,payload,request),{requireSubscription:entryEnabled(env,request.url)})}
  catch(e){return respond({ok:false,error:e.status?e.message:'No se pudo verificar la cuenta. Volvé a intentar.'},e.status||503)}let cookie='';
  if(result.ok&&['login','register'].includes(input.action)&&result.session===fresh)cookie=COOKIE+'='+fresh+'; Path=/; Secure; HttpOnly; SameSite=Lax'+(input.remember===false?'':'; Max-Age=2592000');
  if(input.action==='logout'&&result.ok)cookie=COOKIE+'=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0';
  delete result.key;delete result.session;
  const cookies=cookie?[cookie]:[];if(entryEnabled(env,request.url)&&cookie&&['login','logout'].includes(input.action))cookies.push(clearCookie(SHARED),clearCookie(GRANT));
+ if(tvProfile&&result.ok&&result.user?.id&&entryEnabled(env,request.url)){
+  try{
+   const grant=await tvGrant(env,request,result.user.id,session);
+   if(grant)cookies.push(grant);
+  }catch(e){return respond({ok:false,error:e.status?e.message:'No se pudo verificar la cuenta.'},e.status||503)}
+ }
  return respond(result,result.ok?200:400,cookies);
  }catch{return respond({ok:false,error:'No se pudo conectar con el servicio de cuentas.'},502)}
 }

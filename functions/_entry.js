@@ -1,5 +1,5 @@
 /* Entry is active on preview hosts; production requires explicit deployment configuration. */
-import {upstream} from './_account-service.js';
+import {accountUpstream} from './_account-service.js';
 import {accountRequest,entryGrantState} from './_subscriptions.js';
 const encoder=new TextEncoder(),decoder=new TextDecoder(),day=86400000;
 export const REAL='__Host-cinemate_session',SHARED='__Host-cm_preview_shared',GRANT='__Host-cm_preview_grant';
@@ -39,6 +39,14 @@ export async function sharedSession(env,request){
  const p=await read(env,request,SHARED,'shared');
  return p&&/^[a-f0-9]{64}$/.test(p.id||'')?p:null;
 }
+// Issue the same short-lived page grant after a successful TV account check.
+export async function tvGrant(env,request,userId,session){
+ if(!validSecret(env,request.url))return;
+ const state=await entryGrantState(env,userId,session);
+ const fingerprint=await hash(session);
+ const token=await sign(env,request,{kind:'account',fingerprint,userId,subscriptionId:state.id,generation:state.generation,exp:Date.now()+2*60000});
+ return setCookie(GRANT,token,120);
+}
 export async function authenticateEntry(env,request){
  if(await sharedSession(env,request))return {ok:true};
  const session=cookie(request,REAL);
@@ -52,13 +60,11 @@ export async function authenticateEntry(env,request){
   const endpoint=new URL(env.CINEMATE_ACCOUNTS_URL);
   if(endpoint.origin!=='https://script.google.com'||!/^\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(endpoint.pathname))return {ok:false};
   const client=hex(new Uint8Array(await crypto.subtle.sign('HMAC',await hmacKey(env,request.url),encoder.encode(request.headers.get('CF-Connecting-IP')||'unknown'))));
-  const b={action:'me',client,secret:env.CINEMATE_ACCOUNTS_SECRET,session};
-  const result=await accountRequest(env,b,payload=>upstream(endpoint,payload),{requireSubscription:true});
+  const b={action:'me',profileOnly:true,client,secret:env.CINEMATE_ACCOUNTS_SECRET,session};
+  const result=await accountRequest(env,b,payload=>accountUpstream(env,endpoint,payload,request),{requireSubscription:true});
   if(!result?.ok||!result.user)return {ok:false};
-  const state=await entryGrantState(env,result.user.id,session);
-  const token=await sign(env,request,{kind:'account',fingerprint,userId:result.user.id,subscriptionId:state.id,generation:state.generation,exp:Date.now()+2*60000});
-  return {ok:true,cookie:setCookie(GRANT,token,120)};
- }catch{return {ok:false}}
+  return {ok:true,cookie:await tvGrant(env,request,result.user.id,session)};
+ }catch(e){return e.status===503?{ok:false,busy:true}:{ok:false}}
 }
 const failure=(message,status)=>({data:{ok:false,error:message},status});
 const success=(data={},cookies=[])=>({data:{ok:true,...data},status:200,cookies});

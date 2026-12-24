@@ -37,6 +37,10 @@ export async function onRequest(context){
  if(path==='/descargas/cinemate-tv.apk'||path==='/r3.apk')return next();
  if(/^\/api\/(?:accounts|admin|poster|backdrop)(?:\/|$)/.test(path)||/^\/(?:admin|ingreso)(?:\.html|\/|$)/.test(path)||path==='/creditos.html'||path==='/creditos')return next();
  const gate=gated?await authenticateEntry(env,request):{ok:true};
+ if(gate.busy){
+  const headers={'Cache-Control':'no-store','Retry-After':'5','Content-Type':'text/plain; charset=utf-8'};
+  return new Response('El servicio está ocupado. Volvé a intentar en unos segundos.',{status:503,headers});
+ }
  if(!gate.ok){
   if(request.method==='GET'&&/^\/pelicula\/[^/]+$/.test(path)&&SHARE_BOT.test(request.headers.get('User-Agent')||''))return movieSharePreview(context,url);
   if(path.startsWith('/api/')||/\.(?:json|js)$/i.test(path))return new Response(JSON.stringify({ok:false,error:'Ingresá a CineMATE.'}),{status:401,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
@@ -51,7 +55,7 @@ export async function onRequest(context){
  }else response=await next();
  if(path.startsWith('/canal/')&&(tv||url.searchParams.get('cmPreview')==='1'||url.searchParams.get('cmSala')==='1')&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
   response=new HTMLRewriter().on('script[src^="/tv.js?"]',{element(script){
-   script.setAttribute('src','/tv.js?v=19-live')
+   script.setAttribute('src','/tv.js?v=20-poll')
   }}).transform(response)
  }
  if(tv&&url.searchParams.get('cmSala')==='1'&&/^\/(?:pelicula\/|canal\/|(?:serie|infantil|documentales|musica)(?:\.html)?$)/.test(path)

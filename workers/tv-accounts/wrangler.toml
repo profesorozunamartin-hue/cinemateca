@@ -1,0 +1,13 @@
+name = "cinemate-tv-accounts"
+main = "index.mjs"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "TV_ACCOUNTS"
+class_name = "TVAccounts"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TVAccounts"]

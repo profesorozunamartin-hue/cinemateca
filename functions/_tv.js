@@ -46,8 +46,10 @@ async function cached(ctx,name,build,ttl=120){
  catch(error){if(hit?.ok)return hit;throw error}
 }
 export async function cards(ctx,name,build){
- const response=await cached(ctx,'cards/'+name,build,90);
- return new Response(response.body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public,max-age=30','X-Content-Type-Options':'nosniff'}});
+ // Only sanitized public rows get a longer browser lifetime. Never cache an account.
+ const popular=['tv','peliculas','series'].includes(name);
+ const response=await cached(ctx,'cards/'+name,build,popular?120:90);
+ return new Response(response.body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':popular?'public,max-age=90':'public,max-age=30','X-Content-Type-Options':'nosniff'}});
 }
 export async function tvData(ctx,path){
  const response=await cached(ctx,'data/'+path,async()=>{
@@ -60,6 +62,6 @@ export async function tvData(ctx,path){
   }else if(path==='tv-channels.json')data.channels=data.channels.filter(external);
   else throw Error('unknown TV dataset');
   return data;
- },60);
+ },['tv-channels.json','series-data.json','api/catalog'].includes(path)?120:60);
  return new Response(response.body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
 }

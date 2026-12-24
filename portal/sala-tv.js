@@ -256,6 +256,12 @@ async function api(action,data={},controller=new AbortController()){
  let r;try{r=await fetch('/api/accounts',{signal:controller.signal,method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action,...data})})}catch{throw Error('Revisá la conexión y volvé a intentar.')}finally{clearTimeout(limit)}
  let j;try{j=await r.json()}catch{throw Error('El servicio no respondió correctamente. Volvé a intentar.')}if(!r.ok||!j.ok)throw Object.assign(Error(j.error||'No se pudo completar el ingreso.'),{status:r.status});return j;
 }
+// Share only the outstanding profile read. A cancelled Play must not cancel startup.
+let profileRead;
+function readProfile(){
+ if(!profileRead)profileRead=api('me',{profileOnly:true}).finally(()=>{profileRead=null});
+ return profileRead
+}
 function data(key){
  if(cache[key])return cache[key];
  // Reuse the head request exactly once; no duplicate download on TV WebView.
@@ -723,7 +729,7 @@ async function watch(){
  const chosen=item(),request=checking=new AbortController();
  window.cmLaunch?.show(launchInfo(chosen));
  let result;
- try{result=await api('me',{},request)}
+ try{result=await readProfile()}
  catch(error){
   if(checking!==request)return;
   checking=null;window.cmLaunch?.clear();
@@ -1132,7 +1138,7 @@ if(!saved||!sections[saved.section])saved=null;
 if(saved?.finder&&sections[saved.finder.originView?.section]){({term,restoreId,originView}=saved.finder);fromResults=true}
 if(Array.isArray(saved?.homeOrder))homeOrder=saved.homeOrder.slice(0,8);
 setUser(null);
-profileReady=api('me').then(r=>{if(shade.hidden&&!busy)setUser(r.user)}).catch(()=>{});
+profileReady=readProfile().then(r=>{if(shade.hidden&&!busy)setUser(r.user)}).catch(()=>{});
 load(saved?saved.section:0,saved,true);
-window.addEventListener('pageshow',e=>{if(e.persisted){window.cmLaunch?.clear();busy=false;closeGate();focus(hero||detail?play:selectedButton());rotate();profileReady=api('me').then(r=>setUser(r.user)).catch(()=>setUser(null));if(personal()||current()==='explore')load(section,snapshot())}});
+window.addEventListener('pageshow',e=>{if(e.persisted){window.cmLaunch?.clear();busy=false;closeGate();focus(hero||detail?play:selectedButton());rotate();profileReady=readProfile().then(r=>setUser(r.user)).catch(()=>setUser(null));if(personal()||current()==='explore')load(section,snapshot())}});
 })();
