@@ -177,3 +177,22 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 .tvFinder #covers .topic span{position:absolute;bottom:.45vw;left:.45vw;z-index:1;font-size:1.48vw;text-shadow:0 1px 3px #101620}
 .tvFinder #covers.countries button{height:10.4vh}
 .tvFinder #covers.countries span{white-space:normal}
+
+/* Buscador del catálogo */
+#catalogTabs{display:none}
+.catalogOpen nav,.catalogOpen #search,.catalogOpen header>:not(strong){display:none}
+.catalogOpen header{background:linear-gradient(#090e18,#192638);padding:0 5vw;justify-content:space-between}
+.catalogOpen header:after{content:'Buscar en el catálogo';font-size:1.4vw;color:#c8d2e1}
+.catalogOpen #finder{padding-left:5vw;grid-template-columns:25vw minmax(0,1fr);gap:3vw}
+.catalogOpen #letters{margin-top:11.5vh;position:relative}
+.catalogOpen #letters:after{content:'OK   Elegir　　　 ↶   Volver';position:absolute;top:calc(100% + 3vh);font-size:1.25vw;color:#edcf92}
+.catalogOpen #phrase{position:absolute;top:4vh;left:5vw;width:25vw;font-size:1.65vw;padding-left:2.6vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23edcf92' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15L22 22'/%3E%3C/svg%3E") left center/1.9vw no-repeat}
+.catalogOpen #catalogTabs{display:flex;gap:.8vw;align-items:center;height:8vh}
+#catalogTabs button{font-size:1.4vw;padding:.8vw 1.4vw;border-radius:3vw}
+#catalogTabs [aria-pressed=true]{background:#edcf92;color:#101620;font-weight:bold}
+#catalogTabs button:focus{outline:.2vw solid #ffedcc;outline-offset:.22vw}
+.catalogOpen #resultTitle{font-size:1.85vw;margin:3.5vh 0 2.4vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#covers.catalogTopics{grid-template-columns:repeat(4,minmax(0,1fr));gap:2vh 1vw}
+#covers.catalogTopics .catalogTile{height:18.4vh;border-radius:1vw;position:relative;padding:0;color:white;background:#19273b url('/sala-categorias.webp') no-repeat;background-size:400% 300%;box-shadow:inset 0 0 0 1px #ffffff20}
+#covers.catalogTopics .catalogTile:focus{box-shadow:0 0 0 .26vw #edcf92}
+#covers.catalogTopics span{position:absolute;inset:0;display:flex;align-items:flex-end;margin:0;padding:.85vw;font-weight:bold;font-size:1.46vw;text-shadow:0 2px 4px #000;background:linear-gradient(transparent 25%,#080e1966 55%,#080e19fa)}
