@@ -23,11 +23,32 @@ function classifyClassicFilms(movies){
  });
 }
 
+// TMDB originals (2000×3000). Use the portal's w1280 rendition of each 4K backdrop.
+// Fill only missing artwork before the administrator's corrections are applied.
+const missingArt = new Map([
+  // Rambo: Last Blood (2019) · TMDB 522938
+  ['drive-1geR3Q9NzKSZpn39N_jL8qJ5izGgYqkww', ['2019', 'eAuvHuOpvzoTf01eGzBy8Z9pzgt.jpg', 'spYx9XQFODuqEVoPpvaJI1ksAVt.jpg']],
+  // Terminator: Génesis (2015) · TMDB 87101
+  ['drive-1Lx8BvICde0JE_0yjQu-SsjV0eeJJKwtB', ['2015', 'oZRVDpNtmHk8M1VYy1aeOWUXgbC.jpg', 'wvlIoof1FnKPLv9jAYanuP31V0C.jpg']],
+  // Terminator: La salvación (2009) · TMDB 534
+  ['drive-1tkx0gSiBD1FxDZWKtIDNW9RAVM3OSsCD', ['2009', 'sO4yklLFHQTuM0gEZ6SWWho886N.jpg', 'a25Xg5XDl2YLrcSUdyDaZfCXqMm.jpg']],
+  // Terminator 3: La rebelión de las máquinas (2003) · TMDB 296
+  ['drive-1viwuPHOn4qDA8E93PcUu1yf3WMti5peh', ['2003', '14Ndt39pZPKGzKPGPjsXBmJmuNh.jpg', 'rYg1JP0NtPZoHFySJhSzPg7eL8c.jpg']],
+  // Terminator (1984) · TMDB 218
+  ['drive-1eES06v775_ZDVRZZotN8xCUWFH19QWRE', ['1984', 'qahg1vzYW4ZhKlCILMJmNH6JlDR.jpg', 'ffdqHMWkh1h9MABwIfbfRJhgFW6.jpg']],
+]);
+function fillMissingArt(movie) {
+  const art = missingArt.get(movie.id);
+  if (!art || movie.poster || String(movie.year) !== art[0]) return movie;
+  return {...movie, poster: 'https://image.tmdb.org/t/p/original/' + art[1],
+    backdrop: movie.backdrop || 'https://image.tmdb.org/t/p/w1280/' + art[2]};
+}
+
 // Cache the final public representation separately from the raw source snapshot.
 // Preserve country-specific snapshot identifiers.
 // Admin invalidation of the raw snapshot automatically makes old prepared keys unreachable.
 const PREPARED_TTL=30;
-export function prepareBase(movies){return classifyClassicFilms(applyReferencePhotos(mergeOkFilms(mergeEditorialFilms(movies))))}
+export function prepareBase(movies){return classifyClassicFilms(applyReferencePhotos(mergeOkFilms(mergeEditorialFilms(movies)))).map(fillMissingArt)}
 function publicHeaders(response,stored,state,prepared){
  const headers=new Headers(response.headers);
  headers.delete('Content-Length');
