@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T08:55:10.595652+00:00",
+  "checkedAt": "2026-12-24T16:32:17.190970+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -112,8 +112,8 @@
     {
       "id": "telefuturo",
       "name": "Telefuturo",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCtM-kY8-zx8zzsrWKVUffyA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "euronews",
@@ -154,8 +154,8 @@
     {
       "id": "hiox-eltrece",
       "name": "eltrece",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-america",
@@ -196,8 +196,8 @@
     {
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-senado",
@@ -208,8 +208,8 @@
     {
       "id": "hiox-infobae",
       "name": "Infobae",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCvsU0EGXN7Su7MfNqcTGNHg: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-canale",
@@ -226,8 +226,8 @@
     {
       "id": "hiox-destape",
       "name": "El Destape",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-neura",
@@ -268,8 +268,8 @@
     {
       "id": "hiox-urbana",
       "name": "Urbana Play",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-futurock",
@@ -304,8 +304,8 @@
     {
       "id": "hiox-radio-nacional",
       "name": "Radio Nacional AM 870",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-deportv",
@@ -364,8 +364,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-abc-tv-paraguay",
@@ -376,8 +376,8 @@
     {
       "id": "hiox-teleamazonas",
       "name": "Teleamazonas (Ecuador)",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCCwRtme3lumNRQXMO2EvCvw: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-vpitv",
