@@ -30,11 +30,15 @@ try {
   if(sessionStorage.getItem('sala-v6') || sessionStorage.getItem('cm-tv-intro-seen'))return;
   sessionStorage.setItem('cm-tv-intro-seen','1');
  } catch { return }
+ const opening=document.createElement('div');
+ opening.style.cssText='position:fixed;inset:0;background:#101114 url(/tv-intro.webp) center/contain no-repeat;z-index:2147483646;transition:opacity .3s';
  const video=document.createElement('video');
+ // WebView supplies its own play image until the first frame is available.
+ video.poster='/tv-intro.webp';
  video.playsInline=true;
  video.disablePictureInPicture=true;
  video.setAttribute('aria-label','Presentación de CineMATE. OK para omitir');
- video.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#101114;z-index:2147483646;transition:opacity .3s';
+ video.style.cssText='display:block;width:100%;height:100%;object-fit:contain;opacity:0';
  const restore=[];
  let finished=false, timer=setTimeout(close,4000);
  function close(){
@@ -45,7 +49,7 @@ try {
   window.removeEventListener('pagehide',close);
   restore.forEach(reset=>reset());
   video.pause();
-  video.remove();
+  opening.remove();
   video.removeAttribute('src');
   video.load();
  }
@@ -73,18 +77,24 @@ try {
    });
   }
  },{once:true});
- video.onclick=video.onerror=close;
+ opening.onclick=video.onerror=close;
+ function reveal(){
+  if(!finished)video.style.opacity='1';
+ }
+ if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(reveal);
  video.onplaying=()=>{
+  if(!video.requestVideoFrameCallback)requestAnimationFrame(reveal);
   clearTimeout(timer);
   timer=setTimeout(close,8500);
   video.onplaying=null;
  };
  video.onended=()=>{
-  video.style.opacity='0';
+  opening.style.opacity='0';
   clearTimeout(timer);
   timer=setTimeout(close,310);
  };
- document.body.appendChild(video);
+ opening.appendChild(video);
+ document.body.appendChild(opening);
  video.src='/cinemate-intro.mp4?v=2';
  video.play().catch(()=>{
   if(finished)return;
