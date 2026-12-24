@@ -12,6 +12,18 @@
  // The installed remote and the web player each have their own older hide timer.
  // Keep the actual controls interactive until this playback window expires.
  const HOLD=6000;
+ const documentaries=/^\/documentales(?:\.html)?$/.test(location.pathname);
+ const vod=movie||series||documentaries;
+ // Warm only the expected player origin, without requesting a second video.
+ if(vod&&!navigator.connection?.saveData){
+  const origin=series||/--editorial-ok-\d+$/.test(location.pathname)?'https://ok.ru':
+   documentaries?'https://www.youtube.com':'';
+  if(origin&&!find('link[rel="preconnect"][href="'+origin+'"]')){
+   const link=document.createElement('link');
+   link.rel='preconnect';link.href=origin;document.head.append(link)
+  }
+ }
+ let qualityPending=false;
  let editing=null;
  let host=null,media=null,source='',state='idle',until=0,sleep=0,watchdog=0,covered=false;
  let stopNested=()=>{},stopped=false,art='',menuOpen=false;
@@ -25,17 +37,39 @@
    content:var(--cm-tv-countdown,none);margin-left:auto;padding-left:1.6vw;flex:none;
    white-space:nowrap;pointer-events:none;color:#e8c778;
    font:600 clamp(13px,1.55vw,28px)/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  }
+  .cm-tv-playing[data-cm-auto-quality]:not(.cm-tv-asleep)>.cm-captain-header>.cm-film-heading,
+  .cm-tv-playing[data-cm-auto-quality]:not(.cm-tv-asleep)>.cm-web-title>span:last-child{
+   display:block!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+  }
+  .cm-tv-playing[data-cm-auto-quality]:not(.cm-tv-asleep)>.cm-tv-branded-head{
+   padding-bottom:calc(1.7vw + 10px)!important;min-width:44vw;max-width:70vw!important
+  }
+  .cm-tv-playing[data-cm-auto-quality]:not(.cm-tv-asleep)>.cm-tv-branded-head::before{
+   position:absolute;bottom:7px;left:14px
+  }
+  .cm-tv-playing[data-cm-auto-quality]:not(.cm-tv-asleep)>.cm-captain-header>.cm-film-heading::after,
+  .cm-tv-playing[data-cm-auto-quality]:not(.cm-tv-asleep)>.cm-web-title>span:last-child::after,
+  .cm-tv-playing[data-cm-auto-quality]:not(.cm-tv-asleep)>.cm-tv-branded-head::before{
+   content:"La calidad de imagen se ajusta automáticamente a tu conexión.";
+   display:block;white-space:nowrap;pointer-events:none;color:rgba(255,255,255,.8);
+   font:400 clamp(10px,1.32vw,23px)/1.35 system-ui,sans-serif;
   }`;
  document.head.append(hintStyle);
  let hintTimer=0;
  function clearHint(){
   clearTimeout(hintTimer);
+  if(vod)host?.removeAttribute('data-cm-auto-quality');
   host?.style.removeProperty('--cm-tv-countdown')
  }
  function countdown(){
   clearTimeout(hintTimer);
   const left=until-now();
   if(!host||stopped||leaving||covered||state!=='playing'||menu()||left<=0)return clearHint();
+  if(qualityPending){
+   qualityPending=false;
+   host.setAttribute('data-cm-auto-quality','')
+  }
   const seconds=Math.ceil(left/1000);
   host.style.setProperty('--cm-tv-countdown','"Pantalla completa en '+seconds+' s"');
   hintTimer=setTimeout(countdown,Math.ceil(left-(seconds-1)*1000))
@@ -215,6 +249,11 @@
    reset();
    if(!p)return;
    host=p;media=m||null;source=src;
+   // Embedded players manage their own adaptive bitrate. Never reload or pin a level.
+   qualityPending=vod&&/^https:\/\/(?:www\.)?(?:ok\.ru\/videoembed|youtube(?:-nocookie)?\.com\/embed)\//.test(src);
+   if(vod&&media?.tagName==='VIDEO'&&!navigator.connection?.saveData&&media.preload!=='auto'){
+    media.preload='auto'
+   }
    transition('loading');
    if(media?.tagName==='VIDEO'&&!media.paused&&!media.seeking&&media.readyState>=3)transition('playing');
    if(src.startsWith(location.origin+'/central.html'))bindCentral(media);
