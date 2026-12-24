@@ -17,7 +17,7 @@
  // Warm only the expected player origin, without requesting a second video.
  if(vod&&!navigator.connection?.saveData){
   const origin=series||/--editorial-ok-\d+$/.test(location.pathname)?'https://ok.ru':
-   documentaries?'https://www.youtube.com':'';
+   documentaries?'https://www.youtube-nocookie.com':'';
   if(origin&&!find('link[rel="preconnect"][href="'+origin+'"]')){
    const link=document.createElement('link');
    link.rel='preconnect';link.href=origin;document.head.append(link)
@@ -165,7 +165,29 @@
   }else host.classList.remove('cm-stage-slow');
   updateCover();activity()
  }
+ let docStarted=false,docWaitSince=null,docRetried=false;
+ function sampleDocumentary(player,status){
+  if(status===1)docStarted=true;
+  if(!docStarted||status!==3||document.hidden||navigator.onLine===false){
+   docWaitSince=null;return
+  }
+  // Request the stalled position once, without rebuilding the iframe or forcing play.
+  if(docWaitSince===null)docWaitSince=now();
+  if(docRetried||now()-docWaitSince<12000||!media.isConnected)return;
+  const position=player.getCurrentTime();
+  if(!Number.isFinite(position)||position<=0)return;
+  docRetried=true;
+  player.seekTo(position,true)
+ }
  function youtube(value){
+  if(documentaries&&docStarted){
+   if(value===3){
+    if(docWaitSince===null||now()-docWaitSince<2000)return
+   }else if(typeof value==='number'){
+    docWaitSince=null;
+    if(value===2)return transition('paused')
+   }
+  }
   if(value===1)transition('playing');
   else if(value===3||value===-1||value===0)transition('loading');
   else if(value===2&&state==='playing')transition('paused')
@@ -220,6 +242,7 @@
  }
  function nativeEvent(e){if(e.target===media&&media.tagName==='VIDEO')videoEvent(e.type)}
  function reset(){
+  docStarted=false;docWaitSince=null;docRetried=false;
   clearHint();
   stopEditing();
   clearTimeout(coverTimer);
@@ -298,7 +321,11 @@
     if(!frame.paused&&!frame.ended&&!frame.seeking&&frame.readyState>=3&&state!=='playing')transition('playing');
    }else if(frame?.id&&/youtube(?:-nocookie)?[.]com\//.test(frame.src)){
     const player=context.YT?.get?.(frame.id);
-    if(player?.getIframe?.()===frame)youtube(player.getPlayerState())
+    if(player?.getIframe?.()===frame){
+     const status=player.getPlayerState();
+     if(documentaries)sampleDocumentary(player,status);
+     youtube(status)
+    }
    }
   }catch{}
  }
@@ -308,7 +335,7 @@
  window.addEventListener('message',message);
  for(const type of videoEvents)document.addEventListener(type,nativeEvent,true);
  for(const type of ['pointerdown','keydown','cinemate:mobileactivity'])document.addEventListener(type,activity,true);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)activity()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)docWaitSince=null;else activity()});
  window.addEventListener('pagehide',()=>{stopped=true;clearInterval(poll);observer.disconnect();reset()});
  sync();
 
