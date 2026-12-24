@@ -166,13 +166,42 @@
   updateCover();activity()
  }
  let docStarted=false,docWaitSince=null,docRetried=false;
+ let lastStall=null,refillUntil=0,refillUsed=false;
+ function bufferedSeconds(player){
+  const duration=player.getDuration?.(),fraction=player.getVideoLoadedFraction?.();
+  if(!(duration>0&&fraction>0&&fraction<=1))return NaN;
+  return duration*fraction-player.getCurrentTime()
+ }
+ function refillDocumentary(player,status){
+  if(refillUntil){
+   if(status!==2&&status!==3){refillUntil=0;return}
+   if(now()<refillUntil&&!(bufferedSeconds(player)>=8))return;
+   refillUntil=0;
+   if(media.isConnected)player.playVideo();
+   return
+  }
+  if(refillUsed||!docStarted||status!==3||docWaitSince===null||now()-docWaitSince<700)return;
+  if(lastStall===docWaitSince)return;
+  const repeated=lastStall!==null&&docWaitSince-lastStall<30000;
+  lastStall=docWaitSince;
+  if(!repeated||!media.isConnected)return;
+  const ahead=bufferedSeconds(player);
+  if(!(ahead>=0&&ahead<3)||player.getDuration()-player.getCurrentTime()<10)return;
+  // One bounded refill during an existing stall. Never seek or replace the iframe.
+  refillUsed=true;refillUntil=now()+6000;
+  player.pauseVideo()
+ }
  function sampleDocumentary(player,status){
   if(status===1)docStarted=true;
-  if(!docStarted||status!==3||document.hidden||navigator.onLine===false){
+  if(document.hidden||navigator.onLine===false){
+   lastStall=null;docWaitSince=null;return
+  }
+  if(docStarted&&status===3&&docWaitSince===null)docWaitSince=now();
+  if(source.includes('/embed/TbJp91Z_wd0'))refillDocumentary(player,status);
+  if(!docStarted||status!==3){
    docWaitSince=null;return
   }
   // Request the stalled position once, without rebuilding the iframe or forcing play.
-  if(docWaitSince===null)docWaitSince=now();
   if(docRetried||now()-docWaitSince<12000||!media.isConnected)return;
   const position=player.getCurrentTime();
   if(!Number.isFinite(position)||position<=0)return;
@@ -242,6 +271,7 @@
  }
  function nativeEvent(e){if(e.target===media&&media.tagName==='VIDEO')videoEvent(e.type)}
  function reset(){
+  lastStall=null;refillUntil=0;refillUsed=false;
   docStarted=false;docWaitSince=null;docRetried=false;
   clearHint();
   stopEditing();
@@ -472,6 +502,13 @@
   if(installed||typeof window.cmAndroidTVBack!=='function')return;
   const key=window.cmAndroidTVKey;
   if(typeof key==='function')window.cmAndroidTVKey=function(k,action='down',repeat=false){
+   if(documentaries&&action==='down'&&['play','pause','playPause','ok','rewind','forward'].includes(k)){
+    lastStall=null;
+    if(refillUntil){
+     refillUntil=0;
+     if(k==='pause')return true
+    }
+   }
    if(live&&action==='down'&&channelKey(k,repeat))return true;
    if(live&&host&&action==='down'&&(k==='up'||k==='down')&&!menu()&&
       !find('.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden]),input:focus,select:focus')){
