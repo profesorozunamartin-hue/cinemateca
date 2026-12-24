@@ -14,7 +14,7 @@
   const direct=data.directEpisodes===true&&!data.playlist;
   const okru=direct&&data.provider==='okru';
   const drive=direct&&data.provider==='drive';
-  const countLabel=drive&&Number.isInteger(data.totalEpisodes)?data.count+' de '+data.totalEpisodes+' episodios disponibles':data.count+' episodios';
+  const countLabel=data.compiled?data.count+(data.count===1?' video':' videos'):drive&&Number.isInteger(data.totalEpisodes)?data.count+' de '+data.totalEpisodes+' episodios disponibles':data.count+' episodios';
   const episodeLabel=i=>direct?(data.episodes[i].title||'Episodio '+(i+1)):'Episodio '+(i+1);
   const progress=window.CineMATEProgress,seriesKey='series:'+slug;
   const episodeKey=i=>seriesKey+':episode:'+String(direct?data.episodes[i]?.id:i);
@@ -53,7 +53,7 @@
   const el = id => document.getElementById(id);
   let player=null, ready=false, selected=initial, generation=0, ids=[];
   const list=el('episodeGrid'), buttons=[];
-  const updateResume=()=>{const b=el('playSeries');if(Number.isInteger(progress?.get(seriesKey)?.episode))b.dataset.cmResume='Continuar episodio '+(selected+1);else delete b.dataset.cmResume};
+  const updateResume=()=>{const b=el('playSeries');if(Number.isInteger(progress?.get(seriesKey)?.episode))b.dataset.cmResume=data.compiled?'Continuar · '+episodeLabel(selected):'Continuar episodio '+(selected+1);else delete b.dataset.cmResume};
   updateResume();
   function addThumb(art,id){
     if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return;

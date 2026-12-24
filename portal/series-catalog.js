@@ -7,14 +7,14 @@
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const textIndex=new WeakMap();
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- const artAllowed=url=>/^https:\/\/image\.tmdb\.org\/t\/p\/(?:original|w780)\/[\w-]+\.(?:jpg|png|webp)$/.test(url||'')||url==='https://artworks.thetvdb.com/banners/posters/77871-7.jpg'||url==="https://static.tvmaze.com/uploads/images/medium_portrait/483/1207515.jpg"||url==="https://amblinfilm.com/wp-content/uploads/2018/09/amazingstories_1985_poster.jpg"||url==="https://image.tmdb.org/t/p/original/r7r2VKDzwEo666FAxMbt4Gm23Kl.jpg"||url==="https://pics.filmaffinity.com/the_pink_panther-805664537-large.jpg"||url==="https://image.tmdb.org/t/p/w500/2qdoOexi0Slgma5QyrQYf0pkbNB.jpg"||url==="https://artworks.thetvdb.com/banners/series/394976/posters/601380c284cab.jpg"||url===puntero.poster||url==="https://m.media-amazon.com/images/M/MV5BMzI3MDJmMmUtZmM4MC00MDUwLWJiYjctNzMwYTAxNjNhMzhlXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"||/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/(?:hqdefault|mqdefault)\.jpg$/.test(url||'');
+ const artAllowed=url=>/^\/series-ok\/[a-z0-9-]+\.jpg$/.test(url||'')||/^https:\/\/image\.tmdb\.org\/t\/p\/(?:original|w780)\/[\w-]+\.(?:jpg|png|webp)$/.test(url||'')||url==='https://artworks.thetvdb.com/banners/posters/77871-7.jpg'||url==="https://static.tvmaze.com/uploads/images/medium_portrait/483/1207515.jpg"||url==="https://amblinfilm.com/wp-content/uploads/2018/09/amazingstories_1985_poster.jpg"||url==="https://image.tmdb.org/t/p/original/r7r2VKDzwEo666FAxMbt4Gm23Kl.jpg"||url==="https://pics.filmaffinity.com/the_pink_panther-805664537-large.jpg"||url==="https://image.tmdb.org/t/p/w500/2qdoOexi0Slgma5QyrQYf0pkbNB.jpg"||url==="https://artworks.thetvdb.com/banners/series/394976/posters/601380c284cab.jpg"||url===puntero.poster||url==="https://m.media-amazon.com/images/M/MV5BMzI3MDJmMmUtZmM4MC00MDUwLWJiYjctNzMwYTAxNjNhMzhlXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"||/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/(?:hqdefault|mqdefault)\.jpg$/.test(url||'');
  function el(tag,text,cls){return node(tag,cls,text);}
  function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
  function card(s){
   const article=node('article','film'),link=node('a','poster');
   link.href=s.slug==='el-puntero'?'/el-puntero.html':'/serie.html?id='+encodeURIComponent(s.slug)+'&v=2';link.setAttribute('aria-label','Ver '+s.title);
   window.CineMATEArt.poster(link,s.title,artAllowed(s.poster)?s.poster:'');
-  const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country,s.seasonCount?s.seasonCount+' temporadas':s.count+' episodios'].filter(Boolean).join(' · ')));article.append(link,details);return article;
+  const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country,s.seasonCount?s.seasonCount+' temporadas':s.compiled?s.count+(s.count===1?' video':' videos'):s.count+' episodios'].filter(Boolean).join(' · ')));article.append(link,details);return article;
  }
 
  function accept(data,indexVersion){

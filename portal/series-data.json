@@ -52777,119 +52777,51 @@
       "genre": "Animación · Acción · Aventura · Fantasía",
       "publisher": "Fleischer Studios / Famous Studios / Paramount Pictures",
       "country": "Estados Unidos",
-      "provider": "drive",
+      "provider": "okru",
       "directEpisodes": true,
       "playlist": "",
-      "count": 15,
+      "count": 6,
       "poster": "https://image.tmdb.org/t/p/original/3JujDGA5QIwcQ8vMHtt7mxBsl5o.jpg",
       "synopsis": "El hombre de acero protege Metrópolis y enfrenta científicos criminales, monstruos y amenazas extraordinarias en la histórica colección de cortometrajes animados estrenados entre 1941 y 1943.",
       "episodes": [
         {
-          "id": "1VBWPzo0RNaNwx3Dy5ygIu38np9Smv8_M",
-          "sourceSeason": 1,
-          "sourceNumber": 1,
+          "id": "14746921470644",
           "number": 1,
-          "title": "Capítulo 1 · Superman (The Mad Scientist)"
+          "title": "Cap. 1, 2, 3",
+          "minutes": 29
         },
         {
-          "id": "1oNG6sSUVPOBXOdfupyeM4oT7fwsbDLxM",
-          "sourceSeason": 1,
-          "sourceNumber": 2,
+          "id": "14746885229236",
           "number": 2,
-          "title": "Capítulo 2 · The Mechanical Monsters"
+          "title": "Cap. 4, 5, 6",
+          "minutes": 24
         },
         {
-          "id": "1XRDwT3PRjnkMbFObb4GBPJILw6-ajZZu",
-          "sourceSeason": 1,
-          "sourceNumber": 3,
+          "id": "14746701793972",
           "number": 3,
-          "title": "Capítulo 3 · Billion Dollar Limited"
+          "title": "Cap. 7, 8, 9",
+          "minutes": 25
         },
         {
-          "id": "1vtUsgF0K-J8f8pGxU6b9SJuIWtUtALyV",
-          "sourceSeason": 1,
-          "sourceNumber": 4,
+          "id": "14746700679860",
           "number": 4,
-          "title": "Capítulo 4 · The Arctic Giant"
+          "title": "Cap. 10, 11, 12",
+          "minutes": 26
         },
         {
-          "id": "1hP5QkN3XCTDaGai2bfoS7GtiCfY29laD",
-          "sourceSeason": 1,
-          "sourceNumber": 5,
+          "id": "14746192251572",
           "number": 5,
-          "title": "Capítulo 5 · The Bulleteers"
+          "title": "Cap. 13, 14, 15",
+          "minutes": 25
         },
         {
-          "id": "1pRTstDrSsm_F3AKGrAglFa1r9uk3bgNf",
-          "sourceSeason": 1,
-          "sourceNumber": 6,
+          "id": "14746191268532",
           "number": 6,
-          "title": "Capítulo 6 · The Magnetic Telescope"
-        },
-        {
-          "id": "1msnyQhkbvoRa55ohe6wv1XqpEzEDuizj",
-          "sourceSeason": 1,
-          "sourceNumber": 8,
-          "number": 7,
-          "title": "Capítulo 7 · Volcano"
-        },
-        {
-          "id": "1OSWC4GwWK_AO_BglHIZnFjJ5UDX1wIR5",
-          "sourceSeason": 1,
-          "sourceNumber": 9,
-          "number": 8,
-          "title": "Capítulo 8 · Terror on the Midway"
-        },
-        {
-          "id": "18URX9AWYF_6iUGpZHeR3RUkAmFZEdnsB",
-          "sourceSeason": 1,
-          "sourceNumber": 11,
-          "number": 9,
-          "title": "Capítulo 9 · Showdown"
-        },
-        {
-          "id": "14YwlhZPWkXWyZLX5b0oxWC9hLMfsAIIU",
-          "sourceSeason": 1,
-          "sourceNumber": 12,
-          "number": 10,
-          "title": "Capítulo 10 · Eleventh Hour"
-        },
-        {
-          "id": "1WoftAIqCbIVWOjMnMCl7hD5U_rAKrjg1",
-          "sourceSeason": 1,
-          "sourceNumber": 13,
-          "number": 11,
-          "title": "Capítulo 11 · Destruction, Inc."
-        },
-        {
-          "id": "1i6YiZTuaXnV-r6hj4eUpRqDLila_JZbi",
-          "sourceSeason": 1,
-          "sourceNumber": 14,
-          "number": 12,
-          "title": "Capítulo 12 · The Mummy Strikes"
-        },
-        {
-          "id": "1uzlTHhCCiMOZLjvDWixNckGo4kTmA4Mt",
-          "sourceSeason": 1,
-          "sourceNumber": 15,
-          "number": 13,
-          "title": "Capítulo 13 · Jungle Drums"
-        },
-        {
-          "id": "1V6bjOre1pX7Qc0RIj9HOaV-QhhfcyGSW",
-          "sourceSeason": 1,
-          "sourceNumber": 16,
-          "number": 14,
-          "title": "Capítulo 14 · The Underground World"
-        },
-        {
-          "id": "1py8bQSKnxc-4dFncMf4Asfz6e8xDnvjq",
-          "sourceSeason": 1,
-          "sourceNumber": 17,
-          "number": 15,
-          "title": "Capítulo 15 · Secret Agent"
+          "title": "Cap. 16, 17",
+          "minutes": 16
         }
-      ]
+      ],
+      "compiled": true
     },
     {
       "slug": "tarzan-1966",
@@ -62962,6 +62894,28 @@
           "title": "Episodio 95 · El final de los vagabundos"
         }
       ]
-    }
+    },
+    {"slug":"batman-2024","title":"Batman (2024)","genre":"Animación · DC","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":6,"synopsis":"En una Gotham dominada por el crimen, Bruce Wayne lleva una doble vida para enfrentar a los poderosos y a quienes hacen justicia por su cuenta.","episodes":[{"id":"15671688759988","number":1,"title":"T1 · Cap. 1, 2, 3","minutes":79},{"id":"15671986096820","number":2,"title":"T1 · Cap. 4, 5, 6","minutes":77},{"id":"15672298113716","number":3,"title":"T1 · Cap. 7, 8, 9, 10","minutes":102},{"id":"15674283068084","number":4,"title":"T2 · Cap. 1, 2, 3","minutes":78},{"id":"15675131824820","number":5,"title":"T2 · Cap. 4, 5, 6","minutes":80},{"id":"15675132545716","number":6,"title":"T2 · Cap. 7, 8, 9, 10","minutes":103}],"year":2024,"poster":"/series-ok/batman-2024.jpg"},
+    {"slug":"batman-animada-1992","title":"Batman: la serie animada","genre":"Animación · DC","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":32,"synopsis":"Batman sigue las pistas de los criminales de Gotham con la ayuda de Robin. Incluye los bloques de Las aventuras de Batman y Robin.","episodes":[{"id":"10878132226740","number":1,"title":"T1 · Cap. 1, 2, 3","minutes":67},{"id":"10878131702452","number":2,"title":"T1 · Cap. 4, 5, 6","minutes":67},{"id":"10877724461748","number":3,"title":"T1 · Cap. 7, 8, 9","minutes":67},{"id":"10877723282100","number":4,"title":"T1 · Cap. 10, 11, 12","minutes":67},{"id":"10877722495668","number":5,"title":"T1 · Cap. 13, 14, 15","minutes":67},{"id":"10877021719220","number":6,"title":"T1 · Cap. 16, 17, 18","minutes":67},{"id":"10877020015284","number":7,"title":"T1 · Cap. 19, 20, 21","minutes":67},{"id":"10877018901172","number":8,"title":"T1 · Cap. 22, 23, 24","minutes":67},{"id":"10869423606452","number":9,"title":"T1 · Cap. 25, 26, 27","minutes":67},{"id":"10869420067508","number":10,"title":"T1 · Cap. 28, 29, 30","minutes":67},{"id":"10869418298036","number":11,"title":"T1 · Cap. 31, 32, 33","minutes":67},{"id":"10868771130036","number":12,"title":"T1 · Cap. 34, 35, 36","minutes":67},{"id":"10868770146996","number":13,"title":"T1 · Cap. 37, 38, 39","minutes":67},{"id":"10868769491636","number":14,"title":"T1 · Cap. 40, 41, 42","minutes":67},{"id":"10864712813236","number":15,"title":"T1 · Cap. 43, 44, 45","minutes":67},{"id":"10864711895732","number":16,"title":"T1 · Cap. 46, 47, 48","minutes":67},{"id":"10864710978228","number":17,"title":"T1 · Cap. 49, 50, 51","minutes":67},{"id":"10864051489460","number":18,"title":"T1 · Cap. 52, 53, 54","minutes":67},{"id":"10864050571956","number":19,"title":"T1 · Cap. 55, 56, 57","minutes":67},{"id":"10864048671412","number":20,"title":"T1 · Cap. 58, 59, 60","minutes":67},{"id":"10863280065204","number":21,"title":"T2 · Cap. 1, 2","minutes":45},{"id":"10863279213236","number":22,"title":"T2 · Cap. 3, 4","minutes":45},{"id":"10863022901940","number":23,"title":"T2 · Cap. 5, 6","minutes":45},{"id":"10863022312116","number":24,"title":"T2 · Cap. 7, 8","minutes":45},{"id":"10863020477108","number":25,"title":"T2 · Cap. 9, 10","minutes":45},{"id":"10862320093876","number":26,"title":"T3 · Cap. 1, 2","minutes":43},{"id":"10862318652084","number":27,"title":"T3 · Cap. 3, 4","minutes":42},{"id":"10861951847092","number":28,"title":"T3 · Cap. 5, 6","minutes":43},{"id":"10861951388340","number":29,"title":"T3 · Cap. 7, 8","minutes":43},{"id":"10861950274228","number":30,"title":"T3 · Cap. 9, 10","minutes":43},{"id":"10861563349684","number":31,"title":"T4 · Cap. 1, 2","minutes":43},{"id":"10861351733940","number":32,"title":"T4 · Cap. 3, 4, 5","minutes":64}],"year":1992,"poster":"/series-ok/batman-animada-1992.jpg"},
+    {"slug":"batman-del-futuro","title":"Batman del futuro","genre":"Animación · DC","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":13,"synopsis":"Terry McGinnis hereda el traje de Batman y aprende a proteger una Gotham futurista bajo la guía de Bruce Wayne.","episodes":[{"id":"10140488567476","number":1,"title":"T1 · Cap. 1, 2, 3","minutes":64},{"id":"10140488174260","number":2,"title":"T1 · Cap. 4, 5, 6","minutes":63},{"id":"10140487977652","number":3,"title":"T1 · Cap. 7, 8, 9","minutes":63},{"id":"10140487649972","number":4,"title":"T1 · Cap. 10, 11, 12, 13","minutes":84},{"id":"10140224588468","number":5,"title":"T1 · Cap. 16, 17, 18","minutes":62},{"id":"10139282705076","number":6,"title":"T2 · Cap. 1, 2, 3","minutes":64},{"id":"10140223933108","number":7,"title":"T2 · Cap. 19, 20, 21","minutes":63},{"id":"10140223539892","number":8,"title":"T2 · Cap. 22, 23, 24","minutes":62},{"id":"10140223015604","number":9,"title":"T2 · Cap. 25, 26","minutes":41},{"id":"10148999137972","number":10,"title":"T3 · Cap. 1, 2, 3","minutes":63},{"id":"10148998875828","number":11,"title":"T3 · Cap. 4, 5, 6","minutes":63},{"id":"10148915579572","number":12,"title":"T3 · Cap. 7, 8, 9","minutes":63},{"id":"10148915251892","number":13,"title":"T3 · Cap. 10, 11, 12, 13","minutes":84}],"year":1999,"poster":"/series-ok/batman-del-futuro.jpg"},
+    {"slug":"los-cazafantasmas-1986","title":"Los Cazafantasmas (Filmation)","genre":"Animación · Comedia","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":16,"synopsis":"Jake, Eddie y el gorila Tracy recorren mundos extraños para detener los planes del malvado Prime Evil.","episodes":[{"id":"14702955203252","number":1,"title":"Cap. 1, 2, 3, 4","minutes":90},{"id":"14703119043252","number":2,"title":"Cap. 5, 6, 7, 8","minutes":90},{"id":"14705266199220","number":3,"title":"Cap. 9, 10, 11, 12","minutes":90},{"id":"14705737337524","number":4,"title":"Cap. 13, 14, 15, 16","minutes":90},{"id":"14706185276084","number":5,"title":"Cap. 17, 18, 19, 20","minutes":90},{"id":"16374938667700","number":6,"title":"Cap. 21, 22, 23, 24","minutes":90},{"id":"16375093070516","number":7,"title":"Cap. 25, 26, 27, 28","minutes":90},{"id":"16375234562740","number":8,"title":"Cap. 29, 30, 31, 32","minutes":90},{"id":"16375348726452","number":9,"title":"Cap. 33, 34, 35, 36","minutes":90},{"id":"16375542778548","number":10,"title":"Cap. 37, 38, 39, 40","minutes":90},{"id":"16375622339252","number":11,"title":"Cap. 41, 42, 43, 44","minutes":89},{"id":"16375686826676","number":12,"title":"Cap. 45, 46, 47, 48","minutes":90},{"id":"16375745481396","number":13,"title":"Cap. 49, 50, 51, 52","minutes":90},{"id":"16375858334388","number":14,"title":"Cap. 53, 54, 55, 56","minutes":89},{"id":"16375858924212","number":15,"title":"Cap. 57, 58, 59, 60","minutes":90},{"id":"16375929244340","number":16,"title":"Cap. 61, 62, 63, 64","minutes":90}],"year":1986,"poster":"/series-ok/los-cazafantasmas-1986.jpg"},
+    {"slug":"cazafantasmas-nueva-generacion","title":"Cazafantasmas: la nueva generación","genre":"Animación · Comedia","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":10,"synopsis":"Egon recluta a cuatro estudiantes cuando una nueva ola de actividad paranormal sacude Nueva York.","episodes":[{"id":"14561920027316","number":1,"title":"Cap. 1, 2, 3, 4","minutes":88},{"id":"14561780501172","number":2,"title":"Cap. 5, 6, 7, 8","minutes":88},{"id":"14561665813172","number":3,"title":"Cap. 10, 11, 12, 13","minutes":88},{"id":"14559465048756","number":4,"title":"Cap. 13, 14, 15, 16","minutes":88},{"id":"14559184620212","number":5,"title":"Cap. 17, 18, 19, 20","minutes":88},{"id":"14558973463220","number":6,"title":"Cap. 21, 22, 23, 24","minutes":88},{"id":"14558708173492","number":7,"title":"Cap. 25, 26, 27, 28","minutes":88},{"id":"14558450158260","number":8,"title":"Cap. 29, 30, 31, 32","minutes":88},{"id":"14558154787508","number":9,"title":"Cap. 33, 34, 35, 36","minutes":88},{"id":"14557909289652","number":10,"title":"Cap. 37, 38, 39, 40","minutes":88}],"year":1997,"poster":"/series-ok/cazafantasmas-nueva-generacion.jpg"},
+    {"slug":"locademia-de-policia-animada","title":"Locademia de policía: la serie animada","genre":"Animación · Comedia","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":7,"synopsis":"Mahoney y sus compañeros ponen métodos poco convencionales al servicio de la ley y de paso desesperan a sus superiores.","episodes":[{"id":"10427291536052","number":1,"title":"Cap. 1, 2","minutes":45},{"id":"10427291011764","number":2,"title":"Cap. 3, 4","minutes":44},{"id":"10427290815156","number":3,"title":"Cap. 5, 6","minutes":44},{"id":"10427203455668","number":4,"title":"Cap. 7, 8","minutes":44},{"id":"10427203259060","number":5,"title":"Cap. 9, 10","minutes":44},{"id":"10427202210484","number":6,"title":"Cap. 11, 12","minutes":44},{"id":"10427201948340","number":7,"title":"Cap. 13, 14","minutes":44}],"year":1988,"poster":"/series-ok/locademia-de-policia-animada.jpg"},
+    {"slug":"los-verdaderos-cazafantasmas","title":"Los verdaderos Cazafantasmas","genre":"Animación · Comedia","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":46,"synopsis":"Peter, Ray, Egon y Winston se enfrentan a fantasmas y criaturas sobrenaturales desde su cuartel en Nueva York.","episodes":[{"id":"10351460944564","number":1,"title":"T1 · Cap. 1, 2, 3","minutes":71},{"id":"10351460747956","number":2,"title":"T1 · Cap. 4, 5, 6","minutes":72},{"id":"10351387937460","number":3,"title":"T1 · Cap. 7, 8, 9","minutes":72},{"id":"10351384529588","number":4,"title":"T1 · Cap. 10, 11, 12, 13","minutes":96},{"id":"10354670504628","number":5,"title":"T2 · Cap. 1, 2, 3, 4","minutes":90},{"id":"10354656873140","number":6,"title":"T2 · Cap. 5, 6, 7, 8","minutes":90},{"id":"10353178839732","number":7,"title":"T2 · Cap. 9, 10, 11, 12","minutes":90},{"id":"10353178643124","number":8,"title":"T2 · Cap. 13, 14, 15, 16","minutes":89},{"id":"10353011657396","number":9,"title":"T2 · Cap. 17, 18, 19, 20","minutes":89},{"id":"10353010543284","number":10,"title":"T2 · Cap. 21, 22, 23, 24","minutes":90},{"id":"10352410167988","number":11,"title":"T2 · Cap. 25, 26, 27, 28","minutes":90},{"id":"10352409316020","number":12,"title":"T2 · Cap. 29, 30, 31, 32","minutes":90},{"id":"10352109619892","number":13,"title":"T2 · Cap. 33, 34, 35, 36","minutes":90},{"id":"10352109161140","number":14,"title":"T2 · Cap. 37, 38, 39, 40","minutes":90},{"id":"10351967931060","number":15,"title":"T2 · Cap. 41, 42, 43, 44","minutes":90},{"id":"10351967603380","number":16,"title":"T2 · Cap. 45, 46, 47, 48","minutes":89},{"id":"10351693990580","number":17,"title":"T2 · Cap. 49, 50, 51, 52","minutes":90},{"id":"10351693662900","number":18,"title":"T2 · Cap. 53, 54, 55, 56","minutes":89},{"id":"10351537949364","number":19,"title":"T2 · Cap. 57, 58, 59, 60","minutes":90},{"id":"10351537752756","number":20,"title":"T2 · Cap. 61, 62, 63, 64, 65","minutes":112},{"id":"10358550563508","number":21,"title":"T3 · Cap. 1, 2","minutes":46},{"id":"10358550301364","number":22,"title":"T3 · Cap. 3, 4","minutes":46},{"id":"10358550170292","number":23,"title":"T3 · Cap. 5, 6","minutes":46},{"id":"10358404090548","number":24,"title":"T3 · Cap. 7, 8","minutes":45},{"id":"10358403828404","number":25,"title":"T3 · Cap. 9, 10","minutes":46},{"id":"10358403566260","number":26,"title":"T3 · Cap. 11, 12, 13","minutes":69},{"id":"10358721743540","number":27,"title":"T4 · Cap. 1, 2","minutes":45},{"id":"10358721219252","number":28,"title":"T4 · Cap. 3, 4","minutes":45},{"id":"10358642772660","number":29,"title":"T4 · Cap. 5, 6","minutes":46},{"id":"10358642510516","number":30,"title":"T4 · Cap. 7, 8","minutes":46},{"id":"10359036709556","number":31,"title":"T5 · Cap. 1, 2, 3","minutes":79},{"id":"10359036250804","number":32,"title":"T5 · Cap. 4, 5, 6","minutes":76},{"id":"10359035988660","number":33,"title":"T5 · Cap. 7, 8, 9","minutes":76},{"id":"10358837742260","number":34,"title":"T5 · Cap. 10, 11","minutes":26},{"id":"10358836824756","number":35,"title":"T5 · Cap. 12, 13","minutes":26},{"id":"10358836562612","number":36,"title":"T5 · Cap. 14, 15","minutes":26},{"id":"10358817360564","number":37,"title":"T5 · Cap. 16, 17","minutes":26},{"id":"10358816901812","number":38,"title":"T5 · Cap. 18, 19","minutes":26},{"id":"10358816377524","number":39,"title":"T5 · Cap. 20, 21","minutes":26},{"id":"10359501556404","number":40,"title":"T6 · Cap. 1, 2, 3","minutes":70},{"id":"10359383722676","number":41,"title":"T6 · Cap. 4, 5, 6","minutes":70},{"id":"10359383526068","number":42,"title":"T6 · Cap. 7, 8, 9","minutes":71},{"id":"10359269296820","number":43,"title":"T6 · Cap. 10, 11, 12","minutes":70},{"id":"10359268772532","number":44,"title":"T6 · Cap. 13, 14, 15, 16","minutes":94},{"id":"10359596976820","number":45,"title":"T7 · Cap. 1, 2","minutes":47},{"id":"10359544023732","number":46,"title":"T7 · Cap. 3, 4","minutes":46}],"year":1986,"poster":"/series-ok/los-verdaderos-cazafantasmas.jpg"},
+    {"slug":"superman-animada-1996","title":"Superman: la serie animada","genre":"Animación · DC","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":14,"synopsis":"Clark Kent investiga las amenazas que acechan a Metrópolis y usa sus poderes para defenderla de Lex Luthor y otros enemigos.","episodes":[{"id":"14720994314932","number":1,"title":"Cap. 1, 2, 3, 4","minutes":84},{"id":"14720995691188","number":2,"title":"Cap. 5, 6, 7, 8","minutes":85},{"id":"14721686112948","number":3,"title":"Cap. 9, 10, 11, 12","minutes":83},{"id":"14721687816884","number":4,"title":"Cap. 13, 14, 15, 16","minutes":84},{"id":"14751391943348","number":5,"title":"Cap. 17, 18, 19, 20","minutes":83},{"id":"14751393647284","number":6,"title":"Cap. 21, 22, 23, 24","minutes":84},{"id":"14729651161780","number":7,"title":"Cap. 25, 26, 27, 28","minutes":85},{"id":"14729975499444","number":8,"title":"Cap. 29, 30, 31, 32","minutes":69},{"id":"14730256583348","number":9,"title":"Cap. 33, 34, 35, 36","minutes":84},{"id":"14730565192372","number":10,"title":"Cap. 37, 38, 39, 40","minutes":85},{"id":"14730873146036","number":11,"title":"Cap. 41, 42, 43, 44","minutes":85},{"id":"14731238574772","number":12,"title":"Cap. 45, 46, 47, 48","minutes":83},{"id":"14731589192372","number":13,"title":"Cap. 49, 50, 51, 52","minutes":83},{"id":"14731740383924","number":14,"title":"Cap. 53, 54","minutes":42}],"year":1996,"poster":"/series-ok/superman-animada-1996.jpg"},
+    {"slug":"superman-1988","title":"Superman (1988)","genre":"Animación · DC","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":4,"synopsis":"El reportero Clark Kent combina su trabajo junto a Lois Lane con su misión de proteger a la humanidad.","episodes":[{"id":"14733776587444","number":1,"title":"Cap. 1, 2, 3","minutes":71},{"id":"14733385534132","number":2,"title":"Cap. 4, 5, 6","minutes":72},{"id":"14732865768116","number":3,"title":"Cap. 7, 8, 9","minutes":71},{"id":"14732297243316","number":4,"title":"Cap. 10, 11, 12, 13","minutes":95}],"year":1988,"poster":"/series-ok/superman-1988.jpg"},
+    {"slug":"superman-1966","title":"Las nuevas aventuras de Superman","genre":"Animación · DC","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":9,"synopsis":"El héroe de Krypton enfrenta criaturas gigantes, inventores peligrosos y visitantes de otros planetas.","episodes":[{"id":"14714851887796","number":1,"title":"Cap. 1, 2, 3, 4","minutes":27},{"id":"14714732284596","number":2,"title":"Cap. 5, 6, 7, 8","minutes":26},{"id":"14714729794228","number":3,"title":"Cap. 9, 10, 11, 12","minutes":24},{"id":"14714526960308","number":4,"title":"Cap. 13, 14, 15, 16","minutes":25},{"id":"14714525649588","number":5,"title":"Cap. 17, 18, 19, 20","minutes":25},{"id":"14714333235892","number":6,"title":"Cap. 21, 22, 23, 24","minutes":24},{"id":"14714332252852","number":7,"title":"Cap. 25, 26, 27, 28","minutes":24},{"id":"14713996511924","number":8,"title":"Cap. 29, 30, 31, 32","minutes":24},{"id":"14713994480308","number":9,"title":"Cap. 33, 34, 35, 36","minutes":24}],"year":1966,"poster":"/series-ok/superman-1966.jpg"},
+    {"slug":"terramar-2004","title":"Terramar","genre":"Fantasía","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":1,"synopsis":"Un joven con talento para la magia descubre las consecuencias de usar sus poderes sin conocer sus límites.","episodes":[{"id":"15717897472692","number":1,"title":"Cap. 1, 2","minutes":166}],"year":2004,"poster":"/series-ok/terramar-2004.jpg"},
+    {"slug":"star-wars-visions-la-novena-jedi","title":"Star Wars: Visions · La novena Jedi","genre":"Animación · Anime","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":2,"synopsis":"En una galaxia donde los Jedi casi han desaparecido, una joven debe entregar unos sables de luz y descubrir en quién puede confiar.","episodes":[{"id":"15651972844212","number":1,"title":"T1 · Cap. 1, 2, 3, 4","minutes":110},{"id":"15651069561524","number":2,"title":"T1 · Cap. 5, 6, 7, 8","minutes":101}],"year":2026,"poster":"/series-ok/star-wars-visions-la-novena-jedi.jpg"},
+    {"slug":"x-men-1992","title":"X-Men: la serie animada","genre":"Animación · Marvel","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":19,"synopsis":"Los mutantes del profesor Xavier protegen a una sociedad que les teme mientras intentan evitar una guerra con Magneto.","episodes":[{"id":"13578732309172","number":1,"title":"Cap. 1, 2, 3, 4","minutes":85},{"id":"13577996274356","number":2,"title":"Cap. 5, 6, 7, 8","minutes":85},{"id":"13576343521972","number":3,"title":"Cap. 9, 10, 11, 12","minutes":85},{"id":"13576341490356","number":4,"title":"Cap. 13, 14, 15, 16","minutes":85},{"id":"13574847335092","number":5,"title":"Cap. 17, 18, 19, 20","minutes":85},{"id":"13573465901748","number":6,"title":"Cap. 21, 22, 23, 24","minutes":85},{"id":"14173320383156","number":7,"title":"Cap. 25, 26, 27, 28","minutes":85},{"id":"13571778808500","number":8,"title":"Cap. 29, 30, 31, 32","minutes":85},{"id":"13552174762676","number":9,"title":"Cap. 33, 34, 35, 36","minutes":84},{"id":"13551170292404","number":10,"title":"Cap. 37, 38, 39, 40","minutes":85},{"id":"13550544095924","number":11,"title":"Cap. 41, 42, 43, 44","minutes":84},{"id":"13549953551028","number":12,"title":"Cap. 45, 46, 47, 48","minutes":83},{"id":"13549434309300","number":13,"title":"Cap. 49, 50, 51, 52","minutes":83},{"id":"13546041248436","number":14,"title":"Cap. 53, 54, 55, 56","minutes":84},{"id":"13546039937716","number":15,"title":"Cap. 57, 58, 59, 60","minutes":84},{"id":"13544883292852","number":16,"title":"Cap. 61, 62, 63, 64","minutes":83},{"id":"13544881261236","number":17,"title":"Cap. 65, 66, 67, 68","minutes":83},{"id":"13543643613876","number":18,"title":"Cap. 69, 70, 71, 72","minutes":82},{"id":"13543637453492","number":19,"title":"Cap. 73, 74, 75, 76","minutes":80}],"year":1992,"poster":"/series-ok/x-men-1992.jpg"},
+    {"slug":"gi-joe-animada","title":"G.I. Joe","genre":"Animación · Acción","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":28,"synopsis":"Un equipo de especialistas combina estrategia y tecnología para frustrar los planes de la organización Cobra.","episodes":[{"id":"11631070153396","number":1,"title":"Cap. 1, 2, 3","minutes":64},{"id":"11630650198708","number":2,"title":"Cap. 4, 5, 6","minutes":65},{"id":"11630649084596","number":3,"title":"Cap. 7, 8, 9","minutes":61},{"id":"11630149372596","number":4,"title":"Cap. 10, 11, 12","minutes":60},{"id":"11630147472052","number":5,"title":"Cap. 13, 14, 15","minutes":60},{"id":"11619929426612","number":6,"title":"Cap. 16, 17, 18","minutes":61},{"id":"11619927198388","number":7,"title":"Cap. 19, 20, 21","minutes":61},{"id":"11619925887668","number":8,"title":"Cap. 22, 23, 24","minutes":61},{"id":"11619129428660","number":9,"title":"Cap. 25, 26, 27","minutes":61},{"id":"11619127855796","number":10,"title":"Cap. 28, 29, 30","minutes":67},{"id":"11618494909108","number":11,"title":"Cap. 31, 32, 33","minutes":67},{"id":"11618493336244","number":12,"title":"Cap. 34, 35, 36","minutes":67},{"id":"11617881230004","number":13,"title":"Cap. 37, 38, 39","minutes":66},{"id":"11617879657140","number":14,"title":"Cap. 40, 41, 42","minutes":67},{"id":"11616664685236","number":15,"title":"Cap. 43, 44, 45","minutes":67},{"id":"11616660622004","number":16,"title":"Cap. 46, 47, 48","minutes":67},{"id":"11616005917364","number":17,"title":"Cap. 49, 50, 51","minutes":63},{"id":"11616004344500","number":18,"title":"Cap. 52, 53, 54","minutes":61},{"id":"11615237704372","number":19,"title":"Cap. 55, 56, 57","minutes":61},{"id":"11615232461492","number":20,"title":"Cap. 58, 59, 60","minutes":61},{"id":"11607997942452","number":21,"title":"Cap. 61, 62, 63","minutes":61},{"id":"11607997483700","number":22,"title":"Cap. 64, 65, 66","minutes":61},{"id":"11607738944180","number":23,"title":"Cap. 67, 68, 69","minutes":63},{"id":"11607738550964","number":24,"title":"Cap. 70, 71, 72","minutes":61},{"id":"11590946523828","number":25,"title":"Cap. 73, 74, 75","minutes":61},{"id":"11590945737396","number":26,"title":"Cap. 76, 77, 78","minutes":61},{"id":"11590942329524","number":27,"title":"Cap. 79, 80, 81","minutes":62},{"id":"11590940101300","number":28,"title":"Cap. 82, 83, 84","minutes":61}],"year":1985,"poster":"/series-ok/gi-joe-animada.jpg"},
+    {"slug":"gi-joe-venganza-cobra","title":"G.I. Joe: La venganza de Cobra","genre":"Animación · Acción","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":3,"synopsis":"Cobra busca controlar el clima. Los integrantes de G.I. Joe se dispersan por el mundo para impedirlo.","episodes":[{"id":"11590799526580","number":1,"title":"Cap. 1, 2","minutes":45},{"id":"11590797363892","number":2,"title":"Cap. 3, 4","minutes":45},{"id":"11590796774068","number":3,"title":"Cap. 5","minutes":22}],"year":1984,"poster":"/series-ok/gi-joe-venganza-cobra.jpg"},
+    {"slug":"gi-joe-prisioneros-cobra","title":"G.I. Joe: Los prisioneros de Cobra","genre":"Animación · Acción","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":3,"synopsis":"Los agentes de G.I. Joe deben rescatar a sus compañeros y desactivar una amenaza tecnológica de Cobra.","episodes":[{"id":"11590652201652","number":1,"title":"Cap. 1, 2","minutes":45},{"id":"11590651480756","number":2,"title":"Cap. 3, 4","minutes":45},{"id":"11590651153076","number":3,"title":"Cap. 5","minutes":22}],"year":1983,"poster":"/series-ok/gi-joe-prisioneros-cobra.jpg"},
+    {"slug":"max-steel-2000","title":"Max Steel","genre":"Animación · Acción","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":16,"synopsis":"Un deportista adquiere habilidades extraordinarias y se convierte en agente secreto sin abandonar su vida cotidiana.","episodes":[{"id":"10327128345268","number":1,"title":"T1 · Cap. 1, 2","minutes":20},{"id":"10327085419188","number":2,"title":"T1 · Cap. 3, 4","minutes":41},{"id":"10327085157044","number":3,"title":"T1 · Cap. 5, 6","minutes":43},{"id":"10326866135732","number":4,"title":"T1 · Cap. 7, 8","minutes":42},{"id":"10326865742516","number":5,"title":"T1 · Cap. 9, 10","minutes":42},{"id":"10326865611444","number":6,"title":"T1 · Cap. 11, 12, 13","minutes":63},{"id":"10326719924916","number":7,"title":"T2 · Cap. 1, 2","minutes":43},{"id":"10326719269556","number":8,"title":"T2 · Cap. 3, 4","minutes":42},{"id":"10326621358772","number":9,"title":"T2 · Cap. 5, 6","minutes":43},{"id":"10326621096628","number":10,"title":"T2 · Cap. 7, 8","minutes":43},{"id":"10326537931444","number":11,"title":"T2 · Cap. 9, 10","minutes":43},{"id":"10326537669300","number":12,"title":"T2 · Cap. 11, 12, 13","minutes":63},{"id":"10326462040756","number":13,"title":"T3 · Cap. 1, 2","minutes":43},{"id":"10326437071540","number":14,"title":"T3 · Cap. 3, 4","minutes":42},{"id":"10326360722100","number":15,"title":"T3 · Cap. 5, 6","minutes":42},{"id":"10326360591028","number":16,"title":"T3 · Cap. 7, 8, 9","minutes":64}],"year":2000,"poster":"/series-ok/max-steel-2000.jpg"},
+    {"slug":"thor-1966","title":"Thor","genre":"Animación · Marvel","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":3,"synopsis":"El dios del trueno empuña su martillo para proteger la Tierra y Asgard de Loki y otros adversarios.","episodes":[{"id":"15255224584884","number":1,"title":"Cap. 1, 2, 3, 4","minutes":67},{"id":"15255221766836","number":2,"title":"Cap. 5, 6, 7, 8","minutes":67},{"id":"15255218293428","number":3,"title":"Cap. 9, 10, 11, 12","minutes":67}],"year":1966,"poster":"/series-ok/thor-1966.jpg"},
+    {"slug":"blackstar-1981","title":"Blackstar","genre":"Animación · Fantasía","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":6,"synopsis":"Un astronauta llega al planeta Sagar y se une a sus habitantes para enfrentar al tirano que amenaza su libertad.","episodes":[{"id":"14437157702324","number":1,"title":"Cap. 1, 2","minutes":44},{"id":"14436776086196","number":2,"title":"Cap. 3, 4","minutes":44},{"id":"14436566764212","number":3,"title":"Cap. 5, 6","minutes":44},{"id":"14436296886964","number":4,"title":"Cap. 7, 8","minutes":44},{"id":"14436295510708","number":5,"title":"Cap. 9, 10","minutes":44},{"id":"14435922807476","number":6,"title":"Cap. 11, 12, 13","minutes":65}],"year":1981,"poster":"/series-ok/blackstar-1981.jpg"},
+    {"slug":"namor-1966","title":"Namor, el príncipe submarino","genre":"Animación · Marvel","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":5,"synopsis":"El príncipe de Atlantis defiende su reino submarino y se debate entre la lealtad a su pueblo y la relación con la superficie.","episodes":[{"id":"14398255794868","number":1,"title":"Cap. 1, 2","minutes":34},{"id":"14398090644148","number":2,"title":"Cap. 3, 4","minutes":34},{"id":"14397805890228","number":3,"title":"Cap. 5, 6","minutes":34},{"id":"14397257812660","number":4,"title":"Cap. 7, 8","minutes":34},{"id":"14397257222836","number":5,"title":"Cap. 9, 10","minutes":34}],"year":1966,"poster":"/series-ok/namor-1966.jpg"},
+    {"slug":"aquaman-animada","title":"Aquaman","genre":"Animación · DC","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":12,"synopsis":"Aquaman y Aqualad recurren a sus aliados del océano para defender las ciudades submarinas.","episodes":[{"id":"11842981268148","number":1,"title":"Cap. 1, 2, 3","minutes":24},{"id":"11842979891892","number":2,"title":"Cap. 4, 5, 6","minutes":24},{"id":"11842978384564","number":3,"title":"Cap. 7, 8, 9","minutes":24},{"id":"11842496432820","number":4,"title":"Cap. 10, 11, 12","minutes":24},{"id":"11842495253172","number":5,"title":"Cap. 13, 14, 15","minutes":24},{"id":"11842494466740","number":6,"title":"Cap. 16, 17, 18","minutes":24},{"id":"11842092075700","number":7,"title":"Cap. 19, 20, 21","minutes":24},{"id":"11842090764980","number":8,"title":"Cap. 22, 23, 24","minutes":24},{"id":"11842089585332","number":9,"title":"Cap. 25, 26, 27","minutes":24},{"id":"11841828948660","number":10,"title":"Cap. 28, 29, 30","minutes":23},{"id":"11841827834548","number":11,"title":"Cap. 31, 32, 33","minutes":24},{"id":"11841826196148","number":12,"title":"Cap. 34, 35, 36","minutes":24}],"poster":"/series-ok/aquaman-animada.jpg"},
+    {"slug":"flash-gordon-animada","title":"Flash Gordon","genre":"Animación · Ciencia ficción","provider":"okru","directEpisodes":true,"playlist":"","compiled":true,"count":8,"synopsis":"Flash y sus aliados exploran el planeta Mongo y se rebelan contra el dominio de Ming.","episodes":[{"id":"10417011690164","number":1,"title":"Cap. 1, 2, 3","minutes":67},{"id":"10416939928244","number":2,"title":"Cap. 4, 5, 6","minutes":67},{"id":"10416939797172","number":3,"title":"Cap. 7, 8, 9","minutes":67},{"id":"10415811726004","number":4,"title":"Cap. 10, 11, 12","minutes":67},{"id":"10415811529396","number":5,"title":"Cap. 13, 14, 15","minutes":67},{"id":"10415810808500","number":6,"title":"Cap. 16, 17, 18","minutes":69},{"id":"10415616690868","number":7,"title":"Cap. 19, 20, 21","minutes":71},{"id":"10415616035508","number":8,"title":"Cap. 22, 23, 24","minutes":71}],"poster":"/series-ok/flash-gordon-animada.jpg"}
   ]
 }
