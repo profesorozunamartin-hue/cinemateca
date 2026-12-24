@@ -583,3 +583,14 @@ body.cinema{
   content:"";padding:0;background-size:30px 32px,100% 100%,100% 100%;
  }
 }
+
+/* Keep the panorama above the actions on narrow home screens. */
+@media(max-width:600px){
+ .cinema #hero.showcase{height:clamp(348px,92vw,390px)}
+ .cinema #hero .hero-slide .hero-content{justify-content:flex-end;gap:6px}
+ .cinema #hero .hero-slide:after{background:linear-gradient(0deg,#13161b 0%,#13161be8 29%,#13161b99 53%,transparent 90%)}
+ .cinema #hero .hero-slide .hero-art img[data-cm-wide="1"]{height:74%;object-position:center 30%}
+ .cinema #hero .hero-slide .hero-art img[src$="/5344570a325a7abca0c10f11.webp"]{object-position:right top}
+}
+.cinema #grid .film>.poster img[src$="/sGEqHTylawwS6hwKultk1mKUjdB.jpg"]{object-position:right center}
+.cinema #grid .film>.poster img[src$="/5PfHGXosySGs0l1JfeREspy3v6G.jpg"]{object-position:78% center}

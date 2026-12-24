@@ -17,6 +17,15 @@
   ['Basadas en hechos reales',/\b(hechos reales|historia real|true story)\b/],
   ['Ganadoras del Oscar',/\b(ganador[ae]s? (de(l)? |de un )?oscar|oscar winner)\b/]
  ];
+ // Match exact works in the visible feed, never introduce a film or a source.
+ const blockbusters='terminator 2 el juicio final 1991|terminator 2 judgment day 1991|terminator 2 1991|titanic 1997|jurassic park 1993|parque jurasico 1993|matrix 1999|the matrix 1999|gladiador 2000|gladiator 2000|batman 2022|the batman 2022|avengers infinity war 2018|los vengadores 2012|the avengers 2012|volver al futuro 1985|back to the future 1985|mujer bonita 1990|pretty woman 1990|superman 1978|rocky iii 1982|rambo 1982|first blood 1982|rambo ii 1985|batman inicia 2005|el caballero de la noche 2008|batman 1989|el rey leon 1994|forrest gump 1994|shrek 2001|toy story 1995|thor 2011|thor ragnarok 2017|el hombre arana 2002|spider man 2002'.split('|');
+ const classics='perdicion 1944|double indemnity 1944|casablanca 1942|el padrino 1972|bonnie y clyde 1967|bonnie and clyde 1967|vertigo 1958|ciudadano kane 1941|el tercer hombre 1949|psicosis 1960|un tranvia llamado deseo 1951|laura 1944|las aventuras de robin hood 1938'.split('|');
+ const hitRanks=new Map(blockbusters.map((key,i)=>[key,i]));
+ const classicRanks=new Map(classics.map((key,i)=>[key,i]));
+ function rank(m,list=hitRanks){
+  const keys=[m.title,m.original,m.originalTitle,m.original_title].filter(Boolean).map(t=>norm(t)+' '+Number(m.year));
+  return Math.min(...keys.map(k=>list.get(k)??Infinity));
+ }
  const picks=new Set(('el padrino 1972|el padrino ii 1974|casablanca 1942|el pianista 2002|el secreto de sus ojos 2009|matrix 1999|los infiltrados 2006|el viaje de chihiro 2001|batman inicia 2005|los vengadores 2012|doce del patibulo 1967|el ciudadano 1941|el resplandor 1980|psicosis 1960|volver al futuro 1985|titanic 1997|gladiador 2000|forrest gump 1994|la lista de schindler 1993|pulp fiction 1994|el caballero de la noche 2008|el silencio de los inocentes 1991|el bueno el malo y el feo 1966|la vida es bella 1997|el exorcista 1973|parasitos 2019|nueve reinas 2000|relatos salvajes 2014|terminator 2 el juicio final 1991|taxi driver 1976|millennium actress 2001|superman 1978|el padrino iii 1990|batman 2022|el archivo de odessa 1974|la tapadera 1993|el jurado 2003|perdicion 1944|un tranvia llamado deseo 1951|el halcon maltes 1941|doce hombres en pugna 1957|barrio chino 1974|nido de ratas 1954|el tesoro de la sierra madre 1948|tiempos modernos 1936|ciudadano kane 1941|el tercer hombre 1949|el bueno el feo y el malo 1966|vivir 1952|los 400 golpes 1959|esperando la carroza 1985|la patagonia rebelde 1974|jurassic park 1993|el puente sobre el rio kwai 1957|los angeles al desnudo 1997|la noche del cazador 1955|la conversacion 1974|el hombre que mato a liberty valance 1962|sed de mal 1958|avengers infinity war 2018|rocky iii 1982|el bonaerense 2002').split('|'));
  const spotlight=new Set(('casablanca 1942|el padrino 1972|psicosis 1960|taxi driver 1976|matrix 1999|el pianista 2002|los infiltrados 2006|jurassic park 1993|esperando la carroza 1985|el bueno el feo y el malo 1966|los vengadores 2012|batman inicia 2005|relatos salvajes 2014|el secreto de sus ojos 2009|el viaje de chihiro 2001|tiempos modernos 1936|millennium actress 2001|ciudadano kane 1941|el resplandor 1980|avengers infinity war 2018').split('|'));
  const winners=new Set(('casablanca 1942|el padrino 1972|el padrino ii 1974|el pianista 2002|los infiltrados 2006|matrix 1999|jurassic park 1993|ciudadano kane 1941|barrio chino 1974|nido de ratas 1954|el puente sobre el rio kwai 1957|el tesoro de la sierra madre 1948|el secreto de sus ojos 2009|el viaje de chihiro 2001|los angeles al desnudo 1997|un tranvia llamado deseo 1951|el tercer hombre 1949|titanic 1997|gladiador 2000|la lista de schindler 1993|forrest gump 1994|parasitos 2019').split('|'));
@@ -65,6 +74,8 @@
   if(/\b(terror|horror|suspenso|thriller)\b/.test(genre))add('Terror y suspenso');
   const year=Number(m.year),work=norm(m.title)+' '+year;
   if(year>=1888&&year<2000)add('Grandes clásicos');
+  if(rank(m)<Infinity)add('Grandes éxitos de taquilla');
+  else if(year>=1888&&year<=1979)add('Clásicos que hicieron historia');
   if(year>=1980&&year<2000)add(year<1990?'Años 80':'Años 90');
   const votes=Number(m.vote_count??m.voteCount??m.tmdbVotes),rating=Number(m.vote_average??m.voteAverage??m.tmdbRating);
   const rated=votes>=100&&rating>=7&&rating<=10;
@@ -84,17 +95,20 @@
   cache.set(m,data);return data;
  }
  const compare=(a,b)=>Number(b.featured===true)-Number(a.featured===true)||(+a.order||0)-(+b.order||0)||info(b).score-info(a).score||Number(!!b.poster)-Number(!!a.poster);
- function groups(list){
-  const map=new Map(priority.map(x=>[x,[]]));
+ function groups(list,only){
+  const map=new Map((only||priority).map(x=>[x,[]]));
   for(const m of list)for(const label of info(m).labels){
+   if(only&&!map.has(label))continue;
    if(!map.has(label))map.set(label,[]);
    map.get(label).push(m);
   }
   return [...map].filter(([,items])=>items.length).map(([label,items])=>{
-   if(label==='Las mejor valoradas')items.sort((a,b)=>info(b).score-info(a).score);
+   if(label==='Grandes éxitos de taquilla')items.sort((a,b)=>rank(a)-rank(b));
+   else if(label==='Clásicos que hicieron historia')items.sort((a,b)=>rank(a,classicRanks)-rank(b,classicRanks)||compare(a,b));
+   else if(label==='Las mejor valoradas')items.sort((a,b)=>info(b).score-info(a).score);
    else items.sort(compare);
    return {label,items};
   });
  }
- window.CMDiscover={info,groups,compare,norm};
+ window.CMDiscover={info,groups,compare,norm,rank};
 })();

@@ -9,10 +9,10 @@ button,input{border:0;font:inherit;color:inherit;outline:0;border-radius:.85vw;b
 button{cursor:pointer;font-weight:600}
 button:focus,input:focus,#rememberRow:focus-within{background:#eac890;color:#101620;box-shadow:0 0 0 .18vw #ffedcc}
 input:focus::placeholder{color:#364255}
-nav{position:absolute;z-index:5;top:12vh;left:4.5vw;width:5vw;height:82vh;display:flex;flex-direction:column;justify-content:center;gap:.56vh;background:#151d2eff;box-shadow:0 1vw 3vw #0007;border:1px solid #ffffff21;border-radius:1.65vw;padding:.6vw;overflow:hidden;transition:width .2s ease}
+nav{position:absolute;z-index:5;top:12vh;left:2.5vw;width:5.5vw;height:82vh;display:flex;flex-direction:column;justify-content:center;gap:.56vh;background:#151d2ef5;box-shadow:0 1vw 3vw #0007;border:1px solid #ffffff21;border-radius:1.65vw;padding:.6vw;overflow:hidden;transition:width .2s ease}
 body.navOpen nav{width:21vw}
 nav button{display:flex;align-items:center;flex-shrink:0;height:7.7vh;width:100%;padding:0;background:none;white-space:nowrap;font-size:1.48vw;color:#dfe5f2;overflow:hidden}
-nav button svg{flex:none;width:3.75vw;height:2vw;padding:0 .8vw;margin-right:.75vw}
+nav button svg{flex:none;width:4.1vw;height:2.15vw;padding:0 .9vw;margin-right:.75vw}
 nav button.current{background:#303e58;color:#f1cf97}
 nav button:focus,nav button.current:focus{color:white;background:#edd09a;color:#101620;box-shadow:none}
 #top{position:absolute;inset:0 0 auto 0;height:63vh}
@@ -119,7 +119,10 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 #covers :focus small{color:inherit}
 
 /* Keep the full rail within the TV safe area. */
-#rail button{height:6.55vh;font-size:1.38vw}
+#rail button{height:6.55vh;font-size:1.38vw;border-radius:1vw}
+#rail button:focus{font-weight:700}
+#rail button span{font-family:Georgia,serif}
+@media(prefers-reduced-motion:reduce){#rail,#copy,#wall,#bar{transition:none}}
 #saveTV{vertical-align:middle;font-size:1.35vw;margin-left:1vw;border-radius:2vw}
 #saveTV[aria-pressed=true]:not(:focus){color:#edcf92}
 #meta,#group{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

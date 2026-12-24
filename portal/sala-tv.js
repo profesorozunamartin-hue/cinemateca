@@ -2,7 +2,7 @@
 (()=>{
 const $=id=>document.getElementById(id),origin=location.origin;
 const sections=[
- ['home','Destacados','M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z'],
+ ['home','Destacados','M3 10L12 3l9 7v11h-6v-7H9v7H3Z'],
  ['tv','TV en vivo','M3 5h18v13H3zM8 21h8M10 9l5 3-5 3z'],
  ['peliculas','Películas','M2 5h20v15H2zM2 10h20M7 5l-3 5m10-5-3 5m10-5-3 5'],
  ['series','Series','M3 8h18v13H3zM6 5h12M8 2h8M10 12l5 3-5 3z'],
@@ -19,7 +19,21 @@ const search=$('search'), dots=$('dots');
 let slides=[],slide=0,hero=false,rotation,detail=null,returnPos=0,photoToken=0;
 const positions=new Map();
 let columns=new Map(),catalogColumns;
-let homeOrder=[];
+let homeOrder=[],homeLabels=[];
+function homeRows(list){
+ homeLabels=[];
+ const groups=window.CMDiscover.groups(list,['Grandes éxitos de taquilla','Clásicos que hicieron historia','Lo mejor de CineMATE']);
+ const chosen=new Set();
+ const first=[];
+ // The remote moves by five cards. Leave partial groups in the chronological list.
+ for(const {label,items} of groups){
+  const batch=items.filter(m=>!chosen.has(m)&&(m.wide||m.poster)).slice(0,5);
+  if(batch.length!==5)continue;
+  homeLabels.push(label);
+  for(const m of batch){chosen.add(m);first.push(m)}
+ }
+ return first.concat(list.filter(m=>!chosen.has(m)));
+}
 const saveTV=$('saveTV');
 const catalogSections=sections.slice(1);
 sections.push(
@@ -191,6 +205,11 @@ function drawSlides(){
  }
  const editorial=rows.find(m=>window.CMDiscover?.info(m).labels.has('Lo mejor de CineMATE')&&(m.wide||m.poster))||weekly(rows).picks.find(m=>m.wide||m.poster);
  if(editorial&&pool.includes(editorial))pool.unshift(...pool.splice(pool.indexOf(editorial),1));
+ if(window.CMDiscover?.rank){
+  const rank=window.CMDiscover.rank;
+  const hits=pool.filter(m=>rank(m)<Infinity).sort((a,b)=>rank(a)-rank(b)).slice(0,5);
+  return hits.concat(pool.filter(m=>!hits.includes(m))).slice(0,8)
+ }
  return pool.slice(0,8)
 }
 function carousel(saved){
@@ -526,7 +545,7 @@ function showPage(move=true,direction=0){
  wall.replaceChildren();
  const start=Math.floor(pos/5)*5;
  $('counter').textContent='';
- $('group').textContent=detail?(visible[0]?.tag===detail.tag&&detail.tag?'Títulos similares':'Más para ver'):(folders.length?folders[folders.length-1].name:section?sections[section][1]:'Agregadas recientemente');
+ $('group').textContent=detail?(visible[0]?.tag===detail.tag&&detail.tag?'Títulos similares':'Más para ver'):(folders.length?folders[folders.length-1].name:section?sections[section][1]:homeLabels[start/5]||'Agregadas recientemente');
  if(partial)$('counter').textContent='Carga parcial';
  if(!visible.length){
   updateSave(null);++photoToken;delete $('photo').dataset.id;dots.replaceChildren();$('photo').replaceChildren();$('photo').style.backgroundImage='none';$('name').textContent=failed?'No se pudo cargar la sección':'Sin resultados';
@@ -578,12 +597,12 @@ function apply(move=false,keep=0){
  showPage(move)
 }
 // Only public TV cards. Never persist accounts, progress or playback data here.
-const homeKey='cm-tv-home-v1';
+const homeKey='cm-tv-home-v2';
 function cacheHome(list,featured){
  try{
   const compact=({directors,director,duration,id,title,routeTitle,section,poster,wide,year,genre,country,tag,summary,copies,artKey,number})=>
    ({directors,director,duration,id,title,routeTitle,section,poster,wide,year,genre,country,tag,summary,copies,artKey,number});
-  const sample=JSON.stringify({time:Date.now(),cards:list.slice(0,50).map(compact),featured:featured.map(compact)});
+  const sample=JSON.stringify({time:Date.now(),labels:homeLabels,cards:list.slice(0,50).map(compact),featured:featured.map(compact)});
   if(sample.length<128000)localStorage.setItem(homeKey,sample);
  }catch{}
 }
@@ -641,7 +660,7 @@ async function load(n,saved,startup=false){
  wall.style.pointerEvents='none';
  const preview=startup&&!n&&!saved?recentHome():null;
  if(preview){
-  rows=preview.cards;slides=preview.featured;slide=0;hero=true;
+  rows=preview.cards;homeLabels=preview.labels||[];slides=preview.featured;slide=0;hero=true;
   homeOrder=slides.map(m=>m.id);
   apply(true);wall.style.pointerEvents='';
  }
@@ -654,9 +673,7 @@ async function load(n,saved,startup=false){
   if(token!==epoch)return;
   let full=n?items:unique(items.slice().reverse()).sort((a,b)=>(b.added||'').localeCompare(a.added||''));
   if(!n&&window.CMDiscover){
-   const top=full.filter(m=>window.CMDiscover.info(m).labels.has('Lo mejor de CineMATE')).sort(window.CMDiscover.compare).slice(0,20);
-   const selected=new Set(top);
-   if(top.length)full=top.concat(full.filter(m=>!selected.has(m)));
+   full=homeRows(full);
   }
   if(preview){
    if(expandHome(full)){cacheHome(rows,drawSlides());return}
@@ -806,7 +823,7 @@ $('cancel').onclick=closeGate;play.onclick=watch;
 sections.forEach(([key,name,path],n)=>{
  const b=document.createElement('button');b.setAttribute('aria-label',name);
  b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="'+path+'"/></svg>';
- const label=document.createElement('span');label.textContent=name;b.append(label);buttons.push(b);rail.append(b);
+ const label=document.createElement('span');label.textContent=key==='home'?'Inicio':name;b.append(label);buttons.push(b);rail.append(b);
  if(key==='tv')b.onfocus=()=>{if(!cache.tv)data('tv').catch(()=>{})};
  b.onclick=()=>{
   if(!finder.hidden)hideFinder();

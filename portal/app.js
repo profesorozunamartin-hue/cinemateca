@@ -1159,6 +1159,10 @@ function render(){
   const key='__cm_'+genreKey(label),group=curated.get(key);
   if(group)addShelf(grid,label,distinctShelf(group.items).slice(0,20),key,null,false,{curated:true});
  };
+ if(!moviesOnly){
+  showPick('Grandes éxitos de taquilla');
+  showPick('Clásicos que hicieron historia');
+ }
  showPick('Lo mejor de CineMATE');
  if(!moviesOnly){
   try{
@@ -1445,7 +1449,15 @@ async function feature(){
  // The remaining slides are still sampled from the entire catalog and keep their quality checks.
  if(phoneCatalog){
   const local=fresh.filter(m=>localOpeningArt(m)?.wide);
-  if(local.length)enqueue(randomSample(local,1));
+  const rank=window.CMDiscover?.rank;
+  const localHits=rank?local.filter(m=>rank(m)<Infinity):[];
+  if(localHits.length)enqueue(randomSample(localHits,1));
+  else if(local.length&&!fresh.some(m=>rank&&rank(m)<Infinity&&hasHeroArt(m)))enqueue(randomSample(local,1));
+ }
+ if(window.CMDiscover?.rank){
+  const rank=window.CMDiscover.rank;
+  const picks=pool.filter(m=>rank(m)<Infinity&&hasHeroArt(m)).sort((a,b)=>Number(previous.has(work(a)))-Number(previous.has(work(b)))||rank(a)-rank(b));
+  for(const m of picks.slice(0,Math.ceil(HERO_LIMIT/2)))enqueue([m]);
  }
  enqueue(fresh.filter(hasHeroArt));enqueue(fresh.filter(m=>!hasHeroArt(m)));enqueue(older);enqueue(last);
  function remember(m){const key=work(m);recent=recent.filter(x=>x!==key);recent.push(key);recent=recent.slice(-40);try{localStorage.setItem(historyKey,JSON.stringify(recent))}catch{}}
