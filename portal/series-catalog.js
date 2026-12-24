@@ -43,6 +43,9 @@
   const result=definitions.map(([key,title,test])=>({key,title,items:list.filter(test)})).filter(g=>g.items.length);
   const classified=new Set(result.slice(2).flatMap(g=>g.items.map(s=>s.slug)));
   const other=list.filter(s=>!classified.has(s.slug));
+  for(const {label,items} of window.CMDiscover?.groups(list)||[]){
+   if(['Marvel','DC','Anime','Doramas y cine coreano','Superhéroes'].includes(label)||label.startsWith('Colección '))result.push({key:'coleccion-'+norm(label),title:label,items});
+  }
   if(other.length)result.push({key:'otras',title:'Más series y programas',items:other});
   return result;
  }
@@ -141,7 +144,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
   grid.replaceChildren();grid.className=filtered?'films':'catalog-shelves';
   if(filtered){
    const terms=q.split(' ').filter(Boolean);
-   const list=(group?group.items:items).filter(s=>{let text=textIndex.get(s);if(text===undefined){text=norm([s.title,s.seasonSearch,s.genre,s.publisher,s.country].join(' '));textIndex.set(s,text)}return terms.every(t=>text.includes(t))});
+   const list=(group?group.items:items).filter(s=>{let text=textIndex.get(s);if(text===undefined){text=norm([s.title,s.seasonSearch,s.genre,s.publisher,s.country,s.year,window.CMDiscover?.info(s).keywords,window.CMDiscover?.info(s).people].join(' '));textIndex.set(s,text)}return terms.every(t=>text.includes(t))});
    if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,list,card);else{const frag=document.createDocumentFragment();for(const s of list)frag.append(card(s));grid.append(frag)}
    status.hidden=list.length>0;status.textContent=list.length?'':'No se encontraron series.';
   }else{

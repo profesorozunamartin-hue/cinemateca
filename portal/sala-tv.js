@@ -123,6 +123,7 @@ function discover(movies,series){
  const films=unique(movies),year=new Date().getFullYear();
  const result=[];
  const add=(name,items,info)=>{if(items.length)result.push(folder(name,items,info))};
+ for(const {label,items} of window.CMDiscover?.groups([...films,...series])||[])add(label,items);
  const feature=weekly(films);
  add('Esta semana · '+feature.name,feature.picks,'La selección semanal de CineMATE');
  const history=new Set([...watching().keys(),...(profile?readRows('cm-tv-seen:'+profile):[])]);
@@ -140,7 +141,7 @@ function discover(movies,series){
  add('Estrenos recientes',recent.sort((a,b)=>String(b.release||b.year).localeCompare(String(a.release||a.year))),'Últimos doce meses o año en curso cuando solo conocemos el año.');
  add('Agregadas recientemente',films.slice().reverse().sort((a,b)=>(b.added||'').localeCompare(a.added||'')).slice(0,60),'Novedades del catálogo de películas.');
  add('Sagas y universos',collections(films,m=>[...(m.groups||[]),...families.filter(([,re])=>re.test(cleanText(m.title))||(m.aliases||[]).some(a=>re.test(cleanText(a)))).map(([name])=>name)]));
- add('Por intérprete',collections(films,m=>m.cast||[]));
+ add('Por intérprete',collections(all,m=>window.CMDiscover?.info(m).cast||m.cast||[]));
  add('Por dirección',collections(films,m=>m.directors||[]));
  return result
 }
@@ -188,7 +189,7 @@ function drawSlides(){
   const j=i+Math.floor(Math.random()*(pool.length-i));
   [pool[i],pool[j]]=[pool[j],pool[i]];
  }
- const editorial=weekly(rows).picks.find(m=>m.wide||m.poster);
+ const editorial=rows.find(m=>window.CMDiscover?.info(m).labels.has('Lo mejor de CineMATE')&&(m.wide||m.poster))||weekly(rows).picks.find(m=>m.wide||m.poster);
  if(editorial&&pool.includes(editorial))pool.unshift(...pool.splice(pool.indexOf(editorial),1));
  return pool.slice(0,8)
 }
@@ -645,7 +646,12 @@ async function load(n,saved,startup=false){
  try{
   const key=current(),items=personal()||key==='explore'?await loadShelf(key):await data(n?key:'peliculas');
   if(token!==epoch)return;
-  const full=n?items:unique(items.slice().reverse()).sort((a,b)=>(b.added||'').localeCompare(a.added||''));
+  let full=n?items:unique(items.slice().reverse()).sort((a,b)=>(b.added||'').localeCompare(a.added||''));
+  if(!n&&window.CMDiscover){
+   const top=full.filter(m=>window.CMDiscover.info(m).labels.has('Lo mejor de CineMATE')).sort(window.CMDiscover.compare).slice(0,20);
+   const selected=new Set(top);
+   if(top.length)full=top.concat(full.filter(m=>!selected.has(m)));
+  }
   if(preview){
    if(expandHome(full)){cacheHome(rows,drawSlides());return}
    saved={...snapshot(),detailId:detail?.id};
@@ -828,11 +834,21 @@ function typo(a,b){
  if(a.length!==b.length)return a.slice(i)===b.slice(i+1);
  return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
 }
+// Match a partial surname or multiple prefixes within the same person's name.
+function personMatch(entry,words){
+ return entry.people.find(p=>words.every(w=>p.parts.some(t=>t.startsWith(w))));
+}
 function matchScore(m,words,q){
  if(m.names.includes(q))return 0;
+ if(/^\d{4}$/.test(q)&&m.card.section!=='tv'){
+  if(String(m.card.year)===q)return 1;
+  return m.names.some(n=>n.includes(q))?2:-1;
+ }
+ if(q.length>=3&&personMatch(m,words))return 1;
  if(m.names.some(n=>n.startsWith(q+' ')||(' '+n+' ').includes(' '+q+' ')))return 1;
  if(m.names.some(n=>n.startsWith(q)))return 2;
  if(q.length>=4&&m.names.some(name=>typo(q,name)))return 2;
+ if(q==='dc'&&m.card.section!=='tv')return m.tokens.includes(q)?1:-1;
  if(words.every(w=>m.tokens.some(t=>t===w||w.length<4&&t.startsWith(w)))||
     words.every(w=>m.titleTokens.some(t=>t.startsWith(w))))return 3;
  if(words.every(w=>m.tokens.some(t=>t===w||typo(w,t))))return 4;
@@ -870,7 +886,9 @@ function drawCovers(move){
    img.src=src.replace(/\/(?:original|w1280)\//,'/w500/');box.append(img)
   }else fallback(box,m);
   label.textContent=m.title;
-  meta.textContent=[sections.find(s=>s[0]===m.section)[1],m.year].filter(Boolean).join(' · ');
+  const query=cleanText(term);
+  const person=query.length>=3&&window.CMDiscover?.info(m).people.find(name=>query.split(' ').every(w=>cleanText(name).split(' ').some(t=>t.startsWith(w))));
+  meta.textContent=[person||sections.find(s=>s[0]===m.section)[1],m.year].filter(Boolean).join(' · ');
   b.append(box,label,meta);b.onfocus=()=>{cursor=first+i};
   b.onclick=()=>pick(m);covers.append(b)
  });
@@ -913,8 +931,10 @@ function openFinder(resume=false){
     if(token!==generation)return;
     const card=list[i];
     const names=aliases(card);
-    const tokens=cleanText([...names,card.genre,card.year,card.country,name,card.credits,card.directors,card.cast,k==='tv'?card.number:''].join(' ')).split(' ');
-    entries.push({card,names,tokens,titleTokens:names.join(' ').split(' ')})
+    const extra=k==='tv'?null:window.CMDiscover?.info(card);
+    const people=(extra?.people||[...(card.cast||[]),...(card.directors||[])]).map(name=>({name,parts:cleanText(name).split(' ')}));
+    const tokens=cleanText([...names,extra?.keywords,extra?.cast,card.groups,card.genre,card.year,card.country,name,card.credits,card.directors,card.cast,k==='tv'?card.number:''].join(' ')).split(' ');
+    entries.push({card,names,tokens,people,titleTokens:names.join(' ').split(' ')})
    }
    indexes.set(k,entries)
   }).catch(()=>{if(token===generation)missed=true}).finally(()=>{

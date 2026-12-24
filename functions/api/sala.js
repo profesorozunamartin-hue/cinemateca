@@ -20,10 +20,14 @@ function card(m){
  if(!id||!title||m.hidden||m.adult||Number(m.minAge)>=18||/(?:18\+|\+18|\badultos?\b|\bxxx\b)/i.test([m.rating,m.genre,m.category,m.ageRating].join(' ')))return [];
  const poster=picture(m.poster)||picture(m.logo)||picture(m.image)||(/^[\w-]{11}$/.test(m.image)?'https://i.ytimg.com/vi/'+m.image+'/hqdefault.jpg':'');
  const date=v=>/^\d{4}-\d{2}-\d{2}/.test(String(v))?clean(v,10):'';
+ const vote=Number(m.vote_average??m.voteAverage??m.tmdbRating),count=Number(m.vote_count??m.voteCount??m.tmdbVotes);
  return [{id,title,poster,
+  ...(m.featured===true?{featured:true}:{}),
+  ...(Number.isFinite(+m.order)&&+m.order?{order:+m.order}:{}),
+  ...(vote>0&&vote<=10&&Number.isSafeInteger(count)&&count>0?{vote_average:vote,vote_count:count}:{}),
   aliases:names(m.original,m.originalTitle,m.original_title,m.alternativeTitles,m.titleEs,m.titleLatino,m.aliases),
   directors:names(m.director,m.directors),
-  groups:names(m.saga,m.franchise,m.collection,m.belongs_to_collection,m.universe),
+  groups:names(m.saga,m.franchise,m.collection,m.belongs_to_collection,m.universe,m.studio,m.production_companies,m.genres),
   added:date(m.addedAt||m.createdAt||m.dateAdded),release:date(m.releaseDate||m.release_date),
   cast:names(m.cast,m.castNames,m.actors),credits:names(m.director,m.directors,m.genres,m.category,m.original,m.author,m.artist),wide:picture(m.backdrop),year:clean(m.year,8),genre:clean(m.genre||m.network||m.category),country:clean(m.country),summary:clean(m.synopsis||m.description,360)}];
 }
