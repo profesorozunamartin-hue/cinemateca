@@ -1224,13 +1224,22 @@
       "publisher": "Guillermo Stacco · A3 Vision",
       "count": 1,
       "playlist": "",
-      "video": "TbJp91Z_wd0",
-      "minutes": 0,
+      "video": "",
+      "minutes": 22,
       "image": "TbJp91Z_wd0",
-      "episodes": [],
-      "source": "https://www.youtube.com/watch?v=TbJp91Z_wd0",
+      "episodes": [
+        {
+          "id": "18370245757597",
+          "season": 1,
+          "episode": 1,
+          "title": "La historia del mate"
+        }
+      ],
+      "source": "https://ok.ru/video/18370245757597",
       "synopsis": "Un documental sobre la historia del mate, su tradición y su importancia cultural. Dirección de Guillermo Stacco y producción de A3 Vision.",
-      "originalGenre": "Historia · Cultura"
+      "originalGenre": "Historia · Cultura",
+      "provider": "okru",
+      "directOk": true
     },
     {
       "section": "documentales",

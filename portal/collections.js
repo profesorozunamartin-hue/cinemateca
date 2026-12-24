@@ -54,7 +54,8 @@ function card(s){const article=node('article','film collection-card'),a=node('a'
 function shelf(parent,label,rows,link){if(!rows.length)return;const section=node('section','catalog-shelf'),head=node('div','shelf-head'),actions=node('div','shelf-actions'),frame=node('div','shelf-frame'),rail=node('div','films shelf-rail'),prev=node('button','shelf-arrow shelf-prev','‹'),next=node('button','shelf-arrow shelf-next','›');rail.tabIndex=0;rail.setAttribute('aria-label',label);const heading=node('h3','shelf-title',label);if(link){const categoryLink=node('a','shelf-category-link',label);categoryLink.href=link;heading.replaceChildren(categoryLink)}head.append(heading);rows.forEach(s=>rail.append(card(s)));const update=()=>{prev.hidden=rail.scrollLeft<=2;next.hidden=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-2};for(const [b,d] of [[prev,-1],[next,1]]){b.type='button';b.setAttribute('aria-label',(d<0?'Anterior: ':'Siguiente: ')+label);b.onclick=()=>window.CineMATESlideShelf(rail,d*rail.clientWidth)}rail.addEventListener('scroll',update,{passive:true});frame.append(rail,prev,next);section.append(head,frame);parent.append(section);window.CineMATEArt?.prime?.(rail);requestAnimationFrame(update);if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(update);observer.observe(rail);section.cmDispose=()=>observer.disconnect()}return section}
 function groups(list){const map=new Map();for(const s of list){const g=s.network||s.genre?.split(' · ')[0]||'Más títulos';if(!map.has(g))map.set(g,[]);map.get(g).push(s)}return [...map.entries()].sort((a,b)=>{const ai=networkOrder.indexOf(a[0]),bi=networkOrder.indexOf(b[0]);if(ai>=0&&bi>=0)return ai-bi;if(ai>=0)return 1;if(bi>=0)return -1;return b[1].length-a[1].length||a[0].localeCompare(b[0],'es')})}
 function detail(s){
- if(referenceOk(s)){referenceDetail(s);return}
+ const singleOk=s.section==='documentales'&&s.count===1&&directOk(s);
+ if(!singleOk&&referenceOk(s)){referenceDetail(s);return}
  let seasonIndex=0;
  if(Array.isArray(s.officialSeasons)&&s.officialSeasons.length){
   seasonIndex=Math.min(s.officialSeasons.length-1,Math.max(0,(Number(new URLSearchParams(location.search).get('temporada'))||1)-1));
@@ -83,20 +84,22 @@ function detail(s){
  function start(i,offset=0){
   if(!Number.isInteger(i)||i<0||i>=Math.max(s.count,known.length,resolvedIds.length))return;
   const ep=s.episodes?.[i]||{},iframe=node('iframe'),continuity=window.CineMATEContinuity;
-  let url;const id=resolvedIds[i]||ep.id||(i===0?s.video:null);const individual=videoOk(id);
-  if(individual)url='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1'+(offset>0?'&start='+Math.floor(offset):'');
+  let url;const id=resolvedIds[i]||ep.id||(i===0?s.video:null);const individual=!singleOk&&videoOk(id);
+  if(singleOk)url='https://ok.ru/videoembed/'+ep.id+'?autoplay=1';
+  else if(individual)url='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1'+(offset>0?'&start='+Math.floor(offset):'');
   else if(playlistOk(s.playlist))url='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(s.playlist)+'&index='+(s.dynamicPlaylist&&!s.playlistZeroBased?i+1:i)+'&autoplay=1';
   else return;
   window.CineMATEBack?.enter('collection-play',()=>{continuity?.reset(screen);screen.replaceChildren();screen.hidden=true});
   played=true;stopProbe();continuity?.reset(screen,true);
-  iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');iframe.src=url;iframe.title=s.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+  if(!singleOk)iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');
+  iframe.src=url;iframe.title=s.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
   const queued=Math.max(s.count,known.length,resolvedIds.length)>1;
   if(queued){
    iframe.dataset.cmMultipart='1';
    iframe.title=s.title+' · '+(ep.title||'Episodio '+(i+1));
   }
   const trackable=individual&&Boolean(continuity?.prepare(iframe));
-  if(!individual&&continuity)continuity.prepareList(iframe);continuity?.ownFullscreen(iframe);
+  if(!singleOk&&!individual&&continuity)continuity.prepareList(iframe);continuity?.ownFullscreen(iframe);
   const cover=(queued&&intro.querySelector('.collection-intro-art')?.currentSrc)||editorialPoster(s,true)||(videoOk(s.image)?art(s.image):individual?art(id):'');
   if(window.CineMATEMask)window.CineMATEMask.playback(screen,iframe,iframe.title,cover,queued?()=>start(i,offset):undefined);else screen.replaceChildren(iframe);
   screen.hidden=false;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));rememberCollection(s);
@@ -104,7 +107,9 @@ function detail(s){
    if(i+1<Math.max(s.count,known.length,resolvedIds.length)&&!buttons[i+1]?.disabled)return {title:s.episodes?.[i+1]?.title||s.title+' · Episodio '+(i+2),index:i+1};
    if(!queued){const item=nextCollection(s);return item?{title:item.title,item}:null}return null;
   },onNext:n=>{if(n.item){const u=new URL(rowUrl(n.item),location.origin);u.searchParams.set('continuar','1');location.assign(u.href)}else start(n.index)}};
-  if(trackable)continuity.attach(screen,iframe,options);
+  if(singleOk){
+   if(!continuity?.attachOk?.(screen,iframe,{...options,offset}))continuity?.attachUntracked?.(screen,options);
+  }else if(trackable)continuity.attach(screen,iframe,options);
   else if(!individual&&continuity){
    const message=continuity.attachUntracked(screen,options);message('Identificando episodios…');
    continuity.resolveList(screen,iframe,s.playlist,i,values=>{if(!iframe.isConnected)return;if(s.count>1)applyIds(values);else known[0]=values[0];resolvedIds=values.slice();buttons.forEach((b,j)=>{b.disabled=j>=values.length});if(videoOk(resolvedIds[i]))start(i)},()=>message('No se pudo identificar la lista. Usá Siguiente para continuar.'));
