@@ -1,0 +1,85 @@
+.cinema #searchPanel{scroll-margin-top:84px}
+.cinema #searchPanel .cm-search-field{max-width:none}
+.cinema #searchTypes{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;padding:4px 3px}
+.cinema #searchTypes button{white-space:nowrap;flex:none}
+.cm-visual-head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 14px}
+.cinema .cm-visual-head h2{margin:0;font:600 clamp(23px,2.2vw,32px)/1.2 Georgia,serif}
+#visualSearch button{color:var(--text);background:#191e26;border:1px solid #454f5e;cursor:pointer;font:600 16px/1.25 system-ui;border-radius:12px;padding:10px;min-height:44px;text-align:left}
+#visualSearch .cm-visual-head button,#visualSearch>button{color:var(--gold);flex:none}
+#visualSearch>button{margin:14px 0}
+.cm-topic-grid,.cm-topic-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+#visualSearch .cm-topic-grid button{position:relative;overflow:hidden;aspect-ratio:1.88;min-height:100px;padding:0;background-image:url('/sala-categorias.webp');background-size:400% 300%;border-color:#ffffff22}
+#visualSearch .cm-topic-grid span{display:flex;position:absolute;inset:0;align-items:flex-end;padding:clamp(9px,1.1vw,18px);background:linear-gradient(transparent 20%,#080b1250 50%,#080b12f7);color:white;text-shadow:0 1px 4px black;font-size:clamp(15px,1.6vw,25px)}
+.cm-topic-options button{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere}
+.cm-topic-options img{width:48px;height:65px;object-fit:cover;border-radius:5px}
+.cm-topic-options small{color:var(--gold);margin-left:auto}
+#visualSearch button:is(:hover,:focus-visible){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+@media(max-width:1000px){.cm-topic-grid,.cm-topic-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .cm-topic-grid,.cm-topic-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cinema #searchTypes{scrollbar-width:none;margin-top:10px}
+ .cinema #searchTypes button{font-size:14px;padding:8px 14px}
+ .cinema #searchPanel .cm-search-field input{font-size:16px;min-width:0}
+ #visualSearch .cm-topic-grid button{aspect-ratio:1.7}
+ #visualSearch .cm-topic-options button{font-size:14px;gap:6px;padding:6px}
+ .cm-topic-options img{width:33px;height:48px}
+}
+/* Selector de canales de la app móvil, la web y la PWA. */
+.cm-tv .cm-channel-browser [hidden]{display:none!important}
+.cm-tv .tv-sidebar.cm-channel-browser .tv-filters{grid-template-columns:minmax(0,1fr) minmax(115px,42%)!important;align-items:center}
+.cm-tv .cm-channel-browser .tv-filters .tv-search{grid-column:1;min-width:0;padding:0 7px;gap:5px}
+.cm-channel-browser #tvSearch{width:100%;min-width:0}
+.cm-tv .cm-channel-browser .tv-filters #tvCountry{grid-column:2;font-size:14px;padding:0 4px}
+.cm-channel-browser #tvKind{grid-column:1/-1}
+.cm-channel-browser:not(.cm-show-themes) #tvKind{display:none!important}
+.cm-channel-browser .cm-themes{display:flex;flex:none;gap:7px;overflow-x:auto;padding:3px 9px;scrollbar-width:none;overscroll-behavior:contain}
+.cm-channel-browser .cm-themes::-webkit-scrollbar{display:none}
+.cm-themes button{flex:0 0 30%;position:relative;overflow:hidden;min-width:0;height:68px;border-radius:9px;border:1px solid #ffffff25;padding:0;background:#232c39 url('/tv-temas.webp') no-repeat;background-size:400% 400%;cursor:pointer}
+.cm-themes span{position:absolute;inset:0;display:flex;align-items:flex-end;text-align:left;font:700 13px/1.15 system-ui;padding:6px;color:white;background:linear-gradient(transparent,#080c13e8);text-shadow:0 1px 3px black;overflow-wrap:anywhere}
+.cm-themes button:is(:hover,[aria-pressed=true]){box-shadow:0 0 0 2px #e3c17d;border-color:#e3c17d}
+.cm-theme-bar{display:flex;justify-content:space-between;align-items:center;flex:none;gap:4px;padding:0 9px}
+.cm-theme-bar button{border:0;background:none;color:#e3c17d;padding:0 2px;min-height:40px;font:600 13px system-ui;cursor:pointer}
+.cm-theme-bar button:first-child{color:#d8e1ec}
+.cm-tv .cm-show-themes .cm-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:auto;max-height:32vh;flex:0 1 auto;min-height:60px}
+.cm-tv .cm-channel-browser #tvChannels{flex:1 1 auto}
+.cm-tv #tvTheater.tv-desktop-expanded .cm-channel-browser.tv-mobile-grid.is-open{left:14px;right:auto;top:14px;bottom:14px;width:min(385px,37vw);max-height:calc(100% - 28px)}
+.cm-tv .tv-desktop-expanded .cm-channel-browser:not(.cm-show-themes) .cm-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-height:149px;overflow:auto}
+@media(min-width:851px) and (min-height:560px){
+ #tvTheater.tv-desktop-expanded:has(.cm-channel-browser.is-open) #tvScreen{margin-left:auto;width:calc(100% - min(385px,37vw) - 26px)}
+}
+@media(max-height:500px){
+ .cm-channel-browser .cm-themes button{height:56px}
+ .cm-theme-bar button{min-height:33px}
+ .cm-tv .cm-show-themes .cm-themes{max-height:22vh}
+ .cm-tv .cm-channel-browser .tv-age{font-size:12px;margin:0}
+ .cm-tv #tvTheater .cm-channel-browser #tvChannels .tv-tune{padding:4px 8px}
+}
+@media(orientation:portrait) and (max-width:850px){
+ .cm-tv #tvTheater.tv-expanded:has(.cm-channel-browser.is-open) #tvScreen{height:min(56.25vw,40dvh);width:100%;position:absolute;top:0}
+ .cm-tv #tvTheater.tv-expanded .cm-channel-browser.tv-mobile-grid.is-open{top:min(56.25vw,40dvh);left:0;right:0;bottom:0;width:100%;max-height:none;border-radius:15px 15px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ .cm-tv #tvTheater.tv-expanded:has(.cm-channel-browser.is-open)>.tv-remote-wrap{bottom:calc(100% - min(56.25vw,40dvh) + 6px)}
+}
+@media(min-width:851px) and (min-height:560px){
+ .cm-tv #tvTheater.tv-desktop-expanded:has(.cm-channel-browser.is-open) .tv-remote-wrap{left:calc(50% + min(192.5px,18.5vw) + 13px);width:calc(100% - min(385px,37vw) - 26px);transform:translateX(-50%)}
+}
+@media(orientation:portrait) and (max-width:850px){
+ html.cm-web-tv-open body.cm-tv #tvTheater.tv-expanded:has(.cm-channel-browser) #tvScreen{position:absolute;inset:0 0 auto;height:min(56.25vw,40dvh);width:100%}
+ html.cm-web-tv-open body.cm-tv #tvTheater.tv-expanded .cm-channel-browser.tv-mobile-grid.is-open{inset:min(56.25vw,40dvh) 0 0!important;height:auto!important;max-height:none!important;align-self:stretch}
+ html.cm-web-tv-open body.cm-tv #tvTheater:has(.cm-channel-browser) .cm-tv-rotate{inset:min(56.25vw,40dvh) 0 0;justify-content:flex-start;padding:18px;gap:12px;overflow:auto}
+ html.cm-web-tv-open body.cm-tv #tvTheater:has(.cm-channel-browser.is-open) .cm-tv-rotate{display:none}
+ html.cm-web-tv-open body.cm-tv #tvTheater:has(.cm-channel-browser) .tv-remote-wrap{bottom:calc(100% - min(56.25vw,40dvh));height:68px}
+ html.cm-web-tv-open body.cm-tv #tvTheater:has(.cm-channel-browser) #tvMobileChannels{visibility:hidden}
+}
+@media(orientation:landscape) and (max-width:1100px){
+ .cm-tv #tvTheater.tv-expanded:not(.tv-desktop-expanded) .cm-channel-browser.tv-mobile-grid.is-open{grid-area:1/1;position:absolute;inset:8px 8px auto auto;height:calc(100% - 16px);max-height:calc(100% - 16px);margin:0;transform:none;align-self:start;justify-self:end}
+}
+@media(min-width:1001px){
+ .cinema #searchPanel:has(.cm-topic-grid button){padding-top:4px;margin-top:0}
+ .cinema #searchPanel .cm-search-heading{margin-bottom:12px}
+ .cinema #searchPanel .cm-search-heading h1{font-size:40px}
+ .cinema #searchPanel .cm-search-field,.cinema #searchPanel .cm-search-field input{min-height:52px}
+ .cinema #searchPanel .cm-search-field input{padding-block:9px}
+ .cinema #searchTypes{margin-top:10px}
+ .cinema .cm-visual-head{margin:12px 0}
+ #visualSearch .cm-topic-grid button{aspect-ratio:auto;height:clamp(108px,calc((100dvh - 425px)/3),185px)}
+}
