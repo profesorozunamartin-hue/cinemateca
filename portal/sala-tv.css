@@ -160,3 +160,20 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 .liveGuide #meta{margin-bottom:1.5vh}
 .liveGuide.navOpen #wall,.liveGuide.navOpen #bar{opacity:.35}
 @media(min-aspect-ratio:19/10){.liveGuide #livePreview{width:88vh}.liveGuide #copy{top:67vh}}
+
+/* Use the original finder background, keyboard and focus palette. */
+#finder:not(.tvFinder) .finderTitle>:not(h2){display:none}
+.tvFinder #phrase:empty:before{content:attr(data-hint)}
+.tvFinder .finderTitle{display:flex;align-items:center;gap:.7vw;height:10vh}
+.tvFinder #resultTitle{margin:0;white-space:nowrap}
+.tvFinder #tvPage{font-size:1.05vw;color:#c1ccdb;margin-right:auto}
+.tvFinder .finderTitle button{padding:.55vw .9vw;font-size:1.23vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:21vw}
+.tvFinder #covers{gap:1.8vh .9vw}
+.tvFinder #covers .topic{height:18.5vh;position:relative;padding:0;color:white}
+.tvFinder #covers .topic:focus{box-shadow:0 0 0 .24vw #edcf92}
+.topic i,.topic:after{position:absolute;inset:0}
+.topic i{background-image:url('/tv-temas.webp');background-size:400% 400%;transform:scale(1.035)}
+.topic:after{content:'';background:linear-gradient(transparent 33%,#101620ed)}
+.tvFinder #covers .topic span{position:absolute;bottom:.45vw;left:.45vw;z-index:1;font-size:1.48vw;text-shadow:0 1px 3px #101620}
+.tvFinder #covers.countries button{height:10.4vh}
+.tvFinder #covers.countries span{white-space:normal}

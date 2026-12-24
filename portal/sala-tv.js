@@ -164,7 +164,7 @@ function closeFolder(){
 }
 
 function snapshot(){
- return {section,selectedId:rows[detail?returnPos:pos]?.id,homeOrder,path:folders.map(f=>f.name),pos:detail?returnPos:pos,heroId:hero?item()?.id:null,
+ return {section,tvFilter,selectedId:inLive()?visible[pos]?.id:rows[detail?returnPos:pos]?.id,homeOrder,path:folders.map(f=>f.name),pos:detail?returnPos:pos,heroId:hero?item()?.id:null,
   columns:[...(detail?catalogColumns:columns)]}
 }
 function moveTo(next,vertical=0){
@@ -440,7 +440,7 @@ function liveRows(move){
  const first=Math.max(0,Math.min(pos-3,visible.length-7));
  const nodes=[];
  const prior=new Map([...wall.children].map(b=>[b.dataset.channel,b]));
- $('group').textContent='TV en vivo';
+ $('group').textContent=['TV en vivo',tvFilter?.topic,tvFilter?.country].filter(Boolean).join(' · ');
  $('counter').textContent='';
  for(let i=first;i<Math.min(first+7,visible.length);i++){
   const m=visible[i],old=prior.get(m.id);
@@ -567,6 +567,11 @@ function showPage(move=true,direction=0){
 }
 function apply(move=false,keep=0){
  columns=new Map();detail=null;visible=rows;
+ if(current()==='tv'&&tvFilter){
+  const selected=rows[keep],list=filterChannels(tvFilter);
+  if(list.length){visible=list;keep=Math.max(0,list.indexOf(selected))}
+  else tvFilter=null
+ }
 
  pos=Math.min(keep,Math.max(0,visible.length-1));
 
@@ -627,6 +632,7 @@ async function load(n,saved,startup=false){
  clearTimeout(rotation);hero=false;detail=null;slides=[];dots.replaceChildren();
  folders=[];partial=false;saveTV.hidden=true;section=n;const token=++epoch;
  buttons.forEach((b,i)=>b.classList.toggle('current',i===n));
+ tvFilter=current()==='tv'?saved?.tvFilter||null:null;
  failed=false;rows=visible=[];pos=0;play.hidden=true;
 
  ++photoToken;delete $('photo').dataset.id;$('photo').replaceChildren();
@@ -666,6 +672,7 @@ async function load(n,saved,startup=false){
 
   const restored=saved?.selectedId?rows.findIndex(m=>m.id===saved.selectedId):-1;
   apply(!rail.contains(document.activeElement)&&finder.hidden&&shade.hidden,restored>=0?restored:saved?saved.pos:0);
+  if(tvFinder)renderTV(document.activeElement===countryBtn);
   if(!n)cacheHome(rows,slides);
   if(wall.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
    wall.motion=wall.animate([{opacity:.65},{opacity:1}],{duration:150});
@@ -681,7 +688,7 @@ async function load(n,saved,startup=false){
    try{localStorage.removeItem(homeKey)}catch{}
    rows=visible=[];slides=[];hero=false;detail=null;clearTimeout(rotation)
   }
-  failed=true;showPage(finder.hidden&&shade.hidden&&!rail.contains(document.activeElement))
+  failed=true;if(tvFinder)renderTV();showPage(finder.hidden&&shade.hidden&&!rail.contains(document.activeElement))
  }
  finally{clearTimeout(waiting);if(token===epoch)wall.style.pointerEvents=''}
 }
@@ -802,6 +809,7 @@ sections.forEach(([key,name,path],n)=>{
  const label=document.createElement('span');label.textContent=name;b.append(label);buttons.push(b);rail.append(b);
  if(key==='tv')b.onfocus=()=>{if(!cache.tv)data('tv').catch(()=>{})};
  b.onclick=()=>{
+  if(!finder.hidden)hideFinder();
   fromResults=false;  if(n===section&&!failed&&!partial&&!personal()&&current()!=='explore'){enterContent();return}
   if(rows.length)positions.set(section,snapshot());
   load(n,positions.get(n)).then(()=>{if(section===n&&document.activeElement===b)enterContent()})
@@ -854,7 +862,121 @@ function matchScore(m,words,q){
  if(words.every(w=>m.tokens.some(t=>t===w||typo(w,t))))return 4;
  return -1
 }
+// Live TV uses the existing keyboard and the public cards already loaded by the guide.
+const tvTopics=['Noticias','Cine','Deportes','Infantil','Anime','Series','Música','Documentales',
+ 'Entretenimiento','Aire','Streaming','Radios','Cultura y educación','Religión','Institucional','TV general'];
+const topicHints=[/\b(noticias|news|noticiero|noticias24|cnn|euronews)\b/,/\b(cine|cinema|movies|films|peliculas)\b/,
+ /\b(sports?|deportes|futbol|espn|formula 1)\b/,/\b(kids|infantil|cartoon network|disney junior)\b/,/\banime\b/,
+ /\b(series|novelas|telenovelas)\b/,/\b(musica|music|mtv)\b/,
+ /\b(documentary|documentales|docubox|discovery channel|national geographic|nat geo)\b|^history( |$)/];
+const topicsByCard=new WeakMap();
+function channelTopics(m){
+ if(!topicsByCard.has(m)){
+  const name=cleanText(m.title),genre=cleanText(m.genre);
+  const primary=({'formula 1':'Deportes',cristiano:'Religión','series animadas':'Series'})[genre]||m.genre;
+  const list=tvTopics.filter((t,i)=>i<15&&(cleanText(t)===cleanText(primary)||topicHints[i]?.test(name)));
+  topicsByCard.set(m,list.length?list:['TV general'])
+ }
+ return topicsByCard.get(m)
+}
+let tvFinder=false,tvFilter=null,country='',countryMenu=false,optionsTV=[];
+const countryBtn=$('countryTV'),allBtn=$('allTV');
+function filterChannels(f){
+ return rows.filter(m=>(!f.country||m.country===f.country)&&(!f.topic||channelTopics(m).includes(f.topic)))
+}
+function showChannels(f,selected){
+ const list=f?filterChannels(f):rows;
+ if(!list.length)return;
+ hideFinder();originView=null;tvFilter=f;visible=list;
+ pos=Math.max(0,list.indexOf(selected));showPage(true)
+}
+function renderTV(move=false){
+ const wasGrid=covers.contains(document.activeElement);
+ const q=cleanText(term);
+ const pool=country?rows.filter(m=>m.country===country):rows;
+ const countries=[...new Set(rows.map(m=>m.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+ countryBtn.textContent=(country||'Todos los países')+' ▾';
+ allBtn.textContent=countryMenu?'Volver':'Ver todos';
+ phrase.textContent=term;
+ phrase.dataset.hint=countryMenu?'Buscar país':'Buscar canal por nombre o número';
+ let heading;
+ if(countryMenu){
+  heading='Elegí un país';
+  optionsTV=['',...countries].filter(c=>cleanText(c||'Todos los países').includes(q)).map(c=>({
+   label:c||'Todos los países',select:()=>{country=c;toggleCountries(false)}
+  }))
+ }else if(q){
+  heading='Canales';
+  const numeric=/^\d+$/.test(q);
+  const found=pool.filter(m=>numeric?m.number===Number(q)||cleanText(m.title).includes(q):
+   q.split(' ').every(w=>cleanText([m.title,m.genre,m.country,...channelTopics(m)].join(' ')).includes(w)));
+  if(numeric)found.sort((a,b)=>Number(b.number===+q)-Number(a.number===+q));
+  optionsTV=found.map(m=>({label:String(m.number).padStart(3,'0')+' · '+m.title,card:m,
+   select:()=>showChannels(country?{country}:null,m)}))
+ }else{
+  heading='Explorar canales';
+  const available=new Set(pool.flatMap(channelTopics));
+  optionsTV=tvTopics.filter(t=>available.has(t)).map(topic=>({label:topic,art:tvTopics.indexOf(topic),
+   select:()=>showChannels({country,topic})}))
+ }
+ $('resultTitle').textContent=optionsTV.length?heading:failed?'Canales no disponibles':!rows.length?'Cargando…':'Sin resultados';
+ cursor=0;drawTV(move||wasGrid)
+}
+function toggleCountries(open){
+ countryMenu=open;term='';renderTV(true)
+}
+countryBtn.onclick=()=>toggleCountries(!countryMenu);
+allBtn.onclick=()=>countryMenu?toggleCountries(false):showChannels(country?{country}:null);
+function drawTV(move){
+ const size=countryMenu?15:cleanText(term)?6:9;
+ const first=Math.floor(cursor/size)*size;
+ covers.classList.toggle('countries',countryMenu);
+ covers.replaceChildren();
+ optionsTV.slice(first,first+size).forEach((option,i)=>{
+  const b=document.createElement('button'),label=document.createElement('span');
+  label.textContent=option.label;b.title=option.label;
+  if(option.art!=null){
+   const art=document.createElement('i');
+   art.style.backgroundPosition=(option.art%4*100/3)+'% '+(Math.floor(option.art/4)*100/3)+'%';
+   b.className='topic';b.append(art)
+  }else if(option.card){
+   const box=document.createElement('div'),m=option.card;
+   if(m.poster){
+    const img=new Image();img.alt='';img.referrerPolicy='no-referrer';
+    img.onerror=()=>img.remove();img.src=m.poster;box.append(img)
+   }
+   b.append(box)
+  }
+  b.append(label);b.onfocus=()=>{cursor=first+i};b.onclick=option.select;covers.append(b)
+ });
+ $('tvPage').textContent=optionsTV.length>size?(first/size+1)+'/'+Math.ceil(optionsTV.length/size)+ (first+size<optionsTV.length?' ↓':' ↑'):'';
+ if(move)focus(covers.children[cursor-first]||countryBtn)
+}
+function tvKey(k){
+ const a=document.activeElement;
+ if(a===countryBtn||a===allBtn){
+  if(k==='ok')a.click();
+  else if(k==='left')focus(a===allBtn?countryBtn:letters.children[keyPos]);
+  else if(k==='right')focus(allBtn);
+  else if(k==='down')focus(covers.children[0]);
+  return true
+ }
+ if(!covers.contains(a)||!['left','right','up','down'].includes(k))return false;
+ if(k==='left'&&cursor%3===0)focus(letters.children[keyPos]);
+ else if(k==='up'&&cursor<3)focus(countryBtn);
+ else{
+  const next=cursor+({left:-1,right:1,up:-3,down:3})[k];
+  if(next>=0&&next<optionsTV.length){
+   const local=Array.from(covers.children).indexOf(a)+next-cursor;
+   cursor=next;
+   if(covers.children[local])focus(covers.children[local]);else drawTV(true)
+  }
+  else if(k==='down'&&Math.floor(cursor/3)<Math.floor((optionsTV.length-1)/3)){cursor=optionsTV.length-1;drawTV(true)}
+ }
+ return true
+}
 function renderMatches(){
+ if(tvFinder){renderTV();return}
  const q=cleanText(term),words=q.split(' ');
  const last=covers.contains(document.activeElement)?matches[cursor]:null;
  const buckets=[[],[],[],[],[]];
@@ -898,6 +1020,7 @@ function editPhrase(c){
  restoreId='';
  term=(c==='Borrar'?term.slice(0,-1):term+(c==='Espacio'?' ':c)).slice(0,72);
  phrase.textContent=term;phrase.scrollLeft=phrase.scrollWidth;
+ if(tvFinder){renderTV();return}
  clearTimeout(delay);delay=setTimeout(renderMatches,65)
 }
 for(const [i,c] of ['Borrar','Espacio',...'abcdefghijklmnñopqrstuvwxyz1234567890'].entries()){
@@ -907,6 +1030,7 @@ for(const [i,c] of ['Borrar','Espacio',...'abcdefghijklmnñopqrstuvwxyz123456789
 }
 function hideFinder(){
  ++generation;clearTimeout(delay);finder.hidden=true;
+ tvFinder=false;finder.classList.remove('tvFinder');covers.classList.remove('countries');optionsTV=[];
  covers.replaceChildren();matches=[];cursor=0;
  // Only retain the active index and movies between searches.
  for(const key of indexes.keys())if(key!==current()&&key!=='peliculas')indexes.delete(key);
@@ -919,6 +1043,10 @@ function openFinder(resume=false){
  }
  fromResults=false;
  clearTimeout(rotation);finder.hidden=false;phrase.textContent=term;
+ if(current()==='tv'&&!resume){
+  tvFinder=true;country=tvFilter?.country||'';countryMenu=false;
+  finder.classList.add('tvFinder');renderTV(true);return
+ }
  focus(letters.children[keyPos]);
  const token=++generation;
  const todo=catalogSections.filter(([k])=>!indexes.has(k));
@@ -943,6 +1071,7 @@ function openFinder(resume=false){
  }
 }
 function pick(m){
+ tvFilter=null;
  const results=indexes.get(m.section);
  hideFinder();fromResults=true;restoreId=identity(m);
  positions.set(originView.section,originView);
@@ -960,6 +1089,7 @@ function exitFinder(){
  }else enterContent()
 }
 function finderKey(k){
+ if(tvFinder&&tvKey(k))return true;
  restoreId='';
  if(k==='ok'){if(letters.contains(document.activeElement)||covers.contains(document.activeElement))document.activeElement.click();return true}
  if(k==='rewind'){editPhrase('Borrar');return true}
@@ -974,7 +1104,7 @@ function finderKey(k){
   let n=keyPos;
   const end=letters.children.length-1,col=n<2?n:(n-2)%7;
   if(k==='right'&&(n===1||col===6||n===end)){
-   clearTimeout(delay);renderMatches();focus(covers.children[0]);return true
+   clearTimeout(delay);renderMatches();focus(covers.children[0]||(tvFinder?countryBtn:null));return true
   }
   if(k==='left'&&col)n--;
   if(k==='right')n++;
@@ -984,7 +1114,7 @@ function finderKey(k){
  }
  return true
 }
-lens.onclick=search.onclick=()=>{if(finder.hidden)openFinder(fromResults);else focus(letters.children[keyPos])};
+lens.onclick=search.onclick=()=>{if(finder.hidden)openFinder(fromResults&&current()!=='tv');else focus(letters.children[keyPos])};
 
 // Keep remote input inside the dialog. WebView can otherwise dismiss the IME on Back.
 const pad=$('pad'), keys=$('keys');
@@ -1056,7 +1186,9 @@ function back(){
  }
  if(editing){closeKeys();return true}
  if(!shade.hidden){closeGate();return true}
+ if(tvFinder&&countryMenu){toggleCountries(false);return true}
  if(!finder.hidden){exitFinder();return true}
+ if(inLive()&&tvFilter){showChannels(null,item());return true}
  if(fromResults){openFinder(true);return true}
  const a=document.activeElement;
  if(detail){leaveDetail();enterContent();return true}
