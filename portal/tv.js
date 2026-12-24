@@ -254,7 +254,7 @@ async function stream(c,token,retry=true){const v=el('video');v.controls=!native
   clear();
   return stream(c,next,false);
  }
- c.channel?youtube(c,++generation):fail(token,c)};v.addEventListener('playing',()=>success(token),{once:true});v.addEventListener('loadedmetadata',()=>{if(token!==generation)return;loading.hidden=true;v.play().catch(e=>{if(token===generation&&e.name==='NotAllowedError')clearTimeout(playerTimer)})},{once:true});v.addEventListener('error',fallback,{once:true});timeLimit(token,c,fallback);try{if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls;v.play().catch(()=>{});return}const Hls=await getHls();if(token!==generation||failed)return;if(!Hls.isSupported()){fallback();return}hls=new Hls({enableWorker:true,...(c.id==='tv-ar-chaco-tv'?{lowLatencyMode:false,liveSyncDurationCount:1}:{lowLatencyMode:true}),maxBufferLength:12,backBufferLength:20,startLevel:-1,capLevelToPlayerSize:false,abrBandWidthUpFactor:0.75});hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fallback()});hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===generation)v.play().catch(()=>{})});hls.loadSource(c.hls);hls.attachMedia(v)}catch(_){fallback()}}
+ c.channel?youtube(c,++generation):fail(token,c)};v.addEventListener('playing',()=>success(token),{once:true});v.addEventListener('loadedmetadata',()=>{if(token!==generation)return;loading.hidden=true;v.play().catch(e=>{if(token===generation&&e.name==='NotAllowedError')clearTimeout(playerTimer)})},{once:true});v.addEventListener('error',fallback,{once:true});timeLimit(token,c,fallback);try{if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls;v.play().catch(()=>{});return}const Hls=await getHls();if(token!==generation||failed)return;if(!Hls.isSupported()){fallback();return}hls=new Hls({enableWorker:true,...(c.id==='tv-ar-chaco-tv'?{lowLatencyMode:false,liveSyncDurationCount:1}:{lowLatencyMode:true}),maxBufferLength:12,backBufferLength:20,startLevel:preview?0:-1,capLevelToPlayerSize:preview,abrBandWidthUpFactor:0.75});hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fallback()});hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===generation)v.play().catch(()=>{})});hls.loadSource(c.hls);hls.attachMedia(v)}catch(_){fallback()}}
 async function magicStream(c,token){
  const v=el('video');v.controls=!nativeMobile&&!preview;v.autoplay=true;v.playsInline=true;v.preload='auto';v.muted=soundIsOff();v.volume=volume/100;media.append(v);maintainLinearVideo(v,token);
  let failed=false;
@@ -268,7 +268,7 @@ async function magicStream(c,token){
   if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls;play();return}
   const Hls=await getHls();if(token!==generation||failed)return;
   if(!Hls.isSupported()){reject('HLS no compatible');return}
-  hls=new Hls({enableWorker:true,lowLatencyMode:false,startLevel:-1,capLevelToPlayerSize:false,abrBandWidthUpFactor:0.75});
+  hls=new Hls({enableWorker:true,lowLatencyMode:false,startLevel:preview?0:-1,capLevelToPlayerSize:preview,abrBandWidthUpFactor:0.75});
   hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){const status=Number(d.response?.code);reject(String(d.details||d.type||'Error HLS')+(status>0?' / HTTP '+status:''))}});
   hls.on(Hls.Events.MANIFEST_PARSED,play);
   hls.loadSource(c.hls);hls.attachMedia(v)
@@ -436,6 +436,12 @@ if(preview){
  const style=el('style');
  style.textContent='body.cm-tv>*:not(#tvMedia){display:none!important}body.cm-tv #tvMedia{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;background:#080f1a}body.cm-tv #tvMedia :is(video,iframe){width:100%!important;height:100%!important;border:0;object-fit:contain}';
  document.head.append(style);document.body.append(media);
+ window.cmTunePreview=id=>{
+  if(id===null){generation++;clear();return true}
+  const channel=catalog.find(c=>c.id===id&&permitted(c)&&visibleChannel(c));
+  if(!channel){window.parent.postMessage({channel:id,state:'unavailable'},location.origin);return true}
+  selected=channel;start();return true
+ };
  start();return
 }
 installTvGuard();shareChannel(selected);render();updateBar();if(nativeMobile){cover.hidden=false;loading.hidden=true;error.hidden=true}else{setExpanded(true);start()}void refreshVisibility();setInterval(refreshVisibility,sala?tvPollDelay(180000):60000);

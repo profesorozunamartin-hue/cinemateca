@@ -380,28 +380,46 @@ function showPreviewBadge(m){
  badge.append(top,bottom);previewBadge=badge;preview.append(badge);
  previewBadgeTimer=setTimeout(clearPreviewBadge,6000)
 }
-function stopPreview(){
+function stopPreview(reuse=false){
  clearPreviewBadge();
  clearTimeout(tuneDelay);clearTimeout(previewTimeout);
- previewFrame?.remove();previewFrame=null;previewId=null;
+ previewId=null;
+ // Reuse only a ready, same-origin player. Events such as pagehide always dispose it.
+ let kept=false;
+ if(reuse===true){
+  try{kept=previewFrame?.contentWindow?.cmTunePreview?.(null)===true}catch{}
+ }
+ if(!kept){previewFrame?.remove();previewFrame=null}
  statusLine.hidden=false;statusLine.textContent=''
 }
 function cuePreview(){
  if(!inLive()||!finder.hidden||!shade.hidden||document.hidden){stopPreview();return}
  const m=item();
  if(previewId===m.id&&session)return;
- stopPreview();
+ stopPreview(Boolean(session));
  if(!session){statusLine.textContent='Ingresá para ver la señal en vivo';return}
  previewId=m.id;
  statusLine.textContent='Sintonizando…';
- // Pressing and holding the remote should not start a decoder for every row.
+ if(m.poster){
+  const logo=new Image();
+  logo.alt='';logo.referrerPolicy='no-referrer';
+  logo.style.cssText='position:absolute;bottom:56%;width:24%;height:27%;object-fit:contain';
+  logo.onerror=()=>logo.remove();logo.src=m.poster;statusLine.prepend(logo)
+ }
+ // Coalesce remote repeats without reloading the guide and player libraries.
  tuneDelay=setTimeout(()=>{
+  const title=m.title+' en vivo';
+  previewTimeout=setTimeout(()=>{statusLine.textContent='Vista previa no disponible'},18000);
+  if(previewFrame){
+   previewFrame.title=title;
+   try{if(previewFrame.contentWindow.cmTunePreview(m.id))return}catch{}
+   previewFrame.remove()
+  }
   const frame=document.createElement('iframe');
-  frame.title=m.title+' en vivo';frame.tabIndex=-1;frame.allow='autoplay; encrypted-media';
+  frame.title=title;frame.tabIndex=-1;frame.allow='autoplay; encrypted-media';
   frame.src=destination(m)+'?cmPreview=1';
-  previewFrame=frame;preview.append(frame);
-  previewTimeout=setTimeout(()=>{statusLine.textContent='Vista previa no disponible'},18000)
- },320)
+  previewFrame=frame;preview.append(frame)
+ },120)
 }
 window.addEventListener('message',e=>{
  if(!previewFrame||e.origin!==origin||e.source!==previewFrame.contentWindow||e.data?.channel!==previewId)return;
@@ -422,7 +440,7 @@ function liveRows(move){
  const nodes=[];
  const prior=new Map([...wall.children].map(b=>[b.dataset.channel,b]));
  $('group').textContent='TV en vivo';
- $('counter').textContent=(pos+1)+' / '+visible.length;
+ $('counter').textContent='';
  for(let i=first;i<Math.min(first+7,visible.length);i++){
   const m=visible[i],old=prior.get(m.id);
   if(old&&old.dataset.index===String(i)){
