@@ -1,35 +1,35 @@
 {
-  "checkedAt": "2026-12-24T01:57:34.238107+00:00",
+  "checkedAt": "2026-12-24T03:28:07.362714+00:00",
   "channels": [
     {
       "id": "c5n",
       "name": "C5N",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "tn",
       "name": "TN",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "a24",
       "name": "A24",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "lnmas",
       "name": "LN+",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "cronica",
       "name": "Crónica TV",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "canal26",
@@ -40,8 +40,8 @@
     {
       "id": "argentina12",
       "name": "Argentina 12",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "tvpublica",
@@ -52,14 +52,14 @@
     {
       "id": "elnueve",
       "name": "El Nueve",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "diputados",
       "name": "Diputados TV",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "luzu",
@@ -70,14 +70,14 @@
     {
       "id": "dw",
       "name": "DW Español",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "france24",
       "name": "France 24 Español",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "nmas",
@@ -94,20 +94,20 @@
     {
       "id": "rcn",
       "name": "Noticias RCN",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "chv",
       "name": "CHV Noticias",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "univision",
       "name": "N+ Univision",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "telefuturo",
@@ -118,8 +118,8 @@
     {
       "id": "euronews",
       "name": "Euronews Español",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "peppa",
@@ -148,8 +148,8 @@
     {
       "id": "hiox-telefe",
       "name": "Telefe",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-eltrece",
@@ -160,14 +160,14 @@
     {
       "id": "hiox-america",
       "name": "América TV",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-ciudad",
       "name": "Canal de la Ciudad",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-net",
@@ -178,14 +178,14 @@
     {
       "id": "hiox-eldoce",
       "name": "El Doce (Córdoba)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-canal10",
       "name": "Canal 10 Córdoba",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-siete-mendoza",
@@ -214,14 +214,14 @@
     {
       "id": "hiox-canale",
       "name": "Canal E",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-destape",
@@ -268,8 +268,8 @@
     {
       "id": "hiox-urbana",
       "name": "Urbana Play",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-futurock",
@@ -292,14 +292,14 @@
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-somos",
       "name": "Somos Radio AM 530",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-radio-nacional",
@@ -328,32 +328,32 @@
     {
       "id": "hiox-t13",
       "name": "T13 (Chile)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-24-horas-tvn",
       "name": "24 Horas (Chile)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-meganoticias",
       "name": "Meganoticias (Chile)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-milenio",
       "name": "Milenio (México)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-telediario",
       "name": "Telediario (México)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-imagen-noticias",
@@ -364,8 +364,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
     },
     {
       "id": "hiox-abc-tv-paraguay",
@@ -382,50 +382,50 @@
     {
       "id": "hiox-vpitv",
       "name": "VPItv (Venezuela)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-rtve-24h",
       "name": "Canal 24 horas (RTVE)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-al-jazeera",
       "name": "Al Jazeera English",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-dw-news",
       "name": "DW News",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-nhk-world",
       "name": "NHK World-Japan",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-abc-news-australia",
       "name": "ABC News (Australia)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "danilo-gloriana-montero",
       "name": "Danilo y Gloriana Montero",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "caso-cerrado",
       "name": "Caso Cerrado",
-      "status": "offline",
-      "detail": "Live status: None"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "iron-man-anime",
@@ -5236,6 +5236,5442 @@
     {
       "id": "tv-ve-un24",
       "name": "UN24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-abtv-bariloche",
+      "name": "ABTV Bariloche",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-canal-10-goya",
+      "name": "Canal 10 Goya",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-canal-2-mar-del-plata",
+      "name": "Canal 2 Mar del Plata",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-canal-4-jujuy",
+      "name": "Canal 4 Jujuy",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-canal-4-posadas",
+      "name": "Canal 4 Posadas",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-canal-6-posadas",
+      "name": "Canal 6 Posadas",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-catamarca-tv",
+      "name": "Catamarca TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-celta-tv",
+      "name": "Celta TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-el-gourmet-south",
+      "name": "El Gourmet South",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-europa-europa",
+      "name": "Europa Europa",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-mercurio-noticias",
+      "name": "Mercurio Noticias",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-metro-tv",
+      "name": "Metro TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-neox-tv",
+      "name": "Neox TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-ng-federal",
+      "name": "NG Federal",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-plus-perfil",
+      "name": "+Perfil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-radio-conexion-web-tv",
+      "name": "Radio Conexión Web TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-space",
+      "name": "Space",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-telpin-tv-canal-2-hd",
+      "name": "Telpin TV Canal 2 HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-tyc-sports-free-live-sports",
+      "name": "TyC Sports (Free Live Sports)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ar-unife-tv",
+      "name": "UNIFE TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bo-ceacom-tv",
+      "name": "CEACOM TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bo-coral-tv",
+      "name": "Coral TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bo-delta-tv",
+      "name": "Delta TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bo-radio-clasica-tv",
+      "name": "Radio Clasica TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bo-radio-kollasuyo",
+      "name": "Radio Kollasuyo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bo-radio-mega-tv-amazonia",
+      "name": "Radio Mega TV Amazonia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bo-radio-tv-mega",
+      "name": "Radio TV Mega",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bo-sucremanta-tv",
+      "name": "Sucremanta TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bo-zuraca-tv",
+      "name": "Zuraca TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-13c",
+      "name": "13C",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-13-festival",
+      "name": "13 Festival",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-13-humor",
+      "name": "13 Humor",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-13t",
+      "name": "13T",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-adn-tv",
+      "name": "ADN TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-agricultura-tv",
+      "name": "Agricultura TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-canal-chilote",
+      "name": "Canal Chilote",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-canal-latino-54",
+      "name": "Canal Latino 54",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-canal-survision-alerce",
+      "name": "Canal Survision Alerce",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-coyhaique-tv",
+      "name": "Coyhaique TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-genial-tv",
+      "name": "Genial TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-gvision",
+      "name": "GVision",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-iquique-tv",
+      "name": "Iquique TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-la-chilena-tv",
+      "name": "La Chilena TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-la-clave",
+      "name": "La Clave",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-libelulachile-tv",
+      "name": "LibelulaChile TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-radio-bohemia-tv",
+      "name": "Radio Bohemia TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-radio-frecuencia-uno",
+      "name": "Radio Frecuencia Uno",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-radio-universal",
+      "name": "Radio Universal",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-solotv",
+      "name": "SoloTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-t13-en-vivo",
+      "name": "T13 En Vivo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cl-ucv-television",
+      "name": "UCV Televisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-anc-television",
+      "name": "ANC Televisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-bendicion-channel",
+      "name": "Bendicion Channel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-canal-55-telemorisco-tv",
+      "name": "Canal 55 Telemorisco TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-canal-9-cosespu",
+      "name": "Canal 9 Cosespu",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-canal-womtv",
+      "name": "Canal Womtv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-cnc-pereira",
+      "name": "CNC Pereira",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-cnc-tulua",
+      "name": "CNC Tulua",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-kalu-tv",
+      "name": "Kalu TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-streamforce-360",
+      "name": "StreamForce 360",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-tdi-colombia",
+      "name": "TDI Colombia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-tele-mocoa-canal-10",
+      "name": "Tele Mocoa Canal 10",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-tevecolombia",
+      "name": "TeveColombia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-co-tv3-la-plata",
+      "name": "TV3 La Plata",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-360-rftv",
+      "name": "360 RFTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-bestclasicostv",
+      "name": "BestClasicosTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-canal-1-costa-rica",
+      "name": "Canal 1 (Costa Rica)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-canal-8",
+      "name": "Canal 8",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-coto-brus-tv",
+      "name": "Coto Brus TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-cristo-vision-canal-31",
+      "name": "Cristo Vision Canal 31",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-extrema-kids-tv",
+      "name": "Extrema Kids TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-gamtv-cr",
+      "name": "GAMTV.cr",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-la-potente-radio-tv",
+      "name": "La Potente Radio TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-luz-naciente-tv",
+      "name": "Luz Naciente TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-tdtv",
+      "name": "TDtv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-telemas",
+      "name": "TeleMas",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-telesur-costa-rica",
+      "name": "TeleSUR Costa Rica",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-tv-sur-canal-14",
+      "name": "TV Sur Canal 14",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cr-voiceover-radio-tv",
+      "name": "VoiceOver Radio TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cu-prensa-latina-tv",
+      "name": "Prensa Latina TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-bacan-te-veo",
+      "name": "Bacan Te Veo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-ciracu-tv",
+      "name": "Ciracu TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-gaviota-tv",
+      "name": "Gaviota TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-hechos-ecuador",
+      "name": "Hechos Ecuador",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-ieanjesus-ecuador",
+      "name": "IeanJesus Ecuador",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-infinita-tv",
+      "name": "Infinita TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-la-perla-radio-tv",
+      "name": "La Perla Radio TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-radio-alegria-98-5-fm",
+      "name": "Radio Alegria 98.5 FM",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-radio-america-estereo-guayaquil",
+      "name": "Radio America Estereo Guayaquil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-radio-america-estereo-ibarra",
+      "name": "Radio America Estereo Ibarra",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-radio-america-estereo-quito",
+      "name": "Radio America Estereo Quito",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-radio-antena-uno-cuenca",
+      "name": "Radio Antena Uno Cuenca",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-radio-bonita-106-7-fm-la-mana",
+      "name": "Radio Bonita 106.7 FM La Mana",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-radio-cuenca-estereo",
+      "name": "Radio Cuenca Estereo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-radio-fm-mundo-quito",
+      "name": "Radio FM Mundo Quito",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-radio-la-nueva-97-7-fm-tulcan",
+      "name": "Radio La Nueva 97.7 FM Tulcan",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-red-tve-ventanas",
+      "name": "Red TVE Ventanas",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-studio-plus-tv",
+      "name": "Studio + TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-telemar",
+      "name": "Telemar",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-telerama",
+      "name": "Telerama",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ec-vos-y-tv",
+      "name": "Vos y TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-sv-canal-3-impresionante",
+      "name": "Canal 3 Impresionante",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-3-24",
+      "name": "3/24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-7tv-cordoba",
+      "name": "7TV Cordoba",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-8-tv-cadiz",
+      "name": "8 TV Cadiz",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-afortunadas-tv",
+      "name": "Afortunadas TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-almeria-24h-tv",
+      "name": "Almeria 24h TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-a-punt",
+      "name": "A Punt",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-arabi-tv-yecla",
+      "name": "Arabi TV Yecla",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-bcn-gospel-tv-hd",
+      "name": "BCN Gospel TV HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-cadena-elite-granada",
+      "name": "Cadena Elite Granada",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-canal-4-catalunya",
+      "name": "Canal 4 Catalunya",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-canal-4-mallorca",
+      "name": "Canal 4 Mallorca",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-canalcosta-huelva",
+      "name": "CanalCosta Huelva",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-canal-sur-andalucia",
+      "name": "Canal Sur Andalucia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-cine-friki",
+      "name": "Cine Friki",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-cine-western-espana",
+      "name": "Cine Western (España)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-ciudades-del-ocio-tv",
+      "name": "Ciudades del Ocio TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-clan",
+      "name": "Clan",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-condavision",
+      "name": "Condavision",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-costa-noroeste-tv-sanlucar-de-barrameda",
+      "name": "Costa Noroeste TV Sanlucar de Barrameda",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-dejate-de-historias-tv",
+      "name": "Dejate de Historias TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-diez-tv-las-villas",
+      "name": "Diez TV Las Villas",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-diez-tv-ubeda",
+      "name": "Diez TV Ubeda",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-distrito-tv",
+      "name": "Distrito TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-estepona-television",
+      "name": "Estepona Televisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-etb1",
+      "name": "ETB1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-etb2",
+      "name": "ETB2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-goiena-eus",
+      "name": "Goiena Eus",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-guada-tv",
+      "name": "Guada TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-historia",
+      "name": "Historia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-la-1",
+      "name": "La 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-la-8-mediterraneo",
+      "name": "La 8 Mediterraneo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-logos-tv-espana",
+      "name": "Logos TV (España)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-mytime-movie-network-espana",
+      "name": "MyTime Movie Network (España)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-punt-3",
+      "name": "Punt 3",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-radio-carnaval-tv",
+      "name": "Radio Carnaval TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-taroteame",
+      "name": "Taroteame",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-tef-eivissa-i-formentera",
+      "name": "TEF Eivissa i Formentera",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-telemadrid-hd",
+      "name": "Telemadrid HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-teleonuba",
+      "name": "Teleonuba",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-tenerife-plus-tv",
+      "name": "Tenerife Plus TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-es-tv3cat",
+      "name": "TV3Cat",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-3abn-international",
+      "name": "3ABN International",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-aliento-vision",
+      "name": "Aliento Vision",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-america-s-voice",
+      "name": "America's Voice",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-america-teve",
+      "name": "America TeVe",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-babyfirst",
+      "name": "BabyFirst",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-bein-sports-xtra-en-espanol",
+      "name": "beIN SPORTS XTRA en Español",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-biz-tv",
+      "name": "Biz TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-bloomberg",
+      "name": "Bloomberg",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-bloomberg-tv-plus",
+      "name": "Bloomberg TV +",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-botflix-radioo",
+      "name": "Botflix Radioo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-botflix-tv",
+      "name": "Botflix TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-bpx-tv-radio",
+      "name": "BPX TV Radio",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-canal-de-la-fe",
+      "name": "Canal de la Fe",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-cartoon-cartoons",
+      "name": "Cartoon Cartoons",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-cbn-espanol",
+      "name": "CBN Español",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-cerritos-tv3",
+      "name": "Cerritos TV3",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-cheddar",
+      "name": "Cheddar",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-cinemax-latin-america",
+      "name": "Cinemax Latin America",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-city-tv-channel-3-41",
+      "name": "City TV Channel 3/41",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-classic-arts-showcase",
+      "name": "Classic Arts Showcase",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-cnn-en-espanol",
+      "name": "CNN en Español",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-cnn-international-north-america",
+      "name": "CNN International North America",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-creatv-channel-30",
+      "name": "CreaTV Channel 30",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-cruz-tv",
+      "name": "Cruz TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-ctv-estados-unidos",
+      "name": "CTV (Estados Unidos)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-daystar-tv-espanol",
+      "name": "Daystar TV Español",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-e-latin-america-andes",
+      "name": "E! Latin America Andes",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-flohockey",
+      "name": "FloHockey",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-floracing",
+      "name": "FloRacing",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-hmi-promz-news",
+      "name": "HMI PROMZ NEWS",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-hola-tv-latin-america",
+      "name": "Hola! TV Latin America",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-hope-channel-inter-america",
+      "name": "Hope Channel Inter-America",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-kajou-tv",
+      "name": "Kajou TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-knino",
+      "name": "KNino",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-ksce-38-1",
+      "name": "KSCE 38.1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-ksce-38-3",
+      "name": "KSCE 38.3",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-majestad-tv",
+      "name": "Majestad TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-maxcine",
+      "name": "Maxcine",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-maxcine-2",
+      "name": "Maxcine 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-maxcine-comedy",
+      "name": "Maxcine Comedy",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-maxcine-family",
+      "name": "Maxcine Family",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-maxcine-kids",
+      "name": "Maxcine Kids",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-newsmax-tv",
+      "name": "Newsmax TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-nick-jr-latin-america",
+      "name": "Nick Jr. Latin America",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-pct-channel-26",
+      "name": "PCT Channel 26",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-pct-channel-27",
+      "name": "PCT Channel 27",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-racer-select",
+      "name": "Racer Select",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-radio-tele-sentinel",
+      "name": "Radio Tele Sentinel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-rth-tv1",
+      "name": "RTH-TV1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-rth-tv2-gospel",
+      "name": "RTH-TV2 Gospel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-runtime-espanol",
+      "name": "Runtime Español",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-shalom-world",
+      "name": "Shalom World",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-shalom-world-prayer",
+      "name": "Shalom World Prayer",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-sumtv-latino",
+      "name": "SUMtv Latino",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-teve-vida-network",
+      "name": "Teve Vida Network",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-weathernation",
+      "name": "WeatherNation",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-wox-tv",
+      "name": "WOX TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-youdotgov",
+      "name": "YouDotGov",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-yu-gi-oh-en-espanol",
+      "name": "Yu-Gi-Oh! en espanol",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-yuma-channel-72",
+      "name": "Yuma Channel 72",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-yuma-channel-73",
+      "name": "Yuma Channel 73",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-aurora-media-films",
+      "name": "Aurora Media Films",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-barbe-tv",
+      "name": "Barbe TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-canal-30-tv-bethel",
+      "name": "Canal 30 TV Bethel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-canal-tv-radio-maya-tgba",
+      "name": "Canal TV Radio Maya TGBA",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-mas-tv",
+      "name": "MAS TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-nim-tv",
+      "name": "Nim TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-radio-coatan-canal-21",
+      "name": "Radio Coatan Canal 21",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-sas-tv",
+      "name": "SAS TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-telecosta",
+      "name": "Telecosta",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gt-vision-tv",
+      "name": "Vision TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-alsacias-television",
+      "name": "Alsacias Televisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-canal-11-honduras",
+      "name": "Canal 11 (Honduras)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-canal-7-talanga-vision",
+      "name": "Canal 7 Talanga Vision",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-choluteca-tv",
+      "name": "Choluteca TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-dios-te-ve",
+      "name": "Dios Te Ve",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-dios-te-ve-kids",
+      "name": "Dios Te Ve Kids",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-girasol-tv",
+      "name": "Girasol TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-guayape-tv",
+      "name": "Guayape TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-jemr-tv",
+      "name": "JEMR TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-kerusso-tv",
+      "name": "Kerusso TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-stve-telebasica",
+      "name": "STVE Telebasica",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-suyapa-tv",
+      "name": "Suyapa TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-telemas",
+      "name": "Telemas",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-tv-copan",
+      "name": "TV Copan",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hn-vtv-honduras",
+      "name": "VTV (Honduras)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-acustik-tv",
+      "name": "Acustik TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-b15-zacatecas",
+      "name": "B15 Zacatecas",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-canal-22-nacional",
+      "name": "Canal 22 Nacional",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-estrella-tv",
+      "name": "Estrella TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-history-mexico",
+      "name": "History (México)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-iertbcs-canal-8-2",
+      "name": "IERTBCS Canal 8.2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-jalisco-tv",
+      "name": "Jalisco TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-lifetime-mexico",
+      "name": "Lifetime México",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-mexico-travel-tv",
+      "name": "México Travel TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-presumiendo-mexico",
+      "name": "Presumiendo Mexico",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-quiero-tv",
+      "name": "Quiero TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-teleritmo",
+      "name": "Teleritmo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mx-xhfgl-tdt",
+      "name": "XHFGL-TDT",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pa-dreiko-tv",
+      "name": "Dreiko TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-py-agr-fm-tv",
+      "name": "AGR FM TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-py-invasiva-tv",
+      "name": "Invasiva TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-py-next-hd",
+      "name": "Next HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-py-radio-colmenar-92-5-fm",
+      "name": "Radio Colmenar 92.5 FM",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-py-radio-guaira-tv",
+      "name": "Radio Guaira TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-abtelevision",
+      "name": "ABTelevisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-agro-tv-peru",
+      "name": "Agro TV (Perú)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-america-internacional",
+      "name": "America Internacional",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-antena-sur",
+      "name": "Antena SUR",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-bella-abanquina-tv",
+      "name": "Bella Abanquina TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-bicolor-plus",
+      "name": "Bicolor+",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-bicolor-plus-premium",
+      "name": "Bicolor+ Premium",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-bicolor-plus-premium-2",
+      "name": "Bicolor+ Premium 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-bicolor-plus-premium-3",
+      "name": "Bicolor+ Premium 3",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-bnb-digital",
+      "name": "BNB Digital",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-cvn-tv",
+      "name": "CVN TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-dac-tv",
+      "name": "Dac TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-deltatv",
+      "name": "DeltaTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-dtv-peru",
+      "name": "DTV (Perú)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-impacto-television",
+      "name": "Impacto Televisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-la-fabulosa-tv",
+      "name": "La Fabulosa TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-latina",
+      "name": "Latina",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-latina-clasicos",
+      "name": "Latina Clasicos",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-latina-noticias-24-7",
+      "name": "Latina Noticias 24/7",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-peques-tv",
+      "name": "Peques TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-primavera-15",
+      "name": "Primavera 15",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-sullana-tv",
+      "name": "Sullana TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-telesystem-tv",
+      "name": "Telesystem TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-teve-empresa",
+      "name": "Teve Empresa",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-tvenlinea",
+      "name": "TVenLinea",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-tv-max",
+      "name": "TV MAX",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-tv-peruanisima",
+      "name": "TV Peruanisima",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-wayra-tv",
+      "name": "Wayra TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-wtv",
+      "name": "Wtv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pe-yurimaguas-tv",
+      "name": "Yurimaguas TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pr-buena-tv",
+      "name": "Buena TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pr-cdm-internacional",
+      "name": "CDM Internacional",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pr-defiance-media",
+      "name": "DeFiance Media",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pr-master-video",
+      "name": "Master Video",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pr-telenorte",
+      "name": "Telenorte",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pr-wapa-tv-4-1",
+      "name": "WAPA-TV 4.1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pr-wclo-50-1",
+      "name": "WCLO 50.1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-aguila-tv",
+      "name": "Aguila TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-alegre-tv-rd",
+      "name": "Alegre TV RD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-atabal-tv",
+      "name": "Atabal TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-bajo-techo-tv",
+      "name": "Bajo Techo TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-bellavision",
+      "name": "Bellavision",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-boca-chica-tv",
+      "name": "Boca Chica TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-canal-4-rd",
+      "name": "Canal 4 RD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-canalda-26-hd",
+      "name": "Canalda 26 HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-canal-dtv",
+      "name": "Canal DTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-cananga-tv",
+      "name": "Cananga TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-caoba-tv-radio",
+      "name": "Caoba TV Radio",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-carivision",
+      "name": "Carivision",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-cascara-tv",
+      "name": "Cascara TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-cdn-hd",
+      "name": "CDN HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-cibaena-tv",
+      "name": "Cibaena TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-cielo-tv",
+      "name": "Cielo TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-claro-television-dominicana",
+      "name": "Claro Televisión Dominicana",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-claro-vision-tv",
+      "name": "Claro Vision TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-codigo-tv",
+      "name": "Codigo TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-color-vision",
+      "name": "Color Vision",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-cromtv",
+      "name": "CromTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-cv-vision-tv",
+      "name": "CV Vision TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-delta-tv-canal-50",
+      "name": "Delta TV Canal 50",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-digital-vision-63",
+      "name": "Digital Vision 63",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-gh-television",
+      "name": "GH Televisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-haina-vision",
+      "name": "Haina Vision",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-hato-del-yaque-tv",
+      "name": "Hato Del Yaque TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-hermanas-mirabal-tv",
+      "name": "Hermanas Mirabal TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-htv-live",
+      "name": "HTV Live",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-imagen-universal-tv",
+      "name": "Imagen Universal TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-jimani-tv",
+      "name": "Jimani TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-jpd-tv",
+      "name": "JPD TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-junior-technologia-tv",
+      "name": "Junior Technologia TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-la-descarga-tv",
+      "name": "La Descarga TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-la-reina-tv",
+      "name": "La Reina TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-la-ruta-tv",
+      "name": "La Ruta TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-la-voz-de-maria",
+      "name": "La Voz de Maria",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-makina-tv",
+      "name": "Makina TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-pronems-tv",
+      "name": "Pronems TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-punta-cana-tv",
+      "name": "Punta Cana TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-punto-tv",
+      "name": "Punto TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-siembra-tv-dominican-republic",
+      "name": "Siembra TV (Dominican Republic)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-super-tv-55",
+      "name": "Super TV 55",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-tele-azul",
+      "name": "Tele Azul",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-telemetro-tv",
+      "name": "Telemetro TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-telemicro-hd",
+      "name": "Telemicro HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-telenord-12",
+      "name": "Telenord 12",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-telenord-8",
+      "name": "Telenord 8",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-tele-ola-44",
+      "name": "Tele Ola 44",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-teleradionorte",
+      "name": "TeleRadioNorte",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-telesantodomingo",
+      "name": "Telesantodomingo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-teletur",
+      "name": "Teletur",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-do-xtremo-channel",
+      "name": "Xtremo Channel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-as3-sport-tv",
+      "name": "AS3 Sport TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-canal-diplomatico",
+      "name": "Canal Diplomatico",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-canal-i",
+      "name": "Canal I",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-conexion-tv",
+      "name": "Conexion TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-esports-max-tv",
+      "name": "eSports Max TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-guaro-tv",
+      "name": "Guaro TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-inter-tv-venezuela",
+      "name": "Inter TV (Venezuela)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-kandelatv",
+      "name": "KandelaTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-lapuracrema-television",
+      "name": "LaPuraCrema Televisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-latina-tv",
+      "name": "Latina TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-lgd-television",
+      "name": "LGD Televisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-mas-talk",
+      "name": "Mas Talk",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-max-anime",
+      "name": "MAX Anime",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-portuguesa-television",
+      "name": "Portuguesa Televisión",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-telecentro-venezuela",
+      "name": "Telecentro (Venezuela)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-tvs-venezuela",
+      "name": "TVS (Venezuela)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-vale-tv",
+      "name": "Vale TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-venevision-internacional",
+      "name": "Venevision Internacional",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ve-wata-vision",
+      "name": "Wata Vision",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-al-albkanale-music-tv",
+      "name": "AlbKanale Music TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-al-cna",
+      "name": "CNA",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-al-news-24",
+      "name": "News 24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-al-ora-news",
+      "name": "Ora News",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-al-syri",
+      "name": "Syri",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-al-tropoja",
+      "name": "Tropoja",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-al-tv-7-albania",
+      "name": "TV 7 Albania",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-de-tv-bozsike-hamburg-hd",
+      "name": "TV Bozsike Hamburg HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ad-andorra-tv",
+      "name": "Andorra TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-sa-al-ekhbariya",
+      "name": "Al Ekhbariya",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-sa-al-saudiya",
+      "name": "Al Saudiya",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-sa-al-saudiya-alaan",
+      "name": "Al Saudiya Alaan",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-sa-sbc-saudi-arabia",
+      "name": "SBC Saudi Arabia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-sa-thikrayat",
+      "name": "Thikrayat",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-am-armenia-1-sattelite",
+      "name": "Armenia 1 Sattelite",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-au-10-bold",
+      "name": "10 Bold",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-au-9gem",
+      "name": "9Gem",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-au-9go",
+      "name": "9Go!",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-au-9life",
+      "name": "9Life",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-au-9rush",
+      "name": "9Rush",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-au-c31-melbourne",
+      "name": "C31 Melbourne",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-au-nine",
+      "name": "Nine",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-at-oe24",
+      "name": "oe24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-at-orf-iii",
+      "name": "ORF III",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-at-r9",
+      "name": "R9",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-at-red-bull-tv-br",
+      "name": "Red Bull TV BR",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-at-tirol-tv",
+      "name": "Tirol TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-at-w24",
+      "name": "W24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-az-baku-tv",
+      "name": "Baku TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-az-kanal-s",
+      "name": "Kanal S",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ba-rtv-bn",
+      "name": "RTV BN",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ba-rtv-hb",
+      "name": "RTV HB",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ba-televizija-5",
+      "name": "Televizija 5",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ba-televizija-republike-srpske-rtrs",
+      "name": "Televizija Republike Srpske (RTRS)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-adesso-tv",
+      "name": "Adesso TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-amazon-sat",
+      "name": "Amazon Sat",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-araruna-tv",
+      "name": "Araruna TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-aratu-on",
+      "name": "Aratu On",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-canal-25-jundiai",
+      "name": "Canal 25 Jundiai",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-canal-fdr",
+      "name": "Canal FDR",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-canal-metropolitano-de-noticias",
+      "name": "Canal Metropolitano de Noticias",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-cartoonito-brasil",
+      "name": "Cartoonito Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-cartoon-network-brasil",
+      "name": "Cartoon Network Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-catve2",
+      "name": "Catve2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-catve-fm",
+      "name": "Catve FM",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-catve-master-tv",
+      "name": "Catve Master TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-chroma-tv",
+      "name": "Chroma TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-cindie-tv",
+      "name": "CINDIE TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-classique-tv",
+      "name": "Classique TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-com-brasil",
+      "name": "COM Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-comedy-central-brasil",
+      "name": "Comedy Central Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-conecta-mais-tv",
+      "name": "Conecta Mais TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-conectv-brasil",
+      "name": "ConecTV Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-conexao-tv",
+      "name": "Conexao TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-cultura-fast",
+      "name": "Cultura Fast",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-demais-tv",
+      "name": "Demais TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-despertar-tv",
+      "name": "Despertar TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-discovery-kids-brasil",
+      "name": "Discovery Kids Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-dreamworks-channel-brasil",
+      "name": "DreamWorks Channel Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-elytv",
+      "name": "ElyTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-eutv",
+      "name": "EUTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-fala-litoral",
+      "name": "Fala Litoral",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-fonte-tv",
+      "name": "Fonte TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-food-network-brasil",
+      "name": "Food Network Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-gospel-cartoon",
+      "name": "Gospel Cartoon",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-gospel-movie-tv",
+      "name": "Gospel Movie TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-istv-brazil",
+      "name": "ISTV (Brazil)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-j3news-tv",
+      "name": "J3NEWS TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-loading",
+      "name": "Loading",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-mytime-movie-network-brazil",
+      "name": "MyTime Movie Network (Brazil)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-petlovers-tv",
+      "name": "Petlovers TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-plus-maisum",
+      "name": "+MaisUm",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-rbatv",
+      "name": "RBATV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-record-news",
+      "name": "Record News",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-recordtv-sao-paulo",
+      "name": "RecordTV Sao Paulo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-rede-brasil",
+      "name": "Rede Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-rede-gospel",
+      "name": "Rede Gospel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-rede-impacto-gospel-tv",
+      "name": "Rede Impacto Gospel TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-rede-meio-norte",
+      "name": "Rede Meio Norte",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-rede-minas",
+      "name": "Rede Minas",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-rede-ngt",
+      "name": "Rede NGT",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-rede-sptv",
+      "name": "Rede SPTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-rede-tv-mais",
+      "name": "Rede TV! Mais",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-redetv-parana",
+      "name": "RedeTV! Parana",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-sbt-interior",
+      "name": "SBT Interior",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-sbt-nacional",
+      "name": "SBT Nacional",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-sbt-nova-mutum",
+      "name": "SBT Nova Mutum",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-sic-tv",
+      "name": "SIC TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-sou-tv",
+      "name": "SOU TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-stz-tv",
+      "name": "STZ TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tcm-10-hd",
+      "name": "TCM 10 HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tooncast-brasil",
+      "name": "Tooncast Brasil",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-a-critica",
+      "name": "TV A Critica",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-aldeia",
+      "name": "TV Aldeia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-alianca-catarinense",
+      "name": "TV Alianca Catarinense",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-alternativa",
+      "name": "TV Alternativa",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-arapuan",
+      "name": "TV Arapuan",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-brasil-oeste",
+      "name": "TV Brasil Oeste",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-brics-portuguese",
+      "name": "TV BRICS Portuguese",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-brusque",
+      "name": "TV Brusque",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-caravelas",
+      "name": "TV Caravelas",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-clube",
+      "name": "TV Clube",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-comunitaria",
+      "name": "TV Comunitaria",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-cultura",
+      "name": "TV Cultura",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-curuca",
+      "name": "TV Curuca",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-difusao",
+      "name": "TV Difusao",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-guara",
+      "name": "TV Guara",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-marajoara",
+      "name": "TV Marajoara",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-padre-cicero",
+      "name": "TV Padre Cicero",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-petropolis",
+      "name": "TV Petropolis",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-series",
+      "name": "TV Series",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-br-tv-sul-bahia",
+      "name": "TV Sul Bahia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bg-city-tv",
+      "name": "City TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-bg-tv1",
+      "name": "TV1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-be-bx1",
+      "name": "BX1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ca-ici-montreal",
+      "name": "ICI Montreal",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ca-ici-rdi",
+      "name": "ICI RDI",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ca-ici-tele-hd",
+      "name": "ICI Télé HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ca-love-nature-hd",
+      "name": "Love Nature HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ca-savoir-media",
+      "name": "Savoir Média",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ca-stingray-iconcerts-hd",
+      "name": "Stingray iConcerts HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ca-stingray-tiktok-radio",
+      "name": "Stingray TikTok Radio",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-qa-al-jazeera",
+      "name": "Al Jazeera",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-td-tele-tchad",
+      "name": "Télé Tchad",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cz-ocko",
+      "name": "Óčko",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cz-ocko-expres",
+      "name": "Óčko Expres",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cz-ocko-star",
+      "name": "Óčko Star",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cz-praha-tv",
+      "name": "Praha TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cz-retro-music-tv",
+      "name": "Retro Music TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cz-slagr-muzika",
+      "name": "Šlágr Muzika",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cz-slagr-original",
+      "name": "Šlágr Originál",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cz-utv",
+      "name": "UTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cz-vychodoceska-tv",
+      "name": "Východoceská TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-cctv-4",
+      "name": "CCTV-4 中文国际（欧）",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-cctv-4-america",
+      "name": "CCTV-4 America",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-cgtn",
+      "name": "CGTN",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-cgtn-documentary",
+      "name": "CGTN Documentary",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-cgtn-french",
+      "name": "CGTN French",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-cgtn-global-biz",
+      "name": "CGTN Global Biz",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-cgtn-spanish",
+      "name": "CGTN Spanish",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-china-en-vivo",
+      "name": "China en Vivo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-china-travel",
+      "name": "China Travel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-discovering-china",
+      "name": "Discovering China",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-cn-tv-brics-chinese",
+      "name": "TV BRICS Chinese",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kp-korean-central-television",
+      "name": "Korean Central Television",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kr-ebs-1",
+      "name": "EBS 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kr-ebs-2",
+      "name": "EBS 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kr-ebs-english",
+      "name": "EBS English",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kr-ebs-kids",
+      "name": "EBS Kids",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kr-ebs-plus-1",
+      "name": "EBS Plus 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kr-ebs-plus-2",
+      "name": "EBS Plus 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kr-kbc-tv",
+      "name": "KBC TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kr-ubc-tv",
+      "name": "UBC TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hr-cmc-tv",
+      "name": "CMC TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-dk-tv-2-bornholm",
+      "name": "TV 2/Bornholm",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-eg-aghapy-tv",
+      "name": "Aghapy TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-eg-alhayat-tv",
+      "name": "Alhayat TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-eg-coptic-tv",
+      "name": "Coptic TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-eg-huda-tv",
+      "name": "Huda TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-eg-koogi-tv",
+      "name": "Koogi TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-eg-mbc-masr-1",
+      "name": "MBC Masr 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-eg-mbc-masr-2",
+      "name": "MBC Masr 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-eg-watan-tv",
+      "name": "Watan TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-ajman-tv",
+      "name": "Ajman TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-al-arabiya",
+      "name": "Al Arabiya العربية",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-al-arabiya-business",
+      "name": "Al Arabiya Business",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-al-wousta",
+      "name": "Al Wousta",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-mbc-1",
+      "name": "MBC 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-mbc-3",
+      "name": "MBC 3",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-mbc-4",
+      "name": "MBC 4",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-mbc-5",
+      "name": "MBC 5",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-mbc-bollywood",
+      "name": "MBC Bollywood",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-mbc-drama",
+      "name": "MBC Drama",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-mbc-persia",
+      "name": "MBC Persia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-sharjah-tv",
+      "name": "Sharjah TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ae-sky-news-arabia",
+      "name": "Sky News Arabia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-fi-alfa",
+      "name": "Alfa",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-fi-jarviradio-tv",
+      "name": "Järviradio TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-fr-animationvideophoto-webtv",
+      "name": "AnimationVideoPhoto WebTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-fr-euronews-english-hd",
+      "name": "Euronews English HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-fr-nickelodeon-junior",
+      "name": "Nickelodeon Junior",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-fr-trace-brazuca-hd",
+      "name": "Trace Brazuca HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-fr-tv5monde-chefs",
+      "name": "TV5MONDE Chefs",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-acheloos",
+      "name": "Acheloos",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-action24",
+      "name": "Action24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-alert",
+      "name": "Alert",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-alphatv",
+      "name": "AlphaTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-astra",
+      "name": "Astra",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-best-tv",
+      "name": "Best TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-center-tv",
+      "name": "Center TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-corfu",
+      "name": "Corfu",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-epsilon",
+      "name": "Epsilon",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-gnomi",
+      "name": "Gnomi",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-high-tv",
+      "name": "High TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-ionian-channel",
+      "name": "Ionian Channel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-kontra",
+      "name": "Kontra",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-kriti-1",
+      "name": "Kriti 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-kriti-tv",
+      "name": "Kriti TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-lychnos",
+      "name": "Lychnos",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-naftemporiki-tv",
+      "name": "Naftemporiki TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-nea",
+      "name": "NEA",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-one-channel",
+      "name": "One Channel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-pella",
+      "name": "Pella",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-syros-tv1",
+      "name": "Syros TV1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-trt",
+      "name": "TRT",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gr-vergina",
+      "name": "Vergina",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-hu-euronews-hungarian",
+      "name": "Euronews Hungarian",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-abp-ananda",
+      "name": "ABP Ananda",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-abp-ganga",
+      "name": "ABP Ganga",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-abp-majha",
+      "name": "ABP Majha",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-abp-news",
+      "name": "ABP News",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-angel-tv-portuguese",
+      "name": "Angel TV Portuguese",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-ndtv-india",
+      "name": "NDTV India",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-ndtv-profit",
+      "name": "NDTV Profit",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-shalom-global",
+      "name": "Shalom Global",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-toi-global",
+      "name": "TOI Global",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-tv9-kannada",
+      "name": "TV9 Kannada",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-tv9-marathi",
+      "name": "TV9 Marathi",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-in-tv9-telugu",
+      "name": "TV9 Telugu",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-iq-alabbassia-tv",
+      "name": "Alabbassia TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-iq-alawla-tv",
+      "name": "Alawla TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-iq-dijlah-tv",
+      "name": "Dijlah TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-iq-inews",
+      "name": "iNEWS",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-iq-iraq-future",
+      "name": "Iraq Future",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ie-tg4",
+      "name": "TG4",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-is-ruv",
+      "name": "RÚV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-is-ruv-2",
+      "name": "RÚV 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-il-11",
+      "name": "כאן 11",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-il-13",
+      "name": "ערוץ 13",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-il-14",
+      "name": "ערוץ 14",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-il-i24news-english-world",
+      "name": "i24NEWS English World",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-111-tv",
+      "name": "111 Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-12-tv-parma",
+      "name": "12 Tv Parma",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-4-you-tv",
+      "name": "4 You Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-alma-tv",
+      "name": "Alma TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-alpauno",
+      "name": "Alpauno",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-alto-adige-tv",
+      "name": "Alto Adige Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-am-terni-television",
+      "name": "AM Terni Television",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-antenna-2-bergamo",
+      "name": "Antenna 2 Bergamo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-antenna-sicilia",
+      "name": "Antenna Sicilia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-antenna-sud",
+      "name": "Antenna Sud",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-antenna-sud-extra",
+      "name": "Antenna Sud Extra",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-aristanis-supertv",
+      "name": "Aristanis SuperTv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-arte-network-orler",
+      "name": "Arte Network Orler",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-aurora-arte",
+      "name": "Aurora Arte",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-azzurra-tv-vco",
+      "name": "Azzurra Tv Vco",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-bejoy-kids",
+      "name": "BeJoy.Kids",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-bella-e-monella-tv",
+      "name": "Bella e Monella TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-bergamo-tv",
+      "name": "Bergamo Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-bom-channel",
+      "name": "BOM Channel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-cafe-tv-24",
+      "name": "Cafe Tv 24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-calabria-tv",
+      "name": "Calabria tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-camera-dei-deputati",
+      "name": "Camera dei Deputati",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-canale-10",
+      "name": "Canale 10",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-canale-2",
+      "name": "Canale 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-canale-21",
+      "name": "Canale 21",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-canale-21-extra",
+      "name": "Canale 21 Extra",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-canale-8-campania",
+      "name": "Canale 8 Campania",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-cittaceleste-tv",
+      "name": "Cittaceleste Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-company-tv",
+      "name": "Company Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-cremona-1",
+      "name": "Cremona 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-cusano-italia-tv",
+      "name": "Cusano Italia Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-deejay-tv",
+      "name": "Deejay TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-discovery-channel",
+      "name": "Discovery Channel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-di-tv-80",
+      "name": "Di.Tv 80",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-dmax",
+      "name": "DMAX",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-easy-tv-canale-190",
+      "name": "Easy Tv Canale 190",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-e-live-brescia-tv",
+      "name": "E'live Brescia Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-enjoy-television",
+      "name": "Enjoy Television",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-esperia-tv",
+      "name": "Esperia Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-euro-tv",
+      "name": "Euro Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-extra-tv",
+      "name": "Extra Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-fano-tv",
+      "name": "Fano Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-fascino-tv",
+      "name": "Fascino Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-food-network",
+      "name": "Food Network",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-gambero-rosso",
+      "name": "Gambero Rosso",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-giallo",
+      "name": "Giallo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-giornale-radio-tv",
+      "name": "Giornale Radio Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-globo-tv",
+      "name": "Globo Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-gold-tv",
+      "name": "Gold Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-go-tv-channel",
+      "name": "GO-TV Channel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-grp-televisione",
+      "name": "GRP Televisione",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-hgtv-home-garden-tv",
+      "name": "HGTV – Home & Garden Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-italia-2-tv",
+      "name": "Italia 2 Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-iunior-tv",
+      "name": "Iunior Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-la7",
+      "name": "La7",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-la-tenda-tv",
+      "name": "La Tenda Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-la-tr3-marsala",
+      "name": "La tr3 Marsala",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-lazio-tv",
+      "name": "Lazio Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-lombardia-tv",
+      "name": "Lombardia Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-made-in-bo",
+      "name": "Made in BO",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-mediaset-italia-america",
+      "name": "Mediaset Italia - America",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-mediaset-italia-australia-e-asia",
+      "name": "Mediaset Italia - Australia e Asia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-mediaset-italia-europa-e-africa",
+      "name": "Mediaset Italia - Europa e Africa",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-medjugorje-italia-tv",
+      "name": "Medjugorje Italia Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-nove",
+      "name": "Nove",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-nuvola-tv",
+      "name": "Nuvola Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-orler-tv",
+      "name": "Orler Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-peer-tv-alto-adige",
+      "name": "Peer Tv Alto Adige",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-peer-tv-sudtirol",
+      "name": "Peer TV Südtirol",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-r101-tv",
+      "name": "R101 TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-radio-105-tv",
+      "name": "Radio 105 TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-radio24-ilsole24oretv",
+      "name": "Radio24-IlSole24OreTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-radiofreccia",
+      "name": "RadioFreccia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-radio-kiss-kiss-tv",
+      "name": "Radio KISS KISS TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-radio-montecarlo-tv",
+      "name": "Radio Montecarlo TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-radio-norba-tv",
+      "name": "Radio Norba Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-radio-piter-pan-tv",
+      "name": "Radio Piter Pan Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-radio-zeta",
+      "name": "Radio ZETA",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-1",
+      "name": "Rai 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-2",
+      "name": "Rai 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-3",
+      "name": "Rai 3",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-italia-asia-e-australia",
+      "name": "Rai Italia Asia e Australia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-italia-europa-e-africa",
+      "name": "Rai Italia Europa e Africa",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-italia-nord-america",
+      "name": "Rai Italia Nord America",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-italia-sud-america",
+      "name": "Rai Italia Sud America",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-news-24",
+      "name": "Rai News 24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-scuola",
+      "name": "Rai Scuola",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-storia",
+      "name": "Rai Storia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rai-world-premium",
+      "name": "Rai World Premium",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rds-social-tv",
+      "name": "RDS Social TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-real-time",
+      "name": "Real Time",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-reggio-tv",
+      "name": "Reggio Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rete-55",
+      "name": "Rete 55",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rete-7-tv",
+      "name": "Rete 7 Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rete-8-sport",
+      "name": "Rete 8 Sport",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rete-8-vga",
+      "name": "Rete 8 Vga",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rete-biella-tv",
+      "name": "Rete Biella Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rete-mia",
+      "name": "Rete Mia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rete-oro-tv",
+      "name": "Rete Oro Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rete-sole",
+      "name": "Rete Sole",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rete-tv-italia",
+      "name": "Rete Tv Italia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rossini-tv",
+      "name": "Rossini Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rtc-telecalabria",
+      "name": "RTC Telecalabria",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rtl-102-5",
+      "name": "RTL 102.5",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rtl-102-5-plus-plus",
+      "name": "RTL 102.5 + Plus",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rtl-102-5-traffic",
+      "name": "RTL 102.5 Traffic",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rtm-manduria",
+      "name": "RTM Manduria",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rtn-napoli",
+      "name": "RTN Napoli",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rtp-tv",
+      "name": "Rtp Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rttr",
+      "name": "Rttr",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-rtv-38-toscana",
+      "name": "Rtv 38 Toscana",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-senato-tv",
+      "name": "Senato TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-set-tv-cilento",
+      "name": "Set Tv Cilento",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-sicilia-24-tv",
+      "name": "Sicilia 24 Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-sienatv",
+      "name": "Sienatv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-sophia-tv",
+      "name": "Sophia Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-stiletv",
+      "name": "Stiletv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-studio-100",
+      "name": "Studio 100",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-super",
+      "name": "Super!",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-super-j-tv",
+      "name": "Super J Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-super-six",
+      "name": "Super Six",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tcf-tv",
+      "name": "Tcf Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-teatro-tv",
+      "name": "Teatro Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele8-tv",
+      "name": "Tele8 Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-acras",
+      "name": "Tele Acras",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-bari",
+      "name": "Tele Bari",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-belluno",
+      "name": "Tele Belluno",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-boario",
+      "name": "Tele Boario",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-bruzzano",
+      "name": "Tele Bruzzano",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telecity-lombardia",
+      "name": "Telecity Lombardia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telecity-piemonte",
+      "name": "Telecity Piemonte",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telecity-valle-d-aosta",
+      "name": "Telecity Valle D'Aosta",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telecolor",
+      "name": "Telecolor",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telecolore-salerno",
+      "name": "Telecolore Salerno",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telecolor-sicilia",
+      "name": "Telecolor Sicilia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-cupole",
+      "name": "Tele Cupole",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-foggia",
+      "name": "Tele Foggia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-friuli",
+      "name": "Tele Friuli",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telegenova",
+      "name": "Telegenova",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-golfo-rtg",
+      "name": "Tele Golfo RTG",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-teleiblea",
+      "name": "Teleiblea",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-ischia",
+      "name": "Tele Ischia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-laser",
+      "name": "Tele Laser",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-liguria-sud",
+      "name": "Tele Liguria Sud",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telemajg",
+      "name": "TeleMajg",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-mantova",
+      "name": "Tele Mantova",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-mia",
+      "name": "Tele Mia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-mia-extra",
+      "name": "Tele Mia Extra",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-mistretta",
+      "name": "Tele Mistretta",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telenorba",
+      "name": "Telenorba",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-nord-genova",
+      "name": "Tele Nord Genova",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telenova",
+      "name": "Telenova",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-one",
+      "name": "Tele One",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-pace-trento",
+      "name": "Tele Pace Trento",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-radio-ercolano",
+      "name": "Tele Radio Ercolano",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-radio-pace-1",
+      "name": "Tele Radio Pace 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-radio-pace-2",
+      "name": "Tele Radio Pace 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-radio-pace-3",
+      "name": "Tele Radio Pace 3",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-radio-pace-4",
+      "name": "Tele Radio Pace 4",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-telerama",
+      "name": "Telerama",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-ritmo",
+      "name": "Tele Ritmo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-teleromadue",
+      "name": "TeleRomaDue",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-teleromagna",
+      "name": "Teleromagna",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-teleromagna-24",
+      "name": "Teleromagna 24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tele-tricolore",
+      "name": "Tele Tricolore",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-teleuniverso",
+      "name": "Teleuniverso",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-televallo-trapani",
+      "name": "Televallo Trapani",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tgcom-24",
+      "name": "TGCOM 24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tg-norba-24",
+      "name": "TG Norba 24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tgs-telegiornale-di-sicilia",
+      "name": "TGS Telegiornale di Sicilia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tlt-molise",
+      "name": "TLT Molise",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-travel-tv",
+      "name": "Travel TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-trc-santeramo",
+      "name": "TRC Santeramo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-trl-tele-radio-leo",
+      "name": "TRL Tele Radio Leo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-trsp-tele-radio-san-pietro",
+      "name": "TRSP Tele Radio San Pietro",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tsd-tv-arezzo-tele-san-domenico",
+      "name": "TSD Tv Arezzo(Tele San Domenico)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-turbo",
+      "name": "Turbo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tv-2000",
+      "name": "TV 2000",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tvl-tv-libera-pistoia",
+      "name": "TVL (TV Libera Pistoia)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tv-luna-napoli",
+      "name": "Tv Luna Napoli",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tv-prato",
+      "name": "Tv Prato",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tv-qui-modena",
+      "name": "Tv Qui Modena",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tvrs-tv",
+      "name": "Tvrs Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-tv-yes",
+      "name": "Tv Yes",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-umbria-tv",
+      "name": "Umbria Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-uninettuno-university-tv",
+      "name": "UniNettuno University TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-uno4-tv",
+      "name": "Uno4 Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-vera-tv",
+      "name": "Vera Tv",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-video-calabria",
+      "name": "Video Calabria",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-video-mediterraneo",
+      "name": "Video Mediterraneo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-videonovara",
+      "name": "Videonovara",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-video-regione-sicilia",
+      "name": "Video Regione Sicilia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-videotelecarnia",
+      "name": "Videotelecarnia",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-it-virgin-radio-tv",
+      "name": "Virgin Radio TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-jp-live",
+      "name": "ウェザーニュースLiVE",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-jp-mbs",
+      "name": "MBSニュース",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-jp-news",
+      "name": "日テレNEWS",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-jp-nhk-world-premium",
+      "name": "NHK World Premium",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-kz-balapan-tv",
+      "name": "Balapan TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ke-k24-tv",
+      "name": "K24 TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-xk-rtk-3",
+      "name": "RTK 3",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-lv-retv",
+      "name": "ReTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-lt-delfi-tv",
+      "name": "Delfi TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-lt-lietuvos-rytas-tv",
+      "name": "Lietuvos Rytas TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-lu-rtl-tele-letzebuerg",
+      "name": "RTL Télé Lëtzebuerg",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mt-one",
+      "name": "One",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mt-smash-tv",
+      "name": "Smash TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-md-moldova-1",
+      "name": "Moldova 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-md-moldova-2",
+      "name": "Moldova 2",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-md-tvr-moldova",
+      "name": "TVR Moldova",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mn-mnb-hd",
+      "name": "MNB HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mn-mnb-sport",
+      "name": "MNB Sport",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mc-monacoinfo",
+      "name": "MonacoInfo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mc-superyacht-tv",
+      "name": "Superyacht TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-mc-tv-monaco",
+      "name": "TV Monaco",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-docubox",
+      "name": "DocuBox",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-nh-nieuws",
+      "name": "NH Nieuws",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-omroep-flevoland",
+      "name": "Omroep Flevoland",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-omroep-gelderland",
+      "name": "Omroep Gelderland",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-omroep-west",
+      "name": "Omroep West",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-omrop-fryslan",
+      "name": "Omrop Fryslân",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-rtv-drenthe",
+      "name": "RTV Drenthe",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-rtv-noord",
+      "name": "RTV Noord",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-rtv-oost",
+      "name": "RTV Oost",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-nl-rtv-rijnmond",
+      "name": "RTV Rijnmond",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-4-fun-kids",
+      "name": "4 Fun Kids",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-american-crime-channel",
+      "name": "American Crime Channel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-belsat",
+      "name": "Belsat",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-bialogardzka-telewizja-kablowa",
+      "name": "Bialogardzka Telewizja Kablowa",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-btb-hd",
+      "name": "BTB HD",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-euronews",
+      "name": "Euronews",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-ewtn-poland",
+      "name": "EWTN Poland",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-failarmy-poland",
+      "name": "FailArmy Poland",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-filmbox-plus-festival",
+      "name": "FILMBOX+ Festival",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-glory-kickboxing-poland",
+      "name": "Glory Kickboxing Poland",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-lone-star-poland",
+      "name": "Lone Star Poland",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-newsworld",
+      "name": "NewsWorld",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-newtv",
+      "name": "NewTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-now-90s00s",
+      "name": "Now 90s00s",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-people-are-awesome-poland",
+      "name": "People Are Awesome Poland",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-red-carpet-tv-international",
+      "name": "Red Carpet TV International",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-tvk-stella",
+      "name": "TVK Stella",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pl-world-poker-tour-poland",
+      "name": "World Poker Tour Poland",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pt-kuriakos-kids",
+      "name": "Kuriakos Kids",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pt-mana-iglesia-online",
+      "name": "Mana Iglesia Online",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-pt-rtp-mundo",
+      "name": "RTP Mundo",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gb-bbc-news",
+      "name": "BBC News",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gb-bloomberg-tv",
+      "name": "Bloomberg TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gb-gemstv",
+      "name": "GemsTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gb-hobby-maker",
+      "name": "Hobby Maker",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gb-jewellery-maker",
+      "name": "Jewellery Maker",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gb-pop",
+      "name": "Pop",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gb-talktv",
+      "name": "TalkTV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-gb-true-crime",
+      "name": "True Crime",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-antena-3-cnn",
+      "name": "Antena 3 CNN",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-telestar1",
+      "name": "Telestar1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-tvr-1",
+      "name": "TVR 1",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-tvr-3",
+      "name": "TVR 3",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-tvr-cluj",
+      "name": "TVR Cluj",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-tvr-craiova",
+      "name": "TVR Craiova",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-tvr-info",
+      "name": "TVR Info",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-tvr-international",
+      "name": "TVR International",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-tvr-timisoara",
+      "name": "TVR Timișoara",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ro-tvr-tirgu-mures",
+      "name": "TVR Tîrgu-Mureș",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-24",
+      "name": "Нижний Новгород 24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-360",
+      "name": "360 Новости",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-2000s-movies",
+      "name": "ANTENNA 2000s Movies",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-70s-movies",
+      "name": "ANTENNA 70s Movies",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-80s-movies",
+      "name": "ANTENNA 80s Movies",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-action-comedy",
+      "name": "ANTENNA Action Comedy",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-adventure",
+      "name": "ANTENNA Adventure",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-anime",
+      "name": "ANTENNA Anime",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-cartoons",
+      "name": "ANTENNA Cartoons",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-detective",
+      "name": "ANTENNA Detective",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-disaster-movies",
+      "name": "ANTENNA Disaster Movies",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-epics-legends",
+      "name": "ANTENNA Epics & Legends",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-fantasy",
+      "name": "ANTENNA Fantasy",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-german-cinema",
+      "name": "ANTENNA German Cinema",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-history-movies",
+      "name": "ANTENNA History Movies",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-horror",
+      "name": "ANTENNA Horror",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-horror-comedy",
+      "name": "ANTENNA Horror Comedy",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-kids",
+      "name": "ANTENNA Kids",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-korean-cinema",
+      "name": "ANTENNA Korean Cinema",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-mafia-gangsters",
+      "name": "ANTENNA Mafia & Gangsters",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-martial-arts",
+      "name": "ANTENNA Martial Arts",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-monsters-zombies",
+      "name": "ANTENNA Monsters & Zombies",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-new-releases",
+      "name": "ANTENNA New Releases",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-war",
+      "name": "ANTENNA War",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-antenna-westerns",
+      "name": "ANTENNA Westerns",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-live",
+      "name": "Соловьёв Live",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-rt",
+      "name": "RT العربية",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ru-rt-documentary-english",
+      "name": "RT Documentary English",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-rs-kurir-tv",
+      "name": "Kurir TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-za-wildearth",
+      "name": "WildEarth",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-se-atg-live",
+      "name": "ATG Live",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-se-di-tv",
+      "name": "Di TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-se-expressen-tv",
+      "name": "Expressen TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-se-sundskanalen",
+      "name": "Sundskanalen",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ch-teleticino",
+      "name": "Teleticino",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ch-wedotv-amor",
+      "name": "wedotv Amor",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ch-wedotv-big-stories",
+      "name": "wedotv Big Stories",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-th-nbt-world",
+      "name": "NBT World",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-tt-smash-radio-tt",
+      "name": "Smash Radio TT",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-tr-trt-arabi",
+      "name": "TRT Arabi",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-tr-trt-cocuk",
+      "name": "TRT Çocuk",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-tr-trt-eba-ortaokul",
+      "name": "TRT EBA Ortaokul",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-tr-trt-haber",
+      "name": "TRT Haber",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-tr-trt-kurdi",
+      "name": "TRT Kurdî",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-tr-trt-muzik",
+      "name": "TRT Müzik",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-tr-trt-turk",
+      "name": "TRT Türk",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-tr-trt-world",
+      "name": "TRT World",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ua-24",
+      "name": "Київ 24",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ua-mega",
+      "name": "Mega",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ua-ntn",
+      "name": "NTN",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ua-pervyy-gorodskoy-odessa",
+      "name": "Pervyy gorodskoy Odessa",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ua-telekanal-rai",
+      "name": "Telekanal RAI",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ua-tv",
+      "name": "Піксель TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-ua-tva",
+      "name": "TVA",
       "status": "unknown",
       "detail": "No YouTube identifier"
     }
