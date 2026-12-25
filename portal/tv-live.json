@@ -1,24 +1,120 @@
 {
   "channels": {
+    "dw": {
+      "video": "yZh3xsFqCt8",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "france24": {
+      "video": "zTv0hCakAhg",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
     "ntn24": {
       "video": "jwPDuxta-p0",
-      "checkedAt": "2026-12-24T21:36:49.790912+00:00"
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "rcn": {
+      "video": "9sZbw4vuQKQ",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "chv": {
+      "video": "5eZGpwZyJB8",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "univision": {
+      "video": "V4C7VNfRATA",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "euronews": {
+      "video": "O9mOtdZ-nSk",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
     },
     "peppa": {
-      "video": "Wbbcb4M5M_M",
-      "checkedAt": "2026-12-24T21:36:49.790912+00:00"
+      "video": "6wARISoFsZ4",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
     },
     "pocoyo": {
       "video": "l7Z5UJ27M4o",
-      "checkedAt": "2026-12-24T21:36:49.790912+00:00"
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
     },
-    "bluey": {
-      "video": "a0I5Ug69HIE",
-      "checkedAt": "2026-12-24T21:36:49.790912+00:00"
+    "hiox-telefe": {
+      "video": "0JbakiI-xzQ",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-america": {
+      "video": "fKDiLoXppK0",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-ciudad": {
+      "video": "AMiVAF_tuJ4",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-eldoce": {
+      "video": "nndzeKDSjuc",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-canal10": {
+      "video": "-BBXKEUpdYw",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-siete-mendoza": {
+      "video": "Vh8xmLBJtR8",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-canale": {
+      "video": "-KZTjazG6og",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-mitre": {
+      "video": "4kHIIA_Dp3Y",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-somos": {
+      "video": "ing27T1_aVw",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-t13": {
+      "video": "3JvBetgMW7g",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-24-horas-tvn": {
+      "video": "-DOawWakCzU",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-meganoticias": {
+      "video": "cwbp48Qv_ms",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-milenio": {
+      "video": "bvPOKnE_pCE",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
     },
     "hiox-telediario": {
       "video": "HuTByhWoy9c",
-      "checkedAt": "2026-12-24T21:36:49.790912+00:00"
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-vpitv": {
+      "video": "vIP4__7NUHo",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-rtve-24h": {
+      "video": "b4tE5aKhtlg",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-al-jazeera": {
+      "video": "gCNeDWCI0vo",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-dw-news": {
+      "video": "LuKwFajn37U",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-nhk-world": {
+      "video": "IimtbuqYIE8",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
+    },
+    "hiox-abc-news-australia": {
+      "video": "vOTiJkg1voo",
+      "checkedAt": "2026-12-25T01:53:47.265763+00:00"
     }
   }
 }
