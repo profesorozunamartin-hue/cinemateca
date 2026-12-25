@@ -1152,7 +1152,7 @@ export const rows = [
   ["11046930483892","La Carrera Mortal-El Sobreviviente","1987",101],
   ["11048495614515","Equipo de ataque","2006",91],
   ["3282210654900","Los Dueños de La Calle","1991",112],
-  ["11060870908596","Limite Vertical","2000",124],
+  ["11060870908596","Límite vertical","2000",124,"Aventura",{"original":"Vertical Limit","director":"Martin Campbell","imdbId":"tt0190865","synopsis":"Una avalancha deja a Annie y a sus compañeros atrapados en una grieta del K2. Su hermano Peter reúne a un equipo de rescate para alcanzarlos antes de que se agote el oxígeno.","aliases":["Limite Vertical"],"alternateUrl":"https://ok.ru/video/8614420351670","cast":[{"name":"Chris O'Donnell"},{"name":"Robin Tunney"},{"name":"Scott Glenn"},{"name":"Bill Paxton"},{"name":"Izabella Scorupco"}]}],
   ["7954381933236","La Noche Del Espantapajaros","1981",97],
   ["11066305481267","Rescate en la kasbah","2015",90],
   ["11066426985011","Romasanta, la caza de la bestia","2004",92,"Terror"],
@@ -3744,4 +3744,5 @@ export const rows = [
   ["10080052972212","Bajo el fuego","1983",128,"Drama",{"original":"Under Fire","director":"Roger Spottiswoode","imdbId":"tt0086510","synopsis":"Tres periodistas cubren la revolución nicaragüense de 1979 y se enfrentan a una decisión que compromete su imparcialidad.","aliases":["Bajo Fuego"],"language":"Español","alternateUrl":"https://ok.ru/video/8687613381302","cast":[{"name":"Gene Hackman"}]}],
   ["2458803047112","Manos milagrosas","2009",90,"Drama",{"original":"Gifted Hands: The Ben Carson Story","director":"Thomas Carter","imdbId":"tt1295085","synopsis":"Con el apoyo de su madre, Ben Carson supera sus dificultades escolares y llega a dirigir un equipo de neurocirugía pediátrica.","aliases":["Manos milagrosas"],"language":"Español latino"}],
   ["3906611579572","Un novato en la mafia","1990",103,"Comedia",{"original":"The Freshman","director":"Andrew Bergman","imdbId":"tt0099615","synopsis":"Un estudiante de cine acepta un trabajo en Nueva York y acaba transportando un dragón de Komodo para un misterioso empresario.","aliases":["Un Novato En La Mafia"],"language":"Español"}],
+  ["3745173867077","Avalancha","1978",94,"Drama",{"original":"Avalanche","director":"Corey Allen","imdbId":"tt0077189","synopsis":"Un empresario inaugura un centro de esquí pese a las advertencias sobre la montaña. Cuando una avalancha sepulta el complejo, huéspedes y empleados luchan por salir con vida.","aliases":[],"language":"Español","cast":[{"name":"Rock Hudson"},{"name":"Mia Farrow"},{"name":"Robert Forster"}]}],
 ];
