@@ -109,7 +109,8 @@
    art=image.src;
    host.style.setProperty('--cm-stage-art','url('+JSON.stringify(art)+')')
   }
-  const next=!!host&&!live&&!!host.querySelector(':scope > .cm-tv-hold,:scope > .player-cover,:scope > .cm-episode-mask');
+  const masked=movie&&host?.classList.contains('cm-stage-loading')&&!host.classList.contains('cm-stage-manual');
+  const next=!!host&&!live&&(masked||!!host.querySelector(':scope > .cm-tv-hold,:scope > .player-cover,:scope > .cm-episode-mask'));
   if(covered!==next){covered=next;activity()}
   reveal();
  }

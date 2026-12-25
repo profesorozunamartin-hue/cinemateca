@@ -42,6 +42,128 @@ function restoreMovieCover(movie,offset=0){
  screen.replaceChildren(makePlayerCover(movie,source,offset));
  return true;
 }
+// A frame load only tells us the provider page arrived. Keep its controls
+// behind the existing cover until playback and our own controls are ready.
+function watchMovieStart(screen,media,cover,provider){
+ const video=media.tagName==='VIDEO',youtube=provider==='youtube';
+ const tv=/CineMATE-TV\//.test(navigator.userAgent)||document.documentElement.classList.contains('cm-android-tv');
+ const origin=video?'':new URL(media.src).origin;
+ const began=performance.now();
+ let phase='starting',released=false,seen=false,manual=false;
+ let hold,fade,stall,limit,frameLoaded=false;
+ const current=()=>media.isConnected&&media.parentNode===screen;
+ const bars=()=>video||['guard','header','controls'].every(name=>screen.querySelector(':scope > .cm-captain-'+name));
+ function dispose(){
+  clearTimeout(hold);clearTimeout(fade);clearTimeout(stall);clearTimeout(limit);
+  observer.disconnect();window.removeEventListener('message',message);
+  media.removeEventListener('load',loaded);
+  for(const type of events)media.removeEventListener(type,native);
+ }
+ function finish(){
+  if(!current())return dispose();
+  clearTimeout(limit);clearTimeout(fade);clearTimeout(stall);clearTimeout(hold);
+  released=true;
+  cover.remove();
+  screen.dispatchEvent(new CustomEvent('cinemate:playeractivity',{bubbles:true,detail:{media}}));
+ }
+ function check(){
+  if(!current())return dispose();
+  if(screen.querySelector(':scope > .cm-next-episode:is([data-mode="error"],[data-mode="ended"],[data-mode="stalled"])')){
+   cover.remove();dispose();return;
+  }
+  if(released||fade||cover.parentNode!==screen)return;
+  const remaining=6000-(performance.now()-began);
+  if(remaining>0){clearTimeout(hold);hold=setTimeout(check,Math.ceil(remaining));return}
+  if(!manual&&(!(phase==='playing'||(phase==='paused'&&seen))||!bars()))return;
+  cover.classList.add('player-cover-fading');
+  cover.setAttribute('aria-hidden','true');cover.inert=true;
+  fade=setTimeout(finish,matchMedia('(prefers-reduced-motion: reduce)').matches?0:COVER_FADE_MS);
+ }
+ function restore(){
+  clearTimeout(fade);fade=0;
+  cover.classList.remove('player-cover-fading');
+  cover.removeAttribute('aria-hidden');cover.inert=false;
+  if(cover.parentNode!==screen)screen.append(cover);
+ }
+ function update(next){
+  if(!current())return dispose();
+  if(next===phase)return;
+  phase=next;
+  if(next==='error'||next==='ended'){cover.remove();dispose();return}
+  if(next==='waiting'){
+   manual=false;
+   if(!released){restore();return}
+   // tv-stage already protects a stalled TV stream. Ignore brief seeks on PC.
+   if(!tv)stall=setTimeout(()=>{
+    if(current()&&phase==='waiting'){
+     restore();
+     limit=setTimeout(()=>{if(current()&&phase==='waiting')finish()},30000);
+    }
+   },300);
+   return;
+  }
+  clearTimeout(stall);
+  if(next==='playing'){seen=true;manual=false}
+  if(next==='paused'&&!seen&&!video&&frameLoaded)armManual();
+  if(released){
+   if(cover.parentNode===screen)finish();
+  }else check();
+ }
+ function message(e){
+  if(e.source!==media.contentWindow||e.origin!==origin)return;
+  let d=e.data;
+  if(typeof d==='string'){try{d=JSON.parse(d)}catch{return}}
+  if(youtube){
+   const state=d?.event==='onStateChange'?d.info:d?.info?.playerState;
+   if(state===1)update('playing');
+   else if(state===3)update('waiting');
+   else if(state===2)update('paused');
+   else if(state===0||d?.event==='onError')update('ended');
+   else if(d?.event==='onAutoplayBlocked'&&!seen){manual=true;check()}
+  }else{
+   const event=d?.event;
+   if(['playing','started','resumed'].includes(event))update('playing');
+   else if(['buffering','waiting'].includes(event))update('waiting');
+   else if(['paused','ended','error'].includes(event))update(event);
+  }
+ }
+ const events=['playing','waiting','pause','ended','error'];
+ const native=e=>update(e.type==='pause'?'paused':e.type);
+ const observer=new MutationObserver(()=>{
+  // The existing integration creates the bars only on a real start.
+  if(!video&&!seen&&phase==='starting'&&bars())update('playing');
+  else check();
+ });
+ observer.observe(screen,{childList:true});
+ if(video)for(const type of events)media.addEventListener(type,native);
+ else{
+  window.addEventListener('message',message);
+  media.addEventListener('load',loaded,{once:true});
+ }
+ hold=setTimeout(check,6000);
+ // Preserve access to manual Play when autoplay is unavailable. A known
+ // buffering state must never be treated as successful playback.
+ function fallback(blocked=false){
+  if(!current()||released)return;
+  if(!blocked&&(phase==='waiting'||video||seen))return;
+  if(youtube&&!blocked){
+   try{
+    const state=window.YT?.get?.(media.id)?.getPlayerState?.();
+    if(state===3||state===1)return;
+   }catch{}
+  }
+  manual=true;check();
+ }
+ function loaded(){
+  frameLoaded=true;
+  if(!released)armManual();
+ }
+ function armManual(){
+  clearTimeout(limit);
+  limit=setTimeout(fallback,Math.max(1500,(youtube?8000:15000)-(performance.now()-began)));
+ }
+ return fallback;
+}
 function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  const progressKey=m.channel?null:'movie:'+String(m.id);
  if(!offset&&progressKey)offset=window.CineMATEProgress?.get(progressKey)?.time||0;
@@ -50,6 +172,9 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
    (m.provider==='youtube'||m.provider==='okru'));
  const phoneCover=Boolean(cover&&autoplay&&!m.channel&&window.CineMATEContinuity?.phoneBrowser===true&&!/CineMATE-Mobile\//.test(navigator.userAgent));
  window.CineMATEBack?.enter('movie-play',()=>restoreMovieCover(m));
+ const desktop=cover&&autoplay&&!m.channel&&!phoneCover&&!/CineMATE-Mobile\//.test(navigator.userAgent);
+ const coordinated=desktop&&(direct||p.type==='video');
+ let manualStart;
  let readyTimer,holdTimer,removeTimer,started=false,watcher=null;
  const cancel=()=>{clearTimeout(readyTimer);clearTimeout(holdTimer);clearTimeout(removeTimer);watcher?.disconnect();watcher=null};
  const clickedAt=Date.now();
@@ -65,7 +190,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
    cover.setAttribute('aria-hidden','true');cover.inert=true;
    const fade=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:COVER_FADE_MS;
    removeTimer=setTimeout(()=>{if(active())cover.remove();cancel()},fade);
-  },Math.max(phoneCover?0:direct?160:0,(phoneCover?6000:COVER_HOLD_MS)-(Date.now()-clickedAt)));
+  },Math.max(phoneCover?0:direct?160:0,(phoneCover||desktop?6000:COVER_HOLD_MS)-(Date.now()-clickedAt)));
  }
  if(cover){
   cover.classList.add('player-cover-transition');
@@ -73,25 +198,10 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
   if(button){button.disabled=true;button.hidden=true}
   const loading=cover.querySelector('.player-cover-loading');
   if(loading)loading.hidden=false;
-  if(direct&&!phoneCover&&m.provider==='youtube'){
-   // Some browsers require an explicit click inside the YouTube player.
-   n.addEventListener('load',()=>{
-    if(started||!active())return;
-    clearTimeout(readyTimer);
-    const allowManualPlay=()=>{
-     if(started||!active())return;
-     let buffering=false;
-     try{buffering=window.YT?.get?.(n.id)?.getPlayerState?.()===3}catch{}
-     if(buffering&&Date.now()-clickedAt<30000&&!screen.querySelector('.cm-next-episode')){
-      readyTimer=setTimeout(allowManualPlay,400);return;
-     }
-     reveal();
-    };
-    readyTimer=setTimeout(allowManualPlay,Math.max(1500,6500-(Date.now()-clickedAt)));
-   },{once:true});
+  if(!coordinated&&!phoneCover){
+   n.addEventListener(p.type==='iframe'?'load':'playing',reveal,{once:true});
+   n.addEventListener('error',reveal,{once:true});
   }
-  if(!direct&&!phoneCover)n.addEventListener(p.type==='iframe'?'load':'playing',reveal,{once:true});
-  if(!direct&&!phoneCover)n.addEventListener('error',reveal,{once:true});
  }
  if(p.type==='iframe'){if(m.provider==='youtube')n.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');n.allow='autoplay; fullscreen';n.allowFullscreen=true;n.referrerPolicy=m.provider==='youtube'?'strict-origin-when-cross-origin':'no-referrer';
   // The official embed may require a second click; iframe load does not prove playback.
@@ -102,11 +212,13 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  if(p.type==='iframe')continuation?.ownFullscreen(n);
  if(cover){
   screen.prepend(n);
-  if(!started&&!phoneCover)readyTimer=setTimeout(reveal,direct&&m.provider==='okru'?15000:COVER_READY_TIMEOUT_MS);
-  watcher=new MutationObserver(()=>{
-   if(!active())return cancel();
-   if(direct&&screen.querySelector(':scope > .cm-captain-controls'))reveal();
-  });watcher.observe(screen,{childList:true})}else screen.replaceChildren(n);
+  if(coordinated)manualStart=watchMovieStart(screen,n,cover,m.provider);
+  else if(!phoneCover){
+   readyTimer=setTimeout(reveal,COVER_READY_TIMEOUT_MS);
+   watcher=new MutationObserver(()=>{if(!active())cancel()});
+   watcher.observe(screen,{childList:true});
+  }
+ }else screen.replaceChildren(n);
  rememberContinuity(m);
  if(direct)continuation?.bindVod?.(screen,n);
  if(direct&&m.provider==='okru')continuation?.attachOk?.(screen,n,{film:{title:m.title,year:m.year},controls:$('close').parentElement,offset,progressKey});
@@ -114,7 +226,7 @@ function mountPlayer(m,p,offset=0,autoplay=false,cover=null){
  if(!trackable)continuation?.ensureFull(screen,$('close').parentElement);
  if(phoneCover)reveal();
  if(autoplay)continuation?.enterDesktopFull(screen);
- if(autoplay&&p.type==='video')n.play().catch(()=>{if(cover)reveal()});
+ if(autoplay&&p.type==='video')n.play().catch(()=>{if(manualStart)manualStart(true);else if(cover)reveal()});
  window.dispatchEvent(new CustomEvent('cinemate:selection',{detail:String(m.id)}));
 }
 // TokyVideo needs a gesture inside its own player. Keep the same frame alive
