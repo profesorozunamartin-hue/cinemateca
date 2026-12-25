@@ -7,6 +7,7 @@ const videoId = url => String(url || '').match(/^https?:\/\/(?:www\.)?ok\.ru\/vi
 
 export function mergeOkFilms(movies) {
   const result = movies.slice();
+  const candidateUrls = new Set(movies.map(m => m.url));
   const index = new Map(), unknownYear = new Set(), videos = new Set(), ids = new Set();
   for (const [i, movie] of movies.entries()) {
     ids.add(movie.id);
@@ -27,7 +28,9 @@ export function mergeOkFilms(movies) {
     const name = fold(title), key = year + '/' + name;
     let i = index.get(key);
     if (info) {
-      const exact = result.findIndex(m => m.id === id || videoId(m.url) === video || (info.alternateUrl && m.url === info.alternateUrl));
+      // Scan only for possible matches, retaining the earliest match across all keys.
+      const possible = ids.has(id) || videos.has(video) || (info.alternateUrl && candidateUrls.has(info.alternateUrl));
+      const exact = possible ? result.findIndex(m => m.id === id || videoId(m.url) === video || (info.alternateUrl && m.url === info.alternateUrl)) : -1;
       if (exact >= 0) i = exact;
       else for (const alias of [info.original, ...info.aliases]) i ??= index.get(year + '/' + fold(alias));
     }
@@ -57,6 +60,7 @@ export function mergeOkFilms(movies) {
         playerCover: true, published: true, ...details});
     }
     videos.add(video);
+    candidateUrls.add(url);
     ids.add(id);
   }
   // Metadata-only corrections must not change matching, aliases or playback URLs.

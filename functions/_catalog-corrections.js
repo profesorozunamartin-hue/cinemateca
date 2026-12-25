@@ -119,7 +119,8 @@ export async function saveCorrection(env,{id,revision,input,posterData,base,othe
    if(typeof revision==='string'&&revision!==(previous?.version||''))fail('La ficha cambió. Actualizá el catálogo antes de guardarla.',409);
    const movies=applyCorrections(base,db,{admin:true}),current=movies.find(m=>String(m.id)===id);
    if(!current)fail('Ficha no encontrada.',404);
-   const patch=del?{}:moviePatch(current,input,[...movies,...otherRows.filter(m=>!movies.some(x=>x.id===m.id))]);
+   const ids=new Set(movies.map(m=>m.id));
+   const patch=del?{}:moviePatch(current,input,[...movies,...otherRows.filter(m=>!ids.has(m.id))]);
    if(bytes){
     if(!posterId){
      posterId='cm-'+crypto.randomUUID();posterKey=POSTER_PATH+posterId+'.jpg';

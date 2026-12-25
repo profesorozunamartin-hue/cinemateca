@@ -48,7 +48,16 @@ function fillMissingArt(movie) {
 // Preserve country-specific snapshot identifiers.
 // Admin invalidation of the raw snapshot automatically makes old prepared keys unreachable.
 const PREPARED_TTL=30;
-export function prepareBase(movies){return classifyClassicFilms(applyReferencePhotos(mergeOkFilms(mergeEditorialFilms(movies)))).map(fillMissingArt)}
+// Keep a single read-only base per isolate, never an authenticated response.
+// Callers always reapply current corrections after this step.
+let lastBase;
+export function prepareBase(movies){
+ const snapshot=JSON.stringify(movies);
+ if(lastBase?.snapshot===snapshot)return lastBase.base;
+ const base=classifyClassicFilms(applyReferencePhotos(mergeOkFilms(mergeEditorialFilms(movies)))).map(fillMissingArt);
+ lastBase={snapshot,base};
+ return base;
+}
 function publicHeaders(response,stored,state,prepared){
  const headers=new Headers(response.headers);
  headers.delete('Content-Length');
