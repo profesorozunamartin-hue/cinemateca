@@ -1,65 +1,65 @@
 {
-  "checkedAt": "2026-12-25T01:53:47.265763+00:00",
+  "checkedAt": "2026-12-25T09:02:38.167168+00:00",
   "channels": [
     {
       "id": "c5n",
       "name": "C5N",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] rZtTUCxpPuI: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "tn",
       "name": "TN",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] cb12KmMMDJA: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "a24",
       "name": "A24",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] ArKbAx1K-2U: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "lnmas",
       "name": "LN+",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] FEWZjXJ7M0c: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "cronica",
       "name": "Crónica TV",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] hw4uHyct4vg: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "canal26",
       "name": "Canal 26",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] dLekkWwTB7M: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: post_live"
     },
     {
       "id": "argentina12",
       "name": "Argentina 12",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] 21UP3XoRIBU: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "tvpublica",
       "name": "TV Pública",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] AeKp5wFkjNc: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: post_live"
     },
     {
       "id": "elnueve",
       "name": "El Nueve",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] yGLVhAklLyM: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "diputados",
       "name": "Diputados TV",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] 6Rx2CMf6QiU: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "luzu",
@@ -70,20 +70,20 @@
     {
       "id": "dw",
       "name": "DW Español",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "france24",
       "name": "France 24 Español",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "nmas",
       "name": "N+ FORO",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "ntn24",
@@ -94,20 +94,20 @@
     {
       "id": "rcn",
       "name": "Noticias RCN",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "chv",
       "name": "CHV Noticias",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "univision",
       "name": "N+ Univision",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "telefuturo",
@@ -118,8 +118,8 @@
     {
       "id": "euronews",
       "name": "Euronews Español",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "peppa",
@@ -136,8 +136,8 @@
     {
       "id": "bluey",
       "name": "Bluey",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] a0I5Ug69HIE: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "magic-kids",
@@ -148,8 +148,8 @@
     {
       "id": "hiox-telefe",
       "name": "Telefe",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCHc3el42hXKKhjs_1vzWk9A: The channel is not currently live"
     },
     {
       "id": "hiox-eltrece",
@@ -160,14 +160,14 @@
     {
       "id": "hiox-america",
       "name": "América TV",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-ciudad",
       "name": "Canal de la Ciudad",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-net",
@@ -178,20 +178,20 @@
     {
       "id": "hiox-eldoce",
       "name": "El Doce (Córdoba)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-canal10",
       "name": "Canal 10 Córdoba",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-siete-mendoza",
       "name": "Canal 7 Mendoza",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-eltres-rosario",
@@ -214,14 +214,14 @@
     {
       "id": "hiox-canale",
       "name": "Canal E",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-destape",
@@ -298,8 +298,8 @@
     {
       "id": "hiox-somos",
       "name": "Somos Radio AM 530",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-radio-nacional",
@@ -328,26 +328,26 @@
     {
       "id": "hiox-t13",
       "name": "T13 (Chile)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-24-horas-tvn",
       "name": "24 Horas (Chile)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-meganoticias",
       "name": "Meganoticias (Chile)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-milenio",
       "name": "Milenio (México)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-telediario",
@@ -382,50 +382,50 @@
     {
       "id": "hiox-vpitv",
       "name": "VPItv (Venezuela)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-rtve-24h",
       "name": "Canal 24 horas (RTVE)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-al-jazeera",
       "name": "Al Jazeera English",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-dw-news",
       "name": "DW News",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-nhk-world",
       "name": "NHK World-Japan",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-abc-news-australia",
       "name": "ABC News (Australia)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "danilo-gloriana-montero",
       "name": "Danilo y Gloriana Montero",
       "status": "unknown",
-      "detail": "ERROR: [youtube] 6ar36EeFidI: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "detail": "Identifier mismatch"
     },
     {
       "id": "caso-cerrado",
       "name": "Caso Cerrado",
-      "status": "unknown",
-      "detail": "ERROR: [youtube] CG7UYN5OrQA: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "iron-man-anime",
