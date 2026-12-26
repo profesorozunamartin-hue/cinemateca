@@ -120,7 +120,7 @@ async function prepare(items,token){
   if(token!==epoch)throw Error('Sesión cerrada.');
   if(item.userId){out.push(item);continue}
   const {password,...identity}=item;
-  if(password.length<10||password.length>128)throw Error('Usá contraseñas de 10 a 128 caracteres.');
+  if(!/^[0-9]{5}$/.test(password)&&(password.length<10||password.length>128))throw Error('Ingresá 5 dígitos o una contraseña de 10 a 128 caracteres.');
   get('Notice').textContent='Preparando cuenta '+(out.length+1)+' de '+items.length+'…';
   const salt=crypto.getRandomValues(new Uint8Array(32));
   const key=await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveBits']);
@@ -137,9 +137,9 @@ function lines(parent,title){
 }
 function passwords(parent,multiple){
  const mode=field(parent,'Contraseña',{auto:'Generar automáticamente',manual:'Escribir a mano'},'auto');
- const entry=multiple?lines(parent,'Una contraseña por renglón (10 a 128 caracteres)'):field(parent,'Contraseña (10 a 128 caracteres)','text','');
+ const entry=multiple?lines(parent,'Una contraseña por renglón (5 dígitos o de 10 a 128 caracteres)'):field(parent,'Contraseña (5 dígitos o de 10 a 128 caracteres)','text','');
  entry.autocomplete='off';entry.spellcheck=false;entry.setAttribute('autocapitalize','none');
- if(!multiple){entry.minLength=10;entry.maxLength=128}
+ if(!multiple){entry.minLength=5;entry.maxLength=128}
  mode.onchange=()=>{entry.parentElement.hidden=entry.disabled=mode.value==='auto';if(!entry.disabled)entry.focus()};
  mode.onchange();
  return count=>entry.disabled?Array.from({length:count},()=>random(10)):entry.value.replace(/\n+$/,'').split('\n');
