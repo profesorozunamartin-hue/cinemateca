@@ -282,7 +282,15 @@ function readProfile(){
  if(!profileRead)profileRead=api('me',{profileOnly:true}).finally(()=>{profileRead=null});
  return profileRead
 }
-function data(key){
+async function data(key){
+ if(key==='infantil')return (await feedData(key)).filter(m=>!window.CMDiscover?.childAnime(m));
+ if(key!=='series')return feedData(key);
+ const [series,children]=await Promise.all([feedData(key),feedData('infantil').catch(()=>[])]);
+ const ids=new Set(series.map(m=>m.id));
+ const anime=children.filter(m=>window.CMDiscover?.childAnime(m)&&!ids.has(m.id));
+ return series.concat(anime.map((m,i)=>({...m,section:'series',collectionAnime:true,genre:'Anime',tag:'Anime',number:series.length+i+1})));
+}
+function feedData(key){
  if(cache[key])return cache[key];
  // Reuse the head request exactly once; no duplicate download on TV WebView.
  const early=key==='peliculas'&&window.cmTVHomeFeed;
@@ -713,6 +721,7 @@ function destination(m){
  const id=encodeURIComponent(m.id);
  if(m.section==='tv')return '/canal/'+id;
  if(m.section==='peliculas')return '/pelicula/'+slug([m.routeTitle||m.title,m.year].filter(Boolean).join(' '))+'--'+id;
+ if(m.collectionAnime)return '/infantil.html?id='+id+'&continuar=1';
  if(m.section==='series')return '/serie.html?id='+id;
  return '/'+m.section+'.html?id='+id+'&continuar=1'
 }

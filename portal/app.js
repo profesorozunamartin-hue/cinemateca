@@ -302,19 +302,20 @@ function loadSearchSeries(){
  if(seriesSearchState!=='idle')return;
  seriesSearchState='loading';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
- fetch('/api/series-index?v=2',{signal:controller.signal}).then(async r=>{if(r.ok)return r;return fetch('/series-data.json',{cache:'no-cache',signal:controller.signal})},()=>fetch('/series-data.json',{cache:'no-cache',signal:controller.signal})).then(r=>{if(!r.ok)throw Error('Series');return r.json()}).then(data=>{
+ fetch('/api/series-index?v=2',{signal:controller.signal}).then(async r=>{if(r.ok)return r;return fetch('/series-data.json',{cache:'no-cache',signal:controller.signal})},()=>fetch('/series-data.json',{cache:'no-cache',signal:controller.signal})).then(r=>{if(!r.ok)throw Error('Series');return r.json()}).then(async data=>{
   if(!Array.isArray(data.series))throw Error('Series');
   const map=new Map([[searchPuntero.slug,searchPuntero]]);
   for(const item of data.series){if(item&&item.hidden!==true&&typeof item.title==='string'&&/^[a-z0-9-]{1,150}$/i.test(item.slug||'')&&(item.playlist||(item.directEpisodes===true&&((data.indexVersion===2&&item.episodeIndexValid===true)||(Array.isArray(item.episodes)&&item.episodes.length===item.count&&item.episodes.every(e=>item.provider==='okru'?/^\d{1,20}$/.test(e?.id||''):item.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))))&&Number.isInteger(item.count)&&item.count>0&&!map.has(item.slug))map.set(item.slug,item)}
+  for(const s of await window.CMAnimeSeries?.()||[])if(!map.has(s.slug))map.set(s.slug,s);
   searchableSeries=window.CineMATESeasons?.collapse([...map.values()])||[...map.values()];seriesSearchState='ready';
  }).catch(()=>{seriesSearchState='error'}).finally(()=>{clearTimeout(timer);if(!$('searchPanel').hidden)render();else insertHomeSeries()});
 }
 function seriesSearchCard(s){
  const card=el('article',null,'film'),poster=el('a',null,'poster cm-series-search-poster'),details=el('div',null,'details');
- poster.href=s.slug==='el-puntero'?'/el-puntero.html':'/serie.html?id='+encodeURIComponent(s.slug)+'&v=2';
+ poster.href=s.slug==='el-puntero'?'/el-puntero.html':(s.collectionAnime?'/infantil.html?id=':'/serie.html?id=')+encodeURIComponent(s.slug)+'&v=2';
  poster.setAttribute('aria-label','Ver serie: '+s.title);
  window.CineMATEArt.poster(poster,s.title,https(s.poster)?s.poster:'');
- details.append(el('h3',s.title),el('p',[s.year,s.country,s.genre,s.seasonCount?s.seasonCount+' temporadas':s.count+' episodios'].filter(Boolean).join(' · ')));
+ details.append(el('h3',s.title),el('p',[s.year,s.country,s.genre,s.seasonCount?s.seasonCount+' temporadas':s.reference?'Ficha de la serie':s.count+' episodios'].filter(Boolean).join(' · ')));
  card.append(poster,details);return card;
 }
 const seriesTextCache=new WeakMap(),collectionTextCache=new WeakMap();
@@ -752,6 +753,7 @@ function shelfCatalogHref(key,title){
  if(key===null)return movieCatalogUrl('__recientes');
  if(key==='__series_ar')return '/series.html?grupo=argentinas';
  if(key==='__series_int')return '/series.html?grupo=internacionales';
+ if(key==='__series_genre:anime')return '/series.html?grupo=coleccion-anime';
  if(key.startsWith('__series_genre:'))return '/series.html?grupo='+encodeURIComponent('genero:'+title.replace(/^Series · /,''));
  if(key==='__infantil')return '/infantil.html';
  if(key.startsWith('__infantil:'))return '/infantil.html?grupo='+encodeURIComponent(key.slice('__infantil:'.length));
@@ -1642,8 +1644,7 @@ function genres(){
   };
   menu.append(toggle);
  }
- if(curated.has('__cm_anime'))add({key:'__cm_anime',label:'Anime'});
- group('Explorar colecciones',[...curated].filter(([key])=>key!=='__cm_anime').map(([key,g])=>({key,label:g.label})));
+ group('Explorar colecciones',[...curated].map(([key,g])=>({key,label:g.label})));
  group('Géneros',all.filter(item=>!curated.has('__cm_'+item.key)&&!collectionGenre(item.key)&&!formatGenre(item.key)&&item.key!=='__sin_genero'));
  group('Formatos',all.filter(item=>formatGenre(item.key)&&!(item.key==='anime'&&curated.has('__cm_anime'))));
  group('Colecciones de cine',all.filter(item=>collectionGenre(item.key)&&!decadeGenre(item.key)));

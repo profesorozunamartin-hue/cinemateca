@@ -12,15 +12,16 @@
  function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
  function card(s){
   const article=node('article','film'),link=node('a','poster');
-  link.href=s.slug==='el-puntero'?'/el-puntero.html':'/serie.html?id='+encodeURIComponent(s.slug)+'&v=2';link.setAttribute('aria-label','Ver '+s.title);
-  window.CineMATEArt.poster(link,s.title,artAllowed(s.poster)?s.poster:'');
-  const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country,s.seasonCount?s.seasonCount+' temporadas':s.compiled?s.count+(s.count===1?' video':' videos'):s.count+' episodios'].filter(Boolean).join(' · ')));article.append(link,details);return article;
+  link.href=s.slug==='el-puntero'?'/el-puntero.html':(s.collectionAnime?'/infantil.html?id=':'/serie.html?id=')+encodeURIComponent(s.slug)+'&v=2';link.setAttribute('aria-label','Ver '+s.title);
+  window.CineMATEArt.poster(link,s.title,s.collectionAnime||artAllowed(s.poster)?s.poster:'');
+  const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country,s.seasonCount?s.seasonCount+' temporadas':s.compiled?s.count+(s.count===1?' video':' videos'):s.reference?'Ficha de la serie':s.count+' episodios'].filter(Boolean).join(' · ')));article.append(link,details);return article;
  }
 
- function accept(data,indexVersion){
+ function accept(data,indexVersion,anime){
   if(!Array.isArray(data)||!data.length)return false;
   const map=new Map([[puntero.slug,puntero]]);
   for(const s of data){if(!s||s.hidden===true||!/^[-a-z0-9]{1,150}$/i.test(s.slug)||typeof s.title!=='string'||!s.title.trim()||(!s.playlist&&!(s.directEpisodes===true&&((indexVersion===2&&s.episodeIndexValid===true)||(Array.isArray(s.episodes)&&s.episodes.length===s.count&&s.episodes.every(e=>s.provider==='okru'?/^\d{1,20}$/.test(e?.id||''):s.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))))||!Number.isInteger(s.count)||s.count<1||s.count>2000||map.has(s.slug))continue;map.set(s.slug,s);}
+  for(const s of anime)if(!map.has(s.slug))map.set(s.slug,s);
   items=(window.CineMATESeasons?.collapse([...map.values()])||[...map.values()]).sort((a,b)=>a.title.localeCompare(b.title,'es'));
   groups=groupSeries(items);
   return true;
@@ -42,7 +43,7 @@
   ];
   const result=definitions.map(([key,title,test])=>({key,title,items:list.filter(test)})).filter(g=>g.items.length);
   const classified=new Set(result.slice(2).flatMap(g=>g.items.map(s=>s.slug)));
-  const other=list.filter(s=>!classified.has(s.slug));
+  const other=list.filter(s=>!s.collectionAnime&&!classified.has(s.slug));
   for(const {label,items} of window.CMDiscover?.groups(list)||[]){
    if(['Marvel','DC','Anime','Doramas y cine coreano','Superhéroes'].includes(label)||label.startsWith('Colección '))result.push({key:'coleccion-'+norm(label),title:label,items});
   }
@@ -160,7 +161,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  window.addEventListener('popstate',()=>{activeGroup=new URLSearchParams(location.search).get('grupo')||'';const mobile=window.CineMATEMobileCatalog,saved=mobile&&history.state?.cmList;
   search.value=saved?.query||'';if(loaded)render();if(saved)mobile.restore(saved)});
  async function refresh(){
-  try{let response;try{response=await fetch('/api/series-index?v=2',{signal:AbortSignal.timeout(5000)})}catch{}if(!response?.ok)response=await fetch('/series-data.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(!accept(data.series,data.indexVersion))throw Error();loaded=true;activeGroup=new URLSearchParams(location.search).get('grupo')||'';render();window.CineMATEMobileCatalog?.restoreList();}
+  try{let response;try{response=await fetch('/api/series-index?v=2',{signal:AbortSignal.timeout(5000)})}catch{}if(!response?.ok)response=await fetch('/series-data.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(!accept(data.series,data.indexVersion,await window.CMAnimeSeries?.()||[]))throw Error();loaded=true;activeGroup=new URLSearchParams(location.search).get('grupo')||'';render();window.CineMATEMobileCatalog?.restoreList();}
   catch{if(!loaded){status.hidden=false;status.replaceChildren(document.createTextNode('No se pudo cargar el catálogo completo. '));const retry=node('button','shelf-all','Reintentar');retry.type='button';retry.onclick=()=>{status.textContent='Cargando series…';refresh();};status.append(retry);}}finally{window.CineMATEMask?.hide()}
  }
  refresh();
