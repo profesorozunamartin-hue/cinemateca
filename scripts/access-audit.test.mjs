@@ -36,7 +36,7 @@ const sandbox={
  Utilities:{computeHmacSha256Signature:(s,k)=>Array.from(createHmac('sha256',k).update(s).digest(),x=>x>127?x-256:x),getUuid:randomUUID},
  ContentService:{createTextOutput:raw=>({raw,setMimeType(){return this}}),MimeType:{JSON:'application/json'}},
  LockService:{getScriptLock:()=>({tryLock:()=>true,waitLock:()=>{},releaseLock:()=>{}})},
- SpreadsheetApp:{openById:()=>({getSheetByName:sheet})},
+ SpreadsheetApp:{flush:()=>{},openById:()=>({getSheetByName:sheet})},
  CacheService:{getScriptCache:()=>({get:k=>cache.get(k)?.value||null,put:(k,value,seconds)=>cache.set(k,{value,seconds})})},
  MailApp:{sendEmail:v=>mails.push(v),getRemainingDailyQuota:()=>100},
  UrlFetchApp:{fetch:()=>({getContentText:()=>JSON.stringify({movies:[{id:'test-movie',title:'Fictional Movie',url:'https://example.invalid/movie'}]})})},
@@ -63,6 +63,9 @@ async function post(handler,action,body={},cookie='',host=origin,source=host){
 const admin=(action,body={},key=SECRETS.ADMIN_KEY)=>post(adminPost,action,{key,...body});
 const acct=(action,body={},cookie='',host=origin,source=host)=>post(accountPost,action,body,cookie,host,source);
 const derive=(pw,salt)=>pbkdf2Sync(pw,Buffer.from(salt,'hex'),600000,32,'sha256').toString('hex');
+// Use only a synthetic test credential, independent of the deployed verifier.
+const testSalt=fs.readFileSync('functions/_entry.js','utf8').match(/const SALT='([a-f0-9]+)'/)[1];
+env.CM_SHARED_VERIFIER=createHash('sha256').update(derive(masterPassword.toLowerCase(),testSalt)).digest('hex');
 const credentials=(username,pw)=>{const salt=createHash('sha256').update(username).digest('hex'),proof=derive(pw,salt);return {username,email:username+'@example.invalid',salt,verifier:createHash('sha256').update(proof).digest('hex')}};
 const checks=[];let failures=0;
 async function check(label,fn){for(const k of cache.keys())if(k.startsWith("rate:"))cache.delete(k);try{await fn();checks.push({label,ok:true});console.log('OK',label)}catch(e){failures++;checks.push({label,ok:false,error:e.message});console.log('FAIL',label,'—',e.message)}}

@@ -1,3 +1,4 @@
+import {burst} from '../_traffic.js';
 import { onRequestGet as publicCatalog } from './catalog.js';
 
 const TTL=7*86400,NEGATIVE_TTL=86400;
@@ -56,6 +57,7 @@ export async function onRequestGet(context){
   const cacheUrl=new URL('/api/backdrop-cache-v1',request.url);cacheUrl.searchParams.set('id',id);cacheUrl.searchParams.set('title',String(m.title));cacheUrl.searchParams.set('year',String(m.year));cacheUrl.searchParams.set('director',String(m.director||''));
   const key=new Request(cacheUrl.href);
   let cache;try{cache=caches.default;const hit=await cache.match(key);if(hit)return hit}catch{}
+ const blocked=burst(request,'backdrop',600);if(blocked)return blocked;
   const image=await lookup(m,token);
   const backdrop=image?{...image,url:'https://image.tmdb.org/t/p/w1280'+image.path}:null;
   const response=json({enabled:true,backdrop},backdrop?TTL:NEGATIVE_TTL);

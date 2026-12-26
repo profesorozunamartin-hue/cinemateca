@@ -1,3 +1,4 @@
+import {guard} from '../_traffic.js';
 import {isDistributor,manageDistributor,distributorCredential} from '../_distributor.js';
 import {accessPanel} from '../_access.js';
 import { applyReferencePhotos } from '../_data/actor-references.js';
@@ -23,9 +24,13 @@ async function invalidate(request){
  try{await caches.default.delete(catalogCacheKey(request.url));await caches.default.delete(new Request(new URL('/api/catalog',request.url).href))}catch{}
  try{const cache=await caches.open('cm-tv-only-v2');await Promise.all(['cards/peliculas','data/api/catalog'].map(path=>cache.delete(new URL('/__tv_v2/'+path,request.url).href)))}catch{}
 }
-export async function onRequestPost({request,env}){
- try{
+export async function onRequestPost(context){
+ const {request}=context;
  if(request.headers.get('origin')!==new URL(request.url).origin)return reply({ok:false,error:'Origen no permitido'},403);
+ return guard(request,'admin',()=>adminRequest(context));
+}
+async function adminRequest({request,env}){
+ try{
  const len=Number(request.headers.get('content-length')||0);if(len>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const raw=await request.text();if(raw.length>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
  const data=JSON.parse(raw);if(typeof data.key!=='string'||data.key.length>100)return reply({ok:false,error:'Clave incorrecta'},401);

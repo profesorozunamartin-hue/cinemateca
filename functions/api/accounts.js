@@ -1,3 +1,4 @@
+import {guard,burst} from '../_traffic.js';
 import {accountUpstream,upstream} from '../_account-service.js';
 import {accountRequest} from '../_subscriptions.js';
 import {isDistributor,distributorCredential} from '../_distributor.js';
@@ -19,6 +20,15 @@ export async function onRequestPost({request,env}){
  const raw=await request.text();if(raw.length>12000)return respond({ok:false,error:'Solicitud demasiado grande'},413);
  const input=JSON.parse(raw);
  if(!input||!ACTIONS.has(input.action))return respond({ok:false,error:'Acción inválida'},400);
+ if(input.action==='login'&&String(input.login||'').trim().toLowerCase()==='acceso'&&entryEnabled(env,request.url)){
+  return await guard(request,'shared',()=>processAccount(request,env,input));
+ }
+ if(input.action.startsWith('admin'))return await guard(request,'admin',()=>processAccount(request,env,input));
+ return await processAccount(request,env,input);
+ }catch{return respond({ok:false,error:'Solicitud inválida'},400)}
+}
+async function processAccount(request,env,input){
+ try{
  const preview=await previewAccount(env,request,input);if(preview)return respond(preview.data,preview.status,preview.cookies||[]);
  if(entryEnabled(env,request.url)&&input.action==='adminCreate'&&String(input.username||'').trim().toLowerCase()==='acceso')return respond({ok:false,error:'El usuario acceso está reservado.'},400);
  if(!env.CINEMATE_ACCOUNTS_URL||!env.CINEMATE_ACCOUNTS_SECRET)return respond({ok:false,error:'Cuentas todavía no habilitadas.'},503);
@@ -57,6 +67,7 @@ export async function onRequestPost({request,env}){
  }catch{return respond({ok:false,error:'No se pudo conectar con el servicio de cuentas.'},502)}
 }
 export async function onRequestGet({request,env}){
+ const blocked=burst(request,'diagnostic',30);if(blocked)return blocked;
  if(new URL(request.url).searchParams.get('diagnostico')!=='1')return respond({ok:false,error:'Método no permitido'},405);
  try{
   if(!env.CINEMATE_ACCOUNTS_URL||!env.CINEMATE_ACCOUNTS_SECRET)return respond({ok:false,error:'Faltan las variables de cuentas en Cloudflare.'},503);

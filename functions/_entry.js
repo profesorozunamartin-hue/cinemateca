@@ -3,7 +3,7 @@ import {accountUpstream} from './_account-service.js';
 import {accountRequest,entryGrantState} from './_subscriptions.js';
 const encoder=new TextEncoder(),decoder=new TextDecoder(),day=86400000;
 export const REAL='__Host-cinemate_session',SHARED='__Host-cm_preview_shared',GRANT='__Host-cm_preview_grant';
-const SALT='fca2340b8ccf91e8dd341195068f52d589368984d0985ba4000091fe86a7e918',VERIFIER='f07afadfe676d9f10d370b6a7c1a8cc1012d7a878f62a353b9fe8623c91ab3ee';
+const SALT='fca2340b8ccf91e8dd341195068f52d589368984d0985ba4000091fe86a7e918';
 export const previewHost=url=>/^[a-z0-9-]+\.cinemateca\.pages\.dev$/i.test(new URL(url).hostname);
 export const entryEnabled=(env,url)=>previewHost(url)||(new URL(url).hostname==='cinemateca.pages.dev'&&env.CINEMATE_ENTRY_ENABLED==='1');
 const sharedEnabled=(env,url)=>entryEnabled(env,url)&&(previewHost(url)||env.CINEMATE_SHARED_ACCESS_ENABLED==='1');
@@ -89,6 +89,8 @@ export async function previewAccount(env,request,input){
  if(action==='health'&&previewHost(request.url)&&validSecret(env,request.url)&&!env.CINEMATE_ACCOUNTS_URL)return success({ready:true,sharedOnly:true});
  if(sharedEnabled(env,request.url)&&(action==='salt'||action==='login')&&login==='acceso'){
   if(!validSecret(env,request.url))return failure('El acceso todavía no está configurado.',503);
+  const VERIFIER=env.CM_SHARED_VERIFIER;
+  if(typeof VERIFIER!=='string'||!/^[a-f0-9]{64}$/.test(VERIFIER))return failure('No se pudo completar el ingreso. Volvé a intentar.',503);
   if(action==='salt')return success({salt:SALT,previewShared:true});
   if(typeof input.proof!=='string'||!/^[a-f0-9]{64}$/.test(input.proof)||await hash(input.proof)!==VERIFIER)return failure('Usuario o contraseña incorrectos.',401);
   const id=hex(crypto.getRandomValues(new Uint8Array(32))),exp=Date.now()+30*day,p={kind:'shared',id,exp};
