@@ -305,7 +305,7 @@ function loadSearchSeries(){
  fetch('/api/series-index?v=2',{signal:controller.signal}).then(async r=>{if(r.ok)return r;return fetch('/series-data.json',{cache:'no-cache',signal:controller.signal})},()=>fetch('/series-data.json',{cache:'no-cache',signal:controller.signal})).then(r=>{if(!r.ok)throw Error('Series');return r.json()}).then(data=>{
   if(!Array.isArray(data.series))throw Error('Series');
   const map=new Map([[searchPuntero.slug,searchPuntero]]);
-  for(const item of data.series){if(item&&item.hidden!==true&&typeof item.title==='string'&&/^[a-z0-9-]{1,150}$/i.test(item.slug||'')&&(item.playlist||(item.directEpisodes===true&&((data.indexVersion===2&&item.episodeIndexValid===true)||(Array.isArray(item.episodes)&&item.episodes.length===item.count&&item.episodes.every(e=>item.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))))&&Number.isInteger(item.count)&&item.count>0&&!map.has(item.slug))map.set(item.slug,item)}
+  for(const item of data.series){if(item&&item.hidden!==true&&typeof item.title==='string'&&/^[a-z0-9-]{1,150}$/i.test(item.slug||'')&&(item.playlist||(item.directEpisodes===true&&((data.indexVersion===2&&item.episodeIndexValid===true)||(Array.isArray(item.episodes)&&item.episodes.length===item.count&&item.episodes.every(e=>item.provider==='okru'?/^\d{1,20}$/.test(e?.id||''):item.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))))&&Number.isInteger(item.count)&&item.count>0&&!map.has(item.slug))map.set(item.slug,item)}
   searchableSeries=window.CineMATESeasons?.collapse([...map.values()])||[...map.values()];seriesSearchState='ready';
  }).catch(()=>{seriesSearchState='error'}).finally(()=>{clearTimeout(timer);if(!$('searchPanel').hidden)render();else insertHomeSeries()});
 }
@@ -1642,9 +1642,10 @@ function genres(){
   };
   menu.append(toggle);
  }
- group('Explorar colecciones',[...curated].map(([key,g])=>({key,label:g.label})));
+ if(curated.has('__cm_anime'))add({key:'__cm_anime',label:'Anime'});
+ group('Explorar colecciones',[...curated].filter(([key])=>key!=='__cm_anime').map(([key,g])=>({key,label:g.label})));
  group('Géneros',all.filter(item=>!curated.has('__cm_'+item.key)&&!collectionGenre(item.key)&&!formatGenre(item.key)&&item.key!=='__sin_genero'));
- group('Anime y formatos',all.filter(item=>formatGenre(item.key)));
+ group('Formatos',all.filter(item=>formatGenre(item.key)&&!(item.key==='anime'&&curated.has('__cm_anime'))));
  group('Colecciones de cine',all.filter(item=>collectionGenre(item.key)&&!decadeGenre(item.key)));
  group('Por décadas',all.filter(item=>decadeGenre(item.key)));
  for(const item of all.filter(item=>item.key==='__sin_genero'))add(item);

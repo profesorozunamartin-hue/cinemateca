@@ -51,6 +51,23 @@
  ]);
  const gems=new Set(['apenas un delincuente 1949','una carta para momo 2011','la isla de giovanni 2014','el archivo de odessa 1974','gallito ciego 2001','millennium actress 2001','la noche del raton 2015','viaje a agartha 2011','goshu el violoncelista 1982','el momento de matar 1968']);
  const priority=['Lo mejor de CineMATE','Las mejor valoradas','Películas imprescindibles','Marvel','DC','Anime','Doramas y cine coreano','Para disfrutar en familia','Terror y suspenso','Joyas ocultas','Grandes clásicos','Superhéroes',...rules.slice(3).map(r=>r[0]),'Cine argentino','Cine asiático','Años 80','Años 90'];
+ // Only existing children's records. Keep the network and the original detail URL.
+ const kidsAnime=new Set([
+  'yu-gi-oh-gx-latino',
+  'lacartoons-511', // Ángel, la niña de las flores
+  'lacartoons-247', 'lacartoons-248', // Capitán Centella, Capitán Futuro
+  'lacartoons-301', 'lacartoons-246', // D'Artacán, El Galáctico
+  'lacartoons-430', 'lacartoons-245', // El Rey Arturo, El Vengador
+  'lacartoons-250', 'lacartoons-302', // Fuerza G, Sam el rey del judo
+  'lacartoons-244', // Super Magnetrón
+  'lacartoons-272', 'lacartoons-273', 'lacartoons-274' // Transformers
+ ]);
+ function childAnime(m){
+  const age=names(m.genre,m.genres,m.rating,m.ageRating,m.classification,m.category).join(' ');
+  return m.section==='infantil' && !m.hidden && !m.adult && !(Number(m.minAge)>=18)
+   && !/(?:\+18|18\+|\badult(?:os?)?\b|\bxxx\b|\bsam\s*18\b|\bnc-17\b)/i.test(age)
+   && kidsAnime.has(m.slug||m.id);
+ }
  const cache=new WeakMap();
  function info(m){
   if(cache.has(m))return cache.get(m);
@@ -66,6 +83,9 @@
   if(labels.has('Marvel')||labels.has('DC')||/\bsuper ?heroes?\b/.test(genre))add('Superhéroes');
   const japan=/\b(japon|japan|jp)\b/.test(country);
   if(japan&&/\b(animacion|animation)\b/.test(genre))add('Anime');
+  if(m.section==='infantil'){
+   if(childAnime(m))add('Anime');else labels.delete('Anime');
+  }
   const korean=/\b(korea|corea|kr|corean[ao]s?|korean|surcorean[ao]s?|k ?dramas?)\b/.test(country+' '+genre);
   if(korean||/\bdoramas?\b/.test(genre))add('Doramas y cine coreano');
   if(korean||japan||labels.has('Anime')||/\bip man\b/.test(title)||/\b(china|hong kong|taiwan|india|tailandia|thailand|asia)\b/.test(country))add('Cine asiático');
@@ -110,5 +130,5 @@
    return {label,items};
   });
  }
- window.CMDiscover={info,groups,compare,norm,rank};
+ window.CMDiscover={childAnime,info,groups,compare,norm,rank};
 })();
