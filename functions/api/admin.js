@@ -48,6 +48,12 @@ async function adminRequest({request,env}){
   if(!r.ok)throw Error('Apps Script no disponible');
   return r.json();
  };
+ if(data.action==='list'&&data.sessionOnly===true){
+  if(!data.key.trim())return reply({ok:false,error:'Clave incorrecta'},401);
+  const auth=await forward({action:'list',key:data.key});
+  if(auth?.ok!==true||!Array.isArray(auth.movies))return reply({ok:false,error:auth?.error||'No se pudo validar la sesión.'},403);
+  return reply({ok:true,role:'admin'});
+ }
  if(data.action==='studio'||data.action==='access'||data.action==='distributor'){
   if(!data.key.trim())return reply({ok:false,error:'Iniciá sesión en Administración.'},401);
   // Verify the same administrator credential on every request. Never relay
@@ -93,10 +99,15 @@ async function adminRequest({request,env}){
    }catch{/* Preserve admin access even when initialization needs attention. */}
   }
   const raw=result.movies,{db,available}=await readCorrections(env);
-  result.actorMovies=applyReferencePhotos(raw);
-  result.movies=mergeRows(adminMovies(raw,db),await live(env,'peliculas'),'peliculas',false);result.catalogEditsAvailable=available;
+  result.actorMovies=applyReferencePhotos(raw).map(({id,title,year,published,expiresAt,cast})=>({id,title,year,published,expiresAt,cast}));
+  result.movies=adminMovies(raw,db);
+  const edits=await live(env,'peliculas');
+  if(data.clientEdits===true)result.movieEdits=edits;
+  else if(edits.length)result.movies=mergeRows(result.movies,edits,'peliculas',false);
+  result.catalogEditsAvailable=available;
   const persisted=new Map((Array.isArray(result.pending)?result.pending:[]).map(m=>[m.bankId,m]));
-  result.pending=[...BANK.map(m=>persisted.get(m.bankId)||m),...[...persisted.values()].filter(m=>!BANK.some(b=>b.bankId===m.bankId))];
+  const bankIds=new Set(BANK.map(b=>b.bankId));
+  result.pending=[...BANK.map(m=>persisted.get(m.bankId)||m),...[...persisted.values()].filter(m=>!bankIds.has(m.bankId))];
   result.tmdbAutomation=result.tmdbAutomation||{configured:false,active:false,upgradeRequired:true};
  }
  if(result.ok&&['save','delete','actorPhoto'].includes(data.action)){

@@ -23,7 +23,18 @@ function setCategories(names){
 const call=(section,op='list',data={})=>api('studio',{section,op,...data});
 const dialog=elem('dialog',null,'studio-dialog'),sheet=elem('form'),msg=elem('p',null,'studio-notice');
 msg.setAttribute('role','status');dialog.append(sheet);ws.append(dialog);
-let current='',generation=0,categories=[];
+let current='',generation=0,categories=[],catalogReady=false,loading=null,sessionId=0;
+function loadFilms(){
+ if(loading)return loading;
+ const owner=sessionId;
+ loading=api('list',{clientEdits:true}).then(async data=>{
+  if(owner!==sessionId||ws.hidden)return;
+  if(!Array.isArray(data.movies))throw Error('No se recibieron las fichas.');
+  await refresh(data);
+  if(owner===sessionId)catalogReady=true;
+ }).finally(()=>{if(owner===sessionId)loading=null});
+ return loading;
+}
 const heading=(t,...buttons)=>{const row=elem('div',null,'studio-tools');row.append(elem('h2',t),...buttons);return row};
 for(const [id,label] of Object.entries(labels)){
  const b=button(label,()=>go(id));b.dataset.view=id;menu.append(b);
@@ -40,9 +51,22 @@ async function go(id){
  if(id!=='access')window.cmAccess?.close();
  ws.classList.toggle('community-view',id==='community');ws.classList.remove('access-open');
  hideLegacy();
- if(['actors','access','movies'].includes(id))setAdminView(id);
+
  for(const b of menu.children)b.setAttribute('aria-pressed',String(id===b.dataset.view));
  window.scrollTo({top:0});
+ if(!catalogReady&&['home','movies','actors','art'].includes(id)){
+  notify('Cargando fichas de películas… Podés usar el menú.');
+  try{await loadFilms()}catch(e){
+   if(ticket===generation&&!ws.hidden){
+    notify('No se pudieron cargar las fichas. '+e.message);
+    main.append(button('Reintentar',()=>go(id)),button('Gestionar usuarios',()=>go('access')));
+   }
+   return;
+  }
+  if(ticket!==generation||ws.hidden)return;
+  notify('');
+ }
+ if(['actors','access','movies'].includes(id))setAdminView(id);
  if(id==='home'){
   const cards=elem('div',null,'studio-stats');
   for(const [name,count,to,tab] of [['Publicadas',movies.filter(m=>m.published===true).length,'movies','published'],['Borradores',movies.filter(m=>m.published!==true).length,'movies','draft'],['Pendientes',availablePending.length,'movies','pending'],['Sin portada',movies.filter(m=>!m.poster).length,'art']]){
@@ -247,7 +271,7 @@ function editor(k,data,m){
  dialog.showModal();dialog.scrollTop=0;
 }
 new MutationObserver(()=>{
- if(ws.hidden){generation++;current='';main.replaceChildren();dialog.close();sheet.replaceChildren();setCategories([]);return}
+ if(ws.hidden){sessionId++;catalogReady=false;loading=null;generation++;current='';main.replaceChildren();dialog.close();sheet.replaceChildren();setCategories([]);return}
  ws.classList.toggle('studio-owner',!distributorMode);
  if(distributorMode)return;
  go('home');

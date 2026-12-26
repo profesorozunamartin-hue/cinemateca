@@ -46,7 +46,22 @@ function setTab(tab){catalogTab=tab;catalogPage=0;render()}
 for(const button of $('catalogTabs').querySelectorAll('button'))button.onclick=()=>setTab(button.dataset.state);
 $('catalogSearch').oninput=()=>{catalogPage=0;render()};
 $('catalogPrev').onclick=()=>{catalogPage--;render()};$('catalogNext').onclick=()=>{catalogPage++;render()};
-async function refresh(r=undefined){r=r||await api('list');movies=r.movies||[];actorMovies=r.actorMovies||movies;pending=r.pending||[];indexPending();posterUploads=r.posterUploads===true;catalogEditsAvailable=r.catalogEditsAvailable===true;tmdbAutomation=r.tmdbAutomation||{};coverSupported=r.playerCoverSupported===true;$('playerCover').disabled=!coverSupported;$('coverAvailability').hidden=coverSupported;actorPhotosSupported=r.actorPhotosSupported===true;render();if(!$('actorAdmin').hidden)renderActorAdmin()}
+function mergeAdminRows(rows,edits,k,add=true){
+ if(!edits.length)return rows;
+ const map=new Map(edits.map(r=>[r.id,r]));
+ const merged=rows.map(r=>{
+  if(r.section&&r.section!==k)return r;
+  const id=String(r.slug||r.id),e=map.get(id);if(!e)return r;
+  map.delete(id);
+  const {id:ignored,...patch}=e;
+  if(k==='peliculas'&&patch.cast&&Array.isArray(r.cast))patch.cast=patch.cast.map(name=>r.cast.find(a=>a?.name===name)||name);
+  return {...r,...patch};
+ });
+ if(!add)return merged;
+ const fresh=[...map.values()].filter(r=>r.createdByPanel).map(r=>k==='tv'||k==='juegos'?r:{...r,slug:r.id});
+ return [...fresh,...merged];
+}
+async function refresh(r=undefined){r=r||await api('list',{clientEdits:true});movies=mergeAdminRows(r.movies||[],r.movieEdits||[],'peliculas',false);actorMovies=r.actorMovies||movies;pending=r.pending||[];indexPending();posterUploads=r.posterUploads===true;catalogEditsAvailable=r.catalogEditsAvailable===true;tmdbAutomation=r.tmdbAutomation||{};coverSupported=r.playerCoverSupported===true;$('playerCover').disabled=!coverSupported;$('coverAvailability').hidden=coverSupported;actorPhotosSupported=r.actorPhotosSupported===true;render();if(!$('actorAdmin').hidden)renderActorAdmin()}
 function render(){
  const list=$('list'),available=availablePending,drafts=movies.filter(m=>m.published!==true),published=movies.filter(m=>m.published===true);
  const sets={pending:available,draft:drafts,published},labels={pending:'Pendientes',draft:'Borradores',published:'Publicadas'};
@@ -92,7 +107,7 @@ if(['dropbox.com','www.dropbox.com'].includes(u.hostname)&&/^\/(?:s|scl\/fi)\//.
 }catch{}return null}
 $('login').onsubmit=e=>{e.preventDefault();run(async()=>{key=$('key').value.trim();
  if($('loginRole').value==='dist'&&!key.startsWith('CM-D1-'))key='CM-D2-'+key;
- const session=await api('list');
+ const session=await api('list',{sessionOnly:true});
  if(session.role==='distributor'){
   distributorMode=true;
   $('key').value='';$('login').hidden=true;
@@ -101,7 +116,8 @@ $('login').onsubmit=e=>{e.preventDefault();run(async()=>{key=$('key').value.trim
   setAdminView('access');$('workspace').hidden=false;
   status('Distribuidor · Gestión de cuentas');return;
  }
- await refresh(session);$('key').value='';$('login').hidden=true;$('workspace').hidden=false;status(tmdbAutomation.upgradeRequired?'Sesión iniciada. Actualizá el Apps Script del catálogo para activar TMDB.':!tmdbAutomation.configured?'Sesión iniciada. TMDB todavía no está configurado.':!tmdbAutomation.active?'Sesión iniciada. Ejecutá installTmdbAutomation en Apps Script para autorizar la programación.':'Sesión iniciada.')})};
+ if(session.role!=='admin'&&!Array.isArray(session.movies))throw Error('No se pudo validar la sesión.');
+ $('key').value='';$('login').hidden=true;$('workspace').hidden=false;status('Sesión iniciada.')})};
 $('logout').onclick=()=>{if(busy)return;key='';if(distributorMode){$('workspace').hidden=true;location.reload();return}movies=[];actorMovies=[];pending=[];availablePending=[];catalogPage=0;actorPhotosSupported=false;closeActorEditor();setAdminView('movies');$('actorRows').replaceChildren();closeEditor();$('list').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;status('Sesión cerrada.')};
 $('import').onsubmit=e=>{e.preventDefault();run(async()=>{status('Buscando datos…');const r=await api('discover',{url:$('link').value});const old=movies.find(m=>m.url===r.movie.url);if(old){show(old);status('La película ya está en el catálogo.')}else{show(r.movie,r.warnings||[]);status('Ficha preparada.')} })};
 form.onsubmit=e=>{e.preventDefault();if(posterPending){status('La imagen todavía se está procesando.');return}const published=e.submitter?.id==='publish';run(async()=>{const movie=getMovie(published);if(currentPending&&published&&!movie.poster&&!posterData)throw Error('Agregá una carátula antes de publicar esta ficha.');if(currentPending&&movies.some(m=>matchesFilm(currentPending,m)))throw Error('Esta película ya tiene una ficha guardada. Buscala en Borradores o Publicadas.');if(posterData&&!(editingManaged?catalogEditsAvailable:posterUploads))throw Error('El almacenamiento de carátulas no está disponible.');await api('save',{movie,...(editingManaged?{revision:editingRevision}:{}),...(currentPending?{bankId:currentPending.bankId}:{}),...(posterData?{posterData}:{})});const wasPending=!!currentPending;closeEditor();if(!await refreshAfterChange(published?'Película publicada.':'Borrador guardado.'))return;if(!wasPending)setTab(published?'published':'draft');status(published?'Película publicada.':'Borrador guardado.')})};
