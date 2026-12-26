@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T01:48:22.602128+00:00",
+  "checkedAt": "2026-12-26T08:41:32.360411+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -82,8 +82,8 @@
     {
       "id": "nmas",
       "name": "N+ FORO",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCUsm-fannqOY02PNN67C0KA: The channel is not currently live"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "ntn24",
@@ -197,7 +197,7 @@
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-senado",
@@ -352,8 +352,8 @@
     {
       "id": "hiox-telediario",
       "name": "Telediario (México)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCKuAmo9OGf8kw2jrPWCpHdA: The channel is not currently live"
     },
     {
       "id": "hiox-imagen-noticias",
@@ -370,8 +370,8 @@
     {
       "id": "hiox-abc-tv-paraguay",
       "name": "ABC TV (Paraguay)",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCEklbFbPoMaV1ciEb-0mAxg: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-teleamazonas",
