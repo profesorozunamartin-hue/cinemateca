@@ -5018,18 +5018,6 @@
     },
     {
       "section": "infantil",
-      "slug": "lacartoons-246",
-      "title": "El Galáctico",
-      "network": "Otros",
-      "year": 1978,
-      "count": 0,
-      "genre": "Dibujos clásicos",
-      "reference": true,
-      "source": "https://www.lacartoons.com/serie/246",
-      "poster": "https://www.lacartoons.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NTI4LCJwdXIiOiJibG9iX2lkIn19--babdfa96c5bd54d2f51e8839e5a37076959dd34f/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fbGltaXQiOlsyMDAsMjAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--b29e961e82f80760954027a9cece82ac846ff518/7e2cb8dc1544be34d38052455a684edd78f8efac_00.jpg"
-    },
-    {
-      "section": "infantil",
       "slug": "lacartoons-243",
       "title": "El Gladiador",
       "network": "Otros",
