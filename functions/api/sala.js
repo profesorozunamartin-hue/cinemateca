@@ -22,6 +22,7 @@ function card(m){
  const date=v=>/^\d{4}-\d{2}-\d{2}/.test(String(v))?clean(v,10):'';
  const vote=Number(m.vote_average??m.voteAverage??m.tmdbRating),count=Number(m.vote_count??m.voteCount??m.tmdbVotes);
  return [{id,title,poster,
+  ...(m.section==='infantil'&&m.network?{network:clean(m.network)}:{}),
   ...(m.featured===true?{featured:true}:{}),
   ...(Number.isFinite(+m.order)&&+m.order?{order:+m.order}:{}),
   ...(vote>0&&vote<=10&&Number.isSafeInteger(count)&&count>0?{vote_average:vote,vote_count:count}:{}),

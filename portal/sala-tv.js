@@ -177,22 +177,45 @@ function closeFolder(){
  const last=folders.pop();rows=last.rows;apply(true,last.pos)
 }
 
+// The original flat lists still back the hero, details and search.
+const shelves=window.CMTVShelves;
+const catalogView=list=>shelves?.get(list)?.view||list;
+function cell(index){
+ const layout=shelves?.get(visible);
+ const page=layout?layout.byIndex[index]:Math.floor(index/5);
+ const band=layout?.bands[page];
+ const offset=index-(band?.start||0);
+ const col=offset%5,start=index-col;
+ return {page,band,offset,col,start,end:Math.min(start+5,band?.end??visible.length)}
+}
 function snapshot(){
- return {section,tvFilter,selectedId:inLive()?visible[pos]?.id:rows[detail?returnPos:pos]?.id,homeOrder,path:folders.map(f=>f.name),pos:detail?returnPos:pos,heroId:hero?item()?.id:null,
+ const index=detail?returnPos:pos,card=catalogView(rows)[index],layout=shelves?.get(rows);
+ return {section,tvFilter,selectedId:inLive()?visible[pos]?.id:card?.id,shelf:layout?.bands[layout.byIndex[index]]?.label,selectedSection:card?.section,homeOrder,path:folders.map(f=>f.name),pos:detail?returnPos:pos,heroId:hero?item()?.id:null,
   columns:[...(detail?catalogColumns:columns)]}
 }
 function moveTo(next,vertical=0){
- const page=Math.floor(pos/5),target=Math.floor(next/5);
- columns.set(page,pos%5);
+ const source=cell(pos);
+ if(source.band&&!visible[next]){
+  const bands=shelves.get(visible).bands;
+  next=next>pos?bands[source.page+1]?.start:bands[source.page-1]?.end-1;
+  if(!visible[next])return
+ }
+ const target=cell(next);
+ columns.set(source.page,source.offset);
  pos=next;
- if(page===target)focus(selectedButton());
+ if(source.start===target.start)focus(selectedButton());
  else showPage(true,vertical)
 }
 function moveRow(d,repeat){
- const page=Math.floor(pos/5)+d;
+ const source=cell(pos),page=source.page+d;
  if(page<0){
   if(!repeat&&!featured())focus(play);
- }else if(page*5<visible.length)moveTo(Math.min(page*5+(columns.get(page)??pos%5),visible.length-1),d)
+ }else{
+  const next=shelves?.get(visible)?.bands[page];
+  const start=next?.start??page*5;
+  if(source.band&&!next)return;
+  if(start<visible.length)moveTo(Math.min(start+(columns.get(page)??source.col),(next?.end??visible.length)-1),d)
+ }
 
 }
 const current=()=>sections[section][0],item=()=>hero?slides[slide]:detail||visible[pos];
@@ -246,8 +269,9 @@ function choose(m){
  if(!detail){returnPos=pos;catalogColumns=columns}
  detail=m;hero=false;columns=new Map();
  const tag=m.tag;
- visible=rows.filter(x=>x!==m&&tag&&x.tag===tag);
- if(!visible.length)visible=rows.filter(x=>x!==m);
+ const source=shelves?.get(rows)?.related.get(m.section)||rows;
+ visible=source.filter(x=>x!==m&&tag&&x.tag===tag);
+ if(!visible.length)visible=source.filter(x=>x!==m);
  pos=0;
  if(visible.length)showPage(false);
  else{wall.replaceChildren();$('group').textContent=$('counter').textContent='';title(m)}
@@ -315,7 +339,7 @@ function feedData(key){
  return task
 }
 function remember(){
- try{sessionStorage.setItem('sala-v6',JSON.stringify({...snapshot(),detailId:detail?.id,finder:fromResults?{term,restoreId,originView,browse}:null}))}catch{}
+ try{sessionStorage.setItem('sala-v6',JSON.stringify({...snapshot(),detailId:detail?.id,detailSection:detail?.section,finder:fromResults?{term,restoreId,originView,browse}:null}))}catch{}
 }
 const colors=['#354e76','#583c77','#843d59','#8d502d','#325483','#334264'];
 // Fetch missing art only for visible TV cards. Never block navigation or
@@ -551,9 +575,9 @@ function showPage(move=true,direction=0){
   wall.motion=wall.animate([{transform:'translateY('+(direction*12)+'px)',opacity:.78},{transform:'translateY(0)',opacity:1}],{duration:170,easing:'cubic-bezier(.22,.72,.22,1)'});
  }
  wall.replaceChildren();
- const start=Math.floor(pos/5)*5;
+ const {start,end,band}=cell(pos);
  $('counter').textContent='';
- $('group').textContent=detail?(visible[0]?.tag===detail.tag&&detail.tag?'Títulos similares':'Más para ver'):(folders.length?folders[folders.length-1].name:section?sections[section][1]:homeLabels[start/5]||'Agregadas recientemente');
+ $('group').textContent=detail?(visible[0]?.tag===detail.tag&&detail.tag?'Títulos similares':'Más para ver'):(folders.length?folders[folders.length-1].name:band?band.label:section?sections[section][1]:homeLabels[start/5]||'Agregadas recientemente');
  if(partial)$('counter').textContent='Carga parcial';
  if(!visible.length){
   updateSave(null);++photoToken;delete $('photo').dataset.id;dots.replaceChildren();$('photo').replaceChildren();$('photo').style.backgroundImage='none';$('name').textContent=failed?'No se pudo cargar la sección':'Sin resultados';
@@ -565,7 +589,7 @@ function showPage(move=true,direction=0){
   }
   if(move)focus(failed?play:buttons[section]);return
  }
- visible.slice(start,start+5).forEach((m,i)=>{
+ visible.slice(start,end).forEach((m,i)=>{
   const button=document.createElement('button'),caption=document.createElement('span');
   button.className='tile'+(m.section==='tv'?' live':m.children?' folder':'');
   if(m.wide||m.poster){
@@ -593,7 +617,7 @@ function showPage(move=true,direction=0){
  title(item());if(move)focus(hero?play:selectedButton())
 }
 function apply(move=false,keep=0){
- columns=new Map();detail=null;visible=rows;
+ columns=new Map();detail=null;visible=catalogView(rows);
  if(current()==='tv'&&tvFilter){
   const selected=rows[keep],list=filterChannels(tvFilter);
   if(list.length){visible=list;keep=Math.max(0,list.indexOf(selected))}
@@ -601,6 +625,7 @@ function apply(move=false,keep=0){
  }
 
  pos=Math.min(keep,Math.max(0,visible.length-1));
+ if(!visible[pos]&&shelves?.get(visible))pos=0;
 
  showPage(move)
 }
@@ -625,6 +650,28 @@ function recentHome(){
     ||!Array.isArray(sample.featured)||!sample.featured.length||sample.featured.length>8||!sample.featured.every(valid))return;
   return sample
  }catch{}
+}
+function organize(key,list,token,saved){
+ if(!shelves||!['home','peliculas','series','infantil','documentales','musica'].includes(key))return;
+ const initial=key==='home'?homeLabels.map((name,i)=>[name,list.slice(i*5,i*5+5)]):[];
+ const model=shelves.build(key,list,initial,folder);
+ if(key!=='home'||!model)return;
+ // Append secondary shelves without blocking the first movie or moving the focus.
+ const extras=Promise.all(['series','infantil','documentales','musica'].map(k=>data(k).catch(()=>[])));
+ const ready=Promise.all([extras,profileReady]).then(([lists])=>{
+  if(token===epoch)shelves.extras(model,lists,watching())
+ });
+ if(saved?.selectedSection&&saved.selectedSection!=='peliculas')return ready
+}
+function restoredIndex(saved){
+ if(!saved?.selectedId)return -1;
+ const view=catalogView(rows),layout=shelves?.get(rows);
+ const matches=m=>m?.id===saved.selectedId&&(!saved.selectedSection||m.section===saved.selectedSection);
+ const band=layout?.bands.find(b=>b.label===saved.shelf);
+ if(band){
+  for(let i=band.start;i<band.end;i++)if(matches(view[i]))return i
+ }
+ return view.findIndex(matches)
 }
 function expandHome(list){
  // Reuse mounted cards so their click handlers, focus and running animations survive.
@@ -684,27 +731,41 @@ async function load(n,saved,startup=false){
    full=homeRows(full);
   }
   if(preview){
-   if(expandHome(full)){cacheHome(rows,drawSlides());return}
-   saved={...snapshot(),detailId:detail?.id};
+   if(expandHome(full)){
+     cacheHome(rows,drawSlides());
+     const prior=snapshot();
+     organize(key,rows,token);
+     const restored=restoredIndex(prior);
+     if(detail)returnPos=Math.max(0,restored);
+     else if(shelves?.get(rows)){
+      visible=catalogView(rows);pos=Math.max(0,restored);
+      if(pos>=5||!wall.children.length||cell(pos).band?.label!==$('group').textContent)showPage(wall.contains(document.activeElement))
+     }
+     return
+    }
+   saved={...snapshot(),detailId:detail?.id,detailSection:detail?.section};
   }
+  const pending=organize(key,full,token,saved);
+  if(pending)await pending;
+  if(token!==epoch)return;
   rows=full;
   for(const name of saved?.path||[]){
-   const index=rows.findIndex(m=>m.children&&m.title===name);
+   const view=catalogView(rows),index=view.findIndex(m=>m?.children&&m.title===name);
    if(index<0)break;
-   folders.push({rows,pos:index,name});rows=rows[index].children
+   folders.push({rows,pos:index,name});rows=view[index].children
   }
-  if(!n)carousel(saved);
+  if(!n&&!folders.length)carousel(saved);
 
-  const restored=saved?.selectedId?rows.findIndex(m=>m.id===saved.selectedId):-1;
+  const restored=restoredIndex(saved);
   apply(!rail.contains(document.activeElement)&&finder.hidden&&shade.hidden,restored>=0?restored:saved?saved.pos:0);
   if(tvFinder)renderTV(document.activeElement===countryBtn);
-  if(!n)cacheHome(rows,slides);
+  if(!n&&!folders.length)cacheHome(full,slides);
   if(wall.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
    wall.motion=wall.animate([{opacity:.65},{opacity:1}],{duration:150});
   columns=new Map(saved?.columns||[]);
   if(saved?.detailId&&finder.hidden){
    const priorFocus=document.activeElement;
-   choose(rows.find(m=>m.id===saved.detailId));
+   choose(catalogView(rows).find(m=>m?.id===saved.detailId&&(!saved.detailSection||m.section===saved.detailSection)));
    if(!shade.hidden||rail.contains(priorFocus))focus(priorFocus)
   }
  }catch{
@@ -1228,7 +1289,7 @@ function hideFinder(){
 function openFinder(resume=false){
  stopPreview();
  if(!resume){
-  originView={...snapshot(),detailId:detail?.id};
+  originView={...snapshot(),detailId:detail?.id,detailSection:detail?.section};
   term='';keyPos=2;restoreId=''
  }
  fromResults=false;
