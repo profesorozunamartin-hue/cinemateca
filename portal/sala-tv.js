@@ -319,10 +319,27 @@ function feedData(key){
  // Reuse the head request exactly once; no duplicate download on TV WebView.
  const early=key==='peliculas'&&window.cmTVHomeFeed;
  if(early)delete window.cmTVHomeFeed;
- const abort=early?null:new AbortController(),timer=early?null:setTimeout(()=>abort.abort(),20000);
- const feed=early||fetch('/api/sala?v=17&seccion='+key+(key==='tv'?'&external=1':''),{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()});
+ async function requestFeed(retry=false){
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);
+  try{
+   const response=await fetch('/api/sala?v=17&seccion='+key+(key==='tv'?'&external=1':''),{
+    signal:abort.signal,...(retry?{cache:'reload'}:{})
+   });
+   if(!response.ok)throw Error('TV feed '+response.status);
+   return await response.json()
+  }finally{clearTimeout(timer)}
+ }
+ function nonempty(list){
+  if(!Array.isArray(list)||!list.length)throw Error('Empty TV feed');
+  return list
+ }
+ const first=(early||requestFeed()).then(nonempty);
+ // Retry only movies, including failed preloads. Both screens share this attempt.
+ const feed=key!=='peliculas'?first:first.catch(async()=>{
+  await new Promise(resolve=>setTimeout(resolve,600));
+  return nonempty(await requestFeed(true))
+ });
  const task=feed.then(list=>{
-  if(!list.length)throw Error();
   return list.map((m,i)=>{
    m.section=key;m.number=i+1;
    if(key!=='tv'){
@@ -334,7 +351,7 @@ function feedData(key){
    m.tag=key==='tv'?m.country:(m.genre||'').split(/[,;·|/]/)[0].trim();
    return m
   })
- }).catch(e=>{delete cache[key];throw e}).finally(()=>clearTimeout(timer));
+ }).catch(e=>{delete cache[key];throw e});
  cache[key]=task;
  return task
 }
@@ -654,7 +671,12 @@ function recentHome(){
 function organize(key,list,token,saved){
  if(!shelves||!['home','peliculas','series','infantil','documentales','musica'].includes(key))return;
  const initial=key==='home'?homeLabels.map((name,i)=>[name,list.slice(i*5,i*5+5)]):[];
- const model=shelves.build(key,list,initial,folder);
+ let model;
+ if(key==='home'||key==='peliculas'){
+  // A presentation failure must not hide an otherwise usable movie feed.
+  try{model=shelves.build(key,list,initial,folder)}
+  catch(error){console.warn('TV: no se pudieron agrupar las películas',error);return}
+ }else model=shelves.build(key,list,initial,folder);
  if(key!=='home'||!model)return;
  // Append secondary shelves without blocking the first movie or moving the focus.
  const extras=Promise.all(['series','infantil','documentales','musica'].map(k=>data(k).catch(()=>[])));

@@ -18,6 +18,9 @@ export function onTV(request){
 // Cache only JSON from the public source. Never share a session, cookie or an I/O stream.
 const pending=new Map();
 async function cached(ctx,name,build,ttl=120){
+ // Movie refreshes must not depend on a request that may have disconnected.
+ // Share completed responses in the edge cache, never an unfinished movie fetch.
+ const movie=name==='cards/peliculas'||name==='data/api/catalog';
  const key=new URL('/__tv_v2/'+name,ctx.request.url).href;
  let cache,hit;
  try{
@@ -26,23 +29,33 @@ async function cached(ctx,name,build,ttl=120){
   if(hit?.ok&&Date.now()-Number(hit.headers.get('X-TV-Time'))<ttl*1000)return hit;
  }catch{}
  function refresh(){
-  if(pending.has(key))return pending.get(key);
+  if(!movie&&pending.has(key))return pending.get(key);
   const task=(async()=>{
-   const text=JSON.stringify(await build());
+   const value=await build();
+   if(movie){
+    const list=name==='cards/peliculas'?value:value?.movies;
+    if(!Array.isArray(list)||!list.length)throw Error('Empty TV movie catalog');
+   }
+   const text=JSON.stringify(value);
    if(cache){
     const copy=new Response(text,{headers:{'Cache-Control':'public,max-age=900','X-TV-Time':String(Date.now()),'Content-Type':'application/json'}});
     try{await cache.put(key,copy)}catch{}
    }
    return text;
-  })().finally(()=>pending.delete(key));
-  pending.set(key,task);
+  })().finally(()=>{if(!movie)pending.delete(key)});
+  if(!movie)pending.set(key,task);
   return task;
  }
  if(hit?.ok&&(!name.startsWith('data/')||onTV(ctx.request)&&new URL(ctx.request.url).pathname.startsWith('/pelicula/'))){
   ctx.waitUntil(refresh().catch(()=>{}));
   return hit;
  }
- try{return new Response(await refresh(),{headers:{'Content-Type':'application/json'}})}
+ try{
+  const result=refresh();
+  // Finish filling the cache even if the TV changes screens during the first load.
+  if(movie&&cache)ctx.waitUntil(result.then(()=>{},()=>{}));
+  return new Response(await result,{headers:{'Content-Type':'application/json'}})
+ }
  catch(error){if(hit?.ok)return hit;throw error}
 }
 export async function cards(ctx,name,build){
