@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T15:18:58.273702+00:00",
+  "checkedAt": "2026-12-26T19:44:10.877294+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -268,8 +268,8 @@
     {
       "id": "hiox-urbana",
       "name": "Urbana Play",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-futurock",
@@ -286,8 +286,8 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-convos",
