@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
-const form=document.getElementById('entryForm'),status=document.getElementById('entryStatus'),submit=form.querySelector('button[type=submit]'),recovery=document.getElementById('recoveryPanel'),recoverForm=document.getElementById('recoveryForm'),resetForm=document.getElementById('resetForm'),recoverStatus=document.getElementById('recoveryStatus');
-let busy=false,finished=false,resetToken='';
+const form=document.getElementById('entryForm'),status=document.getElementById('entryStatus'),submit=form.querySelector('button[type=submit]');
+let busy=false,finished=false;
 const toHex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 async function proof(password,salt){
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
@@ -42,13 +42,6 @@ form.addEventListener('submit',async e=>{
  }catch(err){message(err.message||'No se pudo ingresar.',true)}
  finally{busy=false;if(!finished){submit.disabled=false;form.removeAttribute('aria-busy')}}
 });
-function openRecovery(reset=false){
- recovery.hidden=false;document.getElementById('recoveryTitle').textContent=reset?'Nueva contraseña':'Recuperar contraseña';recoverForm.hidden=reset;resetForm.hidden=!reset;recoverStatus.textContent='';(reset?resetForm:recoverForm).querySelector('input').focus();
-}
-document.getElementById('entryRecover').onclick=()=>openRecovery();
-document.getElementById('recoveryBack').onclick=()=>{recovery.hidden=true;resetToken='';history.replaceState(null,'',location.pathname+location.search);form.elements.login.focus()};
-recoverForm.onsubmit=async e=>{e.preventDefault();const b=recoverForm.querySelector('button');b.disabled=true;recoverStatus.textContent='Enviando…';try{await api('recover',{login:recoverForm.elements.login.value.trim()});recoverStatus.textContent='Si la cuenta existe, recibirás un correo.'}catch(err){recoverStatus.textContent=err.message}finally{b.disabled=false}};
-resetForm.onsubmit=async e=>{e.preventDefault();const b=resetForm.querySelector('button'),pw=resetForm.elements.password.value;if(pw!==resetForm.elements.confirm.value){recoverStatus.textContent='Las contraseñas no coinciden.';return}b.disabled=true;try{const salt=toHex(crypto.getRandomValues(new Uint8Array(32)));const result=await api('reset',{token:resetToken,salt,proof:await proof(pw,salt)});recovery.hidden=true;history.replaceState(null,'',location.pathname+location.search);message(result.warning?'Contraseña actualizada. '+result.warning:'Contraseña actualizada. Ingresá con tu nueva clave.')}catch(err){recoverStatus.textContent=err.message}finally{b.disabled=false}};
-(async()=>{const action=location.hash.match(/^#(verificar|recuperar)=([a-f0-9]{64})$/);if(action){if(action[1]==='recuperar'){resetToken=action[2];openRecovery(true);return}try{await api('verify',{token:action[2]});message('Tu cuenta está verificada. Ya podés ingresar.')}catch(err){message(err.message,true)}history.replaceState(null,'',location.pathname+location.search);return}
- try{const me=await api('me');if(!busy&&!finished&&recovery.hidden&&(document.documentElement.classList.contains('checking')||(!form.elements.login.value&&!form.elements.password.value))){profile(me.user);if(me.user)enter()}}catch{/* La sesión vencida permite reintentar. */}finally{document.documentElement.classList.remove('checking')}})();
+(async()=>{
+ try{const me=await api('me');if(!busy&&!finished&&(document.documentElement.classList.contains('checking')||(!form.elements.login.value&&!form.elements.password.value))){profile(me.user);if(me.user)enter()}}catch{/* La sesión vencida permite reintentar. */}finally{document.documentElement.classList.remove('checking')}})();
 })();

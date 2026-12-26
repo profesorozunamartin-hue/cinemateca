@@ -146,7 +146,7 @@ function show(page){
  generation++;currentPage=page;body.replaceChildren();status('');surface.dataset.page=page;
  document.body.classList.toggle('cm-auth-view',['register','recover','reset','verify','privacy'].includes(page));
  surfaceBack.textContent=page==='login'?'×':'‹ Volver';surfaceBack.setAttribute('aria-label',page==='login'?'Cerrar inicio de sesión':'Volver al catálogo');
- const heading=node('h2',({login:'Iniciar sesión',register:'Creá tu cuenta',recover:'Recuperá tu contraseña',reset:'Creá una nueva contraseña',verify:'Verificá tu cuenta',library:'Mis pelis',report:'Informar de un problema',account:'Mi cuenta',privacy:'Tu privacidad'})[page]||'CineMATE');
+ const heading=node('h2',({login:'Iniciar sesión',register:'Creá tu cuenta',recover:'Ayuda con el acceso',reset:'Creá una nueva contraseña',verify:'Verificá tu cuenta',library:'Mis pelis',report:'Informar de un problema',account:'Mi cuenta',privacy:'Tu privacidad'})[page]||'CineMATE');
  heading.id='cm-page-title';
  if(page==='library')return;
  if(page==='report'){body.append(heading);return}
@@ -173,17 +173,8 @@ function login(){
  location.assign('/ingreso.html?next='+encodeURIComponent(next));
 }
 function register(){login()}
-function recover(){
- open('recover');description('Ingresá tu correo electrónico o usuario. Si existe una cuenta, recibirás un enlace de acceso o recuperación.');
- const f=form();field(f,'Correo electrónico o usuario','login','text',{autocomplete:'username'});submit(f,'Enviar enlace',async(d,g)=>{await api('recover',{login:d.get('login')});if(g!==generation)return;show('recover');description('Si la cuenta existe, recibirás un correo. Revisá también la carpeta de correo no deseado.');link('Volver al inicio de sesión',login)});link('Volver',login);
-}
-function reset(token){
- open('reset');const f=form();field(f,'Nueva contraseña','password','password',{min:10,max:128,autocomplete:'new-password'});field(f,'Repetí la contraseña','confirm','password',{min:10,max:128,autocomplete:'new-password'});submit(f,'Guardar contraseña',async(d,g)=>{const pw=String(d.get('password'));validatePassword(pw,String(d.get('confirm')));const salt=randomSalt();await api('reset',{token,salt,proof:await proof(pw,salt)});if(g!==generation)return;login();status('Contraseña actualizada. Ingresá con tu nueva clave.')});
-}
-async function verify(token){
- open('verify');status('Verificando…');const g=generation;try{await api('verify',{token});if(g!==generation)return;login();status('Tu cuenta está verificada. Ya podés ingresar.')}catch(e){if(g===generation){status(e.message,true);link('Solicitar un nuevo enlace',recover)}}
-}
-function privacy(){open('privacy');description('Las cuentas son entregadas por la administración o los distribuidores. Si tenés una cuenta, se guardan tu nombre, usuario, correo, credenciales protegidas, películas guardadas, selecciones de reproducción y días de acceso. Usamos estos datos para tu cuenta, recomendaciones y estadísticas del servicio. No se almacena el vídeo ni el minuto de reproducción en el servidor. En este navegador se guarda el progreso y el último episodio para tu cuenta; podés eliminar esos datos borrando los datos del sitio.');description('Podés solicitar ayuda o la eliminación de tu cuenta a quien te habilitó el acceso.');link('Volver',user?accountPage:login)}
+function recover(){open('recover');description('Para cambiar tu contraseña o solicitar otro acceso, contactá al administrador de CineMATE.');link('Volver',user?accountPage:login)}
+function privacy(){open('privacy');description('Las cuentas son entregadas por la administración o los distribuidores. Las cuentas nuevas requieren solo usuario y contraseña. Se guardan credenciales protegidas, sesiones y actividad de la biblioteca. Los registros anteriores pueden conservar nombre y correo. Usamos estos datos para tu cuenta, recomendaciones y estadísticas del servicio. No se almacena el vídeo ni el minuto de reproducción en el servidor. En este navegador se guarda el progreso y el último episodio para tu cuenta; podés eliminar esos datos borrando los datos del sitio.');description('Podés solicitar ayuda o la eliminación de tu cuenta a quien te habilitó el acceso.');link('Volver',user?accountPage:login)}
 function genres(m){return String(m.genre||'').toLowerCase().split(/[,;|·]+/).map(x=>x.trim()).filter(Boolean)}
 function shelf(title,items,options={},target=body){
  if(!items.length)return;
@@ -259,7 +250,7 @@ function drawLibrary(){
   detail('Usuario',user.username);
   const sub=user.subscription;
   if(sub){detail('Vigencia',sub.until.split('-').reverse().join('/'));detail('Sesiones en uso',sub.connected+' de '+sub.devices);detail('Renovación automática',sub.auto?'Sí':'No')}
-  panel.append(libraryNav('Cambiar o recuperar contraseña','lock',recover,'cm-account-setting'),libraryNav('Privacidad','account',privacy,'cm-account-setting'));main.append(panel);
+  panel.append(libraryNav('Ayuda con el acceso','lock',recover,'cm-account-setting'),libraryNav('Privacidad','account',privacy,'cm-account-setting'));main.append(panel);
  }else if(typeof catalogReady!=='undefined'&&!catalogReady){
   const loading=node('p','Cargando películas…','cm-muted');loading.setAttribute('role','status');main.append(loading);
  }else if(libraryTab==='saved'){
@@ -360,7 +351,7 @@ function syncAccountRoute(){
 async function init(){
  setup();
  try{const h=await api('health');ready=!!h.ready;refreshButtons();if(ready){const me=await api('me');if(!user){user=me.user;try{if(user?.username)localStorage.setItem('cm-progress-profile-v1',String(user.username).toLowerCase());else localStorage.removeItem('cm-progress-profile-v1')}catch(_){}resetLibrary(me.library)}refreshButtons()}}catch{/* El acceso permanece visible incluso si falla la consulta de sesión. */}
- const match=location.hash.match(/^#(verificar|recuperar)=([a-f0-9]{64})$/);if(match){history.replaceState(null,'',location.pathname+location.search);if(match[1]==='verificar')verify(match[2]);else reset(match[2])}else syncAccountRoute()
+ syncAccountRoute()
 }
 init();
 })();

@@ -85,7 +85,7 @@ async function save(data){
 }
 function code(r){
  const div=el('div');div.className='ac-issued';
- div.append(el('strong',r.name),el('small','Hasta el '+fmt(r.until)),el('p',r.username?'Usuario: '+r.username+' · '+r.email:'Acceso anterior sin vincular'));
+ div.append(el('strong',r.name),el('small','Hasta el '+fmt(r.until)),el('p',r.username?'Usuario: '+r.username:'Acceso anterior sin vincular'));
  if(r.password||r.code){
   const value=r.password?'Usuario: '+r.username+'\nContraseña: '+r.password:'Código anterior: '+r.code;
   div.append(el('code',value),' ',btn('Copiar',async()=>{
@@ -149,14 +149,13 @@ function identity(parent,batch,selected){
  const type=!batch&&field(parent,'Cuenta',{new:'Crear usuario',existing:'Usar cuenta existente'},selected?'existing':'new');
  const list=el('div'),fresh=el('div');parent.append(list,fresh);
  const user=field(list,'Usuario registrado',{'':'Elegí una cuenta'},'');
- for(const u of existing)user.add(new Option(u.username+' · '+u.email+' · '+u.state,u.id));
+ for(const u of existing)user.add(new Option(u.username+' · '+u.state,u.id));
  if(selected)user.value=selected;
  list.append(el('p','Conserva su contraseña y sus películas guardadas.'));
- const username=field(fresh,batch?'Prefijo de usuario (se agregará 001, 002…)':'Usuario','text','');
- username.pattern=batch?'[A-Za-z0-9_.]{3,29}':'[A-Za-z0-9_.]{3,32}';username.autocomplete='off';username.setAttribute('autocapitalize','none');
- fresh.append(el('small','El usuario debe tener entre 3 y 32 caracteres. Usá letras sin tilde, números, punto o guion bajo.'));
- const email=batch?lines(fresh,'Un correo por renglón, en orden'):field(fresh,'Correo para recuperación','email','');
- fresh.append(el('small','La cuenta se activa en el primer ingreso. El plazo se cuenta desde el alta.'));
+ const username=batch?lines(fresh,'Usuarios, uno por renglón (o escribí un prefijo para numerarlos desde 001)'):field(fresh,'Usuario','text','');
+ if(!batch)username.pattern='[A-Za-z0-9_.]{3,32}';
+ username.autocomplete='off';username.setAttribute('autocapitalize','none');
+ fresh.append(el('small','Usá entre 3 y 32 letras sin tilde, números, puntos o guiones bajos. El plazo empieza al guardar.'));
  const keys=passwords(fresh,batch);
  function sync(){
   const known=!!type&&type.value==='existing';
@@ -167,9 +166,13 @@ function identity(parent,batch,selected){
  if(type)type.onchange=sync;sync();
  return count=>{
   if(type&&type.value==='existing')return [{userId:user.value}];
-  const mail=email.value.trim().split('\n'),pw=keys(count);
-  if(mail.length!==count||pw.length!==count)throw Error('La cantidad de correos y contraseñas debe coincidir con las cuentas.');
-  return pw.map((password,i)=>({username:username.value+(batch?String(i+1).padStart(3,'0'):''),email:mail[i].trim(),password}));
+  const names=username.value.trim().split(/\r?\n/).map(v=>v.trim().toLowerCase()),pw=keys(count);
+  if(batch&&names.length===1&&count>1){
+   const prefix=names[0];names.splice(0,1,...Array.from({length:count},(_,i)=>prefix+String(i+1).padStart(3,'0')));
+  }
+  if(names.length!==count||pw.length!==count)throw Error('Revisá la cantidad de usuarios y contraseñas.');
+  if(new Set(names).size!==count||names.some(n=>!/^[a-z0-9_.]{3,32}$/.test(n)||n==='acceso'))throw Error('Revisá los usuarios repetidos, reservados o inválidos.');
+  return pw.map((password,i)=>({username:names[i],password}));
  };
 }
 function create(batch,selected){
@@ -178,9 +181,9 @@ function create(batch,selected){
  if(linked)return manage([linked]);
  modal(batch?'Generar lote':'Nueva suscripción','Guardar',()=>{
   const size=batch?+count.value:1;
-  save({op:'create',items:credentials(size),name:name.value,count:size,devices:+devices.value,...duration()});
+  const items=credentials(size);save({op:'create',items,name:name.value.trim()||items[0].username||'Cuenta',count:size,devices:+devices.value,...duration()});
  });
- const name=field(body,batch?'Nombre del lote':'Nombre o referencia','text',existing?.name||'');name.maxLength=batch?76:80;
+ const name=field(body,batch?'Referencia del lote':'Referencia interna','text',existing?.name||'');name.maxLength=batch?76:80;name.required=false;name.placeholder='Opcional';
  const count=batch&&field(body,'Cantidad','number',10,1,500);
  const credentials=identity(body,batch,selected);
  if(!batch)body.append(el('small','Para mantener la contraseña de un cliente registrado, elegí Usar cuenta existente.'));
@@ -198,7 +201,7 @@ function manage(rows){
   const h=el('details');h.append(el('summary','Historial de cambios'));
   for(const item of r.history)h.append(el('p',fmt(item.date)+' · '+item.detail));body.append(h);
  }
- const op=field(body,'Acción',{'':'Elegí una acción',extend:'Extender vigencia',suspend:'Suspender y detener renovación',resume:'Reactivar',auto:'Configurar renovación',devices:'Cambiar dispositivos',...(single?{rename:'Cambiar nombre'}:{}),...(single&&!r.username?{link:'Vincular usuario'}:{}),...(rows.every(x=>x.pending)?{rotate:'Reemplazar contraseña inicial'}:{}),release:'Cerrar todas las sesiones',delete:'Dar de baja la suscripción'},'');
+ const op=field(body,'Acción',{'':'Elegí una acción',extend:'Extender vigencia',suspend:'Suspender y detener renovación',resume:'Reactivar',auto:'Configurar renovación',devices:'Cambiar dispositivos',...(single?{rename:'Cambiar nombre'}:{}),...(single&&!r.username?{link:'Vincular usuario'}:{}),...(rows.every(x=>x.pending||x.managed)?{rotate:'Reemplazar contraseña'}:{}),release:'Cerrar todas las sesiones',delete:'Dar de baja la suscripción'},'');
  const extra=el('div');body.append(extra);let values;
  op.onchange=()=>{
   extra.replaceChildren();values=()=>({});

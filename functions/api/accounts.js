@@ -23,6 +23,8 @@ export async function onRequestPost({request,env}){
  if(input.action==='login'&&String(input.login||'').trim().toLowerCase()==='acceso'&&entryEnabled(env,request.url)){
   return await guard(request,'shared',()=>processAccount(request,env,input));
  }
+ if(['register','recover','reset','verify','adminReset','adminCreate'].includes(input.action))return respond({ok:false,error:'Contactá al administrador de CineMATE para gestionar tu acceso.'},403);
+ if(input.action==='login')return guard(request,'panel-login',()=>processAccount(request,env,input));
  if(input.action.startsWith('admin'))return await guard(request,'admin',()=>processAccount(request,env,input));
  return await processAccount(request,env,input);
  }catch{return respond({ok:false,error:'Solicitud inválida'},400)}
@@ -53,7 +55,10 @@ async function processAccount(request,env,input){
  let result;
  try{result=await accountRequest(env,body,payload=>accountUpstream(env,endpoint,payload,request),{requireSubscription:entryEnabled(env,request.url)})}
  catch(e){return respond({ok:false,error:e.status?e.message:'No se pudo verificar la cuenta. Volvé a intentar.'},e.status||503)}let cookie='';
- if(result.ok&&['login','register'].includes(input.action)&&result.session===fresh)cookie=COOKIE+'='+fresh+'; Path=/; Secure; HttpOnly; SameSite=Lax'+(input.remember===false?'':'; Max-Age=2592000');
+ if(result.ok&&input.action==='login'&&result.panelSession){
+  cookie=COOKIE+'='+result.panelSession+'; Path=/; Secure; HttpOnly; SameSite=Lax'+(input.remember===false?'':'; Max-Age=2592000');
+  delete result.panelSession;
+ }else if(result.ok&&['login','register'].includes(input.action)&&result.session===fresh)cookie=COOKIE+'='+fresh+'; Path=/; Secure; HttpOnly; SameSite=Lax'+(input.remember===false?'':'; Max-Age=2592000');
  if(input.action==='logout'&&result.ok)cookie=COOKIE+'=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0';
  delete result.key;delete result.session;
  const cookies=cookie?[cookie]:[];if(entryEnabled(env,request.url)&&cookie&&['login','logout'].includes(input.action))cookies.push(clearCookie(SHARED),clearCookie(GRANT));

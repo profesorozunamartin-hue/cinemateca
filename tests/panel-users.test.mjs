@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash,pbkdf2Sync} from 'node:crypto';
+import {accessPanel} from '../functions/_access.js';
+import {onRequestPost} from '../functions/api/accounts.js';
+test('Alta sin correo, primer ingreso, sesiones y reemplazo de contraseña',async t=>{
+ const map=new Map(),env={CINEMATE_ACCOUNTS_URL:'https://script.google.com/macros/s/demo/exec',CINEMATE_ACCOUNTS_SECRET:'x'.repeat(48),CINEMATE_ENTRY_ENABLED:'1',RETRO_BUCKET:{get:async k=>map.get(k),put:async(k,v)=>{map.set(k,{httpEtag:'"1"',arrayBuffer:async()=>v.buffer,json:async()=>JSON.parse(v)});return true}}};
+ t.mock.method(globalThis,'fetch',async (u,o)=>{assert.equal(JSON.parse(o.body).action,'adminList');return Response.json({ok:true,users:[]})});
+ let db={};const panel=async(op,extra={})=>accessPanel(env,{op,date:db.date,revision:db.revision,...extra},r=>r);
+ const origin='https://cinemateca.pages.dev';
+ const post=async(action,extra={},cookie='')=>{
+  const res=await onRequestPost({request:new Request(origin+'/api/accounts',{method:'POST',headers:{origin,cookie},body:JSON.stringify({action,...extra})}),env});
+  return {...await res.json(),cookie:res.headers.get('Set-Cookie')?.split(';')[0],status:res.status};
+ };
+ const login='example_01',salt='d'.repeat(64),proof=pbkdf2Sync('01010',Buffer.from(salt,'hex'),600000,32,'sha256').toString('hex');
+ const account={username:login,salt,verifier:createHash('sha256').update(proof).digest('hex')};
+ db=await panel('list');
+ const create=identities=>panel('create',{count:identities.length,identities,name:'Demo',period:'12m',auto:true,devices:2});
+ assert.equal((await create([{...account,username:'acceso'}])).ok,false);
+ assert.equal((await create([account,account])).ok,false);
+ db=await create([account,{...account,username:'example_02'}]);
+ assert.equal(db.rows.length,2);assert.equal(db.rows[0].email,undefined);assert.ok(!JSON.stringify(db).includes(account.verifier));
+ assert.equal((await post('salt',{login})).salt,salt);
+ assert.equal((await post('login',{login,proof:'0'.repeat(64)})).ok,false);
+ const first=await post('login',{login,proof});assert.ok(first.ok,JSON.stringify(first));assert.ok(first.cookie);
+ assert.equal((await post('me',{profileOnly:true},first.cookie)).user.username,login);
+ assert.equal((await post('save',{id:'item',saved:true},first.cookie)).library[0].saved,true);
+ assert.ok((await post('login',{login,proof})).ok);
+ assert.equal((await post('login',{login,proof})).ok,false);
+ assert.equal((await post('recover',{login})).status,403);
+ db=await panel('rotate',{ids:[db.rows[0].id],identities:[{...account,verifier:'a'.repeat(64)}]});assert.ok(db.ok);
+ assert.equal((await post('me',{},first.cookie)).ok,false);
+ assert.equal((await post('login',{login,proof})).ok,false);
+});

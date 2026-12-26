@@ -56,19 +56,21 @@ function assignIdentity(db,row,item,users){
  const existing=users.find(u=>u.id===item.userId);
  if(item.userId&&!existing)fail('Actualizá la lista de usuarios.');
  const username=existing?.username??String(item.username||'').trim().toLowerCase();
- const email=existing?.email??String(item.email||'').trim().toLowerCase();
+ if(username==='acceso'||!/^[a-z0-9_.]{3,32}$/.test(username))fail('Usuario reservado o inválido.');
  if(!existing){
-  if(username==='acceso')fail('El usuario acceso está reservado.');
-  if(!/^[a-z0-9_.]{3,32}$/.test(username)||email.length>254||!/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email))fail('Revisá el usuario y el correo de '+username+'.');
-  if(users.some(u=>u.username===username||u.email===email))fail('El usuario o correo ya existe. Elegí la cuenta existente.');
+  if(users.some(u=>u.username===username))fail('El usuario ya existe. Elegí la cuenta existente.');
   if(![item.salt,item.verifier].every(s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)))fail('Falta la contraseña.');
  }
- if(db.rows.some(r=>r!==row&&(r.username===username||r.email===email||(existing&&r.userId===existing.id))))fail('El usuario o correo ya tiene una suscripción: '+username);
- row.username=username;row.email=email;delete row.code;
+ if(db.rows.some(r=>r!==row&&(r.username===username||(existing&&r.userId===existing.id))))fail('El usuario ya tiene una suscripción: '+username);
+ row.username=username;delete row.code;
  if(existing){
   row.userId=existing.id;
   db.retired=(db.retired||[]).filter(id=>id!==existing.id);
- }else row.pending={salt:item.salt,verifier:item.verifier};
+  }else{
+  row.userId='panel-'+row.id;
+  row.credential={salt:item.salt,verifier:item.verifier};
+  row.generation=crypto.randomUUID();
+ }
 }
 function apply(db,input,date,users){
  const {op}=input;
@@ -113,8 +115,11 @@ function apply(db,input,date,users){
    case 'resume':if(r.accountDisabled)fail('Primero activá la cuenta desde Comunidad.');if(r.until<date)fail('Extendé las cuentas vencidas antes de reactivarlas.');r.suspended=false;detail='Reactivada';break;
    case 'rotate':{
     const item=input.identities?.[input.ids.indexOf(r.id)];
-    if(!r.pending||![item?.salt,item?.verifier].every(s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)))fail('Solo se reemplazan claves antes del primer ingreso.');
-    r.pending={salt:item.salt,verifier:item.verifier};detail='Contraseña inicial reemplazada';break;
+    if((!r.pending&&!r.credential)||![item?.salt,item?.verifier].every(s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)))fail('Solo se reemplazan claves antes del primer ingreso.');
+    if(r.credential){
+     r.credential={salt:item.salt,verifier:item.verifier};r.generation=crypto.randomUUID();delete r.failures;
+    }else r.pending={salt:item.salt,verifier:item.verifier};
+    detail='Contraseña reemplazada';break;
    }
    case 'release':r.generation=crypto.randomUUID();detail='Se liberaron los dispositivos';break;
    default:fail('Acción desconocida.');
@@ -164,7 +169,7 @@ export async function accessPanel(env,input,reply,owner=input.key){
    if(write&&(input.revision!==db.revision||input.date!==date||changed))fail('Los datos cambiaron. Actualizá el panel antes de continuar.',409);
    const issued=write?apply(db,input,date,users):[];
    return {write:write&&'admin',result:()=>{
-    const rows=db.rows.map(({pending,generation,recovery,...r})=>({...r,pending:!!pending}));
+    const rows=db.rows.map(({pending,generation,recovery,credential,failures,...r})=>({...r,pending:!!pending,managed:!!credential}));
     return reply({ok:true,rows,revision:db.revision,cleanup:db.cleanup,date,issued,users:needUsers?users:undefined,warning});
    }};
   });

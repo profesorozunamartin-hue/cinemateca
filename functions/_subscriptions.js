@@ -74,6 +74,7 @@ async function invalidateDevices(env,userId,disabled,token){
 }
 export async function accountRequest(env,b,send,{requireSubscription=false}={}){
  const a=b.action;
+ if(['me','logout','library','save','select','report'].includes(a)&&/^cafeba5e[a-f0-9]{56}$/.test(b.session||''))return panelSession(env,b);
  if(a==='recover'||a==='adminReset'){
   const result=await send(b);
   if(result.ok){
@@ -117,7 +118,11 @@ export async function accountRequest(env,b,send,{requireSubscription=false}={}){
  let activation,result;
  if(a==='salt'||a==='login'){
   const login=normalize(b.login);
-  const pending=await transaction(env,db=>({result:db.rows.find(r=>r.pending&&matches(r,login))}));
+  const pending=await transaction(env,db=>({result:db.rows.find(r=>(r.pending||r.credential)&&matches(r,login))}));
+  if(pending?.credential){
+   if(a==='salt')return {ok:true,salt:pending.credential.salt};
+   return panelLogin(env,b,pending);
+  }
   if(a==='salt'){
    result=await send(b);
    if(result.ok&&pending)result.salt=pending.pending.salt;
@@ -154,4 +159,63 @@ export async function accountRequest(env,b,send,{requireSubscription=false}={}){
   }
  }
  return result;
+}
+
+// Panel accounts never register with the email service. A routing prefix
+// selects the row, while membership requires a live hashed device token.
+const route=row=>row.id.replaceAll('-','').slice(0,16);
+const panelUser=(r,connected)=>({id:r.userId,name:r.username,username:r.username,subscription:{until:r.until,devices:r.devices,auto:r.auto,connected}});
+async function panelLogin(env,b,row){
+ const valid=typeof b.proof==='string'&&/^[a-f0-9]{64}$/.test(b.proof)&&await digest(b.proof)===row.credential.verifier;
+ const current=await transaction(env,(db,date)=>{
+  const r=db.rows.find(x=>x.id===row.id);
+  if(!r?.credential||r.generation!==row.generation)error('Volvé a ingresar.',409);
+  const now=Date.now();
+  if(r.failures?.until>now&&r.failures.n>=6)error('Demasiados intentos. Esperá 15 minutos.',429);
+  if(!valid){
+   if(!r.failures||r.failures.until<=now)r.failures={n:0,until:now+900000};
+   r.failures.n++;
+   return {write:true};
+  }
+  ensureActive(r,date);
+  const write=!!r.failures;delete r.failures;
+  return {result:r,write};
+ });
+ if(!current)error('Usuario o contraseña incorrectos.',401);
+ const token='cafeba5e'+route(current)+b.fresh.slice(-40);
+ const count=await useDevice(env,current,token,b.session||'');
+ return {ok:true,panelSession:token,user:panelUser(current,count)};
+}
+async function panelSession(env,b){
+ const r=await transaction(env,(db,date)=>{
+  const row=db.rows.find(x=>x.credential&&route(x)===b.session.slice(8,24));
+  if(row&&b.action!=='logout')ensureActive(row,date);
+  return {result:row};
+ });
+ if(b.action==='logout'){
+  if(r)await forgetDevice(env,r,b.session);
+  return {ok:true};
+ }
+ if(!r||!await hasDevice(env,r,b.session))error('Volvé a iniciar sesión.',401);
+ if(b.action==='report')error('Comunicá el problema al administrador de CineMATE.');
+ const connected=await useDevice(env,r,b.session);
+ const user=panelUser(r,connected);
+ if(b.profileOnly)return {ok:true,user};
+ const key='private/cinemate/library/'+r.id+'.json';
+ for(let i=0;i<4;i++){
+  const source=await env.RETRO_BUCKET.get(key);
+  const library=source?await source.json():[];
+  if(b.action==='me'||b.action==='library')return {ok:true,user,library};
+  if(typeof b.id!=='string'||!/^[a-zA-Z0-9_-]{1,120}$/.test(b.id))error('Película inválida.',400);
+  let item=library.find(m=>m.id===b.id);
+  if(!item){
+   if(library.length>=3000)error('Biblioteca completa.');
+   library.push(item={id:b.id,count:0,selected:0,saved:false});
+  }
+  if(b.action==='save')item.saved=b.saved===true;
+  else {if(Date.now()-item.selected>60000)item.count++;item.selected=Date.now()}
+  const onlyIf=new Headers(source?{'If-Match':source.httpEtag}:{'If-None-Match':'*'});
+  if(await env.RETRO_BUCKET.put(key,JSON.stringify(library),{onlyIf,httpMetadata:{cacheControl:'no-store'}}))return {ok:true,library};
+ }
+ error('Actualizá la biblioteca.',409);
 }
