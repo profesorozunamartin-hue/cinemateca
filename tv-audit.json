@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T08:41:32.360411+00:00",
+  "checkedAt": "2026-12-26T15:18:58.273702+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -268,8 +268,8 @@
     {
       "id": "hiox-urbana",
       "name": "Urbana Play",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-futurock",
@@ -286,8 +286,8 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UC2zO2jZCDplwm8SVsXUcxCQ: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-convos",
@@ -305,7 +305,7 @@
       "id": "hiox-radio-nacional",
       "name": "Radio Nacional AM 870",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCgcUYL6ODQniPuwD4N-Tlvg: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-deportv",
@@ -352,8 +352,8 @@
     {
       "id": "hiox-telediario",
       "name": "Telediario (México)",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCKuAmo9OGf8kw2jrPWCpHdA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-imagen-noticias",
@@ -364,8 +364,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-abc-tv-paraguay",
