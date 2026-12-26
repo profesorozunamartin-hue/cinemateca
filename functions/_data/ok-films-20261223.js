@@ -1,3 +1,4 @@
+import {verifiedPosters} from './portadas.js';
 // OK.ru videos from the supplied December 2026 export.
 // Rows contain the video ID, title, year, minutes and optional collection genre.
 // The published catalog owns existing IDs, metadata and editorial decisions.
@@ -71,6 +72,15 @@ export function mergeOkFilms(movies) {
     result[i] = {...film, imdbId: data.imdbId,
       poster: film.poster || 'https://images.metahub.space/poster/medium/' + data.imdbId + '/img',
       synopsis: film.synopsis || data.synopsis};
+  }
+  // Match only the exact video or editorial record and release year.
+  for (const [index, film] of result.entries()) {
+    if (film.poster) continue;
+    const key = film.provider === 'okru' ? videoId(film.url) : film.id;
+    const art = verifiedPosters[key];
+    if (!art || String(film.year) !== art[0] || (film.imdbId && film.imdbId !== art[1])) continue;
+    // Leave the incoming snapshot untouched.
+    result[index] = {...film, poster: 'https://images.metahub.space/poster/medium/' + art[1] + '/img'};
   }
   return result;
 }
