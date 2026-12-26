@@ -77,7 +77,7 @@ export function mergeOkFilms(movies) {
   for (const [index, film] of result.entries()) {
     if (film.poster) continue;
     const key = film.provider === 'okru' ? videoId(film.url) : film.id;
-    const art = verifiedPosters[key];
+    const art = verifiedPosters[key] || verifiedPosters[film.id];
     if (!art || String(film.year) !== art[0] || (film.imdbId && film.imdbId !== art[1])) continue;
     // Leave the incoming snapshot untouched.
     result[index] = {...film, poster: 'https://images.metahub.space/poster/medium/' + art[1] + '/img'};
