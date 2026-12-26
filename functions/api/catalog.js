@@ -1,3 +1,4 @@
+import {live,mergeRows} from '../_studio.js';
 import { mergeOkFilms } from '../_data/ok-films-20261223.js';
 import {mergeEditorialFilms} from '../_data/editorial-films.js';
 import { applyReferencePhotos } from '../_data/actor-references.js';
@@ -112,7 +113,7 @@ async function upstream(env,tvFilter){
   try{r=await fetch(ENDPOINT,{redirect:'follow',headers:{Accept:'application/json'},signal:controller.signal});if(r.ok)data=await r.json()}finally{clearTimeout(timer)}
   if(!r.ok)return reply({error:'Apps Script respondió HTTP '+r.status},502);
   if(!Array.isArray(data?.movies))return reply({error:'Apps Script no devolvió un catálogo válido'},502);
-  const movies=applyCorrections(prepareBase(data.movies),(await readCorrections(env)).db);
+  const movies=mergeRows(applyCorrections(prepareBase(data.movies),(await readCorrections(env)).db),await live(env,'peliculas'),'peliculas',false);
   if(tvFilter)return movies.filter(tvFilter);
   // Normalize and enrich once, when the source snapshot is refreshed, not on each read.
   const response=reply({movies});

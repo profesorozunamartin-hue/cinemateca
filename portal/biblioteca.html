@@ -443,6 +443,12 @@ async function completeBook(entry,signal,progress){
  }}
 }
 async function driveDownload(file,attempt,signal,progress){
+ if(file.panelURL){
+  const response=await fetch(file.panelURL,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw Error('No se pudo cargar el PDF.');
+  const blob=await response.blob();if(await blob.slice(0,5).text()!=='%PDF-')throw Error('PDF inválido.');
+  return blob;
+ }
  const res=await fetch(extended?'/api/lecturas':'/api/lectura',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify([file[2],file[5],attempt])});
  if(!res.ok)throw Error();
  if(!res.body)return res.blob();
@@ -919,7 +925,8 @@ const search=el('librarySearch');
   const link=card.querySelector('a'),btn=card.querySelector('button'),img=card.querySelector('img');
   const [name,by]=details(row);card.querySelector('h3').textContent=name;card.querySelector('p').textContent=by;
   
-  img.alt=name;img.decoding='async';img.sourceFile=file;img.alternates=[file,...row.files.filter(x=>x!==file)];obs.observe(img);
+  img.alt=name;img.decoding='async';if(file.panelPoster)img.src=file.panelPoster;
+  else{img.sourceFile=file;img.alternates=[file,...row.files.filter(x=>x!==file)];obs.observe(img);}
   link.dataset.open=btn.dataset.open=id;link.href='#'+id;
   return card
  }
@@ -1096,7 +1103,22 @@ async function prepare(){
  shelves.querySelectorAll('section').forEach((node,i)=>{node.hidden=!!category&&category!==['libros','comics','mangas'][i]});
  if(category==='revistas')loading.innerHTML='<h2>Revistas</h2><div class="films"><article class="film"><a class="poster library-cover" href="#item-239"><img src="/heroi-inicio.webp" alt="Herói"></a><h3>Herói</h3><a class="primary" href="#item-239">Leer</a></article></div>';
  const collection=await pending;
- await installIndex(collection.items);loading.remove();if(!work.hidden&&kind===location.hash.slice(1))return;
+ let books=collection.items;
+ try{
+  const changes=await (await fetch('/api/studio-books')).json();
+  const map=new Map(changes.map(row=>[row.id,row]));
+  if(map.size){
+   books=books.map((file,i)=>{
+    const row=map.get('item-'+i);if(!row)return file;
+    const copy=[...file];copy[1]=row.title+'.'+ext(file[1]);copy.panelPoster=row.poster;return copy;
+   });
+   for(const row of changes.filter(r=>r.createdByPanel)){
+    const file=[row.publisher||'CineMATE',row.title+'.pdf',row.id,0,row.genre,true];
+    file.panelURL=row.bookURL;file.panelPoster=row.poster;books.push(file);
+   }
+  }
+ }catch{}
+ await installIndex(books);loading.remove();if(!work.hidden&&kind===location.hash.slice(1))return;
  }catch{const retry=document.createElement('button');retry.className='primary';retry.textContent='Volver a cargar Biblioteca';retry.onclick=()=>location.reload();loading.replaceWith(retry);return}
  route();
 }

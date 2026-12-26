@@ -1437,7 +1437,7 @@ function preparePoster(url,priority='auto'){
 const heroBackdrops=new Map(),heroBackdropRequests=new Map();let heroBackdropsDisabled=false;
 function heroArtKey(m){return JSON.stringify([String(m.id),m.title,m.year,m.director])}
 function storedWideArt(m){const u=https(m?.backdrop);return u&&u.hostname==='image.tmdb.org'&&/^\/t\/p\/w1280\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(u.pathname)?u.href:''}
-function customWideArt(m){const expected={'editorial-isidro-velazquez-2010':'https://cinemateca.pages.dev/isidro-portada.webp','editorial-odessa-1974':"https://m.media-amazon.com/images/S/pv-target-images/3cec9681476ee963f694d54cc7da71faee8789606b91734d09c607a0dda5292c._SX1080_FMjpg_.jpg"}[m.id];return expected&&https(m.backdrop)?.href===expected?expected:''}
+function customWideArt(m){if(m?.panelBackdrop&&https(m.panelBackdrop))return m.panelBackdrop;const expected={'editorial-isidro-velazquez-2010':'https://cinemateca.pages.dev/isidro-portada.webp','editorial-odessa-1974':"https://m.media-amazon.com/images/S/pv-target-images/3cec9681476ee963f694d54cc7da71faee8789606b91734d09c607a0dda5292c._SX1080_FMjpg_.jpg"}[m.id];return expected&&https(m.backdrop)?.href===expected?expected:''}
 function wideArt(m){return customWideArt(m)||storedWideArt(m)||heroBackdrops.get(heroArtKey(m))||''}
 function markTMDB(){const credits=$('tmdbCredits');if(credits)credits.hidden=false}
 function creditCatalogArt(list){if(list.some(m=>https(m.poster)?.hostname==='image.tmdb.org'||storedWideArt(m)||movieCast(m).some(a=>a.photo)))markTMDB()}

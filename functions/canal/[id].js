@@ -1,3 +1,4 @@
+import {tvTemplate} from '../_studio.js';
 import {shareMeta} from '../_data/share-preview.js';
 const SITE='https://cinemateca.pages.dev';
 const VERSION='1';
@@ -6,13 +7,14 @@ async function template(context){
   if(response.status>=300&&response.status<400)response=await context.env.ASSETS.fetch(new URL('/tv',context.request.url));
   if(!response.ok)response=await context.env.ASSETS.fetch(new URL('/tv',context.request.url));
   if(!response.ok)throw Error('TV asset unavailable');
-  const html=await response.text();
+  const html=await tvTemplate(context.env,await response.text());
   const match=html.match(/<script\s+id="tvCatalog"\s+type="application\/json">([\s\S]*?)<\/script>/i);
   return {html,channels:match?JSON.parse(match[1]):[]};
 }
 const pathFor=id=>'/canal/'+encodeURIComponent(id)+'?v='+VERSION;
 const logoFor=id=>SITE+'/canal/logo-'+encodeURIComponent(id)+'?v='+VERSION;
 async function logo(context,c){
+  if(c?.panelLogo&&c.logo)return Response.redirect(c.logo,302);
   if(!c?.logo)return new Response('Logo unavailable',{status:404});
   try{
     const source=new URL(c.logo);

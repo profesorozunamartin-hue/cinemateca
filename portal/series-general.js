@@ -47,7 +47,7 @@
     document.getElementById('seriesMeta').textContent=[data.genre,data.publisher,current.label,data.count+' episodios'].filter(Boolean).join(' · ');
     if(location.hash==='#temporadas')requestAnimationFrame(()=>nav.scrollIntoView({block:'start'}));
   }
-  if(data.poster){const img=document.getElementById('seriesHeroImage');img.hidden=false;window.CineMATEArt.set(img,data.poster,[],()=>{},()=>{img.hidden=true});}
+  if(data.poster||data.backdrop){const img=document.getElementById('seriesHeroImage');img.hidden=false;window.CineMATEArt.set(img,data.backdrop||data.poster,[],()=>{},()=>{img.hidden=true});}
   document.getElementById('playSeries').disabled=false;
   try{const root=document.getElementById('hero');window.CineMATETitleDetail?.layout(root,{...data,title:series.title},catalog.series,{copy:root.querySelector('.hero-content'),button:document.getElementById('playSeries'),summary,href:x=>'/serie.html?id='+encodeURIComponent(x.slug)+'&v=2'});}catch(e){console.warn('Ficha de serie',e)}
   const el = id => document.getElementById(id);

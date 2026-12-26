@@ -1,3 +1,4 @@
+import {decorate} from '../_studio.js';
 // Public TV browsing. Never serialize complete source records, playback URLs or episode lists.
 import {allowed,cards,tvData} from '../_tv.js';
 const clean=(v,n=140)=>String(v??'').trim().slice(0,n);
@@ -34,7 +35,7 @@ function card(m){
 }
 async function load(ctx,section){
  const asset=async path=>{const r=await ctx.env.ASSETS.fetch(new Request(new URL('/'+path,ctx.request.url)));if(!r.ok)throw Error('asset');return r};
- const json=async path=>(await asset(path)).json();
+ const json=async path=>decorate(ctx.env,path,await (await asset(path)).json());
  if(section==='peliculas'){
   const response=await tvData(ctx,'api/catalog');if(!response.ok)throw Error('catalog');
   // Only match eligible copies of the same work. Keep provider details out of public cards.

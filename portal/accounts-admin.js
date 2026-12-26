@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 const button=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b};
-const panel=el('section');panel.className='panel';panel.hidden=true;
+const panel=el('section');panel.id='studioCommunity';panel.className='panel';panel.hidden=true;
 const heading=el('div');heading.className='head';heading.append(el('h2','Comunidad CineMATE'));
 const message=el('p');message.setAttribute('role','status');message.className='muted';
 const body=el('div');body.hidden=true;

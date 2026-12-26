@@ -577,7 +577,7 @@ catch(error){console.warn('CineMATE: API de juegos no disponible',error);data=aw
    if(!g.id||typeof g.title!=='string'||!Object.hasOwn(cores,g.core)||typeof g.url!=='string'||!g.url.startsWith('/api/retro?rom='))continue;
    count++;
    if(seen.has(g.id))continue;
-   seen.add(g.id);const category=categoryOf(g);games.push({...g,category,searchText:normalize([titleOf(g),g.title,g.system,genreOf(g),category].join(' ')),urls:[g.url]});
+   seen.add(g.id);const category=g.manualGenre||categoryOf(g);games.push({...g,category,searchText:normalize([titleOf(g),g.title,g.system,genreOf(g),category].join(' ')),urls:[g.url]});
   }
   render();
   catalogStatus.hidden=true;

@@ -13,7 +13,7 @@
  function card(s){
   const article=node('article','film'),link=node('a','poster');
   link.href=s.slug==='el-puntero'?'/el-puntero.html':(s.collectionAnime?'/infantil.html?id=':'/serie.html?id=')+encodeURIComponent(s.slug)+'&v=2';link.setAttribute('aria-label','Ver '+s.title);
-  window.CineMATEArt.poster(link,s.title,s.collectionAnime||artAllowed(s.poster)?s.poster:'');
+  window.CineMATEArt.poster(link,s.title,s.collectionAnime||s.manualPoster||artAllowed(s.poster)?s.poster:'');
   const details=node('div','details');details.append(node('h3','',s.title),node('p','',[s.genre,s.country,s.seasonCount?s.seasonCount+' temporadas':s.compiled?s.count+(s.count===1?' video':' videos'):s.reference?'Ficha de la serie':s.count+' episodios'].filter(Boolean).join(' · ')));article.append(link,details);return article;
  }
 
@@ -42,6 +42,9 @@
    ['unitarios','Miniseries y unitarios',s=>/miniserie|unitario/.test(norm(s.genre))]
   ];
   const result=definitions.map(([key,title,test])=>({key,title,items:list.filter(test)})).filter(g=>g.items.length);
+  for(const label of new Set(list.flatMap(s=>s.panelGenres||[]))){
+   if(!result.some(g=>norm(g.title)===norm(label)))result.push({key:'genero:'+label,title:label,items:list.filter(s=>s.panelGenres?.includes(label))});
+  }
   const classified=new Set(result.slice(2).flatMap(g=>g.items.map(s=>s.slug)));
   const other=list.filter(s=>!s.collectionAnime&&!classified.has(s.slug));
   for(const {label,items} of window.CMDiscover?.groups(list)||[]){

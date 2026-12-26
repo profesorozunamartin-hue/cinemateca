@@ -1,3 +1,4 @@
+import {decorate,tvTemplate,live} from './_studio.js';
 import {tvData} from './_tv.js';
 import {authenticateEntry,entryEnabled} from './_entry.js';
 import {shareMeta} from './_data/share-preview.js';
@@ -35,7 +36,7 @@ export async function onRequest(context){
  if(!gated&&!tv)return next();
  // Administration has its own independent credentials; keep public art endpoints available to it.
  if(path==='/descargas/cinemate-tv.apk'||path==='/r3.apk')return next();
- if(/^\/api\/(?:accounts|admin|poster|backdrop)(?:\/|$)/.test(path)||/^\/(?:admin|ingreso)(?:\.html|\/|$)/.test(path)||path==='/creditos.html'||path==='/creditos')return next();
+ if(/^\/api\/(?:accounts|admin|poster|backdrop|studio-art)(?:\/|$)/.test(path)||/^\/(?:admin|ingreso)(?:\.html|\/|$)/.test(path)||path==='/creditos.html'||path==='/creditos')return next();
  const gate=gated?await authenticateEntry(env,request):{ok:true};
  if(gate.busy){
   const headers={'Cache-Control':'no-store','Retry-After':'5','Content-Type':'text/plain; charset=utf-8'};
@@ -53,6 +54,21 @@ export async function onRequest(context){
   try{response=await tvData(context,path.slice(1))}
   catch{return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}})}
  }else response=await next();
+ if(request.method==='GET'&&response.ok){
+  const file=path.slice(1);
+  if(['/tv','/tv.html'].includes(path)){
+   const html=await tvTemplate(env,await response.text());
+   response=new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private,no-store'}});
+  }else if(['/mas-juegos','/mas-juegos.html'].includes(path)){
+   const item=(await live(env,'descargas'))[0];
+   if(item)response=new HTMLRewriter().on('a[download]',{element(el){el.setAttribute('href',item.url);el.setInnerContent('↓ '+item.title)}}).transform(response);
+  }else if((!tv||!['series-data.json','tv-channels.json'].includes(file))&&
+    (['series-data.json','tv-channels.json','collections-data.json','cartoons-data.json','retro-catalog-backup.json'].includes(file)||
+     (file==='api/retro'&&!url.searchParams.has('rom')&&response.headers.get('content-type')?.includes('json')))){
+   const data=await decorate(env,file==='api/retro'?'retro-catalog-backup.json':file,await response.json());
+   response=Response.json(data,{headers:{'Cache-Control':'private,max-age=45','X-Content-Type-Options':'nosniff'}});
+  }
+ }
  if(path.startsWith('/canal/')&&(tv||url.searchParams.get('cmPreview')==='1'||url.searchParams.get('cmSala')==='1')&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
   response=new HTMLRewriter().on('script[src^="/tv.js?"]',{element(script){
    script.setAttribute('src','/tv.js?v=20-poll')

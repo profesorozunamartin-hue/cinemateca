@@ -1,3 +1,4 @@
+import {decorate} from './_studio.js';
 import {tvFilms} from './api/catalog.js';
 
 const driveURL=/^(?:https?:)?\/\/(?:[\w-]+\.)?(?:drive\.google\.com|drive\.usercontent\.google\.com|docs\.google\.com|drive\.googleusercontent\.com)(?:[/:?#]|$)/i;
@@ -69,7 +70,7 @@ export async function tvData(ctx,path){
   if(path==='api/catalog')return {movies:await tvFilms(allowed,ctx.env)};
   const r=await ctx.env.ASSETS.fetch(new Request(new URL('/'+path,ctx.request.url)));
   if(!r.ok)throw Error('asset');
-  const data=await r.json();
+  const data=await decorate(ctx.env,path,await r.json());
   if(path==='series-data.json'){
    data.series=data.series.filter(allowed).filter(s=>!s.episodes?.some(e=>!allowed(e)));
   }else if(path==='tv-channels.json')data.channels=data.channels.filter(external);

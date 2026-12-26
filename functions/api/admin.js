@@ -1,3 +1,4 @@
+import {studio,live,mergeRows} from '../_studio.js';
 import {guard} from '../_traffic.js';
 import {isDistributor,manageDistributor,distributorCredential} from '../_distributor.js';
 import {accessPanel} from '../_access.js';
@@ -41,18 +42,23 @@ async function adminRequest({request,env}){
   if(data.action==='list')return reply({ok:true,role:'distributor'});
   return accessPanel(env,data,reply,owner);
  }
- if(!['distributor','access','list','discover','save','delete','tmdbPreview','actorPhoto'].includes(data.action))return reply({ok:false,error:'Acción inválida'},400);
+ if(!['studio','distributor','access','list','discover','save','delete','tmdbPreview','actorPhoto'].includes(data.action))return reply({ok:false,error:'Acción inválida'},400);
  const forward=async payload=>{
   const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),redirect:'follow'});
   if(!r.ok)throw Error('Apps Script no disponible');
   return r.json();
  };
- if(data.action==='access'||data.action==='distributor'){
+ if(data.action==='studio'||data.action==='access'||data.action==='distributor'){
   if(!data.key.trim())return reply({ok:false,error:'Iniciá sesión en Administración.'},401);
   // Verify the same administrator credential on every request. Never relay
   // access records or requested changes to the catalog's Apps Script.
   const auth=await forward({action:'list',key:data.key});
   if(auth?.ok!==true||!Array.isArray(auth.movies))return reply({ok:false,error:'La sesión administrativa no es válida.'},403);
+  if(data.action==='studio'){
+   const result=await studio(env,request,data,reply);
+   if(data.section==='peliculas'&&['save','restore'].includes(data.op))await invalidate(request);
+   return result;
+  }
   if(data.action==='distributor')return manageDistributor(env,data,reply);
   return accessPanel(env,data,reply);
  }
@@ -88,7 +94,7 @@ async function adminRequest({request,env}){
   }
   const raw=result.movies,{db,available}=await readCorrections(env);
   result.actorMovies=applyReferencePhotos(raw);
-  result.movies=adminMovies(raw,db);result.catalogEditsAvailable=available;
+  result.movies=mergeRows(adminMovies(raw,db),await live(env,'peliculas'),'peliculas',false);result.catalogEditsAvailable=available;
   const persisted=new Map((Array.isArray(result.pending)?result.pending:[]).map(m=>[m.bankId,m]));
   result.pending=[...BANK.map(m=>persisted.get(m.bankId)||m),...[...persisted.values()].filter(m=>!BANK.some(b=>b.bankId===m.bankId))];
   result.tmdbAutomation=result.tmdbAutomation||{configured:false,active:false,upgradeRequired:true};
