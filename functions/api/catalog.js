@@ -1,3 +1,4 @@
+import {mergeDecember26} from '../_data/ok-films-20261226.js';
 import {live,mergeRows} from '../_studio.js';
 import { mergeOkFilms } from '../_data/ok-films-20261223.js';
 import {mergeEditorialFilms} from '../_data/editorial-films.js';
@@ -55,7 +56,7 @@ let lastBase;
 export function prepareBase(movies){
  const snapshot=JSON.stringify(movies);
  if(lastBase?.snapshot===snapshot)return lastBase.base;
- const base=classifyClassicFilms(applyReferencePhotos(mergeOkFilms(mergeEditorialFilms(movies)))).map(fillMissingArt);
+ const base=classifyClassicFilms(applyReferencePhotos(mergeDecember26(mergeOkFilms(mergeEditorialFilms(movies))))).map(fillMissingArt);
  lastBase={snapshot,base};
  return base;
 }
