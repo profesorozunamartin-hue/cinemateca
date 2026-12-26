@@ -17,7 +17,30 @@ for s in series:
  t=s['title'].split(' — ')[0]
  if not s.get('poster') and t in tv:want[fold(tv[t])].append((s['slug'],str(s['year']),'',True))
 print('missing',len(films))
+import difflib
 data={}
+variants=collections.defaultdict(set)
+for name in want:
+ if len(name)>=8:
+  for i in range(len(name)):variants[name[:i]+name[i+1:]].add(name)
+  variants[name].add(name)
+def match_more(k,t):
+ if data[k][2]:return
+ n=fold(t)
+ if not n:return
+ y,d,_,_=data[k]
+ names={n} if n in want else set()
+ if len(n)>=8:
+  names.update(variants.get(n,()))
+  for j in range(len(n)):names.update(variants.get(n[:j]+n[j+1:],()))
+ for name in names:
+  for id,year,dur,tv in want[name]:
+   if tv or not dur.isdigit() or not year.isdigit():continue
+   delta=abs(int(dur)-d)
+   if year==y and ((n==name and delta<=24) or (delta<=8 and difflib.SequenceMatcher(None,n,name).ratio()>=.87)) or (n==name and abs(int(year)-int(y))==1 and delta<=6 and len(n)>=6):
+    more[id][k]=t
+more=collections.defaultdict(dict)
+
 matches=collections.defaultdict(set)
 def match(k,n):
  if n not in want:return
@@ -34,13 +57,15 @@ for line in gzip.open('/tmp/basics.gz'):
  if not istv and not a[7].isdigit():continue
  k=a[0]
  data[k]=(a[5],int(a[7]) if a[7].isdigit() else 0,istv,a[3])
- for t in a[2:4]:match(k,fold(t))
+ for t in a[2:4]:match(k,fold(t));match_more(k,t)
 print('basics',len(matches))
 pat=re.compile(rb'\t(?:ES|AR|MX|CL|PE|UY|VE|CO|EC|US|XSA|es)\t')
 for line in gzip.open('/tmp/akas.gz'):
  if not pat.search(line):continue
  a=line.decode().split('\t')
- if a[0] in data and not data[a[0]][2]:match(a[0],fold(a[2]))
+ if a[0] in data and not data[a[0]][2]:match(a[0],fold(a[2]));match_more(a[0],a[2])
+suggest={id:v for id,v in more.items() if not matches.get(id) and len(v)==1}
+matches={id:set(v) for id,v in suggest.items()}
 ids=sorted({next(iter(v)) for v in matches.values() if len(v)==1})
 print('unique',len(ids))
 errors=collections.Counter()
@@ -62,4 +87,4 @@ with concurrent.futures.ThreadPoolExecutor(8) as pool:
    if v:out[k]=v
   print(i,len(out),errors.most_common(3))
   if not out:break
-json.dump(dict(total=len(films),matches={i:list(v)[0] for i,v in matches.items() if len(v)==1},images=out,errors=errors),open('portadas.json','w'))
+json.dump(dict(suggest=suggest,total=len(films),matches={i:list(v)[0] for i,v in matches.items() if len(v)==1},images=out,errors=errors),open('portadas.json','w'))
