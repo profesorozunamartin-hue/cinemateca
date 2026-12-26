@@ -1,0 +1,38 @@
+name: Verificar portadas pendientes
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/portadas.yml', 'scripts/portadas.py']
+permissions:
+  contents: read
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            functions
+            scripts
+            tests
+            /portal/series-data.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m pip install 'Pillow>=11,<13'
+      - name: Revisar fuentes
+        run: |
+          for f in basics akas; do
+            curl -fsSL --retry 2 "https://datasets.imdbws.com/title.$f.tsv.gz" -o "/tmp/$f.gz" &
+          done
+          wait
+          ls -lh /tmp/*.gz
+      - run: python -u scripts/portadas.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portadas-verificadas
+          path: portadas.json
+          retention-days: 1
