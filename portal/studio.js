@@ -44,7 +44,7 @@ bar.insertBefore($('distributor'),$('logout'));
 function hideLegacy(){
  $('movieAdmin').hidden=true;$('accessAdmin').hidden=true;$('actorAdmin').hidden=true;
 }
-async function go(id){
+async function go(id,withSummary=false){
  if(ws.hidden||!key||distributorMode&&id!=='access')return;
  const ticket=++generation;current=id;bar.classList.remove('expanded');mobile.setAttribute('aria-expanded','false');
  if(dialog.open)dialog.close();stop();main.replaceChildren();title.textContent=labels[id];notify('');
@@ -54,12 +54,21 @@ async function go(id){
 
  for(const b of menu.children)b.setAttribute('aria-pressed',String(id===b.dataset.view));
  window.scrollTo({top:0});
+ if(!catalogReady&&id==='home'&&!withSummary){
+  const quick=elem('section',null,'panel');
+  quick.append(heading('Accesos rápidos'),
+   button('Agregar película',async()=>{await go('movies');if(current==='movies'&&catalogReady)$('link').focus()},'primary'),
+   button('Administrar series',()=>go('series')),button('Gestionar usuarios',()=>go('access')));
+  const summary=elem('section',null,'panel');
+  summary.append(heading('Catálogo de películas'),button('Ver cifras y últimas películas',()=>go('home',true)));
+  main.append(quick,summary);return;
+ }
  if(!catalogReady&&['home','movies','actors','art'].includes(id)){
   notify('Cargando fichas de películas… Podés usar el menú.');
   try{await loadFilms()}catch(e){
    if(ticket===generation&&!ws.hidden){
     notify('No se pudieron cargar las fichas. '+e.message);
-    main.append(button('Reintentar',()=>go(id)),button('Gestionar usuarios',()=>go('access')));
+    main.append(button('Reintentar',()=>go(id,withSummary)),button('Gestionar usuarios',()=>go('access')));
    }
    return;
   }

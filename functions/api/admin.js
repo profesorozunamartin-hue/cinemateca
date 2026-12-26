@@ -30,6 +30,24 @@ export async function onRequestPost(context){
  if(request.headers.get('origin')!==new URL(request.url).origin)return reply({ok:false,error:'Origen no permitido'},403);
  return guard(request,'admin',()=>adminRequest(context));
 }
+// Short-lived proof for read-only panel requests. Bound to this origin and
+// the submitted credential. No catalog, password or user records are cached.
+async function readProof(env,request,key,token){
+ const secret=env.CINEMATE_ACCOUNTS_SECRET;
+ if(!secret)return null;
+ try{
+  const enc=new TextEncoder(),now=Date.now(),ttl=600000;
+  const signing=token===undefined;
+  if(!signing&&(typeof token!=='string'||!/^\d{13}\.[A-Za-z0-9+/]{43}=$/.test(token)))return false;
+  const expires=signing?now+ttl:Number(token.slice(0,13));
+  if(expires<=now||expires>now+ttl)return false;
+  const material=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
+  const payload=enc.encode(JSON.stringify(['cinemate-admin-read-v1',new URL(request.url).origin,expires,key]));
+  if(!signing)return await crypto.subtle.verify('HMAC',material,Uint8Array.from(atob(token.slice(14)),c=>c.charCodeAt(0)),payload);
+  const mac=await crypto.subtle.sign('HMAC',material,payload);
+  return expires+'.'+btoa(String.fromCharCode(...new Uint8Array(mac)));
+ }catch{return null}
+}
 async function adminRequest({request,env}){
  try{
  const len=Number(request.headers.get('content-length')||0);if(len>1400000)return reply({ok:false,error:'Solicitud demasiado grande'},413);
@@ -52,21 +70,32 @@ async function adminRequest({request,env}){
   if(!data.key.trim())return reply({ok:false,error:'Clave incorrecta'},401);
   const auth=await forward({action:'list',key:data.key});
   if(auth?.ok!==true||!Array.isArray(auth.movies))return reply({ok:false,error:auth?.error||'No se pudo validar la sesión.'},403);
-  return reply({ok:true,role:'admin'});
+  const response=reply({ok:true,role:'admin'});
+  const proof=await readProof(env,request,data.key);
+  if(proof)response.headers.set('X-Admin-Read',proof);
+  return response;
  }
  if(data.action==='studio'||data.action==='access'||data.action==='distributor'){
   if(!data.key.trim())return reply({ok:false,error:'Iniciá sesión en Administración.'},401);
-  // Verify the same administrator credential on every request. Never relay
-  // access records or requested changes to the catalog's Apps Script.
-  const auth=await forward({action:'list',key:data.key});
-  if(auth?.ok!==true||!Array.isArray(auth.movies))return reply({ok:false,error:'La sesión administrativa no es válida.'},403);
+  const reading=data.op==='list'&&['studio','access'].includes(data.action);
+  const verified=reading&&await readProof(env,request,data.key,request.headers.get('X-Admin-Read'));
+  let renewed;
+  if(!verified){
+   const auth=await forward({action:'list',key:data.key});
+   if(auth?.ok!==true||!Array.isArray(auth.movies))return reply({ok:false,error:'La sesión administrativa no es válida.'},403);
+   if(reading)renewed=await readProof(env,request,data.key);
+  }
+  function finish(response){
+   if(renewed&&response.ok)response.headers.set('X-Admin-Read',renewed);
+   return response;
+  }
   if(data.action==='studio'){
    const result=await studio(env,request,data,reply);
    if(data.section==='peliculas'&&['save','restore'].includes(data.op))await invalidate(request);
-   return result;
+   return finish(result);
   }
   if(data.action==='distributor')return manageDistributor(env,data,reply);
-  return accessPanel(env,data,reply);
+  return finish(await accessPanel(env,data,reply));
  }
  let result;
  if(data.action==='save'||data.action==='delete'){
