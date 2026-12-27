@@ -69,7 +69,72 @@ function setCollectionArt(img,s,priority=false){
 const pendingArt=new WeakMap();
 const artObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;artObserver.unobserve(e.target);e.target.cmLoadPoster?.()}},{rootMargin:window.CineMATEMobileCatalog?.light?'160px 64px':window.CineMATEMobileCatalog?'340px 180px':'220px 160px',threshold:0}):null;
 function queueArt(target,work){if(!artObserver){work();return}pendingArt.set(target,work);target.cmLoadPoster=()=>{artObserver.unobserve(target);const load=pendingArt.get(target);pendingArt.delete(target);delete target.cmLoadPoster;if(target.isConnected&&load)load()};artObserver.observe(target)}
-function card(s){const article=node('article','film collection-card'),a=node('a','poster'),fallback=node('span','collection-fallback',s.title);if(s.slug==='los-maestros-del-pensamiento-tomas-abraham')article.classList.add('collection-abraham');if(s.slug==='el-rati-horror-show')article.classList.add('collection-rati');a.href=rowUrl(s);a.setAttribute('aria-label','Ver '+s.title);a.append(fallback);if(editorialPoster(s)||videoOk(s.image)||(referenceOk(s)&&posterOk(s.poster))){const img=node('img','collection-art');a.append(img);queueArt(a,()=>{if(editorialPoster(s)||videoOk(s.image)){setCollectionArt(img,s)}else{img.alt='';img.loading='lazy';img.decoding='async';window.CineMATEArt.set(img,s.poster)}})}const info=node('div','details');info.append(node('h3','',s.title),node('p','',[s.reference?s.network:s.genre,s.reference?(s.year?String(s.year):'Ficha de referencia'):s.dynamicPlaylist?'':s.count>1?s.count+' episodios':s.minutes?s.minutes+' min':''].filter(Boolean).join(' · ')));article.append(a,info);return article}
+// Keep the live Infantil shelves mounted when opening a title.
+function enableKidsDetails(grid,list,search){
+ const box=document.getElementById('collectionDetail'),heading=document.querySelector('.series-heading');
+ const title=document.title;
+ let originCard=null,top=0,opened=false;
+ function clear(){
+  const screen=box.querySelector('.collection-screen');
+  if(screen)window.CineMATEContinuity?.reset(screen);
+  box.cmDispose?.();box.cmDispose=null;
+  box.replaceChildren();box.hidden=true;
+ }
+ function show(item){
+  clear();opened=true;detail(item);
+  window.scrollTo({top:0,behavior:'instant'});
+  const heading=box.querySelector('h1');
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+ }
+ function restore(){
+  if(!opened)return;
+  clear();opened=false;document.title=title;
+  grid.hidden=false;search.parentElement.hidden=false;if(heading)heading.hidden=false;
+  originCard?.focus({preventScroll:true});
+  window.scrollTo({top,behavior:'instant'});
+ }
+ const bySlug=new Map(list.map(item=>[item.slug,item]));
+ function open(e){
+  const link=e.target.closest('a[href]');
+  if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target)return;
+  const url=new URL(link.href);
+  if(url.origin!==location.origin||url.pathname!=='/infantil.html')return;
+  const item=bySlug.get(url.searchParams.get('id'));
+  if(!item)return;
+  if(!opened){originCard=link;top=window.scrollY}
+  const state={cmKidsDetail:item.slug};
+  try{history[opened?'replaceState':'pushState'](state,'',url.href)}catch{return}
+  e.preventDefault();show(item);
+ }
+ // Tapping the current section again should not reload the whole site.
+ nav?.querySelector('a[href="/infantil.html"]')?.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(opened){e.preventDefault();history.back();return}
+  if(location.search)return;
+  e.preventDefault();
+  if(search.value){search.value='';search.dispatchEvent(new Event('input'))}
+  window.scrollTo({top:0,behavior:'instant'});
+ });
+ grid.addEventListener('click',open);
+ box.addEventListener('click',open);
+ window.addEventListener('popstate',e=>{
+  const item=bySlug.get(e.state?.cmKidsDetail);
+  if(item)show(item);else restore();
+ });
+}
+function card(s){const article=node('article','film collection-card'),a=node('a','poster'),fallback=node('span','collection-fallback',s.title);if(s.slug==='los-maestros-del-pensamiento-tomas-abraham')article.classList.add('collection-abraham');if(s.slug==='el-rati-horror-show')article.classList.add('collection-rati');a.href=rowUrl(s);a.setAttribute('aria-label','Ver '+s.title);a.append(fallback);
+ if(s.section==='infantil'&&!editorialPoster(s)&&videoOk(s.image)){
+  const img=node('img','collection-art');img.alt='';img.decoding='async';img.draggable=false;
+  a.append(img);
+  queueArt(a,()=>{
+   const base='https://i.ytimg.com/vi/'+s.image+'/';
+   const sources=[base+'hqdefault.jpg',base+'mqdefault.jpg','https://i.ytimg.com/vi_webp/'+s.image+'/hqdefault.webp',base+'sddefault.jpg'];
+   let i=0;
+   const next=()=>{if(i<sources.length)img.src=sources[i++];else window.CineMATEArt.missing(a,s.title)};
+   img.onerror=next;img.onload=()=>{if(img.naturalWidth<300||img.naturalHeight<160)next()};
+   next();
+  });
+ }else if(editorialPoster(s)||videoOk(s.image)||(referenceOk(s)&&posterOk(s.poster))){const img=node('img','collection-art');a.append(img);queueArt(a,()=>{if(editorialPoster(s)||videoOk(s.image)){setCollectionArt(img,s)}else{img.alt='';img.loading='lazy';img.decoding='async';window.CineMATEArt.set(img,s.poster,[],undefined,()=>window.CineMATEArt.missing(a,s.title))}})}const info=node('div','details');info.append(node('h3','',s.title),node('p','',[s.reference?s.network:s.genre,s.reference?(s.year?String(s.year):'Ficha de referencia'):s.dynamicPlaylist?'':s.count>1?s.count+' episodios':s.minutes?s.minutes+' min':''].filter(Boolean).join(' · ')));article.append(a,info);return article}
 function shelf(parent,label,rows,link){if(!rows.length)return;const section=node('section','catalog-shelf'),head=node('div','shelf-head'),actions=node('div','shelf-actions'),frame=node('div','shelf-frame'),rail=node('div','films shelf-rail'),prev=node('button','shelf-arrow shelf-prev','‹'),next=node('button','shelf-arrow shelf-next','›');rail.tabIndex=0;rail.setAttribute('aria-label',label);const heading=node('h3','shelf-title',label);if(link){const categoryLink=node('a','shelf-category-link',label);categoryLink.href=link;heading.replaceChildren(categoryLink)}head.append(heading);rows.forEach(s=>rail.append(card(s)));const update=()=>{prev.hidden=rail.scrollLeft<=2;next.hidden=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-2};for(const [b,d] of [[prev,-1],[next,1]]){b.type='button';b.setAttribute('aria-label',(d<0?'Anterior: ':'Siguiente: ')+label);b.onclick=()=>window.CineMATESlideShelf(rail,d*rail.clientWidth)}rail.addEventListener('scroll',update,{passive:true});frame.append(rail,prev,next);section.append(head,frame);parent.append(section);window.CineMATEArt?.prime?.(rail);requestAnimationFrame(update);if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(update);observer.observe(rail);section.cmDispose=()=>observer.disconnect()}return section}
 function tagsFor(s){return s.panelGenres?.length?[...new Set([s.network,...s.panelGenres].filter(Boolean))]:[s.network||s.genre?.split(' · ')[0]||'Más títulos']}
 function networkGroups(list){const map=new Map();for(const s of list)for(const g of tagsFor(s)){if(!map.has(g))map.set(g,[]);map.get(g).push(s)}return [...map.entries()].sort((a,b)=>{const ai=networkOrder.indexOf(a[0]),bi=networkOrder.indexOf(b[0]);if(ai>=0&&bi>=0)return ai-bi;if(ai>=0)return 1;if(bi>=0)return -1;return b[1].length-a[1].length||a[0].localeCompare(b[0],'es')})}
@@ -156,12 +221,13 @@ function detail(s){
  for(const event of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(event,endDrag);
  rail.addEventListener('pointerleave',()=>{if(drag&&!drag.moved)drag=null});rail.addEventListener('click',e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false}},true);rail.addEventListener('dragstart',e=>e.preventDefault());
  frame.append(rail,prev,next);section.append(node('h2','','Episodios'),frame);box.append(section);requestAnimationFrame(update);if(typeof ResizeObserver==='function')new ResizeObserver(update).observe(rail);
+ box.cmDispose=()=>{played=true;observer?.disconnect();stopProbe()};
  async function preload(){
   if(!playlistOk(s.playlist))return;
   try{const r=await fetch('/collection-thumbs/'+encodeURIComponent(s.section)+'-'+encodeURIComponent(s.slug)+'.json',{cache:'no-cache'});if(r.ok){const d=await r.json();if(d.playlist===s.playlist&&Array.isArray(d.ids)&&d.ids.length===s.count)applyIds(d.ids)}}catch(_){}
-  if(played||(!s.dynamicPlaylist&&known.every(videoOk)))return;
+  if(!intro.isConnected||played||(!s.dynamicPlaylist&&known.every(videoOk)))return;
   const ready=await new Promise(resolve=>{if(window.YT?.Player){resolve(true);return}const prior=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{prior?.()}catch(_){}resolve(true)};if(!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')){const script=node('script');script.src='https://www.youtube.com/iframe_api';script.async=true;script.onerror=()=>resolve(false);document.head.append(script)}setTimeout(()=>resolve(Boolean(window.YT?.Player)),10000)});
-  if(!ready||played||(!s.dynamicPlaylist&&known.every(videoOk)))return;
+  if(!intro.isConnected||!ready||played||(!s.dynamicPlaylist&&known.every(videoOk)))return;
   let probe=null,timer=null,frame=node('iframe');const url=new URL('https://www.youtube.com/embed/videoseries');url.searchParams.set('list',s.playlist);url.searchParams.set('autoplay','0');url.searchParams.set('enablejsapi','1');url.searchParams.set('origin',location.origin);frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');frame.src=url.href;frame.title='Metadatos de episodios';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='position:absolute;width:200px;height:200px;left:-10000px;top:0;pointer-events:none;border:0';document.body.append(frame);
   stopProbe=()=>{clearTimeout(timer);if(probe){try{probe.destroy()}catch(_){}probe=null}frame.remove()};const check=target=>{if(played||!frame.isConnected)return;try{const ids=target.getPlaylist();if(Array.isArray(ids)&&ids.length){applyIds(ids);if(s.dynamicPlaylist||ids.length>=s.count)stopProbe()}}catch(_){}};
   try{probe=new YT.Player(frame,{events:{onReady:e=>{if(played||!frame.isConnected)return;try{e.target.cuePlaylist({listType:'playlist',list:s.playlist,index:0})}catch(_){}check(e.target)},onStateChange:e=>check(e.target),onError:()=>stopProbe()}});timer=setTimeout(()=>{if(probe)check(probe);stopProbe()},12000)}catch(_){stopProbe()}
@@ -177,6 +243,7 @@ async function referenceDetail(s){
  try{window.CineMATETitleDetail?.layout(intro,s,continuityCollections,{copy,button:play,meta,section:s.section,href:rowUrl,art:x=>editorialPoster(x)||x.poster});}catch(e){console.warn('Ficha de colección',e)}
  const section=node('section','collection-episodes'),seasons=node('div','shelf-actions'),frame=node('div','shelf-frame'),rail=node('div','shelf-rail collection-episode-rail'),prev=node('button','shelf-arrow shelf-prev','‹'),next=node('button','shelf-arrow shelf-next','›');section.hidden=true;rail.tabIndex=0;rail.setAttribute('aria-label','Episodios de '+s.title);prev.type=next.type='button';prev.setAttribute('aria-label','Episodios anteriores');next.setAttribute('aria-label','Episodios siguientes');frame.append(rail,prev,next);section.append(node('h2','','Episodios'),seasons,frame);box.append(section);
  let episodes=[],active=null,requestNumber=0;
+ box.cmDispose=()=>{requestNumber++;thumbObserver?.disconnect();thumbQueue.length=0};
  const thumbsEnabled=['Otros','Warner Channel'].includes(s.network),thumbCache=new Map(),thumbQueue=[];
  let thumbJobs=0,thumbObserver=null;
  function validThumb(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&(/(^|\.)okcdn\.ru$/.test(u.hostname)||u.hostname==='i.ytimg.com')}catch{return false}}
@@ -242,7 +309,7 @@ async function load(){
  try{const data=await cartoons;if(!data)return playable;return [...playable,...marvelItems(data),...nickelodeonItems(data),...otrosItems(data),...warnerItems(data)]}catch(_){return playable}
 }
 load().then(items=>{if(home||kind==='infantil'&&!new URLSearchParams(location.search).get('id'))items=items.filter(s=>!isKidsAnime(s));
- continuityCollections=items;if(home){window.dispatchEvent(new CustomEvent('cinemate:home-collections',{detail:{items,card,artSource:s=>editorialPoster(s)||(videoOk(s.image)?'https://i.ytimg.com/vi/'+s.image+'/maxresdefault.jpg':referenceOk(s)&&posterOk(s.poster)?s.poster:'')}}));return}const grid=document.getElementById('collectionGrid'),status=document.getElementById('collectionStatus'),search=document.getElementById('collectionSearch'),params=new URLSearchParams(location.search),id=params.get('id'),group=params.get('grupo');let list=items.filter(s=>s.section===kind);status.classList.remove('collection-loading');status.removeAttribute('aria-busy');if(id){const s=list.find(x=>x.slug===id);if(s){status.hidden=true;detail(s);return}const relocated=kind==='documentales'?items.find(x=>x.slug===id&&x.section==='musica'):null;if(relocated){const target=new URL(rowUrl(relocated),location.origin);for(const [key,value] of params){if(key!=='id'&&key!=='v')target.searchParams.set(key,value)}target.hash=location.hash;location.replace(target.href);return}status.textContent='Título no disponible.';return}function render(){window.CineMATECatalogScroll?.stop(grid);for(const row of grid.children)row.cmDispose?.();grid.replaceChildren();const q=norm(search.value),filtered=list.filter(s=>(!group||tagsFor(s).includes(group))&&norm([s.title,s.genre,s.publisher,s.network].join(' ')).includes(q));status.hidden=!!filtered.length;status.textContent='No se encontraron títulos.';if(q||group){grid.className='films';if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,filtered,card);else filtered.forEach(s=>grid.append(card(s)))}else{grid.className='catalog-shelves';const sets=networkGroups(filtered);const entries=sets.filter(([,rows])=>rows.length).map(([name,rows])=>({key:name,title:name,items:rows,initial:rows.slice(0,20)}));for(const g of entries)shelf(grid,g.title,g.initial,'/'+kind+'.html?grupo='+encodeURIComponent(g.title));window.CineMATECatalogScroll?.shelves(grid,entries,(g,rows,tail)=>{const row=shelf(grid,g.title,rows,'/'+kind+'.html?grupo='+encodeURIComponent(g.title));if(row)grid.insertBefore(row,tail);return row},{remove:row=>{row.cmDispose?.();for(const poster of row.querySelectorAll('.poster')){artObserver?.unobserve(poster);pendingArt.delete(poster)}}})}}search.oninput=render;if(group){const h=document.querySelector('.series-heading h1');if(h)h.textContent=group}render();window.CineMATEMobileCatalog?.restoreList();if(kind==='documentales'&&embeddedCatalog){catalogJSON('/collections-data.json').then(data=>{const fresh=playableItems(data).filter(s=>s.section===kind);if(!fresh.length||JSON.stringify(fresh)===JSON.stringify(list))return;list=fresh;if(window.scrollY<80&&!grid.contains(document.activeElement)&&!search.value)render()}).catch(()=>{})}}).catch(()=>{if(home){window.dispatchEvent(new Event('cinemate:home-collections-error'));return}const status=document.getElementById('collectionStatus');if(status){status.classList.remove('collection-loading');status.removeAttribute('aria-busy');status.replaceChildren(node('span','','No se pudo cargar el catálogo. '));const retry=node('button','primary','Reintentar');retry.type='button';retry.onclick=()=>location.reload();status.append(retry);status.hidden=false}}).finally(()=>{if(!home)window.CineMATEMask?.hide()});
+ continuityCollections=items;if(home){window.dispatchEvent(new CustomEvent('cinemate:home-collections',{detail:{items,card,artSource:s=>editorialPoster(s)||(videoOk(s.image)?'https://i.ytimg.com/vi/'+s.image+'/maxresdefault.jpg':referenceOk(s)&&posterOk(s.poster)?s.poster:'')}}));return}const grid=document.getElementById('collectionGrid'),status=document.getElementById('collectionStatus'),search=document.getElementById('collectionSearch'),params=new URLSearchParams(location.search),id=params.get('id'),group=params.get('grupo');let list=items.filter(s=>s.section===kind);status.classList.remove('collection-loading');status.removeAttribute('aria-busy');if(id){const s=list.find(x=>x.slug===id);if(s){status.hidden=true;detail(s);return}const relocated=kind==='documentales'?items.find(x=>x.slug===id&&x.section==='musica'):null;if(relocated){const target=new URL(rowUrl(relocated),location.origin);for(const [key,value] of params){if(key!=='id'&&key!=='v')target.searchParams.set(key,value)}target.hash=location.hash;location.replace(target.href);return}status.textContent='Título no disponible.';return}function render(){window.CineMATECatalogScroll?.stop(grid);for(const row of grid.children)row.cmDispose?.();grid.replaceChildren();const q=norm(search.value),filtered=list.filter(s=>(!group||tagsFor(s).includes(group))&&norm([s.title,s.genre,s.publisher,s.network].join(' ')).includes(q));status.hidden=!!filtered.length;status.textContent='No se encontraron títulos.';if(q||group){grid.className='films';if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,filtered,card);else filtered.forEach(s=>grid.append(card(s)))}else{grid.className='catalog-shelves';const sets=networkGroups(filtered);const entries=sets.filter(([,rows])=>rows.length).map(([name,rows])=>({key:name,title:name,items:rows,initial:rows.slice(0,20)}));for(const g of entries)shelf(grid,g.title,g.initial,'/'+kind+'.html?grupo='+encodeURIComponent(g.title));window.CineMATECatalogScroll?.shelves(grid,entries,(g,rows,tail)=>{const row=shelf(grid,g.title,rows,'/'+kind+'.html?grupo='+encodeURIComponent(g.title));if(row)grid.insertBefore(row,tail);return row},{remove:row=>{row.cmDispose?.();for(const poster of row.querySelectorAll('.poster')){artObserver?.unobserve(poster);pendingArt.delete(poster)}}})}}if(kind==='infantil')enableKidsDetails(grid,list,search);search.oninput=render;if(group){const h=document.querySelector('.series-heading h1');if(h)h.textContent=group}render();window.CineMATEMobileCatalog?.restoreList();if(kind==='documentales'&&embeddedCatalog){catalogJSON('/collections-data.json').then(data=>{const fresh=playableItems(data).filter(s=>s.section===kind);if(!fresh.length||JSON.stringify(fresh)===JSON.stringify(list))return;list=fresh;if(window.scrollY<80&&!grid.contains(document.activeElement)&&!search.value)render()}).catch(()=>{})}}).catch(()=>{if(home){window.dispatchEvent(new Event('cinemate:home-collections-error'));return}const status=document.getElementById('collectionStatus');if(status){status.classList.remove('collection-loading');status.removeAttribute('aria-busy');status.replaceChildren(node('span','','No se pudo cargar el catálogo. '));const retry=node('button','primary','Reintentar');retry.type='button';retry.onclick=()=>location.reload();status.append(retry);status.hidden=false}}).finally(()=>{if(!home)window.CineMATEMask?.hide()});
 
 function setupCatalogMenus(){
  if(!nav)return;

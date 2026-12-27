@@ -100,6 +100,7 @@
   if(!document.body.classList.contains('film-detail')&&!document.querySelector('#cmPhoneTitle[open]'))saveList();
  },true);
  function backToList(){
+  if(history.state?.cmKidsDetail){history.back();return true}
   if(!document.referrer||history.length<2)return false;
   const from=new URL(document.referrer);
   if(from.origin!==location.origin||!/^\/(?:index\.html|series\.html|peliculas\.html|(?:infantil|documentales|musica)\.html)?$/.test(from.pathname)||from.searchParams.has('id'))return false;

@@ -1749,7 +1749,7 @@ function readLocalCatalog(){
  }catch{return null}
 }
 function saveLocalCatalog(data){
- try{localStorage.setItem(LOCAL_CATALOG_KEY,JSON.stringify({savedAt:Date.now(),data}));if(isCineMobile){const version=/^[0-9]+\.[A-Z]{2}\.(?:verified|not-needed|unconfigured)\.[0-9]+$/.test(data.catalogVersion||'')?data.catalogVersion:'';document.cookie='cm_catalog_snapshot='+version+'; Path=/pelicula/; Max-Age='+(version?120:0)+'; SameSite=Strict; Secure'}}catch{}
+ try{const savedAt=Date.now();localStorage.setItem(LOCAL_CATALOG_KEY,JSON.stringify({savedAt,data}));try{sessionStorage.setItem('cm-catalog-written',String(savedAt))}catch{}if(isCineMobile){const version=/^[0-9]+\.[A-Z]{2}\.(?:verified|not-needed|unconfigured)\.[0-9]+$/.test(data.catalogVersion||'')?data.catalogVersion:'';document.cookie='cm_catalog_snapshot='+version+'; Path=/pelicula/; Max-Age='+(version?120:0)+'; SameSite=Strict; Secure'}}catch{}
 }
 function localCatalogFresh(cached){const age=Date.now()-cached.savedAt;return age>=0&&age<MOBILE_CATALOG_FRESH}
 function fetchPublicCatalog(retry=false){
@@ -1820,15 +1820,15 @@ async function init(retry=false){
   const embedded=$('filmCatalog');
   if(embedded&&!retry){const data=validatePublicCatalog(JSON.parse(embedded.textContent));embedded.remove();saveLocalCatalog(data);installCatalog(data);return}
   const cached=!deep&&!retry?readLocalCatalog():null;
-  if(cached){restoreMobileCover();installCatalog(cached);if(!(phoneCatalog||isCineMobile)||!localCatalogFresh(cached))refreshLocalCatalog(cached);return}
-  if(movieCatalogPage&&!deep)showStartup();
+  if(cached){restoreMobileCover();installCatalog(cached);if((phoneCatalog||isCineMobile)?!localCatalogFresh(cached):Date.now()-cached.savedAt>=15000)refreshLocalCatalog(cached);return}
+
   if(!retry)restoreMobileCover();
   const data=await fetchPublicCatalog(retry);installCatalog(data);
  }catch(e){
   if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');
   hero.hidden=!openingPick;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;$('catalogState').hidden=false;
   $('status').textContent=e.name==='AbortError'?'La conexión está demorando más de lo habitual. Volvé a intentar.':'No se pudo cargar la cartelera. Intentá de nuevo.';$('retry').hidden=false;console.error(e);
- }finally{hideStartup()}
+ }finally{if(movieCatalogPage)$('status').removeAttribute('aria-busy');hideStartup()}
 }
 $('retry').onclick=()=>init(true);
 function screenHasMoviePlayback(){return Boolean($('screen').querySelector(':scope > iframe:not([data-toky-preview]),:scope > video'))}
