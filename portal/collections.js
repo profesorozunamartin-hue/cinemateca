@@ -124,8 +124,40 @@ function enableKidsDetails(grid,list,search){
   if(item)show(item);else restore();
  });
 }
+function mobileCollectionPoster(a,fallback,s){
+ // Keep the local icon visible until a valid cover is ready, even on a slow connection.
+ fallback.textContent='';
+ fallback.setAttribute('aria-hidden','true');
+ fallback.style.background='center / 46% auto no-repeat url("/mate-transparent-icon.webp") #103531';
+ queueArt(a,()=>{
+  const custom=editorialPoster(s);
+  const sources=custom?[custom]:[];
+  if(videoOk(s.image)){
+   const base='https://i.ytimg.com/vi/'+s.image+'/';
+   sources.push(base+'hqdefault.jpg',base+'mqdefault.jpg',base+'sddefault.jpg',
+    'https://i.ytimg.com/vi_webp/'+s.image+'/mqdefault.webp');
+  }
+  if(s.slug==='banglades-se-hunde-millones-obligados-a-huir')sources.push('https://static.dw.com/image/18858503_605.webp');
+  const img=node('img','collection-art');
+  img.alt='';img.decoding='async';img.draggable=false;
+  let i=0;
+  function next(){
+   if(i>=sources.length){img.onload=img.onerror=null;return}
+   img.src=sources[i++];
+  }
+  img.onerror=next;
+  img.onload=()=>{
+   if(sources[i-1]!==custom&&(img.naturalWidth<300||img.naturalHeight<160)){next();return}
+   img.onerror=img.onload=null;
+   fallback.replaceWith(img);
+  };
+  next();
+ });
+}
 function card(s){const article=node('article','film collection-card'),a=node('a','poster'),fallback=node('span','collection-fallback',s.title);if(s.slug==='los-maestros-del-pensamiento-tomas-abraham')article.classList.add('collection-abraham');if(s.slug==='el-rati-horror-show')article.classList.add('collection-rati');a.href=rowUrl(s);a.setAttribute('aria-label','Ver '+s.title);a.append(fallback);
- if(s.section==='infantil'&&!editorialPoster(s)&&videoOk(s.image)){
+ if(window.CineMATEMobileCatalog&&(s.section==='documentales'||s.section==='musica')){
+  mobileCollectionPoster(a,fallback,s);
+ }else if(s.section==='infantil'&&!editorialPoster(s)&&videoOk(s.image)){
   const img=node('img','collection-art');img.alt='';img.decoding='async';img.draggable=false;
   a.append(img);
   queueArt(a,()=>{
