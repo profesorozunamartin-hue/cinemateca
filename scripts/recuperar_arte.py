@@ -5,31 +5,60 @@ import {prepareBase} from './functions/api/catalog.js'
 console.log(JSON.stringify(prepareBase([]).filter(x=>!x.poster)))
 """]))
 def get(url,n):
- with urllib.request.urlopen(url,timeout=12) as r:return r.read(n)
-movies=[m for m in movies if m['id'] in ["editorial-ok-10032462301761","editorial-ok-10089547631284","editorial-ok-10107330562740","editorial-ok-10107331611316","editorial-ok-10129185573441","editorial-ok-10129236560449","editorial-ok-10185806580404","editorial-ok-10413521046196","editorial-ok-10455532636838","editorial-ok-10492814756532","editorial-ok-10563548351156","editorial-ok-10570104375873","editorial-ok-10686490282561","editorial-ok-11015248677556","editorial-ok-11229734308532","editorial-ok-12298518202945","editorial-ok-12306306763329","editorial-ok-12306323212865","editorial-ok-12306331011649","editorial-ok-13474042546868","editorial-ok-14513691232948","editorial-ok-14524563589812","editorial-ok-15222878833332","editorial-ok-15815209585332","editorial-ok-15911541738164","editorial-ok-15913082161844","editorial-ok-3103279024820","editorial-ok-3109644143284","editorial-ok-3124688390836","editorial-ok-3252328532660","editorial-ok-3845271915188","editorial-ok-4227627813556","editorial-ok-6889381759668","editorial-ok-7045490739892","editorial-ok-7372730403508","editorial-ok-7404220123713","editorial-ok-7445564688961","editorial-ok-7456183749185","editorial-ok-7613218163380","editorial-ok-7653179263553","editorial-ok-7676367538753","editorial-ok-7691224812097","editorial-ok-7777553222209","editorial-ok-7802931120705","editorial-ok-7803676920385","editorial-ok-8042767583924","editorial-ok-8054775941812","editorial-ok-8061802842804","editorial-ok-8061803760308","editorial-ok-8425974860353","editorial-ok-8808904002113","editorial-ok-8830322870849","editorial-ok-8964793043521","editorial-ok-9013810825793","editorial-ok-9044653115969","editorial-ok-9180687501889","editorial-ok-9186994489921","editorial-ok-9189776296513","editorial-ok-9218178288193","editorial-ok-9224179419713","editorial-ok-9237155875393","editorial-ok-9237156465217","editorial-ok-9246597188161","editorial-ok-9247295801921","editorial-ok-9250403650113","editorial-ok-9300153535041","editorial-ok-9372190640705","editorial-ok-9374492002881","editorial-ok-9396341574209","editorial-ok-9492222511681","editorial-ok-9567431166529"]]
+ with urllib.request.urlopen(url,timeout=10) as r:return r.read(n)
+alt={"15":"Payback","17":"Midnight Heat","18":"Crazy Six","25":"Never Let Go","43":"Doc","75":"Eliminators","82":"The Killers","94":"Heartbeast","96":"The Island: Between Tides","97":"Una mujer sin filtro","105":"The Mighty Quinn","109":"Pony Express","117":"Battle Over Britain","121":"Teaching Mrs. Tingle","123":"Blood Money","139":"The Comebacks","142":"Navy Seals vs Zombies","167":"2 Guns","184":"One in the Chamber","225":"Early Birds","246":"Sauvages","249":"The Exorcism of God","300":"In Fidelity","304":"O C'mon All Ye Faithful","318":"The Good Half","324":"L'Abbé Pierre: Une vie de combats","337":"Soft Love","395":"Breakfast with Tessa","401":"The Man Who Loved Yngve","408":"Un grito en silencio","430":"The Thin Red Line"}
+import gzip,unicodedata
+def fold(t):return re.sub('[^a-z0-9]','',unicodedata.normalize('NFKD',t.lower()).encode('ascii','ignore').decode())
+names=collections.defaultdict(set)
+for i,m in enumerate(movies):
+ if str(i) not in alt:continue
+ for t in [alt[str(i)]]:
+  if t:names[fold(t)].add(i)
+db={}
+hits=collections.defaultdict(dict)
+def find(k,t):
+ for i in names.get(fold(t),()):
+  m=movies[i];y,d,title,kind=db[k];diff=abs(y-int(m['year'] or 0));gap=abs(d-m['duration'])
+  if diff>3 and i not in [430,437,180,196,442,1]:continue
+  if diff>3 and gap>10:continue
+  score=diff*4+(min(20,gap*.65) if d else 8)+(5 if kind=='tvSeries' else 0)
+  hits[i][k]=[score,k,title,t,y,d,kind]
+for line in gzip.open('/tmp/basics.gz'):
+ if b'\ttvEpisode\t' in line[:38] and not any(x in line for x in [b'Katarinaberg',b'Vertrauen ist gut',b'Zur\xc3\xbcck ans Meer',b'Faithful']):continue
+ a=line.decode().split('\t')
+ if len(a)!=9 or a[4]!='0' or not a[5].isdigit():continue
+ if a[1]=='short' and (not a[7].isdigit() or int(a[7])<25):continue
+ db[a[0]]=(int(a[5]),int(a[7]) if a[7].isdigit() else 0,a[3],a[1])
+ for t in set(a[2:4]):find(a[0],t)
+for line in []:
+ a=line.split(b'\t',3)
+ if len(a)<4:continue
+ k=a[0].decode()
+ if k in db:find(k,a[2].decode())
+res={i:sorted(v.values())[:3] for i,v in hits.items()}
+ids=sorted({row[1] for a in res.values() for row in a[:2]})
+def check(k):
+ for url in ['https://images.metahub.space/poster/medium/'+k+'/img','https://v3-cinemeta.strem.io/meta/movie/'+k+'.json']:
+  try:
+   if url.endswith('json'):
+    url=json.loads(get(url,600000))['meta']['poster']
+    if not url.startswith(('https://image.tmdb.org/t/p/','https://m.media-amazon.com/images/')):continue
+   b=get(url,5000000)
+   im=Image.open(io.BytesIO(b));im.load()
+   if im.width>=240 and im.height>=350 and .48<im.width/im.height<.85:return [url,im.width,im.height]
+  except Exception:pass
+with concurrent.futures.ThreadPoolExecutor(6) as pool:out=dict(zip(ids,pool.map(check,ids)))
 def look(m):
  i=m['id'].split('editorial-ok-')[-1]
  row={}
  try:
   if i.isdigit():
    page=get('https://ok.ru/video/'+i,1600000).decode(errors='replace')
-   row['page']=len(page)
-   row['heading']=re.findall('<title>(.*?)</title>',page)[:1]
    for tag in re.findall('<meta [^>]+>',page):
     name=re.search(r'(?:property|name)="(?:og:)?(title|description|image)"',tag)
     content=re.search(r'content="([^"]+)"',tag)
     if name and content:row[name[1]]=html.unescape(content[1])[:500]
    url=row.pop('image','')
-   row['domain']=urllib.request.urlparse(url).hostname
-   if not url or 'st-ok.' in url or m['id'] in ["editorial-ok-8042767583924","editorial-ok-8061802842804","editorial-ok-8061803760308"]:
-    embed=get('https://ok.ru/videoembed/'+i,1200000).decode(errors='replace')
-    for src in [embed,page]:
-     src=html.unescape(html.unescape(src)).replace('\\/','/').replace('\\u0026','&')
-     links=re.findall(r'https://[a-zA-Z0-9.-]+/(?:getVideoPreview|getVideoPreviewV2|videoPreview)[^"<> \x27\\]+',src)
-     if links:
-      url=next((l for l in links if i in l),links[0])
-      row['same']=i in url
-      break
    if not re.match(r'https://[a-zA-Z0-9.-]+\.(?:mycdn\.me|okcdn\.ru|cdn-vk\.ru)/',url):return row
   else:
    url='https://i.ytimg.com/vi/'+m['id'][13:]+'/hqdefault.jpg'
@@ -41,7 +70,5 @@ def look(m):
   row['preview']=base64.b64encode(b).decode()
  except Exception as e:row['error']=type(e).__name__
  return row
-with concurrent.futures.ThreadPoolExecutor(5) as pool:
- out=dict(zip((m['id'] for m in movies),pool.map(look,movies)))
-print(len(out),sum('preview' in x for x in out.values()))
-json.dump(out,open('portadas.json','w'))
+previews={i:look(movies[i]) for i in [235,267,268,349,356]}
+json.dump([res,out,previews],open('portadas.json','w'))
