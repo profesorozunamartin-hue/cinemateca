@@ -362,18 +362,6 @@
     },
     {
       "section": "infantil",
-      "slug": "lacartoons-8",
-      "title": "Garfield",
-      "network": "Cartoon Network",
-      "year": 1988,
-      "count": 0,
-      "genre": "Dibujos clásicos",
-      "reference": true,
-      "source": "https://www.lacartoons.com/serie/8",
-      "poster": "https://www.lacartoons.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTUsInB1ciI6ImJsb2JfaWQifX0=--f6aed5f26d5871f9f4e78aee7bcc389ebcf8a362/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fbGltaXQiOlsyMDAsMjAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--b29e961e82f80760954027a9cece82ac846ff518/g32SoSdyZejeRZGXwBK41Ii1b9d.jpg"
-    },
-    {
-      "section": "infantil",
       "slug": "lacartoons-9",
       "title": "Gasparin y sus amigos",
       "network": "Cartoon Network",
@@ -2567,18 +2555,6 @@
       "reference": true,
       "source": "https://www.lacartoons.com/serie/416",
       "poster": "https://www.lacartoons.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6OTAyLCJwdXIiOiJibG9iX2lkIn19--f98ae86cf6d5a332d3770749cecc9337a34dd5a1/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fbGltaXQiOlsyMDAsMjAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--b29e961e82f80760954027a9cece82ac846ff518/robocopq3uaf.jpg"
-    },
-    {
-      "section": "infantil",
-      "slug": "lacartoons-73",
-      "title": "Robocop: La Serie Animada",
-      "network": "Fox Kids",
-      "year": 1988,
-      "count": 0,
-      "genre": "Dibujos clásicos",
-      "reference": true,
-      "source": "https://www.lacartoons.com/serie/73",
-      "poster": "https://www.lacartoons.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTQxLCJwdXIiOiJibG9iX2lkIn19--37fd4a2e0c6dc1833596e3607c94f68c63389c12/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fbGltaXQiOlsyMDAsMjAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--b29e961e82f80760954027a9cece82ac846ff518/MV5BMGUxZjhhNDYtZGIwNy00ODgzLWFiMzMtN2E3NDA2YjQxODA1XkEyXkFqcGdeQXVyNjExODE1MDc_._V1_UY268_CR1_0_182_268_AL_.jpg"
     },
     {
       "section": "infantil",
