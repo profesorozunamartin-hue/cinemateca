@@ -5,46 +5,33 @@ import {prepareBase} from './functions/api/catalog.js'
 console.log(JSON.stringify(prepareBase([]).filter(x=>!x.poster)))
 """]))
 def get(url,n):
- with urllib.request.urlopen(url,timeout=10) as r:return r.read(n)
-alt={"8":"Valley of the Dead","9":"Among the Living","10":"The End of the Line","11":"The Saint of Fort Washington","12":"High Noon","13":"Ring of the Nibelungs","14":"New Fist of Fury","16":"The Legend","17":"Midnight Heat","18":"The Faculty","19":"The Group","21":"A Dark Story","22":"Black Dog","23":"The Beast Within","27":"Jason and the Argonauts","29":"Island of Fire","30":"First Strike","31":"The Last of the Finest","32":"Behind Enemy Lines","34":"The Taking of Pelham One Two Three","35":"Disciples of Death","37":"The Next Three Days","38":"Deacons for Defense","39":"The Mean Season","41":"Life-Size","42":"Stranger on Horseback","45":"Naked Vengeance","46":"Special Forces","48":"Apocalypse Tomorrow","50":"Stockholm Bloodbath","51":"Nowhere","52":"Dragon Blade","53":"The Ballad of Davy Crockett","54":"Cop","55":"Nightmare at Noon","56":"Jessy and Nessy","58":"Vietnamese Horror Story","61":"Wagon Master","62":"Run Man Run","63":"Medusa's Child","69":"Us or Them","72":"The Man with the Silver Gun","74":"The Nest","75":"Deadly Pursuit","77":"The Hillside Strangler","78":"Blood","79":"Skinwalkers","81":"The Son of Jesse James","82":"The Coup de Grâce","86":"Bastard Sons","89":"The Triangle","90":"The Chairman","92":"Goldilocks and the Three Bears: Death and Porridge","98":"Forgive Me Father","99":"Hostile Waters","102":"Yogi's Great Escape","103":"Blue Ice","108":"Centurion","110":"Das Boot","111":"Moby Dick","112":"Jungle Emperor Leo","113":"Branded","116":"New Fist of Fury","118":"Cage","119":"Unstoppable","120":"Robotix: The Movie","122":"Cold Pursuit","123":"Blood Money","128":"Unbroken: Path to Redemption","130":"Forever My Girl","131":"Persecuted","135":"Michael Jackson: Searching for Neverland","136":"Siren","137":"Wish Upon a Unicorn","143":"Sniper","144":"Back to Back","145":"The Outlaw Josey Wales","146":"Pride and Glory","148":"Turbulent Skies","149":"Priceless","151":"Joseph","154":"Abraham","155":"Moses","156":"Samson and Delilah","157":"Jesus","158":"The Last Templar","160":"Faith Under Fire","161":"Troubled Waters","163":"San Antonio","166":"Bait","168":"Ordeal in the Arctic","169":"The Hurt Locker","170":"The Tempest","173":"Drumline","174":"Rzhev","176":"The Sicilian Clan","177":"Nick Fury: Agent of Shield","179":"Savior","181":"Operation Golden Phoenix","182":"Little Secrets","185":"Winning","186":"Shark Lake","189":"Hitler: The Rise of Evil","190":"Runaway Train","192":"ALF's Special Christmas","195":"No Way Out","196":"The Red Beret","197":"Hunt to Kill","204":"Joshua Tree","205":"Attila","207":"A Christmas Carol","208":"Phantom Force","211":"Nick of Time","213":"Mother Teresa & Me","215":"Horror in the High Desert 3: Firewatch","216":"Bonnie & Clyde: The Musical","217":"Brian Scolaro: I Don't Know Who I Am Either","220":"You Shall Not Sleep Tonight","223":"Nightmare Radio: The Night Stalker","226":"Eine Million Minuten","228":"Hunting Games","229":"Rusty Blade","231":"God of Pain","233":"The Devil Comes at Night","234":"The Funeral","236":"When Mom Becomes a Murderer","238":"Falling Together","239":"Lassie: A New Adventure","241":"The Duel","243":"Esme My Love","244":"Skinford: The Curse","246":"Sauvages","253":"Rare Objects","255":"Helen of Troy","256":"The Bodyguard","257":"Never on Sunday","260":"High School Musical: El Desafío","261":"High School Musical: El Desafío","262":"Les Misérables","265":"Alpha and Omega: Journey to Bear Kingdom","266":"Paradise Is Burning","268":"Cuando lloran los valientes","269":"A Gunfight","274":"Así luchan los valientes","275":"Blind Justice","276":"The Curse of Bridge Hollow","278":"She Came from the Woods","280":"Freaky Friday","281":"The Assassination Bureau","284":"Last Night at Terrace Lanes","285":"The Stranger","286":"The Lost Children","287":"Zuzubalândia: O Filme","288":"Play Dead","290":"The Order","293":"The Greatest Pain","298":"Midwives","303":"The Charisma Killers","304":"O C'mon All Ye Faithful","305":"The Front Room","306":"The Ghost Trap","309":"The Way My Way","312":"I Left My Heart in Colombia","313":"A Little Family Drama","316":"A Brooklyn Love Story","319":"Alone in Venice","320":"Look Into My Eyes","321":"Lantern's Lane","324":"L'Abbé Pierre: Une vie de combats","326":"The Dark and the Wicked","327":"The Beast Within","328":"The Flats","330":"Dating Horror Stories","332":"Ennio Doris: C'è anche domani","334":"The Collective","338":"Nobody Dumps My Daughter","339":"Bite","340":"The Blare Rabbit Project","341":"777 Charlie","344":"Don't Make a Sound","345":"Who's Cheating Who?","348":"War on Terror: KL Anarki","351":"Une pointe d'amour","354":"Chico Bento e a Goiabeira Maraviosa","358":"The Legend of Doc Mays","360":"Words of War","366":"In the Summers","368":"Dawn of the Great Steppe","370":"Beyond the Chamber of Terror","372":"Blue Devils","373":"Ambrogio: The First Vampire","378":"Negligence","379":"Nymphomaniac: Vol. I","380":"The Last Days","383":"Killer Kites","384":"The Curse of Medea","385":"Til Death Do Us Part","386":"Birdeater","388":"Sight: Extended","390":"Gunfight at Rio Bravo","392":"The Old Way","393":"Oluja","394":"The Inheritance","395":"Breakfast with Tessa","396":"Becho, o la extraordinaria aparición de la Cumparsita","398":"The Legend of Saint Joseph","400":"Strange Darling","404":"Tall Tale","406":"When the Screaming Starts","408":"A Silent Scream","414":"The Great Experiment","415":"The Night of the Iguana","416":"The Whooper Returns","426":"Street Corner Justice","430":"Raging Bull","432":"Sin él","433":"Island of Lost Girls","435":"The Jungle Book: Mowgli's Story","436":"She Fought Alone","437":"Mean Girls","439":"Spontaneous Combustion","440":"Shrek the Halls","442":"The Happy Prince"}
-import gzip,unicodedata
-def fold(t):return re.sub('[^a-z0-9]','',unicodedata.normalize('NFKD',t.lower()).encode('ascii','ignore').decode())
-names=collections.defaultdict(set)
-for i,m in enumerate(movies):
- for t in [m['title'],alt.get(str(i)),m.get('original')]:
-  if t:names[fold(t)].add(i)
-db={}
-hits=collections.defaultdict(dict)
-def find(k,t):
- for i in names.get(fold(t),()):
-  m=movies[i];y,d,title,kind=db[k];diff=abs(y-int(m['year'] or 0));gap=abs(d-m['duration'])
-  if diff>3 and i not in [430,437,180,196,442,1]:continue
-  if diff>3 and gap>10:continue
-  score=diff*4+(min(20,gap*.65) if d else 8)+(5 if kind=='tvSeries' else 0)
-  hits[i][k]=[score,k,title,t,y,d,kind]
-for line in gzip.open('/tmp/basics.gz'):
- if b'\ttvEpisode\t' in line[:38] and not any(x in line for x in [b'Katarinaberg',b'Vertrauen ist gut',b'Zur\xc3\xbcck ans Meer',b'Faithful']):continue
- a=line.decode().split('\t')
- if len(a)!=9 or a[4]!='0' or not a[5].isdigit():continue
- if a[1]=='short' and (not a[7].isdigit() or int(a[7])<25):continue
- db[a[0]]=(int(a[5]),int(a[7]) if a[7].isdigit() else 0,a[3],a[1])
- for t in set(a[2:4]):find(a[0],t)
-for line in gzip.open('/tmp/akas.gz'):
- a=line.split(b'\t',3)
- if len(a)<4:continue
- k=a[0].decode()
- if k in db:find(k,a[2].decode())
-res={i:sorted(v.values())[:3] for i,v in hits.items()}
-ids=sorted({row[1] for a in res.values() for row in a[:2]})
-def check(k):
- for url in ['https://images.metahub.space/poster/medium/'+k+'/img','https://v3-cinemeta.strem.io/meta/movie/'+k+'.json']:
-  try:
-   if url.endswith('json'):
-    url=json.loads(get(url,600000))['meta']['poster']
-    if not url.startswith(('https://image.tmdb.org/t/p/','https://m.media-amazon.com/images/')):continue
-   b=get(url,5000000)
-   im=Image.open(io.BytesIO(b));im.load()
-   if im.width>=240 and im.height>=350 and .48<im.width/im.height<.85:return [url,im.width,im.height]
-  except Exception:pass
-with concurrent.futures.ThreadPoolExecutor(6) as pool:out=dict(zip(ids,pool.map(check,ids)))
-json.dump([res,out],open('portadas.json','w'))
+ with urllib.request.urlopen(url,timeout=16) as r:return r.read(n)
+movies=[m for m in movies if m['id'] in ["editorial-ok-10032462301761","editorial-ok-10089547631284","editorial-ok-10107330562740","editorial-ok-10107331611316","editorial-ok-10129185573441","editorial-ok-10129236560449","editorial-ok-10185806580404","editorial-ok-10413521046196","editorial-ok-10455532636838","editorial-ok-10492814756532","editorial-ok-10563548351156","editorial-ok-10570104375873","editorial-ok-10686490282561","editorial-ok-11015248677556","editorial-ok-11229734308532","editorial-ok-12298518202945","editorial-ok-12306306763329","editorial-ok-12306323212865","editorial-ok-12306331011649","editorial-ok-13474042546868","editorial-ok-14513691232948","editorial-ok-14524563589812","editorial-ok-15222878833332","editorial-ok-15815209585332","editorial-ok-15911541738164","editorial-ok-15913082161844","editorial-ok-3103279024820","editorial-ok-3109644143284","editorial-ok-3124688390836","editorial-ok-3252328532660","editorial-ok-3845271915188","editorial-ok-4227627813556","editorial-ok-6889381759668","editorial-ok-7045490739892","editorial-ok-7372730403508","editorial-ok-7404220123713","editorial-ok-7445564688961","editorial-ok-7456183749185","editorial-ok-7613218163380","editorial-ok-7653179263553","editorial-ok-7676367538753","editorial-ok-7691224812097","editorial-ok-7777553222209","editorial-ok-7802931120705","editorial-ok-7803676920385","editorial-ok-8042767583924","editorial-ok-8054775941812","editorial-ok-8061802842804","editorial-ok-8061803760308","editorial-ok-8425974860353","editorial-ok-8808904002113","editorial-ok-8830322870849","editorial-ok-8964793043521","editorial-ok-9013810825793","editorial-ok-9044653115969","editorial-ok-9180687501889","editorial-ok-9186994489921","editorial-ok-9189776296513","editorial-ok-9218178288193","editorial-ok-9224179419713","editorial-ok-9237155875393","editorial-ok-9237156465217","editorial-ok-9246597188161","editorial-ok-9247295801921","editorial-ok-9250403650113","editorial-ok-9300153535041","editorial-ok-9372190640705","editorial-ok-9374492002881","editorial-ok-9396341574209","editorial-ok-9492222511681","editorial-ok-9567431166529"]]
+def look(m):
+ i=m['id'].split('editorial-ok-')[-1]
+ row={}
+ try:
+  if i.isdigit():
+   page=get('https://ok.ru/videoembed/'+i,1000000).decode(errors='replace')
+   if 'og:image' not in page:
+    page=get('https://ok.ru/video/'+i,950000).decode(errors='replace')
+   for tag in re.findall('<meta [^>]+>',page):
+    name=re.search(r'(?:property|name)="(?:og:)?(title|description|image)"',tag)
+    content=re.search(r'content="([^"]+)"',tag)
+    if name and content:row[name[1]]=html.unescape(content[1])[:500]
+   url=row.pop('image','')
+   if not re.match(r'https://[a-zA-Z0-9.-]+\.(?:mycdn\.me|okcdn\.ru|cdn-vk\.ru)/',url):return row
+  else:
+   url='https://i.ytimg.com/vi/'+m['id'][13:]+'/hqdefault.jpg'
+  b=get(url,4000000)
+  im=Image.open(io.BytesIO(b));im.load()
+  if im.width<300 or im.height<160:return row
+  row['dim']=im.size
+  row['hash']=hashlib.sha256(b).hexdigest()
+  row['preview']=base64.b64encode(b).decode()
+ except Exception as e:row['error']=type(e).__name__
+ return row
+with concurrent.futures.ThreadPoolExecutor(5) as pool:
+ out=dict(zip((m['id'] for m in movies),pool.map(look,movies)))
+print(len(out),sum('preview' in x for x in out.values()))
+json.dump(out,open('portadas.json','w'))
