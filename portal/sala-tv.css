@@ -199,13 +199,27 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 #covers.catalogTopics .catalogTile{height:18.4vh;border-radius:1vw;position:relative;padding:0;color:white;background:#19273b url('/sala-categorias.webp') no-repeat;background-size:400% 300%;box-shadow:inset 0 0 0 1px #ffffff20}
 #covers.catalogTopics .catalogTile:focus{box-shadow:0 0 0 .26vw #edcf92}
 #covers.catalogTopics span{position:absolute;inset:0;display:flex;align-items:flex-end;margin:0;padding:.85vw;font-weight:bold;font-size:1.46vw;text-shadow:0 2px 4px #000;background:linear-gradient(transparent 25%,#080e1966 55%,#080e19fa)}
-#episodesTV{width:54vw;padding:2vw 3vw;color:#fff;background:#10232cf7;border:1px solid #ffffff40;border-radius:1.6vw;text-align:center}
-#episodesTV::backdrop{background:#040c14ac}
-#episodesTV h2{font:700 2.3vw Georgia;margin:0 0 1vh;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#episodesTV div{display:flex;align-items:center;justify-content:space-between;font-size:1.7vw}
-#episodesTV button:disabled{opacity:.25}
-#episodesTV p{font-size:1.25vw;color:#efd1a2;margin:1vh 0 2vh}
-#episodesTV section{max-height:48vh;overflow:auto;scrollbar-width:none;padding:.6vw}
-#episodesTV section::-webkit-scrollbar{display:none}
-#episodesTV section button{display:block;width:100%;font-size:1.55vw;text-align:left;margin:.5vh 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#episodesTV section button:focus{background:#edcf92;color:#09161c}
+.choosingEpisodes #wall,.choosingEpisodes #bar{display:none}
+#episodesTV{position:absolute;inset:54vh 6vw 0 11vw}
+#episodesTV .episodeBar,#episodesTV .seasonBar,#episodesTV p{display:flex;align-items:center}
+#episodesTV .episodeBar{height:5vh;gap:1.65vw}
+#episodesTV [role=status]{margin-left:auto;color:#c1ccdb;font-size:1.32vw}
+#episodesTV .seasonBar{border:1px solid #ffffff42;border-radius:3vw;background:#1c273ad9;padding:0 .4vw}
+#episodesTV strong{font:bold 1.27vw Arial;color:#f3dcab;padding:.51vw .9vw}
+#episodesTV .seasonBar button{background:none;font-size:1.65vw;padding:.22vw .6vw}
+#episodesTV button:disabled{opacity:.38}
+#episodesTV section{position:absolute;top:8vh;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2vw}
+#episodesTV section button{position:relative;padding:0;min-width:0;background:none;box-shadow:none;text-align:left;color:white;font-size:1.36vw}
+.episodeStill{display:block;position:relative;aspect-ratio:16/9;border-radius:.75vw;overflow:hidden;background:#162436 url('/actor-placeholder.webp') center/contain no-repeat;box-shadow:0 0 0 1px #ffffff30}
+.episodeStill img{width:100%;height:100%;object-fit:cover}
+.episodeLabel{display:block;margin-top:1.07vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#episodesTV section button:focus .episodeStill{box-shadow:0 0 0 .21vw #edcf92,0 .55vw 1vw #0007;transform:scale(1.04)}
+#episodesTV section button:focus .episodeLabel{color:#edcf92}
+#episodesTV section button:focus .episodeStill:after,.resumeEpisode .episodeStill:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:3vw;height:3vw;display:grid;place-items:center;border-radius:50%;background:#101620ba url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6 2L22 12L6 22Z'/%3E%3C/svg%3E") center/52% no-repeat;border:1px solid #ffffffaf;color:white}
+#episodesTV section .resumeEpisode:not(:focus) .episodeStill:after{left:14%;top:78%;width:1.85vw;height:1.85vw;font-size:.85vw}
+#episodesTV i{position:absolute;top:8.05vw;left:.7vw;right:.7vw;height:.25vw;background:#ffffff50;border-radius:.5vw}
+#episodesTV i:after{content:'';display:block;background:#efc886;width:var(--played);height:100%}
+#episodesTV p{position:absolute;top:36vh;color:#c2ccdc;font-size:1.2vw}
+#episodesTV p b{border:1px solid #566278;border-radius:.35vw;padding:.15vw .46vw;font-size:1.05vw;color:#f7faf9;margin-right:.42vw}
+#episodesTV p b:not(:first-child){margin-left:2.3vw}
+@media(prefers-reduced-motion:no-preference){.episodeStill{transition:transform .14s}}

@@ -15,19 +15,23 @@ const fs=require('node:fs');
   let grouped=false;
   const single={slug:'single',title:'Single',provider:'okru',count:3,directEpisodes:true,
    episodes:[{season:1,title:'Uno'},{season:1,title:'Dos'},{season:2,title:'Tres'}]};
+  const playlist={slug:'long',title:'Serie de prueba',count:117,playlist:'list',episodes:Array.from({length:117},()=>({minutes:40}))};
+  let long=false;
   const root=path.join(__dirname,'../portal');
   let release;
   const delayed=new Promise(r=>release=r);
   await p.addInitScript(()=>sessionStorage.setItem('cm-tv-intro-seen','1'));
   await p.route('**/*',async r=>{
    const url=new URL(r.request().url()),file=url.pathname.slice(1);
+   if(file==='episode-thumbs/long.json')return r.fulfill({json:{playlist:'list',ids:Array(117).fill('abcdefghijk')}});
+   if(file==='scene.svg'||url.hostname==='i.ytimg.com')return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#284158"/></svg>'});
    if(file==='api/accounts')return r.fulfill({json:{ok:true,user:{username:'demo'}}});
-   if(file==='api/series-index')return r.fulfill({json:{series:grouped?[single]:series}});
+   if(file==='api/series-index')return r.fulfill({json:{series:long?[playlist]:grouped?[single]:series}});
    if(file==='api/sala'){
     const k=url.searchParams.get('seccion');
     if(k==='series')await delayed;
-    return r.fulfill({json:k==='series'?(grouped?[single]:series.slice(0,2)).map(s=>({id:s.slug,title:s.title,genre:'Drama'})):
-     Array.from({length:10},(_,i)=>({id:k+i,title:k+' '+i,genre:'Drama',poster:'/demo.png'}))})
+    return r.fulfill({json:k==='series'?(long?[playlist]:grouped?[single]:series.slice(0,2)).map(s=>({id:s.slug,title:s.title,genre:'Drama',wide:'/scene.svg'})):
+     Array.from({length:10},(_,i)=>({id:k+i,title:k+' '+i,genre:'Drama',wide:'/scene.svg',poster:'/demo.png'}))})
    }
    if(/^serie(\.html)?$/.test(file))return r.fulfill({contentType:'text/html',body:'<button id="playSeries" onclick="window.chosen=0">Play</button><div id="episodeGrid">'+[1,2,3].map(n=>'<button class="episode-card" onclick="window.chosen='+n+'">E</button>').join('')+'</div>'});
    if(/^[a-z-]+\.(css|html|js)$/.test(file)&&fs.existsSync(path.join(root,file)))return r.fulfill({path:path.join(root,file)});
@@ -82,6 +86,31 @@ const fs=require('node:fs');
   await key('ok');
   await p.waitForURL('**/serie.html?*');
   assert.equal(new URL(p.url()).searchParams.get('episodio'),'3');
+  long=true;
+  await p.evaluate(()=>localStorage.setItem('cm-progress-v1:demo',JSON.stringify([
+   {key:'series:long',episode:2,time:0},{key:'series:long:episode:2',time:1200}
+  ])));
+  await p.goto('https://cinemateca.pages.dev/sala-tv.html');
+  await p.waitForSelector('#wall button');
+  await open();
+  await p.waitForSelector('#wall button:focus');
+  await key('ok','ok');
+  const selected=p.locator('#episodesTV section button:focus');
+  await p.waitForSelector('#episodesTV section button:focus img[src*="ytimg"]');
+  assert.equal(await selected.textContent(),'Episodio 3');
+  assert.equal(await selected.locator('i').evaluate(el=>el.style.getPropertyValue('--played')),'50%');
+  assert.equal(await p.locator('#episodesTV section button').count(),5);
+  assert(await p.locator('#name').isVisible());
+  assert(await p.locator('#wall').isHidden());
+  assert.equal(await p.locator('dialog[open]').count(),0);
+  await key(...Array(118).fill('down'));
+  assert.equal(await selected.textContent(),'Episodio 117');
+  assert.equal(await p.locator('#episodesTV section button').count(),5);
+  await key(...Array(118).fill('up'));
+  assert.equal(await selected.textContent(),'Episodio 1');
+  await key(...Array(8).fill('down'),'ok');
+  await p.waitForURL('**/serie.html?*');
+  assert.equal(new URL(p.url()).searchParams.get('episodio'),'9');
   assert.deepEqual(errors,[]);
   console.log('PASS slow feed, cancel, seasons, episodes, playback selection and return');
  }finally{await browser.close()}
