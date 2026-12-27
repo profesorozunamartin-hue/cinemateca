@@ -196,3 +196,28 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+// Radio loads only on demand. Keep the bottom navigation and its slot count intact.
+;(()=>{
+ const nav=document.querySelector('.masthead .header-menu');
+ if(!nav||nav.querySelector('.cm-radios'))return;
+ const link=document.createElement('a');
+ link.className='cm-radios';link.href='#radios';link.textContent='Radios';
+ link.setAttribute('aria-label','Radios del Mundo');
+ link.setAttribute('aria-haspopup','dialog');
+ link.style.cssText='display:inline-flex!important;align-items:center;min-height:36px';
+ const live=nav.querySelector('.cm-tv-link');
+ if(live)live.after(link);else nav.append(link);
+ link.addEventListener('click',async e=>{
+  e.preventDefault();e.stopPropagation();
+  if(link.hasAttribute('aria-busy'))return;
+  link.setAttribute('aria-busy','true');
+  try{
+   const {openRadio}=await import('/radios.js');
+   let profile='';
+   try{profile=localStorage.getItem('cm-progress-profile-v1')||''}catch{}
+   openRadio({profile,returnTo:link});
+  }catch{link.textContent='Reintentar radios'}
+  finally{link.removeAttribute('aria-busy')}
+ });
+})();
