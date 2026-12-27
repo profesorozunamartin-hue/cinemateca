@@ -169,7 +169,7 @@ export function merge(rows, hls) {
   }
   return [...names.values()];
 }
-export async function directory({ mode, value, signal, offset = 0, hls = false, onFirst }) {
+export async function directory({ mode, value, signal, offset = 0, hls = false, onFirst, enrich }) {
   const code = mode === 'world' ? value : ['ar', 'chaco'].includes(mode) ? 'AR' : '';
   const params = new URLSearchParams({
     hidebroken: 'true',
@@ -200,6 +200,7 @@ export async function directory({ mode, value, signal, offset = 0, hls = false, 
             name: x.name,
             tags: x.tags,
             logo: x.favicon,
+            ...(enrich ? { homepage: x.homepage } : {}),
             hls: Number(x.hls) === 1,
           })),
       })),
@@ -248,7 +249,7 @@ export async function directory({ mode, value, signal, offset = 0, hls = false, 
       const initial = merge(rows, hls).slice(0, 48);
       if (!initial.length) return;
       shown = true;
-      onFirst(initial);
+      onFirst(enrich ? enrich(initial, rows) : initial);
     }).catch(() => {});
   }
   const results = await Promise.allSettled(tasks);
@@ -256,11 +257,10 @@ export async function directory({ mode, value, signal, offset = 0, hls = false, 
   if (!offset && mode === 'chaco' && good.length < tasks.length) good.push({ rows: chacoBackup });
   if (!good.length || (!good.some((x) => x.rows.length) && results[0].status === 'rejected'))
     throw Error('offline');
+  const sources = good.flatMap((x) => x.rows);
+  const stations = merge(sources, hls);
   return {
-    rows: merge(
-      good.flatMap((x) => x.rows),
-      hls,
-    ),
+    rows: enrich ? enrich(stations, sources) : stations,
     more: good.some((x) => x.more),
     partial:
       results.some((x) => x.status === 'rejected' && mode === 'chaco') || results[0].status === 'rejected',

@@ -80,6 +80,9 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
     more = $('#more'),
     status = $('#status'),
     keys = $('#keys');
+  const artwork = tv ? null : import('./radio-logos.js')
+    .then(({ webLogos, enrich }) => ({ ...webLogos(grid), enrich })).catch(() => null);
+  let logos;
   const favKey = 'cm-radios:v1:' + encodeURIComponent(profile || 'guest');
   let saved = [];
   try {
@@ -249,7 +252,8 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
       tune.className = 'tune';
       tune.station = x;
       const art = el('span', '♪', 'art');
-      if (secure(x.logo)) {
+      if (logos) logos.attach(art, x);
+      else if (secure(x.logo)) {
         const img = el('img');
         img.alt = '';
         img.loading = 'lazy';
@@ -326,6 +330,7 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
     mode = next;
     value = arg;
     if (!append) {
+      logos?.reset();
       grid.replaceChildren();
       rows = [];
       offset = 0;
@@ -362,6 +367,10 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
         for (const [code, title] of entries) button(title, () => load(next, code), grid);
         status.textContent = '';
       } else {
+        if (artwork && !logos) logos = await Promise.race([
+          artwork, new Promise(resolve => setTimeout(resolve, 1800, null)),
+        ]);
+        if (signal.aborted) return;
         const onFirst = (initial) => {
           if (signal.aborted || append) return;
           rows.push(...initial);
@@ -374,13 +383,24 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
         const result =
           next === 'fav'
             ? { rows: saved }
-            : await directory({ mode: next, value: arg, offset, signal, hls, onFirst });
+            : await directory({ mode: next, value: arg, offset, signal, hls, onFirst, enrich: logos?.enrich });
         if (signal.aborted) return;
         // Preserve focus and active audio when a later directory adds alternatives.
         if (!append && rows.length) {
           const incoming = new Map(result.rows.map(x => [x.id, x]));
+          const cards = logos && new Map([...grid.querySelectorAll('.tune')].map(b => [b.station, b.querySelector('.art')]));
+          const streams = new Map();
+          if (logos) for (const row of result.rows) {
+            for (const url of [row.url, ...row.alternates]) streams.set(url, row);
+          }
           for (const x of rows) {
             const match = incoming.get(x.id);
+            const image = logos && (match || streams.get(x.url));
+            if (image?.icons && cards.has(x)) {
+              x.icons = [...new Set([...image.icons, ...(x.icons || [])])];
+              x.logo = x.icons[0] || '';
+              logos.attach(cards.get(x), x);
+            }
             if (match) x.alternates = [...new Set([...x.alternates, match.url, ...match.alternates])].filter(url => url !== x.url);
           }
         }
@@ -453,6 +473,7 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
   function close() {
     if (closed) return;
     closed = true;
+    logos?.reset();
     request?.abort();
     stop();
     current = null;
