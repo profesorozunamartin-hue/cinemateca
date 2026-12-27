@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-27T10:05:07.332Z",
+  "checkedAt": "2026-12-27T16:56:58.190Z",
   "channels": {
     "c5n": {
-      "checkedAt": "2026-12-27T10:04:44.780Z",
+      "checkedAt": "2026-12-27T16:56:30.760Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -11,7 +11,7 @@
       }
     },
     "tn": {
-      "checkedAt": "2026-12-27T10:04:44.633Z",
+      "checkedAt": "2026-12-27T16:56:30.735Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -20,7 +20,7 @@
       }
     },
     "a24": {
-      "checkedAt": "2026-12-27T10:04:44.707Z",
+      "checkedAt": "2026-12-27T16:56:30.412Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -29,7 +29,7 @@
       }
     },
     "lnmas": {
-      "checkedAt": "2026-12-27T10:04:44.656Z",
+      "checkedAt": "2026-12-27T16:56:30.861Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -38,7 +38,7 @@
       }
     },
     "cronica": {
-      "checkedAt": "2026-12-27T10:04:44.739Z",
+      "checkedAt": "2026-12-27T16:56:30.890Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -48,15 +48,15 @@
     },
     "canal26": {
       "status": "ended",
-      "checkedAt": "2026-12-27T10:04:47.316Z",
+      "checkedAt": "2026-12-27T16:56:33.218Z",
       "visibility": {
         "hidden": true,
         "reason": "ended",
-        "confirmedAt": "2026-12-27T10:04:47.316Z"
+        "confirmedAt": "2026-12-27T16:56:33.218Z"
       }
     },
     "argentina12": {
-      "checkedAt": "2026-12-27T10:04:46.361Z",
+      "checkedAt": "2026-12-27T16:56:32.246Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -66,15 +66,15 @@
     },
     "tvpublica": {
       "status": "ended",
-      "checkedAt": "2026-12-27T10:04:47.477Z",
+      "checkedAt": "2026-12-27T16:56:33.593Z",
       "visibility": {
         "hidden": true,
         "reason": "ended",
-        "confirmedAt": "2026-12-27T10:04:47.477Z"
+        "confirmedAt": "2026-12-27T16:56:33.593Z"
       }
     },
     "elnueve": {
-      "checkedAt": "2026-12-27T10:04:46.462Z",
+      "checkedAt": "2026-12-27T16:56:32.672Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -83,7 +83,7 @@
       }
     },
     "diputados": {
-      "checkedAt": "2026-12-27T10:04:46.438Z",
+      "checkedAt": "2026-12-27T16:56:32.937Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -92,7 +92,7 @@
       }
     },
     "luzu": {
-      "checkedAt": "2026-12-27T10:04:47.547Z",
+      "checkedAt": "2026-12-27T16:56:33.527Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -101,7 +101,7 @@
       }
     },
     "dw": {
-      "checkedAt": "2026-12-27T10:04:47.890Z",
+      "checkedAt": "2026-12-27T16:56:33.971Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -110,7 +110,7 @@
       }
     },
     "france24": {
-      "checkedAt": "2026-12-27T10:04:47.948Z",
+      "checkedAt": "2026-12-27T16:56:34.458Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -120,7 +120,7 @@
     },
     "nmas": {
       "status": "live_metadata",
-      "checkedAt": "2026-12-27T10:04:49.543Z",
+      "checkedAt": "2026-12-27T16:56:36.350Z",
       "video": "p2AzyIEuFak",
       "channelId": "UCUsm-fannqOY02PNN67C0KA",
       "visibility": {
@@ -131,7 +131,7 @@
     },
     "ntn24": {
       "status": "live_metadata",
-      "checkedAt": "2026-12-27T10:04:49.631Z",
+      "checkedAt": "2026-12-27T16:56:36.612Z",
       "video": "jwPDuxta-p0",
       "channelId": "UCEJs1fTF3KszRJGxJY14VrA",
       "visibility": {
@@ -141,7 +141,7 @@
       }
     },
     "rcn": {
-      "checkedAt": "2026-12-27T10:04:48.646Z",
+      "checkedAt": "2026-12-27T16:56:34.788Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -150,7 +150,7 @@
       }
     },
     "chv": {
-      "checkedAt": "2026-12-27T10:04:49.993Z",
+      "checkedAt": "2026-12-27T16:56:36.166Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -159,7 +159,7 @@
       }
     },
     "univision": {
-      "checkedAt": "2026-12-27T10:04:50.107Z",
+      "checkedAt": "2026-12-27T16:56:37.071Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -168,7 +168,7 @@
       }
     },
     "telefuturo": {
-      "checkedAt": "2026-12-27T10:04:49.746Z",
+      "checkedAt": "2026-12-27T16:56:36.675Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -177,7 +177,7 @@
       }
     },
     "euronews": {
-      "checkedAt": "2026-12-27T10:04:50.193Z",
+      "checkedAt": "2026-12-27T16:56:37.277Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -187,8 +187,8 @@
     },
     "peppa": {
       "status": "live_metadata",
-      "checkedAt": "2026-12-27T10:04:51.816Z",
-      "video": "I53v1aS3TL8",
+      "checkedAt": "2026-12-27T16:56:39.400Z",
+      "video": "ocB3dv_0OJc",
       "channelId": "UCrreHSUa5rnuCVDeO8dX4eA",
       "visibility": {
         "hidden": false,
@@ -198,8 +198,8 @@
     },
     "pocoyo": {
       "status": "live_metadata",
-      "checkedAt": "2026-12-27T10:04:52.509Z",
-      "video": "l7Z5UJ27M4o",
+      "checkedAt": "2026-12-27T16:56:39.715Z",
+      "video": "Dy8cEd7gdP8",
       "channelId": "UCnB5W_ZJgiDFnklejRGADxw",
       "visibility": {
         "hidden": false,
@@ -209,7 +209,7 @@
     },
     "bluey": {
       "status": "live_metadata",
-      "checkedAt": "2026-12-27T10:04:53.044Z",
+      "checkedAt": "2026-12-27T16:56:39.529Z",
       "video": "a0I5Ug69HIE",
       "channelId": "UCYvpkMpzo1S_rmcj2Axmbig",
       "visibility": {
@@ -219,7 +219,7 @@
       }
     },
     "hiox-telefe": {
-      "checkedAt": "2026-12-27T10:04:51.885Z",
+      "checkedAt": "2026-12-27T16:56:39.396Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -229,16 +229,16 @@
     },
     "hiox-eltrece": {
       "status": "upcoming",
-      "checkedAt": "2026-12-27T10:04:53.724Z",
+      "checkedAt": "2026-12-27T16:56:41.304Z",
       "nextAt": "2026-12-28T16:00:00.000Z",
       "visibility": {
         "hidden": true,
         "reason": "upcoming",
-        "confirmedAt": "2026-12-27T10:04:53.724Z"
+        "confirmedAt": "2026-12-27T16:56:41.304Z"
       }
     },
     "hiox-america": {
-      "checkedAt": "2026-12-27T10:04:52.370Z",
+      "checkedAt": "2026-12-27T16:56:40.004Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -247,7 +247,7 @@
       }
     },
     "hiox-ciudad": {
-      "checkedAt": "2026-12-27T10:04:52.807Z",
+      "checkedAt": "2026-12-27T16:56:40.075Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -256,16 +256,16 @@
       }
     },
     "hiox-net": {
-      "checkedAt": "2026-12-27T10:04:53.081Z",
+      "checkedAt": "2026-12-27T16:56:40.377Z",
       "status": "offline",
       "visibility": {
         "hidden": true,
         "reason": "offline",
-        "confirmedAt": "2026-12-27T10:04:53.081Z"
+        "confirmedAt": "2026-12-27T16:56:40.377Z"
       }
     },
     "hiox-eldoce": {
-      "checkedAt": "2026-12-27T10:04:53.555Z",
+      "checkedAt": "2026-12-27T16:56:40.685Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -274,7 +274,7 @@
       }
     },
     "hiox-canal10": {
-      "checkedAt": "2026-12-27T10:04:54.317Z",
+      "checkedAt": "2026-12-27T16:56:41.859Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -283,7 +283,7 @@
       }
     },
     "hiox-siete-mendoza": {
-      "checkedAt": "2026-12-27T10:04:54.458Z",
+      "checkedAt": "2026-12-27T16:56:42.435Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -292,7 +292,7 @@
       }
     },
     "hiox-eltres-rosario": {
-      "checkedAt": "2026-12-27T10:04:54.411Z",
+      "checkedAt": "2026-12-27T16:56:42.129Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -301,7 +301,7 @@
       }
     },
     "hiox-senado": {
-      "checkedAt": "2026-12-27T10:04:54.763Z",
+      "checkedAt": "2026-12-27T16:56:42.420Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -310,7 +310,7 @@
       }
     },
     "hiox-infobae": {
-      "checkedAt": "2026-12-27T10:04:55.159Z",
+      "checkedAt": "2026-12-27T16:56:42.726Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -319,7 +319,7 @@
       }
     },
     "hiox-canale": {
-      "checkedAt": "2026-12-27T10:04:55.647Z",
+      "checkedAt": "2026-12-27T16:56:43.553Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -328,7 +328,7 @@
       }
     },
     "hiox-mitre": {
-      "checkedAt": "2026-12-27T10:04:55.831Z",
+      "checkedAt": "2026-12-27T16:56:43.893Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -337,7 +337,7 @@
       }
     },
     "hiox-destape": {
-      "checkedAt": "2026-12-27T10:04:55.939Z",
+      "checkedAt": "2026-12-27T16:56:43.743Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -346,7 +346,7 @@
       }
     },
     "hiox-neura": {
-      "checkedAt": "2026-12-27T10:04:56.012Z",
+      "checkedAt": "2026-12-27T16:56:43.905Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -355,7 +355,7 @@
       }
     },
     "hiox-carajo": {
-      "checkedAt": "2026-12-27T10:04:56.310Z",
+      "checkedAt": "2026-12-27T16:56:44.551Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -364,7 +364,7 @@
       }
     },
     "hiox-olga": {
-      "checkedAt": "2026-12-27T10:04:56.654Z",
+      "checkedAt": "2026-12-27T16:56:44.710Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -373,7 +373,7 @@
       }
     },
     "hiox-blender": {
-      "checkedAt": "2026-12-27T10:04:56.753Z",
+      "checkedAt": "2026-12-27T16:56:44.968Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -382,7 +382,7 @@
       }
     },
     "hiox-gelatina": {
-      "checkedAt": "2026-12-27T10:04:57.081Z",
+      "checkedAt": "2026-12-27T16:56:45.552Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -391,7 +391,7 @@
       }
     },
     "hiox-vorterix": {
-      "checkedAt": "2026-12-27T10:04:57.341Z",
+      "checkedAt": "2026-12-27T16:56:45.617Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -401,16 +401,16 @@
     },
     "hiox-urbana": {
       "status": "upcoming",
-      "checkedAt": "2026-12-27T10:04:59.442Z",
+      "checkedAt": "2026-12-27T16:56:47.793Z",
       "nextAt": "2026-12-28T08:55:00.000Z",
       "visibility": {
         "hidden": true,
         "reason": "upcoming",
-        "confirmedAt": "2026-12-27T10:04:59.442Z"
+        "confirmedAt": "2026-12-27T16:56:47.793Z"
       }
     },
     "hiox-futurock": {
-      "checkedAt": "2026-12-27T10:04:57.405Z",
+      "checkedAt": "2026-12-27T16:56:45.786Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -419,7 +419,7 @@
       }
     },
     "hiox-bondi": {
-      "checkedAt": "2026-12-27T10:04:57.553Z",
+      "checkedAt": "2026-12-27T16:56:46.192Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -428,9 +428,8 @@
       }
     },
     "hiox-la100": {
-      "status": "upcoming",
-      "checkedAt": "2026-12-27T10:04:59.639Z",
-      "nextAt": "2026-12-27T13:00:00.000Z",
+      "checkedAt": "2026-12-27T16:56:46.996Z",
+      "status": "unknown",
       "visibility": {
         "hidden": true,
         "reason": "upcoming",
@@ -438,8 +437,8 @@
       }
     },
     "hiox-convos": {
-      "checkedAt": "2026-12-27T10:04:58.430Z",
-      "status": "offline",
+      "checkedAt": "2026-12-27T16:56:47.233Z",
+      "status": "unknown",
       "visibility": {
         "hidden": true,
         "reason": "offline",
@@ -447,7 +446,7 @@
       }
     },
     "hiox-somos": {
-      "checkedAt": "2026-12-27T10:04:58.599Z",
+      "checkedAt": "2026-12-27T16:56:47.696Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -456,9 +455,8 @@
       }
     },
     "hiox-radio-nacional": {
-      "status": "upcoming",
-      "checkedAt": "2026-12-27T10:05:00.155Z",
-      "nextAt": "2026-12-27T15:00:00.000Z",
+      "checkedAt": "2026-12-27T16:56:47.749Z",
+      "status": "unknown",
       "visibility": {
         "hidden": true,
         "reason": "upcoming",
@@ -466,7 +464,7 @@
       }
     },
     "hiox-deportv": {
-      "checkedAt": "2026-12-27T10:04:59.603Z",
+      "checkedAt": "2026-12-27T16:56:48.073Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -475,16 +473,16 @@
       }
     },
     "hiox-hector-perez-picaro": {
-      "checkedAt": "2026-12-27T10:05:00.356Z",
+      "checkedAt": "2026-12-27T16:56:49.235Z",
       "status": "offline",
       "visibility": {
         "hidden": true,
         "reason": "offline",
-        "confirmedAt": "2026-12-27T10:05:00.356Z"
+        "confirmedAt": "2026-12-27T16:56:49.235Z"
       }
     },
     "hiox-telemetrico": {
-      "checkedAt": "2026-12-27T10:05:00.133Z",
+      "checkedAt": "2026-12-27T16:56:49.178Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -493,7 +491,7 @@
       }
     },
     "hiox-t13": {
-      "checkedAt": "2026-12-27T10:05:00.501Z",
+      "checkedAt": "2026-12-27T16:56:49.532Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -502,7 +500,7 @@
       }
     },
     "hiox-24-horas-tvn": {
-      "checkedAt": "2026-12-27T10:05:00.830Z",
+      "checkedAt": "2026-12-27T16:56:50.230Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -511,7 +509,7 @@
       }
     },
     "hiox-meganoticias": {
-      "checkedAt": "2026-12-27T10:05:00.870Z",
+      "checkedAt": "2026-12-27T16:56:50.347Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -520,7 +518,7 @@
       }
     },
     "hiox-milenio": {
-      "checkedAt": "2026-12-27T10:05:01.229Z",
+      "checkedAt": "2026-12-27T16:56:50.649Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -529,7 +527,7 @@
       }
     },
     "hiox-telediario": {
-      "checkedAt": "2026-12-27T10:05:02.455Z",
+      "checkedAt": "2026-12-27T16:56:51.559Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -538,16 +536,16 @@
       }
     },
     "hiox-imagen-noticias": {
-      "checkedAt": "2026-12-27T10:05:02.403Z",
+      "checkedAt": "2026-12-27T16:56:51.986Z",
       "status": "offline",
       "visibility": {
         "hidden": true,
         "reason": "offline",
-        "confirmedAt": "2026-12-27T10:05:02.403Z"
+        "confirmedAt": "2026-12-27T16:56:51.986Z"
       }
     },
     "hiox-tvperu-noticias": {
-      "checkedAt": "2026-12-27T10:05:02.626Z",
+      "checkedAt": "2026-12-27T16:56:52.874Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -556,7 +554,7 @@
       }
     },
     "hiox-abc-tv-paraguay": {
-      "checkedAt": "2026-12-27T10:05:02.614Z",
+      "checkedAt": "2026-12-27T16:56:52.565Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -565,7 +563,7 @@
       }
     },
     "hiox-teleamazonas": {
-      "checkedAt": "2026-12-27T10:05:03.027Z",
+      "checkedAt": "2026-12-27T16:56:53.182Z",
       "status": "unknown",
       "visibility": {
         "hidden": true,
@@ -574,7 +572,7 @@
       }
     },
     "hiox-vpitv": {
-      "checkedAt": "2026-12-27T10:05:03.607Z",
+      "checkedAt": "2026-12-27T16:56:53.754Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -583,7 +581,7 @@
       }
     },
     "hiox-rtve-24h": {
-      "checkedAt": "2026-12-27T10:05:03.671Z",
+      "checkedAt": "2026-12-27T16:56:53.980Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -592,7 +590,7 @@
       }
     },
     "hiox-al-jazeera": {
-      "checkedAt": "2026-12-27T10:05:04.077Z",
+      "checkedAt": "2026-12-27T16:56:54.154Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -601,7 +599,7 @@
       }
     },
     "hiox-dw-news": {
-      "checkedAt": "2026-12-27T10:05:04.438Z",
+      "checkedAt": "2026-12-27T16:56:54.450Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -610,7 +608,7 @@
       }
     },
     "hiox-nhk-world": {
-      "checkedAt": "2026-12-27T10:05:04.518Z",
+      "checkedAt": "2026-12-27T16:56:55.350Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -619,7 +617,7 @@
       }
     },
     "hiox-abc-news-australia": {
-      "checkedAt": "2026-12-27T10:05:05.621Z",
+      "checkedAt": "2026-12-27T16:56:56.259Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -628,7 +626,7 @@
       }
     },
     "danilo-gloriana-montero": {
-      "checkedAt": "2026-12-27T10:05:05.733Z",
+      "checkedAt": "2026-12-27T16:56:56.209Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -637,7 +635,7 @@
       }
     },
     "caso-cerrado": {
-      "checkedAt": "2026-12-27T10:05:06.254Z",
+      "checkedAt": "2026-12-27T16:56:56.402Z",
       "status": "unknown",
       "visibility": {
         "hidden": false,
@@ -647,7 +645,7 @@
     },
     "iron-man-anime": {
       "status": "unknown",
-      "checkedAt": "2026-12-27T10:05:05.801Z",
+      "checkedAt": "2026-12-27T16:56:55.913Z",
       "visibility": {
         "hidden": false,
         "reason": "unconfirmed",
@@ -656,7 +654,7 @@
     },
     "batman-serie-animada": {
       "status": "unknown",
-      "checkedAt": "2026-12-27T10:05:05.801Z",
+      "checkedAt": "2026-12-27T16:56:55.913Z",
       "visibility": {
         "hidden": false,
         "reason": "unconfirmed",
