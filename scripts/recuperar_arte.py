@@ -1,19 +1,34 @@
-import json,subprocess,gzip,re,unicodedata,io,urllib.request,concurrent.futures,collections,time,base64,zlib
+import json,subprocess,urllib.request,concurrent.futures,html,re,io,time,base64,collections,hashlib
 from PIL import Image
-from rapidfuzz import fuzz
-ids=["tt3364946","tt0110123","tt0071110","tt0094894","tt0101371","tt0104740","tt0048056","tt1023347","tt0068935","tt0120587","tt0057251","tt0096754","tt0084266","tt0118897","tt1119146","tt33040285","tt32453902","tt5911600","tt0075201","tt0110913","tt0112040","tt0097670","tt0134154","tt0114745","tt0066767","tt0051011","tt0062472","tt0062645","tt0090342","tt0095403","tt0105399","tt0065991","tt0113326","tt0087777","tt0061576","tt0088763","tt0113855","tt0471041","tt0033717","tt0351887","tt0043469","tt0158221","tt0899128","tt1554092","tt0095334","tt0100994","tt21377766","tt3138122","tt1270114","tt0079844","tt3565836","tt0062479","tt10725448","tt22528200","tt13857556","tt26658360","tt0120461","tt5351576","tt21158218","tt0162625","tt0085233","tt14317880","tt27898910","tt0044419","tt0061636","tt14852614","tt20859464","tt27811096","tt0077327","tt0063275","tt0419706","tt4102722","tt0060296","tt0069962","tt8128866","tt15301000","tt3212232","tt23649514","tt2145703","tt0060336","tt0113542","tt5034474","tt0066809","tt0045197","tt0383534","tt31112509","tt11001074","tt23553640","tt0073036","tt13652286","tt0281634","tt28661069","tt13652142","tt0763840","tt0101531","tt23149674","tt13289492","tt21154574","tt20563892","tt0082353","tt0120744","tt0107985","tt0058336","tt32421438","tt0069792","tt0069834","tt0342033","tt0060491","tt0065820","tt0435696","tt0817910","tt0810895","tt0098439","tt3469592","tt0163494","tt25147850","tt32333324","tt1583421","tt0115701","tt4959750","tt0114563","tt0119501","tt39850240","tt0124743","tt0193524","tt0227562","tt5804314","tt0377992","tt5493516","tt5846744","tt8109800","tt3609402","tt3877296","tt5910814","tt1187046","tt1493842","tt8271182","tt0043408","tt0120610","tt7386668","tt3597732","tt0077594","tt0114622","tt0068454","tt4448304","tt0089984","tt0091278","tt0038499","tt0034646","tt0068435","tt0041361","tt0102984","tt0116033","tt3454828","tt2493486","tt0118933","tt0168331","tt0270621","tt5206098","tt1322393","tt0229412","tt0276572","tt0499484","tt0100442","tt0117653","tt0041866","tt0129695","tt1216492","tt0367959","tt0117496","tt0265298","tt1172998","tt0098180","tt0144964","tt0102034","tt0120860","tt0059825","tt0048790","tt1361318","tt0074452","tt0077788","tt0053825","tt2708254","tt0309372","tt0067116","tt0081696","tt0101846","tt0089421","tt0113028","tt0229002","tt0049125","tt0113305","tt0032138","tt0038160","tt0099797","tt0107079","tt0113114","tt0119152","tt0366283","tt0105477","tt0100232","tt0237534","tt0423849","tt4180514","tt0035608","tt0026972","tt0119214","tt0804550","tt0102744","tt1053424","tt1464606","tt1230126","tt0156146","tt0070074","tt0059557","tt0067140","tt0337812","tt27682129","tt29416498","tt16161330","tt8178762","tt27179894","tt26315255","tt0099005","tt11654032","tt28752710","tt30213663","tt0111520","tt27819390","tt28669770","tt0446059","tt7659018","tt0117534","tt6875952","tt21627730","tt15321160","tt21347764","tt2965408","tt1137996","tt0097125","tt2325989","tt14772014","tt10521092","tt19864828","tt31450182","tt31315857","tt0048078","tt0158131","tt0029030","tt0073901","tt0085780","tt0118158","tt27724113","tt34136720","tt2992552","tt17595094","tt18304514","tt27432494","tt21621872","tt0098051","tt0070915","tt0097336","tt0462504","tt0072316","tt0144550","tt0099365","tt19393408","tt10832448","tt23793170","tt0052631","tt1411704","tt21397580","tt22767628","tt20102596","tt0765429","tt18884172","tt15307448","tt14922882","tt5620978","tt24227952","tt27562836","tt27788968","tt1596342","tt27657135","tt27714915","tt13655120","tt26458962","tt33267836","tt26746630","tt21916652","tt28696532","tt22029194","tt27714946","tt14583044","tt26218798","tt19496260","tt32195076","tt32648798","tt28437488","tt35287639","tt8609504","tt21818162","tt18376800","tt27789180","tt21209210","tt32453969","tt28007064","tt33050529","tt10381102","tt0079368","tt27931052","tt35630705","tt28249919","tt0107665","tt11317914","tt27850866","tt14362320","tt0340331","tt4624366","tt32550101","tt22751422","tt27803692","tt0436175","tt0070672","tt0171725","tt0069427","tt0066518","tt0068767","tt32554019","tt28372167","tt21267296","tt0192701","tt0108473","tt0113188","tt15475516","tt0068245","tt0071288","tt30028791","tt0072926","tt14134062","tt0403537","tt0186655","tt0186654","tt37748279","tt0074805","tt0134661","tt0390954","tt0073751"]
-def check(k):
- for size in ['medium']:
-  try:
-   with urllib.request.urlopen('https://images.metahub.space/poster/'+size+'/'+k+'/img',timeout=9) as r:b=r.read(6000000)
-   im=Image.open(io.BytesIO(b))
-   if im.width<250 or im.height<370 or not .5<im.width/im.height<.84:continue
-   im.load()
-   return [size,im.width,im.height]
-  except Exception:pass
-with concurrent.futures.ThreadPoolExecutor(6) as pool:out=dict(zip(ids,pool.map(check,ids)))
-data=json.dumps(out,ensure_ascii=False).encode()
-open('portadas.json','wb').write(data)
-s=base64.b64encode(zlib.compress(data)).decode()
-for i in range(0,len(s),2500):print('PART',i,s[i:i+2500])
-print('Verificadas',sum(bool(v) for v in out.values()))
+movies=json.loads(subprocess.check_output(['node','--input-type=module','-e',"""
+import {prepareBase} from './functions/api/catalog.js'
+console.log(JSON.stringify(prepareBase([]).filter(x=>!x.poster)))
+"""]))
+def get(url,n):
+ with urllib.request.urlopen(url,timeout=10) as r:return r.read(n)
+def look(m):
+ i=m['id'].split('editorial-ok-')[-1]
+ row={}
+ try:
+  if i.isdigit():
+   page=get('https://ok.ru/video/'+i,420000).decode(errors='replace')
+   for tag in re.findall('<meta [^>]+>',page):
+    name=re.search(r'(?:property|name)="(?:og:)?(title|description|image)"',tag)
+    content=re.search(r'content="([^"]+)"',tag)
+    if name and content:row[name[1]]=html.unescape(content[1])[:500]
+   url=row.pop('image','')
+   if not re.match(r'https://[a-zA-Z0-9.-]+\.(?:mycdn\.me|okcdn\.ru|cdn-vk\.ru)/',url):return row
+  else:
+   url='https://i.ytimg.com/vi/'+m['id'][13:]+'/hqdefault.jpg'
+  b=get(url,4000000)
+  im=Image.open(io.BytesIO(b));im.load()
+  if im.width<300 or im.height<160:return row
+  row['dim']=im.size
+  row['hash']=hashlib.sha256(b).hexdigest()
+  row['preview']=base64.b64encode(b).decode()
+ except Exception as e:row['error']=type(e).__name__
+ return row
+with concurrent.futures.ThreadPoolExecutor(5) as pool:
+ out=dict(zip((m['id'] for m in movies),pool.map(look,movies)))
+print(len(out),sum('preview' in x for x in out.values()))
+json.dump(out,open('portadas.json','w'))
