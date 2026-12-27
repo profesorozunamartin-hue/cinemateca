@@ -115,7 +115,7 @@
 .cinema .library .film .poster.library-cover{background:url('/mate-transparent-icon.webp') center 44% / 47% auto no-repeat,radial-gradient(ellipse at center,#163638,#0b1317 76%)}
 .library-cover::before{content:"CineMATE";color:#e6bd7b;font:800 clamp(15px,1.5vw,24px) system-ui;letter-spacing:-.7px;position:absolute;top:67%;left:0;width:100%;text-align:center}
 .library .library-cover img:not([src]){visibility:hidden}
-</style><link rel="preload" href="/lecturas/ampliada/colecciones.bin?v=34752a" as="fetch" crossorigin><script src="/catalogo-lectura-v1.js"></script><style>#work.expanded #sheet:not(.enlarged){touch-action:pan-y pinch-zoom;-webkit-touch-callout:none}#work #leafSound svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style><style>
+</style><link rel="preload" href="/lecturas/ampliada/colecciones.bin?v=34752a" as="fetch" crossorigin><style>#work.expanded #sheet:not(.enlarged){touch-action:pan-y pinch-zoom;-webkit-touch-callout:none}#work #leafSound svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style><style>
 .library #work.expanded{max-height:none!important;box-sizing:border-box;border-radius:0!important;border:none!important}
 .library #work.expanded:fullscreen{height:100%!important;width:100%!important}
 .library #work.expanded:-webkit-full-screen{height:100%!important;width:100%!important}
@@ -1081,6 +1081,36 @@ const search=el('librarySearch');
  function paint(){back.hidden=true;const words=clean(search.value).split(' ').filter(Boolean);for(const fn of layout)fn(words);empty.hidden=!!home.querySelector('section:not([hidden])')}
  let timer;search.oninput=()=>{clearTimeout(timer);timer=setTimeout(paint,160)};paint();
 }
+// Keep the last verified encrypted index for interrupted downloads.
+async function libraryIndex(status){
+ const path='/lecturas/ampliada/colecciones.bin',url=path+'?v=34752a';
+ async function decodeIndex(raw){
+  const bytes=await unseal('colecciones',raw);
+  const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  if(!Array.isArray(data?.items)||!data.items.length)throw Error('Biblioteca');
+  return data;
+ }
+ for(let attempt=0;attempt<3;attempt++){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),attempt?25000:15000);
+  try{
+   const response=await fetch(attempt===1?path:url,{signal:controller.signal,cache:attempt?'reload':'force-cache'});
+   if(!response.ok)throw Error('Biblioteca');
+   const raw=await response.arrayBuffer();
+   const data=await decodeIndex(raw);
+   if('caches' in window)caches.open('cm-reading-34752a').then(c=>c.put(url,new Response(raw))).catch(()=>{});
+   return data;
+  }catch(err){
+   if(attempt===2)throw err;
+   status.textContent='Recuperando la biblioteca…';
+   if(!attempt)try{
+    const saved=await (await caches.open('cm-reading-34752a')).match(url);
+    if(saved)return await decodeIndex(await saved.arrayBuffer());
+   }catch{}
+   await new Promise(resolve=>setTimeout(resolve,attempt?1200:350));
+  }finally{clearTimeout(timeout)}
+ }
+}
 async function prepare(){
  extended=true;
  let token='e0LSgLWhj6xknN5Y1fulunMr-gRg9wUh_aqY9iD0b0o';
@@ -1088,14 +1118,14 @@ async function prepare(){
  const params=new URLSearchParams(location.search),category=params.get('grupo');
  el('librarySearch').value=params.get('q')||'';
  shelves.querySelectorAll('section').forEach((node,i)=>{node.hidden=!!category&&category!==['libros','comics'][i]});
- const loading=document.createElement('div');loading.setAttribute('aria-busy','true');shelves.after(loading);
+ const loading=document.createElement('div');loading.setAttribute('aria-busy','true');loading.setAttribute('role','status');loading.textContent='Cargando la biblioteca…';shelves.before(loading);
  try{
  fullKey=await crypto.subtle.importKey('raw',decode64(token),'AES-GCM',false,['decrypt']);
  try{
  const seed=await crypto.subtle.importKey('raw',decode64(token),'HKDF',false,['deriveKey']);
  deviceKey=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:new TextEncoder().encode(location.origin),info:new TextEncoder().encode('CineMATE/books/v1')},seed,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
  }catch{}
- const pending=window.cmReading.catalog();pending.catch(()=>{});
+ const pending=libraryIndex(loading);pending.catch(()=>{});
  token='H0_h2orXRhVMsO9uCMqSac77xLOcGCGqw91JcVkslsc';
  personalKey=await crypto.subtle.importKey('raw',decode64(token),'AES-GCM',false,['decrypt']);
  const list=JSON.parse(new TextDecoder().decode(await unlock('catalog',decode64(encodedCatalog))));
@@ -1105,7 +1135,7 @@ async function prepare(){
  const collection=await pending;
  let books=collection.items;
  try{
-  const changes=await (await fetch('/api/studio-books')).json();
+  const changes=await (await fetch('/api/studio-books',{signal:AbortSignal.timeout(5000)})).json();
   const map=new Map(changes.map(row=>[row.id,row]));
   if(map.size){
    books=books.map((file,i)=>{
