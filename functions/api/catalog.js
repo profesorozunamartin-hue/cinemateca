@@ -1,3 +1,4 @@
+import {previewCovers} from '../_data/preview-covers.js';
 import {mergeDecember26} from '../_data/ok-films-20261226.js';
 import {live,mergeRows} from '../_studio.js';
 import { mergeOkFilms } from '../_data/ok-films-20261223.js';
@@ -40,6 +41,11 @@ const missingArt = new Map([
   ['drive-1eES06v775_ZDVRZZotN8xCUWFH19QWRE', ['1984', 'qahg1vzYW4ZhKlCILMJmNH6JlDR.jpg', 'ffdqHMWkh1h9MABwIfbfRJhgFW6.jpg']],
 ]);
 function fillMissingArt(movie) {
+  const cover = previewCovers.get(movie.id);
+  if (cover && !movie.poster && String(movie.year || '') === cover[0]) {
+    const poster = 'https://cinemateca.pages.dev/arte-respaldo-20261226/' + cover[1] + '/ficha-' + movie.id + '.svg';
+    return {...movie, poster, posterSource: 'video-preview'};
+  }
   const art = missingArt.get(movie.id);
   if (!art || movie.poster || String(movie.year) !== art[0]) return movie;
   return {...movie, poster: 'https://image.tmdb.org/t/p/original/' + art[1],
