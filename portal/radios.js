@@ -45,7 +45,7 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
   dialog.append(host);
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `
- <link rel="stylesheet" href="/radios.css">
+ <link rel="stylesheet" href="/radios.css?v=mobile2">
  <main>
   <header><button id="exit" aria-label="Volver a CineMATE">‹</button>
   <h1>Radios del Mundo</h1>
@@ -55,7 +55,7 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
   <section><div id="heading"><h2></h2><span role="status" id="status"></span></div>
    <div id="keys" hidden></div><div id="grid"></div>
    <button id="more" hidden>Mostrar más</button>
-   <p>Radio Browser · IPRD · Radios Argentinas (camammoli) · OpenStations de niftyopen, CC BY 4.0 · github.com/niftyopen/OpenStations · Listas filtradas y combinadas</p>
+   <details><summary>Créditos</summary><p>Radio Browser · IPRD · Radios Argentinas (camammoli) · OpenStations de niftyopen, CC BY 4.0 · github.com/niftyopen/OpenStations · Listas filtradas y combinadas</p></details>
   </section>
   <footer hidden><span class="wave" aria-hidden="true">▂▅▇▃▆</span><div><strong></strong><span id="state" role="status"></span></div>
    <button id="star"></button><button id="toggle"></button><button id="stop" aria-label="Detener">■</button></footer>
@@ -332,7 +332,9 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
       $('section').scrollTop = 0;
     }
     more.hidden = true;
-    status.textContent = 'Buscando…';
+    status.textContent = '';
+    grid.setAttribute('aria-busy', 'true');
+    grid.setAttribute('aria-label', 'Buscando emisoras');
     grid.classList.toggle('options', !arg && ['world', 'genre'].includes(next));
     for (const b of nav.children) b.setAttribute('aria-pressed', b.dataset.mode === next);
     $('h2').textContent =
@@ -364,7 +366,8 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
           if (signal.aborted || append) return;
           rows.push(...initial);
           render(initial);
-          status.textContent = 'Buscando más emisoras…';
+          grid.setAttribute('aria-busy', 'false');
+          grid.removeAttribute('aria-label');
           if (tv && root.activeElement === nav.querySelector('[aria-pressed=true]'))
             focus(grid.querySelector('button'));
         };
@@ -416,9 +419,7 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
         status.textContent = grid.children.length
           ? result.partial
             ? 'Listado parcial'
-            : next === 'top'
-              ? 'Por clics en Radio Browser'
-              : ''
+            : ''
           : next === 'fav'
             ? 'Marcá una estrella para guardar una radio.'
             : 'Sin emisoras disponibles.';
@@ -430,6 +431,8 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
       more.textContent = 'Reintentar';
       more.onclick = () => load(next, arg, append);
     }
+    grid.setAttribute('aria-busy', 'false');
+    grid.removeAttribute('aria-label');
     if (
       (tv || append) &&
       (root.activeElement == null ||

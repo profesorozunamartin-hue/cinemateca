@@ -140,3 +140,11 @@
  .cinema .masthead .header-menu:has(>.cm-radios)>.genre-menu>.header-link{padding-inline:0;width:15px;min-width:15px}
  .cinema .masthead .header-menu:has(>.cm-radios){letter-spacing:-.2px}
 }
+
+@media(max-width:600px) and (orientation:portrait){
+ .cinema .masthead .header-menu:has(>.cm-radios){column-gap:2vw!important}
+ .cinema .masthead .header-menu:has(>.cm-radios)>.header-search{
+  position:absolute!important;right:1vw;top:clamp(11px,5vw,26px);height:44px;width:44px!important;margin:0!important
+ }
+ .cinema .masthead .header-menu:has(>.cm-radios)>.cm-radios{margin-left:1vw!important}
+}

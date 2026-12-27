@@ -392,3 +392,24 @@ p {
     font-size: 1.2em;
   }
 }
+
+details { margin-top: 2em; color:#b3bac5; font-size:.88em }
+details p { margin:.8em 0; font-size:1em; line-height:1.55 }
+summary { cursor:pointer; width:fit-content; padding:.7em 0 }
+#grid:empty ~ details { display:none }
+#grid[aria-busy=true]:empty::before {
+  content:""; grid-column:1/-1; height:17rem;
+  background:
+    radial-gradient(circle at 2.2rem 2.4rem,#ffffff15 1.35rem,transparent 1.4rem) 0 0/100% 5.7rem,
+    linear-gradient(#ffffff12 0 0) 4.6rem 1.5rem/55% .85rem no-repeat,
+    repeating-linear-gradient(to bottom,#ffffff07 0 4.8rem,transparent 4.8rem 5.7rem);
+  border-radius:16px;
+}
+@media (max-width:840px){
+  h1 {font:700 1.24rem/1.25 system-ui,sans-serif;letter-spacing:-.02em}
+  h2 {font-size:1.18rem}
+  #heading {flex-wrap:wrap;gap:.45em;margin:1.1em 0}
+  #status:empty {display:none}
+  #status {font-size:.96rem;line-height:1.45}
+  nav button {padding-inline:.92em}
+}
