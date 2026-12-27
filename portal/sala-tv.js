@@ -462,7 +462,7 @@ function stopPreview(reuse=false){
  statusLine.hidden=false;statusLine.textContent=''
 }
 function cuePreview(){
- if(!inLive()||!finder.hidden||!shade.hidden||document.hidden){stopPreview();return}
+ if(radio||!inLive()||!finder.hidden||!shade.hidden||document.hidden){stopPreview();return}
  const m=item();
  if(previewId===m.id&&session)return;
  stopPreview(Boolean(session));
@@ -924,6 +924,28 @@ sections.forEach(([key,name,path],n)=>{
   load(n,positions.get(n)).then(()=>{if(section===n&&document.activeElement===b)enterContent()})
  }
 });
+// An action, not a catalog section. Keep existing section and saved indices stable.
+let radio=null,openingRadio=false;
+const radioButton=document.createElement('button');
+radioButton.setAttribute('aria-label','Radios del Mundo');
+radioButton.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M3 8l16-6M3 8h18v13H3zM5 11h7"/><circle cx="16" cy="15" r="3"/></svg><span>Radios</span>';
+buttons.push(radioButton);rail.append(radioButton);
+radioButton.onclick=async()=>{
+ if(openingRadio||radio)return;
+ openingRadio=true;
+ const label=radioButton.querySelector('span');
+ label.textContent='Abriendo…';
+ try{
+  const {openRadio}=await import('/radios.js');
+  label.textContent='Radios';
+  if(document.activeElement!==radioButton)return;
+  stopPreview();
+  radio=openRadio({profile,tv:true,returnTo:radioButton,onClose(){
+   radio=null;if(inLive())cuePreview()
+  }});
+ }catch{label.textContent='Reintentar radios';if(inLive())cuePreview()}
+ finally{openingRadio=false}
+};
 function enterContent(){if(inLive())cuePreview();focus(hero||detail||failed?play:selectedButton()||buttons[section])}
 const finder=$('finder'),letters=$('letters'),covers=$('covers'),phrase=$('phrase');
 const lens=document.createElement('button');
@@ -1457,6 +1479,7 @@ document.addEventListener('focusin',e=>{
  else if(!editing&&!shade.contains(e.target))focus(fields[lastField])
 });
 function back(){
+ if(radio)return radio.back();
  if(!signOut.hidden){stay.click();return true}
  if(checking){
   checking.abort();checking=null;window.cmLaunch?.clear();
@@ -1482,6 +1505,7 @@ function back(){
 window.cmAndroidTVBack=back;
 window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
  if(action!=='down'||(repeat&&['ok','play','playPause'].includes(k)))return true;
+ if(radio)return radio.key(k);
  const a=document.activeElement,up=k==='up',down=k==='down',left=k==='left',right=k==='right';
  if(!signOut.hidden){
   if(!signingOut){
@@ -1556,7 +1580,7 @@ window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
   const i=buttons.indexOf(a);
   if(up&&i===0){if(!repeat)focus(lens);return true}
   if(up||down)focus(buttons[Math.max(0,Math.min(buttons.length-1,i+(down?1:-1)))]);
-  if(right)enterContent()
+  if(right){if(a===radioButton)a.click();else enterContent()}
 
  }else if(a===play){
   if(left&&!repeat)focus(buttons[section]);
@@ -1571,6 +1595,7 @@ window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
  return true
 };
 document.addEventListener('keydown',e=>{
+ if(radio)return;
  if(!finder.hidden&&(e.key==='Backspace'||e.key.length===1&&!e.ctrlKey&&!e.metaKey)){e.preventDefault();editPhrase(e.key==='Backspace'?'Borrar':e.key);return}
  if(editing&&e.key.length===1&&!e.ctrlKey&&!e.metaKey){e.preventDefault();typeKey(e.key);return}
  if(editing&&e.key==='Backspace'){e.preventDefault();typeKey('Borrar');return}
