@@ -1,5 +1,6 @@
 'use strict';
 const phoneCatalog=window.CineMATEMobileCatalog;
+const listHistory=phoneCatalog||window.CineMATEListHistory;
 const movieCatalogPage=document.body.dataset.page==='peliculas';
 const movieCatalogUrl=(key='')=>'/peliculas.html'+(key?'?genero='+encodeURIComponent(key):'');
 const $=id=>document.getElementById(id);
@@ -370,7 +371,7 @@ function syncRoute(event){
  if(event?.state?.cmLocalView?.keys?.includes('movie-play')&&id===String(detailMovie?.id)&&$('screen').querySelector('.cm-captain-controls'))return;
  if(id===null){
   const wasDetail=restoreCatalog(null);
-  if(wasDetail&&phoneCatalog?.resume()){
+  if(wasDetail&&listHistory?.resume()){
    if(searchRoute()){
     const params=new URLSearchParams(location.search);
     searchType=searchTypes.includes(params.get('tipo'))?params.get('tipo'):'todo';
@@ -410,7 +411,7 @@ function play(m,offset=0,navigate=true,autoContinue=false){
  const p=player(m);if(!p)return;
  window.CineMATEContinuity?.reset($('screen'),autoContinue);
  if(navigate&&location.pathname!==filmPath(m)){
-  const origin=phoneCatalog&&routeId()===null?phoneCatalog.remember():searchRoute()?{cmSearchReturn:true}:null;
+  const origin=listHistory&&routeId()===null?listHistory.remember():searchRoute()?{cmSearchReturn:true}:null;
   history.pushState(origin,'',filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=4':'?v=2'));
  }
  detailMovie=m;setDetailMode(true);$('screen').hidden=false;$('shareFilm').hidden=false;$('shareStatus').hidden=true;document.title=m.title+(m.year?' ('+m.year+')':'')+' | CineMATE';
@@ -1850,7 +1851,7 @@ $('close').onclick=()=>{
   window.CineMATEBack?.leave('movie-play');
   if(restoreMovieCover(detailMovie))return;
  }
- if(history.state?.cmSearchReturn||phoneCatalog&&history.state?.cmFromCatalog&&history.length>1){history.back();return}
+ if(history.state?.cmSearchReturn||history.state?.cmFromCatalog&&history.length>1){history.back();return}
  restoreCatalog();
  $('cartelera').scrollIntoView();
 };

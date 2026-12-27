@@ -53,12 +53,18 @@ function genreKey(value){return normalize(value).trim().replace(/\s+/g,' ')}
 function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,' ');return label?label[0].toLocaleUpperCase('es')+label.slice(1):'Sin género'}
  const mobile=matchMedia('(max-width:600px) and (orientation:portrait)');
  const movie=nav.querySelector('a[href="/peliculas.html"]');
- if(movie&&!movie.closest('.genre-menu')){
-   const wrap=document.createElement('div');wrap.className='genre-menu cm-movie-menu cm-mobile-movie-menu';
-   const toggle=document.createElement('button');toggle.type='button';toggle.id='genreToggle';toggle.className='header-link';toggle.setAttribute('aria-label','Elegir género de películas');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','genreMenu');
-   toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-   const panel=document.createElement('div');panel.id='genreMenu';panel.className='genre-menu-panel';panel.hidden=true;panel.setAttribute('aria-label','Elegir género');
-   movie.before(wrap);wrap.append(movie,toggle,panel);
+ const sectionMovie=movie?.closest('[data-section-movie]');
+ if(movie&&(sectionMovie||!movie.closest('.genre-menu'))){
+   const wrap=sectionMovie||document.createElement('div');
+   const toggle=wrap.querySelector('button')||document.createElement('button');
+   const panel=wrap.querySelector('.genre-menu-panel')||document.createElement('div');
+   if(!sectionMovie){
+     wrap.className='genre-menu cm-movie-menu cm-mobile-movie-menu';
+     toggle.type='button';toggle.id='genreToggle';toggle.className='header-link';toggle.setAttribute('aria-label','Elegir género de películas');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','genreMenu');
+     toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+     panel.id='genreMenu';panel.className='genre-menu-panel';panel.hidden=true;panel.setAttribute('aria-label','Elegir género');
+     movie.before(wrap);wrap.append(movie,toggle,panel);
+   }
    const link=(label,key='')=>{const a=document.createElement('a');a.className='genre-choice';a.textContent=label;a.href='/peliculas.html'+(key?'?genero='+encodeURIComponent(key):'');panel.append(a)};
    link('Todas las películas');let loaded=false,loading=false;
    async function load(){

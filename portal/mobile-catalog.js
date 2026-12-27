@@ -1,7 +1,9 @@
 'use strict';
 (()=>{
  const ua=navigator.userAgent;
- if(/;\s*wv\b|WebView|Android TV|SmartTV|GoogleTV|CineMATE|Version\/4\.0/i.test(ua)||!(/Android.*Mobile/i.test(ua)||/iPhone|iPod/i.test(ua)))return;
+ if(/Android TV|SmartTV|GoogleTV|CineMATE-TV/i.test(ua))return;
+ const phone=/Android.*Mobile|iPhone|iPod/i.test(ua)&&!/;\s*wv\b|WebView|CineMATE|Version\/4\.0/i.test(ua);
+ if(!phone&&!document.body.hasAttribute('data-catalog-nav'))return;
  const net=navigator.connection;
  const save=!!net?.saveData||/^(slow-)?2g$/.test(net?.effectiveType);
  const light=save||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=4;
@@ -45,7 +47,7 @@
   document.addEventListener('fullscreenchange',schedule);
   document.addEventListener('webkitfullscreenchange',schedule);
   viewport?.addEventListener('resize',schedule,{passive:true});
-  schedule();
+  apply();
   settle=setTimeout(()=>{if(frame)cancelAnimationFrame(frame);apply();cleanup()},1400);
  }
  // Keep the live grid when a movie is a same-document history entry.
@@ -76,6 +78,31 @@
  window.addEventListener('pageshow',e=>{if(e.persisted&&history.state?.cmList?.url===route())restore(history.state.cmList)});
  window.addEventListener('wheel',cancel,{passive:true});
  document.addEventListener('input',cancel,true);
+ // On desktop keep the existing rendering and input behavior. Only share
+ // list restoration when the browser rebuilds a document on Back.
+ if(!phone){
+  const grid=document.querySelector('#grid,#collectionGrid');
+  if(!grid)return;
+  window.CineMATEListHistory={remember,resume};
+  document.addEventListener('pointerdown',cancel,{capture:true,passive:true});
+  document.addEventListener('keydown',cancel,true);
+  document.addEventListener('click',event=>{
+   const link=event.target.closest('a[href]');
+   if(link&&!link.target&&link.origin===location.origin&&!event.defaultPrevented&&
+      !event.ctrlKey&&!event.metaKey&&!document.body.classList.contains('film-detail')&&
+      !document.querySelector('#collectionDetail:not([hidden])'))saveList();
+  },true);
+  if(pending){
+   const ready=new MutationObserver(()=>{
+    if(!pending||grid.querySelector('.film,.catalog-shelf,.series-card')){
+     ready.disconnect();restoreList();
+    }
+   });
+   ready.observe(grid,{childList:true,subtree:true});
+   window.addEventListener('pagehide',()=>ready.disconnect(),{once:true});
+  }
+  return;
+ }
  const targets='.poster,.film,.series-card,.episode-card,.collection-episode-card,.shelf-rail a,.shelf-category-link,.shelf-all,#cmPhoneTitle .pt-sheet :is(a,button),#cmPhoneTitle .pt-actions button';
  let touch=null;
  document.addEventListener('pointerdown',e=>{
@@ -103,7 +130,7 @@
   if(history.state?.cmKidsDetail){history.back();return true}
   if(!document.referrer||history.length<2)return false;
   const from=new URL(document.referrer);
-  if(from.origin!==location.origin||!/^\/(?:index\.html|series\.html|peliculas\.html|(?:infantil|documentales|musica)\.html)?$/.test(from.pathname)||from.searchParams.has('id'))return false;
+  if(from.origin!==location.origin||!/^\/(?:(?:index|series|peliculas|infantil|documentales|musica)(?:\.html)?)?$/.test(from.pathname)||from.searchParams.has('id'))return false;
   history.back();return true;
  }
  window.CineMATEMobileCatalog={save,light,remember,resume,restore,saveList,restoreList,backToList,

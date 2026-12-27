@@ -13,6 +13,7 @@
   }
   const current=()=>{
    let page=location.pathname;
+   if(/^\/(index|serie|series|peliculas|infantil|musica|documentales|juegos|tv|biblioteca)$/.test(page))page+='.html';
    if(page==='/index.html')page='/';
    if(page==='/serie.html'||page==='/el-puntero.html')page='/series.html';
    if(page.startsWith('/pelicula/'))page='/peliculas.html';

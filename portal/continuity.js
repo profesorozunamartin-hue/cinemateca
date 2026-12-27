@@ -1735,7 +1735,7 @@ function sectionPlayback(screen,frame,release){
  }
  function goBack(){
   if(mode){display('');return}
-  if(movie()){dialog.close();document.getElementById('close')?.click();return}
+  if(movie()){document.getElementById('close')?.click();return}
   if(window.CineMATEMobileCatalog?.backToList())return;
   location.href=document.body.dataset.collection?location.pathname:'/series.html';
  }
