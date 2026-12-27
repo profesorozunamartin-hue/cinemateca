@@ -32,7 +32,7 @@
   setTimeout(()=>root.classList.remove('cm-intro-pending'),10000);
  }
 })();
-</script><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/cinema.css?v=48-inicio"><link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://thumb.wikimedia.org"><script src="/intro.js?v=paso3" defer></script><script src="/opening.js" defer></script><script src="/catalog-scroll.js?v=20261220-final-review" defer></script><script src="/series-seasons.js?v=1" defer></script><script src="/continuity.js?v=nav10" defer></script><script src="/art-quality.js?v=cache1" defer></script><script src="/shelf-motion.js?v=20261218-nav-8" defer></script><script src="/catalogo-lectura-v1.js" defer></script><script defer src="/discover.js?v=anime-1"></script><script src="/app.js?v=cache1" defer></script><link rel="stylesheet" href="/accounts.css?v=entrada-2"><script src="/accounts.js?v=20261220-priv2" defer></script><link rel="icon" type="image/webp" href="/mate-transparent-icon.webp"><meta name="description" content="Explorá el catálogo de CineMATE."><meta name="theme-color" content="#101114"><style>
+</script><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/cinema.css?v=48-inicio"><link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://thumb.wikimedia.org"><script src="/intro.js?v=paso3" defer></script><script src="/opening.js" defer></script><script src="/catalog-scroll.js?v=20261220-final-review" defer></script><script src="/series-seasons.js?v=1" defer></script><script src="/continuity.js?v=nav10" defer></script><script src="/art-quality.js?v=cache1" defer></script><script src="/shelf-motion.js?v=20261218-nav-8" defer></script><script src="/catalogo-lectura-v1.js" defer></script><script defer src="/discover.js?v=anime-1"></script><script src="/app.js?v=home-return-1" defer></script><link rel="stylesheet" href="/accounts.css?v=entrada-2"><script src="/accounts.js?v=20261220-priv2" defer></script><link rel="icon" type="image/webp" href="/mate-transparent-icon.webp"><meta name="description" content="Explorá el catálogo de CineMATE."><meta name="theme-color" content="#101114"><style>
 .cinema .cm-movie-menu{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .cinema .cm-movie-menu>a{font:600 15px/1.4 system-ui,sans-serif;color:var(--text)}
 .cinema .cm-movie-menu>a:hover{color:var(--gold)}
@@ -66,16 +66,41 @@
 
 </style><link rel="stylesheet" href="/collections.css?v=20261208-mobile-menu"><script src="/retro-categories.js?v=4-main-genres" defer></script><script src="/collections.js?v=cache1" defer></script><script src="/tv-nav.js?v=cache1" defer></script><link rel="stylesheet" href="/tv-nav.css?v=nav10"><link rel="stylesheet" href="/title-detail.css?v=20261220-tv8"><link rel="stylesheet" href="/missing-art.css?v=1">
 <link rel="stylesheet" href="/buscadores.css?v=1"><script>
-if(['/','/index','/index.html'].includes(location.pathname)&&!location.search&&matchMedia('(max-width: 840px)').matches){
+(()=>{
+ if(!['/','/index','/index.html'].includes(location.pathname)||new URLSearchParams(location.search).has('buscar'))return;
  const root=document.documentElement;
- root.classList.add('cm-mobile-home');
-}
+ if(matchMedia('(max-width: 840px)').matches)root.classList.add('cm-mobile-home');
+ if(/CineMATE-TV|Android TV|SmartTV|GoogleTV|CineMATE-Mobile/i.test(navigator.userAgent))return;
+ try{
+  const nav=performance.getEntriesByType('navigation')[0]?.type;
+  if(nav==='reload'||location.search||location.hash&&location.hash!=='#hero')return;
+  if(nav!=='back_forward'&&(!document.referrer||new URL(document.referrer).origin!==location.origin))return;
+  const name='cm-browse-v1',key='/api/catalog';
+  const state=JSON.parse(sessionStorage.getItem(name+key));
+  if(!state?.tag||state.visit!==sessionStorage.getItem(name+'-visit')||Date.now()>=state.until)return;
+  // Start the disk read while deferred scripts are still downloading.
+  const store=caches.open(name);
+  window.cmHomePicture=store.then(async cache=>{
+   const hit=await cache.match('/__cm-home-slide');
+   if(hit)return {source:hit.headers.get('X-CM-Art'),blob:await hit.blob()};
+  }).catch(()=>null);
+  window.cmHomeRead=store.then(async cache=>{
+   const hit=await cache.match(key);
+   if(hit?.headers.get('X-CM-Content')!==state.tag)return null;
+   const data=await hit.json();
+   return {...data,catalogVersion:hit.headers.get('X-CineMATE-Catalog-Version')||''};
+  }).catch(()=>null);
+  root.classList.add('cm-home-return');
+  setTimeout(()=>root.classList.remove('cm-home-return'),1200);
+ }catch{}
+})();
 </script>
 <style>
 @media(max-width:600px) and (orientation:portrait){
  .cinema .mobile-nav.cm-with-library>a{min-width:0;padding-inline:0!important;font-size:clamp(8px,2.4vw,11px)!important;letter-spacing:-.2px;min-height:44px;justify-content:center}
  .cinema .mobile-nav.cm-with-library>a span{font-size:inherit!important}
 }
+.cm-home-return .cinema:has(#hero[aria-busy="true"]) :is(#catalogState:has(#retry[hidden]),footer,#heroLoading){display:none!important}
 .cm-mobile-home .cinema #hero[data-state="loading"] .hero-slide{visibility:hidden}
 .cm-mobile-home .cinema:has(#hero[aria-busy="true"]) #catalogState:has(#retry[hidden]),
 .cm-mobile-home .cinema:has(#hero[aria-busy="true"]) #cmHomeShortcut,

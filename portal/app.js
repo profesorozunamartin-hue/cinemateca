@@ -1522,7 +1522,10 @@ function fillHero(slide,m,keepOpening=false){
  const button=at('heroPlay');button.hidden=false;button.textContent=m.collectionPath?'▶ Ver documental':'▶ Ver película';button.onclick=()=>{if(m.collectionPath){location.href=m.collectionPath;return}play(m)};
  const img=at('heroImage'),art=approvedHeroArt.get(String(m.id));
  img.decoding='async';img.fetchPriority='high';img.onload=null;img.onerror=null;img.hidden=true;img.removeAttribute('src');
- if(art){if(art.portrait)delete img.dataset.cmWide;else img.dataset.cmWide='1';img.dataset.cmHeroKey=heroArtKey(m);img.onload=()=>{img.hidden=false};img.onerror=()=>{img.hidden=true};img.src=art.url;if(img.complete&&(art.portrait?img.naturalWidth>=500&&img.naturalHeight>=700:img.naturalWidth>=HERO_MIN_WIDTH&&img.naturalHeight>=HERO_MIN_HEIGHT))img.hidden=false;if(https(art.url)?.hostname==='image.tmdb.org')markTMDB()}
+ if(art){if(art.portrait)delete img.dataset.cmWide;else img.dataset.cmWide='1';img.dataset.cmHeroKey=heroArtKey(m);img.onload=()=>{img.hidden=false};img.onerror=()=>{
+  if(art.localUrl){delete art.localUrl;img.src=art.url;return}
+  img.hidden=true;
+ };img.src=art.localUrl||art.url;if(img.complete&&(art.portrait?img.naturalWidth>=500&&img.naturalHeight>=700:img.naturalWidth>=HERO_MIN_WIDTH&&img.naturalHeight>=HERO_MIN_HEIGHT))img.hidden=false;if(https(art.url)?.hostname==='image.tmdb.org')markTMDB()}
  return img;
 }
 function showHero(keepOpening=false){const m=heroMovies[heroIndex];if(!m)return null;const img=fillHero($('heroSlide'),m,keepOpening);syncDots();return img}
@@ -1557,12 +1560,66 @@ function randomSample(list,limit){
  return shuffled.slice(0,n);
 }
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
+// Retain one approved slide per visit. Resolve its movie against today's
+// filtered list so obsolete titles and restricted content cannot reappear.
+const homeSlideKey='cm-home-slide-v1';
+async function saveHomePicture(art){
+ // A single replaceable image. Only public sources that permit a local copy.
+ const url=https(art.url);
+ if(!url||!(url.origin===location.origin||url.hostname==='image.tmdb.org'))return;
+ try{
+  const cache=await caches.open('cm-browse-v1'),key='/__cm-home-slide';
+  if((await cache.match(key))?.headers.get('X-CM-Art')===url.href)return;
+  const image=await fetch(url.href,{cache:'force-cache',credentials:'omit',priority:'low',signal:AbortSignal.timeout(4500)});
+  if(!image.ok||!image.headers.get('Content-Type')?.startsWith('image/')||/private|no-store/i.test(image.headers.get('Cache-Control')||''))return;
+  const blob=await image.blob();
+  if(blob.size&&blob.size<=4*1024*1024)await cache.put(key,new Response(blob,{headers:{'X-CM-Art':url.href}}));
+ }catch{}
+}
+function rememberHomeSlide(m,art){
+ if(!window.CineMATECache||movieCatalogPage||m.collectionPath||adultFilm(m))return;
+ try{
+  const visit=sessionStorage.getItem('cm-browse-v1-visit');
+  if(!visit)return;
+  if(!art.localUrl)saveHomePicture(art);
+  const {url,width,height,portrait}=art;
+  sessionStorage.setItem(homeSlideKey,JSON.stringify({visit,key:heroArtKey(m),art:{url,width,height,portrait},
+   poster:m.poster,backdrop:m.backdrop,panel:m.panelBackdrop}));
+ }catch{}
+}
+function previousHomeSlide(){
+ if(!window.CineMATECache||movieCatalogPage)return null;
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(homeSlideKey));
+  if(!saved?.visit||saved.visit!==sessionStorage.getItem('cm-browse-v1-visit'))return null;
+  const id=JSON.parse(saved.key)[0],m=movies.find(item=>String(item.id)===id);
+  if(!m||heroArtKey(m)!==saved.key||!heroAudienceMatch(m)||adultFilm(m)||
+     m.poster!==saved.poster||m.backdrop!==saved.backdrop||m.panelBackdrop!==saved.panel)return null;
+  const url=https(saved.art.url);
+  if(!url)return null;
+  const known=[localOpeningArt(m)?.url,customWideArt(m),storedWideArt(m),heroImageSource(m.poster),...heroExtraArt(m)];
+  if(!known.includes(url.href)&&!storedWideArt({backdrop:url.href}))return null;
+  return {movie:m,art:saved.art};
+ }catch{return null}
+}
 async function feature(){
  if(movieCatalogPage){hero.hidden=true;controls.hidden=true;hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return;}
  const version=++heroSelectionVersion;stopHero();controls.hidden=true;hero.dataset.state='loading';
  const historyKey='cm-hero-rotation-v3',work=m=>heroAudienceKey(m.original||m.originalTitle||m.original_title||m.title,m.year);
  let recent=[];try{const saved=JSON.parse(localStorage.getItem(historyKey)||'[]');if(Array.isArray(saved))recent=saved.filter(x=>typeof x==='string').slice(-40)}catch{}
  const previous=new Set(recent.slice(-HERO_LIMIT)),seen=new Set(recent),acceptedWorks=new Set();
+ let cursor=0,accepted=0;
+ const restored=previousHomeSlide();
+ if(restored){
+  const picture=await Promise.race([window.cmHomePicture,new Promise(resolve=>setTimeout(resolve,150,null))]);
+  delete window.cmHomePicture;
+  if(version!==heroSelectionVersion)return;
+  if(picture?.source===restored.art.url)restored.art.localUrl=URL.createObjectURL(picture.blob);
+  accept(restored);
+  // Paint the restored cover and shelves before selecting the remaining slides.
+  await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+  if(version!==heroSelectionVersion)return;
+ }
  const artAvailability=new WeakMap();
  const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>heroAudienceMatch(m)&&(hasHeroArt(m)||m.year&&m.synopsis)),movies.length+2);
  function hasHeroArt(m){
@@ -1605,17 +1662,16 @@ async function feature(){
  enqueue(fresh.filter(hasHeroArt));enqueue(fresh.filter(m=>!hasHeroArt(m)));enqueue(older);enqueue(last);
  function remember(m){const key=work(m);recent=recent.filter(x=>x!==key);recent.push(key);recent=recent.slice(-40);try{localStorage.setItem(historyKey,JSON.stringify(recent))}catch{}}
 
- let cursor=0,accepted=0;
  function accept(picked){
   if(!picked||version!==heroSelectionVersion||accepted>=HERO_LIMIT)return;
   const first=accepted===0,m=picked.movie,key=work(m);if(acceptedWorks.has(key))return;acceptedWorks.add(key);remember(m);
   if(first){approvedHeroArt=new Map();heroMovies=[];heroIndex=0;dots.replaceChildren();openingPick=null;}
   approvedHeroArt.set(String(m.id),picked.art);heroMovies.push(m);const i=accepted++;
   const button=el('button',null,'hero-dot');button.type='button';button.setAttribute('aria-label','Ver portada de '+m.title);button.onclick=()=>selectHero(i,true,i<heroIndex?-1:1);dots.append(button);
-  if(first){hero.hidden=false;showHero();hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;updatePause();armHero();}
+  if(first){rememberHomeSlide(m,picked.art);hero.hidden=false;showHero();hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;updatePause();armHero();}
   controls.hidden=heroMovies.length<2;syncDots();
  }
- async function worker(){while(version===heroSelectionVersion&&accepted<HERO_LIMIT&&cursor<candidates.length){const m=candidates[cursor++];try{accept(await qualifyHero(m,accepted?'low':'high'));}catch{}}}
+ async function worker(){while(version===heroSelectionVersion&&accepted<HERO_LIMIT&&cursor<candidates.length){const m=candidates[cursor++];if(acceptedWorks.has(work(m)))continue;try{accept(await qualifyHero(m,accepted?'low':'high'));}catch{}}}
  await Promise.all(Array.from({length:phoneCatalog?1:3},worker));
  if(version!==heroSelectionVersion)return;
  if(!accepted){heroMovies=[];hero.hidden=true;hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;controls.hidden=true;return;}
@@ -1735,7 +1791,13 @@ if(document.documentElement.classList.contains('cm-mobile-home')){
   e.preventDefault();browseHome();window.scrollTo({top:0,behavior:'instant'});
  });
 }
-for(const link of document.querySelectorAll('[data-browse-home]'))link.addEventListener('click',browseHome);
+for(const link of document.querySelectorAll('[data-browse-home]'))link.addEventListener('click',event=>{
+ if(window.CineMATECache&&!movieCatalogPage&&routeId()===null&&!searchRoute()&&!selectedGenre&&!moviesOnly&&
+    !location.search&&(!location.hash||location.hash==='#hero')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+  event.preventDefault();window.scrollTo({top:0,behavior:'instant'});return;
+ }
+ browseHome();
+});
 for(const link of document.querySelectorAll('[data-browse-catalog]'))link.addEventListener('click',()=>{restoreCatalog();leaveSearch();moviesOnly=true;selectedGenre='';closeGenreMenu();if(!heroMoving)applyPendingCatalog();startHomeHero();render()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.genre-menu'))closeGenreMenu()});
 document.addEventListener('keydown',e=>{
@@ -1842,6 +1904,11 @@ async function init(retry=false){
  hero.hidden=false;hero.dataset.state='loading';hero.setAttribute('aria-busy','true');$('heroLoading').hidden=false;controls.hidden=true;
  $('catalogState').hidden=false;$('retry').hidden=true;$('status').textContent='Cargando catálogo…';
  try{
+  if(window.cmHomeRead&&window.CineMATECache&&!retry&&!deep&&!searching){
+   const read=window.cmHomeRead;delete window.cmHomeRead;
+   const data=await read;
+   if(Array.isArray(data?.movies)&&data.movies.length){installCatalog(validatePublicCatalog(data));return}
+  }
   const compact=$('filmDetail');
   if(compact&&!retry){
    const item=JSON.parse(compact.textContent);compact.remove();
