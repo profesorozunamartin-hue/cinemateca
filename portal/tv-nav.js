@@ -179,7 +179,10 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
  panel.id=mobile?'cmBooksMobile':'cmBooks';
  panel.innerHTML=(mobile?'<a href="/biblioteca">Biblioteca</a>':'')+links;
  if(mobile){panel.className='cm-book-popup';document.body.append(panel)}
- else{
+ else if(a.parentElement.classList.contains('cm-library-menu')){
+ box=a.parentElement;trigger=box.querySelector('button');
+ panel.className='genre-menu-panel collection-menu-panel';box.append(panel);
+ }else{
  box=document.createElement('div');box.className='genre-menu cm-movie-menu collection-menu cm-library-menu';
  a.before(box);trigger=document.createElement('button');trigger.type='button';trigger.className='header-link';
  trigger.setAttribute('aria-label','Categorías de Biblioteca');
@@ -200,14 +203,18 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
 // Radio loads only on demand. Keep the bottom navigation and its slot count intact.
 ;(()=>{
  const nav=document.querySelector('.masthead .header-menu');
- if(!nav||nav.querySelector('.cm-radios'))return;
- const link=document.createElement('a');
+ if(!nav)return;
+ const link=nav.querySelector('.cm-radios')||document.createElement('a');
+ if(link.dataset.bound)return;
+ link.dataset.bound='true';
+ if(!link.isConnected){
  link.className='cm-radios';link.href='#radios';link.textContent='Radios';
  link.setAttribute('aria-label','Radios del Mundo');
  link.setAttribute('aria-haspopup','dialog');
  link.style.cssText='display:inline-flex!important;align-items:center;min-height:36px';
  const live=nav.querySelector('.cm-tv-link');
  if(live)live.after(link);else nav.append(link);
+ }
  link.addEventListener('click',async e=>{
   e.preventDefault();e.stopPropagation();
   if(link.hasAttribute('aria-busy'))return;

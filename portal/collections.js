@@ -367,7 +367,7 @@ function setupCatalogMenus(){
  for(const [key,label,allLabel] of definitions){
   const href='/'+key+'.html',link=nav.querySelector('a[href="'+href+'"]');
   if(!link)continue;
-  const existing=key==='juegos'?link.closest('[data-retro-menu]'):null;
+  const existing=key==='juegos'?link.closest('[data-retro-menu]'):link.closest('[data-home-menu]');
   if(!existing&&link.closest('.collection-menu'))continue;
   const wrap=existing||node('div','genre-menu cm-movie-menu collection-menu'),toggle=existing?.querySelector('button')||node('button','header-link'),panel=existing?.querySelector('.genre-menu-panel')||node('div','genre-menu-panel collection-menu-panel');
   if(!existing){
@@ -378,7 +378,7 @@ function setupCatalogMenus(){
   }
   const active=location.pathname===href?new URLSearchParams(location.search).get('grupo')||'':null;
   function option(value,title){const a=node('a','genre-choice',title);a.href=href+(value?'?grupo='+encodeURIComponent(value):'');if(active===value)a.setAttribute('aria-current','page');return a}
-  const state={wrap,toggle,panel};let ready=!!existing,loading=false;
+  const state={wrap,toggle,panel};let ready=false,loading=false;
   if(!existing)panel.append(option('',allLabel));
   if(key==='juegos'){
    if(!existing)for(const name of (window.CineMATERetroCategories?.categoryOrder||[]).filter(n=>n!=='Mis juegos'))panel.append(option(name,name));
