@@ -199,3 +199,13 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 #covers.catalogTopics .catalogTile{height:18.4vh;border-radius:1vw;position:relative;padding:0;color:white;background:#19273b url('/sala-categorias.webp') no-repeat;background-size:400% 300%;box-shadow:inset 0 0 0 1px #ffffff20}
 #covers.catalogTopics .catalogTile:focus{box-shadow:0 0 0 .26vw #edcf92}
 #covers.catalogTopics span{position:absolute;inset:0;display:flex;align-items:flex-end;margin:0;padding:.85vw;font-weight:bold;font-size:1.46vw;text-shadow:0 2px 4px #000;background:linear-gradient(transparent 25%,#080e1966 55%,#080e19fa)}
+#episodesTV{width:54vw;padding:2vw 3vw;color:#fff;background:#10232cf7;border:1px solid #ffffff40;border-radius:1.6vw;text-align:center}
+#episodesTV::backdrop{background:#040c14ac}
+#episodesTV h2{font:700 2.3vw Georgia;margin:0 0 1vh;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#episodesTV div{display:flex;align-items:center;justify-content:space-between;font-size:1.7vw}
+#episodesTV button:disabled{opacity:.25}
+#episodesTV p{font-size:1.25vw;color:#efd1a2;margin:1vh 0 2vh}
+#episodesTV section{max-height:48vh;overflow:auto;scrollbar-width:none;padding:.6vw}
+#episodesTV section::-webkit-scrollbar{display:none}
+#episodesTV section button{display:block;width:100%;font-size:1.55vw;text-align:left;margin:.5vh 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#episodesTV section button:focus{background:#edcf92;color:#09161c}

@@ -4,6 +4,8 @@
  const find=selector=>document.querySelector(selector);
  const movie=location.pathname.startsWith('/pelicula/');
  const series=/^\/serie(?:\.html)?$/.test(location.pathname);
+ const params=new URLSearchParams(location.search);
+ const anime=/^\/infantil(?:\.html)?$/.test(location.pathname)&&params.get('serieTV')==='1';
  const live=location.pathname.startsWith('/canal/');
  let channelNumber='',highlight=null;
  let started=false,leaving=false,installed=false;
@@ -373,7 +375,7 @@
  function leave(){
   if(leaving)return true;
   leaving=true;
-  root.classList.remove('tvReady','tvFailed');
+  // Keep the last frame visible until the catalog takes over.
   // Back through the local player states, keeping the catalog entry and scroll position.
   const ref=new URL(document.referrer||'/',location.origin);
   if(ref.origin===location.origin&&/^\/sala-tv(?:\.html)?\/?$/.test(ref.pathname)){
@@ -430,12 +432,12 @@
   }
   activity();return true
  }
- // TV movie toolbar only. Keep the installed APK's handlers for other players.
-
- if(movie){
+ // Series use the same CineMATE toolbar and range events as movies.
+ const toolbar=movie||series||anime;
+ if(toolbar){
   const style=document.createElement('style');
   style.textContent=`
-   #screen .cm-captain-controls input.cm-tv-adjusting{outline:3px solid #e6bd7b!important;outline-offset:2px}
+   :is(#screen,.collection-screen) .cm-captain-controls input.cm-tv-adjusting{outline:3px solid #e6bd7b!important;outline-offset:2px}
    #screen .cm-captain-controls button.cm-tv-remote-focus{background-image:var(--glyph,none)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:50%!important}
   `;
   document.head.append(style)
@@ -450,7 +452,7 @@
   editing=null
  }
  function movieKey(k,repeat){
-  if(!movie||!host||covered||menu()||leaving||stopped||
+  if(!toolbar||!host||covered||menu()||leaving||stopped||
      find('.cm-web-shield:not([hidden]),.cm-app-lock-shield:not([hidden]),.cm-intro-overlay'))return false;
   const bar=host.querySelector(':scope > .cm-captain-controls');
   if(!bar)return false;
@@ -522,7 +524,7 @@
    if(action==='down'&&host?.classList.contains('cm-stage-manual')&&k==='ok'&&!host.querySelector('.cm-tv-remote-focus')){
     media?.focus({preventScroll:true});return 'native'
    }
-   if(movie&&action==='down'&&movieKey(k,repeat)){
+   if(toolbar&&action==='down'&&movieKey(k,repeat)){
     activity();
     host.dispatchEvent(new CustomEvent('cinemate:playeractivity',{bubbles:true,detail:{media}}));
     return true
@@ -542,7 +544,7 @@
     if(host?.contains(range))focusMovie(range);
     return true
    }
-   if(movie&&state==='playing'&&!covered&&host?.classList.contains('cm-tv-asleep')){
+   if(toolbar&&state==='playing'&&!covered&&host?.classList.contains('cm-tv-asleep')){
     // Reveal only CineMATE's controls. Leave the provider and playback untouched.
     host.classList.remove('cm-tv-asleep');
     until=now()+HOLD;
@@ -566,9 +568,21 @@
    clearInterval(timer);
    return;
   }
-  if(!started&&(movie||series)){
-   const go=find(movie?'.player-cover-play:enabled':'#playSeries:enabled');
-   if(go&&go.getClientRects().length){
+  if(!started&&(movie||series||anime)){
+   const episode=params.get('episodio'),season=params.get('temporada');
+   let go;
+   if(movie)go=find('.player-cover-play:enabled');
+   else if(anime&&/^\d{1,12}$/.test(episode)){
+    if(season!==null&&/^\d+$/.test(season)){
+     const tab=find('.collection-episodes button[data-season="'+season+'"]');
+     if(tab&&tab.getAttribute('aria-pressed')!=='true')tab.click();
+     go=find('.collection-episode-card[data-episode="'+episode+'"]:enabled')
+    }else if(season===null)go=find('.collection-episode-card[data-episode="'+(Number(episode)-1)+'"]:enabled')
+   }else if(series){
+    if(!episode)go=find('#playSeries:enabled');
+    else if(/^[1-9]\d{0,3}$/.test(episode))go=document.querySelectorAll('#episodeGrid .episode-card')[Number(episode)-1]
+   }
+   if(go&&!go.disabled&&go.getClientRects().length){
     window.cmLaunch?.complete(go.closest('.player-cover'));
     started=true;go.click()
    }

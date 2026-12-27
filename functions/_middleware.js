@@ -136,7 +136,7 @@ export async function onRequest(context){
      content:"";position:absolute;inset:0 0 auto;height:12%;background:#141921;pointer-events:none;z-index:44
     }
     html body .cm-tv-playing.cm-stage-manual::after{inset:auto 0 0}
-   </style>${path.startsWith('/canal/')?'':'<script src="/tv-launch.js?v=1"></script>'}<script defer src="/tv-stage.js?v=22"></script>`,{html:true});
+   </style>${path.startsWith('/canal/')?'':'<script src="/tv-launch.js?v=1"></script>'}<script defer src="/tv-stage.js?v=23"></script>`,{html:true});
   }}).transform(response);
  }
  if(!tv)response=await versioned(request,response);
