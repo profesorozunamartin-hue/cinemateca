@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T23:05:28.264916+00:00",
+  "checkedAt": "2026-12-27T00:48:56.811988+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -196,8 +196,8 @@
     {
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
     },
     {
       "id": "hiox-senado",
@@ -364,8 +364,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-abc-tv-paraguay",
@@ -10672,6 +10672,36 @@
     {
       "id": "tv-ua-tva",
       "name": "TVA",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-bein-sports-xtra-en",
+      "name": "beIN SPORTS XTRA (inglés)",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-tennis-channel",
+      "name": "Tennis Channel",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-sports-first-tv",
+      "name": "Sports First TV",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-nbc-sports-now",
+      "name": "NBC Sports NOW",
+      "status": "unknown",
+      "detail": "No YouTube identifier"
+    },
+    {
+      "id": "tv-us-ftf-sports",
+      "name": "FTF Sports",
       "status": "unknown",
       "detail": "No YouTube identifier"
     }
