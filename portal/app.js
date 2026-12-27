@@ -624,7 +624,14 @@ function measureShelfArt(m){
  let resolve;const task=new Promise(r=>{resolve=r});shelfArtPending.set(url,task);shelfArtQueue.push({url,resolve});pumpShelfArt();return task;
 }
 function eligibleHomeGroups(groups){return groups.map(g=>({...g,movies:distinctShelf(g.movies)})).filter(g=>g.movies.length>=HOME_SHELF_MIN)}
-function genreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
+const groupedGenres=new WeakMap();
+function genreGroups(list){
+ if(groupedGenres.has(list))return groupedGenres.get(list);
+ const result=buildGenreGroups(list);
+ groupedGenres.set(list,result);
+ return result;
+}
+function buildGenreGroups(list){const groups=new Map();for(const m of list){const values=movieGenres(m);for(const value of values.length?values:['']){const key=genreKey(value)||'__sin_genero';if(!groups.has(key))groups.set(key,{key,label:genreLabel(value),movies:[]});groups.get(key).movies.push(m)}}return [...groups.values()].sort((a,b)=>a.key==='__sin_genero'?1:b.key==='__sin_genero'?-1:a.label.localeCompare(b.label,'es'))}
 // Load missing artwork only for visible OK.ru cards. Share requests across shelves.
 const okTasks=new Map(),okQueue=[],okCards=new WeakMap();
 let okActive=0;
@@ -1359,8 +1366,9 @@ const heroAudienceTitles=new Set([["Batman",2022],["The Batman",2022],["Batman i
 const heroAudienceArt=new Map(Object.entries({"batman|2022":["https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/622b88a1b2fd8c568b0ebaf4/1647020193768/Better%2Bbat%2B.png?format=1500w"],"the batman|2022":["https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/622b88a1b2fd8c568b0ebaf4/1647020193768/Better%2Bbat%2B.png?format=1500w"],"thor ragnarok|2017":["https://hdqwalls.com/wallpapers/thor-ragnarok-hd-2.jpg","https://images.hdqwalls.com/download/thor-ragnarok-movie-2018-8o-3840x2160.jpg"],"fuego contra fuego|1995":["https://s.afisha.ru/mediastorage/10/fd/d982baeda9a847fcb1bd50a1fd10.jpg"],"heat|1995":["https://s.afisha.ru/mediastorage/10/fd/d982baeda9a847fcb1bd50a1fd10.jpg"]}));
 function heroAudienceKeys(m){return [m.title,m.original,m.originalTitle,m.original_title].filter(Boolean).map(t=>heroAudienceKey(t,m.year))}
 function heroAudienceMatch(m){
- const y=Number(m.year),names=[m.title,m.original,m.originalTitle,m.original_title].map(normalize).join(' ');
+ const y=Number(m.year);
  if(!y||y<1980||m.channel||m.collectionPath)return false;
+ const names=[m.title,m.original,m.originalTitle,m.original_title].map(normalize).join(' ');
  return heroAudienceKeys(m).some(k=>heroAudienceTitles.has(k))||/\b(batman|thor|avengers|vengadores|spider[ -]?man|hombre arana|superman|jurassic|terminator|predator|depredador|rocky|rambo|matrix|alien|robocop|harry potter|star wars|indiana jones|titanic|gladiador|volver al futuro|back to the future|mision imposible|mission impossible|rapidos y furiosos|fast and furious|toy story|shrek|rey leon|transformers|karate kid|john wick|mad max|duro de matar|die hard|mortal kombat|street fighter|transportador|transporter|piratas del caribe|senor de los anillos|nueve reinas|relatos salvajes|secreto de sus ojos)\b/.test(names);
 }
 function heroExtraArt(m){return [...new Set(heroAudienceKeys(m).flatMap(k=>heroAudienceArt.get(k)||[]))]}
@@ -1384,8 +1392,14 @@ async function qualifyHero(m,priority='low'){
 }
 const openingBank=Array.isArray(window.CM_OPENING)?window.CM_OPENING.filter(m=>m&&m.id&&m.title&&/^\/opening\/[a-f0-9]{24}\.webp$/.test(m.art||'')).slice(0,20):[];
 let openingPick=null,openingShownAt=0;
+const openingsById=new Map();
+for(const item of openingBank){
+ const id=String(item.id);
+ if(!openingsById.has(id))openingsById.set(id,[]);
+ openingsById.get(id).push(item);
+}
 function localOpeningArt(m){
- const item=openingBank.find(x=>String(x.id)===String(m.id)&&x.source===(x.wide?m.backdrop:m.poster));
+ const item=openingsById.get(String(m.id))?.find(x=>x.source===(x.wide?m.backdrop:m.poster));
  return item?{url:new URL(item.art,location.origin).href,wide:!!item.wide}:null;
 }
 function chosenHeroArt(m){return localOpeningArt(m)?.url||wideArt(m)||m.poster}
@@ -1503,35 +1517,7 @@ function fillHero(slide,m,keepOpening=false){
  if(art){if(art.portrait)delete img.dataset.cmWide;else img.dataset.cmWide='1';img.dataset.cmHeroKey=heroArtKey(m);img.onload=()=>{img.hidden=false};img.onerror=()=>{img.hidden=true};img.src=art.url;if(img.complete&&(art.portrait?img.naturalWidth>=500&&img.naturalHeight>=700:img.naturalWidth>=HERO_MIN_WIDTH&&img.naturalHeight>=HERO_MIN_HEIGHT))img.hidden=false;if(https(art.url)?.hostname==='image.tmdb.org')markTMDB()}
  return img;
 }
-// Keep just the last approved public cover in this tab during a short trip away.
-const mobileHome=()=>document.documentElement.classList.contains('cm-mobile-home');
-function rememberMobileCover(m){
- if(!mobileHome()||!m||adultFilm(m)||m.collectionPath)return;
- const art=approvedHeroArt.get(String(m.id));
- if(!art||!https(art.url))return;
- try{sessionStorage.setItem('cm-home-cover-v1',JSON.stringify({at:Date.now(),profile:localStorage.getItem('cm-progress-profile-v1'),title:m.title,year:m.year,genre:m.genre,synopsis:m.synopsis,portrait:!!art.portrait,src:art.url}))}catch{}
-}
-function restoreMobileCover(){
- if(!mobileHome()||routeId()!==null||searchRoute()||movieCatalogPage)return;
- try{
-  const item=JSON.parse(sessionStorage.getItem('cm-home-cover-v1'));
-  if(!item||item.profile!==localStorage.getItem('cm-progress-profile-v1')||!Number.isFinite(item.at)||Date.now()-item.at<0||Date.now()-item.at>120000||!https(item.src))return;
-  const image=$('heroImage');
-  image.onload=()=>{
-   if(hero.dataset.state!=='loading'||hero.getAttribute('aria-busy')!=='true'||image.src!==item.src)return;
-   $('heroTitle').textContent=item.title;
-   $('heroMeta').textContent=[item.year,item.genre].filter(Boolean).join(' · ');
-   $('heroSynopsis').textContent=item.synopsis||'';
-   $('heroPlay').hidden=true;
-   $('heroLoading').hidden=true;
-   image.hidden=false;
-   hero.dataset.state='preview';
-  };
-  if(item.portrait)delete image.dataset.cmWide;else image.dataset.cmWide='1';
-  image.fetchPriority='high';image.src=item.src;
- }catch{}
-}
-function showHero(keepOpening=false){const m=heroMovies[heroIndex];if(!m)return null;const img=fillHero($('heroSlide'),m,keepOpening);rememberMobileCover(m);syncDots();return img}
+function showHero(keepOpening=false){const m=heroMovies[heroIndex];if(!m)return null;const img=fillHero($('heroSlide'),m,keepOpening);syncDots();return img}
 async function selectHero(index,manual=false,direction=1){
  if(heroMovies.length<2||heroMoving)return;
  const next=(index+heroMovies.length)%heroMovies.length;
@@ -1554,7 +1540,7 @@ async function selectHero(index,manual=false,direction=1){
   void incoming.offsetWidth;
   await heroWaitForMotion(incoming,()=>{old.style.transform=to;incoming.style.transform=center});
   old.remove();incoming.classList.remove('hero-slide-incoming','hero-slide-css-motion');incoming.style.transform='';
-  incoming.inert=false;incoming.removeAttribute('aria-hidden');heroIndex=next;rememberMobileCover(heroMovies[next]);syncDots();preloadNext();
+  incoming.inert=false;incoming.removeAttribute('aria-hidden');heroIndex=next;syncDots();preloadNext();
  }finally{heroMoving=false;armHero();refreshHeroBackdrop()}
 }
 function randomSample(list,limit){
@@ -1565,12 +1551,16 @@ function randomSample(list,limit){
 function advanceHero(delta,manual=false){selectHero(heroIndex+delta,manual,delta<0?-1:1)}
 async function feature(){
  if(movieCatalogPage){hero.hidden=true;controls.hidden=true;hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return;}
- const version=++heroSelectionVersion;stopHero();controls.hidden=true;if(hero.dataset.state!=='preview')hero.dataset.state='loading';
+ const version=++heroSelectionVersion;stopHero();controls.hidden=true;hero.dataset.state='loading';
  const historyKey='cm-hero-rotation-v3',work=m=>heroAudienceKey(m.original||m.originalTitle||m.original_title||m.title,m.year);
  let recent=[];try{const saved=JSON.parse(localStorage.getItem(historyKey)||'[]');if(Array.isArray(saved))recent=saved.filter(x=>typeof x==='string').slice(-40)}catch{}
  const previous=new Set(recent.slice(-HERO_LIMIT)),seen=new Set(recent),acceptedWorks=new Set();
+ const artAvailability=new WeakMap();
  const pool=randomSample(distinctShelf([...movies,PINNED_HERO,PIGLIA_HERO]).filter(m=>heroAudienceMatch(m)&&(hasHeroArt(m)||m.year&&m.synopsis)),movies.length+2);
- function hasHeroArt(m){return !!(localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||heroExtraArt(m).length||m.collectionPath)}
+ function hasHeroArt(m){
+  if(!artAvailability.has(m))artAvailability.set(m,!!(localOpeningArt(m)?.wide||customWideArt(m)||storedWideArt(m)||heroExtraArt(m).length||m.collectionPath));
+  return artAvailability.get(m);
+ }
  // Mix recognised films and the full eligible catalogue, with genre diversity.
  // Prefer unseen titles; only revisit old titles if the fresh selection cannot fill the carousel.
  const patterns=[/accion|aventura/,/comedia/,/drama|romance/,/terror|suspenso|thriller/,/ciencia ficcion/,/cine argentino/,/cine negro|noir/,/western|oeste/,/familiar|animacion|infantil/,/documental/,/musical/,/fantasia/,/belic/];
@@ -1581,7 +1571,13 @@ async function feature(){
   while(queues.some(q=>q.length))for(const q of queues)if(q.length)out.push(q.shift());
   return out;
  }
- const fresh=pool.filter(m=>!seen.has(work(m))),older=pool.filter(m=>seen.has(work(m))&&!previous.has(work(m))),last=pool.filter(m=>previous.has(work(m)));
+ const fresh=[],older=[],last=[];
+ for(const m of pool){
+  const key=work(m);
+  if(previous.has(key))last.push(m);
+  else if(seen.has(key))older.push(m);
+  else fresh.push(m);
+ }
  const candidates=[],queued=new Set();
  function enqueue(list){for(const m of spread(list)){const key=work(m);if(queued.has(key))continue;queued.add(key);candidates.push(m)}}
  // On phones, start with one locally hosted, verified panorama already present in the live catalog.
@@ -1737,16 +1733,36 @@ function validatePublicCatalog(data){
  if(!data||!Array.isArray(data.movies))throw Error(data?.error||'Respuesta inválida');
  return {catalogVersion:typeof data.catalogVersion==='string'?data.catalogVersion:'',movies:data.movies.filter(valid).map(m=>m.id==='editorial-gallito-ciego-2001'||m.url==='https://www.youtube.com/watch?v=A3q7nlNE9_U'?{...m,poster:"https://m.media-amazon.com/images/M/MV5BZThkZjZlNzUtYzNkMS00YmRlLWFlNTYtZWFjMWFlNjRjOWZhXkEyXkFqcGc%40._V1_.jpg",posterFallbacks:["https://i.ytimg.com/vi/A3q7nlNE9_U/hqdefault.jpg"]}:m)};
 }
-function readLocalCatalog(){
- try{const saved=JSON.parse(localStorage.getItem(LOCAL_CATALOG_KEY)||'null');
+const overflowName='cm-public-v4',overflowPath='/__cm-public-v4';
+async function readLocalCatalog(){
+ try{
+  let saved;
+  const raw=localStorage.getItem(LOCAL_CATALOG_KEY);
+  if(raw==='{"overflow":true}'){
+   const hit=await Promise.race([caches.open(overflowName).then(cache=>cache.match(overflowPath)),new Promise(resolve=>setTimeout(resolve,300))]);
+   if(!hit)return null;
+   saved=await hit.json();
+  }else saved=JSON.parse(raw||'null');
   if(!saved||!Number.isFinite(saved.savedAt)||Date.now()-saved.savedAt<0||Date.now()-saved.savedAt>LOCAL_CATALOG_MAX_AGE)return null;
   const cached=validatePublicCatalog(saved.data);
   cached.savedAt=saved.savedAt;
   return cached;
  }catch{return null}
 }
-function saveLocalCatalog(data){
- try{const savedAt=Date.now();localStorage.setItem(LOCAL_CATALOG_KEY,JSON.stringify({savedAt,data}));try{sessionStorage.setItem('cm-catalog-written',String(savedAt))}catch{}if(isCineMobile){const version=/^[0-9]+\.[A-Z]{2}\.(?:verified|not-needed|unconfigured)\.[0-9]+$/.test(data.catalogVersion||'')?data.catalogVersion:'';document.cookie='cm_catalog_snapshot='+version+'; Path=/pelicula/; Max-Age='+(version?120:0)+'; SameSite=Strict; Secure'}}catch{}
+async function saveLocalCatalog(data){
+ try{
+  const savedAt=Date.now(),payload=JSON.stringify({savedAt,data});
+  try{
+   localStorage.setItem(LOCAL_CATALOG_KEY,payload);
+  }catch(error){
+   // The public catalog can exceed the browser's localStorage quota.
+   if(error.name!=='QuotaExceededError'||!window.caches)return;
+   const cache=await caches.open(overflowName);
+   await cache.put(overflowPath,new Response(payload,{headers:{'Content-Type':'application/json'}}));
+   localStorage.setItem(LOCAL_CATALOG_KEY,'{"overflow":true}');
+  }
+  try{sessionStorage.setItem('cm-catalog-written',String(savedAt))}catch{}
+  if(isCineMobile){const version=/^[0-9]+\.[A-Z]{2}\.(?:verified|not-needed|unconfigured)\.[0-9]+$/.test(data.catalogVersion||'')?data.catalogVersion:'';document.cookie='cm_catalog_snapshot='+version+'; Path=/pelicula/; Max-Age='+(version?120:0)+'; SameSite=Strict; Secure'}}catch{}
 }
 function localCatalogFresh(cached){const age=Date.now()-cached.savedAt;return age>=0&&age<MOBILE_CATALOG_FRESH}
 function fetchPublicCatalog(retry=false){
@@ -1810,16 +1826,16 @@ async function init(retry=false){
   const compact=$('filmDetail');
   if(compact&&!retry){
    const item=JSON.parse(compact.textContent);compact.remove();
-   const saved=readLocalCatalog();
+   const saved=await readLocalCatalog();
    if(saved&&item.catalogVersion&&saved.catalogVersion===item.catalogVersion&&saved.movies.some(m=>String(m.id)===String(item.movie?.id))){installCatalog(saved);return}
    const data=await fetchPublicCatalog();installCatalog(data);return;
   }
   const embedded=$('filmCatalog');
   if(embedded&&!retry){const data=validatePublicCatalog(JSON.parse(embedded.textContent));embedded.remove();saveLocalCatalog(data);installCatalog(data);return}
-  const cached=!deep&&!retry?readLocalCatalog():null;
-  if(cached){restoreMobileCover();installCatalog(cached);if((phoneCatalog||isCineMobile)?!localCatalogFresh(cached):Date.now()-cached.savedAt>=15000)refreshLocalCatalog(cached);return}
+  const cached=!deep&&!retry?await readLocalCatalog():null;
+  if(cached){installCatalog(cached);if((phoneCatalog||isCineMobile)?!localCatalogFresh(cached):Date.now()-cached.savedAt>=15000)refreshLocalCatalog(cached);return}
 
-  if(!retry)restoreMobileCover();
+
   const data=await fetchPublicCatalog(retry);installCatalog(data);
  }catch(e){
   if(routeId()!==null)detailError('No se pudo conectar con el catálogo. Volvé a cargar la página para reintentar.');
