@@ -32,10 +32,18 @@
   img.removeAttribute('srcset');img.removeAttribute('sizes');
   const responsive=img.loading==='lazy'&&choose!==thumbnail;
   function next(){const c=list[i++];if(!c){img.onload=img.onerror=null;failed();return}img.onload=()=>{if(img.naturalWidth<c.minW||img.naturalHeight<c.minH){next();return}img.onload=img.onerror=null;done(img)};img.onerror=next;img.removeAttribute('srcset');img.removeAttribute('sizes');const match=responsive&&c.url.match(/^https:\/\/image\.tmdb\.org\/t\/p\/(?:original|w780)\/([\w-]+\.(?:jpg|jpeg|png|webp))$/i);if(match){
+   if(i===1&&window.CineMATEPoster){
+    const target=Math.min(innerWidth*(innerWidth<=600 ? .55 : innerWidth<=1000 ? .33 : .25)*devicePixelRatio,780);
+    const width=[342,500,780].find(w=>w>=target)||780;
+    if(window.CineMATEPoster(img,'https://image.tmdb.org/t/p/w'+width+'/'+match[1])){
+     img.onload=()=>{if(img.naturalWidth<150||img.naturalHeight<150){next();return}img.onload=img.onerror=null;done(img)};
+     return;
+    }
+   }
    // Retry the catalog URL directly if the browser selected a broken rendition.
    const retry=()=>{if(img.currentSrc===c.url)return next();img.onerror=next;img.onload=()=>{if(!img.naturalWidth)return next();img.onload=img.onerror=null;done(img)};img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=c.url};
    img.onerror=retry;
-   img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.srcset=[342,500,780].map(w=>'https://image.tmdb.org/t/p/w'+w+'/'+match[1]+' '+w+'w').join(', ');img.onload=()=>{if(img.naturalWidth<150||img.naturalHeight<150){retry();return}img.onload=img.onerror=null;done(img)}}img.src=c.url}
+   img.sizes='(max-width:600px) 55vw,(max-width:1000px) 33vw,25vw';img.srcset=[342,500,780].map(w=>'https://image.tmdb.org/t/p/w'+w+'/'+match[1]+' '+w+'w').join(', ');img.onload=()=>{if(img.naturalWidth<150||img.naturalHeight<150){retry();return}img.onload=img.onerror=null;done(img)}}else if(i===1&&window.CineMATEPoster?.(img,c.url))return;img.src=c.url}
   next();
  }
  function movieFallback(m){if(m.provider!=='youtube')return '';try{const u=new URL(m.url),id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];return /^[\w-]{11}$/.test(id||'')?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''}catch{return ''}}

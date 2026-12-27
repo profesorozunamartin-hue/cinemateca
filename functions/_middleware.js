@@ -1,3 +1,4 @@
+import {versioned} from './_web-cache.js';
 import {decorate,tvTemplate,live} from './_studio.js';
 import {tvData} from './_tv.js';
 import {authenticateEntry,entryEnabled} from './_entry.js';
@@ -33,7 +34,7 @@ export async function onRequest(context){
  }
  if(path==='/api/sala'&&request.method==='GET')return next();
  const gated=entryEnabled(env,request.url);
- if(!gated&&!tv)return next();
+ if(!gated&&!tv)return versioned(request,await next());
  // Administration has its own independent credentials; keep public art endpoints available to it.
  if(path==='/descargas/cinemate-tv.apk'||path==='/r3.apk')return next();
  if(/^\/api\/(?:accounts|admin|poster|backdrop|studio-art)(?:\/|$)/.test(path)||/^\/(?:admin|ingreso)(?:\.html|\/|$)/.test(path)||path==='/creditos.html'||path==='/creditos')return next();
@@ -138,6 +139,7 @@ export async function onRequest(context){
    </style>${path.startsWith('/canal/')?'':'<script src="/tv-launch.js?v=1"></script>'}<script defer src="/tv-stage.js?v=22"></script>`,{html:true});
   }}).transform(response);
  }
+ if(!tv)response=await versioned(request,response);
  const out=new Response(response.body,response);
  out.headers.set('Cache-Control','private, no-store');
  if(gate.cookie)out.headers.append('Set-Cookie',gate.cookie);

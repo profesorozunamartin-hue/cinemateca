@@ -6,7 +6,7 @@ const nav=document.querySelector('.header-menu'),series=nav?.querySelector('a[hr
 if(series){let last=series;for(const [key,label] of Object.entries(sections)){const existing=nav.querySelector('a[href="/'+key+'.html"]');if(existing){last=existing;continue}const a=node('a',key===kind?'collection-current':'',label);a.href='/'+key+'.html';if(key===kind)a.setAttribute('aria-current','page');last.after(a);last=a;}}
 const catalogRequests=new Map();
 const embeddedCatalog=(()=>{try{const data=JSON.parse(document.getElementById('collectionInitial')?.textContent||'null');return Array.isArray(data?.items)&&data.items.length?data:null}catch(_){return null}})();
-function catalogJSON(path){if(catalogRequests.has(path))return catalogRequests.get(path);const promise=(async()=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);try{const r=await fetch(path,{cache:'default',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}})();catalogRequests.set(path,promise);promise.catch(()=>{if(catalogRequests.get(path)===promise)catalogRequests.delete(path)});return promise}
+function catalogJSON(path){if(catalogRequests.has(path))return catalogRequests.get(path);const promise=(async()=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);try{const r=await (window.CineMATECache?.request||fetch)(path,{cache:'default',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}})();catalogRequests.set(path,promise);promise.catch(()=>{if(catalogRequests.get(path)===promise)catalogRequests.delete(path)});return promise}
 const networkOrder=['Nickelodeon','Cartoon Network','Fox Kids','Hanna-Barbera','Disney','Warner Channel','Marvel','Otros'];
 const directOk=s=>s?.directOk===true&&s.provider==='okru'&&sections[s.section]&&Array.isArray(s.episodes)&&s.episodes.length===s.count&&s.episodes.every(e=>/^\d{1,20}$/.test(e.id)&&Number.isInteger(e.season)&&typeof e.title==='string');
 const referenceOk=s=>directOk(s)||s?.reference===true&&/^https:\/\/(?:www\.)?lacartoons\.com\/serie\/\d+\/?$/.test(s.source||'')&&networkOrder.includes(s.network);
@@ -53,7 +53,9 @@ function setYoutubeArt(img,id,priority=false,success=()=>{},failure=()=>img.remo
  const variants=['maxresdefault.jpg','sddefault.jpg','hqdefault.jpg'];let i=0;
  img.alt='';img.loading=priority?'eager':'lazy';img.decoding='async';img.fetchPriority=priority?'high':'auto';img.draggable=false;
  function next(){if(++i>=variants.length){img.onload=img.onerror=null;failure();return}img.src='https://i.ytimg.com/vi/'+id+'/'+variants[i]}
- img.onload=()=>{if(img.naturalWidth<(i===0?1280:i===1?640:300)||img.naturalHeight<(i===0?720:i===1?360:180)){next();return}success()};img.onerror=next;img.src='https://i.ytimg.com/vi/'+id+'/'+variants[i];
+ img.onload=()=>{if(img.naturalWidth<(i===0?1280:i===1?640:300)||img.naturalHeight<(i===0?720:i===1?360:180)){next();return}success()};img.onerror=next;
+ const first='https://i.ytimg.com/vi/'+id+'/'+variants[i];
+ if(!window.CineMATEPoster?.(img,first))img.src=first;
 }
 function editorialPoster(s,hero=false){if(hero&&s.backdrop)return s.backdrop;if(s.manualPoster&&s.poster)return s.poster;if(s.slug==='grandes-conciertos')return "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRR4MrSbznA7Cv4IqZYmg5oXZk_hX3GPWpb2EoAwKDwQ&s=10";if(s.slug==='gustavo-cerati-1959')return "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw3HXFalXh7BbXJb3iOwyScMEHOGuduwSJtQwFt8n3FOfY1K7V_mZINJk&s=10";if(s.slug==='debate-foucault-chomsky')return '/featured/foucault-chomsky-'+(hero?'hero':'poster')+'.webp';if(s.slug==='borges-por-piglia')return 'https://www.cadena3.com/admin/playerswf/fotos/ARCHI_896471.jpg';if(s.slug==="el-rati-horror-show")return hero?"https://aquafilms.com.ar/wp-content/uploads/2014/03/img-fernando-carrera01.jpg":"https://aquafilms.com.ar/wp-content/uploads/2014/03/ERHS-400x600.jpg";return s.slug==="los-maestros-del-pensamiento-tomas-abraham"?'/featured/abraham-'+(hero?'hero':'poster')+'.webp':''}
 function setCollectionArt(img,s,priority=false){
@@ -303,7 +305,15 @@ async function load(){
  }
  const cartoons=(home||kind==='infantil')?catalogJSON('/cartoons-data.json').catch(()=>null):null;
  let source;
- if(!home&&kind){try{source=await catalogJSON('/api/collection-index?section='+encodeURIComponent(kind)+(id?'&id='+encodeURIComponent(id):''))}catch(_){}}
+ if(!home&&kind){
+  const base='/api/collection-index?section='+encodeURIComponent(kind);
+  const detail=id?'&id='+encodeURIComponent(id):'';
+  try{
+   source=await catalogJSON(window.CineMATECache?base:base+detail);
+   if(window.CineMATECache&&kind==='documentales'&&id&&!source.items.some(row=>row.slug===id))
+    source=await catalogJSON(base+detail);
+  }catch(_){}
+ }
  const playable=playableItems(source||(kind==='documentales'&&embeddedCatalog)||await catalogJSON('/collections-data.json'));
  if(!cartoons)return playable;
  try{const data=await cartoons;if(!data)return playable;return [...playable,...marvelItems(data),...nickelodeonItems(data),...otrosItems(data),...warnerItems(data)]}catch(_){return playable}
@@ -341,14 +351,14 @@ function setupCatalogMenus(){
 
  const json=catalogJSON;
  let seriesPromise=null,collectionsPromise=null;
- function memoSeries(){return seriesPromise||(seriesPromise=json('/series-data.json').catch(e=>{seriesPromise=null;throw e}))}
+ function memoSeries(){return seriesPromise||(seriesPromise=(window.CineMATECache?json('/api/series-index?v=2').catch(()=>json('/series-data.json')):json('/series-data.json')).catch(e=>{seriesPromise=null;throw e}))}
  function memoCollections(){return collectionsPromise||(collectionsPromise=json('/collections-data.json').catch(e=>{collectionsPromise=null;throw e}))}
  async function categories(key){
   if(key==='juegos')return (window.CineMATERetroCategories?.categoryOrder||[]).filter(n=>n!=='Mis juegos').map(n=>[n,n]);
   if(key==='series'){
    const data=await memoSeries(),valid=(data.series||[]).filter(s=>s&&s.slug!=='el-puntero'&&typeof s.title==='string'&&s.playlist&&Number.isInteger(s.count)&&s.count>=1&&s.count<=2000);
    const choices=groupSeries([{slug:'el-puntero',country:'Argentina',genre:'Drama político'},...valid]).map(g=>[g.key,g.title]);
-   if(data.series?.some(s=>s && !s.hidden && (s.playlist || s.directEpisodes && s.episodes?.length===s.count)
+   if(data.series?.some(s=>s && !s.hidden && (s.playlist || s.directEpisodes && (s.episodeIndexValid===true||s.episodes?.length===s.count))
       && s.count>0 && s.count<=2000 && window.CMDiscover?.info(s).labels.has('Anime')) || (await window.CMAnimeSeries()).length)
     choices.unshift(['coleccion-anime','Anime']);
    return choices;

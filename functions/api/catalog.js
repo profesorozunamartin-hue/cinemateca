@@ -1,3 +1,4 @@
+import {fingerprint} from '../_web-cache.js';
 import {previewCovers} from '../_data/preview-covers.js';
 import {mergeDecember26} from '../_data/ok-films-20261226.js';
 import {live,mergeRows} from '../_studio.js';
@@ -96,7 +97,11 @@ async function publicResponse(stored,state,context){
  headers.set('X-CineMATE-YouTube-Audit','disabled');
  headers.set('X-CineMATE-YouTube-Hidden','0');
  if(stamp&&Number(stamp)>0)headers.set('X-CineMATE-Catalog-Version',[stamp,country,'not-needed',0].join('.'));
- const response=new Response(JSON.stringify({...data,movies:visible}),{status:200,headers});
+ const body=JSON.stringify({...data,movies:visible});
+ if(context.request.headers.has('X-CM-Check')){
+  try{headers.set('X-CM-Content',await fingerprint(new TextEncoder().encode(body)))}catch{}
+ }
+ const response=new Response(body,{status:200,headers});
  if(cache&&key){
   try{
    const copy=response.clone();
