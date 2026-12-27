@@ -360,20 +360,40 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
         for (const [code, title] of entries) button(title, () => load(next, code), grid);
         status.textContent = '';
       } else {
+        const onFirst = (initial) => {
+          if (signal.aborted || append) return;
+          rows.push(...initial);
+          render(initial);
+          status.textContent = 'Buscando más emisoras…';
+          if (tv && root.activeElement === nav.querySelector('[aria-pressed=true]'))
+            focus(grid.querySelector('button'));
+        };
         const result =
           next === 'fav'
             ? { rows: saved }
-            : await directory({ mode: next, value: arg, offset, signal, hls });
+            : await directory({ mode: next, value: arg, offset, signal, hls, onFirst });
         if (signal.aborted) return;
-        const ids = new Set(rows.flatMap((x) => [x.id, x.url]));
+        // Preserve focus and active audio when a later directory adds alternatives.
+        if (!append && rows.length) {
+          const incoming = new Map(result.rows.map(x => [x.id, x]));
+          for (const x of rows) {
+            const match = incoming.get(x.id);
+            if (match) x.alternates = [...new Set([...x.alternates, match.url, ...match.alternates])].filter(url => url !== x.url);
+          }
+        }
+        const ids = new Set(rows.flatMap((x) => [x.id, x.url, ...x.alternates]));
         const fresh = result.rows.filter((x) => !ids.has(x.id) && !ids.has(x.url));
         rows.push(...fresh);
         // Keep the first TV render small even when local feeds contain hundreds of entries.
-        let start = 0;
+        const initialCount = append ? 0 : grid.children.length;
+        let start = 0, firstBatch = true;
         function batch() {
           const before = grid.children.length;
-          render(fresh.slice(start, start + 48));
-          start += 48;
+          const end = firstBatch ? 48 - initialCount : start + 48;
+          const moved = !firstBatch;
+          firstBatch = false;
+          if (end > start) render(fresh.slice(start, end));
+          start = end;
           more.hidden = start >= fresh.length && !result.more;
           more.textContent = 'Mostrar más';
           more.onclick =
@@ -383,7 +403,7 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
                   offset += 100;
                   load(next, arg, true);
                 };
-          if (start > 48) {
+          if (moved) {
             const firstNew = grid.children[before];
             focus(
               firstNew?.querySelector('button') ||

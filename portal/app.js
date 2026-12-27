@@ -1708,13 +1708,15 @@ function validatePublicCatalog(data){
 function readLocalCatalog(){
  try{const saved=JSON.parse(localStorage.getItem(LOCAL_CATALOG_KEY)||'null');
   if(!saved||!Number.isFinite(saved.savedAt)||Date.now()-saved.savedAt<0||Date.now()-saved.savedAt>LOCAL_CATALOG_MAX_AGE)return null;
-  return validatePublicCatalog(saved.data);
+  const cached=validatePublicCatalog(saved.data);
+  cached.savedAt=saved.savedAt;
+  return cached;
  }catch{return null}
 }
 function saveLocalCatalog(data){
  try{localStorage.setItem(LOCAL_CATALOG_KEY,JSON.stringify({savedAt:Date.now(),data}));if(isCineMobile){const version=/^[0-9]+\.[A-Z]{2}\.(?:verified|not-needed|unconfigured)\.[0-9]+$/.test(data.catalogVersion||'')?data.catalogVersion:'';document.cookie='cm_catalog_snapshot='+version+'; Path=/pelicula/; Max-Age='+(version?120:0)+'; SameSite=Strict; Secure'}}catch{}
 }
-function localCatalogFresh(){try{const saved=JSON.parse(localStorage.getItem(LOCAL_CATALOG_KEY)||'null');const age=Date.now()-saved?.savedAt;return Number.isFinite(age)&&age>=0&&age<MOBILE_CATALOG_FRESH}catch{return false}}
+function localCatalogFresh(cached){const age=Date.now()-cached.savedAt;return age>=0&&age<MOBILE_CATALOG_FRESH}
 function fetchPublicCatalog(retry=false){
  if(catalogRequest)return catalogRequest;
  catalogRequest=requestPublicCatalog(retry).finally(()=>{catalogRequest=null});
@@ -1753,6 +1755,7 @@ function applyPendingCatalog(){
 async function refreshLocalCatalog(previous){
  try{
   const fresh=await fetchPublicCatalog();
+  if(previous.catalogVersion&&previous.catalogVersion===fresh.catalogVersion)return;
   if(JSON.stringify(previous.movies)===JSON.stringify(fresh.movies))return;
   pendingCatalog=fresh;
   if(detailMovie)renderFilmCast(detailMovie);
@@ -1782,7 +1785,7 @@ async function init(retry=false){
   const embedded=$('filmCatalog');
   if(embedded&&!retry){const data=validatePublicCatalog(JSON.parse(embedded.textContent));embedded.remove();saveLocalCatalog(data);installCatalog(data);return}
   const cached=!deep&&!retry?readLocalCatalog():null;
-  if(cached){installCatalog(cached);if(!(phoneCatalog||isCineMobile)||!localCatalogFresh())refreshLocalCatalog(cached);return}
+  if(cached){installCatalog(cached);if(!(phoneCatalog||isCineMobile)||!localCatalogFresh(cached))refreshLocalCatalog(cached);return}
   if(movieCatalogPage&&!deep)showStartup();
   const data=await fetchPublicCatalog(retry);installCatalog(data);
  }catch(e){

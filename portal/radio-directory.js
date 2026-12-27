@@ -47,14 +47,14 @@ export function secure(value) {
     return '';
   }
 }
-async function read(url, signal, plain = false) {
+async function read(url, signal, plain = false, timeout = 5500) {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.at < 900000) return hit.data;
   const abort = new AbortController(),
     stop = () => abort.abort();
   if (signal.aborted) throw Error('cancel');
   signal.addEventListener('abort', stop, { once: true });
-  const timer = setTimeout(stop, 5500);
+  const timer = setTimeout(stop, timeout);
   try {
     const res = await fetch(url, {
       signal: abort.signal,
@@ -73,9 +73,23 @@ async function read(url, signal, plain = false) {
   }
 }
 async function browser(path, signal) {
+  // Share one time budget across the fallback mirrors.
+  const group = new AbortController();
+  const stop = () => group.abort();
+  if (signal.aborted) throw Error('cancel');
+  signal.addEventListener('abort', stop, { once: true });
+  const timer = setTimeout(stop, 5500);
+  try {
+    return await queryMirrors(path, group.signal);
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', stop);
+  }
+}
+async function queryMirrors(path, signal) {
   for (const base of mirrors) {
     try {
-      const data = await read(base + path, signal);
+      const data = await read(base + path, signal, false, base === mirrors[0] ? 2500 : 1800);
       if (Array.isArray(data)) return data;
     } catch (e) {
       if (signal.aborted) throw e;
@@ -155,7 +169,7 @@ export function merge(rows, hls) {
   }
   return [...names.values()];
 }
-export async function directory({ mode, value, signal, offset = 0, hls = false }) {
+export async function directory({ mode, value, signal, offset = 0, hls = false, onFirst }) {
   const code = mode === 'world' ? value : ['ar', 'chaco'].includes(mode) ? 'AR' : '';
   const params = new URLSearchParams({
     hidebroken: 'true',
@@ -225,6 +239,17 @@ export async function directory({ mode, value, signal, offset = 0, hls = false }
           ),
         ),
       );
+  }
+  // Let the first usable source paint while the remaining directories finish.
+  let shown = false;
+  if (onFirst && !offset && tasks.length > 1) {
+    for (const task of tasks) task.then(({ rows }) => {
+      if (shown || signal.aborted || !rows.length) return;
+      const initial = merge(rows, hls).slice(0, 48);
+      if (!initial.length) return;
+      shown = true;
+      onFirst(initial);
+    }).catch(() => {});
   }
   const results = await Promise.allSettled(tasks);
   const good = results.filter((x) => x.status === 'fulfilled').map((x) => x.value);
