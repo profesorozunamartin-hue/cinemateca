@@ -91,6 +91,10 @@ const { chromium } = require('playwright'),
         await press('ok');
       } else await launcher.click();
       await p.locator('.tune').first().waitFor();
+      const brand = p.locator('dialog[open] .brand');
+      assert.equal(await brand.textContent(), 'CineMATE');
+      assert.equal(await brand.locator('img').getAttribute('src'), '/mate-transparent-icon.webp');
+      assert.equal(await brand.locator('b').evaluate((b) => getComputedStyle(b).color), 'rgb(214, 183, 124)');
       assert.equal(await p.locator('.tune').count(), 2);
       await p.waitForTimeout(150);
       if (tv) {
