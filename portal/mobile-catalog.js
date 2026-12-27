@@ -83,7 +83,7 @@
  if(!phone){
   const grid=document.querySelector('#grid,#collectionGrid');
   if(!grid)return;
-  window.CineMATEListHistory={remember,resume};
+  window.CineMATEListHistory={remember,resume,saveList,restore};
   document.addEventListener('pointerdown',cancel,{capture:true,passive:true});
   document.addEventListener('keydown',cancel,true);
   document.addEventListener('click',event=>{
