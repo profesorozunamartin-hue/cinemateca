@@ -125,26 +125,3 @@
 #readingGrid .film .primary{margin-top:auto;text-align:center}
 #readingGrid .film :is(h3,p){white-space:normal;overflow-wrap:anywhere}
 #readingGrid .poster img[src="/mate-transparent-icon.webp"]{object-fit:contain;padding:18%;box-sizing:border-box;background:#151d24}
-
-/* Keep Radios alongside TV, ahead of search and account controls. */
-@media(min-width:1151px) and (max-width:1499px){
- .cinema .masthead .header-menu:has(>.cm-radios){column-gap:clamp(5px,calc(2.5vw - 25px),12px)}
- .cinema .masthead .header-menu:has(>.cm-radios) > a:not(.header-search),.cinema .masthead .header-menu:has(>.cm-radios)>.genre-menu>a{font-size:clamp(15px,1.2vw,17px)}
-}
-@media(max-width:600px){
- .cinema .masthead .header-menu:has(>.cm-radios){column-gap:1vw!important}
- .cinema .masthead .header-menu>.cm-radios{order:2;margin-top:2px}
-}
-@media(min-width:1151px) and (max-width:1420px){
- .cinema .masthead .header-menu:has(>.cm-radios)>.genre-menu{gap:1px}
- .cinema .masthead .header-menu:has(>.cm-radios)>.genre-menu>.header-link{padding-inline:0;width:15px;min-width:15px}
- .cinema .masthead .header-menu:has(>.cm-radios){letter-spacing:-.2px}
-}
-
-@media(max-width:600px) and (orientation:portrait){
- .cinema .masthead .header-menu:has(>.cm-radios){column-gap:2vw!important}
- .cinema .masthead .header-menu:has(>.cm-radios)>.header-search{
-  position:absolute!important;right:1vw;top:clamp(11px,5vw,26px);height:44px;width:44px!important;margin:0!important
- }
- .cinema .masthead .header-menu:has(>.cm-radios)>.cm-radios{margin-left:1vw!important}
-}
