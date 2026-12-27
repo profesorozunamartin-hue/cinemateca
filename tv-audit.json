@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T00:48:56.811988+00:00",
+  "checkedAt": "2026-12-27T02:36:39.789002+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -364,8 +364,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
     },
     {
       "id": "hiox-abc-tv-paraguay",
