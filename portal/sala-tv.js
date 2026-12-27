@@ -962,7 +962,17 @@ const [previousSeason,nextSeason]=picker.querySelectorAll('button');
 const episodeList=picker.querySelector('section'),seasonName=picker.querySelector('strong'),notice=picker.querySelector('[role=status]');
 const hints=picker.querySelector('p'),background=[$('top'),rail,document.querySelector('header')];
 let retrySeason=null,selection=null,requestSeason=null,seasonCards=[],seasonIndex=0,episodeIndex=0;
-let episodeView=null;
+const seasonBar=picker.querySelector('.seasonBar');
+seasonBar.tabIndex=-1;
+let episodeView=null,onSeasons=false;
+function pickerFocus(seasons){
+ onSeasons=seasons;
+ hints.innerHTML=seasons?
+  '<b>←　→</b> Temporada<b>↓</b> Capítulos<b>↑</b> Ficha<b>Atrás</b> Volver':
+  '<b>←　→</b> Capítulo<b>↑</b> '+(seasonCards.length>1?'Temporadas':'Ficha')+'<b>OK</b> Reproducir<b>Atrás</b> Volver';
+ if(seasons)focus(seasonBar);
+ else focus(episodeList.querySelector('[data-index="'+episodeIndex+'"]'))
+}
 function closeEpisodes(){
  requestSeason?.abort();requestSeason=null;
  episodeView?.abort.abort();episodeView=null;seasonCards=[];retrySeason=null;
@@ -1033,7 +1043,7 @@ function selectEpisode(i){
   if(!current||+current.dataset.index!==j)episodeList.insertBefore(episodeTile(view,j),current||null)
  }
  notice.textContent=(i+1)+' de '+count;
- focus(episodeList.children[i-start])
+ if(!onSeasons)focus(episodeList.children[i-start])
 }
 // Anime in Series keeps its existing collection player and episode identifiers.
 async function animeSeasons(card,signal){
@@ -1111,7 +1121,7 @@ async function showSeason(index,first=false){
   episodeView={card,data,season:seasonCards[index].season,last,abort:new AbortController(),
    progress:new Map(progressRows().map(row=>[row.key,row.time]))};
   episodeList.replaceChildren();
-  hints.innerHTML='<b>↑　↓</b> Capítulo'+(seasonCards.length>1?'<b>←　→</b> Temporada':'')+'<b>OK</b> Reproducir<b>Atrás</b> Volver';
+  pickerFocus(onSeasons);
   selectEpisode(initial>=0&&initial<data.count?initial:0);
   loadEpisodeArt(episodeView)
  }catch{
@@ -1122,7 +1132,7 @@ async function showSeason(index,first=false){
  }
 }
 function openEpisodes(){
- clearTimeout(rotation);seasonCards=[];seasonIndex=episodeIndex=0;
+ clearTimeout(rotation);onSeasons=false;seasonCards=[];seasonIndex=episodeIndex=0;
  hints.textContent='';seasonName.textContent='';
  previousSeason.hidden=nextSeason.hidden=true;
  for(const el of background)el.inert=true;
@@ -1131,9 +1141,18 @@ function openEpisodes(){
 }
 previousSeason.onclick=()=>showSeason(seasonIndex-1);
 nextSeason.onclick=()=>showSeason(seasonIndex+1);
-function episodeKey(k){
- if(k==='left'||k==='right')showSeason(seasonIndex+(k==='left'?-1:1));
- else if(!requestSeason&&(k==='up'||k==='down'))selectEpisode(episodeIndex+(k==='up'?-1:1));
+function episodeKey(k,repeat){
+ if(k==='up'){
+  if(repeat)return true;
+  if(onSeasons||seasonCards.length<2)closeEpisodes();
+  else pickerFocus(true)
+ }else if(k==='down'){
+  if(onSeasons&&!repeat)pickerFocus(false)
+ }else if(k==='left'||k==='right'){
+  const step=k==='left'?-1:1;
+  if(onSeasons){if(!repeat&&!requestSeason)showSeason(seasonIndex+step)}
+  else if(!requestSeason)selectEpisode(episodeIndex+step)
+ }
  else if(['ok','play','playPause'].includes(k)&&!requestSeason){
   if(retrySeason)retrySeason();
   else episodeList.querySelector('[data-index="'+episodeIndex+'"]')?.click()
@@ -1791,7 +1810,7 @@ function back(){
 window.cmAndroidTVBack=back;
 window.cmAndroidTVKey=(k,action='down',repeat=false)=>{
  if(action!=='down'||(repeat&&['ok','play','playPause'].includes(k)))return true;
- if(!picker.hidden)return episodeKey(k);
+ if(!picker.hidden)return episodeKey(k,repeat);
  if(switching&&(!rail.contains(document.activeElement)||!['up','down','ok'].includes(k)))return true;
  if(radio)return radio.key(k);
  const a=document.activeElement,up=k==='up',down=k==='down',left=k==='left',right=k==='right';

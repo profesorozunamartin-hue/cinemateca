@@ -223,3 +223,5 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 #episodesTV p b{border:1px solid #566278;border-radius:.35vw;padding:.15vw .46vw;font-size:1.05vw;color:#f7faf9;margin-right:.42vw}
 #episodesTV p b:not(:first-child){margin-left:2.3vw}
 @media(prefers-reduced-motion:no-preference){.episodeStill{transition:transform .14s}}
+#episodesTV .seasonBar:focus{background:#edcf92;color:#101620;outline:.18vw solid #fff1cb}
+#episodesTV .seasonBar:focus strong{color:inherit}
