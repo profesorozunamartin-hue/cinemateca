@@ -7,8 +7,8 @@ import { applyReferencePhotos } from '../_data/actor-references.js';
 import {readCorrections,applyCorrections} from '../_catalog-corrections.js';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbye3RClZwkkR3k7QL3CU2Ivhhn_DGhixQmlWnVYExT2BSjaO_3UVVOEtOWdS0VPEkQ/exec';
 const FRESH_TTL=60,RETAIN_TTL=900;
-const BASE_VERSION='3';
-export const catalogCacheKey=url=>new Request(new URL('/__cm-catalog-base-v3',url).href,{method:'GET'});
+const BASE_VERSION='4';
+export const catalogCacheKey=url=>new Request(new URL('/__cm-catalog-base-v4',url).href,{method:'GET'});
 function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
 function ageOf(response){const stamp=Number(response.headers.get('X-CineMATE-Cached-At'));return stamp>0?Math.max(0,Math.floor((Date.now()-stamp)/1000)):RETAIN_TTL}
 // Editorial collection: films released through 1999; explicit classic tags are kept at any date.
@@ -52,10 +52,6 @@ function fillMissingArt(movie) {
     backdrop: movie.backdrop || 'https://image.tmdb.org/t/p/w1280/' + art[2]};
 }
 
-// Cache the final public representation separately from the raw source snapshot.
-// Preserve country-specific snapshot identifiers.
-// Admin invalidation of the raw snapshot automatically makes old prepared keys unreachable.
-const PREPARED_TTL=30;
 // Keep a single read-only base per isolate, never an authenticated response.
 // Callers always reapply current corrections after this step.
 let lastBase;
@@ -75,36 +71,15 @@ function publicHeaders(response,stored,state,prepared){
  headers.set('X-CineMATE-Prepared',prepared);
  return headers;
 }
-async function publicResponse(stored,state,context){
+// Only v4 entries are already filtered for public display. Stream the stored bytes.
+function publicResponse(stored,state,context){
  const stamp=stored.headers.get('X-CineMATE-Cached-At');
  const country=/^[A-Z]{2}$/.test(context.request.cf?.country||'')?context.request.cf.country:'AR';
- let cache,key;
- try{
-  if(stamp&&Number(stamp)>0){
-   cache=caches.default;
-   key=new Request(new URL('/__cm-prepared-catalog-v5/'+stamp+'/'+country,context.request.url).href);
-   const hit=await cache.match(key);
-   if(hit&&hit.ok)return new Response(hit.body,{status:hit.status,headers:publicHeaders(hit,stored,state,'HIT')});
-  }
- }catch{}
- const data=await stored.json();
- const merged=stored.headers.get('X-CineMATE-Base-Version')===BASE_VERSION?data.movies:applyCorrections(prepareBase(data.movies),(await readCorrections(context.env)).db);
- // Keep the editorial record private until the TokyVideo source is replaced.
- const visible=merged.filter(m=>!(m.id==='366d68d0-f05a-439e-b14a-698282cc7229'&&m.provider==='tokyvideo'));
-
- const headers=publicHeaders(stored,stored,state,'MISS');
+ const headers=publicHeaders(stored,stored,state,state==='MISS'?'MISS':'HIT');
  headers.set('X-CineMATE-YouTube-Audit','disabled');
  headers.set('X-CineMATE-YouTube-Hidden','0');
  if(stamp&&Number(stamp)>0)headers.set('X-CineMATE-Catalog-Version',[stamp,country,'not-needed',0].join('.'));
- const response=new Response(JSON.stringify({...data,movies:visible}),{status:200,headers});
- if(cache&&key){
-  try{
-   const copy=response.clone();
-   copy.headers.set('Cache-Control','public, max-age='+PREPARED_TTL);
-   context.waitUntil(cache.put(key,copy).catch(()=>{}));
-  }catch{}
- }
- return response;
+ return new Response(stored.body,{status:200,headers});
 }
 // The TV feed has a separate cache. Resolve source replacements before applying the existing TV exclusions.
 export async function tvFilms(allowed,env){
@@ -123,7 +98,9 @@ async function upstream(env,tvFilter){
   const movies=mergeRows(applyCorrections(prepareBase(data.movies),(await readCorrections(env)).db),await live(env,'peliculas'),'peliculas',false);
   if(tvFilter)return movies.filter(tvFilter);
   // Normalize and enrich once, when the source snapshot is refreshed, not on each read.
-  const response=reply({movies});
+  // Keep the editorial record private until its TokyVideo source is replaced.
+  const visible=movies.filter(m=>!(m.id==='366d68d0-f05a-439e-b14a-698282cc7229'&&m.provider==='tokyvideo'));
+  const response=reply({movies:visible});
   response.headers.set('X-CineMATE-Base-Version',BASE_VERSION);
   response.headers.set('X-CineMATE-Cached-At',String(Date.now()));
   response.headers.set('Server-Timing','apps-script;dur='+(Date.now()-started));
@@ -152,7 +129,7 @@ export async function onRequestGet(context){
  let cache;
  try{
   cache=caches.default;const hit=await cache.match(key);
-  if(hit&&ageOf(hit)<RETAIN_TTL){
+  if(hit?.ok&&hit.headers.get('X-CineMATE-Base-Version')===BASE_VERSION&&ageOf(hit)<RETAIN_TTL){
    if(ageOf(hit)<FRESH_TTL)return publicResponse(hit,'HIT',context);
    context.waitUntil(revalidate(cache,key,env));
    return publicResponse(hit,'STALE',context);
