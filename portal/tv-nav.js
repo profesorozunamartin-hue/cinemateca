@@ -205,7 +205,7 @@ function genreLabel(value){const label=String(value||'').trim().replace(/\s+/g,'
  link.className='cm-radios';link.href='#radios';link.textContent='Radios';
  link.setAttribute('aria-label','Radios del Mundo');
  link.setAttribute('aria-haspopup','dialog');
- link.style.cssText='display:inline-flex!important;align-items:center;order:2;min-height:36px';
+ link.style.cssText='display:inline-flex!important;align-items:center;min-height:36px';
  const live=nav.querySelector('.cm-tv-link');
  if(live)live.after(link);else nav.append(link);
  link.addEventListener('click',async e=>{

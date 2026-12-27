@@ -40,7 +40,7 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
   const dialog = el('dialog');
   dialog.setAttribute('aria-label', 'Radios del Mundo');
   dialog.style.cssText =
-    'position:fixed!important;inset:0!important;margin:0!important;padding:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;background:#061719!important;border:0!important;overflow:hidden!important;display:block!important;transform:none!important;opacity:1!important';
+    'position:fixed!important;inset:0!important;margin:0!important;padding:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;background:#101114!important;border:0!important;overflow:hidden!important;display:block!important;transform:none!important;opacity:1!important';
   const host = el('div');
   dialog.append(host);
   const root = host.attachShadow({ mode: 'open' });
@@ -48,8 +48,9 @@ export function openRadio({ profile = '', tv = false, returnTo, onClose } = {}) 
  <link rel="stylesheet" href="/radios.css">
  <main>
   <header><button id="exit" aria-label="Volver a CineMATE">‹</button>
-  <div><small>CineMATE</small><h1>Radios del Mundo</h1></div>
-  <form><input type="search" aria-label="Buscar emisora" maxlength="80" placeholder="Buscar emisora" autocomplete="off"><button aria-label="Buscar" type="submit">⌕</button></form></header>
+  <h1>Radios del Mundo</h1>
+  <form><input type="search" aria-label="Buscar emisora" maxlength="80" placeholder="Buscar emisora" autocomplete="off"><button aria-label="Buscar" type="submit">⌕</button></form>
+  <div class="brand"><img src="/mate-transparent-icon.webp" width="80" height="87" alt=""><span>Cine<b>MATE</b></span></div></header>
   <nav aria-label="Explorar radios"></nav>
   <section><div id="heading"><h2></h2><span role="status" id="status"></span></div>
    <div id="keys" hidden></div><div id="grid"></div>
