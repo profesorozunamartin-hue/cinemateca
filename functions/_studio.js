@@ -119,7 +119,7 @@ function validate(k,raw,original,publish){
   }else if(!original&&publish)fail('Falta el contenido para reproducir.');
  }
  if(k==='biblioteca'&&!original){
-  r.bookURL=link(raw.bookURL||'');
+  r.bookURL=/^\/api\/studio-pdf\?id=[a-f0-9-]{36}$/.test(raw.bookURL||'')?raw.bookURL:link(raw.bookURL||'');
   if(publish&&!r.bookURL)fail('Falta el enlace al PDF.');
   if(!['Libros','Cómics','Mangas'].includes(r.genre))fail('Elegí el tipo de lectura.');
  }

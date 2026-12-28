@@ -444,7 +444,7 @@ async function completeBook(entry,signal,progress){
 }
 async function driveDownload(file,attempt,signal,progress){
  if(file.panelURL){
-  const response=await fetch(file.panelURL,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  const response=await fetch(file.panelURL,{signal,credentials:file.panelURL.startsWith('/api/studio-pdf?id=')?'same-origin':'omit',referrerPolicy:'no-referrer'});
   if(!response.ok)throw Error('No se pudo cargar el PDF.');
   const blob=await response.blob();if(await blob.slice(0,5).text()!=='%PDF-')throw Error('PDF inválido.');
   return blob;
@@ -562,7 +562,7 @@ function readingOptions({files,copy,entry,first,signal,loader,openLocal}){
  }));
  enableLocal();
  option('Reintentar lectura',()=>{if(!busy&&!signal.aborted)openWhole(entry,first)});
- if(file){
+ if(file&&!file.panelURL?.startsWith('/api/studio-pdf?id=')){
   const external=option('Acceder al contenido',()=>{
    if(busy)return;
    const children=[...loader.children];loader.replaceChildren(label,note);
@@ -913,6 +913,7 @@ const search=el('librarySearch');
   if(/^REVISTASTREETFIGHTER/i.test(name))return ['Street Fighter','N.º '+Number(name.slice(-3))];
   if(/^La Gran Aventura Historia /i.test(name))return ['La gran aventura de la historia','N.º '+Number(name.split(' ').pop())];
   if(row.category==='Libros'&&name.includes(' - ')){const a=name.split(' - ');by=a.pop();name=a.join(' - ')}
+  if(!by&&row.files[0]?.panelURL?.startsWith('/api/studio-pdf?id='))by=row.dir;
   if(!by&&row.category!=='Libros'){
    const parts=row.dir.split(' · ');by=parts.find(x=>!clean(name).includes(clean(x))&&!/diversas|coleccion|carpeta|pack|com1cs|^pdf$/i.test(clean(x)))||''
   }
@@ -1143,7 +1144,7 @@ async function prepare(){
     const copy=[...file];copy[1]=row.title+'.'+ext(file[1]);copy.panelPoster=row.poster;return copy;
    });
    for(const row of changes.filter(r=>r.createdByPanel)){
-    const file=[row.publisher||'CineMATE',row.title+'.pdf',row.id,0,row.genre,true];
+    const file=[row.publisher||'CineMATE',row.title+'.pdf',row.id,row.pdfBytes||0,row.genre,true];
     file.panelURL=row.bookURL;file.panelPoster=row.poster;books.push(file);
    }
   }

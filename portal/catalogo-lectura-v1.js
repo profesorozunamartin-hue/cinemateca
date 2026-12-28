@@ -21,9 +21,18 @@
    const [d,name]=rows[i],[type,dir]=dirs[d];
    entries.push([name,type+' · '+dir,i])
   }
+  try{
+   const r=await fetch('/api/studio-books',{signal:AbortSignal.timeout(3500)});
+   if(r.ok)for(const book of await r.json()){
+    if(book.createdByPanel&&book.bookURL?.startsWith('/api/studio-pdf?id=')){
+     entries.push([book.title,book.genre+' · '+book.publisher,'lib-'+book.id])
+    }
+   }
+  }catch{}
   return entries
  }
  async function art(img,i){
+  if(typeof i==='string'&&/^lib-cmx-[a-f0-9-]{36}$/.test(i)){img.src='/api/studio-art?id='+i.slice(8);return}
   if(typeof i==='string'){img.src=i==='book'?'/lecturas/tapa.webp':'/lecturas/pagina-01.webp';return}
   const f=(await catalog()).items[i];if(!img.isConnected||!f)return;
   const group=f[7];
