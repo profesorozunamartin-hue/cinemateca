@@ -573,8 +573,12 @@ catch(error){console.warn('CineMATE: API de juegos no disponible',error);data=aw
   await artReady;
   const seen=new Set(games.map(g=>g.id));
   let count=0;
+  const romPath=/^\/(?:cinemate\/)?api\/retro\?rom=/;
+  const romBase='/api/retro?rom=';
   for(const g of data.games){
-   if(!g.id||typeof g.title!=='string'||!Object.hasOwn(cores,g.core)||typeof g.url!=='string'||!g.url.startsWith('/api/retro?rom='))continue;
+   if(!g.id||typeof g.title!=='string'||!Object.hasOwn(cores,g.core)||typeof g.url!=='string'||!romPath.test(g.url))continue;
+   g.url=g.url.replace(romPath,romBase);
+   if(typeof g.biosUrl==='string')g.biosUrl=g.biosUrl.replace(romPath,romBase);
    count++;
    if(seen.has(g.id))continue;
    seen.add(g.id);const category=g.manualGenre||categoryOf(g);games.push({...g,category,searchText:normalize([titleOf(g),g.title,g.system,genreOf(g),category].join(' ')),urls:[g.url]});
