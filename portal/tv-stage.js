@@ -3,6 +3,7 @@
  const root=document.documentElement;
  const find=selector=>document.querySelector(selector);
  const movie=location.pathname.startsWith('/pelicula/');
+ const robocop2=movie&&location.pathname.endsWith('--drive-1ikr2EoLF7NLEZvcN07Zv2Hz03krBf4dw');
  const series=/^\/serie(?:\.html)?$/.test(location.pathname);
  const params=new URLSearchParams(location.search);
  const anime=/^\/infantil(?:\.html)?$/.test(location.pathname)&&params.get('serieTV')==='1';
@@ -18,7 +19,7 @@
  const vod=movie||series||documentaries;
  // Warm only the expected player origin, without requesting a second video.
  if(vod&&!navigator.connection?.saveData){
-  const origin=series||/--editorial-ok-\d+$/.test(location.pathname)?'https://ok.ru':
+  const origin=robocop2||series||/--editorial-ok-\d+$/.test(location.pathname)?'https://ok.ru':
    documentaries?'https://www.youtube-nocookie.com':'';
   if(origin&&!find('link[rel="preconnect"][href="'+origin+'"]')){
    const link=document.createElement('link');
@@ -149,6 +150,23 @@
  }
  // Keep playback events and the six-second controls timer independent of the cover.
  let coverTimer=0;
+ let initialPlayback=false, startupRetryTimers=[];
+ function clearStartupRetry(){
+  for(const timer of startupRetryTimers)clearTimeout(timer);
+  startupRetryTimers=[];
+ }
+ function recoverRobocopStart(){
+  if(!robocop2||initialPlayback||!/^https:\/\/ok\.ru\/videoembed\/\d+(?:[?#]|$)/.test(source))return;
+  const target=media,initialSource=source;
+  const pending=()=>!leaving&&!stopped&&!initialPlayback&&state==='loading'&&media===target&&target?.isConnected&&target.src===initialSource;
+  // Retry the initial autoplay request for this title only, with no second iframe.
+  startupRetryTimers.push(setTimeout(()=>{
+   if(pending())target.contentWindow?.postMessage({action:'play'},'https://ok.ru');
+  },8000));
+  startupRetryTimers.push(setTimeout(()=>{
+   if(pending())target.src=initialSource;
+  },18000));
+ }
  function paintCover(next){
   clearTimeout(coverTimer);
   const loading=next==='loading';
@@ -161,8 +179,9 @@
  function transition(next){
   if(!host||state===next||leaving||stopped)return;
   paintCover(next);state=next;clearTimeout(watchdog);
-  if(next==='playing')recordView();
+  if(next==='playing'){initialPlayback=true;clearStartupRetry();recordView()}
   if(next==='loading'){
+   recoverRobocopStart();
    // A timeout is not evidence of playback. Leave the cover and the Back action available.
    watchdog=setTimeout(()=>{if(state==='loading'){host.classList.add('cm-stage-slow');window.cmLaunch?.clear()}},30000)
   }else host.classList.remove('cm-stage-slow');
@@ -228,6 +247,7 @@
   if(!frame||e.source!==frame.contentWindow)return;
   let d=e.data;
   if(e.origin==='https://ok.ru'||e.origin==='https://www.ok.ru'){
+   if(robocop2&&typeof d==='string'){try{d=JSON.parse(d)}catch{return}}
    if(d?.event==='error')nextCopy();
    if(['started','playing','resumed'].includes(d?.event))transition('playing');
    else if(['buffering','waiting','ended'].includes(d?.event))transition('loading');
@@ -274,6 +294,7 @@
  }
  function nativeEvent(e){if(e.target===media&&media.tagName==='VIDEO')videoEvent(e.type)}
  function reset(){
+  clearStartupRetry();initialPlayback=false;
   lastStall=null;refillUntil=0;refillUsed=false;
   docStarted=false;docWaitSince=null;docRetried=false;
   clearHint();

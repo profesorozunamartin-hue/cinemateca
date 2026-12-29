@@ -900,7 +900,11 @@ function attachOk(screen,frame,options){
   function cleanup(){window.removeEventListener('message',receive);watch.disconnect()}
   function receive(e){
    if(e.origin!=='https://ok.ru'||e.source!==frame.contentWindow||!frame.isConnected)return;
-   const d=e.data;if(!d||typeof d!=='object')return;
+   let d=e.data;
+   if(/CineMATE-TV\//.test(navigator.userAgent)&&location.pathname.endsWith('--drive-1ikr2EoLF7NLEZvcN07Zv2Hz03krBf4dw')&&typeof d==='string'){
+    try{d=JSON.parse(d)}catch{return}
+   }
+   if(!d||typeof d!=='object')return;
    if(['started','resumed','playing'].includes(d.event)){if(!holdPause)state=1;started=true}
    if(d.event==='paused'){state=2;if(attached)holdPause=true}
    if(d.event==='ended'){state=0;holdPause=true;position=duration}

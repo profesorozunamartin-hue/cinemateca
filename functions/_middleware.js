@@ -77,7 +77,9 @@ export async function onRequest(context){
  }
  if(tv&&url.searchParams.get('cmSala')==='1'&&/^\/(?:pelicula\/|canal\/|(?:serie|infantil|documentales|musica)(?:\.html)?$)/.test(path)
     &&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
-  response=new HTMLRewriter().on('head',{element(head){
+  response=new HTMLRewriter().on('script[src^="/continuity.js?"]',{element(script){
+   if(path.endsWith('--drive-1ikr2EoLF7NLEZvcN07Zv2Hz03krBf4dw'))script.setAttribute('src','/continuity.js?v=tv-robocop2-1')
+  }}).on('head',{element(head){
    head.prepend(`<style>
     html.cm-launching:not(.tvReady)::after{display:none!important}
     html.cm-launching body .cm-tv-playing>.cm-tv-hold{display:none!important}
@@ -136,7 +138,7 @@ export async function onRequest(context){
      content:"";position:absolute;inset:0 0 auto;height:12%;background:#141921;pointer-events:none;z-index:44
     }
     html body .cm-tv-playing.cm-stage-manual::after{inset:auto 0 0}
-   </style>${path.startsWith('/canal/')?'':'<script src="/tv-launch.js?v=1"></script>'}<script defer src="/tv-stage.js?v=23"></script>`,{html:true});
+   </style>${path.startsWith('/canal/')?'':'<script src="/tv-launch.js?v=1"></script>'}<script defer src="/tv-stage.js?v=24"></script>`,{html:true});
   }}).transform(response);
  }
  if(!tv)response=await versioned(request,response);
