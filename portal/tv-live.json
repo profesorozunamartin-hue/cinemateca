@@ -1,28 +1,28 @@
 {
   "channels": {
-    "a24": {
-      "video": "ArKbAx1K-2U",
-      "checkedAt": "2026-12-30T11:21:27.599984+00:00"
-    },
     "ntn24": {
       "video": "jwPDuxta-p0",
-      "checkedAt": "2026-12-30T11:21:27.599984+00:00"
+      "checkedAt": "2026-12-30T18:43:44.543717+00:00"
     },
     "peppa": {
-      "video": "VNCD4vgVKFM",
-      "checkedAt": "2026-12-30T11:21:27.599984+00:00"
+      "video": "cnc59ZHz2HI",
+      "checkedAt": "2026-12-30T18:43:44.543717+00:00"
     },
     "pocoyo": {
       "video": "Dy8cEd7gdP8",
-      "checkedAt": "2026-12-30T11:21:27.599984+00:00"
+      "checkedAt": "2026-12-30T18:43:44.543717+00:00"
     },
     "bluey": {
       "video": "a0I5Ug69HIE",
-      "checkedAt": "2026-12-30T11:21:27.599984+00:00"
+      "checkedAt": "2026-12-30T18:43:44.543717+00:00"
+    },
+    "hiox-canale": {
+      "video": "-KZTjazG6og",
+      "checkedAt": "2026-12-30T18:43:44.543717+00:00"
     },
     "hiox-telediario": {
       "video": "WzGjaz-Kvp0",
-      "checkedAt": "2026-12-30T11:21:27.599984+00:00"
+      "checkedAt": "2026-12-30T18:43:44.543717+00:00"
     }
   }
 }

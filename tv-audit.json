@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T11:21:27.599984+00:00",
+  "checkedAt": "2026-12-30T18:43:44.543717+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -16,8 +16,8 @@
     {
       "id": "a24",
       "name": "A24",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "offline",
+      "detail": "Live status: None"
     },
     {
       "id": "lnmas",
@@ -209,13 +209,13 @@
       "id": "hiox-infobae",
       "name": "Infobae",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCvsU0EGXN7Su7MfNqcTGNHg: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-canale",
       "name": "Canal E",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "live_metadata",
+      "detail": "Actual browser playback not verified"
     },
     {
       "id": "hiox-mitre",
@@ -286,14 +286,14 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-somos",
