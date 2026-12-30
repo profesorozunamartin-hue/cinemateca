@@ -1,3 +1,4 @@
+import {appendTVChannels} from './_data/tv-argentina-extra.js';
 import {decorate} from './_studio.js';
 import {tvFilms} from './api/catalog.js';
 
@@ -70,7 +71,9 @@ export async function tvData(ctx,path){
   if(path==='api/catalog')return {movies:await tvFilms(allowed,ctx.env)};
   const r=await ctx.env.ASSETS.fetch(new Request(new URL('/'+path,ctx.request.url)));
   if(!r.ok)throw Error('asset');
-  const data=await decorate(ctx.env,path,await r.json());
+  const source=await r.json();
+  if(path==='tv-channels.json')source.channels=appendTVChannels(source.channels);
+  const data=await decorate(ctx.env,path,source);
   if(path==='series-data.json'){
    data.series=data.series.filter(allowed).filter(s=>!s.episodes?.some(e=>!allowed(e)));
   }else if(path==='tv-channels.json')data.channels=data.channels.filter(external);

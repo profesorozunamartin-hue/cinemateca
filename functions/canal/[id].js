@@ -1,3 +1,4 @@
+import {appendTVChannels} from '../_data/tv-argentina-extra.js';
 import {tvTemplate} from '../_studio.js';
 import {shareMeta} from '../_data/share-preview.js';
 const SITE='https://cinemateca.pages.dev';
@@ -7,7 +8,13 @@ async function template(context){
   if(response.status>=300&&response.status<400)response=await context.env.ASSETS.fetch(new URL('/tv',context.request.url));
   if(!response.ok)response=await context.env.ASSETS.fetch(new URL('/tv',context.request.url));
   if(!response.ok)throw Error('TV asset unavailable');
-  const html=await tvTemplate(context.env,await response.text());
+  let source=await response.text();
+  const params=new URL(context.request.url).searchParams;
+  if(/CineMATE-TV\//.test(context.request.headers.get('User-Agent')||'')||params.get('cmSala')==='1'||params.get('cmPreview')==='1'){
+    source=source.replace(/(<script\s+id="tvCatalog"\s+type="application\/json">)([\s\S]*?)(<\/script>)/i,
+      (_,open,data,close)=>open+JSON.stringify(appendTVChannels(JSON.parse(data))).replaceAll('<','\\u003c')+close);
+  }
+  const html=await tvTemplate(context.env,source);
   const match=html.match(/<script\s+id="tvCatalog"\s+type="application\/json">([\s\S]*?)<\/script>/i);
   return {html,channels:match?JSON.parse(match[1]):[]};
 }
