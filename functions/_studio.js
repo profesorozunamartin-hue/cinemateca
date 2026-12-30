@@ -1,3 +1,5 @@
+import {appendSportsChannels} from './_data/tv-argentina-extra.js';
+
 // Editorial changes stay separate from shipped catalogs. Keep an independent
 // revision per section and never send private drafts to public consumers.
 const base='private/cinemate/studio/';
@@ -41,6 +43,7 @@ export function mergeRows(rows,edits,k,add=true){
  return [...fresh,...merged];
 }
 export async function decorate(env,file,data){
+ if(file==='tv-channels.json'&&Array.isArray(data?.channels))data.channels=appendSportsChannels(data.channels);
  const def=groups[file];if(!def||!env?.RETRO_BUCKET)return data;
  const [field,...sections]=def;
  if(!Array.isArray(data[field]))return data;
@@ -49,8 +52,8 @@ export async function decorate(env,file,data){
  return data;
 }
 export async function tvTemplate(env,html){
- const rows=await live(env,'tv');if(!rows.length)return html;
- return html.replace(/(<script\s+id="tvCatalog"\s+type="application\/json">)([\s\S]*?)(<\/script>)/i,(_,open,data,close)=>open+JSON.stringify(mergeRows(JSON.parse(data),rows,'tv')).replaceAll('<','\\u003c')+close);
+ const rows=await live(env,'tv');
+ return html.replace(/(<script\s+id="tvCatalog"\s+type="application\/json">)([\s\S]*?)(<\/script>)/i,(_,open,data,close)=>open+JSON.stringify(mergeRows(appendSportsChannels(JSON.parse(data)),rows,'tv')).replaceAll('<','\\u003c')+close);
 }
 async function source(env,request,file){
  const r=await env.ASSETS.fetch(new Request(new URL('/'+file,request.url)));

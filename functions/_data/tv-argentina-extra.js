@@ -258,7 +258,10 @@ const additions = [
     "hls": "https://streamyes.alsolnet.com/canal34hd/live/playlist.m3u8",
     "directorySource": "https://github.com/camammoli/iptv/blob/master/canales.m3u",
     "logo": "https://i.imgur.com/bZMEiYe.png"
-  },
+  }
+];
+
+const sports = [
   {
     "id": "tv-uk-fifa-plus-women",
     "name": "FIFA+ Femenino",
@@ -701,10 +704,18 @@ const additions = [
 ];
 
 export function appendTVChannels(channels) {
+  return appendUnique(channels, additions.concat(sports));
+}
+
+export function appendSportsChannels(channels) {
+  return appendUnique(channels, sports);
+}
+
+function appendUnique(channels, candidates) {
   const ids = new Set(channels.map(c => c.id));
   const urls = new Set(channels.map(c => c.hls));
   const names = new Set(channels.map(c => c.name?.toLowerCase()));
-  return channels.concat(additions.filter(c =>
+  return channels.concat(candidates.filter(c =>
     !ids.has(c.id) && !urls.has(c.hls) && !names.has(c.name.toLowerCase())
   ));
 }
