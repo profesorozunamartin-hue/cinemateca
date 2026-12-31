@@ -14,6 +14,15 @@
  const fast=!!page&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||matchMedia('(max-width: 840px)').matches)&&
   !['id','episodio','cmSala','continuar','buscar','play'].some(k=>query.has(k));
  const primed=new Map();
+ // Hand an already decoded public feed to one reader. Concurrent readers
+ // retain independent response bodies, including normal error handling.
+ const decoded=new WeakMap();
+ function readJSON(response){
+  const pending=decoded.get(response);
+  if(!pending)return response.json();
+  decoded.delete(response);
+  return pending
+ }
  const nav=performance.getEntriesByType('navigation')[0];
  const external=!document.referrer||new URL(document.referrer).origin!==location.origin;
  // One validation per dataset used during this visit. A reload starts a new visit.
@@ -60,9 +69,11 @@
    if(start?.network){
     hit=start.hit;tag=hit?.headers.get('X-CM-Content');
    }else{
+    const early=fast&&options.cache!=='reload'&&window.cmBrowseDisk?.get(key);
+    if(early)window.cmBrowseDisk.delete(key);
     cache=await caches.open(name);
     if(fast&&options.cache!=='reload'){
-     hit=await cache.match(key);
+     hit=early?await early:await cache.match(key);
      tag=hit?.headers.get('X-CM-Content');
      if(tag&&recent(key)===tag)return hit;
      if(tag){
@@ -106,12 +117,15 @@
   const version=response.headers.get('X-CM-Content');
   if(response.status===204&&hit&&tag&&version===tag){mark(key,tag,response);return hit}
   if(start?.network&&response.status===200&&version&&response.headers.get('Content-Type')?.includes('application/json')){
-   // The UI receives the original stream. Validate a separate copy before saving.
+   // Share one decode between the first paint and validated storage.
    const copy=response.clone();
+   const bytes=copy.blob();
+   const parsed=bytes.then(body=>body.text()).then(raw=>JSON.parse(raw));
+   decoded.set(response,parsed);
    (async()=>{
-    const body=await copy.blob();
+    const data=await parsed;
+    const body=await bytes;
     await new Promise(resolve=>setTimeout(resolve,50));
-    const data=JSON.parse(await body.text());
     if(!Array.isArray(data?.movies)||!data.movies.length)return;
     const meta={'Content-Type':'application/json','X-CM-Content':version,'X-CM-Saved-At':String(Date.now())};
     const snapshot=copy.headers.get('X-CineMATE-Catalog-Version');
@@ -135,6 +149,7 @@
   const snapshot=response.headers.get('X-CineMATE-Catalog-Version');
   if(snapshot)meta['X-CineMATE-Catalog-Version']=snapshot;
   const local=new Response(body,{headers:meta});
+  if(fast)decoded.set(local,Promise.resolve(data));
   async function persist(){
    await cache.put(key,local.clone());mark(key,version,response);
    if(key==='/api/catalog'){
@@ -154,12 +169,20 @@
    const task=ready||load(key,options);
    inflight.set(key,task.finally(()=>inflight.delete(key)))
   }
-  return inflight.get(key).then(r=>r.clone());
+  return inflight.get(key).then(r=>{
+   const copy=r.clone();
+   if(decoded.has(r)){
+    decoded.set(copy,decoded.get(r));
+    decoded.delete(r)
+   }
+   return copy
+  });
  }
- window.CineMATECache={request};
+ window.CineMATECache={request,readJSON};
  // Start only the data the page itself will request, while later scripts are loading.
  if(fast){
   const keys={
+   index:window.cmHomeStart?['/api/catalog']:[],
    peliculas:['/api/catalog'],
    series:['/api/series-index?v=2','/collections-data.json','/cartoons-data.json'],
    infantil:['/api/collection-index?section=infantil','/cartoons-data.json'],
@@ -168,7 +191,14 @@
   }[page]||[];
   for(const key of keys){
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),key==='/api/catalog'?20000:key.includes('series-index')?5000:10000);
-   const task=load(key,{signal:controller.signal}).finally(()=>clearTimeout(timer));
+   const task=load(key,{signal:controller.signal}).then(response=>{
+    if(response.ok&&!decoded.has(response)){
+     const parsed=response.clone().json();
+     parsed.catch(()=>{});
+     decoded.set(response,parsed)
+    }
+    return response
+   }).finally(()=>clearTimeout(timer));
    task.catch(()=>primed.delete(key));
    primed.set(key,task)
   }

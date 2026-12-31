@@ -303,7 +303,7 @@ function loadSearchSeries(){
  if(seriesSearchState!=='idle')return;
  seriesSearchState='loading';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
- (window.CineMATECache?.request||fetch)('/api/series-index?v=2',{signal:controller.signal}).then(async r=>{if(r.ok)return r;return (window.CineMATECache?.request||fetch)('/series-data.json',{cache:'no-cache',signal:controller.signal})},()=>(window.CineMATECache?.request||fetch)('/series-data.json',{cache:'no-cache',signal:controller.signal})).then(r=>{if(!r.ok)throw Error('Series');return r.json()}).then(async data=>{
+ (window.CineMATECache?.request||fetch)('/api/series-index?v=2',{signal:controller.signal}).then(async r=>{if(r.ok)return r;return (window.CineMATECache?.request||fetch)('/series-data.json',{cache:'no-cache',signal:controller.signal})},()=>(window.CineMATECache?.request||fetch)('/series-data.json',{cache:'no-cache',signal:controller.signal})).then(r=>{if(!r.ok)throw Error('Series');return window.CineMATECache?.readJSON?.(r)??r.json()}).then(async data=>{
   if(!Array.isArray(data.series))throw Error('Series');
   const map=new Map([[searchPuntero.slug,searchPuntero]]);
   for(const item of data.series){if(item&&item.hidden!==true&&typeof item.title==='string'&&/^[a-z0-9-]{1,150}$/i.test(item.slug||'')&&(item.playlist||(item.directEpisodes===true&&((data.indexVersion===2&&item.episodeIndexValid===true)||(Array.isArray(item.episodes)&&item.episodes.length===item.count&&item.episodes.every(e=>item.provider==='okru'?/^\d{1,20}$/.test(e?.id||''):item.provider==='drive'?/^[\w-]{20,100}$/.test(e?.id||''):/^[\w-]{11}$/.test(e?.id||''))))))&&Number.isInteger(item.count)&&item.count>0&&!map.has(item.slug))map.set(item.slug,item)}
@@ -1049,6 +1049,9 @@ function renderCollectionSearch(q,visual){
  return total;
 }
 let readingRows,readingPending,lastReading='';
+if(!window.cmReading)document.getElementById('cmReadingScript')?.addEventListener('load',()=>{
+ if(!$('searchPanel').hidden&&(searchType==='biblioteca'||(searchType==='todo'&&$('search').value.trim())))render()
+},{once:true});
 const readingClean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const readingArt=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting){readingArt.unobserve(e.target);window.cmReading.art(e.target,e.target.readingId).catch(()=>{})}
@@ -1893,7 +1896,7 @@ async function requestPublicCatalog(retry=false){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
  try{
   const r=await (window.CineMATECache?.request||fetch)('/api/catalog',{cache:retry?'reload':'default',signal:controller.signal});
-  const data=await r.json();if(!r.ok)throw Error(data.error||'Respuesta inválida');
+  const data=await (window.CineMATECache?.readJSON?.(r)??r.json());if(!r.ok)throw Error(data.error||'Respuesta inválida');
   const clean=validatePublicCatalog({...data,catalogVersion:r.headers.get('X-CineMATE-Catalog-Version')||''});if(!window.CineMATECache)saveLocalCatalog(clean);return clean;
  }finally{clearTimeout(timer)}
 }

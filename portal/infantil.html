@@ -1,6 +1,18 @@
 <!doctype html>
-<html lang="es-AR"><head><script src="/catalog-cache.js?v=browse-3" data-browse="infantil" defer></script><script src="/poster-cache.js?v=1" defer></script><script src="/mobile-catalog.js?v=nav10" defer></script>
-<script src="/title-detail.js?v=20261220-tv8" defer></script><meta charset="utf-8"><link rel="manifest" href="/cinemate.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/cinemate-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CineMATE"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infantil | CineMATE</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/cinema.css?v=45-category-titles"><link rel="icon" type="image/webp" href="/mate-transparent-icon.webp"><meta name="theme-color" content="#101114"><style>
+<html lang="es-AR"><head><script src="/catalog-cache.js?v=browse-5" data-browse="infantil" defer></script><script src="/poster-cache.js?v=1" defer></script><script src="/mobile-catalog.js?v=nav10" defer></script>
+<script src="/title-detail.js?v=mate-art-1" defer></script><meta charset="utf-8"><link rel="manifest" href="/cinemate.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/cinemate-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CineMATE"><meta name="viewport" content="width=device-width,initial-scale=1"><script>
+(()=>{
+ try{
+  if(!window.isSecureContext||!window.caches||/CineMATE-TV|Android TV|SmartTV|GoogleTV|CineMATE-Mobile/i.test(navigator.userAgent))return;
+  if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&!matchMedia('(max-width: 840px)').matches)return;
+  const query=new URLSearchParams(location.search);
+  if(['id','episodio','cmSala','continuar','buscar','play'].some(k=>query.has(k)))return;
+  const store=caches.open('cm-browse-v1');
+  window.cmBrowseDisk=new Map();
+  for(const key of ["/api/collection-index?section=infantil","/cartoons-data.json"])window.cmBrowseDisk.set(key,store.then(cache=>cache.match(key)).catch(()=>null))
+ }catch{}
+})();
+</script><title>Infantil | CineMATE</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/cinema.css?v=48-inicio"><link rel="icon" type="image/webp" href="/mate-transparent-icon.webp"><meta name="theme-color" content="#101114"><style>
 .cinema .series-current{color:var(--gold)!important}
 .series-catalog{min-height:58vh;padding-bottom:36px}
 .cinema .series-catalog h1{font:600 clamp(28px,4vw,46px)/1.15 Georgia,serif;letter-spacing:-.5px;margin:0}
@@ -17,7 +29,7 @@
 .series-catalog #seriesStatus{font-size:15px;margin-bottom:16px}
 .series-catalog #seriesStatus[hidden]{display:none!important}
 @media(max-width:600px){.series-catalog{padding-bottom:70px}.series-filters{margin-bottom:18px}.series-filters input{font-size:16px}}
-</style><link rel="stylesheet" href="/collections.css?v=20261208-mobile-menu"><script src="/catalog-scroll.js?v=20261220-final-review" defer></script><script src="/section-mask.js?v=20261218-player-7" defer></script><script src="/continuity.js?v=nav10" defer></script><script src="/art-quality.js?v=cache1" defer></script><script src="/shelf-motion.js?v=20261218-nav-8" defer></script><script src="/retro-categories.js?v=4-main-genres" defer></script><script src="/discover.js?v=anime-1" defer></script><script src="/collections.js?v=cache1" defer></script><script src="/tv-nav.js?v=cache1" defer></script><link rel="stylesheet" href="/tv-nav.css?v=nav10"><link rel="stylesheet" href="/title-detail.css?v=20261220-tv8"><link rel="stylesheet" href="/missing-art.css?v=1"><style>
+</style><link rel="stylesheet" href="/collections.css?v=20261208-mobile-menu"><script src="/catalog-scroll.js?v=20261220-final-review" defer></script><script src="/section-mask.js?v=20261218-player-7" defer></script><script src="/continuity.js?v=nav10" defer></script><script src="/art-quality.js?v=cache1" defer></script><script src="/shelf-motion.js?v=20261218-nav-8" defer></script><script src="/retro-categories.js?v=4-main-genres" defer></script><script src="/discover.js?v=anime-1" defer></script><script src="/collections.js?v=browse-5" defer></script><script src="/tv-nav.js?v=cache1" defer></script><link rel="stylesheet" href="/tv-nav.css?v=nav10"><link rel="stylesheet" href="/title-detail.css?v=20261220-tv8"><link rel="stylesheet" href="/missing-art.css?v=1"><style>
 .cinema #collectionStatus.collection-loading{padding:0!important;border:0!important;min-height:0!important;animation:none!important;opacity:1!important}
 .cinema #collectionStatus.collection-loading::before{content:"";display:block;width:100%;height:2px;background:linear-gradient(90deg,transparent,#d6b77c,transparent) 0 0/50% 100% no-repeat;animation:cm-progress 1.3s ease-in-out infinite alternate}
 @keyframes cm-progress{to{background-position:100% 0}}
