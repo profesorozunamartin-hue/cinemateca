@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR"><head><script src="/catalog-cache.js?v=1" defer></script><script src="/poster-cache.js?v=1" defer></script><script src="/mobile-catalog.js?v=nav10" defer></script>
+<html lang="es-AR"><head><script src="/catalog-cache.js?v=home-fast-2" defer></script><script src="/poster-cache.js?v=1" defer></script><script src="/mobile-catalog.js?v=nav10" defer></script>
 <script src="/title-detail.js?v=mate-art-1" defer></script><meta charset="utf-8">
 <meta property="og:title" content="CineMATE">
 <meta property="og:type" content="website">
@@ -67,11 +67,39 @@
 </style><link rel="stylesheet" href="/collections.css?v=20261208-mobile-menu"><script src="/retro-categories.js?v=4-main-genres" defer></script><script src="/collections.js?v=mobile-art-1" defer></script><script src="/tv-nav.js?v=cache1" defer></script><link rel="stylesheet" href="/tv-nav.css?v=nav10"><link rel="stylesheet" href="/title-detail.css?v=20261220-tv8"><link rel="stylesheet" href="/missing-art.css?v=1">
 <link rel="stylesheet" href="/buscadores.css?v=1"><script>
 (()=>{
- if(!['/','/index','/index.html'].includes(location.pathname)||new URLSearchParams(location.search).has('buscar'))return;
+ if(!/^(?:\/cinemate)?\/(?:index(?:\.html)?)?$/.test(location.pathname)&&location.pathname!=='/cinemate')return;
+ if(new URLSearchParams(location.search).has('buscar'))return;
  const root=document.documentElement;
  if(matchMedia('(max-width: 840px)').matches)root.classList.add('cm-mobile-home');
  if(/CineMATE-TV|Android TV|SmartTV|GoogleTV|CineMATE-Mobile/i.test(navigator.userAgent))return;
  try{
+  const mobile=matchMedia('(display-mode: standalone)').matches||navigator.standalone||matchMedia('(max-width: 840px)').matches;
+  if(mobile&&window.isSecureContext&&window.caches&&!new URLSearchParams(location.search).has('genero')&&location.hash!=='#cartelera'){
+   const key='/api/catalog',name='cm-browse-v1';
+   const store=caches.open(name);
+   const disk=store.then(cache=>cache.match(key)).catch(()=>null);
+   // The authenticated home document is already here. Overlap public data with deferred scripts.
+   window.cmHomeStart=Promise.race([disk,new Promise(resolve=>setTimeout(resolve,350))]).then(hit=>{
+    const tag=hit?.headers.get('X-CM-Content');
+    let saved=Number(hit?.headers.get('X-CM-Saved-At')||hit?.headers.get('X-CineMATE-Catalog-Version')?.split('.')[0]);
+    try{
+     const checked=JSON.parse(localStorage.getItem('cm-home-checked-v1'));
+     if(tag&&checked?.tag===tag)saved=checked.time;
+    }catch{}
+    const age=Date.now()-saved;
+    if(tag&&age>=0&&age<6*3600000)return {hit,age};
+    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);
+    const network=fetch(key,{headers:{'X-CM-Check':tag||'new'},cache:'no-store',signal:abort.signal})
+     .finally(()=>clearTimeout(timer));
+    network.catch(()=>{});
+    return {hit,network}
+   });
+   window.cmHomePicture=store.then(async cache=>{
+    const hit=await cache.match('/__cm-home-slide');
+    if(hit)return {source:hit.headers.get('X-CM-Art'),blob:await hit.blob()};
+   }).catch(()=>null);
+   return
+  }
   const nav=performance.getEntriesByType('navigation')[0]?.type;
   if(nav==='reload'||location.search||location.hash&&location.hash!=='#hero')return;
   if(nav!=='back_forward'&&(!document.referrer||new URL(document.referrer).origin!==location.origin))return;

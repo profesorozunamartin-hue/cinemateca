@@ -26,42 +26,80 @@
   }catch{return checked.get(key)}
  }
  function mark(key,tag,response){
+  if(key==='/api/catalog')try{localStorage.setItem('cm-home-checked-v1',JSON.stringify({tag,time:Date.now()}))}catch{}
+  markVisitOnly(key,tag,response)
+ }
+ function markVisitOnly(key,tag,response){
   checked.set(key,tag);
   try{sessionStorage.setItem(name+key,JSON.stringify({visit,tag,
    until:Date.now()+(response.headers.get('X-CineMATE-Cache')==='STALE'?60000:6*3600000)}))}catch{}
  }
  async function load(key,options){
-  let cache,hit,tag;
-  try{
-   cache=await caches.open(name);
-   // The home feed already contains the three public collections.
-   // Use it only if this visit has validated that exact snapshot.
-   const combined='/collections-data.json';
-   if(key.startsWith('/api/collection-index?section=')&&recent(combined)&&options.cache!=='reload'){
-    const all=await cache.match(combined);
-    if(all&&all.headers.get('X-CM-Content')===recent(combined)){
-     const section=key.split('=')[1],data=await all.json();
-     return Response.json({items:data.items.filter(row=>row.section===section)});
+  let cache,hit,tag,start;
+  if(key==='/api/catalog'&&window.cmHomeStart&&options.cache!=='reload'){
+   const early=window.cmHomeStart;delete window.cmHomeStart;
+   start=await early.catch(()=>null);
+   if(start?.hit&&!start.network){
+    const version=start.hit.headers.get('X-CM-Content');
+    if(start.age<120000)markVisitOnly(key,version,start.hit);
+    else{
+     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+     load(key,{cache:'reload',signal:controller.signal}).catch(()=>{}).finally(()=>clearTimeout(timer));
     }
+    return start.hit
    }
-   hit=await cache.match(key);
-   tag=hit?.headers.get('X-CM-Content');
-   if(tag&&options.cache!=='reload'&&recent(key)===tag)return hit;
+  }
+  try{
+   if(start?.network){
+    hit=start.hit;tag=hit?.headers.get('X-CM-Content');
+   }else{
+    cache=await caches.open(name);
+    // The home feed already contains the three public collections.
+    // Use it only if this visit has validated that exact snapshot.
+    const combined='/collections-data.json';
+    if(key.startsWith('/api/collection-index?section=')&&recent(combined)&&options.cache!=='reload'){
+     const all=await cache.match(combined);
+     if(all&&all.headers.get('X-CM-Content')===recent(combined)){
+      const section=key.split('=')[1],data=await all.json();
+      return Response.json({items:data.items.filter(row=>row.section===section)});
+     }
+    }
+    hit=await cache.match(key);
+    tag=hit?.headers.get('X-CM-Content');
+    if(tag&&options.cache!=='reload'&&recent(key)===tag)return hit;
+   }
   }catch{}
   const headers=new Headers(options.headers);
   headers.set('X-CM-Check',tag||'new');
   let response;
-  try{response=await fetch(key,{...options,headers,cache:'no-store'})}
+  try{response=await (start?.network||fetch(key,{...options,headers,cache:'no-store'}))}
   catch(error){if(hit&&options.cache!=='reload')return hit;throw error}
   if(hit&&response.status>=500&&options.cache!=='reload')return hit;
   const version=response.headers.get('X-CM-Content');
   if(response.status===204&&hit&&tag&&version===tag){mark(key,tag,response);return hit}
+  if(start?.network&&response.status===200&&version&&response.headers.get('Content-Type')?.includes('application/json')){
+   // The UI receives the original stream. Validate a separate copy before saving.
+   const copy=response.clone();
+   (async()=>{
+    const body=await copy.blob();
+    await new Promise(resolve=>setTimeout(resolve,50));
+    const data=JSON.parse(await body.text());
+    if(!Array.isArray(data?.movies)||!data.movies.length)return;
+    const meta={'Content-Type':'application/json','X-CM-Content':version,'X-CM-Saved-At':String(Date.now())};
+    const snapshot=copy.headers.get('X-CineMATE-Catalog-Version');
+    if(snapshot)meta['X-CineMATE-Catalog-Version']=snapshot;
+    await (await caches.open(name)).put(key,new Response(body,{headers:meta}));
+    mark(key,version,copy);
+    try{localStorage.removeItem('cinemate-public-catalog-v4');caches.delete('cm-public-v4').catch(()=>{})}catch{}
+   })().catch(()=>{});
+   return response
+  }
   if(!cache||response.status!==200||!version||!response.headers.get('Content-Type')?.includes('application/json'))return response;
   // A synthetic local response excludes cookies, private headers and request details.
   const body=await response.blob();
   let data;
   try{data=JSON.parse(await body.text())}catch{}
-  if(!Array.isArray(data?.[sections.get(key)])){
+  if(!Array.isArray(data?.[sections.get(key)])||(key==='/api/catalog'&&!data.movies.length)){
    if(hit&&options.cache!=='reload')return hit;
    throw Error('Catálogo inválido');
   }
