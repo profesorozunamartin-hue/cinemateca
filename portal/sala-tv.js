@@ -329,6 +329,32 @@ async function data(key){
  const anime=children.filter(m=>window.CMDiscover?.childAnime(m)&&!ids.has(m.id));
  return series.concat(anime.map((m,i)=>({...m,section:'series',collectionAnime:true,genre:'Anime',tag:'Anime',number:series.length+i+1})));
 }
+// Only the public, filtered /api/sala movie cards. Never persist playback or account responses.
+const movieBackup='cm-tv-public-movies-v17';
+function saveMovies(list){
+ try{
+  const raw=JSON.stringify({time:Date.now(),list});
+  if(raw.length<3500000){
+   try{sessionStorage.setItem(movieBackup,raw);return}catch{}
+  }
+  const compact=list.map(({cast,credits,aliases,summary,...card})=>card);
+  const small=JSON.stringify({time:Date.now(),list:compact});
+  if(small.length<3500000)sessionStorage.setItem(movieBackup,small);
+  else sessionStorage.removeItem(movieBackup)
+ }catch{try{sessionStorage.removeItem(movieBackup)}catch{}}
+}
+function validMovies(list){
+ return Array.isArray(list)&&list.length&&
+   list.every(m=>m&&typeof m.id==='string'&&m.id&&typeof m.title==='string'&&m.title&&
+    (!m.copies||Array.isArray(m.copies))&&[m.poster,m.wide].every(v=>!v||typeof v==='string'&&/^(?:https:\/\/|\/(?!\/))/.test(v)))
+}
+function readMovies(){
+ try{
+  const {time,list}=JSON.parse(sessionStorage.getItem(movieBackup));
+  const age=Date.now()-time;
+  if(Number.isFinite(time)&&age>=0&&age<6*3600000&&validMovies(list))return list
+ }catch{}
+}
 function feedData(key){
  if(cache[key])return cache[key];
  // Reuse the head request exactly once; no duplicate download on TV WebView.
@@ -346,15 +372,33 @@ function feedData(key){
  }
  function nonempty(list){
   if(!Array.isArray(list)||!list.length)throw Error('Empty TV feed');
+  if(key==='peliculas'&&list.some(m=>!m||typeof m!=='object'))throw Error('Invalid TV feed');
   return list
  }
  const first=(early||requestFeed()).then(nonempty);
  // Retry only movies, including failed preloads. Both screens share this attempt.
- const feed=key!=='peliculas'?first:first.catch(async()=>{
+ const network=key!=='peliculas'?first:first.catch(async()=>{
   await new Promise(resolve=>setTimeout(resolve,600));
   return nonempty(await requestFeed(true))
  });
- const task=feed.then(list=>{
+ let feed=network,backup;
+ if(key==='peliculas'){
+  feed=network.then(list=>{if(validMovies(list))saveMovies(list);return list});
+  if(saved?.returnCard?.section==='peliculas'){
+   // A slow refresh must not disable the remote for two 20-second timeouts.
+   const fresh=feed;
+   let timer;
+   const fallback=new Promise(resolve=>{
+    timer=setTimeout(()=>{const prior=readMovies();if(prior)resolve(prior)},1500)
+   });
+   feed=Promise.race([fresh,fallback.then(list=>{backup=list;return list})]).catch(error=>{
+    const prior=readMovies();
+    if(prior)return backup=prior;
+    throw error
+   }).finally(()=>clearTimeout(timer))
+  }
+ }
+ function prepare(list){
   return list.map((m,i)=>{
    m.section=key;m.number=i+1;
    if(key!=='tv'){
@@ -366,6 +410,19 @@ function feedData(key){
    m.tag=key==='tv'?m.country:(m.genre||'').split(/[,;·|/]/)[0].trim();
    return m
   })
+ }
+ const task=feed.then(list=>{
+  const prepared=prepare(list);
+  if(list===backup){
+   network.then(latest=>{
+    if(cache[key]!==task)return;
+    const cards=prepare(latest);
+    cache[key]=Promise.resolve(cards);
+    dropHome();views.delete(key);lastRow.delete(key);backdrops.delete(key);
+    // Keep the mounted row and its focus intact. The next visit uses fresh cards.
+   }).catch(()=>{if(cache[key]===task)delete cache[key]})
+  }
+  return prepared
  }).catch(e=>{delete cache[key];throw e});
  cache[key]=task;
  return task
@@ -774,7 +831,7 @@ function expandHome(list){
  }
  return true
 }
-let switching=false;
+let switching=false,returnRetry=null;
 function cancelSwitch(){
  if(!switching)return;
  epoch++;switching=false;
@@ -785,6 +842,7 @@ function cancelSwitch(){
 async function load(n,saved,startup=false){
  // Leave the last painted view in place until the next feed is ready.
  const token=++epoch,key=sections[n][0];
+ returnRetry=null;
  const warm=views.get(key);
  const preview=!warm&&!n&&!saved?recentHome():null;
  switching=!preview;
@@ -880,6 +938,14 @@ async function load(n,saved,startup=false){
   if(preview){
    try{localStorage.removeItem(homeKey)}catch{}
    rows=visible=[];slides=[];hero=false;detail=null;clearTimeout(rotation)
+  }
+  if(startup&&saved?.returnCard?.section==='peliculas'&&(key==='home'||key==='peliculas')){
+   // Keep the saved frame when even the backup is unavailable.
+   activate();failed=true;returnRetry=saved;
+   updateSave(null);play.hidden=false;play.textContent='Reintentar';
+   $('story').textContent='No pudimos actualizar el catálogo. Presioná OK para reintentar.';
+   if(finder.hidden&&shade.hidden&&!rail.contains(document.activeElement))focus(play);
+   return
   }
   activate();failed=true;if(tvFinder)renderTV();showPage(finder.hidden&&shade.hidden&&!rail.contains(document.activeElement))
  }
@@ -1160,7 +1226,7 @@ function episodeKey(k,repeat){
  return true
 }
 async function watch(){
- if(failed){load(section);return}
+ if(failed){if(!switching)load(section,returnRetry,!!returnRetry);return}
  if(switching)return;
  if(item()?.children){openFolder(item());return}
  if(!item()||checking||busy||!shade.hidden)return;
