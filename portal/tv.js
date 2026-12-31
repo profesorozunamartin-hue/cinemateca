@@ -350,6 +350,8 @@ function tntDecoder(){
  return tntLibrary
 }
 function tntSound(v,signal){
+ const tvAudio=(sala&&!preview)||/CineMATE-TV\/|Android TV|GoogleTV|SmartTV/i.test(navigator.userAgent);
+ let nextTime=null;
  const ctx=new AudioContext(),gain=ctx.createGain(),queue=[],nodes=new Set();
  let decoder,original,base=null,origin=null,active=false,rate=1;
  gain.connect(ctx.destination);
@@ -358,7 +360,7 @@ function tntSound(v,signal){
  resume();
  function reset(){
   for(const n of nodes){n.stop();n.disconnect()}
-  nodes.clear();origin=null;
+  nodes.clear();origin=null;nextTime=null;
   for(const part of queue)part.sent=false
  }
  function sync(){
@@ -384,7 +386,18 @@ function tntSound(v,signal){
    const node=ctx.createBufferSource();
    node.buffer=part.buffer;node.playbackRate.value=rate;node.connect(gain);
    node.onended=()=>{nodes.delete(node);node.disconnect()};
-   node.start(Math.max(clock,origin+start/rate),Math.max(0,now-start));
+   if(tvAudio){
+    // Las marcas MPEG pueden variar unos milisegundos entre fragmentos contiguos.
+    // Encadenar por muestras y volver al reloj del video ante discontinuidades.
+    const target=origin+start/rate;
+    const contiguous=nextTime!==null&&Math.abs(target-nextTime)*rate<=.04;
+    const at=contiguous?nextTime:target;
+    const when=Math.max(clock,at,nextTime??clock);
+    const offset=(when-at)*rate;
+    if(offset>=part.buffer.duration){node.disconnect();part.sent=true;continue}
+    node.start(when,offset);
+    nextTime=at+part.buffer.duration/rate
+   }else node.start(Math.max(clock,origin+start/rate),Math.max(0,now-start));
    nodes.add(node);part.sent=true
   }
  }
