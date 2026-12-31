@@ -1259,7 +1259,12 @@ function renderSearch(){
  }
  if(window.CineMATECatalogScroll)window.CineMATECatalogScroll.gridList(grid,list,filmCard,{visible:()=>!$('searchPanel').hidden});else{const fragment=document.createDocumentFragment();for(const m of list)fragment.append(filmCard(m));grid.append(fragment)}
 }
+// Reuse the sorted list and its genre index until the catalog object changes.
+const browseOrder=new WeakMap();
+let exploreArtObserver;
 function render(){
+ exploreArtObserver?.disconnect();
+ exploreArtObserver=null;
  window.CineMATECatalogScroll?.stop($('grid'));
  stopDiscovery();
  if(rowObserver)rowObserver.disconnect();
@@ -1272,8 +1277,17 @@ function render(){
  const q='',g=selectedGenre;
  const source=(q||g)&&pendingCatalog?listedFilms(pendingCatalog.movies):movies;
  const chosen=source!==movies&&g.startsWith('__cm_')?window.CMDiscover?.groups(source).find(x=>'__cm_'+genreKey(x.label)===g)||{label:curated.get(g)?.label,items:[]}:curated.get(g);
- const list=chosen?distinctShelf(chosen.items):source.filter(m=>(!g||g==='__recientes'||(movieGenres(m).length?movieGenres(m).map(genreKey).includes(g):g==='__sin_genero'))&&matchesSearch(m,q));
- if(g==='__recientes')list.reverse();else if(!chosen)list.sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||a.title.localeCompare(b.title,'es'));
+ const reuse=!q&&!g&&!chosen&&phoneCatalog;
+ let list=reuse&&browseOrder.get(source);
+ if(!list){
+  list=chosen?distinctShelf(chosen.items):source.filter(m=>(!g||g==='__recientes'||(movieGenres(m).length?movieGenres(m).map(genreKey).includes(g):g==='__sin_genero'))&&matchesSearch(m,q));
+  if(g==='__recientes')list.reverse();
+  else if(!chosen){
+   const compare=new Intl.Collator('es').compare;
+   list.sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||compare(a.title,b.title));
+  }
+  if(reuse)browseOrder.set(source,list)
+ }
  const grid=$('grid');grid.replaceChildren();grid.className=q||g?'films':'catalog-shelves';renderActorMatches(source,q);
  $('count').textContent='';if(catalogReady){$('catalogState').hidden=list.length>0;$('status').textContent=list.length?'':source.length?'No hay películas que coincidan con la búsqueda.':'La cartelera todavía no tiene películas publicadas.';$('retry').hidden=true;}const filtered=Boolean(q||g);document.body.classList.toggle('catalog-filtered',filtered);$('resultHeader').hidden=!filtered;$('resultTitle').textContent=q?'Resultados de búsqueda':g==='__recientes'?'Agregadas recientemente':(chosen?.label||genreGroups(movies).find(x=>x.key===g)?.label||'Películas');$('genreLabel').textContent=g?(chosen?.label||genreGroups(movies).find(x=>x.key===g)?.label||'Géneros'):'Géneros';$('clearSearch').hidden=!$('search').value;for(const b of $('genreMenu').querySelectorAll('button[data-genre]'))b.setAttribute('aria-pressed',String(b.dataset.genre===g));
  if(q||g){
@@ -1320,13 +1334,27 @@ function render(){
   }
   section.append(head,rail);
   rail.style.cssText='display:flex;overflow-x:auto;gap:12px;padding:8px 4px 14px';
+  if(phoneCatalog&&typeof IntersectionObserver==='function'){
+   exploreArtObserver=new IntersectionObserver((entries,observer)=>{
+    for(const entry of entries)if(entry.isIntersecting){
+     const tile=entry.target;
+     observer.unobserve(tile);
+     tile.style.backgroundImage=tile.dataset.exploreArt;
+     delete tile.dataset.exploreArt
+    }
+   },{rootMargin:'550px 380px'})
+  }
   for(const [key,{label,items}] of curated){
    const tile=el('a',label);
    tile.href=movieCatalogUrl(key);
    tile.style.cssText='scroll-snap-align:start;flex:0 0 clamp(155px,19vw,255px);min-height:100px;display:flex;align-items:end;padding:14px;border-radius:12px;color:white;background:#143537 center 30%/cover;font-weight:700;line-height:1.2;overflow-wrap:anywhere;text-decoration:none';
    const art=items.find(m=>https(m.backdrop)||https(m.poster));
    const url=https(art?.backdrop)||https(art?.poster);
-   if(url)tile.style.backgroundImage='linear-gradient(#07151b33,#07151bef),url('+JSON.stringify(url.href)+')';
+   if(url){
+    const image='linear-gradient(#07151b33,#07151bef),url('+JSON.stringify(url.href)+')';
+    if(exploreArtObserver){tile.dataset.exploreArt=image;exploreArtObserver.observe(tile)}
+    else tile.style.backgroundImage=image
+   }
    rail.append(tile);
   }
   grid.insertBefore(section,grid.querySelector('[data-shelf-key="__cm_peliculas imprescindibles"]')||grid.querySelector('[data-shelf-key="__cm_marvel"]')||null);
@@ -1605,7 +1633,11 @@ function previousHomeSlide(){
 async function feature(){
  if(movieCatalogPage){hero.hidden=true;controls.hidden=true;hero.dataset.state='ready';hero.setAttribute('aria-busy','false');$('heroLoading').hidden=true;return;}
  const version=++heroSelectionVersion;stopHero();controls.hidden=true;hero.dataset.state='loading';
- const historyKey='cm-hero-rotation-v3',work=m=>heroAudienceKey(m.original||m.originalTitle||m.original_title||m.title,m.year);
+ const historyKey='cm-hero-rotation-v3',workKeys=new WeakMap();
+ function work(m){
+  if(!workKeys.has(m))workKeys.set(m,heroAudienceKey(m.original||m.originalTitle||m.original_title||m.title,m.year));
+  return workKeys.get(m)
+ }
  let recent=[];try{const saved=JSON.parse(localStorage.getItem(historyKey)||'[]');if(Array.isArray(saved))recent=saved.filter(x=>typeof x==='string').slice(-40)}catch{}
  const previous=new Set(recent.slice(-HERO_LIMIT)),seen=new Set(recent),acceptedWorks=new Set();
  let cursor=0,accepted=0;
@@ -1658,6 +1690,12 @@ async function feature(){
   const rank=window.CMDiscover.rank;
   const picks=pool.filter(m=>rank(m)<Infinity&&hasHeroArt(m)).sort((a,b)=>Number(previous.has(work(a)))-Number(previous.has(work(b)))||rank(a)-rank(b));
   for(const m of picks.slice(0,Math.ceil(HERO_LIMIT/2)))enqueue([m]);
+ }
+ // Start the first panorama before grouping the remaining slides. Keep all quality checks.
+ if(phoneCatalog&&!restored&&candidates.length){
+  const m=candidates[0],local=localOpeningArt(m);
+  const src=local?.wide?local.url:customWideArt(m)||storedWideArt(m);
+  if(src)qualityHeroImage(src,'high').catch(()=>{})
  }
  enqueue(fresh.filter(hasHeroArt));enqueue(fresh.filter(m=>!hasHeroArt(m)));enqueue(older);enqueue(last);
  function remember(m){const key=work(m);recent=recent.filter(x=>x!==key);recent.push(key);recent=recent.slice(-40);try{localStorage.setItem(historyKey,JSON.stringify(recent))}catch{}}
