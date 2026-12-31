@@ -6,7 +6,20 @@
 <script>
 // Start the public home feed while the TV shell and styles are downloading.
 try {
- if (!sessionStorage.getItem('sala-v6')) {
+ const state=JSON.parse(sessionStorage.getItem('sala-v6'));
+ const film=state?.returnCard?.section==='peliculas'?state.returnCard:null;
+ if(film){
+  const preload=(src,size)=>{
+   if(typeof src!=='string'||! /^(?:https:\/\/|\/(?!\/))/.test(src))return;
+   const link=document.createElement('link');
+   link.rel='preload';link.as='image';link.referrerPolicy='no-referrer';
+   link.href=src.replace(/\/original\//,'/'+size+'/');
+   document.head.append(link)
+  };
+  preload(film.wide||film.poster,'w1280');
+  if(Array.isArray(state.strip))for(const card of state.strip.slice(0,5))preload(card.poster||card.wide,'w500')
+ }
+ if (!state||(film&&(state.section===0||state.section===2)&&!('cm-tv-public-movies-v17' in sessionStorage))) {
   const abort=new AbortController();
   const timer=setTimeout(()=>abort.abort(),20000);
   const feed=fetch('/api/sala?v=17&seccion=peliculas',{signal:abort.signal})
@@ -20,7 +33,7 @@ try {
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="stylesheet" href="/sala-tv.css?v=catalog-focus-1">
 <script defer src="/tv-launch.js?v=1"></script>
-<script defer src="/discover.js?v=anime-1"></script><script defer src="/tv-shelves.js?v=1"></script><script defer src="/series-seasons.js?v=1"></script><script defer src="/sala-tv.js?v=catalog-focus-1"></script>
+<script defer src="/discover.js?v=anime-1"></script><script defer src="/tv-shelves.js?v=1"></script><script defer src="/series-seasons.js?v=1"></script><script defer src="/sala-tv.js?v=film-back-2"></script>
 <link rel="stylesheet" href="/missing-art.css?v=1">
 </head>
 <body>

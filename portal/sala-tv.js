@@ -361,7 +361,7 @@ function saveMovies(list){
     }
    }while(index<list.length&&performance.now()<stop);
    if(index<list.length)return schedule();
-   const raw='{"time":'+time+',"list":['+parts.join(',')+']}';
+   const raw='{"time":'+time+',"compact":'+compact+',"list":['+parts.join(',')+']}';
    if(raw.length<3500000)sessionStorage.setItem(movieBackup,raw)
   }catch{}
  }
@@ -374,9 +374,10 @@ function validMovies(list){
 }
 function readMovies(){
  try{
-  const {time,list}=JSON.parse(sessionStorage.getItem(movieBackup));
+  const {time,list,compact}=JSON.parse(sessionStorage.getItem(movieBackup));
   const age=Date.now()-time;
-  if(Number.isFinite(time)&&age>=0&&age<6*3600000&&validMovies(list))return list
+  if(Number.isFinite(time)&&age>=0&&age<6*3600000&&validMovies(list)&&
+     list.some(m=>String(m.id)===String(saved.returnCard.id)))return {list,compact:compact!==false}
  }catch{}
 }
 function feedData(key){
@@ -399,29 +400,23 @@ function feedData(key){
   if(key==='peliculas'&&list.some(m=>!m||typeof m!=='object'))throw Error('Invalid TV feed');
   return list
  }
+ // Returning from a film is a new document in many Android TV WebViews.
+ // Restore public cards first. A compact snapshot still needs full search metadata.
+ const prior=key==='peliculas'&&saved?.returnCard?.section==='peliculas'?readMovies():null;
+ if(prior&&!prior.compact&&!early){
+  const restored=Promise.resolve(prepare(prior.list));
+  cache[key]=restored;
+  return restored
+ }
  const first=(early||requestFeed()).then(nonempty);
  // Retry only movies, including failed preloads. Both screens share this attempt.
  const network=key!=='peliculas'?first:first.catch(async()=>{
   await new Promise(resolve=>setTimeout(resolve,600));
   return nonempty(await requestFeed(true))
  });
- let feed=network,backup;
- if(key==='peliculas'){
-  feed=network.then(list=>{saveMovies(list);return list});
-  if(saved?.returnCard?.section==='peliculas'){
-   // A slow refresh must not disable the remote for two 20-second timeouts.
-   const fresh=feed;
-   let timer;
-   const fallback=new Promise(resolve=>{
-    timer=setTimeout(()=>{const prior=readMovies();if(prior)resolve(prior)},1500)
-   });
-   feed=Promise.race([fresh,fallback.then(list=>{backup=list;return list})]).catch(error=>{
-    const prior=readMovies();
-    if(prior)return backup=prior;
-    throw error
-   }).finally(()=>clearTimeout(timer))
-  }
- }
+ const backup=prior?.list;
+ const fresh=key==='peliculas'?network.then(list=>{saveMovies(list);return list}):network;
+ const feed=backup?Promise.resolve(backup):fresh;
  function prepare(list){
   return list.map((m,i)=>{
    // Leave the public feed unchanged until its idle backup finishes.
@@ -440,13 +435,13 @@ function feedData(key){
  const task=feed.then(list=>{
   const prepared=prepare(list);
   if(list===backup){
-   network.then(latest=>{
+   fresh.then(latest=>{
     if(cache[key]!==task)return;
     const cards=prepare(latest);
     cache[key]=Promise.resolve(cards);
     dropHome();views.delete(key);lastRow.delete(key);backdrops.delete(key);
     // Keep the mounted row and its focus intact. The next visit uses fresh cards.
-   }).catch(()=>{if(cache[key]===task)delete cache[key]})
+   }).catch(()=>{}); // Keep the usable session copy if the refresh fails.
   }
   return prepared
  }).catch(e=>{delete cache[key];throw e});
@@ -909,8 +904,11 @@ async function load(n,saved,startup=false){
    const timer=setTimeout(resolve,80);
    requestAnimationFrame(()=>setTimeout(()=>{clearTimeout(timer);resolve()},0))
   }):null;
+  // Paint the saved row before parsing a large session snapshot on a slow TV.
+  const returning=paint&&startup&&saved?.returnCard?.section==='peliculas'&&(key==='home'||key==='peliculas');
+  if(returning){await paint;if(token!==epoch)return}
   const items=warm?warm.list:shelf?await loadShelf(key,token):await data(n?key:'peliculas');
-  if(paint)await paint;
+  if(paint&&!returning)await paint;
   if(token!==epoch)return;
   if(!shelf)partial=false;
   let full=warm||n?items:unique(items.slice().reverse()).sort((a,b)=>(b.added||'').localeCompare(a.added||''));
