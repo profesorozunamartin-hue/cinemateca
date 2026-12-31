@@ -1,6 +1,6 @@
 import {decorate} from '../_studio.js';
 // Public TV browsing. Never serialize complete source records, playback URLs or episode lists.
-import {allowed,cards,tvData} from '../_tv.js';
+import {allowed,cards,tvData,tvMovieRows} from '../_tv.js';
 const clean=(v,n=140)=>String(v??'').trim().slice(0,n);
 const picture=v=>typeof v==='string'&&/^(?:https:\/\/|\/(?!\/))/.test(v)&&!/(?:\.m3u8|\.mp4|\/videoembed\/|\/file\/d\/|\/watch\?)/i.test(v)?v:'';
 function names(...fields){
@@ -37,10 +37,10 @@ async function load(ctx,section){
  const asset=async path=>{const r=await ctx.env.ASSETS.fetch(new Request(new URL('/'+path,ctx.request.url)));if(!r.ok)throw Error('asset');return r};
  const json=async path=>decorate(ctx.env,path,await (await asset(path)).json());
  if(section==='peliculas'){
-  const response=await tvData(ctx,'api/catalog');if(!response.ok)throw Error('catalog');
+  const movies=await tvMovieRows(ctx);
   // Only match eligible copies of the same work. Keep provider details out of public cards.
   const works=new Map(),cards=[];
-  for(const film of (await response.json()).movies){
+  for(const film of movies){
    const [entry]=card(film);
    if(!entry)continue;
    if(!entry.poster && film.provider==='okru' && !entry.id.startsWith('editorial-ok-')){

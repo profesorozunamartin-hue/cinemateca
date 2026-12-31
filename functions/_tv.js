@@ -19,6 +19,10 @@ export function onTV(request){
 
 // Cache only JSON from the public source. Never share a session, cookie or an I/O stream.
 const pending=new Map();
+// One TV catalog per isolate, used only after an exact edge snapshot match.
+// Never retain a request, an account or a response stream.
+let recentFilms;
+const builtMovies=new WeakMap();
 async function cached(ctx,name,build,ttl=120){
  // Movie refreshes must not depend on a request that may have disconnected.
  // Share completed responses in the edge cache, never an unfinished movie fetch.
@@ -39,9 +43,16 @@ async function cached(ctx,name,build,ttl=120){
     if(!Array.isArray(list)||!list.length)throw Error('Empty TV movie catalog');
    }
    const text=JSON.stringify(value);
+   const snapshot=name==='data/api/catalog'?crypto.randomUUID():'';
    if(cache){
     const copy=new Response(text,{headers:{'Cache-Control':'public,max-age=900','X-TV-Time':String(Date.now()),'Content-Type':'application/json'}});
+    if(snapshot)copy.headers.set('X-TV-Snapshot',snapshot);
     try{await cache.put(key,copy)}catch{}
+   }
+   if(snapshot){
+    const result=new Response(text,{headers:{'Content-Type':'application/json','X-TV-Snapshot':snapshot}});
+    builtMovies.set(result,value.movies);
+    return result
    }
    return text;
   })().finally(()=>{if(!movie)pending.delete(key)});
@@ -56,6 +67,7 @@ async function cached(ctx,name,build,ttl=120){
   const result=refresh();
   // Finish filling the cache even if the TV changes screens during the first load.
   if(movie&&cache)ctx.waitUntil(result.then(()=>{},()=>{}));
+  if(name==='data/api/catalog')return await result;
   return new Response(await result,{headers:{'Content-Type':'application/json'}})
  }
  catch(error){if(hit?.ok)return hit;throw error}
@@ -66,9 +78,25 @@ export async function cards(ctx,name,build){
  const response=await cached(ctx,'cards/'+name,build,popular?120:90);
  return new Response(response.body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':popular?'public,max-age=90':'public,max-age=30','X-Content-Type-Options':'nosniff'}});
 }
+async function catalogResponse(ctx){
+ return cached(ctx,'data/api/catalog',async()=>({movies:await tvFilms(allowed,ctx.env)}),120)
+}
+export async function tvMovieRows(ctx){
+ const response=await catalogResponse(ctx);
+ const version=response.headers.get('X-TV-Snapshot');
+ if(version&&recentFilms?.version===version){
+  response.body?.cancel().catch(()=>{});
+  return recentFilms.rows
+ }
+ const built=builtMovies.get(response);
+ if(built)response.body?.cancel().catch(()=>{});
+ const rows=built||(await response.json()).movies;
+ if(!Array.isArray(rows)||!rows.length)throw Error('Empty TV movie catalog');
+ if(version)recentFilms={version,rows};
+ return rows
+}
 export async function tvData(ctx,path){
- const response=await cached(ctx,'data/'+path,async()=>{
-  if(path==='api/catalog')return {movies:await tvFilms(allowed,ctx.env)};
+ const response=path==='api/catalog'?await catalogResponse(ctx):await cached(ctx,'data/'+path,async()=>{
   const r=await ctx.env.ASSETS.fetch(new Request(new URL('/'+path,ctx.request.url)));
   if(!r.ok)throw Error('asset');
   const source=await r.json();

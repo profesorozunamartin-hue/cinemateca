@@ -1,4 +1,4 @@
-import {tvData,onTV} from '../_tv.js';
+import {tvMovieRows,onTV} from '../_tv.js';
 import {shareMeta,previewImage} from '../_data/share-preview.js';
 import { onRequestGet as catalog } from '../api/catalog.js';
 const SITE='https://cinemateca.pages.dev';
@@ -37,8 +37,8 @@ export async function onRequestGet(context){
  let data=null,m=null,status=503,compact=false;
  if(onTV(context.request)){
   try{
-   const result=await (await tvData(context,'api/catalog')).json();
-   m=result.movies.find(x=>String(x.id)===id)||null;
+   const movies=await tvMovieRows(context);
+   m=movies.find(x=>String(x.id)===id)||null;
    status=m?200:404;
    data={movies:m?[m]:[],catalogVersion:'tv-single'};
   }catch{data={movies:[],catalogVersion:'tv-single'}}
