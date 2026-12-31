@@ -331,17 +331,34 @@ async function data(key){
 }
 // Only the public, filtered /api/sala movie cards. Never persist playback or account responses.
 const movieBackup='cm-tv-public-movies-v17';
+// Keep serialization off the initial render path, even on slower WebViews.
 function saveMovies(list){
- try{
-  const raw=JSON.stringify({time:Date.now(),list});
-  if(raw.length<3500000){
-   try{sessionStorage.setItem(movieBackup,raw);return}catch{}
-  }
-  const compact=list.map(({cast,credits,aliases,summary,...card})=>card);
-  const small=JSON.stringify({time:Date.now(),list:compact});
-  if(small.length<3500000)sessionStorage.setItem(movieBackup,small);
-  else sessionStorage.removeItem(movieBackup)
- }catch{try{sessionStorage.removeItem(movieBackup)}catch{}}
+ const time=Date.now(),parts=[];
+ let index=0,size=0,compact=false;
+ function schedule(){
+  if(window.requestIdleCallback)window.requestIdleCallback(step,{timeout:1500});
+  else setTimeout(step,32)
+ }
+ function step(){
+  try{
+   const stop=performance.now()+4;
+   do{
+    const batch=list.slice(index,index+48);
+    if(!validMovies(batch))return;
+    const part=JSON.stringify(compact?batch.map(({cast,credits,aliases,summary,...card})=>card):batch).slice(1,-1);
+    parts.push(part);size+=part.length+1;index+=batch.length;
+    if(size>=3500000){
+     if(compact){sessionStorage.removeItem(movieBackup);return}
+     compact=true;index=size=parts.length=0;
+     return schedule()
+    }
+   }while(index<list.length&&performance.now()<stop);
+   if(index<list.length)return schedule();
+   const raw='{"time":'+time+',"list":['+parts.join(',')+']}';
+   if(raw.length<3500000)sessionStorage.setItem(movieBackup,raw)
+  }catch{}
+ }
+ setTimeout(schedule,350)
 }
 function validMovies(list){
  return Array.isArray(list)&&list.length&&
@@ -383,7 +400,7 @@ function feedData(key){
  });
  let feed=network,backup;
  if(key==='peliculas'){
-  feed=network.then(list=>{if(validMovies(list))saveMovies(list);return list});
+  feed=network.then(list=>{saveMovies(list);return list});
   if(saved?.returnCard?.section==='peliculas'){
    // A slow refresh must not disable the remote for two 20-second timeouts.
    const fresh=feed;
@@ -400,6 +417,8 @@ function feedData(key){
  }
  function prepare(list){
   return list.map((m,i)=>{
+   // Leave the public feed unchanged until its idle backup finishes.
+   if(key==='peliculas')m={...m};
    m.section=key;m.number=i+1;
    if(key!=='tv'){
     m.routeTitle=m.title;
@@ -1991,6 +2010,15 @@ if(Array.isArray(saved?.homeOrder))homeOrder=saved.homeOrder.slice(0,8);
 setUser(null);
 profileReady=readProfile().then(r=>{if(shade.hidden&&!busy)setUser(r.user)}).catch(()=>{});
 load(saved?saved.section:0,saved,true);
+// Start the same public feeds used by the home shelves independently of movies.
+// A menu selection can always start its request sooner and reuse it here.
+if(!saved||saved.section===0){
+ ['series','infantil','documentales','musica'].forEach((key,i)=>{
+  setTimeout(()=>{
+   if(!document.hidden&&!cache[key])feedData(key).catch(()=>{})
+  },120+i*130)
+ })
+}
 window.addEventListener('pageshow',e=>{if(e.persisted){window.cmLaunch?.clear();busy=false;closeGate();
  const home=views.get('home');
  if(home?.progress&&home.progress!==JSON.stringify([...watching().keys()]))dropHome();
