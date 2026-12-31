@@ -332,7 +332,7 @@ function tntAudioPackets(data){
   }
   if(id===pid&&j<i+188){out.set(a.subarray(j,i+188),w);w+=i+188-j}
  }
- return pts===null?null:{pts,bytes:out.slice(0,w)}
+ return pts===null?null:{pts,pid,bytes:out.slice(0,w)}
 }
 // TNT lleva MPEG Layer II en el TS. En Chrome móvil sincronizamos el PCM con el reloj del video.
 let tntDispose=null,tntLibrary=null;
@@ -349,14 +349,27 @@ function tntDecoder(){
  }).catch(()=>{tntLibrary=null;return null});
  return tntLibrary
 }
-function tntSound(v,signal){
- const tvAudio=(sala&&!preview)||/CineMATE-TV\/|Android TV|GoogleTV|SmartTV/i.test(navigator.userAgent);
+function tntSound(v,signal,web=false){
+ const continuousAudio=web||(sala&&!preview)||/CineMATE-TV\/|Android TV|GoogleTV|SmartTV/i.test(navigator.userAgent);
  let nextTime=null;
  const ctx=new AudioContext(),gain=ctx.createGain(),queue=[],nodes=new Set();
  let decoder,original,base=null,origin=null,active=false,rate=1;
  gain.connect(ctx.destination);
- const resume=()=>{if(ctx.state==='suspended')ctx.resume().catch(()=>{})};
+ const resume=event=>{
+  // El botón alterna el sonido al hacer clic. Evitar activarlo dos veces en un toque.
+  if(web&&event&&event.type!=='click'&&event.target?.closest?.('#tvSound'))return;
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+ };
  for(const event of ['pointerdown','touchend','keydown','click'])document.addEventListener(event,resume,{signal,capture:true});
+ if(web&&ctx.state==='suspended'&&!muted&&volume){
+  // Si Chrome exige un gesto, mantener el botón de sonido en el estado correcto.
+  audioBlocked=true;applyAudio();
+  ctx.addEventListener('statechange',()=>{
+   if(ctx.state==='running'&&audioBlocked&&!signal.aborted&&!muted){
+    audioBlocked=false;applyAudio()
+   }
+  },{signal})
+ }
  resume();
  function reset(){
   for(const n of nodes){n.stop();n.disconnect()}
@@ -367,7 +380,7 @@ function tntSound(v,signal){
   gain.gain.value=v.muted?0:v.volume;
   if(!active||v.paused||base===null||ctx.state!=='running'||v.playbackRate<=0)return;
   // Esperar el gesto de reproducción sin perder los fragmentos ya descargados.
-  if(!original&&queue.length){
+  if(!web&&!original&&queue.length){
    try{
     const silent=ctx.createGain();silent.gain.value=0;
     original=ctx.createMediaElementSource(v);original.connect(silent);silent.connect(ctx.destination)
@@ -386,7 +399,7 @@ function tntSound(v,signal){
    const node=ctx.createBufferSource();
    node.buffer=part.buffer;node.playbackRate.value=rate;node.connect(gain);
    node.onended=()=>{nodes.delete(node);node.disconnect()};
-   if(tvAudio){
+   if(continuousAudio){
     // Las marcas MPEG pueden variar unos milisegundos entre fragmentos contiguos.
     // Encadenar por muestras y volver al reloj del video ante discontinuidades.
     const target=origin+start/rate;
@@ -411,11 +424,12 @@ function tntSound(v,signal){
   const d=new Decoder();await d.ready;
   if(signal.aborted)d.free();else decoder=d
  }).catch(()=>{});
- return (h,H)=>{
+ const packets=new WeakMap();
+ const attach=(h,H)=>{
   h.on(H.Events.INIT_PTS_FOUND,(_,e)=>{if(e.id==='main'||!e.id)base=e.initPTS/e.timescale});
   h.on(H.Events.FRAG_LOADED,async(_,e)=>{
    if(e.frag.type!=='main'||signal.aborted)return;
-   const a=tntAudioPackets(e.payload);if(!a)return;
+   const a=web?packets.get(e.frag):tntAudioPackets(e.payload);if(!a)return;
    await ready;if(!decoder||signal.aborted||queue.some(p=>p.pts===a.pts/90000))return;
    try{
     const r=decoder.decode(a.bytes);if(!r.samplesDecoded)return;
@@ -426,6 +440,29 @@ function tntSound(v,signal){
    }catch(_){}
   })
  }
+ // En la web, retirar solo los paquetes MP2 que decodificamos. El navegador
+ // recibe los paquetes de video originales y no intenta abrir MP2 como MP3.
+ if(web)attach.loader=H=>class extends H.DefaultConfig.loader{
+  load(context,config,callbacks){
+   super.load(context,config,{...callbacks,onSuccess:(response,stats,request,...rest)=>{
+    const frag=request.frag;
+    if(frag?.type==='main'&&decoder&&!signal.aborted){
+     const data=response.data instanceof Uint8Array?response.data:new Uint8Array(response.data);
+     const a=tntAudioPackets(data);
+     if(a&&a.bytes.length>4&&a.bytes[0]===0xff&&(a.bytes[1]&0xf6)===0xf4){
+      packets.set(frag,a);
+      for(let i=0;i+188<=data.length;i+=188){
+       if((((data[i+1]&31)<<8)|data[i+2])!==a.pid)continue;
+       data[i+1]=31;data[i+2]=255;data[i+3]=16
+      }
+     }
+    }
+    callbacks.onSuccess(response,stats,request,...rest)
+   }})
+  }
+ };
+ attach.ready=ready;
+ return attach
 }
 async function tntStream(c,token,attempt=0){
  const v=el('video'),ac=new AbortController(),{signal}=ac;
@@ -459,11 +496,13 @@ async function tntStream(c,token,attempt=0){
  v.addEventListener('loadedmetadata',play,{once:true,signal});
  playerTimer=setTimeout(retry,35000);
  let audio;
- if((sala||phoneTV||/Android|SmartTV|GoogleTV/i.test(navigator.userAgent))&&window.AudioContext){try{audio=tntSound(v,signal)}catch(_){}}
+ const web=!sala&&!nativeMobile&&!/Android TV|GoogleTV|SmartTV/i.test(navigator.userAgent);
+ if(window.AudioContext){try{audio=tntSound(v,signal,web)}catch(_){}}
  try{
   const H=await getHls(18000);if(!valid())return;
   if(!H.isSupported()){if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls;play();return}return retry()}
-  const h=hls=new H({enableWorker:!audio,lowLatencyMode:false,maxBufferLength:20,backBufferLength:15});
+  if(web&&audio){await audio.ready;if(!valid())return}
+  const h=hls=new H({...(web&&audio?{fLoader:audio.loader(H)}:{}),enableWorker:!audio,lowLatencyMode:false,maxBufferLength:20,backBufferLength:15});
   audio?.(h,H);
   h.on(H.Events.ERROR,(_,d)=>{if(d.fatal)retry()});
   h.on(H.Events.MANIFEST_PARSED,()=>{if(valid())play()});
