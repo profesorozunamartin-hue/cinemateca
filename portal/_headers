@@ -36,3 +36,59 @@
   Content-Security-Policy: frame-ancestors 'self'
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
+
+# Reuse only static UI files between catalog pages. HTML and APIs remain gated.
+/styles.css
+  Cache-Control: private, max-age=600
+/cinema.css
+  Cache-Control: private, max-age=600
+/collections.css
+  Cache-Control: private, max-age=600
+/catalog-cache.js
+  Cache-Control: private, max-age=600
+/poster-cache.js
+  Cache-Control: private, max-age=600
+/mobile-catalog.js
+  Cache-Control: private, max-age=600
+/catalog-scroll.js
+  Cache-Control: private, max-age=600
+/section-mask.js
+  Cache-Control: private, max-age=600
+/art-quality.js
+  Cache-Control: private, max-age=600
+/shelf-motion.js
+  Cache-Control: private, max-age=600
+/retro-categories.js
+  Cache-Control: private, max-age=600
+/collections.js
+  Cache-Control: private, max-age=600
+/tv-nav.js
+  Cache-Control: private, max-age=600
+/tv-nav.css
+  Cache-Control: private, max-age=600
+/missing-art.css
+  Cache-Control: private, max-age=600
+/series-seasons.js
+  Cache-Control: private, max-age=600
+/discover.js
+  Cache-Control: private, max-age=600
+/series-catalog.js
+  Cache-Control: private, max-age=600
+/web-app.js
+  Cache-Control: private, max-age=600
+/title-detail.js
+  Cache-Control: private, max-age=600
+/opening.js
+  Cache-Control: private, max-age=600
+/continuity.js
+  Cache-Control: private, max-age=600
+/app.js
+  Cache-Control: private, max-age=600
+/accounts.css
+  Cache-Control: private, max-age=600
+/accounts.js
+  Cache-Control: private, max-age=600
+/title-detail.css
+  Cache-Control: private, max-age=600
+/buscadores.css
+  Cache-Control: private, max-age=600

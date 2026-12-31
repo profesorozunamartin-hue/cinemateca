@@ -69,7 +69,8 @@
       let stamp;
       try{stamp=JSON.parse(localStorage.getItem(key==='/api/catalog'?'cm-home-checked-v1':name+'-stamp:'+key))}catch{}
       const age=Date.now()-(stamp?.tag===tag?stamp.time:Number(hit.headers.get('X-CM-Saved-At')));
-      if(age>=0&&age<6*3600000){
+      // A saved public listing can paint immediately while its version is checked.
+      if(age>=0&&Number.isFinite(age)){
        if(age<120000)markVisitOnly(key,tag,hit);
        else{
         const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
@@ -170,6 +171,26 @@
    const task=load(key,{signal:controller.signal}).finally(()=>clearTimeout(timer));
    task.catch(()=>primed.delete(key));
    primed.set(key,task)
+  }
+  // Prepare the other tab only after the current shelf is usable.
+  const net=navigator.connection;
+  if((page==='peliculas'||page==='series')&&!net?.saveData&&!/^(slow-)?2g$/.test(net?.effectiveType)){
+   const next=page==='series'?['/api/catalog']:['/api/series-index?v=2','/collections-data.json','/cartoons-data.json'];
+   const warm=async()=>{
+    if(document.hidden||location.search||!document.querySelector('#grid .film'))return;
+    const cache=await caches.open(name);
+    for(const key of next){
+     if(document.hidden||inflight.has(key)||primed.has(key)||await cache.match(key))continue;
+     if(inflight.has(key)||primed.has(key))continue;
+     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+     try{await request(key,{signal:controller.signal,priority:'low'})}catch{}finally{clearTimeout(timer)}
+    }
+   };
+   window.addEventListener('load',()=>{
+    const run=()=>warm().catch(()=>{});
+    if(window.requestIdleCallback)window.requestIdleCallback(run,{timeout:1500});
+    else setTimeout(run,250)
+   },{once:true})
   }
   if(keys.length)setTimeout(()=>primed.clear(),30000)
  }
