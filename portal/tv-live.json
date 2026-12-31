@@ -1,12 +1,3 @@
 {
-  "channels": {
-    "ntn24": {
-      "video": "jwPDuxta-p0",
-      "checkedAt": "2026-12-31T06:26:15.017861+00:00"
-    },
-    "hiox-telediario": {
-      "video": "WzGjaz-Kvp0",
-      "checkedAt": "2026-12-31T06:26:15.017861+00:00"
-    }
-  }
+  "channels": {}
 }

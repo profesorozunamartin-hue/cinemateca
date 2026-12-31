@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T06:26:15.017861+00:00",
+  "checkedAt": "2026-12-31T14:56:00.343902+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -71,67 +71,67 @@
       "id": "dw",
       "name": "DW Español",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] yZh3xsFqCt8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "france24",
       "name": "France 24 Español",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] zTv0hCakAhg: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "nmas",
       "name": "N+ FORO",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCUsm-fannqOY02PNN67C0KA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] 1E8FN1EQmHs: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "ntn24",
       "name": "NTN24",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] jwPDuxta-p0: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "rcn",
       "name": "Noticias RCN",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] 27K7y7Ejw1o: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "chv",
       "name": "CHV Noticias",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] 5eZGpwZyJB8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "univision",
       "name": "N+ Univision",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] V4C7VNfRATA: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "telefuturo",
       "name": "Telefuturo",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCtM-kY8-zx8zzsrWKVUffyA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] KeqyPkq7s68: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "euronews",
       "name": "Euronews Español",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] O9mOtdZ-nSk: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "peppa",
       "name": "Peppa Pig Español Latino",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] g54izUEnwT8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "pocoyo",
       "name": "Pocoyó Español",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] Dy8cEd7gdP8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "bluey",
@@ -149,55 +149,55 @@
       "id": "hiox-telefe",
       "name": "Telefe",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] ZA7dsRGBNlg: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-eltrece",
       "name": "eltrece",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] RU40Tg5-_Jc: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-america",
       "name": "América TV",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] zcWXboTnous: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-ciudad",
       "name": "Canal de la Ciudad",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] AMiVAF_tuJ4: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-net",
       "name": "Net TV",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] oyHnyISVCMU: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-eldoce",
       "name": "El Doce (Córdoba)",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] nndzeKDSjuc: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-canal10",
       "name": "Canal 10 Córdoba",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] -BBXKEUpdYw: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-siete-mendoza",
       "name": "Canal 7 Mendoza",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] Vh8xmLBJtR8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] p3unWmr0Lac: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-senado",
@@ -208,26 +208,26 @@
     {
       "id": "hiox-infobae",
       "name": "Infobae",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] PcOqiOJnLy4: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-canale",
       "name": "Canal E",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] -KZTjazG6og: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-mitre",
       "name": "Radio Mitre",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] 4kHIIA_Dp3Y: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-destape",
       "name": "El Destape",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UC5wAqJ9NF0fpGH9dVf3h6HA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] uMi3B4jDq7U: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-neura",
@@ -268,8 +268,8 @@
     {
       "id": "hiox-urbana",
       "name": "Urbana Play",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] igHjY90wvZ8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-futurock",
@@ -286,26 +286,26 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] Sc0o2R0PIDc: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] K-eJjp3kFV8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-somos",
       "name": "Somos Radio AM 530",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] EdfRNruPino: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-radio-nacional",
       "name": "Radio Nacional AM 870",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCgcUYL6ODQniPuwD4N-Tlvg: The channel is not currently live"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] Z2NmXEGy8wU: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-deportv",
@@ -316,8 +316,8 @@
     {
       "id": "hiox-hector-perez-picaro",
       "name": "Héctor Pérez Pícaro",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] SRcK8x2jh8s: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-telemetrico",
@@ -329,91 +329,91 @@
       "id": "hiox-t13",
       "name": "T13 (Chile)",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] GwAQjnTsgtI: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-24-horas-tvn",
       "name": "24 Horas (Chile)",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] oT6vN91Pf5w: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-meganoticias",
       "name": "Meganoticias (Chile)",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] yacRVagYFB4: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-milenio",
       "name": "Milenio (México)",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] W0l1T_Hj4Ck: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-telediario",
       "name": "Telediario (México)",
-      "status": "live_metadata",
-      "detail": "Actual browser playback not verified"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] WzGjaz-Kvp0: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-imagen-noticias",
       "name": "Imagen Noticias (México)",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] 9sLPOsJjnwc: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] HkaZPdLZ5ow: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-abc-tv-paraguay",
       "name": "ABC TV (Paraguay)",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] 6Xxor-iIDGg: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-teleamazonas",
       "name": "Teleamazonas (Ecuador)",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "ERROR: [youtube] lUaF51eQGrw: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-vpitv",
       "name": "VPItv (Venezuela)",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] -Cq7kfzcVkw: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-rtve-24h",
       "name": "Canal 24 horas (RTVE)",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] TxuiOt2FuHE: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-al-jazeera",
       "name": "Al Jazeera English",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] gCNeDWCI0vo: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-dw-news",
       "name": "DW News",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] LuKwFajn37U: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-nhk-world",
       "name": "NHK World-Japan",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] IimtbuqYIE8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "hiox-abc-news-australia",
       "name": "ABC News (Australia)",
       "status": "unknown",
-      "detail": "Identifier mismatch"
+      "detail": "ERROR: [youtube] vOTiJkg1voo: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     },
     {
       "id": "danilo-gloriana-montero",
