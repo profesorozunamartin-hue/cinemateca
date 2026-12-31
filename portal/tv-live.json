@@ -2,23 +2,11 @@
   "channels": {
     "ntn24": {
       "video": "jwPDuxta-p0",
-      "checkedAt": "2026-12-31T00:07:40.911845+00:00"
-    },
-    "peppa": {
-      "video": "a6vMhy7D0-A",
-      "checkedAt": "2026-12-31T00:07:40.911845+00:00"
-    },
-    "pocoyo": {
-      "video": "Dy8cEd7gdP8",
-      "checkedAt": "2026-12-31T00:07:40.911845+00:00"
-    },
-    "bluey": {
-      "video": "a0I5Ug69HIE",
-      "checkedAt": "2026-12-31T00:07:40.911845+00:00"
+      "checkedAt": "2026-12-31T06:26:15.017861+00:00"
     },
     "hiox-telediario": {
       "video": "WzGjaz-Kvp0",
-      "checkedAt": "2026-12-31T00:07:40.911845+00:00"
+      "checkedAt": "2026-12-31T06:26:15.017861+00:00"
     }
   }
 }
