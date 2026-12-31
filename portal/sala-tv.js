@@ -18,17 +18,19 @@ let section=0,pos=0,rows=[],visible=[],epoch=0,checking=null,busy=false,failed=f
 const search=$('search'), dots=$('dots');
 let slides=[],slide=0,hero=false,rotation,detail=null,returnPos=0,photoToken=0;
 const positions=new Map();
-// Only the three main catalogs. Keep references to their existing shelf
-// models, one visible row and one decoded backdrop per section.
+// Reuse public shelf models and one row per catalog for this page session.
+// Keep the original limit of three decoded backdrops on memory-constrained TVs.
 const views=new Map(),lastRow=new Map(),backdrops=new Map();
-const reusable=k=>k==='home'||k==='peliculas'||k==='series';
+const catalogs=['peliculas','series','infantil','documentales','musica'];
+const reusable=k=>k==='home'||catalogs.includes(k);
+const retainArt=k=>k==='home'||k==='peliculas'||k==='series';
 function dropHome(){
  views.delete('home');lastRow.delete('home');backdrops.delete('home')
 }
 function keepView(key,list,featured=[]){
  const model=shelves?.get(list);
- if(!reusable(key)||!list.length||!model||model.incomplete)return;
- views.set(key,{list,featured,labels:homeLabels,progress:model.progress})
+ if(!reusable(key)||!list.length||model?.incomplete||(!model&&key==='home'))return;
+ views.set(key,{list,featured,labels:homeLabels,progress:model?.progress})
 }
 let columns=new Map(),catalogColumns;
 let homeOrder=[],homeLabels=[];
@@ -669,7 +671,7 @@ function title(m){
    img.onload=async()=>{
     try{await img.decode()}catch{}
     if(token!==photoToken)return;
-    if(reusable(key)&&img.naturalWidth)backdrops.set(key,{id,src:m.wide||m.poster,img});
+    if(retainArt(key)&&img.naturalWidth)backdrops.set(key,{id,src:m.wide||m.poster,img});
     const prior=photo.lastElementChild;
     photo.style.backgroundImage='none';
     photo.replaceChildren(img);
@@ -2010,12 +2012,29 @@ if(Array.isArray(saved?.homeOrder))homeOrder=saved.homeOrder.slice(0,8);
 setUser(null);
 profileReady=readProfile().then(r=>{if(shade.hidden&&!busy)setUser(r.user)}).catch(()=>{});
 load(saved?saved.section:0,saved,true);
-// Start the same public feeds used by the home shelves independently of movies.
-// A menu selection can always start its request sooner and reuse it here.
-if(!saved||saved.section===0){
- ['series','infantil','documentales','musica'].forEach((key,i)=>{
+// Prepare public menus during idle time. Interactive loads always take priority.
+// Use the existing feed promises, including after returning from a film.
+function prepareMenu(key){
+ if(document.hidden||views.has(key))return;
+ if(switching){setTimeout(()=>prepareMenu(key),300);return}
+ const source=cache[key];
+ if(!source)return;
+ data(key).then(list=>{
+  if(source!==cache[key]||views.has(key)||switching||!list.length)return;
+  if(key==='series'&&!cache.infantil)return;
+  organize(key,list,epoch);
+  keepView(key,list)
+ }).catch(()=>{})
+}
+if(sections[saved?.section]?.[0]!=='tv'){
+ catalogs.forEach((key,i)=>{
   setTimeout(()=>{
-   if(!document.hidden&&!cache[key])feedData(key).catch(()=>{})
+   if(document.hidden||views.has(key))return;
+   feedData(key).then(()=>{
+    const run=()=>prepareMenu(key);
+    if(window.requestIdleCallback)window.requestIdleCallback(run,{timeout:1200});
+    else setTimeout(run,80)
+   }).catch(()=>{})
   },120+i*130)
  })
 }
