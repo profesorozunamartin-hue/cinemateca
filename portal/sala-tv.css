@@ -225,3 +225,9 @@ strong img{width:4.5vw;height:4.5vw;object-fit:contain;margin-right:.55vw}
 @media(prefers-reduced-motion:no-preference){.episodeStill{transition:transform .14s}}
 #episodesTV .seasonBar:focus{background:#edcf92;color:#101620;outline:.18vw solid #fff1cb}
 #episodesTV .seasonBar:focus strong{color:inherit}
+
+/* A completed catalog selection needs no width or left animation. */
+body.catalogMenu:not(.navOpen):not(.liveGuide) #rail,
+body.catalogMenu:not(.navOpen):not(.liveGuide) #copy,
+body.catalogMenu:not(.navOpen):not(.liveGuide) #wall,
+body.catalogMenu:not(.navOpen):not(.liveGuide) #bar{transition:none}

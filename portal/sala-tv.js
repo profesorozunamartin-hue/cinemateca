@@ -23,7 +23,12 @@ const positions=new Map();
 const views=new Map(),lastRow=new Map(),backdrops=new Map();
 const catalogs=['peliculas','series','infantil','documentales','musica'];
 const reusable=k=>k==='home'||catalogs.includes(k);
-const retainArt=k=>k==='home'||k==='peliculas'||k==='series';
+// Share the same three image slots across the most recently visited catalogs.
+function retainBackdrop(key,entry){
+ backdrops.delete(key);
+ backdrops.set(key,entry);
+ if(backdrops.size>3)backdrops.delete(backdrops.keys().next().value)
+}
 function dropHome(){
  views.delete('home');lastRow.delete('home');backdrops.delete('home')
 }
@@ -520,7 +525,9 @@ function fallback(host,m){
  }
 }
 rail.addEventListener('focusin',()=>document.body.classList.add('navOpen'));
-rail.addEventListener('focusout',()=>document.body.classList.remove('navOpen'));
+rail.addEventListener('focusout',e=>{
+ if(!rail.contains(e.relatedTarget))document.body.classList.remove('navOpen')
+});
 // Only the live TV section uses a vertical, windowed list.
 const inLive=()=>current()==='tv'&&visible.length>0&&!failed;
 const preview=$('livePreview'),statusLine=$('liveStatus');
@@ -632,8 +639,10 @@ function liveRows(move){
  if(move)focus(selectedButton())
 }
 
+let paintedCard=null;
 function title(m){
  if(!m)return;
+ paintedCard=hero||detail||!reusable(current())?null:m;
  $('label').textContent=(sections.find(x=>x[0]===m.section)||[])[1];
  updateSave(m);
  $('name').textContent=m.title;
@@ -655,6 +664,7 @@ function title(m){
   const token=++photoToken;
   const key=current(),ready=backdrops.get(key);
   if(ready?.id===id&&ready.src===(m.wide||m.poster)){
+   retainBackdrop(key,ready);
    ready.img.getAnimations?.().forEach(a=>a.cancel());
    photo.style.backgroundImage='none';photo.replaceChildren(ready.img)
   }else{
@@ -671,7 +681,7 @@ function title(m){
    img.onload=async()=>{
     try{await img.decode()}catch{}
     if(token!==photoToken)return;
-    if(retainArt(key)&&img.naturalWidth)backdrops.set(key,{id,src:m.wide||m.poster,img});
+    if(reusable(key)&&img.naturalWidth)retainBackdrop(key,{id,src:m.wide||m.poster,img});
     const prior=photo.lastElementChild;
     photo.style.backgroundImage='none';
     photo.replaceChildren(img);
@@ -739,7 +749,7 @@ function tile(m,index){
   button.setAttribute('aria-label',caption.textContent);
   if(index===undefined){button.disabled=true;return button}
   button.onfocus=()=>{
-   hero=false;pos=index;if(!detail)title(m);
+   hero=false;pos=index;if(!detail&&paintedCard!==m)title(m);
    const extra=caption.scrollHeight-frame.clientHeight;
    if(extra>1&&caption.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     button.scrollTitle=caption.animate([{transform:'translateY(0)',offset:0},{transform:'translateY(0)',offset:.2},{transform:'translateY(-'+extra+'px)',offset:.8},{transform:'translateY(-'+extra+'px)',offset:1}],
@@ -871,6 +881,7 @@ async function load(n,saved,startup=false){
  wall.style.pointerEvents='none';$('top').inert=switching;
  function activate(){
   stopPreview();clearTimeout(rotation);hero=false;detail=null;slides=[];dots.replaceChildren();
+  document.body.classList.toggle('catalogMenu',reusable(key));
   folders=[];section=n;failed=false;rows=visible=[];pos=0;
   buttons.forEach((b,i)=>b.classList.toggle('current',i===n));
   tvFilter=key==='tv'?saved?.tvFilter||null:null;
@@ -1300,10 +1311,24 @@ $('gate').onsubmit=async e=>{
  }catch(err){$('msg').textContent=err.message;focus($('password'))}finally{busy=false}
 };
 $('cancel').onclick=closeGate;play.onclick=watch;
+// Prepare at most the first visible row when the remote pauses on a menu.
+function primeRow(key,n,button){
+ if(document.activeElement!==button||document.hidden||n===section||lastRow.has(key))return;
+ const list=views.get(key)?.list;
+ if(!list||positions.has(n))return;
+ const view=catalogView(list),band=shelves?.get(list)?.bands[0];
+ const cards=view.slice(0,Math.min(5,band?.end??view.length));
+ if(cards.length)lastRow.set(key,{view,start:0,nodes:cards.map((m,i)=>tile(m,i))})
+}
+let menuTimer;
 sections.forEach(([key,name,path],n)=>{
  const b=document.createElement('button');b.setAttribute('aria-label',name);
  b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="'+path+'"/></svg>';
  const label=document.createElement('span');label.textContent=key==='home'?'Inicio':name;b.append(label);buttons.push(b);rail.append(b);
+ if(catalogs.includes(key))b.onfocus=()=>{
+  clearTimeout(menuTimer);
+  menuTimer=setTimeout(()=>primeRow(key,n,b),110)
+ };
  if(key==='tv')b.onfocus=()=>{if(!cache.tv)data('tv').catch(()=>{})};
  b.onclick=()=>{
   if(!finder.hidden)hideFinder();
