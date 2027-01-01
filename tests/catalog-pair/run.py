@@ -16,6 +16,7 @@ cached={l[1:] for l in (root/'_headers').read_text().splitlines() if l.startswit
 async def serve(r):
  await asyncio.sleep(.055)
  p=r.path
+ if p=='/':p='/index.html'
  if p in data:return web.Response(body=data[p],content_type='application/json',headers={"Cache-Control":"no-store","X-CM-Content":"lab-v1"})
  if p.startswith('/art/'):return web.Response(body=buf.getvalue(),content_type='image/jpeg',headers={'Cache-Control':'private,max-age=600'})
  f=root/p[1:]
@@ -32,6 +33,10 @@ async def main():
  async with async_playwright() as pw:
   b=await pw.chromium.launch(executable_path=os.environ.get('CHROME','/tmp/chromium'),args=['--no-sandbox','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--enable-precise-memory-info'])
   print(b.version,flush=True)
+  if 'sections' in sys.argv:
+   from sections import run
+   await run(b,pw,origin,data)
+   await b.close();await runner.cleanup();return
   if 'posters' in sys.argv:
    from posters import run
    await run(b,pw,origin,data,buf.getvalue())

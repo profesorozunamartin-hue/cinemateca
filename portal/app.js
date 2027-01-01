@@ -716,7 +716,7 @@ let rowObserver=null,shelfObserver=null,shelfPreloadObserver=null;
 const shelfActivation=new WeakMap(),shelfPreparation=new WeakMap(),shelfReset=new WeakMap();
 const trackedShelves=new Set();let shelfRevealFrame=0;
 function updateShelfReveals(){
- shelfRevealFrame=0;if(document.hidden||document.body.classList.contains('film-detail'))return;
+ shelfRevealFrame=0;if(document.hidden||document.body.inert||document.body.classList.contains('film-detail'))return;
  const height=window.innerHeight;const revealAt=phoneCatalog?height:height*.83;
  for(const section of trackedShelves){
   if(!section.isConnected){trackedShelves.delete(section);continue}
@@ -970,7 +970,7 @@ function stopDiscovery(){
  lastDiscoveryScroll=window.scrollY;
 }
 function discoveryVisible(state){
- return state===discovery&&state.marker.isConnected&&!document.hidden&&!document.body.classList.contains('film-detail')&&!document.body.classList.contains('catalog-filtered');
+ return state===discovery&&state.marker.isConnected&&!document.body.inert&&!document.hidden&&!document.body.classList.contains('film-detail')&&!document.body.classList.contains('catalog-filtered');
 }
 function discardDiscoveryRow(state){
  const first=state.rows[0];
@@ -1374,12 +1374,13 @@ const hero=$('hero'),controls=$('heroControls'),dots=$('heroDots'),HERO_INTERVAL
 const PINNED_HERO=Object.freeze({"id":"featured-filosofia-aqui-y-ahora","title":"Filosofía aquí y ahora","genre":"Documental · Filosofía","director":"José Pablo Feinmann","synopsis":"José Pablo Feinmann recorre la historia de la filosofía y examina las ideas de grandes pensadores en relación con la política, la sociedad, la cultura y la historia argentina y latinoamericana.","poster":"/featured/feinmann.webp","posterFallbacks":["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg/1280px-Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg/3840px-Jos%C3%A9_Pablo_Feinmann_%28Buenos_Aires%2C_2014-11-06%29.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/maxresdefault.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/sddefault.jpg","https://i.ytimg.com/vi/MMPwE6Uv5Tw/hqdefault.jpg"],"collectionPath":"/documentales.html?id=filosofia-aqui-y-ahora&v=2"});
 const PIGLIA_HERO=Object.freeze({"id":"featured-borges-por-piglia","title":"Borges por Piglia","year":2013,"genre":"Documental · Literatura","director":"Ricardo Piglia","synopsis":"En cuatro clases abiertas de 2013, Ricardo Piglia propone una lectura de Jorge Luis Borges a partir de su poética, la memoria, la violencia, la biblioteca, la historia y la política. Una coproducción de la Biblioteca Nacional Mariano Moreno y la TV Pública.","poster":"https://www.cadena3.com/admin/playerswf/fotos/ARCHI_896471.jpg","posterFallbacks":["https://i.ytimg.com/vi/yelG-mQKnMc/hqdefault.jpg"],"collectionPath":"/documentales.html?id=borges-por-piglia&v=2"});
 let heroMovies=[],heroIndex=0,heroPaused=false,heroFocused=false,heroTouch=null,heroDrag=null,heroNextAt=0,heroPress=false;
+window.addEventListener('cinemate:catalog-resume',()=>{armHero();updateShelfReveals()});
 function stopHero(){heroNextAt=Date.now()+HERO_INTERVAL}
 function heroHasKeyboardFocus(){const active=document.activeElement;return heroFocused&&!!active&&(hero.contains(active)||controls.contains(active))&&active.matches(':focus-visible')}
 function armHero(delay=HERO_INTERVAL){heroNextAt=Date.now()+(typeof delay==='number'?delay:HERO_INTERVAL)}
 // Un único reloj estable: el cursor inmóvil y el reproductor abierto no bloquean la portada.
 setInterval(()=>{
- if(document.body.classList.contains('film-detail')||document.body.classList.contains('catalog-filtered')||hero.dataset.state!=='ready'||heroMovies.length<2||heroPaused||heroHasKeyboardFocus()||heroTouch||heroDrag||heroPress||heroMoving||document.hidden)return;
+ if(document.body.inert||document.body.classList.contains('film-detail')||document.body.classList.contains('catalog-filtered')||hero.dataset.state!=='ready'||heroMovies.length<2||heroPaused||heroHasKeyboardFocus()||heroTouch||heroDrag||heroPress||heroMoving||document.hidden)return;
  if(Date.now()>=heroNextAt){advanceHero(1)}
 },100);
 function updatePause(){const b=$('heroPause');b.textContent=heroPaused?'Reanudar carrusel':'Pausar carrusel';b.setAttribute('aria-label',b.textContent)}
@@ -1551,7 +1552,7 @@ function fillHero(slide,m,keepOpening=false){
  at('heroTitle').textContent=m.title;
  at('heroMeta').textContent=[m.year,m.genre,m.duration?m.duration+' min':'',m.director].filter(Boolean).join(' · ');
  at('heroSynopsis').textContent=m.synopsis||'Disponible en la cartelera de CineMATE.';
- const button=at('heroPlay');button.hidden=false;button.textContent=m.collectionPath?'▶ Ver documental':'▶ Ver película';button.onclick=()=>{if(m.collectionPath){location.href=m.collectionPath;return}play(m)};
+ const button=at('heroPlay');button.hidden=false;button.textContent=m.collectionPath?'▶ Ver documental':'▶ Ver película';button.onclick=()=>{if(m.collectionPath){if(window.cmLeaveCatalog)return window.cmLeaveCatalog(m.collectionPath);location.href=m.collectionPath;return}play(m)};
  const img=at('heroImage'),art=approvedHeroArt.get(String(m.id));
  img.decoding='async';img.fetchPriority='high';img.onload=null;img.onerror=null;img.hidden=true;img.removeAttribute('src');
  if(art){if(art.portrait)delete img.dataset.cmWide;else img.dataset.cmWide='1';img.dataset.cmHeroKey=heroArtKey(m);img.onload=()=>{img.hidden=false};img.onerror=()=>{
@@ -1796,7 +1797,7 @@ function setSearchOpen(open,focus=true){
 function browseHome(){if(movieCatalogPage){location.assign('/');return}restoreCatalog();leaveSearch();moviesOnly=false;selectedGenre='';closeGenreMenu();if(!heroMoving)applyPendingCatalog();startHomeHero();render()}
 $('genreToggle').onclick=()=>{const open=$('genreMenu').hidden;if(open){$('genreMenu').hidden=false;$('genreToggle').setAttribute('aria-expanded','true')}else closeGenreMenu()};
 $('searchToggle').onclick=()=>{
- if(window.cmLeaveCatalog)return window.cmLeaveCatalog(searchUrl('','peliculas'));
+ if(window.cmLeaveCatalog)return window.cmLeaveCatalog(searchUrl('',movieCatalogPage?'peliculas':'todo'));
  if(movieCatalogPage){
   if(!$('searchPanel').hidden){closeFilmSearch();return}
   listHistory?.saveList();

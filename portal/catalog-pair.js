@@ -1,39 +1,42 @@
 'use strict';
 (()=>{
- // One extra same-origin catalog, created only after an explicit mobile tap.
+ // Keep the entry page and at most two additional public catalog lists.
  // Each grid keeps its own document, scroll rails and event listeners.
  if(self!==top||!window.CineMATEMobileCatalog||!('inert' in HTMLElement.prototype)||
     !/Android.*Mobile|iPhone|iPod/i.test(navigator.userAgent)||
     /CineMATE|WebView|; wv|SmartTV|Android TV|GoogleTV|Version\/4\.0/i.test(navigator.userAgent)||
-    navigator.deviceMemory<=2||navigator.connection?.saveData||location.hash)return;
- const section=path=>/^\/(peliculas|series)(?:\.html)?$/.exec(path)?.[1];
+    navigator.deviceMemory<=2||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType)||(location.hash&&location.hash!=='#hero'))return;
+ const section=path=>/^\/(?:index(?:\.html)?)?$/.test(path)?'inicio':
+  /^\/(peliculas|series|infantil|musica|documentales)(?:\.html)?$/.exec(path)?.[1];
  const home=section(location.pathname);
- const listRoute=()=>!location.hash&&[...new URLSearchParams(location.search).keys()].every(k=>
-  section(location.pathname)==='series'?k==='grupo':['buscar','tipo','genero'].includes(k));
+ const listRoute=()=> (!location.hash||(section(location.pathname)==='inicio'&&location.hash==='#hero'))&&
+  [...new URLSearchParams(location.search).keys()].every(k=>
+   section(location.pathname)==='peliculas'?['buscar','tipo','genero'].includes(k):k==='grupo');
  if(!home||!listRoute())return;
- let hostPath=location.pathname+location.search;
- let pendingBack=false;
- let controller;
  const route=()=>location.pathname+location.search;
- const other=home==='series'?'peliculas':'series';
+ const views=new Map(),saved=new Map();
+ const limit=window.CineMATEMobileCatalog.light?1:2;
+ const current=()=>active===home?document:views.get(active)?.frame.contentDocument;
+ let hostPath=route(),pendingBack=false,controller;
  const root=document.documentElement,originalTitle=document.title;
- let frame,loading,active=home,generation=0,disabled=false,homeY=0;
+ let active=home,generation=0,disabled=false,homeY=0;
  const focus=new Map();
  // Save the visible list before leaving for a full document (including a
  // provider page). Never save iframe content, account data or playback URLs.
  function rememberList(){
   if(active===home){window.CineMATEMobileCatalog.saveList();return}
-  const doc=frame?.contentDocument;
+  const doc=current();
   if(!doc||!listRoute()||section(location.pathname)!==active)return;
-  const list={url:route(),y:frame.contentWindow.scrollY,
+  const list={url:route(),y:doc.defaultView.scrollY,
    x:Array.from(doc.querySelectorAll('.shelf-rail'),r=>r.scrollLeft),
-   query:doc.querySelector('#seriesSearch,#search')?.value||'',
-   count:doc.querySelectorAll('#grid>.film').length};
+   query:doc.querySelector('#seriesSearch,#collectionSearch,#search')?.value||'',
+   count:doc.querySelectorAll('#grid>.film,#collectionGrid>.film').length};
+  saved.set(active,list);
   try{history.replaceState({...history.state,cmList:list},'',location.href)}catch{}
  }
- const clean=doc=>!doc.querySelector('dialog[open],body.film-detail,body.cm-account-view,body.cm-auth-view,video,audio,iframe:not(.cm-pair),#cmPhoneTitle[open]');
- const ready=doc=>doc?.readyState==='complete'&&doc.querySelector('#grid .film .poster')&&
-  !doc.querySelector('#seriesStatus[aria-busy=true],#status[aria-busy=true],#retry:not([hidden])');
+ const clean=doc=>doc&&!doc.querySelector('dialog[open],body.film-detail,body.cm-account-view,body.cm-auth-view,video,audio,iframe:not(.cm-pair),#cmPhoneTitle[open],#collectionDetail:not([hidden]),.cm-radios[aria-busy=true]');
+ const ready=doc=>doc?.readyState==='complete'&&doc.querySelector('#grid .film .poster,#collectionGrid .film .poster')&&
+  !doc.querySelector('#seriesStatus[aria-busy=true],#collectionStatus[aria-busy=true],#status[aria-busy=true],#retry:not([hidden]),.cm-intro-overlay');
  const css=document.createElement('style');
  css.textContent=`
  html.cm-pair-open{overflow:hidden!important}
@@ -41,37 +44,54 @@
  html>iframe.cm-pair{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;z-index:2147483647!important;background:var(--bg,#101114)}
  html>iframe.cm-pair[inert]{visibility:hidden!important;pointer-events:none!important}`;
  document.head.append(css);
- function load(){
-  if(loading)return loading;
-  loading=new Promise((resolve,reject)=>{
-   frame=document.createElement('iframe');
-   frame.title=other==='series'?'Series':'Películas';
-   frame.className='cm-pair';frame.inert=true;
-   const deadline=setTimeout(()=>reject(Error('timeout')),6500);
-   let attached=false;
+ function drop(key){
+  const view=views.get(key);
+  if(!view)return;
+  views.delete(key);focus.delete(key);
+  view.dispose();view.frame.remove()
+ }
+ function load(key,path){
+  // Evict the least recently used hidden list, never the current screen.
+  if(views.size>=limit){
+   const victim=[...views.keys()].find(k=>k!==active);
+   if(!victim)return Promise.reject(Error('memory'));
+   drop(victim)
+  }
+  const frame=document.createElement('iframe');
+  frame.title=key;frame.className='cm-pair';frame.inert=true;
+  const view={frame};
+  views.set(key,view);
+  view.promise=new Promise((resolve,reject)=>{
+   let timer,deadline,attached=false;
+   function stop(){clearTimeout(timer);clearTimeout(deadline)}
+   function fail(){stop();reject(Error('catalog'))}
+   view.dispose=()=>{frame.onload=null;fail()};
+   deadline=setTimeout(fail,6500);
    frame.onload=()=>{
-    if(!frame)return;
+    if(attached){if(active===key)location.reload();else drop(key);return}
     const doc=frame.contentDocument;
-    if(attached){disable();return}
-    if(!doc||section(doc.location.pathname)!==other||doc.location.search||doc.location.hash){
-     clearTimeout(deadline);reject(Error('route'));return
-    }
+    if(!doc||section(doc.location.pathname)!==key||doc.location.search||doc.location.hash)return fail();
     attached=true;
-    // Details, playback and account changes always run in the top document.
-    frame.contentWindow.cmLeaveCatalog=leave;
-    frame.contentWindow.addEventListener('click',click,true);
-    for(const type of ['pointerdown','input','keydown'])frame.contentWindow.addEventListener(type,interrupt,true);
-    const start=performance.now();
+    const win=frame.contentWindow;
+    win.cmLeaveCatalog=leave;
+    win.addEventListener('click',click,true);
+    for(const type of ['pointerdown','input','keydown'])win.addEventListener(type,interrupt,true);
     function check(){
-     if(!frame||performance.now()-start>6000)return;
-     if(!ready(doc)){setTimeout(check,30);return}
-     clearTimeout(deadline);resolve()
+     if(!ready(doc)){timer=setTimeout(check,40);return}
+     stop();
+     const state=saved.get(key);
+     if(state){
+      const field=doc.querySelector('#seriesSearch,#collectionSearch');
+      if(field&&state.query){field.value=state.query;field.dispatchEvent(new win.Event('input',{bubbles:true}))}
+      win.CineMATEMobileCatalog?.restore({...state,url:doc.location.pathname})
+     }
+     frame.title=doc.title;resolve()
     }
     check()
    };
-   frame.src='/'+other+'.html';root.append(frame)
+   frame.src=path;root.append(frame)
   });
-  return loading
+  return view.promise
  }
  function cancel(){generation++;controller?.abort();controller=null;pendingBack=false}
  function interrupt(){if(!pendingBack)cancel()}
@@ -79,11 +99,15 @@
   cancel();
   rememberList();
   const dest=new URL(url,location.origin);
-  if(dest.origin===location.origin)location.assign(dest.href)
+  if(dest.origin!==location.origin)return;
+  // A hash on an embedded home must enter the account UI at the top level.
+  if(active!==home&&dest.pathname==='/'&&location.pathname==='/'&&dest.hash)dest.pathname='/index.html';
+  location.assign(dest.href)
  }
  function disable(){
   disabled=true;cancel();
-  frame?.remove();frame=null;loading=null;
+  for(const key of views.keys())drop(key);
+  saved.clear();focus.clear();
   if(active!==home)location.reload()
  }
  async function verify(path){
@@ -104,12 +128,22 @@
   if(!pop&&active===home)hostPath=route();
   if(!pop&&key===home)path=hostPath;
   try{
-   if(!loading)await load();
-   else{await loading;if(token!==generation)return;await verify(path)}
-   if(token!==generation||from!==location.href)return;
-   const doc=frame.contentDocument;
-   if(!doc||section(doc.location.pathname)!==other||doc.location.search||doc.location.hash||!clean(document)||!clean(doc))throw Error('inactive');
-   const old=active===home?document:doc;
+   const known=views.get(key);
+   if(key!==home&&!known)await load(key,path);
+   else{
+    if(known)await known.promise;
+    if(token!==generation)return;
+    await verify(path)
+   }
+   if(token!==generation||from!==location.href){
+    const stale=views.get(key);
+    if(stale&&key!==active&&stale.frame.contentDocument?.body)stale.frame.contentDocument.body.inert=true;
+    return
+   }
+   const old=current(),next=views.get(key);
+   const doc=key===home?document:next?.frame.contentDocument;
+   if(!clean(old)||!clean(doc)||!clean(document))throw Error('inactive');
+   if(next&&(section(doc.location.pathname)!==key||doc.location.search||doc.location.hash))throw Error('route');
    focus.set(active,old.activeElement);
    if(active===home)homeY=scrollY;
    if(!pop){
@@ -118,11 +152,16 @@
     history.pushState({cmPair:key},'',path)
    }
    active=key;pendingBack=false;
-   const inside=key===other;
+   const inside=key!==home;
+   if(next){views.delete(key);views.set(key,next)}
    root.classList.toggle('cm-pair-open',inside);
-   document.body.inert=inside;frame.inert=!inside;
-   doc.body.inert=!inside;
-   const visible=inside?frame.contentWindow:window;
+   document.body.inert=inside;
+   for(const [name,view] of views){
+    view.frame.inert=name!==key;
+    const body=view.frame.contentDocument?.body;
+    if(body)body.inert=name!==key
+   }
+   const visible=doc.defaultView;
    visible.dispatchEvent(new visible.Event('cinemate:catalog-resume'));
    document.title=inside?doc.title:originalTitle;
    if(!inside)scrollTo({top:homeY,behavior:'instant'});
@@ -130,6 +169,7 @@
    if(target?.isConnected)target.focus({preventScroll:true})
   }catch{
    if(token!==generation)return;
+   if(key!==active&&views.has(key))drop(key);
    pendingBack=false;
    if(pop)location.reload();else location.assign(path)
   }
@@ -141,9 +181,9 @@
   if(pendingBack){e.preventDefault();e.stopImmediatePropagation();return}
   const child=a.ownerDocument!==document;
   const key=section(a.pathname);
-  if(!disabled&&key&&key!==active&&!a.search&&!a.hash&&a.closest('.mobile-nav')&&
+  if(!disabled&&key&&key!==active&&!a.search&&!a.hash&&a.closest('.mobile-nav,.header-menu')&&
     section(location.pathname)===active&&listRoute()&&
-    clean(a.ownerDocument)&&ready(document)){
+    clean(a.ownerDocument)&&ready(a.ownerDocument)&&!a.closest('.genre-menu-panel')){
    e.preventDefault();e.stopImmediatePropagation();show(a.pathname,false);return
   }
   if(child){
@@ -162,18 +202,19 @@
   cancel();
   const key=section(location.pathname);
   if(!key||key===active)return;
+  if(key!==home&&e.state?.cmList)saved.set(key,e.state.cmList);
   e.stopImmediatePropagation();
-  if(disabled||!frame||e.state?.cmPair!==key||!listRoute()||(key===home&&route()!==hostPath)){location.reload();return}
+  if(disabled||e.state?.cmPair!==key||!listRoute()||(key===home&&route()!==hostPath)){location.reload();return}
   show(route(),true)
  },true);
  addEventListener('storage',e=>{
   if(e.key===null||e.key==='cm-progress-profile-v1'){
-   if(frame&&active===home){disable();location.reload()}
+   if(views.size&&active===home){disable();location.reload()}
    else disable()
   }
  });
  addEventListener('pagehide',cancel);
  addEventListener('input',interrupt,true);
  addEventListener('keydown',interrupt,true);
- addEventListener('pageshow',e=>{if(e.persisted&&frame)verify(route()).catch(()=>location.reload())})
+ addEventListener('pageshow',e=>{if(e.persisted&&views.size)verify(route()).catch(()=>location.reload())})
 })();
