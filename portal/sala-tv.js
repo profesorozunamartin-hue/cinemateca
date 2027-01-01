@@ -18,7 +18,14 @@ let section=0,pos=0,rows=[],visible=[],epoch=0,checking=null,busy=false,failed=f
 const search=$('search'), dots=$('dots');
 let slides=[],slide=0,hero=false,rotation,detail=null,returnPos=0,photoToken=0;
 const positions=new Map();
-// Reuse public shelf models and one row per catalog for this page session.
+// Retain a second row only for Movies and Series. Do not cache detail or personal rows.
+function keepRow(key,entry){
+ const prior=lastRow.get(key);
+ if((key==='peliculas'||key==='series')&&prior?.view===entry.view&&prior.start!==entry.start){
+  entry.previous={view:prior.view,start:prior.start,nodes:prior.nodes}
+ }
+ lastRow.set(key,entry)
+}
 // Keep the original limit of three decoded backdrops on memory-constrained TVs.
 const views=new Map(),lastRow=new Map(),backdrops=new Map();
 const catalogs=['peliculas','series','infantil','documentales','musica'];
@@ -337,6 +344,7 @@ async function data(key){
  return series.concat(anime.map((m,i)=>({...m,section:'series',collectionAnime:true,genre:'Anime',tag:'Anime',number:series.length+i+1})));
 }
 // Only the public, filtered /api/sala movie cards. Never persist playback or account responses.
+let movieViewsStale=false;
 const movieBackup='cm-tv-public-movies-v17';
 // Keep serialization off the initial render path, even on slower WebViews.
 function saveMovies(list){
@@ -377,10 +385,26 @@ function readMovies(){
   const {time,list,compact}=JSON.parse(sessionStorage.getItem(movieBackup));
   const age=Date.now()-time;
   if(Number.isFinite(time)&&age>=0&&age<6*3600000&&validMovies(list)&&
-     list.some(m=>String(m.id)===String(saved.returnCard.id)))return {list,compact:compact!==false}
+     list.some(m=>String(m.id)===String(saved.returnCard.id)))return {list,compact:compact!==false,age}
  }catch{}
 }
+function prepareFeed(key,list){
+ return list.map((m,i)=>{
+  // Leave the public feed unchanged until its idle backup finishes.
+  if(key==='peliculas')m={...m};
+  m.section=key;m.number=i+1;
+  if(key!=='tv'){
+   m.routeTitle=m.title;
+   m.title=tidy(m.title)||m.title;
+   m.genre=tidy(m.genre);
+   if(!/^\d{4}$/.test(m.year))m.year='';
+  }
+  m.tag=key==='tv'?m.country:(m.genre||'').split(/[,;·|/]/)[0].trim();
+  return m
+ })
+}
 function feedData(key){
+ const prepare=list=>prepareFeed(key,list);
  if(cache[key])return cache[key];
  // Reuse the head request exactly once; no duplicate download on TV WebView.
  const early=key==='peliculas'&&window.cmTVHomeFeed;
@@ -403,7 +427,9 @@ function feedData(key){
  // Returning from a film is a new document in many Android TV WebViews.
  // Restore public cards first. A compact snapshot still needs full search metadata.
  const prior=key==='peliculas'&&saved?.returnCard?.section==='peliculas'?readMovies():null;
- if(prior&&!prior.compact&&!early){
+ // A recent full snapshot needs no network. Older snapshots paint immediately
+ // and revalidate once in the background when returning from playback.
+ if(prior&&!prior.compact&&!early&&prior.age<300000){
   const restored=Promise.resolve(prepare(prior.list));
   cache[key]=restored;
   return restored
@@ -415,23 +441,11 @@ function feedData(key){
   return nonempty(await requestFeed(true))
  });
  const backup=prior?.list;
- const fresh=key==='peliculas'?network.then(list=>{saveMovies(list);return list}):network;
+ const fresh=key==='peliculas'?network.then(list=>{
+  if(backup&&!validMovies(list))throw Error('Invalid movie refresh');
+  saveMovies(list);return list
+ }):network;
  const feed=backup?Promise.resolve(backup):fresh;
- function prepare(list){
-  return list.map((m,i)=>{
-   // Leave the public feed unchanged until its idle backup finishes.
-   if(key==='peliculas')m={...m};
-   m.section=key;m.number=i+1;
-   if(key!=='tv'){
-    m.routeTitle=m.title;
-    m.title=tidy(m.title)||m.title;
-    m.genre=tidy(m.genre);
-    if(!/^\d{4}$/.test(m.year))m.year='';
-   }
-   m.tag=key==='tv'?m.country:(m.genre||'').split(/[,;·|/]/)[0].trim();
-   return m
-  })
- }
  const task=feed.then(list=>{
   const prepared=prepare(list);
   if(list===backup){
@@ -439,7 +453,7 @@ function feedData(key){
     if(cache[key]!==task)return;
     const cards=prepare(latest);
     cache[key]=Promise.resolve(cards);
-    dropHome();views.delete(key);lastRow.delete(key);backdrops.delete(key);
+    movieViewsStale=true;
     // Keep the mounted row and its focus intact. The next visit uses fresh cards.
    }).catch(()=>{}); // Keep the usable session copy if the refresh fails.
   }
@@ -718,13 +732,17 @@ function showPage(move=true,direction=0){
   }
   if(move)focus(failed?play:buttons[section]);return
  }
- const key=current(),cached=lastRow.get(key);
+ const key=current(),recent=lastRow.get(key);
+ const cached=recent?.start===start?recent:recent?.previous;
  const retain=!detail&&!folders.length&&reusable(key)&&views.get(key)?.list===rows;
  if(retain&&cached?.view===visible&&cached.start===start&&cached.nodes.length===end-start){
-  wall.replaceChildren(...cached.nodes)
+  if(cached!==recent)keepRow(key,cached);
+  if(wall.children.length!==cached.nodes.length||cached.nodes.some((node,i)=>wall.children[i]!==node)){
+   wall.replaceChildren(...cached.nodes)
+  }
  }else{
   const nodes=visible.slice(start,end).map((m,i)=>tile(m,start+i));
-  if(retain)lastRow.set(key,{view:visible,start,nodes});
+  if(retain)keepRow(key,{view:visible,start,nodes});
   wall.replaceChildren(...nodes)
  }
  title(item());if(move)focus(hero?play:selectedButton())
@@ -734,6 +752,7 @@ function tile(m,index){
   button.className='tile'+(m.section==='tv'?' live':m.children?' folder':'');
   if(m.wide||m.poster){
    const img=document.createElement('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
+   if(!section&&!detail&&index<5)img.fetchPriority='high';
    const missing=()=>{img.remove();fallback(button,m)};
    img.onerror=()=>{img.onerror=missing;if(m.wide&&m.poster&&m.wide!==m.poster)img.src=m.poster;else missing()};
    img.src=(m.wide||m.poster).replace(/\/(?:original|w1280)\//,'/w500/');button.append(img)
@@ -780,7 +799,8 @@ function cacheHome(list,featured){
 }
 function recentHome(){
  try{
-  const sample=JSON.parse(localStorage.getItem(homeKey));
+  const sample=window.cmTVSample||JSON.parse(localStorage.getItem(homeKey));
+  delete window.cmTVSample;
   if(!sample||!(Date.now()-sample.time>=0&&Date.now()-sample.time<300000))return;
   const valid=m=>m&&m.section==='peliculas'&&typeof m.title==='string'&&typeof m.id==='string'&&
    [m.poster,m.wide].every(url=>!url||typeof url==='string'&&/^(?:https:\/\/|\/(?!\/))/.test(url))&&
@@ -857,6 +877,27 @@ function expandHome(list){
  }
  return true
 }
+// Parse only complete objects at the outer array level. Never persist this sample.
+function firstMovies(prefix){
+ if(!prefix||!/^\s*\[/.test(prefix))return [];
+ let depth=0,quoted=false,last=0,count=0;
+ for(let i=prefix.indexOf('[')+1;i<prefix.length;i++){
+  const c=prefix[i];
+  if(quoted){
+   if(c==='\\')i++;
+   else if(c==='"')quoted=false
+  }else if(c==='"')quoted=true;
+  else if(c==='{'||c==='[')depth++;
+  else if(c==='}'||c===']'){
+   if(--depth<0)break;
+   if(!depth){last=i+1;if(++count===50)break}
+  }
+ }
+ if(count<5)return [];
+ const sample=JSON.parse(prefix.slice(0,last)+']');
+ if(!validMovies(sample))return [];
+ return unique(prepareFeed('peliculas',sample)).filter(m=>m.wide||m.poster)
+}
 let switching=false,returnRetry=null;
 function cancelSwitch(){
  if(!switching)return;
@@ -869,8 +910,36 @@ async function load(n,saved,startup=false){
  // Leave the last painted view in place until the next feed is ready.
  const token=++epoch,key=sections[n][0];
  returnRetry=null;
+ // Invalidate on entry, even if the refresh completed before the first render.
+ if(movieViewsStale&&(key==='home'||key==='peliculas')){
+  movieViewsStale=false;
+  dropHome();views.delete('peliculas');lastRow.delete('peliculas');backdrops.delete('peliculas')
+ }
  const warm=views.get(key);
- const preview=!warm&&!n&&!saved?recentHome():null;
+ let preview=!warm&&!n&&!saved?recentHome():null;
+ let progressive=false,waiting=true;
+ if(startup&&!n&&!saved){
+  const first=window.cmTVFirst;
+  delete window.cmTVFirst;
+  if(preview)window.cmTVHasHome=true;
+  else if(first){
+   first.then(prefix=>{
+    if(!waiting||token!==epoch||!prefix)return;
+    // Let fast downloads finish without flashing a temporary row.
+    setTimeout(()=>{
+     if(!waiting||token!==epoch||!switching||!finder.hidden||!shade.hidden||rail.contains(document.activeElement))return;
+     let sample;
+     try{sample=firstMovies(prefix)}catch{return}
+     if(sample.length<5)return;
+     activate();
+     rows=window.CMDiscover?homeRows(sample):sample;
+     carousel();
+     progressive=true;preview=true;
+     apply(true);wall.style.pointerEvents=''
+    },Math.max(0,300-performance.now()))
+   }).catch(()=>{})
+  }
+ }
  switching=!preview;
  clearTimeout(rotation);
  wall.style.pointerEvents='none';$('top').inert=switching;
@@ -908,12 +977,17 @@ async function load(n,saved,startup=false){
   const returning=paint&&startup&&saved?.returnCard?.section==='peliculas'&&(key==='home'||key==='peliculas');
   if(returning){await paint;if(token!==epoch)return}
   const items=warm?warm.list:shelf?await loadShelf(key,token):await data(n?key:'peliculas');
+  waiting=false;
   if(paint&&!returning)await paint;
   if(token!==epoch)return;
   if(!shelf)partial=false;
   let full=warm||n?items:unique(items.slice().reverse()).sort((a,b)=>(b.added||'').localeCompare(a.added||''));
   if(!warm&&!n&&window.CMDiscover){
    full=homeRows(full);
+  }
+  if(progressive&&hero&&slide===0&&!checking&&!busy&&shade.hidden&&finder.hidden&&document.activeElement===play){
+   // Reapply the normal editorial order when the viewer has not navigated.
+   homeOrder=[];preview=false
   }
   if(preview){
    if(expandHome(full)){
@@ -979,7 +1053,7 @@ async function load(n,saved,startup=false){
   }
   activate();failed=true;if(tvFinder)renderTV();showPage(finder.hidden&&shade.hidden&&!rail.contains(document.activeElement))
  }
- finally{if(token===epoch)wall.style.pointerEvents=''}
+ finally{waiting=false;if(token===epoch)wall.style.pointerEvents=''}
 }
 function destination(m){
  const id=encodeURIComponent(m.id);
@@ -1313,6 +1387,10 @@ $('cancel').onclick=closeGate;play.onclick=watch;
 function primeRow(key,n,button){
  if(document.activeElement!==button||document.hidden||n===section||lastRow.has(key))return;
  const list=views.get(key)?.list;
+ if(!list&&canPrepare()&&!switching&&!cache[key]){
+  feedData(key).then(()=>prepareMenu(key)).catch(()=>{});
+  return
+ }
  if(!list||positions.has(n))return;
  const view=catalogView(list),band=shelves?.get(list)?.bands[0];
  const cards=view.slice(0,Math.min(5,band?.end??view.length));
@@ -2046,13 +2124,21 @@ function prepareMenu(key){
   if(source!==cache[key]||views.has(key)||switching||!list.length)return;
   if(key==='series'&&!cache.infantil)return;
   organize(key,list,epoch);
-  keepView(key,list)
+  keepView(key,list);
+  const n=sections.findIndex(s=>s[0]===key);
+  if(n>=0)primeRow(key,n,buttons[n])
  }).catch(()=>{})
+}
+// Never start speculative transfers on a metered connection or behind an active load.
+function canPrepare(){
+ const connection=window.navigator?.connection;
+ return !document.hidden&&!connection?.saveData&&!['slow-2g','2g'].includes(connection?.effectiveType)
 }
 if(sections[saved?.section]?.[0]!=='tv'){
  catalogs.forEach((key,i)=>{
   setTimeout(()=>{
-   if(document.hidden||views.has(key))return;
+   if(document.hidden||views.has(key)||(!cache[key]&&!canPrepare()))return;
+   if(switching&&!cache[key])return;
    feedData(key).then(()=>{
     const run=()=>prepareMenu(key);
     if(window.requestIdleCallback)window.requestIdleCallback(run,{timeout:1200});
