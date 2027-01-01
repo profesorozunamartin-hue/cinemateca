@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T09:49:07.506780+00:00",
+  "checkedAt": "2027-01-01T18:15:16.447249+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -148,8 +148,8 @@
     {
       "id": "hiox-telefe",
       "name": "Telefe",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCHc3el42hXKKhjs_1vzWk9A: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-eltrece",
@@ -287,7 +287,7 @@
       "id": "hiox-la100",
       "name": "La 100",
       "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "detail": "ERROR: [youtube:tab] UC2zO2jZCDplwm8SVsXUcxCQ: The channel is not currently live"
     },
     {
       "id": "hiox-convos",
