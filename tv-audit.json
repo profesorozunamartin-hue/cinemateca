@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T21:25:48.788931+00:00",
+  "checkedAt": "2027-01-01T02:11:43.612593+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -112,8 +112,8 @@
     {
       "id": "telefuturo",
       "name": "Telefuturo",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCtM-kY8-zx8zzsrWKVUffyA: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "euronews",
@@ -148,8 +148,8 @@
     {
       "id": "hiox-telefe",
       "name": "Telefe",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-eltrece",
@@ -196,8 +196,8 @@
     {
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
     },
     {
       "id": "hiox-senado",
@@ -208,8 +208,8 @@
     {
       "id": "hiox-infobae",
       "name": "Infobae",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-canale",
@@ -364,8 +364,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
     },
     {
       "id": "hiox-abc-tv-paraguay",
