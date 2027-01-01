@@ -1,0 +1,136 @@
+import asyncio,json
+async def run(b,pw,origin,data):
+ async def page(mobile=True,standalone=False):
+  c=await b.new_context(**(pw.devices['Pixel 5'] if mobile else {}),ignore_https_errors=True,service_workers='block')
+  p=await c.new_page()
+  if standalone:
+   await p.add_init_script("Object.defineProperty(navigator,'standalone',{value:true})")
+  p.set_default_timeout(4500)
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  return p
+ errors=[]
+ async def load(p,url):
+  await p.goto(origin+url)
+  await p.wait_for_selector('#grid .film .poster')
+  await p.wait_for_timeout(220)
+ async def switch(p,key):
+  frame=p.frames[1] if await p.evaluate('document.body.inert') else p
+  await frame.locator('.mobile-nav a[href="/'+key+'.html"]').tap()
+  await p.wait_for_url('**/'+key+'.html*')
+  await p.wait_for_timeout(140)
+ async def done(p,name):
+  assert not errors, errors
+  await p.context.close()
+  print('PASS',name,flush=True)
+ original=data['/collections-data.json']
+ anime=dict(section='infantil',slug='yu-gi-oh-gx-latino',title='Anime de prueba',playlist='PL12345678901',count=12)
+ data['/collections-data.json']=json.dumps(dict(items=[anime,anime])).encode()
+ for i in range(3):
+  p=await page()
+  gate=asyncio.Event()
+  async def slow(r):
+   await gate.wait()
+   await r.continue_()
+  await p.route('**/cartoons-data.json*',slow)
+  await p.goto(origin+'/series.html',wait_until='commit')
+  await p.wait_for_selector('#grid .shelf-rail .poster')
+  before=await p.evaluate('performance.now()')
+  await p.evaluate("window.row=document.querySelector('.shelf-rail');row.scrollLeft=420")
+  await p.wait_for_timeout(1000)
+  x=await p.evaluate("row.scrollLeft")
+  assert x>0
+  gate.set()
+  row=p.locator('[data-shelf-key="coleccion-anime"]').first
+  await row.scroll_into_view_if_needed()
+  await row.locator('.film').first.wait_for()
+  assert await row.locator('.film').count()==1
+  assert await p.evaluate("row===document.querySelector('.shelf-rail')&&row.scrollLeft")==x
+  await done(p,'Anime late, first row %.1f ms'%before)
+ p=await page()
+ await load(p,'/series.html?grupo=coleccion-anime')
+ assert await p.locator('#grid .film').count()==1
+ await switch(p,'peliculas');await switch(p,'series')
+ assert 'grupo=coleccion-anime' in p.url and await p.locator('#grid .film').count()==1
+ await done(p,'Anime deep link + group')
+ data['/collections-data.json']=original
+ p=await page(standalone=True)
+ await load(p,'/series.html')
+ await p.locator('#seriesSearch').fill('Serie 42')
+ await p.wait_for_timeout(250)
+ await switch(p,'peliculas');await switch(p,'series')
+ assert await p.locator('#seriesSearch').input_value()=='Serie 42'
+ await done(p,'standalone flag + search')
+ p=await page()
+ await load(p,'/peliculas.html')
+ await switch(p,'series')
+ await p.frames[1].locator('#grid .film a[href*="serie.html"]').first.click()
+ await p.wait_for_url('**/serie.html?*')
+ await done(p,'Series link at top')
+ p=await page()
+ await load(p,'/series.html')
+ await switch(p,'peliculas')
+ await p.frames[1].locator('#grid .poster').first.tap()
+ await p.wait_for_url('**/pelicula/**')
+ await done(p,'movie detail at top')
+ p=await page()
+ await load(p,'/peliculas.html')
+ await switch(p,'series')
+ async def expired(r):
+  await r.fulfill(status=302,headers={'Location':'/ingreso.html'})
+ await p.route('**/peliculas.html',expired)
+ await p.frames[1].locator('.mobile-nav a[href="/peliculas.html"]').tap()
+ await p.wait_for_url('**/ingreso.html')
+ await done(p,'expired session redirects')
+ p=await page(False)
+ await load(p,'/series.html')
+ assert not await p.evaluate("Array.from(document.querySelectorAll('style')).some(s=>s.textContent.includes('cm-pair-open'))")
+ await done(p,'desktop unchanged')
+ p=await page()
+ await load(p,'/series.html')
+ await switch(p,'peliculas')
+ await p.frames[1].locator('#searchToggle').click()
+ await p.wait_for_url('**/peliculas.html?buscar=*')
+ await p.locator('#search').wait_for()
+ await done(p,'movie search remains in movies')
+ p=await page()
+ await load(p,'/peliculas.html')
+ await p.locator('.shelf-rail').first.evaluate("e=>e.scrollLeft=425")
+ await p.wait_for_timeout(370)
+ pos=await p.locator('.shelf-rail').first.evaluate('e=>e.scrollLeft')
+ await switch(p,'series')
+ await p.set_viewport_size(dict(width=740,height=393))
+ await p.wait_for_timeout(180)
+ await p.set_viewport_size(dict(width=393,height=727))
+ await p.wait_for_timeout(240)
+ await switch(p,'peliculas')
+ assert abs((await p.locator('.shelf-rail').first.evaluate('e=>e.scrollLeft'))-pos)<2
+ await done(p,'rotation')
+ p=await page()
+ await load(p,'/series.html')
+ await switch(p,'peliculas')
+ q=await p.context.new_page()
+ await q.goto(origin+'/series.html')
+ await q.evaluate("localStorage.setItem('cm-progress-profile-v1','test-change')")
+ await p.wait_for_function("!document.querySelector('.cm-pair')")
+ await p.wait_for_load_state()
+ assert p.url.endswith('/peliculas.html')
+ await done(p,'account change drops retained views')
+ p=await page()
+ await load(p,'/peliculas.html')
+ await switch(p,'series')
+ async def busy(r):
+  if r.request.method=='HEAD':await r.fulfill(status=503)
+  else:await r.continue_()
+ await p.route('**/peliculas.html',busy)
+ await switch(p,'peliculas')
+ await p.wait_for_selector('#grid .film')
+ assert not await p.locator('.cm-pair').count()
+ await done(p,'503 verification -> HTML recovery')
+ p=await page()
+ await load(p,'/series.html')
+ await p.locator('.mobile-nav a[href="/peliculas.html"]').evaluate("a=>a.target='_blank'")
+ async with p.expect_popup() as popup:await p.locator('.mobile-nav a[href="/peliculas.html"]').tap()
+ tab=await popup.value
+ await tab.wait_for_url('**/peliculas.html')
+ assert p.url.endswith('/series.html')
+ await done(p,'new tab')

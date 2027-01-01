@@ -207,10 +207,10 @@
   if((page==='peliculas'||page==='series')&&!net?.saveData&&!/^(slow-)?2g$/.test(net?.effectiveType)){
    const next=page==='series'?['/api/catalog']:['/api/series-index?v=2','/collections-data.json','/cartoons-data.json'];
    const warm=async()=>{
-    if(document.hidden||location.search||!document.querySelector('#grid .film'))return;
+    if(document.hidden||document.body.inert||location.search||!document.querySelector('#grid .film'))return;
     const cache=await caches.open(name);
     for(const key of next){
-     if(document.hidden||inflight.has(key)||primed.has(key)||await cache.match(key))continue;
+     if(document.hidden||document.body.inert||inflight.has(key)||primed.has(key)||await cache.match(key))continue;
      if(inflight.has(key)||primed.has(key))continue;
      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
      try{await request(key,{signal:controller.signal,priority:'low'})}catch{}finally{clearTimeout(timer)}

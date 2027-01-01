@@ -415,6 +415,7 @@ async function shareCurrentFilm(){if(!detailMovie)return;const m=detailMovie,url
 }
 
 function play(m,offset=0,navigate=true,autoContinue=false){
+ if(window.cmLeaveCatalog)return window.cmLeaveCatalog(filmPath(m)+(m.id==='editorial-isidro-velazquez-2010'?'?v=4':'?v=2'));
  const p=player(m);if(!p)return;
  window.CineMATEContinuity?.reset($('screen'),autoContinue);
  if(navigate&&location.pathname!==filmPath(m)){
@@ -760,7 +761,7 @@ function setupShelfObserver(){
 }
 
 let moviesOnly=movieCatalogPage||location.hash==='#cartelera';
-function showGenre(key){phoneCatalog?.saveList();location.assign(movieCatalogUrl(key));}
+function showGenre(key){if(window.cmLeaveCatalog)return window.cmLeaveCatalog(movieCatalogUrl(key));phoneCatalog?.saveList();location.assign(movieCatalogUrl(key));}
 function shelfCatalogHref(key,title){
  if(key===null)return movieCatalogUrl('__recientes');
  if(key==='__series_ar')return '/series.html?grupo=argentinas';
@@ -1795,6 +1796,7 @@ function setSearchOpen(open,focus=true){
 function browseHome(){if(movieCatalogPage){location.assign('/');return}restoreCatalog();leaveSearch();moviesOnly=false;selectedGenre='';closeGenreMenu();if(!heroMoving)applyPendingCatalog();startHomeHero();render()}
 $('genreToggle').onclick=()=>{const open=$('genreMenu').hidden;if(open){$('genreMenu').hidden=false;$('genreToggle').setAttribute('aria-expanded','true')}else closeGenreMenu()};
 $('searchToggle').onclick=()=>{
+ if(window.cmLeaveCatalog)return window.cmLeaveCatalog(searchUrl('','peliculas'));
  if(movieCatalogPage){
   if(!$('searchPanel').hidden){closeFilmSearch();return}
   listHistory?.saveList();

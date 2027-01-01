@@ -42,7 +42,7 @@ function slide(rail,delta){
  const mounted=new WeakSet(),pending=new Set(),lastWindow=new WeakMap();
  let warmFrame=0;
  function warm(rail,target=rail.scrollLeft,force=false){
-  if(!rail.isConnected||!rail.clientWidth||document.hidden)return;
+  if(!rail.isConnected||!rail.clientWidth||document.hidden||document.body.inert)return;
   const rect=rail.getBoundingClientRect();
   if(!force&&(rect.bottom<-margin||rect.top>innerHeight+margin))return;
   if(!force&&active.has(rail))return;
@@ -95,6 +95,9 @@ function slide(rail,delta){
  }
  function init(){
   discover(document.body);
+  if(mobile)window.addEventListener('cinemate:catalog-resume',()=>{
+   for(const rail of document.querySelectorAll('.shelf-rail'))schedule(rail)
+  });
   if(typeof MutationObserver==='function')new MutationObserver(records=>{
    for(const record of records){
     if(mobile&&record.target.closest?.('.cm-continuity-screen,#cmPhoneTitle'))continue;

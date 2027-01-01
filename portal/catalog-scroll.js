@@ -11,7 +11,7 @@
   tail.className='discovery-tail';tail.style.gridColumn='1 / -1';
   button.className='shelf-all discovery-more';button.type='button';button.textContent='Seguir explorando';tail.append(button);grid.append(tail);
   let frame=0,dead=false,busy=false,observer=null;
-  function visible(){return !dead&&tail.isConnected&&!document.hidden&&grid.getClientRects().length&&(!options.visible||options.visible())}
+  function visible(){return !dead&&tail.isConnected&&!document.hidden&&!document.body.inert&&grid.getClientRects().length&&(!options.visible||options.visible())}
   function destroy(){dead=true;if(frame)cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);tail.remove()}
   function run(manual=false){
    if(!visible()||busy||(!manual&&tail.getBoundingClientRect().top>innerHeight+300))return;

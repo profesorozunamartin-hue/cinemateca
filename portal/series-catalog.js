@@ -129,6 +129,7 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
 
 
  function openGroup(key){
+  if(window.cmLeaveCatalog)return window.cmLeaveCatalog('/series.html'+(key?'?grupo='+encodeURIComponent(key):''));
   window.CineMATEMobileCatalog?.saveList();
   activeGroup=groups.some(g=>g.key===key)?key:'';
   search.value='';
@@ -162,8 +163,63 @@ function addShelf(container,title,list,key=null,before=null,repeat=false,options
  back.addEventListener('click',()=>openGroup(''));
  window.addEventListener('popstate',()=>{activeGroup=new URLSearchParams(location.search).get('grupo')||'';const mobile=window.CineMATEMobileCatalog,saved=mobile&&history.state?.cmList;
   search.value=saved?.query||'';if(loaded)render();if(saved)mobile.restore(saved)});
+ // Merge late collections without replacing existing rails or moving focus.
+ function supplement(data,extra){
+  if(!extra?.length)return;
+  if(document.body.inert){
+   window.addEventListener('cinemate:catalog-resume',()=>supplement(data,extra),{once:true});
+   return
+  }
+  const previous=new Set(groups.map(g=>g.key));
+  if(!accept(data.series,data.indexVersion,extra))return;
+  if(activeGroup||norm(search.value)){
+   if(!grid.contains(document.activeElement))render();
+   else{
+    const afterFocus=()=>queueMicrotask(()=>{
+     if(grid.contains(document.activeElement))return;
+     grid.removeEventListener('focusout',afterFocus);
+     if(activeGroup||norm(search.value))render()
+    });
+    grid.addEventListener('focusout',afterFocus);
+   }
+   return;
+  }
+  const tail=grid.querySelector('.discovery-tail');
+  for(const g of groups){
+   if(!previous.has(g.key)){
+    addShelf(grid,g.title,shelfItems(g),g.key,tail);
+   }else if(g.key==='coleccion-anime'){
+    const row=grid.querySelector('[data-shelf-key="coleccion-anime"]');
+    const list=selections.get(g.key);
+    if(!row||!list)continue;
+    const seen=new Set(list.map(s=>s.slug));
+    const additions=g.items.filter(s=>!seen.has(s.slug)).slice(0,20-list.length);
+    list.push(...additions);
+    const rail=row.querySelector('.shelf-rail');
+    if(!rail.querySelector('.shelf-reserve')){
+     for(const item of additions)rail.append(card(item));
+     rail.dispatchEvent(new Event('scroll'));
+    }
+   }
+  }
+ }
  async function refresh(){
-  try{const anime=Promise.resolve(window.CMAnimeSeries?.()).catch(()=>[]);let response;try{response=await (window.CineMATECache?.request||fetch)('/api/series-index?v=2',{signal:AbortSignal.timeout(5000)})}catch{}if(!response?.ok)response=await (window.CineMATECache?.request||fetch)('/series-data.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await (window.CineMATECache?.readJSON?.(response)??response.json());if(!accept(data.series,data.indexVersion,await anime||[]))throw Error();loaded=true;activeGroup=new URLSearchParams(location.search).get('grupo')||'';render();window.CineMATEMobileCatalog?.restoreList();}
+  try{
+   let extra;
+   const anime=Promise.resolve().then(()=>window.CMAnimeSeries?.()).catch(()=>[]).then(list=>extra=list||[]);
+   const request=window.CineMATECache?.request||fetch;
+   let response;
+   try{response=await request('/api/series-index?v=2',{signal:AbortSignal.timeout(5000)})}catch{}
+   if(!response?.ok)response=await request('/series-data.json',{cache:'no-cache'});
+   if(!response.ok)throw Error();
+   const data=await (window.CineMATECache?.readJSON?.(response)??response.json());
+   activeGroup=new URLSearchParams(location.search).get('grupo')||'';
+   // A deep link to a group or restored search needs the complete result set.
+   if(activeGroup||search.value||!window.CineMATEMobileCatalog)await anime;
+   if(!accept(data.series,data.indexVersion,extra||[]))throw Error();
+   loaded=true;render();window.CineMATEMobileCatalog?.restoreList();
+   if(!extra)anime.then(list=>supplement(data,list));
+  }
   catch{if(!loaded){status.hidden=false;status.replaceChildren(document.createTextNode('No se pudo cargar el catálogo completo. '));const retry=node('button','shelf-all','Reintentar');retry.type='button';retry.onclick=()=>{status.textContent='Cargando series…';refresh();};status.append(retry);}}finally{status.removeAttribute('aria-busy');window.CineMATEMask?.hide()}
  }
  refresh();
