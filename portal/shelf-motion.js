@@ -39,6 +39,7 @@ function slide(rail,delta){
 }
 
  // Warm only the current screen and nearby cards; keep distant rows lazy.
+ const lastAhead=new WeakMap();
  const mounted=new WeakSet(),pending=new Set(),lastWindow=new WeakMap();
  let warmFrame=0;
  function warm(rail,target=rail.scrollLeft,force=false){
@@ -53,6 +54,14 @@ function slide(rail,delta){
   const width=rail.clientWidth;
   const lo=Math.max(0,Math.floor((target-width*(mobile?.save?0:mobile?.light ? 0.25 : 0.6))/step));
   const hi=Math.min(children.length,Math.ceil((target+width*(mobile?.save?1:mobile?.light?1.25:2))/step)+(mobile?.save?0:1),lo+24);
+  if(mobile&&window.CineMATEPosterWindow&&rect.bottom>0&&rect.top<innerHeight){
+   const firstIndex=Math.floor(target/step),end=Math.ceil((target+width)/step);
+   const span=firstIndex+':'+end+':'+children.length;
+   if(force||lastAhead.get(rail)!==span){
+    lastAhead.set(rail,span);
+    window.CineMATEPosterWindow(rail,firstIndex,end);
+   }
+  }
   const key=lo+':'+hi+':'+children.length;
   if(!force&&lastWindow.get(rail)===key)return;
   lastWindow.set(rail,key);
@@ -81,7 +90,11 @@ function slide(rail,delta){
   if(!mounted.has(rail)){
    mounted.add(rail);observer?.observe(rail);
    let timer=0;
-   rail.addEventListener('scroll',()=>{if(active.has(rail)||timer)return;timer=setTimeout(()=>{timer=0;schedule(rail)},120)},{passive:true});
+   rail.addEventListener('scroll',()=>{
+    if(active.has(rail)||timer)return;
+    if(mobile&&window.CineMATEPosterWindow){schedule(rail);return}
+    timer=setTimeout(()=>{timer=0;schedule(rail)},120)
+   },{passive:true});
    rail.addEventListener('scrollend',()=>{if(!active.has(rail))schedule(rail)},{passive:true});
    for(const event of ['pointerdown','wheel'])rail.addEventListener(event,()=>clearMotion(rail),{passive:true});
   }
@@ -91,7 +104,7 @@ function slide(rail,delta){
   if(node.nodeType!==1)return;
   if(node.matches('.shelf-rail'))register(node);
   for(const rail of node.querySelectorAll('.shelf-rail'))register(rail);
-  const parent=node.closest('.shelf-rail');if(parent){lastWindow.delete(parent);register(parent)}
+  const parent=node.closest('.shelf-rail');if(parent){lastWindow.delete(parent);lastAhead.delete(parent);register(parent)}
  }
  function init(){
   discover(document.body);

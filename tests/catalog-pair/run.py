@@ -32,6 +32,10 @@ async def main():
  async with async_playwright() as pw:
   b=await pw.chromium.launch(executable_path=os.environ.get('CHROME','/tmp/chromium'),args=['--no-sandbox','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--enable-precise-memory-info'])
   print(b.version,flush=True)
+  if 'posters' in sys.argv:
+   from posters import run
+   await run(b,pw,origin,data,buf.getvalue())
+   await b.close();await runner.cleanup();return
   if 'visual' in sys.argv:
    from visual import run
    await run(b,pw,origin)
