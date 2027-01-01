@@ -264,6 +264,8 @@
   const metadata=options.film||(collection?{title:media.title}:null)||(episode?{title:document.getElementById('watchTitle')?.textContent?.trim()||media.title}:null);
   const webFilmControls=!nativeMobile&&metadata&&(collection||(screen.id==='screen'&&screen.closest('#player')))&&
    media.tagName==='IFRAME'&&(options.okTrial||/^https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/[\w-]{11}(?:[?#]|$)/.test(media.src));
+  const tvOkMovie=webFilmControls&&options.okTrial&&!options.orderedQueue&&
+   /CineMATE-TV\//.test(navigator.userAgent)&&location.pathname.startsWith('/pelicula/');
   const timedEpisode=Boolean(webFilmControls&&options.orderedQueue&&(episode||collection));
   // Phone web YouTube movies: mount CineMATE's bars as soon as Play mounts the frame.
   const mobileMovieStart=Boolean(webVod&&webFilmControls&&options.film&&!options.okTrial&&!options.orderedQueue&&!collection);
@@ -299,6 +301,7 @@
    filmGuard=create('div','cm-captain-guard');
    filmGuard.setAttribute('aria-hidden','true');
    filmGuard.style.cssText='position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(8,19,24,.035),transparent 22%,transparent 76%,rgba(8,19,24,.09));touch-action:none;user-select:none;pointer-events:auto';
+   if(tvOkMovie)filmGuard.style.background='transparent';
    if(takeOver)claimFilmGuard();
    else{filmGuard.dataset.cmAwaitingPlay='1';filmGuard.style.pointerEvents='none'}
    filmGuard.addEventListener('pointerdown',e=>{
@@ -743,9 +746,12 @@
      if(phase){if(media.dataset.cmEpisodePhase!==phase)media.dataset.cmEpisodePhase=phase}
      else delete media.dataset.cmEpisodePhase;
     }
-    syncFilmProgress?.(time,duration);
-    syncFilmAudio?.(target);
-    syncFilmCC?.(target);
+    // Keep checkpoints and end detection active without painting invisible TV controls.
+    if(!tvOkMovie||!screen.classList.contains('cm-tv-asleep')){
+     syncFilmProgress?.(time,duration);
+     syncFilmAudio?.(target);
+     syncFilmCC?.(target);
+    }
     rememberPosition(Number(time),Number(duration));saveProgress(state,Number(time),Number(duration));sampleActivity(target,state,Number(time));
     if(state!==3){stallDismissed=false;if(panel?.dataset.mode==='stalled')hide()}
     if(stalled(state===3,!document.hidden,Date.now())){if(!stallDismissed)show('stalled',0);return}
@@ -756,8 +762,10 @@
   autoButton.onclick=()=>{auto=!auto;try{localStorage.setItem('cm-next-episode',auto?'on':'off')}catch(_){}syncAuto();if(!auto&&!ended)hide();else if(!ended)tick(yt||media)};
   manual.onclick=go;updateManual();
   const time=()=>tick(media),end=()=>finish(),error=()=>{if(media.tagName==='VIDEO')rememberPosition(media.currentTime,media.duration);finish(true)},waiting=()=>{nativeBuffering=true;tick(media)},playing=()=>{nativeBuffering=false;tick(media)};
+  let visibilityObserver;
   function stop(){
    if(!alive)return;
+   visibilityObserver?.disconnect();
    flushProgress();window.removeEventListener('pagehide',flushProgress);document.removeEventListener('visibilitychange',flushProgress);
    alive=false;
    clearInterval(poll);clearTimeout(wait);observer?.disconnect();
@@ -784,6 +792,15 @@
   }else{
    if(options.okTrial){
     yt=options.okTrial;tick(yt);
+    if(tvOkMovie){
+     let asleep=screen.classList.contains('cm-tv-asleep');
+     visibilityObserver=new MutationObserver(()=>{
+      const previous=asleep;
+      asleep=screen.classList.contains('cm-tv-asleep');
+      if(previous&&!asleep&&alive&&!ended)tick(yt);
+     });
+     visibilityObserver.observe(screen,{attributes:true,attributeFilter:['class']});
+    }
     poll=setInterval(()=>tick(yt),400);
     fullSync(screen);return;
    }

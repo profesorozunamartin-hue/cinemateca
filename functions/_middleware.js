@@ -78,7 +78,7 @@ export async function onRequest(context){
  if(tv&&url.searchParams.get('cmSala')==='1'&&/^\/(?:pelicula\/|canal\/|(?:serie|infantil|documentales|musica)(?:\.html)?$)/.test(path)
     &&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
   response=new HTMLRewriter().on('script[src^="/continuity.js?"]',{element(script){
-   if(path.endsWith('--drive-1ikr2EoLF7NLEZvcN07Zv2Hz03krBf4dw'))script.setAttribute('src','/continuity.js?v=tv-robocop2-1')
+   if(path.startsWith('/pelicula/'))script.setAttribute('src','/continuity.js?v=tv-film-2')
   }}).on('head',{element(head){
    head.prepend(`<style>
     html.cm-launching:not(.tvReady)::after{display:none!important}
