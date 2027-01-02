@@ -1,6 +1,6 @@
 // Public, direct APK download for Android TV. No catalog or account access.
-const RELEASE = 'https://github.com/profesorozunamartin-hue/cinemateca/releases/download/tv-v0.7.0-beta/CineMATE-TV-beta.apk';
-const FILENAME = "CineMATE-TV-07.apk";
+const RELEASE = 'https://github.com/profesorozunamartin-hue/cinemateca/releases/download/tv-v0.8.0-beta/CineMATE-TV-beta.apk';
+const FILENAME = "CineMATE-TV-08.apk";
 export async function onRequest({request}) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
