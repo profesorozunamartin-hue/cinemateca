@@ -34,6 +34,7 @@ jobs:
         run: |
           node --check android-tv/assets/remote.js
           node --check android-tv/assets/drive.js
+          node --test android-tv/tests/ok-watch.test.cjs
           cd "$RUNNER_TEMP"
           npm install --no-save playwright
           npx playwright install --with-deps chromium
@@ -96,9 +97,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view tv-v0.7.0-beta >/dev/null 2>&1; then
+          if gh release view tv-v0.8.0-beta >/dev/null 2>&1; then
             echo "Existing beta preserved; do not replace with a differently signed APK."
           else
-            gh release create tv-v0.7.0-beta build-tv/CineMATE-TV-beta.apk build-tv/CineMATE-TV-beta.apk.sha256 --prerelease --title "CineMATE TV 0.7.0 beta" --notes "Reproducción directa de películas de OK.ru en TV. Catálogo compartido. Si Android rechaza la firma, hace falta desinstalar la versión anterior." --target "$GITHUB_SHA"
+            gh release create tv-v0.8.0-beta build-tv/CineMATE-TV-beta.apk build-tv/CineMATE-TV-beta.apk.sha256 --prerelease --title "CineMATE TV 0.8.0 beta" --notes "Protección y reconexión para películas de OK.ru en TV. Catálogo compartido. Si Android rechaza la firma, hace falta desinstalar la versión anterior." --target "$GITHUB_SHA"
           fi
 

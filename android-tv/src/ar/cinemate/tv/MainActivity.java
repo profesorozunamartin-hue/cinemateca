@@ -131,7 +131,45 @@ public class MainActivity extends Activity {
  }
  private WebView movie;
  private boolean background;
+ private String movieUrl,movieTitle;
+ private int retries;
+ private double checkpoint,level;
+ private boolean silent,retryPending,manualRetry;
+ private long retryWindow;
+ private boolean hasNetwork(){
+  try{
+   android.net.ConnectivityManager cm=(android.net.ConnectivityManager)getSystemService(Context.CONNECTIVITY_SERVICE);
+   return cm==null||cm.getActiveNetwork()!=null;
+  }catch(RuntimeException ignored){return true;}
+ }
+ private void retryMovie(WebView v){
+  if(v!=movie||retryPending||manualRetry)return;
+  retryPending=true;
+  root.postDelayed(()->reopen(v),retries==0?250:4000);
+ }
+ private void reopen(WebView v){
+  if(v!=movie||!retryPending)return;
+  if(background||!hasNetwork()){
+   root.postDelayed(()->reopen(v),1500);return;
+  }
+  long now=SystemClock.elapsedRealtime();
+  if(now-retryWindow>120000){retries=0;retryWindow=now;}
+  retryPending=false;
+  if(retries>=2){
+   manualRetry=true;
+   android.widget.Toast.makeText(this,"No se pudo retomar. OK para reintentar o Atrás para salir.",android.widget.Toast.LENGTH_LONG).show();
+   return;
+  }
+  if(retries==0)retryWindow=now;
+  retries++;
+  stopMovie();
+  try{startMovie(true);}catch(RuntimeException failure){
+   stopMovie();if(web!=null)web.evaluateJavascript("window.cmOKHost?.close(false)",null);
+  }
+ }
+
  private void stopMovie(){
+  retryPending=manualRetry=false;
   WebView old=movie;movie=null;
   if(old!=null){root.removeView(old);old.destroy();if(web!=null)web.requestFocus();}
  }
@@ -142,6 +180,14 @@ public class MainActivity extends Activity {
  }
  private void movieKey(String k){
   final WebView v=movie;
+  if(retryPending||manualRetry){
+   if(k.equals("back")){finishMovie(v,false);return;}
+   if(k.equals("pause")){retryPending=false;manualRetry=true;return;}
+   if(manualRetry&&(k.equals("ok")||k.equals("play")||k.equals("playPause"))){
+    retries=0;manualRetry=false;retryMovie(v);
+   }
+   return;
+  }
   v.evaluateJavascript("window.cmMovie?window.cmMovie.key('"+k+"'):"+k.equals("back"),r->{
    if(movie==v&&k.equals("back")&&!"false".equals(r)){
     v.evaluateJavascript("window.cmMovie?.state()",state->{
@@ -159,14 +205,22 @@ public class MainActivity extends Activity {
  }
  private void pollMovie(WebView v){
   if(movie!=v)return;
+  if(retryPending||manualRetry)return;
   if(background){root.postDelayed(()->pollMovie(v),500);return;}
   v.evaluateJavascript("window.cmMovie?.state()",result->{
-   if(movie!=v)return;
+   if(movie!=v||manualRetry||retryPending)return;
+   if(background){root.postDelayed(()->pollMovie(v),500);return;}
    try{
     org.json.JSONObject s=new org.json.JSONObject(result);
-    if(s.optBoolean("failed")){finishMovie(v,true);return;}
+    if(s.optBoolean("failed")){if(retries>0)retryMovie(v);else finishMovie(v,true);return;}
     if(s.optBoolean("started")){
      v.setAlpha(1);progress(result);
+     checkpoint=Math.max(0,s.optDouble("time",checkpoint));
+     if(s.optBoolean("recover")){
+      level=Math.min(1,Math.max(0,s.optDouble("volume",level)));
+      silent=s.optBoolean("muted",silent);
+      retryMovie(v);return;
+     }
      if(s.optBoolean("ended")){finishMovie(v,false);return;}
     }
    }catch(Exception ignored){}
@@ -182,17 +236,21 @@ public class MainActivity extends Activity {
    String id=data.getString("id");
    if(!id.matches("[0-9]{1,24}"))return;
    final String url="https://ok.ru/videoembed/"+id+"?autoplay=1";
-   final String script=readAsset("ok-player.js")+"("+org.json.JSONObject.quote(data.getString("title"))+","+data.optInt("offset",0)+");";
+   final String title=org.json.JSONObject.quote(data.getString("title"));
+   final int offset=data.optInt("offset",0);
    final int generation=navigationGeneration;
    web.evaluateJavascript("window.cmOKHost?.ack()",ack->{
     if(generation!=navigationGeneration||movie!=null||!"true".equals(ack))return;
-    try{startMovie(url,script);}catch(RuntimeException ex){
+    movieUrl=url;movieTitle=title;checkpoint=offset;retries=0;level=1;silent=false;
+    try{startMovie(false);}catch(RuntimeException ex){
      stopMovie();if(web!=null)web.evaluateJavascript("window.cmOKHost?.close(true)",null);
     }
    });
   }catch(Exception ignored){}
  }
- private void startMovie(String url,String script){
+ private void startMovie(boolean recovering){
+  final String url=movieUrl;
+  final String script=readAsset("ok-player.js")+"("+movieTitle+","+checkpoint+","+recovering+","+level+","+silent+");";
   final WebView v=new WebView(this);movie=v;
   v.setBackgroundColor(Color.BLACK);v.setAlpha(.01f);
   WebSettings settings=v.getSettings();
@@ -214,12 +272,12 @@ public class MainActivity extends Activity {
    @Override public void onPageCommitVisible(WebView w,String at){inject(at);}
    @Override public void onPageFinished(WebView w,String at){inject(at);}
    @Override public boolean onRenderProcessGone(WebView w,RenderProcessGoneDetail d){finishMovie(v,true);return true;}
-   @Override public void onReceivedError(WebView w,WebResourceRequest req,WebResourceError error){if(req.isForMainFrame())finishMovie(v,true);}
+   @Override public void onReceivedError(WebView w,WebResourceRequest req,WebResourceError error){if(req.isForMainFrame()){if(recovering)retryMovie(v);else finishMovie(v,true);}}
   });
   root.addView(v,new FrameLayout.LayoutParams(-1,-1));
   v.requestFocus();v.loadUrl(url);
   root.postDelayed(()->pollMovie(v),400);
-  root.postDelayed(()->{if(movie==v&&v.getAlpha()<1)finishMovie(v,true);},20000);
+  root.postDelayed(()->{if(movie==v&&v.getAlpha()<1){if(recovering)retryMovie(v);else finishMovie(v,true);}},45000);
  }
  private void dropBrowser(){
   stopMovie();
@@ -232,7 +290,7 @@ public class MainActivity extends Activity {
  private void openBrowser(){
   remoteScript=readAsset("ok-host.js")+"\n"+readAsset("remote.js");driveScript=readAsset("drive.js");
   web=new WebView(this);web.setBackgroundColor(Color.BLACK);root.addView(web,new FrameLayout.LayoutParams(-1,-1));
-  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setTextZoom(100);s.setUserAgentString(s.getUserAgentString()+" CineMATE-TV/0.7");s.setCacheMode(WebSettings.LOAD_DEFAULT);
+  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setTextZoom(100);s.setUserAgentString(s.getUserAgentString()+" CineMATE-TV/0.8");s.setCacheMode(WebSettings.LOAD_DEFAULT);
   try{if(WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)){
    WebViewCompat.addWebMessageListener(web,"cmOkOpen",Collections.singleton("https://cinemateca.pages.dev"),
     (view,message,origin,mainFrame,reply)->{if(mainFrame&&view==web)openMovie(message.getData());});
