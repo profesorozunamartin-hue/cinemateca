@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-02T06:22:16.981665+00:00",
+  "checkedAt": "2027-01-02T14:05:17.588887+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -286,8 +286,8 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UC2zO2jZCDplwm8SVsXUcxCQ: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-convos",
