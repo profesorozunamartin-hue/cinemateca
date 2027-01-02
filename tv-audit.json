@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T23:49:04.614827+00:00",
+  "checkedAt": "2027-01-02T06:22:16.981665+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -41,7 +41,7 @@
       "id": "argentina12",
       "name": "Argentina 12",
       "status": "offline",
-      "detail": "Live status: None"
+      "detail": "Live status: post_live"
     },
     {
       "id": "tvpublica",
@@ -154,8 +154,8 @@
     {
       "id": "hiox-eltrece",
       "name": "eltrece",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "ERROR: [youtube:tab] UC0DM_mHV2u6dj8ig51GkQwg: The channel is not currently live"
     },
     {
       "id": "hiox-america",
@@ -197,7 +197,7 @@
       "id": "hiox-eltres-rosario",
       "name": "El Tres (Rosario)",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCW1sJwBOGgPhSPXJ-6pjF6w: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-senado",
@@ -365,13 +365,13 @@
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
       "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCkZCoc42IipR1ucqJmIehsA: The channel is not currently live"
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-abc-tv-paraguay",
       "name": "ABC TV (Paraguay)",
-      "status": "offline",
-      "detail": "ERROR: [youtube:tab] UCEklbFbPoMaV1ciEb-0mAxg: The channel is not currently live"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-teleamazonas",
