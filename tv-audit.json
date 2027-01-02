@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-02T14:05:17.588887+00:00",
+  "checkedAt": "2027-01-02T19:28:47.957552+00:00",
   "channels": [
     {
       "id": "c5n",
@@ -286,14 +286,14 @@
     {
       "id": "hiox-la100",
       "name": "La 100",
-      "status": "unknown",
-      "detail": "Identifier mismatch"
+      "status": "offline",
+      "detail": "Live status: is_upcoming"
     },
     {
       "id": "hiox-convos",
       "name": "Radio con Vos",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-somos",
@@ -364,8 +364,8 @@
     {
       "id": "hiox-tvperu-noticias",
       "name": "TVPerú Noticias",
-      "status": "offline",
-      "detail": "Live status: is_upcoming"
+      "status": "unknown",
+      "detail": "Identifier mismatch"
     },
     {
       "id": "hiox-abc-tv-paraguay",
