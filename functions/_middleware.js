@@ -36,7 +36,7 @@ export async function onRequest(context){
  const gated=entryEnabled(env,request.url);
  if(!gated&&!tv)return versioned(request,await next());
  // Administration has its own independent credentials; keep public art endpoints available to it.
- if(path==='/descargas/cinemate-tv.apk'||path==='/r3.apk')return next();
+ if(path==='/descargas/cinemate-tv.apk'||path==='/r3.apk'||path==='/7.apk')return next();
  if(/^\/api\/(?:accounts|admin|poster|backdrop|studio-art)(?:\/|$)/.test(path)||/^\/(?:admin|ingreso)(?:\.html|\/|$)/.test(path)||path==='/creditos.html'||path==='/creditos')return next();
  const gate=gated?await authenticateEntry(env,request):{ok:true};
  if(gate.busy){
